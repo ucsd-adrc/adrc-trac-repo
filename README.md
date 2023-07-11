@@ -1,6 +1,9 @@
 # ADRC Database
 
-
+## TODO
+- [ ] Overwrite default README.md
+- [ ] Set up onboarding docs (links to understanding tooling/libs - e.g. js/react/next rampup)
+- [ ] Overview of file hierarchy (e.g. frontend / backend dirs)
 
 ## Getting started
 
