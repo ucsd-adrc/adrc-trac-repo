@@ -16,7 +16,7 @@
   }
 }
 
-body {
+/* body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
       to bottom,
@@ -24,4 +24,16 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
+} */
+
+@layer base {
+  h1 {
+    @apply text-2xl font-extrabold
+  }
+  h2 {
+    @apply text-xl font-bold
+  }
+  h3 {
+    @apply text-lg font-semibold
+  }
 }
