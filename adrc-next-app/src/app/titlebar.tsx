@@ -1,7 +1,3 @@
-export default function Title({title}) {
-  return (
-    <div className="flex justify-center p-5 bg-white">
-      <h1 className="">{title}</h1>
-    </div>
-  )
+export default function Titlebar({ children }: { children: React.ReactNode }) {
+  return <h1 className="p-3 bg-white text-center">{children}</h1>;
 }
