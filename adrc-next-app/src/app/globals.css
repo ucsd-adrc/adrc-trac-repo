@@ -37,3 +37,11 @@
     @apply text-lg font-semibold
   }
 }
+
+input {
+  @apply bg-white text-black pl-2 w-full
+}
+
+button {
+  @apply flex justify-center !bg-gray-100 border rounded-lg text-blue-800
+}
