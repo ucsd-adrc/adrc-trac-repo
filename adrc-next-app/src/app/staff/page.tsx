@@ -1,4 +1,4 @@
-import Title from "../titlebar";
+import Titlebar from "../titlebar";
 
 function SearchBar() {
   return (
@@ -17,46 +17,26 @@ function SearchBar() {
 
 function ContactsTable() {
   return (
-    <div className="flex flex-col bg-white">
-      <div className="overflow-x-auto">
-        <div className="inline-block min-w-full">
-          <div className="overflow-hidden">
-            <table className="text-left">
-              <thead>
-                <tr>
-                  <th scope="col" className="px-2 border-l-2">
-                    Name
-                  </th>
-                  <th scope="col" className="px-2 border-l-2">
-                    Organization
-                  </th>
-                  <th scope="col" className="px-2 border-l-2">
-                    Telephone
-                  </th>
-                  <th scope="col" className="px-2 border-l-2">
-                    Email
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className=" whitespace-nowrap font-medium px-2 border-l-2">
-                    FirstName, LastName MD, PhD
-                  </td>
-                  <td className=" whitespace-nowrap font-medium px-2 border-l-2">
-                    Scripps Coastal Medical Center Del Mar
-                  </td>
-                  <td className=" whitespace-nowrap font-medium px-2 border-l-2">
-                    (123) 456-7890
-                  </td>
-                  <td className=" whitespace-nowrap font-medium px-2 border-l-2">
-                    abbrevname413@caregivercenter.org
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+    <div className="bg-white">
+      <div className="flex">
+        <table className="text-left table-fixed w-full">
+          <thead>
+            <tr>
+              <th scope="col" className="px-2 border-l-2 w-1/">
+                Name
+              </th>
+              <th scope="col" className="px-2 border-l-2 w-1/">
+                Organization
+              </th>
+              <th scope="col" className="px-2 border-l-2 w-1/">
+                Telephone
+              </th>
+              <th scope="col" className="px-2 border-l-2 w-1/">
+                Email
+              </th>
+            </tr>
+          </thead>
+        </table>
       </div>
     </div>
   );
@@ -65,7 +45,7 @@ function ContactsTable() {
 export default function Staff() {
   return (
     <main className="m-5 space-y-5">
-      <Title title="Staff"/>
+      <Titlebar>Staff</Titlebar>
       <div className="container space-y-5">
         <SearchBar />
         <ContactsTable />
