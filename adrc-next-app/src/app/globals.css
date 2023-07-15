@@ -38,10 +38,14 @@
   }
 }
 
-input {
+.form-field {
   @apply bg-white text-black pl-2 w-full
 }
 
-button {
-  @apply flex justify-center !bg-gray-100 border rounded-lg text-blue-800
+.btn {
+  @apply flex justify-center border rounded-lg
+}
+
+.btn-gray {
+  @apply bg-gray-100 text-blue-800
 }

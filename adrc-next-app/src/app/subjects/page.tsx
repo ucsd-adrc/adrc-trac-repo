@@ -5,76 +5,116 @@ import {
   ChevronDoubleRightIcon,
 } from "@heroicons/react/24/solid";
 
-import Titlebar from "../titlebar";
+import Titlebar from "@/app/titlebar";
+import { subjectTabs, subjTabValues } from "@/app/constants";
+
+function Searchbar({
+  labelClasses,
+  inputClasses,
+}: {
+  labelClasses?: string;
+  inputClasses?: string;
+}) {
+  return (
+    <>
+      <label htmlFor="search" className={labelClasses}>
+        <p>Find</p>
+      </label>
+      <input type="text" name="search" id="search" className={inputClasses} />
+    </>
+  );
+}
 
 function Dashboard() {
   return (
-    <div className="p-2 grid grid-cols-4 gap-4 bg-slate-700 text-white">
-      <div className="col-span-3 space-y-3">
-        <div id="subjectName" className="grid grid-cols-10 gap-1">
-          <div className="col-span-1 grid grid-rows-2 gap-1 text-right pr-1">
-            <p className="row row-start-2">Name</p>
+    <div className="p-2 grid md:grid-cols-4 gap-4 bg-charcoal text-white">
+      <div className="md:col-span-3 space-y-3">
+        <div id="subjectName" className="flex gap-1">
+          <div id="rowLabels" className="grid grid-rows-2 gap-1">
+            <p className="row row-start-2 text-right pr-1">Name</p>
           </div>
-          <div className="col-span-3 grid grid-rows-2 gap-1">
-            <label htmlFor="fname" className="col">
-              First
-            </label>
-            <input type="text" name="fname" id="fname" className="col" />
+          <div id="fnameCol" className="flex-grow-3 space-y-1">
+            <label htmlFor="fname">First</label>
+            <input type="text" name="fname" id="fname" className="form-field" />
           </div>
-          <div className="col-span-2 grid grid-rows-2 gap-1">
-            <label htmlFor="mname" className="col">
-              Middle
-            </label>
-            <input type="text" name="mname" id="mname" className="col" />
+          <div id="mnameCol" className="flex-grow-2 space-y-1">
+            <label htmlFor="mname">Middle</label>
+            <input type="text" name="mname" id="mname" className="form-field" />
           </div>
-          <div className="col-span-3 grid grid-rows-2 gap-1">
-            <label htmlFor="lname" className="col">
-              Last
-            </label>
-            <input type="text" name="lname" id="lname" className="col" />
+          <div id="lnameCol" className="flex-grow-3 space-y-1">
+            <label htmlFor="lname">Last</label>
+            <input type="text" name="lname" id="lname" className="form-field" />
           </div>
-          <div className="col-span-1 grid grid-rows-2 gap-1">
-            <label htmlFor="initials" className="col">
-              Initials
-            </label>
-            <input type="text" name="initials" id="initials" className="col" />
+          <div id="initsCol" className="flex-1 space-y-1">
+            <label htmlFor="inits">Initials</label>
+            <input type="text" name="inits" id="inits" className="form-field" />
           </div>
         </div>
-        <div id="subjectSearch" className="grid grid-cols-10 gap-1">
-          <label htmlFor="search" className="col text-right pr-1">
-            <p>Find</p>
-          </label>
-          <input type="text" name="search" id="search" className="col-span-9" />
+        <div id="subjectSearch" className="flex">
+          <Searchbar labelClasses="text-right pr-5" inputClasses="form-field" />
         </div>
       </div>
-      <div className="col-span-1 space-y-3">
-        <div id="subjectId" className="grid grid-cols-2 gap-1">
-          <div className="col-span-1 grid grid-row-2 gap-1">
-            <label htmlFor="subjId" className="row">
-              Subject ID
-            </label>
-            <input type="text" name="subjId" id="subjId" className="row" />
+      <div className="md:col-span-1 flex">
+        <div id="spacer" className="pr-12 md:flex-grow-0 md:pr-0"></div>
+        <div className="flex-1 space-y-3">
+          <div id="subjectId" className="grid grid-cols-2 gap-1">
+            <div className="flex gap-1 md:block md:space-y-1">
+              <label htmlFor="subjId" className="flex-1 text-right pr-3">
+                Subject ID
+              </label>
+              <input
+                type="text"
+                name="subjId"
+                id="subjId"
+                className="flex-1 form-field"
+              />
+            </div>
+            <div className="flex gap-1 md:block md:space-y-1">
+              <label htmlFor="adrcNum" className="flex-1 text-right pr-3">
+                ADRC #
+              </label>
+              <input
+                type="text"
+                name="adrcNum"
+                id="adrcNum"
+                className="flex-1 form-field"
+              />
+            </div>
           </div>
-          <div className="col-span-1 grid grid-row-2 gap-1">
-            <label htmlFor="adrcNum" className="row">
-              ADRC #
-            </label>
-            <input type="text" name="adrcNum" id="adrcNum" className="row" />
+          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
+            <button
+              title="firstId"
+              name="firstId"
+              type="button"
+              className="col btn btn-gray"
+            >
+              <ChevronDoubleLeftIcon className="h-6 w-6" />
+            </button>
+            <button
+              title="prevId"
+              name="prevId"
+              type="button"
+              className="col btn btn-gray"
+            >
+              <ChevronLeftIcon className="h-6 w-6" />
+            </button>
+            <button
+              title="nextId"
+              name="nextId"
+              type="button"
+              className="col btn btn-gray"
+            >
+              <ChevronRightIcon className="h-6 w-6" />
+            </button>
+            <button
+              title="lastId"
+              name="lastId"
+              type="button"
+              className="col btn btn-gray"
+            >
+              <ChevronDoubleRightIcon className="h-6 w-6" />
+            </button>
           </div>
-        </div>
-        <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-          <button name="first" type="button" className="col">
-            <ChevronDoubleLeftIcon className="h-6 w-6" />
-          </button>
-          <button name="prev" type="button" className="col">
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button name="next" type="button" className="col">
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-          <button name="last" type="button" className="col">
-            <ChevronDoubleRightIcon className="h-6 w-6" />
-          </button>
         </div>
       </div>
     </div>

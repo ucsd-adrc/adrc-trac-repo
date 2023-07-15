@@ -16,6 +16,10 @@ module.exports = {
         pearl: "#ddd9c3",
         charcoal: "#30576b",
       },
+      flexGrow: {
+        2: "2",
+        3: "3",
+      },
     },
   },
   plugins: [],
