@@ -59,7 +59,11 @@ function Dashboard() {
         <div className="flex-1 space-y-3">
           <div id="subjectId" className="grid grid-cols-2 gap-1">
             <div className="flex gap-1 md:block md:space-y-1">
-              <label htmlFor="subjId" className="flex-1 text-right pr-3">
+              <label
+                htmlFor="subjId"
+                className="flex-1 text-right truncate pr-3"
+                dir="rtl"
+              >
                 Subject ID
               </label>
               <input
@@ -70,8 +74,12 @@ function Dashboard() {
               />
             </div>
             <div className="flex gap-1 md:block md:space-y-1">
-              <label htmlFor="adrcNum" className="flex-1 text-right pr-3">
-                ADRC #
+              <label
+                htmlFor="adrcNum"
+                className="flex-1 text-right truncate pr-3"
+                dir="rtl"
+              >
+                # ADRC
               </label>
               <input
                 type="text"
