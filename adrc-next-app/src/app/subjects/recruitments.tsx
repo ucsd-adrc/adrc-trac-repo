@@ -6,29 +6,25 @@ export function Recruitments() {
     <div className="m-2 p-5 border border-black bg-gray-300">
       <section id="recruitInfo" className="space-y-5">
         <div id="excludeInfo" className="flex items-center gap-5">
-          <label
-            htmlFor="excludeCheck"
-            className="bg-red-300 text-red-700 font-bold"
-          >
-            Exclude from ALL Studies
-          </label>
-          <input type="checkbox" name="excludeCheck" id="excludeCheck" />
-          <label htmlFor="excludeDate">Date Excluded</label>
-          <input
-            type="date"
-            name="excludeDate"
-            id="excludeDate"
-            className="pl-2"
+          <FormField
+            inputType="checkbox"
+            labelName="excludeCheck"
+            labelPrompt="Exclude from ALL Studies"
+            labelStyles="bg-red-300 text-red-700 font-bold"
           />
-          <div className="flex-1 grid">
-            <label htmlFor="excludeComments">
-              Comments Regarding Exclusion From All Studies
-            </label>
-            <textarea name="excludeComments" id="excludeComments" rows={2} />
-          </div>
+          <FormField
+            inputType="date"
+            labelName="excludeDate"
+            labelPrompt="Date Excluded"
+          />
+          <FormField
+            inputType="textarea"
+            labelName="excludeComments"
+            labelPrompt="Comments regardign exclusion from ALL Studies"
+            className="flex-1 grid"
+          />
         </div>
         <hr />
-        <div></div>
         <div id="initInfo" className="flex gap-5">
           <div className="flex-1 space-y-3">
             <Dropdown
@@ -52,6 +48,26 @@ export function Recruitments() {
             />
             <Dropdown labelName="initName" labelPrompt="Physician Name" />
             <p>(or Recruiter's name, if not a physician referral)</p>
+          </div>
+        </div>
+        <div id="reportInfo" className="flex gap-5">
+          <div id="commentsInfo" className="flex-1">
+            <FormField
+              inputType="textarea"
+              labelName="sourceComments"
+              labelPrompt="Comments about Referral source or Research inquiry"
+              className="grid"
+            />
+            <FormField
+              inputType="textarea"
+              labelName="sourceComments"
+              labelPrompt="Comments regarding Contact Availability"
+              className="grid"
+            />
+          </div>
+          <div id="previewInfo" className="grid items-center align-bottom">
+            <button className="btn btn-padding">Preview Report</button>
+            <button className="btn btn-padding">Fax Sheet</button>
           </div>
         </div>
       </section>
