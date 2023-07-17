@@ -38,18 +38,24 @@
   }
 }
 
-.form-field {
-  @apply bg-white text-black pl-2 w-full
-}
+@layer components {
+  .form-field {
+    @apply bg-white text-black pl-2 w-full
+  }
 
-.btn {
-  @apply flex justify-center border border-black rounded-lg
-}
+  .btn {
+    @apply flex justify-center border border-black rounded-lg
+  }
 
-.btn-gray {
-  @apply bg-gray-100 text-blue-800
-}
+  .btn-gray {
+    @apply bg-gray-100 text-blue-800
+  }
 
-.btn-padding {
-  @apply bg-gray-100 py-2 px-5
+  .btn-padding {
+    @apply bg-gray-100 py-2 px-5
+  }
+
+  .btn:hover, .btn:focus, .btn:active {
+    @apply bg-light-cyan
+  }
 }
