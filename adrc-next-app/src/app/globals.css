@@ -39,14 +39,14 @@
   hr {
     @apply border-black
   }
-  textarea {
+  textarea, input {
     @apply pl-2
   }
 }
 
 @layer components {
-  .form-field {
-    @apply bg-white text-black pl-2 w-full
+  .dashboard-field {
+    @apply bg-white text-black w-full
   }
 
   .btn {

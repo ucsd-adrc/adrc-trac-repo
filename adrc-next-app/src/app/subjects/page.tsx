@@ -35,23 +35,46 @@ function Dashboard() {
           </div>
           <div id="fnameCol" className="flex-grow-3 space-y-1">
             <label htmlFor="fname">First</label>
-            <input type="text" name="fname" id="fname" className="form-field" />
+            <input
+              type="text"
+              name="fname"
+              id="fname"
+              className="dashboard-field"
+            />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
             <label htmlFor="mname">Middle</label>
-            <input type="text" name="mname" id="mname" className="form-field" />
+            <input
+              type="text"
+              name="mname"
+              id="mname"
+              className="dashboard-field"
+            />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
             <label htmlFor="lname">Last</label>
-            <input type="text" name="lname" id="lname" className="form-field" />
+            <input
+              type="text"
+              name="lname"
+              id="lname"
+              className="dashboard-field"
+            />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
             <label htmlFor="inits">Initials</label>
-            <input type="text" name="inits" id="inits" className="form-field" />
+            <input
+              type="text"
+              name="inits"
+              id="inits"
+              className="dashboard-field"
+            />
           </div>
         </div>
         <div id="subjectSearch" className="flex">
-          <Searchbar labelClasses="text-right pr-5" inputClasses="form-field" />
+          <Searchbar
+            labelClasses="text-right pr-5"
+            inputClasses="dashboard-field"
+          />
         </div>
       </div>
       <div className="md:col-span-1 flex">
@@ -70,7 +93,7 @@ function Dashboard() {
                 type="text"
                 name="subjId"
                 id="subjId"
-                className="flex-1 form-field"
+                className="flex-1 dashboard-field"
               />
             </div>
             <div className="flex gap-1 md:block md:space-y-1">
@@ -85,7 +108,7 @@ function Dashboard() {
                 type="text"
                 name="adrcNum"
                 id="adrcNum"
-                className="flex-1 form-field"
+                className="flex-1 dashboard-field"
               />
             </div>
           </div>
