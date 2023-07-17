@@ -20,7 +20,7 @@ export function Recruitments() {
           <FormField
             inputType="textarea"
             labelName="excludeComments"
-            labelPrompt="Comments regardign exclusion from ALL Studies"
+            labelPrompt="Comments regarding Exclusion from ALL Studies"
             className="flex-1 grid"
           />
         </div>
@@ -29,15 +29,15 @@ export function Recruitments() {
           <div className="flex-1 space-y-3">
             <Dropdown
               labelName={"initSource"}
-              labelPrompt={"How did caller hear about ADRC?"}
+              labelPrompt={"How did Caller hear about ADRC?"}
             />
             <Dropdown
               labelName="initPeer"
-              labelPrompt="Did caller hear about this from a non-professional (family, friend, coworker)?"
+              labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
             />
             <Dropdown
               labelName="initResearch"
-              labelPrompt="INITIATION of caller's research inquiry/involvement was facilitated by?"
+              labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
             />
           </div>
           <div className="space-y-3">
@@ -47,7 +47,7 @@ export function Recruitments() {
               labelPrompt="Date Initial Contact"
             />
             <Dropdown labelName="initName" labelPrompt="Physician Name" />
-            <p>(or Recruiter's name, if not a physician referral)</p>
+            <p>(or Recruiter's Name, if not a Physician Referral)</p>
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
@@ -55,7 +55,7 @@ export function Recruitments() {
             <FormField
               inputType="textarea"
               labelName="sourceComments"
-              labelPrompt="Comments about Referral source or Research inquiry"
+              labelPrompt="Comments about Referral Source or Research Inquiry"
               className="grid"
             />
             <FormField
@@ -65,9 +65,9 @@ export function Recruitments() {
               className="grid"
             />
           </div>
-          <div id="previewInfo" className="grid items-center align-bottom">
-            <button className="btn btn-padding">Preview Report</button>
-            <button className="btn btn-padding">Fax Sheet</button>
+          <div id="previewInfo" className="grid items-center">
+            <button className="btn btn-padding self-end">Preview Report</button>
+            <button className="btn btn-padding self-end">Fax Sheet</button>
           </div>
         </div>
       </section>
