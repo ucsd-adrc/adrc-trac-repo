@@ -36,6 +36,12 @@
   h3 {
     @apply text-lg font-semibold
   }
+  hr {
+    @apply border-black
+  }
+  textarea {
+    @apply pl-2
+  }
 }
 
 @layer components {
