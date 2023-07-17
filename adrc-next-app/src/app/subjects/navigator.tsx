@@ -2,6 +2,7 @@
 import React, { SetStateAction, useState } from "react";
 import { SUBJECT_TABS, ALLOWED_SUBJECT_TABS } from "@/app/constants";
 import { Contacts } from "@/app/subjects/contacts";
+import { Recruitments } from "./recruitments";
 
 interface NavbarEventTarget extends EventTarget {
   innerText: ALLOWED_SUBJECT_TABS;
@@ -62,7 +63,7 @@ export function Navigator({
     "📖 SCORES-BBL": undefined,
     "📖 LAB": undefined,
     "Protocols Assigned": undefined,
-    Recruitment: undefined,
+    Recruitment: <Recruitments />,
     MAP: undefined,
   };
 

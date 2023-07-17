@@ -114,7 +114,7 @@ export default function Subjects() {
     <main>
       <Titlebar>Subjects</Titlebar>
       <Dashboard />
-      <Navigator defaultTab={"Contacts"} />
+      <Navigator defaultTab={"Recruitment"} />
     </main>
   );
 }
