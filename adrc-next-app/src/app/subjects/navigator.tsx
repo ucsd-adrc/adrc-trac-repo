@@ -12,10 +12,10 @@ interface NavbarMouseEvent extends React.MouseEvent<HTMLButtonElement> {
 
 function NavbarMini({
   currTab,
-  setCurrTab,
+  setTab,
 }: {
   currTab: ALLOWED_SUBJECT_TABS;
-  setCurrTab: React.Dispatch<SetStateAction<ALLOWED_SUBJECT_TABS>>;
+  setTab: React.Dispatch<SetStateAction<ALLOWED_SUBJECT_TABS>>;
 }) {
   const classes = "p-1 border border-black border-l-0";
 
@@ -32,7 +32,7 @@ function NavbarMini({
             <button
               className="bg-transparent"
               onClick={(event: NavbarMouseEvent) => {
-                setCurrTab(event.target.innerText);
+                setTab(event.target.innerText);
               }}
             >
               {tab}
@@ -50,7 +50,7 @@ export function Navigator({
 }: {
   defaultTab: ALLOWED_SUBJECT_TABS;
 }) {
-  const [currTab, setCurrTab] = useState<ALLOWED_SUBJECT_TABS>(defaultTab);
+  const [currTab, setTab] = useState<ALLOWED_SUBJECT_TABS>(defaultTab);
   const tabs: { [key in ALLOWED_SUBJECT_TABS]: React.ReactNode } = {
     Contacts: <Contacts />,
     Demographics: undefined,
@@ -68,7 +68,7 @@ export function Navigator({
 
   return (
     <section>
-      <NavbarMini currTab={currTab} setCurrTab={setCurrTab} />
+      <NavbarMini currTab={currTab} setTab={setTab} />
       {tabs[currTab]}
     </section>
   );
