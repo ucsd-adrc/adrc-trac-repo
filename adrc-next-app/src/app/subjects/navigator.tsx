@@ -1,6 +1,6 @@
 "use client";
+import React, { SetStateAction, useState } from "react";
 import { SUBJECT_TABS, ALLOWED_SUBJECT_TABS } from "@/app/constants";
-import { useState } from "react";
 
 interface NavbarEventTarget extends EventTarget {
   innerText: ALLOWED_SUBJECT_TABS;
@@ -9,12 +9,13 @@ interface NavbarMouseEvent extends React.MouseEvent<HTMLButtonElement> {
   target: NavbarEventTarget;
 }
 
-export function NavbarMini({
-  defaultTab,
+function NavbarMini({
+  currTab,
+  setCurrTab,
 }: {
-  defaultTab: ALLOWED_SUBJECT_TABS;
+  currTab: ALLOWED_SUBJECT_TABS;
+  setCurrTab: React.Dispatch<SetStateAction<ALLOWED_SUBJECT_TABS>>;
 }) {
-  const [currTab, setCurrTab] = useState<ALLOWED_SUBJECT_TABS>(defaultTab);
   const classes = "p-1 border border-black border-l-0";
 
   return (
@@ -40,5 +41,34 @@ export function NavbarMini({
       })}
       <li className=" flex-grow bg-charcoal"></li>
     </ul>
+  );
+}
+
+export function Navigator({
+  defaultTab,
+}: {
+  defaultTab: ALLOWED_SUBJECT_TABS;
+}) {
+  const [currTab, setCurrTab] = useState<ALLOWED_SUBJECT_TABS>(defaultTab);
+  const tabs: { [key in ALLOWED_SUBJECT_TABS]: React.ReactNode } = {
+    Contacts: undefined,
+    Demographics: undefined,
+    "Congitive Hx": undefined,
+    "Medical Hx": undefined,
+    "📖 CONSENTS": undefined,
+    "📖 STATUS": undefined,
+    "📖 VISITS": undefined,
+    "📖 SCORES-BBL": undefined,
+    "📖 LAB": undefined,
+    "Protocols Assigned": undefined,
+    Recruitment: undefined,
+    MAP: undefined,
+  };
+
+  return (
+    <section>
+      <NavbarMini currTab={currTab} setCurrTab={setCurrTab} />
+      {tabs[currTab]}
+    </section>
   );
 }

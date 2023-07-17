@@ -6,7 +6,7 @@ import {
 } from "@heroicons/react/24/solid";
 
 import Titlebar from "@/app/titlebar";
-import { NavbarMini } from "@/app/subjects/navbar";
+import { Navigator } from "@/app/subjects/navigator";
 
 function Searchbar({
   labelClasses,
@@ -134,7 +134,7 @@ export default function Subjects() {
     <main>
       <Titlebar>Subjects</Titlebar>
       <Dashboard />
-      <NavbarMini defaultTab={"Contacts"} />
+      <Navigator defaultTab={"Contacts"} />
     </main>
   );
 }
