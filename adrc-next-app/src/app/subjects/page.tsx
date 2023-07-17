@@ -90,36 +90,16 @@ function Dashboard() {
             </div>
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button
-              title="firstId"
-              name="firstId"
-              type="button"
-              className="col btn btn-gray"
-            >
+            <button title="first" type="button" className="col btn btn-gray">
               <ChevronDoubleLeftIcon className="h-6 w-6" />
             </button>
-            <button
-              title="prevId"
-              name="prevId"
-              type="button"
-              className="col btn btn-gray"
-            >
+            <button title="prev" type="button" className="col btn btn-gray">
               <ChevronLeftIcon className="h-6 w-6" />
             </button>
-            <button
-              title="nextId"
-              name="nextId"
-              type="button"
-              className="col btn btn-gray"
-            >
+            <button title="next" type="button" className="col btn btn-gray">
               <ChevronRightIcon className="h-6 w-6" />
             </button>
-            <button
-              title="lastId"
-              name="lastId"
-              type="button"
-              className="col btn btn-gray"
-            >
+            <button title="last" type="button" className="col btn btn-gray">
               <ChevronDoubleRightIcon className="h-6 w-6" />
             </button>
           </div>

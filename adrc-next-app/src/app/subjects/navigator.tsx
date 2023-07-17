@@ -1,6 +1,7 @@
 "use client";
 import React, { SetStateAction, useState } from "react";
 import { SUBJECT_TABS, ALLOWED_SUBJECT_TABS } from "@/app/constants";
+import { Contacts } from "@/app/subjects/contacts";
 
 interface NavbarEventTarget extends EventTarget {
   innerText: ALLOWED_SUBJECT_TABS;
@@ -51,7 +52,7 @@ export function Navigator({
 }) {
   const [currTab, setCurrTab] = useState<ALLOWED_SUBJECT_TABS>(defaultTab);
   const tabs: { [key in ALLOWED_SUBJECT_TABS]: React.ReactNode } = {
-    Contacts: undefined,
+    Contacts: <Contacts />,
     Demographics: undefined,
     "Congitive Hx": undefined,
     "Medical Hx": undefined,
