@@ -1,7 +1,41 @@
 import Dropdown from "@/app/subjects/dropdown";
 import FormField from "./formfield";
 
+function Table({ headers }: { headers: string[] }) {
+  return (
+    <div className="bg-white">
+      <div className="flex">
+        <table className="text-left table-fixed w-full">
+          <thead>
+            <tr>
+              {headers.map((header) => {
+                return (
+                  <th key={header} scope="col" className="px-2 border-l-2 w-1/">
+                    {header}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export function Recruitments() {
+  const physicianTableHeaders: string[] = [
+    "Physician Name",
+    "Organization",
+    "Department",
+    "Telephone",
+    "Fax",
+    "Sent",
+    "Request Date",
+    "Response Date",
+    "Note",
+  ];
+
   return (
     <div className="m-2 p-5 border border-black bg-gray-300">
       <section id="recruitInfo" className="space-y-5">
@@ -71,8 +105,8 @@ export function Recruitments() {
           </div>
         </div>
       </section>
-      <section id="medicalRecords">
-        <div className="bg-charcoal text-white font-semibold text-center my-3">
+      <section id="medicalRecords" className="space-y-5">
+        <div className="bg-charcoal text-white font-semibold text-center">
           Medical Records
         </div>
         <div className="block lg:flex space-y-5 lg:space-y-0 gap-3">
@@ -113,6 +147,7 @@ export function Recruitments() {
             />
           </div>
         </div>
+        <Table headers={physicianTableHeaders} />
       </section>
       <section id="trackingInfo" className="my-10 space-y-5">
         <div className="bg-charcoal text-white font-semibold text-center">
