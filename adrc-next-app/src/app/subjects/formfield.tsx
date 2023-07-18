@@ -7,6 +7,7 @@ export default function FormField({
   className,
   labelStyles,
   inputStyles,
+  rows = 2,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -14,6 +15,7 @@ export default function FormField({
   className?: HTMLProps<HTMLElement>["className"];
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
+  rows?: number;
 }): React.JSX.Element {
   return (
     <div className={className ? className : "flex gap-3"}>
@@ -21,7 +23,7 @@ export default function FormField({
         {labelPrompt}
       </label>
       {inputType == "textarea" ? (
-        <textarea name={labelName} id={labelName} rows={2} />
+        <textarea name={labelName} id={labelName} rows={rows} />
       ) : (
         <input
           type={inputType}

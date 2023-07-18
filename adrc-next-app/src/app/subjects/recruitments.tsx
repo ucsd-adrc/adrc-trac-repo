@@ -261,6 +261,16 @@ export function Recruitments() {
             </div>
           </div>
         </div>
+        <div className="flex gap-5">
+          <FormField
+            inputType="textarea"
+            labelName="recnotes"
+            labelPrompt="Recruitment/Enrollment Process Notes"
+            className="flex-1 grid gap-3"
+            rows={8}
+          />
+          <button className="btn btn-padding self-end">Contact</button>
+        </div>
       </section>
     </div>
   );
