@@ -71,7 +71,49 @@ export function Recruitments() {
           </div>
         </div>
       </section>
-      <section id="medicalRecords"></section>
+      <section id="medicalRecords">
+        <div className="bg-charcoal text-white font-semibold text-center my-3">
+          Medical Records
+        </div>
+        <div className="block lg:flex space-y-5 lg:space-y-0 gap-3">
+          <div className="flex-[2_2_40%] flex gap-3">
+            <div className="shrink-0 self-end">Authorization / Packet</div>
+            <FormField
+              inputType="date"
+              labelName="subDate1"
+              labelPrompt="Submit 1"
+              className="flex-1 grid items-end"
+            />
+            <FormField
+              inputType="date"
+              labelName="subDate2"
+              labelPrompt="Submit 2"
+              className="flex-1 grid items-end"
+            />
+            <FormField
+              inputType="date"
+              labelName="recDate"
+              labelPrompt="Received"
+              className="flex-1 grid items-end"
+            />
+          </div>
+          <div className="flex-[2_3_60%] flex gap-3">
+            <FormField
+              inputType="date"
+              labelName="permDate"
+              labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
+              className="flex-1 grid items-end"
+            />
+            <FormField
+              inputType="date"
+              labelName="sendDate"
+              labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
+              className="flex-1 grid"
+              inputStyles="self-end"
+            />
+          </div>
+        </div>
+      </section>
       <section id="trackingInfo"></section>
     </div>
   );
