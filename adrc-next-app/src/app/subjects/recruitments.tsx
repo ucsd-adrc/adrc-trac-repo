@@ -114,7 +114,68 @@ export function Recruitments() {
           </div>
         </div>
       </section>
-      <section id="trackingInfo"></section>
+      <section id="trackingInfo" className="my-10 space-y-5">
+        <div className="bg-charcoal text-white font-semibold text-center">
+          Recruitment Tracking
+        </div>
+        <div className="block lg:flex">
+          <div className="grid grid-cols-3 gap-5">
+            <div id="trackingIDs" className="grid gap-3">
+              <FormField
+                inputType="number"
+                labelName="adrc"
+                labelPrompt="ADRC"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="w-2/3"
+              />
+              <FormField
+                inputType="number"
+                labelName="pid"
+                labelPrompt="Protocol ID"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="w-2/3"
+              />
+              <FormField
+                inputType="date"
+                labelName="sdate"
+                labelPrompt="Status Date"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="w-2/3"
+              />
+            </div>
+            <div id="trackingSelections" className="col-span-2 grid gap-3">
+              <Dropdown
+                labelName="referral"
+                labelPrompt="Referral Source"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-3/4"
+              />
+              <Dropdown
+                labelName="protocol"
+                labelPrompt="Protocol"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-3/4"
+              />
+              <Dropdown
+                labelName="sreason"
+                labelPrompt="Status Reason"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-3/4"
+              />
+            </div>
+          </div>
+          <div className="flex">
+            <div id="trackingStatus"></div>
+            <div id="trackingComments"></div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
