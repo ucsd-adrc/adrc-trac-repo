@@ -5,6 +5,8 @@ import {
   ChevronDoubleRightIcon,
 } from "@heroicons/react/24/solid";
 
+import Link from "next/link";
+
 import Titlebar from "@/app/titlebar";
 import { Navigator } from "@/app/subjects/navigator";
 
@@ -27,7 +29,7 @@ function Searchbar({
 
 function Dashboard() {
   return (
-    <div className="p-2 grid md:grid-cols-4 gap-4 bg-charcoal text-white">
+    <div className="p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
       <div className="md:col-span-3 space-y-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
@@ -77,7 +79,7 @@ function Dashboard() {
           />
         </div>
       </div>
-      <div className="md:col-span-1 flex">
+      <div className="md:col-span-2 flex">
         <div id="spacer" className="pr-12 md:flex-grow-0 md:pr-0"></div>
         <div className="flex-1 space-y-3">
           <div id="subjectId" className="grid grid-cols-2 gap-1">
@@ -126,6 +128,16 @@ function Dashboard() {
               <ChevronDoubleRightIcon className="h-6 w-6" />
             </button>
           </div>
+        </div>
+        <div className="ml-3 space-y-3">
+          <button className="btn btn-padding text-black w-full">
+            <Link href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7">
+              Add Subject
+            </Link>
+          </button>
+          <button className="btn btn-padding text-black w-full">
+            Contacts
+          </button>
         </div>
       </div>
     </div>
