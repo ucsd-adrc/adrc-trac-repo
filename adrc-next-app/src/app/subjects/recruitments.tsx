@@ -37,8 +37,11 @@ export function Recruitments() {
   ];
 
   return (
-    <div className="m-2 p-5 border border-black bg-gray-300">
-      <section id="recruitInfo" className="space-y-5">
+    <div className="space-y-10 my-10">
+      <section
+        id="recruitInfo"
+        className="space-y-5 m-2 p-5 border border-black bg-gray-300"
+      >
         <div id="excludeInfo" className="flex items-center gap-5">
           <FormField
             inputType="checkbox"
@@ -105,8 +108,11 @@ export function Recruitments() {
           </div>
         </div>
       </section>
-      <section id="medicalRecords" className="space-y-5">
-        <div className="bg-charcoal text-white font-semibold text-center">
+      <section
+        id="medicalRecords"
+        className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
+      >
+        <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Medical Records
         </div>
         <div className="block lg:flex space-y-5 lg:space-y-0 gap-3">
@@ -149,8 +155,11 @@ export function Recruitments() {
         </div>
         <Table headers={physicianTableHeaders} />
       </section>
-      <section id="trackingInfo" className="my-10 space-y-5">
-        <div className="bg-charcoal text-white font-semibold text-center">
+      <section
+        id="trackingInfo"
+        className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
+      >
+        <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Recruitment Tracking
         </div>
         <div className="block min-[2048px]:flex gap-5 space-y-5 min-[2048px]:space-y-0">
