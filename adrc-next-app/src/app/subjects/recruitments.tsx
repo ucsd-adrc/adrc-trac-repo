@@ -103,6 +103,7 @@ export function Recruitments() {
             />
           </div>
           <div id="previewInfo" className="grid">
+            <button className="btn btn-padding self-end">Contacts</button>
             <button className="btn btn-padding self-end">Preview Report</button>
             <button className="btn btn-padding self-end">Fax Sheet</button>
           </div>
