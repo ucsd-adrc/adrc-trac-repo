@@ -1,4 +1,4 @@
-import React, { HTMLInputTypeAttribute } from "react";
+import React, { HTMLInputTypeAttribute, HTMLProps } from "react";
 
 export default function FormField({
   labelName,
@@ -6,12 +6,14 @@ export default function FormField({
   inputType,
   className,
   labelStyles,
+  inputStyles,
 }: {
   labelName: string;
   labelPrompt: string;
   inputType: HTMLInputTypeAttribute | "textarea";
-  className?: string;
-  labelStyles?: string;
+  className?: HTMLProps<HTMLElement>["className"];
+  labelStyles?: HTMLProps<HTMLElement>["className"];
+  inputStyles?: HTMLProps<HTMLElement>["className"];
 }): React.JSX.Element {
   return (
     <div className={className ? className : "flex gap-3"}>
@@ -25,7 +27,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           id={labelName}
-          className="h-6"
+          className={"h-6 " + inputStyles}
         />
       )}
     </div>
