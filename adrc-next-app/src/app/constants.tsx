@@ -7,10 +7,9 @@ export const SUBJECT_TABS = [
   "📖 STATUS",
   "📖 VISITS",
   "📖 SCORES-BBL",
-  "📖 LAB",
+  "📖 LAB/TESTING",
   "Protocols Assigned",
   "Recruitment",
-  "MAP",
 ] as const;
 
 export type ALLOWED_SUBJECT_TABS = (typeof SUBJECT_TABS)[number];

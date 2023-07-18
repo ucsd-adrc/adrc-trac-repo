@@ -2,7 +2,7 @@
 import React, { SetStateAction, useState } from "react";
 import { SUBJECT_TABS, ALLOWED_SUBJECT_TABS } from "@/app/constants";
 import { Contacts } from "@/app/subjects/contacts";
-import { Recruitments } from "./recruitments";
+import { Recruitments } from "@/app/subjects/recruitments";
 
 interface NavbarEventTarget extends EventTarget {
   innerText: ALLOWED_SUBJECT_TABS;
@@ -18,10 +18,10 @@ function NavbarMini({
   currTab: ALLOWED_SUBJECT_TABS;
   setTab: React.Dispatch<SetStateAction<ALLOWED_SUBJECT_TABS>>;
 }) {
-  const classes = "p-1 border border-black border-l-0";
+  const classes = "p-1 px-2 border border-black border-l-0";
 
   return (
-    <ul className="flex">
+    <ul className="flex flex-wrap bg-charcoal">
       {SUBJECT_TABS.map((tab: ALLOWED_SUBJECT_TABS) => {
         return (
           <li
@@ -41,7 +41,6 @@ function NavbarMini({
           </li>
         );
       })}
-      <li className=" flex-grow bg-charcoal"></li>
     </ul>
   );
 }
@@ -61,10 +60,9 @@ export function Navigator({
     "📖 STATUS": undefined,
     "📖 VISITS": undefined,
     "📖 SCORES-BBL": undefined,
-    "📖 LAB": undefined,
+    "📖 LAB/TESTING": undefined,
     "Protocols Assigned": undefined,
     Recruitment: <Recruitments />,
-    MAP: undefined,
   };
 
   return (
