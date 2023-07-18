@@ -21,7 +21,7 @@ export function Recruitments() {
             inputType="textarea"
             labelName="excludeComments"
             labelPrompt="Comments regarding Exclusion from ALL Studies"
-            className="flex-1 grid"
+            className="flex-1 grid gap-1"
           />
         </div>
         <hr />
@@ -51,21 +51,21 @@ export function Recruitments() {
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
-          <div id="commentsInfo" className="flex-1">
+          <div id="commentsInfo" className="flex-1 space-y-3">
             <FormField
               inputType="textarea"
               labelName="sourceComments"
               labelPrompt="Comments about Referral Source or Research Inquiry"
-              className="grid"
+              className="grid gap-1"
             />
             <FormField
               inputType="textarea"
               labelName="sourceComments"
               labelPrompt="Comments regarding Contact Availability"
-              className="grid"
+              className="grid gap-1"
             />
           </div>
-          <div id="previewInfo" className="grid items-center">
+          <div id="previewInfo" className="grid">
             <button className="btn btn-padding self-end">Preview Report</button>
             <button className="btn btn-padding self-end">Fax Sheet</button>
           </div>
