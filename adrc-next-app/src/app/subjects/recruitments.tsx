@@ -153,8 +153,8 @@ export function Recruitments() {
         <div className="bg-charcoal text-white font-semibold text-center">
           Recruitment Tracking
         </div>
-        <div className="block lg:flex">
-          <div className="grid grid-cols-3 gap-5">
+        <div className="block min-[2048px]:flex gap-5 space-y-5 min-[2048px]:space-y-0">
+          <div className="flex-1 space-y-5 lg:space-y-0 lg:grid grid-cols-2 min-[2048px]:grid-cols-4 gap-5">
             <div id="trackingIDs" className="grid gap-3">
               <FormField
                 inputType="number"
@@ -162,7 +162,7 @@ export function Recruitments() {
                 labelPrompt="ADRC"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="w-2/3"
+                inputStyles="h-6 w-1/2 shrink"
               />
               <FormField
                 inputType="number"
@@ -170,7 +170,7 @@ export function Recruitments() {
                 labelPrompt="Protocol ID"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="w-2/3"
+                inputStyles="h-6 w-1/2 shrink"
               />
               <FormField
                 inputType="date"
@@ -178,36 +178,87 @@ export function Recruitments() {
                 labelPrompt="Status Date"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="w-2/3"
+                inputStyles="h-6 w-1/2 shrink"
               />
             </div>
-            <div id="trackingSelections" className="col-span-2 grid gap-3">
+            <div
+              id="trackingSelections"
+              className="min-[2048px]:col-span-3 grid gap-3"
+            >
               <Dropdown
                 labelName="referral"
                 labelPrompt="Referral Source"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4"
+                inputStyles="h-6 w-3/4 shrink"
               />
               <Dropdown
                 labelName="protocol"
                 labelPrompt="Protocol"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4"
+                inputStyles="h-6 w-3/4 shrink"
               />
               <Dropdown
                 labelName="sreason"
                 labelPrompt="Status Reason"
                 className="flex justify-between gap-3"
                 labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4"
+                inputStyles="h-6 w-3/4 shrink"
               />
             </div>
           </div>
-          <div className="flex">
-            <div id="trackingStatus"></div>
-            <div id="trackingComments"></div>
+          <div className="space-y-5 lg:space-y-0 lg:grid grid-cols-2 min-[2048px]:grid-cols-5 gap-5">
+            <div
+              id="trackingStatus"
+              className="min-[2048px]:col-span-2 grid gap-3"
+            >
+              <FormField
+                inputType="text"
+                labelName="cisource"
+                labelPrompt="Clinical Impression Source"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-2/5 shrink"
+              />
+              <FormField
+                inputType="text"
+                labelName="psid"
+                labelPrompt="Protocol's Subject ID"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-2/5 shrink"
+              />
+              <Dropdown
+                labelName="status"
+                labelPrompt="Status"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-2/5 shrink"
+              />
+            </div>
+            <div
+              id="trackingComments"
+              className="min-[2048px]:col-span-3 grid gap-3"
+            >
+              <FormField
+                inputType="text"
+                labelName="ci"
+                labelPrompt="Clinical Impression"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-3/4 shrink"
+              />
+              <div className="h-6"></div>
+              <FormField
+                inputType="text"
+                labelName="ssource"
+                labelPrompt="Study Source"
+                className="flex justify-between gap-3"
+                labelStyles="shrink-0"
+                inputStyles="h-6 w-3/4 shrink"
+              />
+            </div>
           </div>
         </div>
       </section>
