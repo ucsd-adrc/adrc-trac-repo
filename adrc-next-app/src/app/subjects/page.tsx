@@ -131,7 +131,10 @@ function Dashboard() {
         </div>
         <div className="ml-3 space-y-3">
           <button className="btn btn-padding text-black w-full">
-            <Link href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7">
+            <Link
+              target="_blank"
+              href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+            >
               Add Subject
             </Link>
           </button>
