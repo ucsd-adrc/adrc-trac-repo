@@ -49,7 +49,7 @@ export default function Protocols() {
   };
 
   return (
-    <main className="bg-pearl">
+    <main>
       <Titlebar currPage="Protocols" />
       <div className="m-5 space-y-5">
         <section id="protocolHeader" className="space-y-5">
