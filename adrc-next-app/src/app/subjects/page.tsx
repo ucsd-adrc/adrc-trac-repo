@@ -150,7 +150,7 @@ function Dashboard() {
 export default function Subjects() {
   return (
     <main>
-      <Titlebar>Subjects</Titlebar>
+      <Titlebar currPage="Subjects" />
       <Dashboard />
       <Navigator defaultTab={"Recruitment"} />
     </main>

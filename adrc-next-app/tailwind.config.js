@@ -15,6 +15,7 @@ module.exports = {
       colors: {
         pearl: "#ddd9c3",
         charcoal: "#30576b",
+        gunmetal: "#1f3845",
         "light-cyan": "#d1eaf0",
       },
       flexGrow: {

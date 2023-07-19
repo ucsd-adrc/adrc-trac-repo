@@ -44,9 +44,9 @@ function ContactsTable() {
 
 export default function Staff() {
   return (
-    <main className="m-5 space-y-5">
-      <Titlebar>Staff</Titlebar>
-      <div className="container space-y-5">
+    <main>
+      <Titlebar currPage="Staff" />
+      <div className="m-5 space-y-5">
         <SearchBar />
         <ContactsTable />
       </div>
