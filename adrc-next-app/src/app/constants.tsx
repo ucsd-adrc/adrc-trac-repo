@@ -14,5 +14,8 @@ export const SUBJECT_TABS = [
   "Recruitment",
 ] as const;
 
-export type ALLOWED_SUBJECT_TABS = (typeof SUBJECT_TABS)[number];
+export const PROTOCOL_TABS = ["Protocol Data", "Protocol Subjects"] as const;
+
 export type ALLOWED_MAIN_PAGES = (typeof MAIN_PAGES)[number];
+export type ALLOWED_SUBJECT_TABS = (typeof SUBJECT_TABS)[number];
+export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
