@@ -29,7 +29,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           id={labelName}
-          className={"h-6 " + inputStyles}
+          className={"h-6 " + inputStyles ? inputStyles : ""}
         />
       )}
     </div>
