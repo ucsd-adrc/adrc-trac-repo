@@ -1,8 +1,53 @@
+import { ALLOWED_PROTOCOL_TABS } from "../constants";
 import Dropdown from "../subjects/dropdown";
 import FormField from "../subjects/formfield";
 import Titlebar from "../titlebar";
+import { Navigator } from "./navigator";
+
+function ProtocolData() {
+  return (
+    <section>
+      <div id="protocolOverview" className="space-y-3">
+        <FormField
+          inputType="textarea"
+          labelName="protoDesc"
+          labelPrompt="Description"
+          inputStyles="flex-1"
+        />
+        <div className="flex gap-3">
+          <Dropdown
+            labelName="primaryPI"
+            labelPrompt="Primary PI"
+            className="flex-1 flex gap-5"
+          />
+          <Dropdown
+            labelName="secondaryPI"
+            labelPrompt="Secondary PI"
+            className="flex-1 flex gap-5"
+          />
+        </div>
+        <div className="flex"></div>
+      </div>
+      <div id="subjectInfo"></div>
+      <div id="protocolProcedures"></div>
+    </section>
+  );
+}
+
+function ProtocolSubjects() {
+  return (
+    <section>
+      <div></div>
+    </section>
+  );
+}
 
 export default function Protocols() {
+  const tabs: { [key in ALLOWED_PROTOCOL_TABS]: React.ReactNode } = {
+    "Protocol Data": <ProtocolData />,
+    "Protocol Subjects": <ProtocolSubjects />,
+  };
+
   return (
     <main className="bg-pearl">
       <Titlebar currPage="Protocols" />
@@ -67,9 +112,7 @@ export default function Protocols() {
             inputStyles="flex-1"
           />
         </section>
-        <section id="protocolOverview"></section>
-        <section id="subjectInfo"></section>
-        <section id="protocolProcedures"></section>
+        <Navigator defaultTab="Protocol Data" tabs={tabs} />
       </div>
     </main>
   );
