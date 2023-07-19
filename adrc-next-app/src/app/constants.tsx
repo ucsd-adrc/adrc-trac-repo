@@ -1,4 +1,4 @@
-export const MAIN_PAGES = ["Protocols", "Subjects", "Staff"] as const;
+export const MAIN_PAGES = ["Home", "Protocols", "Subjects", "Staff"] as const;
 
 export const SUBJECT_TABS = [
   "Contacts",

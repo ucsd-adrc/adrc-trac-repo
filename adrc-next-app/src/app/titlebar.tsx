@@ -13,7 +13,7 @@ export default function Titlebar({
       {MAIN_PAGES.map((page: ALLOWED_MAIN_PAGES) => {
         return (
           <Link
-            href={`./${page.toLowerCase()}`}
+            href={`./${page == "Home" ? "" : page.toLowerCase()}`}
             className={
               "p-2 rounded text-white text-lg hover:bg-charcoal " +
               (currPage == page ? "bg-charcoal font-bold" : "")
