@@ -62,19 +62,21 @@ export function Recruitments() {
           />
         </div>
         <hr />
-        <div id="initInfo" className="flex gap-5">
+        <div id="initInfo" className="space-y-3 xl:space-y-0 xl:flex gap-5">
           <div className="flex-1 space-y-3">
             <Dropdown
-              labelName={"initSource"}
-              labelPrompt={"How did Caller hear about ADRC?"}
+              labelName="initSource"
+              labelPrompt="How did Caller hear about ADRC?"
             />
             <Dropdown
               labelName="initPeer"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
+              inputStyles="h-6 w-32 md:w-auto md:flex-1"
             />
             <Dropdown
               labelName="initResearch"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
+              inputStyles="h-6 w-32 md:w-auto md:flex-1"
             />
           </div>
           <div className="space-y-3">
