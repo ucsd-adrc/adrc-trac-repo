@@ -23,7 +23,12 @@ export default function FormField({
         {labelPrompt}
       </label>
       {inputType == "textarea" ? (
-        <textarea name={labelName} id={labelName} rows={rows} />
+        <textarea
+          name={labelName}
+          id={labelName}
+          rows={rows}
+          className={inputStyles}
+        />
       ) : (
         <input
           type={inputType}
