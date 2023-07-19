@@ -170,7 +170,6 @@ export function Recruitments() {
                 inputType="number"
                 labelName="adrc"
                 labelPrompt="ADRC"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-1/2 shrink"
               />
@@ -178,7 +177,6 @@ export function Recruitments() {
                 inputType="number"
                 labelName="pid"
                 labelPrompt="Protocol ID"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-1/2 shrink"
               />
@@ -186,7 +184,6 @@ export function Recruitments() {
                 inputType="date"
                 labelName="sdate"
                 labelPrompt="Status Date"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-1/2 shrink"
               />
@@ -198,21 +195,18 @@ export function Recruitments() {
               <Dropdown
                 labelName="referral"
                 labelPrompt="Referral Source"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-3/4 shrink"
               />
               <Dropdown
                 labelName="protocol"
                 labelPrompt="Protocol"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-3/4 shrink"
               />
               <Dropdown
                 labelName="sreason"
                 labelPrompt="Status Reason"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-3/4 shrink"
               />
@@ -227,7 +221,6 @@ export function Recruitments() {
                 inputType="text"
                 labelName="cisource"
                 labelPrompt="Clinical Impression Source"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-2/5 shrink"
               />
@@ -235,14 +228,12 @@ export function Recruitments() {
                 inputType="text"
                 labelName="psid"
                 labelPrompt="Protocol's Subject ID"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-2/5 shrink"
               />
               <Dropdown
                 labelName="status"
                 labelPrompt="Status"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-2/5 shrink"
               />
@@ -255,7 +246,6 @@ export function Recruitments() {
                 inputType="text"
                 labelName="ci"
                 labelPrompt="Clinical Impression"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-3/4 shrink"
               />
@@ -264,7 +254,6 @@ export function Recruitments() {
                 inputType="text"
                 labelName="ssource"
                 labelPrompt="Study Source"
-                className="flex justify-between gap-3"
                 labelStyles="shrink-0"
                 inputStyles="h-6 w-3/4 shrink"
               />

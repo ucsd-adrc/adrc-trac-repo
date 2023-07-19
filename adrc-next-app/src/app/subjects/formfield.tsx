@@ -18,7 +18,7 @@ export default function FormField({
   rows?: number;
 }): React.JSX.Element {
   return (
-    <div className={className ? className : "flex gap-3"}>
+    <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>

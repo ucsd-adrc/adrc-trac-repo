@@ -14,7 +14,7 @@ export default function Dropdown({
   inputStyles?: HTMLProps<HTMLElement>["className"];
 }): React.JSX.Element {
   return (
-    <div className={className ? className : "flex gap-3"}>
+    <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
