@@ -21,7 +21,7 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
-        className={inputStyles ? inputStyles : "flex-1 h-6"}
+        className={"flex-1 h-6" + (inputStyles ? inputStyles : "")}
       />
     </div>
   );

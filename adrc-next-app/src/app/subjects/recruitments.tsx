@@ -40,8 +40,11 @@ export function Recruitments() {
     <div className="space-y-10 my-10">
       <section
         id="recruitInfo"
-        className="space-y-5 m-2 p-5 border border-black bg-gray-300"
+        className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
       >
+        <div className="bg-charcoal text-white font-semibold text-center -mx-5">
+          Referral Source
+        </div>
         <div id="excludeInfo" className="flex items-center gap-5">
           <FormField
             inputType="checkbox"
@@ -165,99 +168,85 @@ export function Recruitments() {
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Recruitment Tracking
         </div>
-        <div className="block min-[2048px]:flex gap-5 space-y-5 min-[2048px]:space-y-0">
-          <div className="flex-1 space-y-5 lg:space-y-0 lg:grid grid-cols-2 min-[2048px]:grid-cols-4 gap-5">
-            <div id="trackingIDs" className="grid gap-3">
-              <FormField
-                inputType="number"
-                labelName="adrc"
-                labelPrompt="ADRC"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-1/2 shrink"
-              />
-              <FormField
-                inputType="number"
-                labelName="pid"
-                labelPrompt="Protocol ID"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-1/2 shrink"
-              />
-              <FormField
-                inputType="date"
-                labelName="sdate"
-                labelPrompt="Status Date"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-1/2 shrink"
-              />
-            </div>
-            <div
-              id="trackingSelections"
-              className="min-[2048px]:col-span-3 grid gap-3"
-            >
-              <Dropdown
-                labelName="referral"
-                labelPrompt="Referral Source"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4 shrink"
-              />
+        <div className="block space-y-3 lg:space-y-0 lg:flex lg:gap-5">
+          <div className="flex-1 space-y-3">
+            <div id="ABCDE" className="grid gap-3">
               <Dropdown
                 labelName="protocol"
                 labelPrompt="Protocol"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4 shrink"
+                labelStyles="w-[8rem] whitespace-nowrap"
               />
+              <div id="BC" className="grid grid-cols-2 gap-3">
+                <FormField
+                  inputType="number"
+                  labelName="pid"
+                  labelPrompt="Protocol ID"
+                  labelStyles="w-[8rem] whitespace-nowrap"
+                />
+                <FormField
+                  inputType="number"
+                  labelName="adrc"
+                  labelPrompt="ADRC"
+                  labelStyles="w-[8rem] whitespace-nowrap"
+                />
+              </div>
+              <div id="DE" className="grid grid-cols-2 gap-3">
+                <Dropdown
+                  labelName="status"
+                  labelPrompt="Status"
+                  labelStyles="w-[8rem] whitespace-nowrap"
+                />
+                <FormField
+                  inputType="date"
+                  labelName="sdate"
+                  labelPrompt="Status Date"
+                  labelStyles="w-[8rem] whitespace-nowrap"
+                />
+              </div>
+            </div>
+            <div id="FG" className="grid gap-3">
               <Dropdown
                 labelName="sreason"
                 labelPrompt="Status Reason"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4 shrink"
+                labelStyles="w-[8rem] whitespace-nowrap"
+              />
+              <FormField
+                inputType="text"
+                labelName="ssource"
+                labelPrompt="Status Comment"
+                labelStyles="w-[8rem] whitespace-nowrap"
               />
             </div>
           </div>
-          <div className="space-y-5 lg:space-y-0 lg:grid grid-cols-2 min-[2048px]:grid-cols-5 gap-5">
-            <div
-              id="trackingStatus"
-              className="min-[2048px]:col-span-2 grid gap-3"
-            >
-              <FormField
-                inputType="text"
-                labelName="cisource"
-                labelPrompt="Clinical Impression Source"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-2/5 shrink"
-              />
+          <div className="flex-1 space-y-3">
+            <div className="lg:h-6"></div>
+            <div id="H">
               <FormField
                 inputType="text"
                 labelName="psid"
                 labelPrompt="Protocol's Subject ID"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-2/5 shrink"
-              />
-              <Dropdown
-                labelName="status"
-                labelPrompt="Status"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-2/5 shrink"
+                labelStyles="w-[12rem] whitespace-nowrap"
               />
             </div>
-            <div
-              id="trackingComments"
-              className="min-[2048px]:col-span-3 grid gap-3"
-            >
+            <div id="I">
+              <Dropdown
+                labelName="referral"
+                labelPrompt="Referral Source"
+                labelStyles="w-[12rem] whitespace-nowrap"
+              />
+            </div>
+            <div id="JK" className="grid gap-3">
               <FormField
                 inputType="text"
                 labelName="ci"
                 labelPrompt="Clinical Impression"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4 shrink"
+                labelStyles="w-[12rem] whitespace-nowrap"
               />
-              <div className="h-6"></div>
               <FormField
                 inputType="text"
-                labelName="ssource"
-                labelPrompt="Study Source"
-                labelStyles="shrink-0"
-                inputStyles="h-6 w-3/4 shrink"
+                labelName="cisource"
+                labelPrompt="Clinical Impression Source"
+                labelStyles="w-[12rem] whitespace-nowrap"
               />
             </div>
           </div>

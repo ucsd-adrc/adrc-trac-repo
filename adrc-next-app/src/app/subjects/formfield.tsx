@@ -18,7 +18,7 @@ export default function FormField({
   rows?: number;
 }): React.JSX.Element {
   return (
-    <div className={className ? className : "flex justify-between gap-3"}>
+    <div className={className ? className : "flex justify-between gap-3 "}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
@@ -34,7 +34,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           id={labelName}
-          className={"h-6 " + inputStyles ? inputStyles : ""}
+          className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
         />
       )}
     </div>
