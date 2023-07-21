@@ -20,15 +20,23 @@ export default function Home() {
             return (
               <div className="flex-1 min-w-[12rem] space-y-2">
                 {Object.entries(TABLIST).map(([tabName, link]) => {
-                  return (
+                  const commonClasses =
+                    "btn btn-padding " +
+                    (tabName.length > 21
+                      ? "whitespace-break-spaces text-center "
+                      : "");
+                  return link == "#" ? (
+                    <button
+                      type="button"
+                      disabled
+                      className={`${commonClasses} w-full text-gray-500 hover:bg-gray-100`}
+                    >
+                      {tabName}
+                    </button>
+                  ) : (
                     <Link
                       href={link}
-                      className={
-                        "btn btn-padding " +
-                        (tabName.length > 21
-                          ? "whitespace-break-spaces text-center"
-                          : "")
-                      }
+                      className={`${commonClasses} bg-charcoal hover:bg-gunmetal text-white `}
                     >
                       {tabName}
                     </Link>
