@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Titlebar from "./titlebar";
+import { MAIN_LINKS } from "./constants";
 
 export default function Home() {
   return (
@@ -14,23 +15,28 @@ export default function Home() {
         </div>
       </section>
       <section id="homeNav" className="px-5">
-        <div className="flex flex-wrap gap-5">
-          <button type="button" className="flex-1 shrink-0 btn btn-padding">
-            <Link href="./staff">Staff</Link>
-          </button>
-          <button type="button" className="flex-1 shrink-0 btn btn-padding">
-            <Link href="./protocols">Protocols</Link>
-          </button>
-          <button type="button" className="flex-1 shrink-0 btn btn-padding">
-            <Link href="./subjects">Subjects</Link>
-          </button>
-          <button
-            disabled={true}
-            type="button"
-            className="flex-1 shrink-0 btn btn-padding"
-          >
-            <Link href="./map">MAP Subjects</Link>
-          </button>
+        <div className="flex flex-wrap gap-5 whitespace-nowrap">
+          {MAIN_LINKS.map((TABLIST) => {
+            return (
+              <div className="flex-1 min-w-[12rem] space-y-2">
+                {Object.entries(TABLIST).map(([tabName, link]) => {
+                  return (
+                    <Link
+                      href={link}
+                      className={
+                        "btn btn-padding " +
+                        (tabName.length > 21
+                          ? "whitespace-break-spaces text-center"
+                          : "")
+                      }
+                    >
+                      {tabName}
+                    </Link>
+                  );
+                })}
+              </div>
+            );
+          })}
         </div>
       </section>
     </main>
