@@ -62,18 +62,23 @@ export function Recruitments() {
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Referral Source
         </div>
-        <div id="excludeInfo" className="flex items-center gap-5">
-          <FormField
-            inputType="checkbox"
-            labelName="excludeCheck"
-            labelPrompt="Exclude from ALL Studies"
-            labelStyles="bg-red-300 text-red-700 font-bold"
-          />
-          <FormField
-            inputType="date"
-            labelName="excludeDate"
-            labelPrompt="Date Excluded"
-          />
+        <div id="excludeInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
+          <div className="space-y-5 sm:space-y-0 sm:flex sm:items-center gap-5 justify-between">
+            <FormField
+              inputType="checkbox"
+              labelName="excludeCheck"
+              labelPrompt="Exclude from ALL Studies"
+              className="flex gap-3"
+              labelStyles="bg-red-300 text-red-700 font-bold"
+              inputStyles="flex-none"
+            />
+            <FormField
+              inputType="date"
+              labelName="excludeDate"
+              labelPrompt="Date Excluded"
+              labelStyles="w-[16rem]"
+            />
+          </div>
           <FormField
             inputType="textarea"
             labelName="excludeComments"
@@ -87,16 +92,19 @@ export function Recruitments() {
             <Dropdown
               labelName="initSource"
               labelPrompt="How did Caller hear about ADRC?"
+              labelStyles="w-[16rem]"
             />
             <Dropdown
               labelName="initPeer"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
-              inputStyles="h-6 w-32 md:w-auto md:flex-1"
+              className="grid gap-3 md:flex md:justify-between"
+              labelStyles="whitespace-nowrap md:w-[37rem]"
             />
             <Dropdown
               labelName="initResearch"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
-              inputStyles="h-6 w-32 md:w-auto md:flex-1"
+              className="grid gap-3 md:flex md:justify-between"
+              labelStyles="whitespace-nowrap md:w-[37rem]"
             />
           </div>
           <div className="space-y-3">
@@ -104,8 +112,13 @@ export function Recruitments() {
               inputType="date"
               labelName="initDate"
               labelPrompt="Date Initial Contact"
+              labelStyles="w-[16rem]"
             />
-            <Dropdown labelName="initName" labelPrompt="Physician Name" />
+            <Dropdown
+              labelName="initName"
+              labelPrompt="Physician Name"
+              labelStyles="w-[16rem]"
+            />
             <p>(or Recruiter's Name, if not a Physician Referral)</p>
           </div>
         </div>
