@@ -1,5 +1,6 @@
 import Dropdown from "@/app/subjects/dropdown";
 import FormField from "./formfield";
+import { useEffect, useState } from "react";
 
 function Table({ headers }: { headers: string[] }) {
   return (
@@ -35,6 +36,22 @@ export function Recruitments() {
     "Response Date",
     "Note",
   ];
+
+  // See https://stackoverflow.com/a/62954922
+  const [width, setWidth] = useState(window.innerWidth);
+  useEffect(() => {
+    const handleResizeWindow = () => setWidth(window.innerWidth);
+    // subscribe to window resize event "onComponentDidMount"
+    window.addEventListener("resize", handleResizeWindow);
+    return () => {
+      // unsubscribe "onComponentDestroy"
+      window.removeEventListener("resize", handleResizeWindow);
+    };
+  }, []);
+
+  // screenwidth based CSR of placeholder for #trackingInfo form field layout
+  const placeholder =
+    width >= 1024 && width < 2048 ? <div id="[ ]" className="h-6" /> : <></>;
 
   return (
     <div className="space-y-10 my-10">
@@ -168,87 +185,87 @@ export function Recruitments() {
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Recruitment Tracking
         </div>
-        <div className="block space-y-3 lg:space-y-0 lg:flex lg:gap-5">
-          <div className="flex-1 space-y-3">
-            <div id="ABCDE" className="grid gap-3">
-              <Dropdown
-                labelName="protocol"
-                labelPrompt="Protocol"
-                labelStyles="w-[8rem] whitespace-nowrap"
-              />
-              <div id="BC" className="grid grid-cols-2 gap-3">
-                <FormField
-                  inputType="number"
-                  labelName="pid"
-                  labelPrompt="Protocol ID"
-                  labelStyles="w-[8rem] whitespace-nowrap"
-                />
-                <FormField
-                  inputType="number"
-                  labelName="adrc"
-                  labelPrompt="ADRC"
-                  labelStyles="w-[8rem] whitespace-nowrap"
-                />
-              </div>
-              <div id="DE" className="grid grid-cols-2 gap-3">
-                <Dropdown
-                  labelName="status"
-                  labelPrompt="Status"
-                  labelStyles="w-[8rem] whitespace-nowrap"
-                />
-                <FormField
-                  inputType="date"
-                  labelName="sdate"
-                  labelPrompt="Status Date"
-                  labelStyles="w-[8rem] whitespace-nowrap"
-                />
-              </div>
-            </div>
-            <div id="FG" className="grid gap-3">
-              <Dropdown
-                labelName="sreason"
-                labelPrompt="Status Reason"
-                labelStyles="w-[8rem] whitespace-nowrap"
-              />
-              <FormField
-                inputType="text"
-                labelName="ssource"
-                labelPrompt="Status Comment"
-                labelStyles="w-[8rem] whitespace-nowrap"
-              />
-            </div>
+        <div className="block space-y-3 lg:space-y-0 lg:grid lg:gap-3 lg:grid-rows-5 lg:grid-cols-2 lg:grid-flow-col 4xl:grid-rows-3 4xl:grid-cols-3">
+          <div id="A" className="">
+            <Dropdown
+              labelName="protocol"
+              labelPrompt="Protocol"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
           </div>
-          <div className="flex-1 space-y-3">
-            <div className="lg:h-6"></div>
-            <div id="H">
-              <FormField
-                inputType="text"
-                labelName="psid"
-                labelPrompt="Protocol's Subject ID"
-                labelStyles="w-[12rem] whitespace-nowrap"
-              />
-            </div>
-            <div id="I">
-              <Dropdown
-                labelName="referral"
-                labelPrompt="Referral Source"
-                labelStyles="w-[12rem] whitespace-nowrap"
-              />
-            </div>
-            <div id="JK" className="grid gap-3">
-              <FormField
-                inputType="text"
-                labelName="ci"
-                labelPrompt="Clinical Impression"
-                labelStyles="w-[12rem] whitespace-nowrap"
-              />
-              <FormField
-                inputType="text"
-                labelName="cisource"
-                labelPrompt="Clinical Impression Source"
-                labelStyles="w-[12rem] whitespace-nowrap"
-              />
-            </div>
+          <div id="BC" className="grid grid-cols-2 gap-3">
+            <FormField
+              inputType="number"
+              labelName="pid"
+              labelPrompt="Protocol ID"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+            <FormField
+              inputType="number"
+              labelName="adrc"
+              labelPrompt="ADRC"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="DE" className="grid grid-cols-2 gap-3">
+            <Dropdown
+              labelName="status"
+              labelPrompt="Status"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+            <FormField
+              inputType="date"
+              labelName="sdate"
+              labelPrompt="Status Date"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="F">
+            <Dropdown
+              labelName="sreason"
+              labelPrompt="Status Reason"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="G">
+            <FormField
+              inputType="text"
+              labelName="ssource"
+              labelPrompt="Status Comment"
+              labelStyles="w-[8rem] whitespace-nowrap"
+            />
+          </div>
+          {placeholder}
+          <div id="H">
+            <FormField
+              inputType="text"
+              labelName="psid"
+              labelPrompt="Protocol's Subject ID"
+              labelStyles="w-[12rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="I">
+            <Dropdown
+              labelName="referral"
+              labelPrompt="Referral Source"
+              labelStyles="w-[12rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="J">
+            <FormField
+              inputType="text"
+              labelName="ci"
+              labelPrompt="Clinical Impression"
+              labelStyles="w-[12rem] whitespace-nowrap"
+            />
+          </div>
+          <div id="K">
+            <FormField
+              inputType="text"
+              labelName="cisource"
+              labelPrompt="Clinical Impression Source"
+              labelStyles="w-[12rem] whitespace-nowrap"
+            />
           </div>
         </div>
         <div className="flex gap-5">
