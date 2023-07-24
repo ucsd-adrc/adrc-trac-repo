@@ -16,32 +16,31 @@ export default function Home() {
       </section>
       <section id="homeNav" className="px-5">
         <div className="flex flex-wrap gap-5 whitespace-nowrap">
-          {MAIN_LINKS.map((TABLIST) => {
+          {Object.entries(MAIN_LINKS).map(([tabName, link]) => {
+            const commonClasses =
+              "btn btn-padding " +
+              (tabName.length > 21
+                ? "whitespace-break-spaces text-center "
+                : "");
+
             return (
-              <div className="flex-1 min-w-[12rem] space-y-2">
-                {Object.entries(TABLIST).map(([tabName, link]) => {
-                  const commonClasses =
-                    "btn btn-padding " +
-                    (tabName.length > 21
-                      ? "whitespace-break-spaces text-center "
-                      : "");
-                  return link == "#" ? (
-                    <button
-                      type="button"
-                      disabled
-                      className={`${commonClasses} w-full text-gray-500 hover:bg-gray-100`}
-                    >
-                      {tabName}
-                    </button>
-                  ) : (
-                    <Link
-                      href={link}
-                      className={`${commonClasses} bg-charcoal hover:bg-gunmetal text-white `}
-                    >
-                      {tabName}
-                    </Link>
-                  );
-                })}
+              <div className="flex-1 space-y-2 min-w-[12rem]">
+                {link == "#" ? (
+                  <button
+                    type="button"
+                    disabled
+                    className={`${commonClasses} w-full text-gray-500 hover:bg-gray-100`}
+                  >
+                    {tabName}
+                  </button>
+                ) : (
+                  <Link
+                    href={link}
+                    className={`${commonClasses} bg-charcoal hover:bg-gunmetal text-white `}
+                  >
+                    {tabName}
+                  </Link>
+                )}
               </div>
             );
           })}

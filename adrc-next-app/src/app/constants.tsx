@@ -1,18 +1,10 @@
-export const MAIN_LINKS = [
-  { "Professional Contacts": "./staff" },
-  { Protocols: "./protocols" },
-  {
-    Subjects: "./subjects",
-    "Map Subjects": "#",
-    "Hispanic Subjects": "#",
-    "DWS - Pam Only": "#",
-  },
-  {
-    "IT Assets": "#",
-    "IT Assets - List": "#",
-    "Report Bugs or Suggest Improvements": "#",
-  },
-];
+export const MAIN_LINKS = {
+  "Professional Contacts": "./staff",
+  Protocols: "./protocols",
+  Subjects: "./subjects",
+  "Subject Reports": "#",
+  Administration: "#",
+};
 export const MAIN_PAGES = ["Home", "Protocols", "Subjects", "Staff"] as const;
 
 export const SUBJECT_TABS = [
