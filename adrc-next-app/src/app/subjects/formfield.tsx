@@ -8,6 +8,8 @@ export default function FormField({
   labelStyles,
   inputStyles,
   rows = 2,
+  radioOptions = [],
+  defaultOption = radioOptions[0],
 }: {
   labelName: string;
   labelPrompt: string;
@@ -16,7 +18,22 @@ export default function FormField({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
+  radioOptions?: string[];
+  defaultOption?: string;
 }): React.JSX.Element {
+  if (inputType == "radio" || inputType == "checkbox") {
+    return (
+      <div className={"flex gap-5 " + className}>
+        <div className={labelStyles}>{labelPrompt}</div>
+        {radioOptions.map((option) => (
+          <div className={"h-6 flex gap-1 " + inputStyles}>
+            <input type={inputType} name={labelName} id={option} />
+            <label htmlFor={option}>{option}</label>
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className={className ? className : "flex justify-between gap-3 "}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -27,7 +44,7 @@ export default function FormField({
           name={labelName}
           id={labelName}
           rows={rows}
-          className={inputStyles}
+          className={"flex-1 " + (inputStyles ? inputStyles : "")}
         />
       ) : (
         <input
