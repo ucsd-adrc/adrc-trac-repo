@@ -1,4 +1,4 @@
-import { ALLOWED_PROTOCOL_TABS } from "../constants";
+import { ALLOWED_PROTOCOL_TABS, RADIO_OPTIONS_DIAGNOSIS } from "../constants";
 import Dropdown from "../subjects/dropdown";
 import FormField from "../subjects/formfield";
 import Titlebar from "../titlebar";
@@ -6,29 +6,140 @@ import { Navigator } from "./navigator";
 
 function ProtocolData() {
   return (
-    <section>
+    <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
         <FormField
           inputType="textarea"
           labelName="protoDesc"
           labelPrompt="Description"
-          inputStyles="flex-1"
+          labelStyles="w-[8rem]"
         />
-        <div className="flex gap-3">
+        <div id="piInfo" className="flex gap-5">
           <Dropdown
             labelName="primaryPI"
             labelPrompt="Primary PI"
-            className="flex-1 flex gap-5"
+            labelStyles="w-[8rem]"
+            className="flex-1 flex gap-3"
           />
           <Dropdown
             labelName="secondaryPI"
             labelPrompt="Secondary PI"
-            className="flex-1 flex gap-5"
+            // labelStyles="w-[8rem]"
+            className="flex-1 flex gap-3"
           />
         </div>
-        <div className="flex"></div>
+        <div id="fundingInfo" className="flex gap-5">
+          <Dropdown
+            labelName="fundSrc"
+            labelPrompt="Funding Source"
+            labelStyles="w-[8rem]"
+            className="flex-1 flex gap-3 self-end"
+          />
+          <div className="flex-1 flex gap-5">
+            <FormField
+              inputType="date"
+              labelName="fundStart"
+              labelPrompt="Funding Start Date"
+              labelStyles="w-max"
+              className="flex-1 grid"
+            />
+            <FormField
+              inputType="date"
+              labelName="fundStart"
+              labelPrompt="End Date"
+              labelStyles="w-max"
+              className="flex-1 grid"
+            />
+            <div className="w-min">
+              <FormField
+                inputType="number"
+                labelName="grantNum"
+                labelPrompt="Grant No."
+                labelStyles="w-max"
+                className="grid"
+              />
+            </div>
+          </div>
+        </div>
+        <div id="irbInfo" className="lg:flex gap-5 pt-5">
+          <div
+            id="approvalInfo"
+            className="flex-1 border border-blue-700 border-b-0 lg:border-b p-5 space-y-5"
+          >
+            <FormField
+              inputType="number"
+              labelName="irbApprovNum"
+              labelPrompt="IRB Approval #"
+              labelStyles="w-[14rem]"
+            />
+            <FormField
+              inputType="date"
+              labelName="irbInitApprovDate"
+              labelPrompt="Initial IRB Approval Date"
+              labelStyles="w-[14rem]"
+            />
+            <FormField
+              inputType="date"
+              labelName="irbCurrApprovDate"
+              labelPrompt="Current IRB Approval Date"
+              labelStyles="w-[14rem]"
+            />
+          </div>
+          <div
+            id="generalInfo"
+            className="flex-1 border border-blue-700 border-t-0 lg:border-t p-5 pt-0 lg:pt-5 space-y-5"
+          >
+            <FormField
+              inputType="date"
+              labelName="irbExpirationDate"
+              labelPrompt="IRB Expires on"
+              labelStyles="w-[14rem]"
+            />
+            <div className="flex gap-3">
+              <p className="whitespace-nowrap w-[10rem] self-end">
+                Enrollment Period
+              </p>
+              <div className="flex-1 flex gap-5">
+                <FormField
+                  inputType="date"
+                  labelName="enrollmentStart"
+                  labelPrompt="From"
+                  className="flex-1 grid"
+                />
+                <FormField
+                  inputType="date"
+                  labelName="enrollmentEnd"
+                  labelPrompt="To"
+                  className="flex-1 grid"
+                />
+              </div>
+            </div>
+            <FormField
+              inputType="number"
+              labelName="irbNumSubjects"
+              labelPrompt="Number of Subjects"
+              labelStyles="w-[10rem]"
+            />
+          </div>
+        </div>
       </div>
-      <div id="subjectInfo"></div>
+      <div id="subjectInfo" className="space-y-3">
+        <h2>Type of Subjects being recruited:</h2>
+        <div className="border border-blue-700 p-5 space-y-5">
+          <FormField
+            inputType="radio"
+            labelName="longEnrollmentReq"
+            labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
+            radioOptions={["YES", "NO"]}
+          />
+          <FormField
+            inputType="checkbox"
+            labelName="diagnosis"
+            labelPrompt="Diagnosis (check all that apply)"
+            radioOptions={RADIO_OPTIONS_DIAGNOSIS}
+          />
+        </div>
+      </div>
       <div id="protocolProcedures"></div>
     </section>
   );
