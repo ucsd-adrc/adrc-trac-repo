@@ -6,19 +6,22 @@ export default function Dropdown({
   className,
   labelStyles,
   inputStyles,
+  datalistID,
 }: {
   labelName: string;
   labelPrompt: string;
   className?: HTMLProps<HTMLElement>["className"];
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
+  datalistID?: string;
 }): React.JSX.Element {
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
-      <select
+      <input
+        list={datalistID}
         name={labelName}
         id={labelName}
         className={"flex-1 h-6 " + (inputStyles ? inputStyles : "")}

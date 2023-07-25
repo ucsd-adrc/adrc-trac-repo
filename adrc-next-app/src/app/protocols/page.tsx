@@ -1,4 +1,8 @@
-import { ALLOWED_PROTOCOL_TABS, RADIO_OPTIONS_DIAGNOSIS } from "../constants";
+import {
+  ALLOWED_PROTOCOL_TABS,
+  PROTOCOL_SEARCH_LIST,
+  RADIO_OPTIONS_DIAGNOSIS,
+} from "../constants";
 import Dropdown from "../subjects/dropdown";
 import FormField from "../subjects/formfield";
 import Titlebar from "../titlebar";
@@ -168,10 +172,17 @@ export default function Protocols() {
             <search className="flex gap-3 lg:flex-1">
               <div className="self-end">Find</div>
               <Dropdown
-                labelName="protoTitle"
-                labelPrompt="Title"
+                labelName="protoSearch"
+                labelPrompt="Title / Primary PI / Secondary PI / Primary Contact"
+                labelStyles="whitespace-nowrap"
                 className="flex-1 grid"
+                datalistID="protoSearchList"
               />
+              <datalist id="protoSearchList">
+                {PROTOCOL_SEARCH_LIST.map((option) => (
+                  <option value={option} />
+                ))}
+              </datalist>
               <Dropdown
                 labelName="protoId"
                 labelPrompt="ID"
@@ -184,7 +195,7 @@ export default function Protocols() {
               <Dropdown
                 labelName="protoStatus"
                 labelPrompt="Status"
-                className="w-40 flex gap-3 self-end"
+                className="flex gap-3 self-end"
               />
               <FormField
                 inputType="date"
