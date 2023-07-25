@@ -55,14 +55,6 @@ export default function Protocols() {
         <section id="protocolHeader" className="space-y-5">
           <div className="space-y-5 lg:flex lg:space-y-0 lg:gap-14">
             <search className="flex gap-3 lg:flex-1">
-              <FormField
-                inputType="number"
-                labelName="recId"
-                labelPrompt="Record ID"
-                className="grid w-min self-end pr-10"
-                labelStyles="w-max"
-                inputStyles="w-full"
-              />
               <div className="self-end">Find</div>
               <Dropdown
                 labelName="protoTitle"
@@ -76,7 +68,7 @@ export default function Protocols() {
                 labelStyles="pr-14"
                 inputStyles="w-full"
               />
-            </div>
+            </search>
             <div className="flex gap-3 lg:flex-1">
               <Dropdown
                 labelName="protoStatus"
@@ -95,20 +87,27 @@ export default function Protocols() {
                 labelPrompt="End Date"
                 className="grid flex-1"
               />
+              <FormField
+                inputType="number"
+                labelName="recId"
+                labelPrompt="Record ID"
+                className="grid w-min self-end"
+                labelStyles="w-max"
+              />
             </div>
           </div>
           <FormField
             inputType="text"
             labelName="protoFormal"
             labelPrompt="Formal Protocol Title"
-            labelStyles="w-72"
+            labelStyles="w-[12rem]"
             inputStyles="flex-1"
           />
           <FormField
             inputType="text"
             labelName="protoNickname"
             labelPrompt="Working Protocol Title (Nickname)"
-            labelStyles="w-72"
+            labelStyles="w-[12rem]"
             inputStyles="flex-1"
           />
         </section>
