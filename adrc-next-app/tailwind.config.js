@@ -22,6 +22,10 @@ module.exports = {
         2: "2",
         3: "3",
       },
+      screens: {
+        "3xl": "1792px",
+        "4xl": "2048px",
+      },
     },
   },
   plugins: [],

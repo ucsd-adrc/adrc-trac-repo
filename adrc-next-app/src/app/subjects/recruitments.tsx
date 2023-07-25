@@ -37,22 +37,6 @@ export function Recruitments() {
     "Note",
   ];
 
-  // See https://stackoverflow.com/a/62954922
-  const [width, setWidth] = useState(window.innerWidth);
-  useEffect(() => {
-    const handleResizeWindow = () => setWidth(window.innerWidth);
-    // subscribe to window resize event "onComponentDidMount"
-    window.addEventListener("resize", handleResizeWindow);
-    return () => {
-      // unsubscribe "onComponentDestroy"
-      window.removeEventListener("resize", handleResizeWindow);
-    };
-  }, []);
-
-  // screenwidth based CSR of placeholder for #trackingInfo form field layout
-  const placeholder =
-    width >= 1024 && width < 2048 ? <div id="[ ]" className="h-6" /> : <></>;
-
   return (
     <div className="space-y-10 my-10">
       <section
@@ -248,7 +232,7 @@ export function Recruitments() {
               labelStyles="w-[8rem] whitespace-nowrap"
             />
           </div>
-          {placeholder}
+          <div id="[ ]" className="h-6 hidden lg:block 4xl:hidden" />
           <div id="H">
             <FormField
               inputType="text"
