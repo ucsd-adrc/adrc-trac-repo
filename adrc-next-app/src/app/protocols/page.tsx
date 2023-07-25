@@ -54,7 +54,7 @@ export default function Protocols() {
       <div className="m-5 space-y-5">
         <section id="protocolHeader" className="space-y-5">
           <div className="space-y-5 lg:flex lg:space-y-0 lg:gap-14">
-            <div className="flex gap-3 lg:flex-1">
+            <search className="flex gap-3 lg:flex-1">
               <FormField
                 inputType="number"
                 labelName="recId"

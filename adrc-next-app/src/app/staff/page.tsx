@@ -2,7 +2,7 @@ import Titlebar from "../titlebar";
 
 function SearchBar() {
   return (
-    <div className="flex space-x-5 items-center">
+    <search className="flex space-x-5 items-center">
       <h3>Find:</h3>
       <input
         type="text"
@@ -11,7 +11,7 @@ function SearchBar() {
         aria-label="search bar input"
         className="rounded-lg p-2"
       />
-    </div>
+    </search>
   );
 }
 
