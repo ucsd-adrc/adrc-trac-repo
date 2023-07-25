@@ -5,8 +5,8 @@ import {
   CHECK_OPTIONS_LANGUAGE,
   CHECK_OPTIONS_PROCEDURES,
 } from "../constants";
-import Dropdown from "../subjects/dropdown";
-import FormField from "../subjects/formfield";
+import Dropdown from "../dropdown";
+import FormField from "../formfield";
 import Titlebar from "../titlebar";
 import { Navigator } from "./navigator";
 

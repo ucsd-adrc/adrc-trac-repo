@@ -1,5 +1,5 @@
-import Dropdown from "@/app/subjects/dropdown";
-import FormField from "./formfield";
+import Dropdown from "@/app/dropdown";
+import FormField from "../formfield";
 import { useEffect, useState } from "react";
 
 function Table({ headers }: { headers: string[] }) {
