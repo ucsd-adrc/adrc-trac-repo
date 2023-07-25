@@ -39,6 +39,20 @@ export const RADIO_OPTIONS_DIAGNOSIS = [
   "CBD",
 ];
 
+export const CHECK_OPTIONS_LANGUAGE = [
+  "English Only",
+  "Spanish Only",
+  "Bilingual (English/Spanish)",
+];
+
+export const CHECK_OPTIONS_PROCEDURES = [
+  "Blood Work",
+  "MRI",
+  "Neuropsych Testing",
+  "Pet Imaging",
+  "Lumbar Puncture",
+];
+
 export const PROTOCOL_SEARCH_LIST = [
   "ABBVIE - M15-566",
   "Accera - AC-1204 long-term efficacy response trial",

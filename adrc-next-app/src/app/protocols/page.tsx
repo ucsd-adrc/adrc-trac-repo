@@ -2,6 +2,8 @@ import {
   ALLOWED_PROTOCOL_TABS,
   PROTOCOL_SEARCH_LIST,
   RADIO_OPTIONS_DIAGNOSIS,
+  CHECK_OPTIONS_LANGUAGE,
+  CHECK_OPTIONS_PROCEDURES,
 } from "../constants";
 import Dropdown from "../subjects/dropdown";
 import FormField from "../subjects/formfield";
@@ -143,9 +145,94 @@ function ProtocolData() {
             className="flex-wrap"
             radioOptions={RADIO_OPTIONS_DIAGNOSIS}
           />
+          <div id="rangeInfo" className="flex flex-wrap gap-5">
+            <div className="flex-1 flex gap-3 max-w-sm">
+              <p className="self-end w-[8rem]"> Age Range </p>
+              <FormField
+                inputType="number"
+                labelName="ageStart"
+                labelPrompt="From"
+                className="grid flex-1"
+                inputStyles="min-w-[8rem]"
+              />
+              <FormField
+                inputType="number"
+                labelName="ageEnd"
+                labelPrompt="To"
+                className="grid flex-1"
+                inputStyles="min-w-[8rem]"
+              />
+            </div>
+            <div className="flex-1 flex gap-3 max-w-sm">
+              <p className="self-end w-[8rem]"> MoCA Range </p>
+              <FormField
+                inputType="number"
+                labelName="mocaStart"
+                labelPrompt="From"
+                className="grid flex-1"
+                inputStyles="min-w-[8rem]"
+              />
+              <FormField
+                inputType="number"
+                labelName="mocaEnd"
+                labelPrompt="To"
+                className="grid flex-1"
+                inputStyles="min-w-[8rem]"
+              />
+            </div>
+            <div className="flex-1 flex gap-3 max-w-sm">
+              <p className="self-end w-[8rem]"> MMSE Range </p>
+              <FormField
+                inputType="number"
+                labelName="mmseStart"
+                labelPrompt="From"
+                className="grid flex-1"
+                inputStyles="min-w-[8rem]"
+              />
+              <FormField
+                inputType="number"
+                labelName="mmseEnd"
+                labelPrompt="To"
+                className="grid flex-1 max-w-3xl"
+                inputStyles="min-w-[8rem]"
+              />
+            </div>
+          </div>
+          <FormField
+            inputType="checkbox"
+            labelName="language"
+            labelPrompt="Language"
+            labelStyles="w-[7.5rem]"
+            radioOptions={CHECK_OPTIONS_LANGUAGE}
+          />
         </div>
       </div>
-      <div id="protocolProcedures"></div>
+      <div id="protocolProcedures" className="space-y-3">
+        <h2>Study Procedures required (check all that apply)</h2>
+        <div className="border border-blue-700 p-5 space-y-5">
+          <div className="flex flex-wrap gap-5">
+            <Dropdown
+              labelName="scannerType"
+              labelPrompt="Scanner Type"
+              labelStyles="w-[10rem]"
+            />
+            <FormField
+              inputType="text"
+              labelName="scannerLocal"
+              labelPrompt="Scanner Location"
+              labelStyles="w-[10rem]"
+            />
+          </div>
+          <FormField
+            inputType="checkbox"
+            labelName="reqProcedures"
+            labelPrompt=""
+            labelStyles="hidden"
+            className="flex flex-wrap justify-between"
+            radioOptions={CHECK_OPTIONS_PROCEDURES}
+          />
+        </div>
+      </div>
     </section>
   );
 }
