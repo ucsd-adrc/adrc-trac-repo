@@ -25,6 +25,18 @@ function Table({ headers }: { headers: string[] }) {
 }
 
 export function Recruitments() {
+  const contactsBtn = (
+    <button className="btn btn-padding self-end">Contacts</button>
+  );
+
+  const previewReportBtn = (
+    <button className="btn btn-padding self-end">Preview Report</button>
+  );
+
+  const faxSheetBtn = (
+    <button className="btn btn-padding self-end">Fax Sheet</button>
+  );
+
   const physicianTableHeaders: string[] = [
     "Physician Name",
     "Organization",
@@ -122,9 +134,9 @@ export function Recruitments() {
             />
           </div>
           <div id="previewInfo" className="grid">
-            <button className="btn btn-padding self-end">Contacts</button>
-            <button className="btn btn-padding self-end">Preview Report</button>
-            <button className="btn btn-padding self-end">Fax Sheet</button>
+            {contactsBtn}
+            {previewReportBtn}
+            {faxSheetBtn}
           </div>
         </div>
       </section>
@@ -273,7 +285,7 @@ export function Recruitments() {
             className="flex-1 grid gap-3"
             rows={8}
           />
-          <button className="btn btn-padding self-end">Contact</button>
+          {contactsBtn}
         </div>
       </section>
     </div>
