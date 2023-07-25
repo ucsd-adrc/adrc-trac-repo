@@ -18,7 +18,7 @@ function ProtocolData() {
           labelPrompt="Description"
           labelStyles="w-[8rem]"
         />
-        <div id="piInfo" className="flex gap-5">
+        <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
             labelName="primaryPI"
             labelPrompt="Primary PI"
@@ -28,11 +28,11 @@ function ProtocolData() {
           <Dropdown
             labelName="secondaryPI"
             labelPrompt="Secondary PI"
-            // labelStyles="w-[8rem]"
+            labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
           />
         </div>
-        <div id="fundingInfo" className="flex gap-5">
+        <div id="fundingInfo" className="flex flex-wrap gap-5">
           <Dropdown
             labelName="fundSrc"
             labelPrompt="Funding Source"
@@ -140,6 +140,7 @@ function ProtocolData() {
             inputType="checkbox"
             labelName="diagnosis"
             labelPrompt="Diagnosis (check all that apply)"
+            className="flex-wrap"
             radioOptions={RADIO_OPTIONS_DIAGNOSIS}
           />
         </div>
@@ -168,8 +169,8 @@ export default function Protocols() {
       <Titlebar currPage="Protocols" />
       <div className="m-5 space-y-5">
         <section id="protocolHeader" className="space-y-5">
-          <div className="space-y-5 lg:flex lg:space-y-0 lg:gap-14">
-            <search className="flex gap-3 lg:flex-1">
+          <div className="flex flex-wrap gap-3">
+            <search className="flex gap-3 flex-1">
               <div className="self-end">Find</div>
               <Dropdown
                 labelName="protoSearch"
@@ -191,7 +192,7 @@ export default function Protocols() {
                 inputStyles="w-full"
               />
             </search>
-            <div className="flex gap-3 lg:flex-1">
+            <div className="flex gap-3 flex-1">
               <Dropdown
                 labelName="protoStatus"
                 labelPrompt="Status"
@@ -201,12 +202,14 @@ export default function Protocols() {
                 inputType="date"
                 labelName="protoStart"
                 labelPrompt="Start Date"
+                labelStyles="whitespace-nowrap"
                 className="grid flex-1"
               />
               <FormField
                 inputType="date"
                 labelName="protoEnd"
                 labelPrompt="End Date"
+                labelStyles="whitespace-nowrap"
                 className="grid flex-1"
               />
               <FormField
