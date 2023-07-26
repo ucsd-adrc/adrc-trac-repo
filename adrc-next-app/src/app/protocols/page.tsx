@@ -213,7 +213,7 @@ function ProtocolData() {
         </div>
       </div>
       <div id="protocolProcedures" className="space-y-3">
-        <h2>Study Procedures required (check all that apply)</h2>
+        <h2>Study Procedures to be performed (check all that apply)</h2>
         <div className="border border-blue-700 p-5 space-y-5">
           <div className="flex flex-wrap gap-5">
             <Dropdown

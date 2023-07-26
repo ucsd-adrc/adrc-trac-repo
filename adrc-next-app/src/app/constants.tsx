@@ -49,8 +49,11 @@ export const CHECK_OPTIONS_PROCEDURES = [
   "Blood Work",
   "MRI",
   "Neuropsych Testing",
-  "Pet Imaging",
   "Lumbar Puncture",
+  "PET Imaging Tau",
+  "PET Imaging Amyloid",
+  "Skin Biopsy",
+  "Brain Autopsy",
 ];
 
 export const PLACEHOLDER_LIST = ["test A", "test B", "test C"];
