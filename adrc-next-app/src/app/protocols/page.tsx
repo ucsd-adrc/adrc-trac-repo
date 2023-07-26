@@ -51,7 +51,7 @@ function ProtocolData() {
             />
             <FormField
               inputType="date"
-              labelName="fundStart"
+              labelName="fundEnd"
               labelPrompt="End Date"
               labelStyles="w-max"
               className="flex-1 grid"
@@ -268,7 +268,7 @@ export default function Protocols() {
               />
               <datalist id="protoSearchList">
                 {PROTOCOL_SEARCH_LIST.map((option) => (
-                  <option value={option} />
+                  <option key={option} value={option} />
                 ))}
               </datalist>
               <Dropdown

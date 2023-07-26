@@ -24,7 +24,7 @@ export default function Home() {
                 : "");
 
             return (
-              <div className="flex-1 space-y-2 min-w-[12rem]">
+              <div key={tabName} className="flex-1 space-y-2 min-w-[12rem]">
                 {link == "#" ? (
                   <button
                     type="button"

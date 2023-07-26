@@ -29,6 +29,7 @@ function NavbarMini({
             className={classes + (tab === currTab ? " bg-pearl" : " bg-white")}
           >
             <button
+              type="button"
               className="bg-transparent"
               onClick={(event: NavbarMouseEvent) => {
                 setTab(event.target.innerText);

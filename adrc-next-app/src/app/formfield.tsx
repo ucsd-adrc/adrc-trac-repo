@@ -9,7 +9,7 @@ export default function FormField({
   inputStyles,
   rows = 2,
   radioOptions = [],
-  defaultOption = radioOptions[0],
+  defaultOption,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -26,8 +26,13 @@ export default function FormField({
       <div className={"flex gap-5 " + className}>
         <div className={labelStyles}>{labelPrompt}</div>
         {radioOptions.map((option) => (
-          <div className={"h-6 flex gap-1 " + inputStyles}>
-            <input type={inputType} name={labelName} id={option} />
+          <div key={option} className={"h-6 flex gap-1 " + inputStyles}>
+            <input
+              type={inputType}
+              name={labelName}
+              id={option}
+              defaultChecked={option == defaultOption}
+            />
             <label htmlFor={option}>{option}</label>
           </div>
         ))}
