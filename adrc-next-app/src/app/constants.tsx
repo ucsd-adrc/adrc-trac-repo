@@ -53,6 +53,8 @@ export const CHECK_OPTIONS_PROCEDURES = [
   "Lumbar Puncture",
 ];
 
+export const PLACEHOLDER_LIST = ["test A", "test B", "test C"];
+
 export const PROTOCOL_SEARCH_LIST = [
   "ABBVIE - M15-566",
   "Accera - AC-1204 long-term efficacy response trial",

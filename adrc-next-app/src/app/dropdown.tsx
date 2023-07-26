@@ -6,7 +6,7 @@ export default function Dropdown({
   className,
   labelStyles,
   inputStyles,
-  datalistID,
+  datalistID = "placeholder",
 }: {
   labelName: string;
   labelPrompt: string;
