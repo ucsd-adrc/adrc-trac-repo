@@ -228,9 +228,23 @@ function ProtocolData() {
             labelName="reqProcedures"
             labelPrompt=""
             labelStyles="hidden"
-            className="flex flex-wrap justify-between"
+            className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+            inputStyles="md:col-span-1"
             radioOptions={CHECK_OPTIONS_PROCEDURES}
           />
+          <div className="flex gap-5">
+            <div className="flex gap-1">
+              <input type="checkbox" name="reqProcedures" id="otherProcedure" />
+              <label htmlFor="otherProcedure">Other</label>
+            </div>
+            <input
+              title="otherProcedureInput"
+              type="text"
+              name="reqProcedures"
+              id="otherInput"
+              className="flex-1"
+            />
+          </div>
         </div>
       </div>
     </section>
