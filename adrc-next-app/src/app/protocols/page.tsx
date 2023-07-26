@@ -20,6 +20,11 @@ function ProtocolData() {
           labelPrompt="Description"
           labelStyles="w-[8rem]"
         />
+        <Dropdown
+          labelName="primaryContact"
+          labelPrompt="Primary Contact"
+          labelStyles="w-[8rem]"
+        />
         <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
             labelName="primaryPI"
@@ -202,7 +207,7 @@ function ProtocolData() {
             inputType="checkbox"
             labelName="language"
             labelPrompt="Language"
-            labelStyles="w-[7.5rem]"
+            labelStyles="w-[6rem]"
             radioOptions={CHECK_OPTIONS_LANGUAGE}
           />
         </div>
