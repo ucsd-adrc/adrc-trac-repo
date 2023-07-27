@@ -1,11 +1,11 @@
-export const MAIN_LINKS = {
-  "Professional Contacts": "./staff",
-  Protocols: "./protocols",
-  Subjects: "./subjects",
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",
-};
-export const MAIN_PAGES = ["Home", "Protocols", "Subjects", "Staff"] as const;
+} as const;
 
 export const SUBJECT_TABS = [
   "Contacts",
@@ -23,7 +23,7 @@ export const SUBJECT_TABS = [
 
 export const PROTOCOL_TABS = ["Protocol Data", "Protocol Subjects"] as const;
 
-export type ALLOWED_MAIN_PAGES = (typeof MAIN_PAGES)[number];
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 export type ALLOWED_SUBJECT_TABS = (typeof SUBJECT_TABS)[number];
 export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 
