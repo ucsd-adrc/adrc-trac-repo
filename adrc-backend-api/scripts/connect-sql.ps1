@@ -1,0 +1,1 @@
+docker run --rm -it --network adrc-net mysql:latest mysql -hadrc-sql -uroot -padrc-pw
