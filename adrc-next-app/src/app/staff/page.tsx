@@ -1,3 +1,4 @@
+import Navigator from "../navigator";
 import Titlebar from "../titlebar";
 
 function SearchBar() {
@@ -42,10 +43,33 @@ function ContactsTable() {
   );
 }
 
+function Page1() {
+  return (
+    <section className="flex m-5 h-40 bg-white">
+      <div className="flex-1 self-center text-center">Page 1 Content</div>
+    </section>
+  );
+}
+
+function Page2() {
+  return (
+    <section className="flex m-5 h-40 bg-slate-400 text-white">
+      <div className="flex-1 self-center text-center">Page 2 Content</div>
+    </section>
+  );
+}
+
 export default function Staff() {
+  const tabMappings = {
+    Page1: <Page1 />,
+    Page2: <Page2 />,
+  } as const;
+  type ALLOWED_TABS = keyof typeof tabMappings;
+
   return (
     <main>
-      <Titlebar currPage="Staff" />
+      <Titlebar currPage="Professional Contacts" />
+      <Navigator<ALLOWED_TABS> defaultTab={"Page1"} tabMappings={tabMappings} />
       <div className="m-5 space-y-5">
         <SearchBar />
         <ContactsTable />

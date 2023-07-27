@@ -15,8 +15,8 @@ function NavbarMini<ALLOWED_TABS extends string>({
   tabs,
   currTab,
   setTab,
-  className = "flex flex-wrap bg-charcoal",
-  tabClasses = "p-1 px-2 border border-black bg-white",
+  className = "flex flex-wrap bg-gunmetal",
+  tabClasses = "p-1 px-2 border border-l-0 border-black bg-white",
   currTabClass = "!bg-pearl border-b-0",
 }: {
   tabs: ALLOWED_TABS[];
