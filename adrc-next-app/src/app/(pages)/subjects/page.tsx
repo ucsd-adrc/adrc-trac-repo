@@ -12,6 +12,7 @@ import Navigator from "../../(components)/navigator";
 import { PlaceholderComponent } from "../../constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./recruitments";
+import { ProtocolsAssigned } from "./protocols-assigned";
 
 function Searchbar({
   labelClasses,
@@ -161,6 +162,7 @@ export default function Subjects() {
     "📖 VISITS": <PlaceholderComponent />,
     "📖 SCORES-BBL": <PlaceholderComponent />,
     "📖 LAB/TESTING": <PlaceholderComponent />,
+    "Protocols Assigned": <ProtocolsAssigned />,
     Recruitment: <Recruitments />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
