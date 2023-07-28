@@ -17,7 +17,6 @@ export default function Home() {
       <section id="homeNav" className="px-5">
         <div className="flex flex-wrap justify-between gap-5 whitespace-nowrap">
           {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
-            debugger;
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
               (tabName.length > 21
