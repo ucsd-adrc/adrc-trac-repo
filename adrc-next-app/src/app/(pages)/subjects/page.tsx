@@ -7,9 +7,9 @@ import {
 
 import Link from "next/link";
 
-import Titlebar from "@/app/titlebar";
-import Navigator from "../navigator";
-import { PlaceholderComponent } from "../constants";
+import Titlebar from "@/app/(components)/titlebar";
+import Navigator from "../../(components)/navigator";
+import { PlaceholderComponent } from "../../constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./recruitments";
 
@@ -161,7 +161,6 @@ export default function Subjects() {
     "📖 VISITS": <PlaceholderComponent />,
     "📖 SCORES-BBL": <PlaceholderComponent />,
     "📖 LAB/TESTING": <PlaceholderComponent />,
-    "Protocols Assigned": <PlaceholderComponent />,
     Recruitment: <Recruitments />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;

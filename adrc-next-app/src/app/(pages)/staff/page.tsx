@@ -1,5 +1,5 @@
-import Navigator from "../navigator";
-import Titlebar from "../titlebar";
+import Navigator from "../../(components)/navigator";
+import Titlebar from "../../(components)/titlebar";
 
 function SearchBar() {
   return (

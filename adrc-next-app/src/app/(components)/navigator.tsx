@@ -1,6 +1,6 @@
 "use client";
 
-import { SetStateAction, useState, HTMLProps, Key } from "react";
+import { useState, HTMLProps } from "react";
 
 interface NavbarEventTarget<ALLOWED_TABS> extends EventTarget {
   innerText: ALLOWED_TABS;
