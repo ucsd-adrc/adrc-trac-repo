@@ -9,7 +9,9 @@ import Link from "next/link";
 
 import Titlebar from "@/app/titlebar";
 import Navigator from "../navigator";
-import { ALLOWED_SUBJECT_TABS, SUBJECT_TABS } from "../constants";
+import { PlaceholderComponent } from "../constants";
+import { Contacts } from "./contacts";
+import { Recruitments } from "./recruitments";
 
 function Searchbar({
   labelClasses,
@@ -149,6 +151,21 @@ function Header() {
 }
 
 export default function Subjects() {
+  const SUBJECT_TABS = {
+    Contacts: <Contacts />,
+    Demographics: <PlaceholderComponent />,
+    "Congitive Hx": <PlaceholderComponent />,
+    "Medical Hx": <PlaceholderComponent />,
+    "📖 CONSENTS": <PlaceholderComponent />,
+    "📖 STATUS": <PlaceholderComponent />,
+    "📖 VISITS": <PlaceholderComponent />,
+    "📖 SCORES-BBL": <PlaceholderComponent />,
+    "📖 LAB/TESTING": <PlaceholderComponent />,
+    "Protocols Assigned": <PlaceholderComponent />,
+    Recruitment: <Recruitments />,
+  } as const;
+  type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
+
   return (
     <main>
       <Titlebar currPage="Subjects" />

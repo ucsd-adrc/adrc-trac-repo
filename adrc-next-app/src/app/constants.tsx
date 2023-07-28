@@ -1,6 +1,3 @@
-import { Contacts } from "./subjects/contacts";
-import { Recruitments } from "./subjects/recruitments";
-
 export function PlaceholderComponent({}: {}): React.JSX.Element {
   return (
     <section className="justify-center bg-slate-400 m-5">
@@ -18,25 +15,7 @@ export const MAIN_PAGES = {
   Administration: "#",
 } as const;
 
-export const SUBJECT_TABS = {
-  Contacts: <Contacts />,
-  Demographics: <PlaceholderComponent />,
-  "Congitive Hx": <PlaceholderComponent />,
-  "Medical Hx": <PlaceholderComponent />,
-  "📖 CONSENTS": <PlaceholderComponent />,
-  "📖 STATUS": <PlaceholderComponent />,
-  "📖 VISITS": <PlaceholderComponent />,
-  "📖 SCORES-BBL": <PlaceholderComponent />,
-  "📖 LAB/TESTING": <PlaceholderComponent />,
-  "Protocols Assigned": <PlaceholderComponent />,
-  Recruitment: <Recruitments />,
-} as const;
-
-export const PROTOCOL_TABS = ["Protocol Data", "Protocol Subjects"] as const;
-
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
-export type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
-export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 
 export const RADIO_OPTIONS_DIAGNOSIS = [
   "Normal Control",
