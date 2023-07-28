@@ -71,10 +71,10 @@ function ProtocolData() {
             </div>
           </div>
         </div>
-        <div id="irbInfo" className="lg:flex gap-5 pt-5">
+        <div id="irbInfo" className="flex flex-wrap gap-5 pt-5">
           <div
             id="approvalInfo"
-            className="flex-1 border border-blue-700 border-b-0 lg:border-b p-5 space-y-5"
+            className="flex-1 border border-blue-700 p-5 space-y-5"
           >
             <FormField
               inputType="number"
@@ -97,13 +97,13 @@ function ProtocolData() {
           </div>
           <div
             id="generalInfo"
-            className="flex-1 border border-blue-700 border-t-0 lg:border-t p-5 pt-0 lg:pt-5 space-y-5"
+            className="flex-1 border border-blue-700 p-5 space-y-5"
           >
             <FormField
               inputType="date"
               labelName="irbExpirationDate"
               labelPrompt="IRB Expires on"
-              labelStyles="w-[14rem]"
+              labelStyles="w-[10rem]"
             />
             <div className="flex gap-3">
               <p className="whitespace-nowrap w-[10rem] self-end">

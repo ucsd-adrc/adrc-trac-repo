@@ -24,7 +24,7 @@ export default function Dropdown({
         list={datalistID}
         name={labelName}
         id={labelName}
-        className={"flex-1 h-6 " + (inputStyles ? inputStyles : "")}
+        className={"flex-1 h-6 min-w-0 " + (inputStyles ? inputStyles : "")}
       />
     </div>
   );
