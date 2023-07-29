@@ -3,11 +3,11 @@ import {
   RADIO_OPTIONS_DIAGNOSIS,
   CHECK_OPTIONS_LANGUAGE,
   CHECK_OPTIONS_PROCEDURES,
-} from "../../constants";
-import Dropdown from "../../(components)/dropdown";
-import FormField from "../../(components)/formfield";
-import Navigator from "../../(components)/navigator";
-import Titlebar from "../../(components)/titlebar";
+} from "@/app/constants";
+import Dropdown from "@/app/(components)/dropdown";
+import FormField from "@/app/(components)/formfield";
+import Navigator from "@/app/(components)/navigator";
+import Titlebar from "@/app/(components)/titlebar";
 
 function ProtocolData() {
   return (

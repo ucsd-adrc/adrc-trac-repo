@@ -8,8 +8,8 @@ import {
 import Link from "next/link";
 
 import Titlebar from "@/app/(components)/titlebar";
-import Navigator from "../../(components)/navigator";
-import { PlaceholderComponent } from "../../constants";
+import Navigator from "@/app/(components)/navigator";
+import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./recruitments";
 import { ProtocolsAssigned } from "./protocols-assigned";
