@@ -53,7 +53,7 @@ function Page1() {
 
 function Page2() {
   return (
-    <section className="flex m-5 h-40 bg-slate-400 text-white">
+    <section className="flex m-5 h-40 bg-slate-300 text-white">
       <div className="flex-1 self-center text-center">Page 2 Content</div>
     </section>
   );
