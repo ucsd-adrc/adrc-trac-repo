@@ -8,7 +8,10 @@ import {
 import Link from "next/link";
 
 import Titlebar from "@/app/titlebar";
-import { Navigator } from "@/app/subjects/navigator";
+import Navigator from "../navigator";
+import { PlaceholderComponent } from "../constants";
+import { Contacts } from "./contacts";
+import { Recruitments } from "./recruitments";
 
 function Searchbar({
   labelClasses,
@@ -27,9 +30,9 @@ function Searchbar({
   );
 }
 
-function Dashboard() {
+function Header() {
   return (
-    <div className="p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
+    <section className="p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
       <div className="md:col-span-3 space-y-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
@@ -143,16 +146,35 @@ function Dashboard() {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 export default function Subjects() {
+  const SUBJECT_TABS = {
+    Contacts: <Contacts />,
+    Demographics: <PlaceholderComponent />,
+    "Congitive Hx": <PlaceholderComponent />,
+    "Medical Hx": <PlaceholderComponent />,
+    "📖 CONSENTS": <PlaceholderComponent />,
+    "📖 STATUS": <PlaceholderComponent />,
+    "📖 VISITS": <PlaceholderComponent />,
+    "📖 SCORES-BBL": <PlaceholderComponent />,
+    "📖 LAB/TESTING": <PlaceholderComponent />,
+    "Protocols Assigned": <PlaceholderComponent />,
+    Recruitment: <Recruitments />,
+  } as const;
+  type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
+
   return (
     <main>
       <Titlebar currPage="Subjects" />
-      <Dashboard />
-      <Navigator defaultTab={"Recruitment"} />
+      <Header />
+      <Navigator<ALLOWED_SUBJECT_TABS>
+        defaultTab={"Recruitment"}
+        tabMappings={SUBJECT_TABS}
+        className={"flex flex-wrap bg-charcoal"}
+      />
     </main>
   );
 }

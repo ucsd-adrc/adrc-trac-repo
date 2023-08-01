@@ -1,31 +1,21 @@
-export const MAIN_LINKS = {
-  "Professional Contacts": "./staff",
-  Protocols: "./protocols",
-  Subjects: "./subjects",
+export function PlaceholderComponent({}: {}): React.JSX.Element {
+  return (
+    <section className="justify-center bg-slate-400 m-5">
+      <div className="text-center">Placeholder Component</div>
+    </section>
+  );
+}
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",
-};
-export const MAIN_PAGES = ["Home", "Protocols", "Subjects", "Staff"] as const;
+} as const;
 
-export const SUBJECT_TABS = [
-  "Contacts",
-  "Demographics",
-  "Congitive Hx",
-  "Medical Hx",
-  "📖 CONSENTS",
-  "📖 STATUS",
-  "📖 VISITS",
-  "📖 SCORES-BBL",
-  "📖 LAB/TESTING",
-  "Protocols Assigned",
-  "Recruitment",
-] as const;
-
-export const PROTOCOL_TABS = ["Protocol Data", "Protocol Subjects"] as const;
-
-export type ALLOWED_MAIN_PAGES = (typeof MAIN_PAGES)[number];
-export type ALLOWED_SUBJECT_TABS = (typeof SUBJECT_TABS)[number];
-export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 
 export const RADIO_OPTIONS_DIAGNOSIS = [
   "Normal Control",

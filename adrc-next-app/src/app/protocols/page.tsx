@@ -1,5 +1,4 @@
 import {
-  ALLOWED_PROTOCOL_TABS,
   PROTOCOL_SEARCH_LIST,
   RADIO_OPTIONS_DIAGNOSIS,
   CHECK_OPTIONS_LANGUAGE,
@@ -7,8 +6,8 @@ import {
 } from "../constants";
 import Dropdown from "../dropdown";
 import FormField from "../formfield";
+import Navigator from "../navigator";
 import Titlebar from "../titlebar";
-import { Navigator } from "./navigator";
 
 function ProtocolData() {
   return (
@@ -265,10 +264,11 @@ function ProtocolSubjects() {
 }
 
 export default function Protocols() {
-  const tabs: { [key in ALLOWED_PROTOCOL_TABS]: React.ReactNode } = {
+  const PROTOCOL_TABS = {
     "Protocol Data": <ProtocolData />,
     "Protocol Subjects": <ProtocolSubjects />,
-  };
+  } as const;
+  type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
     <main>
@@ -342,7 +342,14 @@ export default function Protocols() {
             inputStyles="flex-1"
           />
         </section>
-        <Navigator defaultTab="Protocol Data" tabs={tabs} />
+        <Navigator<ALLOWED_PROTOCOL_TABS>
+          defaultTab={"Protocol Data"}
+          tabMappings={PROTOCOL_TABS}
+          className="flex flex-wrap ml-3"
+          tabClasses="p-1 px-2 border border-blue-700 rounded rounded-b-none bg-white"
+          currTabClass="!bg-pearl border-b-pearl font-bold text-gray-800"
+          selectionClass="p-5 -mt-px border border-blue-700"
+        />
       </div>
     </main>
   );

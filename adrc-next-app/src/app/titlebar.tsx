@@ -10,11 +10,11 @@ export default function Titlebar({
 }) {
   return (
     <ul className="flex p-3 bg-gunmetal bg-blend-darken gap-3">
-      {MAIN_PAGES.map((page: ALLOWED_MAIN_PAGES) => {
-        return (
+      {Object.entries(MAIN_PAGES).map(([page, link]) => {
+        return link == "#" ? undefined : (
           <Link
             key={page}
-            href={`./${page == "Home" ? "" : page.toLowerCase()}`}
+            href={link}
             className={
               "p-2 rounded text-white text-lg hover:bg-charcoal " +
               (currPage == page ? "bg-charcoal font-bold" : "")
