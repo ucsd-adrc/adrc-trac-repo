@@ -3,9 +3,10 @@ import { faker } from "@faker-js/faker";
 import { ProtocolData, STATUSES, columns } from "./columns";
 import DataTable from "../../../(components)/DataTable";
 import { useEffect, useState } from "react";
+import { ContactsButton } from "../recruitments";
 
 async function getData(): Promise<ProtocolData[]> {
-  return new Array(50).fill(null).map(() => ({
+  return new Array(5).fill(null).map(() => ({
     protocolID: faker.number.int(1000),
     protocol: "Protocol Name",
     link: "./protocols",
@@ -14,7 +15,8 @@ async function getData(): Promise<ProtocolData[]> {
     status: faker.helpers.arrayElement(STATUSES),
     statusReason: "Reason",
     statusComment: "Comment",
-    protocolSubjID: faker.number.int(100)
+    protocolSubjID: faker.number.int(100),
+    del: "🗑️",
   }))
 }
 

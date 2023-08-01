@@ -19,6 +19,7 @@ export interface ProtocolData {
   statusReason: string
   statusComment: string
   protocolSubjID: number
+  del: string
 }
 
 export const columns: ColumnDef<ProtocolData>[] = [
@@ -35,7 +36,7 @@ export const columns: ColumnDef<ProtocolData>[] = [
     header: 'Link',
     cell: info => {
       const link = info.getValue() as string
-      return <Link href={link ? link : "#"} className="flex justify-center pb-2">
+      return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
         👓
       </Link>
     }
@@ -83,68 +84,11 @@ export const columns: ColumnDef<ProtocolData>[] = [
     accessorKey: 'protocolSubjID',
     header: 'Protocol Subject ID',
   },
+  // {
+  //   accessorKey: 'del',
+  //   header: '️',
+  //   cell: info => {
+  //     return <button type='button' className='hover:bg-red-200'>{info.getValue() as string}</button>
+  //   }
+  // }
 ]
-
-// port of python "range" function to js
-const range = (len: number) => {
-  const arr = []
-  for (let i = 0; i < arr.length; i++) {
-    arr.push(i)
-  }
-  return arr
-}
-
-const protocols = ['NIA - ADRC Longitudinal Study', 'Brewer - ADRC vMRI Studies (non-DLB']
-
-const newProtocol = (): ProtocolData => {
-  return {
-    protocolID: faker.number.int(1000),
-    protocol: faker.helpers.arrayElement(protocols),
-    link: faker.internet.url(),
-    referralSrc: '',
-    statusDate: faker.date.anytime(),
-    status: faker.helpers.arrayElement(STATUSES),
-    statusReason: '',
-    statusComment: '',
-    protocolSubjID: faker.number.int(100),
-  }
-}
-
-export function makeData(...lens: number[]) {
-  const makeDataLevel = (depth = 0): ProtocolData[] => {
-    const len = lens[depth]!
-    return range(len).map((d): ProtocolData => {
-      return {
-        ...newProtocol(),
-        // subRows: lens[depth + 1] ? makeDataLevel(depth + 1) : undefined,
-      }
-    })
-  }
-
-  return makeDataLevel()
-}
-
-// export const mockData: ProtocolData[] = [
-//   {
-//     protocolID: 1,
-//     protocol: "NIA - ADRC Lognitudinal Study",
-//     link: new URL("./protocols?id=protocolIDHere&param2=value2"),
-//     referralSrc: "How did caller hear about ADRC?",
-//     statusDate: new Date("2023-03-23"),
-//     status: "Completed",
-//     statusReason: "reason example",
-//     statusComment: "comment example",
-//     protocolSubjID: 123,
-//   },
-//   {
-//     protocolID: 2,
-//     protocol: "Brewer - ADRC vMRI Studies (non-DLB)",
-//     link: new URL("./protocols?id=protocolIDHere&param2=value2"),
-//     referralSrc: "or Resource Referral Request",
-//     statusDate: new Date("2015-09-28"),
-//     status: "Completed",
-//     statusReason: "",
-//     statusComment: "",
-//     protocolSubjID: 144,
-//   },
-// ];
