@@ -12,7 +12,7 @@ import Navigator from "@/app/(components)/navigator";
 import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./recruitments";
-import { ProtocolsAssigned } from "./protocols-assigned";
+import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 
 function Searchbar({
   labelClasses,
