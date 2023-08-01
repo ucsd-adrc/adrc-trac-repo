@@ -20,6 +20,10 @@ async function getData(): Promise<ProtocolData[]> {
   }))
 }
 
+export function ADRCButton() {
+  return <button className="btn btn-padding self-end">ADRC #</button>;
+}
+
 export function ProtocolsAssigned() {
   const [data, setData] = useState<ProtocolData[]>([]);
   useEffect(() => {
@@ -30,14 +34,11 @@ export function ProtocolsAssigned() {
     })()
   }, [])
 
-  const contactsBtn = <ContactsButton />;
-
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex gap-2 justify-end">
-        {
-          contactsBtn
-        }
+        <ContactsButton />
+        <ADRCButton />
       </section>
       <section id="protoAssignTable">
         <DataTable<ProtocolData> columns={columns} data={data} setData={setData} editable />

@@ -25,7 +25,7 @@ function Table({ headers }: { headers: string[] }) {
 }
 
 export function ContactsButton() {
-  return <button className="btn btn-padding self-end">Contacts</button>;
+  return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
 export function Recruitments() {
