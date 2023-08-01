@@ -1,34 +1,39 @@
+'use client'
 import Dropdown from "@/app/(components)/dropdown";
 import FormField from "@/app/(components)/formfield";
+import { PhysicianData, columns } from "./columns";
+import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
-
-function Table({ headers }: { headers: string[] }) {
-  return (
-    <div className="bg-white">
-      <div className="flex">
-        <table className="text-left table-fixed w-full">
-          <thead>
-            <tr>
-              {headers.map((header) => {
-                return (
-                  <th key={header} scope="col" className="px-2 border-l-2 w-1/">
-                    {header}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-        </table>
-      </div>
-    </div>
-  );
-}
+import DataTable from "@/app/(components)/DataTable";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
+async function getData(): Promise<any[]> {
+  return new Array(3).fill(null).map(() => ({
+    physName: "Physician Name",
+    org: "Organization",
+    dept: "Department",
+    phone: 1234567890,
+    fax: 1234567890,
+    sent: false,
+    reqDate: new Date(faker.date.past({ years: 10 })),
+    respDate: new Date(faker.date.past({ years: 10 })),
+    note: "Note"
+  }))
+}
+
 export function Recruitments() {
+  const [data, setData] = useState<PhysicianData[]>([]);
+  useEffect(() => {
+    (async () => {
+      const result = await getData()
+      console.log(result)
+      setData(result)
+    })()
+  }, [])
+
   const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
@@ -38,18 +43,6 @@ export function Recruitments() {
   const faxSheetBtn = (
     <button className="btn btn-padding self-end">Fax Sheet</button>
   );
-
-  const physicianTableHeaders: string[] = [
-    "Physician Name",
-    "Organization",
-    "Department",
-    "Telephone",
-    "Fax",
-    "Sent",
-    "Request Date",
-    "Response Date",
-    "Note",
-  ];
 
   return (
     <div className="space-y-10 my-10">
@@ -187,7 +180,7 @@ export function Recruitments() {
             />
           </div>
         </div>
-        <Table headers={physicianTableHeaders} />
+        <DataTable<PhysicianData> data={data} columns={columns} setData={setData} />
       </section>
       <section
         id="trackingInfo"

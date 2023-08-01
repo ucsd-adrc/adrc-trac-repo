@@ -3,7 +3,7 @@ import { faker } from "@faker-js/faker";
 import { ProtocolData, STATUSES, columns } from "./columns";
 import DataTable from "../../../(components)/DataTable";
 import { useEffect, useState } from "react";
-import { ContactsButton } from "../recruitments";
+import { ContactsButton } from "../(recruitments)/recruitments";
 
 async function getData(): Promise<ProtocolData[]> {
   return new Array(5).fill(null).map(() => ({

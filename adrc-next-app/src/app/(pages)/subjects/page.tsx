@@ -11,7 +11,7 @@ import Titlebar from "@/app/(components)/titlebar";
 import Navigator from "@/app/(components)/navigator";
 import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
-import { Recruitments } from "./recruitments";
+import { Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 
 function Searchbar({
