@@ -28,9 +28,9 @@ export default function FormField({
         {radioOptions.map((option) => (
           <div key={option} className={"h-6 flex gap-1 " + inputStyles}>
             <input
+              title={option}
               type={inputType}
               name={labelName}
-              id={option}
               defaultChecked={option == defaultOption}
             />
             <label htmlFor={option}>{option}</label>
@@ -39,15 +39,13 @@ export default function FormField({
       </div>
     );
   }
+
   return (
-    <div className={className ? className : "flex justify-between gap-3 "}>
-      <label htmlFor={labelName} className={labelStyles}>
-        {labelPrompt}
-      </label>
+    <label className={className ? className : "flex justify-between gap-3 "}>
+      <div className={labelStyles}> {labelPrompt}</div>
       {inputType == "textarea" ? (
         <textarea
           name={labelName}
-          id={labelName}
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
         />
@@ -55,10 +53,9 @@ export default function FormField({
         <input
           type={inputType}
           name={labelName}
-          id={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
         />
       )}
-    </div>
+    </label>
   );
 }

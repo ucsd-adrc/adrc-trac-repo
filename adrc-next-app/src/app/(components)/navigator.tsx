@@ -1,6 +1,7 @@
 "use client";
 
-import { SetStateAction, useState, HTMLProps, Key } from "react";
+import { useState, HTMLProps } from "react";
+import { useSearchParams } from "next/navigation";
 
 interface NavbarEventTarget<ALLOWED_TABS> extends EventTarget {
   innerText: ALLOWED_TABS;
@@ -26,8 +27,12 @@ export default function Navigator<ALLOWED_TABS extends string>({
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
 }) {
-  const [currTab, setTab] = useState<ALLOWED_TABS>(defaultTab);
+  // Typecheck "tab" queryParam to set currTab to valid queried tab
+  const queriedTab = useSearchParams().get("tab");
   const allowedTabs = Object.keys(tabMappings);
+  allowedTabs.includes(queriedTab!) &&
+    (defaultTab = queriedTab as ALLOWED_TABS);
+  const [currTab, setTab] = useState<ALLOWED_TABS>(defaultTab);
 
   return (
     <section>

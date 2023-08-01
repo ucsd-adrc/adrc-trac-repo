@@ -1,5 +1,5 @@
-import Dropdown from "@/app/dropdown";
-import FormField from "../formfield";
+import Dropdown from "@/app/(components)/dropdown";
+import FormField from "@/app/(components)/formfield";
 import { useEffect, useState } from "react";
 
 function Table({ headers }: { headers: string[] }) {
@@ -24,10 +24,12 @@ function Table({ headers }: { headers: string[] }) {
   );
 }
 
+export function ContactsButton() {
+  return <button className="btn btn-padding self-end">Contacts</button>;
+}
+
 export function Recruitments() {
-  const contactsBtn = (
-    <button className="btn btn-padding self-end">Contacts</button>
-  );
+  const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
     <button className="btn btn-padding self-end">Preview Report</button>

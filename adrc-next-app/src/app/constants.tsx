@@ -1,6 +1,6 @@
 export function PlaceholderComponent({}: {}): React.JSX.Element {
   return (
-    <section className="justify-center bg-slate-400 m-5">
+    <section className="justify-center bg-slate-300 m-5">
       <div className="text-center">Placeholder Component</div>
     </section>
   );

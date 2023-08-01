@@ -7,11 +7,12 @@ import {
 
 import Link from "next/link";
 
-import Titlebar from "@/app/titlebar";
-import Navigator from "../navigator";
-import { PlaceholderComponent } from "../constants";
+import Titlebar from "@/app/(components)/titlebar";
+import Navigator from "@/app/(components)/navigator";
+import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./recruitments";
+import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 
 function Searchbar({
   labelClasses,
@@ -32,7 +33,7 @@ function Searchbar({
 
 function Header() {
   return (
-    <section className="p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
+    <section className="px-5 p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
       <div className="md:col-span-3 space-y-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
@@ -151,6 +152,8 @@ function Header() {
 }
 
 export default function Subjects() {
+  // TODO: conditionally render Book Icon rather than keeping emoji in tabname
+  // -- will need additional data structure determining which tabs need book icon
   const SUBJECT_TABS = {
     Contacts: <Contacts />,
     Demographics: <PlaceholderComponent />,
@@ -161,7 +164,7 @@ export default function Subjects() {
     "📖 VISITS": <PlaceholderComponent />,
     "📖 SCORES-BBL": <PlaceholderComponent />,
     "📖 LAB/TESTING": <PlaceholderComponent />,
-    "Protocols Assigned": <PlaceholderComponent />,
+    "Protocols Assigned": <ProtocolsAssigned />,
     Recruitment: <Recruitments />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
@@ -173,7 +176,7 @@ export default function Subjects() {
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
-        className={"flex flex-wrap bg-charcoal"}
+        className={"flex flex-wrap bg-charcoal px-5"}
       />
     </main>
   );

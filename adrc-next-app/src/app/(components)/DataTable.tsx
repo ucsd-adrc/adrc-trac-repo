@@ -1,0 +1,105 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { Dispatch, SetStateAction } from "react";
+
+export default function DataTable<TData>({
+  data,
+  columns,
+  editable = false,
+  paginated = false,
+  setData
+}: {
+  data: TData[]
+  columns: ColumnDef<TData>[]
+  editable?: boolean
+  paginated?: boolean
+  setData?: Dispatch<SetStateAction<TData[]>>
+}) {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
+  })
+
+  return (
+    <div className="rounded-md border bg-white w-full p-2 space-y-2">
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map(headerGroup => (
+            <TableRow key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <TableHead key={header.id}>
+                  {header.isPlaceholder ? null : flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
+                  )}
+                </TableHead>
+              ))
+              }
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {table.getRowModel().rows.map(row => (
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map(cell => (
+                <TableCell key={cell.id} className="py-1">
+                  {flexRender(
+                    cell.column.columnDef.cell,
+                    cell.getContext()
+                  )
+                  }
+                </TableCell>
+              ))
+              }
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <div className="flex gap-2 justify-end">
+        {
+          paginated && <>
+            <button
+              type='button'
+              disabled={!table.getCanPreviousPage()}
+              onClick={() => table.setPageIndex(0)}
+              className="border rounded p-1">
+              {'<<'}
+            </button>
+            <button
+              type='button'
+              disabled={!table.getCanPreviousPage()}
+              onClick={() => table.previousPage()}
+              className="border rounded p-1">
+              {'< '}
+            </button>
+            <button
+              type='button'
+              disabled={!table.getCanNextPage()}
+              onClick={() => table.nextPage()}
+              className="border rounded p-1">
+              {' >'}
+            </button>
+            <button
+              type='button'
+              disabled={!table.getCanNextPage()}
+              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+              className="border rounded p-1">
+              {'>>'}
+            </button>
+          </>
+        }
+        {
+          editable &&
+          <button
+            type='button'
+            onClick={() => setData!(data.concat([[]] as TData[]))}
+            className="border rounded p-1 px-4">
+            +
+          </button>
+        }
+      </div>
+    </div>
+  )
+}
