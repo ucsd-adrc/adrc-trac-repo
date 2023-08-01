@@ -46,7 +46,7 @@ export const columns: ColumnDef<PhysicianData>[] = [
         const newDate = date ? new Date(date) : new Date();
         return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       };
-      return <input title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
+      return <input disabled title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
     }
   },
   {
@@ -57,7 +57,7 @@ export const columns: ColumnDef<PhysicianData>[] = [
         const newDate = date ? new Date(date) : new Date();
         return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       };
-      return <input title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
+      return <input disabled title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
     }
   },
   {
