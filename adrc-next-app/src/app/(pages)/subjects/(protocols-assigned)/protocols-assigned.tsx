@@ -28,10 +28,17 @@ export function ProtocolsAssigned() {
     })()
   }, [])
 
+  const contactsBtn = <ContactsButton />;
+
   return (
     <div className="m-5 space-y-5">
+      <section id="protoAssignHeader" className="flex gap-2 justify-end">
+        {
+          contactsBtn
+        }
+      </section>
       <section id="protoAssignTable">
-        <DataTable columns={columns} data={data} />
+        <DataTable<ProtocolData> columns={columns} data={data} setData={setData} editable />
       </section>
     </div>
   );
