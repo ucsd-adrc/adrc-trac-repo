@@ -33,7 +33,7 @@ function Searchbar({
 
 function Header() {
   return (
-    <section className="p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
+    <section className="px-5 p-2 grid md:grid-cols-5 gap-4 bg-charcoal text-white">
       <div className="md:col-span-3 space-y-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
@@ -176,7 +176,7 @@ export default function Subjects() {
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
-        className={"flex flex-wrap bg-charcoal"}
+        className={"flex flex-wrap bg-charcoal px-5"}
       />
     </main>
   );
