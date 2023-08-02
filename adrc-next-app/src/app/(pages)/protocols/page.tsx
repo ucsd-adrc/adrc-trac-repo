@@ -6,8 +6,7 @@ import FormField from "@/app/(components)/formfield";
 import Navigator from "@/app/(components)/navigator";
 import Titlebar from "@/app/(components)/titlebar";
 import { ProtocolData } from "./ProtocolData";
-
-
+import { ProtocolSubjects } from "./ProtocolSubjects";
 
 export default function Protocols() {
   const PROTOCOL_TABS = {
