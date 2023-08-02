@@ -1,12 +1,11 @@
-import { PhoneNumberDefinition } from "@faker-js/faker"
 import { ColumnDef } from "@tanstack/react-table"
 
 export interface PhysicianData {
   physName: string,
   org: string,
   dept: string,
-  phone: PhoneNumberDefinition,
-  fax: PhoneNumberDefinition,
+  phone: string,
+  fax: string,
   sent: boolean,
   reqDate: Date,
   respDate: Date,

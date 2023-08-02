@@ -164,7 +164,7 @@ async function getData(): Promise<ProfessionalContactData[]> {
   return new Array(5).fill(null).map(() => ({
     name: `${faker.person.lastName()}, ${faker.person.firstName()}`,
     org: faker.company.name(),
-    phone: faker.phone.number(),
+    phone: faker.phone.number("+1-123-###-####"),
     email: faker.internet.email()
   }))
 }
