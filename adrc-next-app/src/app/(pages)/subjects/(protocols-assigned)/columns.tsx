@@ -3,10 +3,13 @@ import Link from 'next/link';
 
 export const STATUSES = [
   "Completed",
-  "",
+  "Pending",
+  "Referred",
+  "Declined",
+  "Excluded"
 ] as const;
 
-type protocolStatus = typeof STATUSES[number];
+export type protocolStatus = typeof STATUSES[number];
 
 export interface ProtocolData {
   protocolID: number
