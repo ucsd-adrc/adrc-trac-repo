@@ -1,4 +1,4 @@
-import { ColumnDef } from '@tanstack/react-table';
+import { CellContext, ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
 
 export const STATUSES = [
@@ -21,6 +21,26 @@ export interface ProtocolData {
   del: string
 }
 
+export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const getDateString = (date?: Date) => {
+    const newDate = date ? new Date(date) : new Date();
+    return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+
+  return (<input
+    title={info.column.columnDef.header as string}
+    type='date'
+    defaultValue={getDateString(info.getValue() as Date)}
+  />);
+}
+
+export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const link = info.getValue() as string
+  return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
+    👓
+  </Link>
+}
+
 export const columns: ColumnDef<ProtocolData>[] = [
   {
     accessorKey: 'protocol',
@@ -33,12 +53,7 @@ export const columns: ColumnDef<ProtocolData>[] = [
   {
     accessorKey: 'link',
     header: 'Link',
-    cell: info => {
-      const link = info.getValue() as string
-      return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
-        👓
-      </Link>
-    }
+    cell: LinkCell<ProtocolData>
   },
   {
     accessorKey: 'referralSrc',
@@ -50,13 +65,7 @@ export const columns: ColumnDef<ProtocolData>[] = [
   {
     accessorKey: 'statusDate',
     header: 'Status Date',
-    cell: info => {
-      const getDateString = (date?: Date) => {
-        const newDate = date ? new Date(date) : new Date();
-        return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      };
-      return <input title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
-    }
+    cell: DateCell<ProtocolData>
   },
   {
     accessorKey: 'status',
