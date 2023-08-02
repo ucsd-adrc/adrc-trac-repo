@@ -1,78 +1,198 @@
+'use client'
+import FormField from "@/app/(components)/formfield";
 import Navigator from "@/app/(components)/navigator";
 import Titlebar from "@/app/(components)/titlebar";
+import { ProfessionalContactData, columns } from "./columns";
+import { faker } from "@faker-js/faker";
+import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
+import DataTable from "@/app/(components)/DataTable";
+import { cn } from "@/lib/utils";
+import Dropdown from "@/app/(components)/dropdown";
+import { CHECK_STAFF_CHARACTERISTICS } from "@/app/constants";
 
 function SearchBar() {
   return (
-    <search className="flex space-x-5 items-center">
-      <h3>Find:</h3>
-      <input
-        type="text"
-        name="query"
-        id="searchInput"
-        aria-label="search bar input"
-        className="rounded-lg p-2"
+    <search className="flex-1">
+      <FormField
+        labelName="staffQuery"
+        labelPrompt="Find"
+        labelStyles="font-bold"
+        inputType="text"
       />
     </search>
   );
 }
 
-function ContactsTable() {
+const ADRCPhoneListButton = forwardRef<
+  HTMLButtonElement,
+  HTMLAttributes<HTMLButtonElement>
+>(({ className, ...props }, ref) => (
+  <button
+    ref={ref}
+    type="button"
+    className={cn("btn btn-padding", className)}
+    {...props}
+  >
+    ADRC Phone List
+  </button>
+))
+ADRCPhoneListButton.displayName = "Button"
+
+const StaffInfo = ({ className, ...props }: {
+  className?: HTMLProps<HTMLElement>["className"],
+} | & ComponentProps<'section'>) => {
+
+  const borderStyles = "border border-blue-700 p-5"
+  const staffAffilStyles = "w-28"
+
   return (
-    <div className="bg-white">
-      <div className="flex">
-        <table className="text-left table-fixed w-full">
-          <thead>
-            <tr>
-              <th scope="col" className="px-2 border-l-2 w-1/">
-                Name
-              </th>
-              <th scope="col" className="px-2 border-l-2 w-1/">
-                Organization
-              </th>
-              <th scope="col" className="px-2 border-l-2 w-1/">
-                Telephone
-              </th>
-              <th scope="col" className="px-2 border-l-2 w-1/">
-                Email
-              </th>
-            </tr>
-          </thead>
-        </table>
+    <div className="space-y-5">
+      <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
+        <div className="flex gap-3 grow">
+          <div className="self-end w-10">Name</div>
+          <FormField
+            inputType="text"
+            labelName="fName"
+            labelPrompt="First"
+            className="grid flex-1"
+          />
+          <FormField
+            inputType="text"
+            labelName="mName"
+            labelPrompt="Middle"
+            className="grid flex-1"
+          />
+          <FormField
+            inputType="text"
+            labelName="lName"
+            labelPrompt="Last"
+            className="grid flex-1"
+          />
+          <FormField
+            inputType="text"
+            labelName="cred"
+            labelPrompt="Credential"
+            className="grid"
+          />
+        </div>
+        <div className="flex gap-3 flex-1 justify-end">
+          <FormField
+            inputType="number"
+            labelName="recID"
+            labelPrompt="Staff Rec ID"
+            labelStyles="whitespace-nowrap"
+            className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
+          />
+          <FormField
+            inputType="date"
+            labelName="recDate"
+            labelPrompt="Create Date"
+            labelStyles="whitespace-nowrap"
+            className="flex justify-between gap-3 lg:grid lg:gap-0"
+          />
+        </div>
       </div>
-    </div>
-  );
+      <div className="space-y-5">
+        <h2>Staff Affiliation/Characteristics</h2>
+        <div className={borderStyles + " flex gap-3"}>
+          <div className="flex-1 grid gap-3">
+            <Dropdown
+              labelName="staffType"
+              labelPrompt="Staff Type"
+              labelStyles={staffAffilStyles}
+            />
+            <FormField
+              inputType="text"
+              labelName="org"
+              labelPrompt="Organization"
+              labelStyles={staffAffilStyles}
+            />
+            <FormField
+              inputType="text"
+              labelName="dept"
+              labelPrompt="Department"
+              labelStyles={staffAffilStyles}
+            />
+            <FormField
+              inputType="text"
+              labelName="medGrp"
+              labelPrompt="Medical Group"
+              labelStyles={staffAffilStyles}
+            />
+            <FormField
+              inputType="text"
+              labelName="spec"
+              labelPrompt="Specialty"
+              labelStyles={staffAffilStyles}
+            />
+            <div className="flex gap-5">
+              <Dropdown
+                labelName="suiterm"
+                labelPrompt="Suite/Rm"
+                labelStyles={staffAffilStyles}
+              />
+              <FormField
+                inputType="number"
+                labelName="mailCode"
+                labelPrompt="Mail Code"
+                labelStyles={staffAffilStyles}
+              />
+            </div>
+          </div>
+          <div className="flex-1 grid gap-3">
+            <FormField
+              inputType="date"
+              labelName="inactiveDate"
+              labelPrompt="Inactive"
+            />
+            <FormField
+              inputType="checkbox"
+              labelName="staffCharacteristics"
+              labelPrompt=""
+              inputStyles="justify-between"
+              radioOptions={CHECK_STAFF_CHARACTERISTICS}
+              className="grid gap-3 w-min -mt-3"
+              flipped
+            />
+          </div>
+        </div>
+      </div>
+    </div>);
 }
 
-function Page1() {
-  return (
-    <section className="flex m-5 h-40 bg-white">
-      <div className="flex-1 self-center text-center">Page 1 Content</div>
-    </section>
-  );
-}
-
-function Page2() {
-  return (
-    <section className="flex m-5 h-40 bg-slate-300 text-white">
-      <div className="flex-1 self-center text-center">Page 2 Content</div>
-    </section>
-  );
+async function getData(): Promise<ProfessionalContactData[]> {
+  return new Array(5).fill(null).map(() => ({
+    name: `${faker.person.lastName()}, ${faker.person.firstName()}`,
+    org: faker.company.name(),
+    phone: faker.phone.number(),
+    email: faker.internet.email()
+  }))
 }
 
 export default function Staff() {
-  const tabMappings = {
-    Page1: <Page1 />,
-    Page2: <Page2 />,
-  } as const;
-  type ALLOWED_TABS = keyof typeof tabMappings;
+  const [data, setData] = useState<ProfessionalContactData[]>([]);
+  useEffect(() => {
+    (async () => {
+      const result = await getData()
+      console.log(result)
+      setData(result)
+    })()
+  }, [])
 
   return (
     <main>
       <Titlebar currPage="Professional Contacts" />
-      <Navigator<ALLOWED_TABS> defaultTab={"Page1"} tabMappings={tabMappings} />
       <div className="m-5 space-y-5">
-        <SearchBar />
-        <ContactsTable />
+        <section id="staffHeader" className="flex gap-5 items-center justify-between">
+          <SearchBar />
+          <ADRCPhoneListButton className="flex-initial" />
+        </section>
+        <section id="staffTable">
+          <DataTable columns={columns} data={data} setData={setData} />
+        </section>
+        <section id="staffInfo">
+          <StaffInfo />
+        </section>
       </div>
     </main>
   );

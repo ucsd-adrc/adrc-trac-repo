@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import React, { HTMLInputTypeAttribute, HTMLProps } from "react";
 
 export default function FormField({
@@ -10,6 +11,7 @@ export default function FormField({
   rows = 2,
   radioOptions = [],
   defaultOption,
+  flipped = false
 }: {
   labelName: string;
   labelPrompt: string;
@@ -20,23 +22,40 @@ export default function FormField({
   rows?: number;
   radioOptions?: string[];
   defaultOption?: string;
+  flipped?: boolean
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     return (
-      <div className={"flex gap-5 " + className}>
+      <div className={cn("flex gap-5", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
         {radioOptions.map((option) => (
           <div key={option} className={"h-6 flex gap-1 " + inputStyles}>
-            <input
-              title={option}
-              type={inputType}
-              name={labelName}
-              defaultChecked={option == defaultOption}
-            />
-            <label htmlFor={option}>{option}</label>
+            {flipped ? (
+              <>
+                <label htmlFor={option}>{option}</label>
+                <input
+                  title={option}
+                  type={inputType}
+                  name={labelName}
+                  defaultChecked={option == defaultOption}
+                />
+              </>
+            ) : (
+              <>
+                <input
+                  title={option}
+                  type={inputType}
+                  name={labelName}
+                  defaultChecked={option == defaultOption}
+                />
+                <label htmlFor={option}>{option}</label>
+              </>
+            )
+            }
           </div>
-        ))}
-      </div>
+        ))
+        }
+      </div >
     );
   }
 

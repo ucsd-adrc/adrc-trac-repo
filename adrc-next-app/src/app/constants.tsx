@@ -1,4 +1,4 @@
-export function PlaceholderComponent({}: {}): React.JSX.Element {
+export function PlaceholderComponent({ }: {}): React.JSX.Element {
   return (
     <section className="justify-center bg-slate-300 m-5">
       <div className="text-center">Placeholder Component</div>
@@ -45,6 +45,14 @@ export const CHECK_OPTIONS_PROCEDURES = [
   "Skin Biopsy",
   "Brain Autopsy",
 ];
+
+export const CHECK_STAFF_CHARACTERISTICS = [
+  "Active",
+  "Physician",
+  "UCSD",
+  "ADRC",
+  "Promatora"
+]
 
 export const PLACEHOLDER_LIST = ["test A", "test B", "test C"];
 
