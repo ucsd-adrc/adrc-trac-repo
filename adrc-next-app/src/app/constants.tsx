@@ -54,6 +54,14 @@ export const CHECK_STAFF_CHARACTERISTICS = [
   "Promatora"
 ]
 
+export const LANGUAGES = [
+  "English",
+  "Spanish",
+  "Bilingual"
+] as const;
+
+export type Language = typeof LANGUAGES[number]
+
 export const PLACEHOLDER_LIST = ["test A", "test B", "test C"];
 
 export const PROTOCOL_SEARCH_LIST = [
