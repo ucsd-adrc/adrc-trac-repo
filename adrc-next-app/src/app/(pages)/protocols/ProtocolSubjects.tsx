@@ -16,7 +16,7 @@ async function getData(): Promise<ProtocolSubjectData[]> {
     language: faker.helpers.arrayElement(LANGUAGES),
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
-    link: "./Subjects",
+    link: "./subjects",
     clinImpression: "",
     status: faker.helpers.arrayElement(STATUSES),
     statusDate: faker.date.past({ years: 10 }),
