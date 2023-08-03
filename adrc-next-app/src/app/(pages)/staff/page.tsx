@@ -6,7 +6,8 @@ import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useSt
 import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS, STATES_ABBREV_LIST } from "@/app/constants";
+import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 
 function SearchBar() {
   return (
@@ -20,6 +21,23 @@ function SearchBar() {
     </search>
   );
 }
+
+const PrefillAdressButton = forwardRef<
+  HTMLButtonElement,
+  HTMLAttributes<HTMLButtonElement>
+>(({ className, ...props }, ref) => (
+  <button
+    ref={ref}
+    type="button"
+    className={cn("btn btn-padding", className)}
+    {...props}
+  >
+    UCSD
+    <br />
+    Default
+  </button>
+))
+PrefillAdressButton.displayName = "Button"
 
 const ADRCPhoneListButton = forwardRef<
   HTMLButtonElement,
@@ -40,9 +58,10 @@ const StaffInfo = ({ className, ...props }: {
   className?: HTMLProps<HTMLElement>["className"],
 } | & ComponentProps<'section'>) => {
 
-  const sectionStyles = "border border-blue-700 p-5 flex gap-3"
+  const sectionStyles = "border border-blue-700 p-5"
   const staffAffilStyles = "w-28"
   const contactInfoStyles = "w-36"
+  const primInfoStyles = "w-16 whitespace-nowrap"
 
   return (
     <div className="space-y-5">
@@ -94,7 +113,7 @@ const StaffInfo = ({ className, ...props }: {
       <div className="space-y-5">
         <div className="space-y-2">
           <h2> Staff Affiliation/Characteristics </h2>
-          <div className={sectionStyles}>
+          <div className={sectionStyles + " flex gap-3"}>
             <div className="flex-1 grid gap-3">
               <Dropdown
                 labelName="staffType"
@@ -236,7 +255,68 @@ const StaffInfo = ({ className, ...props }: {
 
         <div className="space-y-2">
           <h2> Primary Info </h2>
-          <div className={sectionStyles}></div>
+          <div className={sectionStyles + " space-y-3"}>
+            <div className="flex gap-3">
+              <div className="flex-1 space-y-3">
+                <FormField
+                  inputType="text"
+                  labelName="street1"
+                  labelPrompt="Street 1"
+                  labelStyles={primInfoStyles}
+                />
+                <FormField
+                  inputType="text"
+                  labelName="street2"
+                  labelPrompt="Street 2"
+                  labelStyles={primInfoStyles}
+                />
+              </div>
+              <PrefillAdressButton />
+            </div>
+            <div className="flex gap-3">
+              <FormField
+                inputType="text"
+                labelName="city"
+                labelPrompt="City"
+                labelStyles={primInfoStyles}
+                className="flex-1 flex gap-3 justify-between"
+              />
+              <Dropdown
+                labelName="state"
+                labelPrompt="State"
+                inputStyles="w-16"
+                datalistID="states_list"
+              />
+              <datalist id={"states_list"}>
+                {STATES_ABBREV_LIST.map((option) => (
+                  <option key={option} value={option} />
+                ))}
+              </datalist>
+              <FormField
+                inputType="number"
+                labelName="zip"
+                labelPrompt="Zip"
+                inputStyles="w-24"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2>Outreach</h2>
+          <div className={sectionStyles + " space-y-3"}>
+            <FormField
+              inputType="date"
+              labelName="visitDate"
+              labelPrompt="Date outreach visit made"
+            />
+            <FormField
+              inputType="textarea"
+              labelName="visitNotes"
+              labelPrompt="Visit notes"
+              className="grid gap-1"
+            />
+          </div>
         </div>
       </div>
     </div >);
@@ -273,6 +353,23 @@ export default function Staff() {
         </section>
         <section id="staffInfo">
           <StaffInfo />
+        </section>
+        <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
+          <button title="first" type="button" className="col btn btn-gray">
+            <ChevronDoubleLeftIcon className="h-6 w-6" />
+          </button>
+          <button title="prev" type="button" className="col btn btn-gray">
+            <ChevronLeftIcon className="h-6 w-6" />
+          </button>
+          <button title="next" type="button" className="col btn btn-gray">
+            <ChevronRightIcon className="h-6 w-6" />
+          </button>
+          <button title="last" type="button" className="col btn btn-gray">
+            <ChevronDoubleRightIcon className="h-6 w-6" />
+          </button>
+          <button title="Add New" type="button" className="col btn btn-gray">
+            <PlusIcon className="h-6 w-6" />
+          </button>
         </section>
       </div>
     </main>
