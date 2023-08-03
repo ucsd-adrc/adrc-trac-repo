@@ -4,7 +4,7 @@ import { MAIN_PAGES } from "../constants";
 
 export default function Home() {
   return (
-    <main className="space-y-5">
+    <main className="space-y-5 sm:overflow-auto min-w-[640px]">
       <Titlebar currPage="Home" />
       <section id="homeTitle" className="px-5">
         <div className="flex h-32 bg-charcoal border-double border-4 pt-4 md:pt-12 items-center">
@@ -15,7 +15,7 @@ export default function Home() {
         </div>
       </section>
       <section id="homeNav" className="px-5">
-        <div className="flex flex-wrap justify-between gap-5 whitespace-nowrap">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4 whitespace-nowrap">
           {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
@@ -29,7 +29,7 @@ export default function Home() {
                 className={
                   link.match(/\/$|\#/)
                     ? "hidden"
-                    : "flex-initial space-y-2 w-[20rem]"
+                    : "flex-initial space-y-2"
                 }
               >
                 <Link href={link} className={commonClasses}>
