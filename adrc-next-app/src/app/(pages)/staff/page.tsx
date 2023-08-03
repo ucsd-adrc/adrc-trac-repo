@@ -40,8 +40,9 @@ const StaffInfo = ({ className, ...props }: {
   className?: HTMLProps<HTMLElement>["className"],
 } | & ComponentProps<'section'>) => {
 
-  const borderStyles = "border border-blue-700 p-5"
+  const sectionStyles = "border border-blue-700 p-5 flex gap-3"
   const staffAffilStyles = "w-28"
+  const contactInfoStyles = "w-36"
 
   return (
     <div className="space-y-5">
@@ -91,71 +92,154 @@ const StaffInfo = ({ className, ...props }: {
         </div>
       </div>
       <div className="space-y-5">
-        <h2>Staff Affiliation/Characteristics</h2>
-        <div className={borderStyles + " flex gap-3"}>
-          <div className="flex-1 grid gap-3">
-            <Dropdown
-              labelName="staffType"
-              labelPrompt="Staff Type"
-              labelStyles={staffAffilStyles}
-            />
-            <FormField
-              inputType="text"
-              labelName="org"
-              labelPrompt="Organization"
-              labelStyles={staffAffilStyles}
-            />
-            <FormField
-              inputType="text"
-              labelName="dept"
-              labelPrompt="Department"
-              labelStyles={staffAffilStyles}
-            />
-            <FormField
-              inputType="text"
-              labelName="medGrp"
-              labelPrompt="Medical Group"
-              labelStyles={staffAffilStyles}
-            />
-            <FormField
-              inputType="text"
-              labelName="spec"
-              labelPrompt="Specialty"
-              labelStyles={staffAffilStyles}
-            />
-            <div className="flex gap-5">
+        <div className="space-y-2">
+          <h2> Staff Affiliation/Characteristics </h2>
+          <div className={sectionStyles}>
+            <div className="flex-1 grid gap-3">
               <Dropdown
-                labelName="suiterm"
-                labelPrompt="Suite/Rm"
+                labelName="staffType"
+                labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
               />
               <FormField
-                inputType="number"
-                labelName="mailCode"
-                labelPrompt="Mail Code"
+                inputType="text"
+                labelName="org"
+                labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
+              />
+              <FormField
+                inputType="text"
+                labelName="dept"
+                labelPrompt="Department"
+                labelStyles={staffAffilStyles}
+              />
+              <FormField
+                inputType="text"
+                labelName="medGrp"
+                labelPrompt="Medical Group"
+                labelStyles={staffAffilStyles}
+              />
+              <FormField
+                inputType="text"
+                labelName="spec"
+                labelPrompt="Specialty"
+                labelStyles={staffAffilStyles}
+              />
+              <div className="flex gap-5">
+                <Dropdown
+                  labelName="suiterm"
+                  labelPrompt="Suite/Rm"
+                  labelStyles={staffAffilStyles}
+                />
+                <FormField
+                  inputType="number"
+                  labelName="mailCode"
+                  labelPrompt="Mail Code"
+                  labelStyles={staffAffilStyles}
+                />
+              </div>
+            </div>
+            <div className="flex-1 grid gap-3">
+              <FormField
+                inputType="date"
+                labelName="inactiveDate"
+                labelPrompt="Inactive"
+              />
+              <FormField
+                inputType="checkbox"
+                labelName="staffCharacteristics"
+                labelPrompt=""
+                inputStyles="justify-between"
+                radioOptions={CHECK_STAFF_CHARACTERISTICS}
+                className="grid gap-3 w-min -mt-3"
+                flipped
               />
             </div>
           </div>
-          <div className="flex-1 grid gap-3">
-            <FormField
-              inputType="date"
-              labelName="inactiveDate"
-              labelPrompt="Inactive"
-            />
-            <FormField
-              inputType="checkbox"
-              labelName="staffCharacteristics"
-              labelPrompt=""
-              inputStyles="justify-between"
-              radioOptions={CHECK_STAFF_CHARACTERISTICS}
-              className="grid gap-3 w-min -mt-3"
-              flipped
-            />
+        </div>
+
+        <div className="space-y-2">
+          <h2> Contact Info </h2>
+          <div className={sectionStyles}>
+            <div className="grid grid-cols-7 gap-3">
+              <FormField
+                inputType="tel"
+                labelName="primTel"
+                labelPrompt="Primary Tel"
+                labelStyles={contactInfoStyles}
+                className="col-span-4 flex gap-3 justify-between self-end"
+              />
+              <FormField
+                inputType="number"
+                labelName="primExt"
+                labelPrompt="Ext"
+                className="col-span-1 grid gap-1"
+              />
+              <FormField
+                inputType="text"
+                labelName="primTelNote"
+                labelPrompt="Note"
+                className="col-span-2 grid gap-1"
+              />
+              <FormField
+                inputType="tel"
+                labelName="primFax"
+                labelPrompt="Primary Fax"
+                labelStyles={contactInfoStyles}
+                className="col-span-4 flex gap-3 justify-between"
+              />
+              <br />
+              <FormField
+                inputType="text"
+                labelName="primFaxNote"
+                labelPrompt=""
+                className="flex col-span-2"
+              />
+              <FormField
+                inputType="tel"
+                labelName="medRecTel"
+                labelPrompt="Med Records Tel"
+                labelStyles={contactInfoStyles}
+                className="col-span-4 flex gap-3 justify-between"
+              />
+              <FormField
+                inputType="tel"
+                labelName="medRecFax"
+                labelPrompt="Med Records Fax"
+                labelStyles={contactInfoStyles}
+                className="col-span-4 flex gap-3 justify-between"
+              />
+              <FormField
+                inputType="email"
+                labelName="primEmail"
+                labelPrompt="Primary Email"
+                labelStyles={contactInfoStyles}
+                className="col-span-7 flex gap-3 justify-between"
+              />
+              <FormField
+                inputType="email"
+                labelName="altEmail"
+                labelPrompt="Alternate Email"
+                labelStyles={contactInfoStyles}
+                className="col-span-7 flex gap-3 justify-between"
+              />
+              <FormField
+                inputType="url"
+                labelName="webSite"
+                labelPrompt="Web Site"
+                labelStyles={contactInfoStyles}
+                className="col-span-7 flex gap-3 justify-between"
+              />
+            </div>
           </div>
         </div>
+
+        <div className="space-y-2">
+          <h2> Primary Info </h2>
+          <div className={sectionStyles}></div>
+        </div>
       </div>
-    </div>);
+    </div >);
 }
 
 async function getData(): Promise<ProfessionalContactData[]> {
