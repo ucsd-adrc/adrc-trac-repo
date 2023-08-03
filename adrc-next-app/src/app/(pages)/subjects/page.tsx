@@ -170,7 +170,7 @@ export default function Subjects() {
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
   return (
-    <main>
+    <main className="sm:overflow-auto min-w-[640px]">
       <Titlebar currPage="Subjects" />
       <Header />
       <Navigator<ALLOWED_SUBJECT_TABS>

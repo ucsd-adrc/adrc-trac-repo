@@ -84,17 +84,18 @@ export function Recruitments() {
               labelName="initSource"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
+              className="grid gap-3 lg:flex lg:justify-between"
             />
             <Dropdown
               labelName="initPeer"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
-              className="grid gap-3 md:flex md:justify-between"
+              className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
             />
             <Dropdown
               labelName="initResearch"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
-              className="grid gap-3 md:flex md:justify-between"
+              className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
             />
           </div>
@@ -103,12 +104,12 @@ export function Recruitments() {
               inputType="date"
               labelName="initDate"
               labelPrompt="Date Initial Contact"
-              labelStyles="w-[16rem]"
+              labelStyles="w-[16rem] xl:w-[8rem]"
             />
             <Dropdown
               labelName="initName"
               labelPrompt="Physician Name"
-              labelStyles="w-[16rem]"
+              labelStyles="w-[16rem] xl:w-[8rem]"
             />
             <p>(or Recruiter's Name, if not a Physician Referral)</p>
           </div>
