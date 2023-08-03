@@ -13,7 +13,7 @@ function SearchBar() {
     <search className="flex-1">
       <FormField
         labelName="staffQuery"
-        labelPrompt="Find"
+        labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
       />

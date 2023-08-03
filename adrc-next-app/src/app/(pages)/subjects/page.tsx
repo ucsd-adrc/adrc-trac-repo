@@ -23,7 +23,7 @@ function Searchbar({
   return (
     <search className="flex w-full">
       <label htmlFor="search" className={labelClasses}>
-        Find
+        Search
       </label>
       <input type="text" name="search" id="search" className={inputClasses} />
     </search>
