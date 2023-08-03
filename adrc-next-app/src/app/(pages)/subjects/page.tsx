@@ -7,9 +7,9 @@ import {
 
 import Link from "next/link";
 
-import Navigator from "@/app/(components)/navigator";
-import FormField from "@/app/(components)/formfield";
-import Dropdown from "@/app/(components)/dropdown";
+import Navigator from "@/components/ui/navigator";
+import FormField from "@/components/ui/formfield";
+import Dropdown from "@/components/ui/dropdown";
 import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Recruitments } from "./(recruitments)/recruitments";

@@ -1,10 +1,10 @@
 'use client'
+import DataTable from "@/components/ui/DataTable";
 import { faker } from "@faker-js/faker";
-import { ProtocolSubjectData, columns } from "./columns";
-import { LANGUAGES } from "@/app/constants";
-import { STATUSES } from "../subjects/(protocols-assigned)/columns";
 import { useEffect, useState } from "react";
-import DataTable from "@/app/(components)/DataTable";
+import { LANGUAGES } from "@/app/constants";
+import { ProtocolSubjectData, columns } from "./columns";
+import { STATUSES } from "../subjects/(protocols-assigned)/columns";
 
 async function getData(): Promise<ProtocolSubjectData[]> {
   return new Array(10).fill(null).map(() => ({

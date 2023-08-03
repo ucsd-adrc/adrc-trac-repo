@@ -1,14 +1,12 @@
-import {
-  PROTOCOL_SEARCH_LIST,
-} from "@/app/constants";
-import Dropdown from "@/app/(components)/dropdown";
-import FormField from "@/app/(components)/formfield";
-import Navigator from "@/app/(components)/navigator";
+import Dropdown from "@/components/ui/dropdown";
+import FormField from "@/components/ui/formfield";
+import Navigator from "@/components/ui/navigator";
+import { ComponentProps, HTMLProps } from "react";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
+import { cn } from "@/lib/utils";
+import { PROTOCOL_SEARCH_LIST } from "@/app/constants";
 import { ProtocolData } from "./ProtocolData";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ComponentProps, HTMLProps } from "react";
-import { cn } from "@/lib/utils";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 
 const Header = ({ className, ...props }: {
   className: HTMLProps<HTMLElement>['className'],

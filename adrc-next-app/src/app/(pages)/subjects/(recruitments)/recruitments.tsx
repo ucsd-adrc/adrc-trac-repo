@@ -1,10 +1,10 @@
 'use client'
-import Dropdown from "@/app/(components)/dropdown";
-import FormField from "@/app/(components)/formfield";
+import Dropdown from "@/components/ui/dropdown";
+import FormField from "@/components/ui/formfield";
+import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
-import DataTable from "@/app/(components)/DataTable";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;

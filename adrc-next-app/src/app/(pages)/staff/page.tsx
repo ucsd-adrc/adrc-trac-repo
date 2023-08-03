@@ -1,12 +1,12 @@
 'use client'
+import FormField from "@/components/ui/formfield";
+import DataTable from "@/components/ui/DataTable";
+import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
-import { CHECK_STAFF_CHARACTERISTICS } from "@/app/constants";
 import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
-import FormField from "@/app/(components)/formfield";
-import DataTable from "@/app/(components)/DataTable";
-import Dropdown from "@/app/(components)/dropdown";
 import { ProfessionalContactData, columns } from "./columns";
+import { CHECK_STAFF_CHARACTERISTICS } from "@/app/constants";
 
 function SearchBar() {
   return (

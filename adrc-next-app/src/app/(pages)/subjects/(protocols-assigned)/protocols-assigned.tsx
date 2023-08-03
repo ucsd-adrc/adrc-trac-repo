@@ -1,8 +1,8 @@
 'use client'
+import DataTable from "@/components/ui/DataTable";
 import { faker } from "@faker-js/faker";
-import { ProtocolData, STATUSES, columns } from "./columns";
-import DataTable from "../../../(components)/DataTable";
 import { useEffect, useState } from "react";
+import { ProtocolData, STATUSES, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 
 async function getData(): Promise<ProtocolData[]> {

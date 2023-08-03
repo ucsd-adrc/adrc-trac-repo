@@ -1,5 +1,5 @@
-import Dropdown from "@/app/(components)/dropdown";
-import FormField from "@/app/(components)/formfield";
+import Dropdown from "@/components/ui/dropdown";
+import FormField from "@/components/ui/formfield";
 import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES } from "@/app/constants";
 
 export function ProtocolData() {

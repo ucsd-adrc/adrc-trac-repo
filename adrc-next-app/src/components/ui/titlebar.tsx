@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MAIN_PAGES } from "../constants";
+import { MAIN_PAGES } from "@/app/constants";
 import Link from "next/link";
 
 export default function Titlebar() {

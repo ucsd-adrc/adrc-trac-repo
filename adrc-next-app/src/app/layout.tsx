@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { PLACEHOLDER_LIST } from "./constants";
-import Titlebar from "./(components)/titlebar";
+import Titlebar from "@/components/ui/titlebar";
 
 const inter = Inter({ subsets: ["latin"] });
 
