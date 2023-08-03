@@ -51,7 +51,7 @@ const Header = ({ className, ...props }: {
       <FormField
         inputType="number"
         labelName="recId"
-        labelPrompt="Record ID"
+        labelPrompt="Protocol ID"
         labelStyles="w-max"
         className="grid gap-3 w-min self-end"
       />
