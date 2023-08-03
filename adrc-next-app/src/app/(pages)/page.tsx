@@ -1,11 +1,9 @@
 import Link from "next/link";
-import Titlebar from "../(components)/titlebar";
 import { MAIN_PAGES } from "../constants";
 
 export default function Home() {
   return (
     <main className="space-y-5 sm:overflow-auto min-w-[640px]">
-      <Titlebar currPage="Home" />
       <section id="homeTitle" className="px-5">
         <div className="flex h-32 bg-charcoal border-double border-4 pt-4 md:pt-12 items-center">
           <h1 className="text-white pl-8">

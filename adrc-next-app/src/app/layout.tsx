@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { PLACEHOLDER_LIST } from "./constants";
+import Titlebar from "./(components)/titlebar";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,9 +18,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="bg-pearl">
+    <html lang="en">
       <body className={inter.className}>
-        {children}
+        <Titlebar />
+        <div className="container">
+          {children}
+        </div>
         <datalist id={"placeholder"}>
           {PLACEHOLDER_LIST.map((option) => (
             <option key={option} value={option} />

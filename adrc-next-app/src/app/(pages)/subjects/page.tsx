@@ -7,7 +7,6 @@ import {
 
 import Link from "next/link";
 
-import Titlebar from "@/app/(components)/titlebar";
 import Navigator from "@/app/(components)/navigator";
 import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
@@ -171,7 +170,6 @@ export default function Subjects() {
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
-      <Titlebar currPage="Subjects" />
       <Header />
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}

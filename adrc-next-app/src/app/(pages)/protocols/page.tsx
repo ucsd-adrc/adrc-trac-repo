@@ -4,7 +4,6 @@ import {
 import Dropdown from "@/app/(components)/dropdown";
 import FormField from "@/app/(components)/formfield";
 import Navigator from "@/app/(components)/navigator";
-import Titlebar from "@/app/(components)/titlebar";
 import { ProtocolData } from "./ProtocolData";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ComponentProps, HTMLProps } from "react";
@@ -98,7 +97,6 @@ export default function Protocols() {
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
-      <Titlebar currPage="Protocols" />
       <Header />
       <Navigator<ALLOWED_PROTOCOL_TABS>
         defaultTab="Protocol Data"

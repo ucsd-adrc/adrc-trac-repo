@@ -1,14 +1,12 @@
 'use client'
-import FormField from "@/app/(components)/formfield";
-import Navigator from "@/app/(components)/navigator";
-import Titlebar from "@/app/(components)/titlebar";
-import { ProfessionalContactData, columns } from "./columns";
-import { faker } from "@faker-js/faker";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
-import DataTable from "@/app/(components)/DataTable";
-import { cn } from "@/lib/utils";
-import Dropdown from "@/app/(components)/dropdown";
 import { CHECK_STAFF_CHARACTERISTICS } from "@/app/constants";
+import { faker } from "@faker-js/faker";
+import { cn } from "@/lib/utils";
+import FormField from "@/app/(components)/formfield";
+import DataTable from "@/app/(components)/DataTable";
+import Dropdown from "@/app/(components)/dropdown";
+import { ProfessionalContactData, columns } from "./columns";
 
 function SearchBar() {
   return (
@@ -181,7 +179,6 @@ export default function Staff() {
 
   return (
     <main>
-      <Titlebar currPage="Professional Contacts" />
       <div className="m-5 space-y-5">
         <section id="staffHeader" className="flex gap-5 items-center justify-between">
           <SearchBar />
