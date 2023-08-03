@@ -64,6 +64,8 @@ export type Language = typeof LANGUAGES[number]
 
 export const PLACEHOLDER_LIST = ["test A", "test B", "test C"];
 
+export const STATES_ABBREV_LIST = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY']
+
 export const PROTOCOL_SEARCH_LIST = [
   "ABBVIE - M15-566",
   "Accera - AC-1204 long-term efficacy response trial",
