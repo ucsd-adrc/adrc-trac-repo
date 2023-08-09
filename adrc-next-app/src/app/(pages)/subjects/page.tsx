@@ -12,7 +12,7 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { PlaceholderComponent } from "@/app/constants";
 import { Contacts } from "./contacts";
-import { Recruitments } from "./(recruitments)/recruitments";
+import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 
 function Header() {
@@ -99,7 +99,7 @@ function Header() {
           </div>
         </div>
         <div className="ml-3 space-y-3">
-          <button className="btn btn-padding text-black w-full">
+          <button className="btn btn-padding w-full">
             <Link
               target="_blank"
               href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -107,10 +107,7 @@ function Header() {
               Add Subject
             </Link>
           </button>
-          {/* TODO: change to use Contacts Log btn component for centralized changes */}
-          <button className="btn btn-padding text-black w-full">
-            Contacts
-          </button>
+          <ContactsButton />
         </div>
       </div>
     </section>
