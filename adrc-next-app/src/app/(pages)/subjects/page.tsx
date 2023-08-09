@@ -107,6 +107,7 @@ function Header() {
               Add Subject
             </Link>
           </button>
+          {/* TODO: change to use Contacts Log btn component for centralized changes */}
           <button className="btn btn-padding text-black w-full">
             Contacts
           </button>
@@ -137,6 +138,8 @@ export default function Subjects() {
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header />
+      {/* TODO: keep all the tabs on a single line for smaller screens */}
+      {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}

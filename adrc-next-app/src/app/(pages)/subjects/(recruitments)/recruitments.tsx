@@ -36,10 +36,12 @@ export function Recruitments() {
 
   const contactsBtn = <ContactsButton />;
 
+  // TODO: rename to participant cover summary sheet
   const previewReportBtn = (
     <button className="btn btn-padding self-end">Preview Report</button>
   );
 
+  // TODO: move to medical records tab
   const faxSheetBtn = (
     <button className="btn btn-padding self-end">Fax Sheet</button>
   );
