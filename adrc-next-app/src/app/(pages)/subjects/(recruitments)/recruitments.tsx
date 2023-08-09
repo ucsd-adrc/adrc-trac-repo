@@ -41,7 +41,6 @@ export function Recruitments() {
     <button className="btn btn-padding self-end">Preview Report</button>
   );
 
-  // TODO: move to medical records tab
   const faxSheetBtn = (
     <button className="btn btn-padding self-end">Fax Sheet</button>
   );
@@ -134,7 +133,6 @@ export function Recruitments() {
           <div id="previewInfo" className="grid">
             {contactsBtn}
             {previewReportBtn}
-            {faxSheetBtn}
           </div>
         </div>
       </section>
@@ -145,8 +143,8 @@ export function Recruitments() {
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Medical Records
         </div>
-        <div className="block lg:flex space-y-5 lg:space-y-0 gap-3">
-          <div className="flex-[2_2_40%] flex gap-3">
+        <div className="block space-y-5 gap-3">
+          <div className="flex gap-3">
             <div className="shrink-0 self-end">Authorization / Packet</div>
             <FormField
               inputType="date"
@@ -166,20 +164,22 @@ export function Recruitments() {
               labelPrompt="Received"
               className="flex-1 grid items-end"
             />
+            {faxSheetBtn}
           </div>
-          <div className="flex-[2_3_60%] flex gap-3">
+          <div className="flex gap-3">
             <FormField
               inputType="date"
               labelName="permDate"
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
-              className="flex-1 grid items-end"
+              className="flex-1 items-end grid md:flex md:gap-3"
+              inputStyles="min-w-min md:self-center"
             />
             <FormField
               inputType="date"
               labelName="sendDate"
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
-              className="flex-1 grid"
-              inputStyles="self-end"
+              className="flex-1 items-end grid md:flex md:gap-3"
+              inputStyles="min-w-min md:self-center"
             />
           </div>
         </div>
