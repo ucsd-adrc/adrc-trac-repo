@@ -139,7 +139,8 @@ export default function Subjects() {
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
-        className={"px-5"}
+        className="px-5"
+        selectionClass="px-5"
       />
     </main>
   );

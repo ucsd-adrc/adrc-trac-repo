@@ -21,6 +21,7 @@ module.exports = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
+        "dark-pearl": "#C8C29E",
         pearl: "#ddd9c3",
         charcoal: "#30576b",
         gunmetal: "#1f3845",

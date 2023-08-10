@@ -22,7 +22,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <Titlebar />
         {/* TODO: form separated from background + borders */}
-        <div className="container">
+        <div className="2xl:container !px-0 bg-pearl min-h-screen">
           {children}
         </div>
         <datalist id={"placeholder"}>

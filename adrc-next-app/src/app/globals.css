@@ -28,7 +28,7 @@
 
 @layer base {
   html {
-    @apply bg-pearl;
+    @apply bg-dark-pearl;
     overflow-y: scroll;
   }
   h1 {

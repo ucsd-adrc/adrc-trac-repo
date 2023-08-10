@@ -343,7 +343,7 @@ export default function Staff() {
 
   return (
     <main>
-      <div className="m-5 space-y-5">
+      <div className="mx-5 py-5 space-y-5">
         <section id="staffHeader" className="flex gap-5 items-center justify-between">
           <SearchBar />
           <ADRCPhoneListButton className="flex-initial" />
