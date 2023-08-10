@@ -47,6 +47,10 @@ export function Recruitments() {
     <button className="btn btn-padding self-end">Fax Sheet</button>
   );
 
+  const physicianTable = (
+    <DataTable<PhysicianData> data={data} columns={columns} setData={setData} />
+  )
+
   return (
     <div className="space-y-10 my-10">
       <section
@@ -185,7 +189,7 @@ export function Recruitments() {
             />
           </div>
         </div>
-        <DataTable<PhysicianData> data={data} columns={columns} setData={setData} />
+        {physicianTable}
       </section>
     </div>
   );
