@@ -135,12 +135,11 @@ export default function Subjects() {
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header />
-      {/* TODO: keep all the tabs on a single line for smaller screens */}
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
-        className={"flex flex-wrap bg-charcoal px-5"}
+        className={"px-5"}
       />
     </main>
   );

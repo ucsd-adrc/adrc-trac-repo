@@ -99,7 +99,7 @@ export default function Protocols() {
       <Navigator<ALLOWED_PROTOCOL_TABS>
         defaultTab="Protocol Data"
         tabMappings={PROTOCOL_TABS}
-        className="flex flex-wrap bg-charcoal px-5"
+        className="px-5"
         selectionClass="mt-5 p-5"
       />
     </main>
