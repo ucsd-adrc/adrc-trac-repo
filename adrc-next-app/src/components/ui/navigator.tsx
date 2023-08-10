@@ -34,7 +34,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   const allowedTabs = Object.keys(tabMappings);
 
   // extend classes w/ passed in params using tailwind merge
-  tabClasses = cn("flex-1 p-1 px-2 border border-l-0 border-black bg-white min-w-0 max-w-min", tabClasses)
+  tabClasses = cn("flex-1 p-1 px-2 border border-l-0 border-black bg-white hover:bg-light-cyan min-w-0 max-w-min", tabClasses)
   className = cn("flex bg-charcoal", className)
   currTabClass = cn(currTabClass, "bg-pearl border-b-pearl")
 
