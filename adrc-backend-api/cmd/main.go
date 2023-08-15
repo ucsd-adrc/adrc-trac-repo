@@ -2,7 +2,6 @@ package main
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
 	"os"
 
@@ -12,13 +11,18 @@ import (
 var db *sql.DB
 
 func main() {
+	connectDB()
+	defer db.Close()
+}
+
+func connectDB() {
 	// Capture connection properties
 	cfg := mysql.Config{
-		User:   os.Getenv("DBUSER"),
-		Passwd: os.Getenv("DBPASS"),
+		User:   os.Getenv("MYSQL_USER"),
+		Passwd: os.Getenv("MYSQL_PASSWORD"),
 		Net:    "tcp",
-		Addr:   "127.0.0.1:3306",
-		DBName: "recordings",
+		Addr:   os.Getenv("MYSQL_HOST"),
+		DBName: os.Getenv("MYSQL_DATABASE"),
 	}
 
 	// Get db handle
@@ -27,10 +31,12 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	defer db.Close()
 
 	pingErr := db.Ping()
 	if pingErr != nil {
 		log.Fatal(pingErr)
 	}
-	fmt.Println("Connected!")
+
+	log.Println("Connected!")
 }
