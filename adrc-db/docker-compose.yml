@@ -1,7 +1,6 @@
 services:
   db:
     container_name: "adrc-sql"
-    hostname: "adrc-db"
     ports:
       - "${MYSQL_PORT}:${MYSQL_PORT}"
     image: mysql:8.0.33
@@ -28,7 +27,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      MYSQL_HOST: "adrc-db"
+      MYSQL_HOST: "adrc-sql"
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PORT: ${MYSQL_PORT}
       APP_PORT: ${APP_PORT}
