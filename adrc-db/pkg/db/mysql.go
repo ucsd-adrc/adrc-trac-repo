@@ -42,6 +42,11 @@ func (msc *MySqlClient) Close() {
 	msc.db.Close()
 }
 
+// Return pointer to underlying DB instance
+func (msc *MySqlClient) DB() *sqlx.DB {
+	return msc.db
+}
+
 // Delete entry from table via ID
 // Return error if deletion is unsuccessful
 func (msc *MySqlClient) DeleteByID(id int64, tableName string) error {
