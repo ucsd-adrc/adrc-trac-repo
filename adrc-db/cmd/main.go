@@ -1,39 +1,40 @@
 package main
 
 import (
-	"database/sql"
+	"fmt"
 	"log"
 	"os"
+	"strconv"
 
 	"github.com/go-sql-driver/mysql"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 )
 
-var db *sql.DB
+var msClient *db.MySqlClient
 
 func main() {
-	connectDB()
-	defer db.Close()
+	initialize()
 }
 
-func connectDB() {
-	// Capture connection properties
-	cfg := mysql.Config{
+func initialize() {
+	port, err := strconv.Atoi(os.Getenv("MYSQL_PORT"))
+	if err != nil {
+		log.Fatal("Invalid port supplied, expected a number value")
+	}
+	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
+	msClient, err = db.NewMySqlClient(mysql.Config{
 		User:   os.Getenv("MYSQL_USER"),
 		Passwd: os.Getenv("MYSQL_PASSWORD"),
 		Net:    "tcp",
-		Addr:   os.Getenv("MYSQL_HOST"),
+		Addr:   addr,
 		DBName: os.Getenv("MYSQL_DATABASE"),
-	}
+	})
 
-	// Get db handle
-	var err error
-	db, err = sql.Open("mysql", cfg.FormatDSN())
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("Failed to connect to database")
 	}
-	defer db.Close()
 
-	pingErr := db.Ping()
+	pingErr := msClient.Ping()
 	if pingErr != nil {
 		log.Fatal(pingErr)
 	}
