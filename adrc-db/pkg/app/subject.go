@@ -24,16 +24,16 @@ var subjectQueryAll = fmt.Sprintf("%s\nFROM %s", subjectSelect, tableName)
 var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?", subjectSelect, tableName)
 
 type subjectService struct {
-	DBClient domain.DBService
+	DBClient domain.DBAccessor
 }
 
-func NewSubjectService(msc *db.MySqlClient) domain.SubjectService {
+func NewSubjectService(msc *db.MySqlClient) domain.SubjectAccessor {
 	return subjectService{
 		DBClient: msc,
 	}
 }
 
-// Create implements domain.SubjectService.
+// Create implements domain.SubjectAccessor.
 // Return ID of Subject inserted into table
 // Return error upon encountering any failure in query or if ID is invalid
 func (s subjectService) Create(subject domain.Subject) (int64, error) {
@@ -57,14 +57,14 @@ func (s subjectService) Create(subject domain.Subject) (int64, error) {
 	return id, nil
 }
 
-// Delete implements domain.SubjectService.
+// Delete implements domain.SubjectAccessor.
 // Delete entry from subject table by ID
 // Return error if deletion is unsuccessful
 func (s subjectService) Delete(id int64) error {
 	return s.DBClient.DeleteByID(id, tableName)
 }
 
-// GetAll implements domain.SubjectService.
+// GetAll implements domain.SubjectAccessor.
 // Return list of all Subjects currently in table
 // Return empty list with error upon encountering any failure in query or parsing results
 func (s subjectService) GetAll() ([]domain.Subject, error) {
@@ -77,7 +77,7 @@ func (s subjectService) GetAll() ([]domain.Subject, error) {
 	return subjects, nil
 }
 
-// GetByID implements domain.SubjectService.
+// GetByID implements domain.SubjectAccessor.
 // Return Subject entry from table by ID
 // Return error if query is unsuccessful
 func (s subjectService) GetByID(id int64) (domain.Subject, error) {

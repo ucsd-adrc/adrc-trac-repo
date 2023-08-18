@@ -13,7 +13,7 @@ type Subject struct {
 	Initial    string    `json:"initial"`
 }
 
-type SubjectService interface {
+type SubjectAccessor interface {
 	GetByID(id int64) (Subject, error)
 	GetAll() ([]Subject, error)
 	Create(subject Subject) (int64, error)

@@ -8,9 +8,10 @@ import (
 
 	"github.com/go-sql-driver/mysql"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-var msClient *db.MySqlClient
+var msClient domain.DBAccessor
 
 func main() {
 	initialize()

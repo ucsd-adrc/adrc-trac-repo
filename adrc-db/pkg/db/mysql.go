@@ -6,6 +6,7 @@ import (
 
 	"github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 type MySqlClient struct {
@@ -14,7 +15,7 @@ type MySqlClient struct {
 
 // Construct a new MySqlClient struct
 // Return error if unable to connect to database
-func NewMySqlClient(cfg mysql.Config) (*MySqlClient, error) {
+func NewMySqlClient(cfg mysql.Config) (domain.DBAccessor, error) {
 	dsn := cfg.FormatDSN()
 	conn, err := sqlx.Open("mysql", dsn)
 

@@ -2,7 +2,7 @@ package domain
 
 import "github.com/jmoiron/sqlx"
 
-type DBService interface {
+type DBAccessor interface {
 	Ping() error
 	Close()
 	DB() *sqlx.DB
