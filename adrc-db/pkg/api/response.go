@@ -24,6 +24,7 @@ func (e *ErrResponse) Render(w http.ResponseWriter, r *http.Request) error {
 	return nil
 }
 
+// Create Renderer to render HTTP response for invalid request errors
 func ErrInvalidRequest(err error) render.Renderer {
 	return &ErrResponse{
 		Err:            err,
@@ -33,6 +34,7 @@ func ErrInvalidRequest(err error) render.Renderer {
 	}
 }
 
+// Create Renderer to render HTTP response for internal server errors
 func ErrServerError(err error) render.Renderer {
 	return &ErrResponse{
 		Err:            err,
