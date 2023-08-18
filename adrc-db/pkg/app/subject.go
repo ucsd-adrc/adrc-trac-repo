@@ -6,7 +6,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const tableName = `tbl_subjects`
+const tableName = `tbl_subject`
 const subjectSelect = `
 SELECT
 	id,
