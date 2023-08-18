@@ -9,7 +9,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-type MySqlClient struct {
+type mySqlClient struct {
 	db *sqlx.DB
 }
 
@@ -27,30 +27,30 @@ func NewMySqlClient(cfg mysql.Config) (domain.DBAccessor, error) {
 	conn.SetMaxIdleConns(15)
 	conn.SetMaxOpenConns(15)
 
-	return &MySqlClient{
+	return &mySqlClient{
 		db: conn,
 	}, nil
 }
 
 // Check if database is reachable
 // Return error if not reachable
-func (msc *MySqlClient) Ping() error {
+func (msc *mySqlClient) Ping() error {
 	return msc.db.Ping()
 }
 
 // Close database connection
-func (msc *MySqlClient) Close() {
+func (msc *mySqlClient) Close() {
 	msc.db.Close()
 }
 
 // Return pointer to underlying DB instance
-func (msc *MySqlClient) DB() *sqlx.DB {
+func (msc *mySqlClient) DB() *sqlx.DB {
 	return msc.db
 }
 
 // Delete entry from table via ID
 // Return error if deletion is unsuccessful
-func (msc *MySqlClient) DeleteByID(id int64, tableName string) error {
+func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
 	query := fmt.Sprintf("DELETE FROM %s WHERE ID = ?", tableName)
 	tx := msc.db.MustBegin()
 
