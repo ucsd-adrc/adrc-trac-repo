@@ -1,0 +1,89 @@
+package app
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const tableName = `tbl_subjects`
+const subjectSelect = `
+SELECT
+	id,
+	create_date,
+	create_by,
+	regtry_id,
+	first_name,
+	middle_name,
+	last_name,
+	initial
+`
+
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s", subjectSelect, tableName)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?", subjectSelect, tableName)
+
+type subjectService struct {
+	DBClient domain.DBService
+}
+
+func NewSubjectService(msc *db.MySqlClient) domain.SubjectService {
+	return subjectService{
+		DBClient: msc,
+	}
+}
+
+// Create implements domain.SubjectService.
+// Return ID of Subject inserted into table
+// Return error upon encountering any failure in query or if ID is invalid
+func (s subjectService) Create(subject domain.Subject) (int64, error) {
+	query := CreateInsertQuery(tableName, subject)
+	tx := s.DBClient.DB().MustBegin()
+
+	res, err := tx.NamedExec(query, subject)
+	if err != nil {
+		return -1, err
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("INSERT failure on subject! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	id, err := res.LastInsertId()
+	if err != nil {
+		return -1, err
+	}
+
+	return id, nil
+}
+
+// Delete implements domain.SubjectService.
+// Delete entry from subject table by ID
+// Return error if deletion is unsuccessful
+func (s subjectService) Delete(id int64) error {
+	return s.DBClient.DeleteByID(id, tableName)
+}
+
+// GetAll implements domain.SubjectService.
+// Return list of all Subjects currently in table
+// Return empty list with error upon encountering any failure in query or parsing results
+func (s subjectService) GetAll() ([]domain.Subject, error) {
+	subjects := []domain.Subject{}
+
+	if err := s.DBClient.DB().Select(subjects, subjectQueryAll); err != nil {
+		return make([]domain.Subject, 0), err
+	}
+
+	return subjects, nil
+}
+
+// GetByID implements domain.SubjectService.
+// Return Subject entry from table by ID
+// Return error if query is unsuccessful
+func (s subjectService) GetByID(id int64) (domain.Subject, error) {
+	subject := domain.Subject{}
+
+	err := s.DBClient.DB().Get(subject, subjectQueryByID, id)
+
+	return subject, err
+}
