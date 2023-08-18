@@ -7,8 +7,8 @@ import (
 	"strconv"
 
 	"github.com/go-sql-driver/mysql"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
 
 var msClient domain.DBAccessor
@@ -23,7 +23,7 @@ func initialize() {
 		log.Fatal("Invalid port supplied, expected a number value")
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
-	msClient, err = db.NewMySqlClient(mysql.Config{
+	msClient, err = msclient.New(mysql.Config{
 		User:   os.Getenv("MYSQL_USER"),
 		Passwd: os.Getenv("MYSQL_PASSWORD"),
 		Net:    "tcp",
