@@ -11,12 +11,21 @@ import (
 // useful for NamedQueries
 func CreateInsertQuery(tableName string, data any) string {
 	structDef := reflect.TypeOf(data)
-	fields := make([]string, structDef.NumField())
-	bindVars := make([]string, structDef.NumField())
 
-	for index := range fields {
-		fields[index] = structDef.Field(index).Name
-		bindVars[index] = ":" + structDef.Field(index).Name
+	var (
+		fields   []string
+		bindVars []string
+	)
+
+	for index := 0; index < structDef.NumField(); index++ {
+		tags := structDef.Field(index).Tag
+		dbTag := tags.Get("json")
+		valTag := tags.Get("validate")
+		if valTag == "isdefault" {
+			continue
+		}
+		fields = append(fields, dbTag)
+		bindVars = append(bindVars, ":"+dbTag)
 	}
 
 	fieldList := strings.Join(fields, ",")
