@@ -69,7 +69,7 @@ func (s subjectClient) Delete(id int64) error {
 func (s subjectClient) GetAll() ([]domain.Subject, error) {
 	subjects := []domain.Subject{}
 
-	if err := s.DBClient.DB().Select(subjects, subjectQueryAll); err != nil {
+	if err := s.DBClient.DB().Select(&subjects, subjectQueryAll); err != nil {
 		return make([]domain.Subject, 0), err
 	}
 
@@ -82,7 +82,7 @@ func (s subjectClient) GetAll() ([]domain.Subject, error) {
 func (s subjectClient) GetByID(id int64) (domain.Subject, error) {
 	subject := domain.Subject{}
 
-	err := s.DBClient.DB().Get(subject, subjectQueryByID, id)
+	err := s.DBClient.DB().Get(&subject, subjectQueryByID, id)
 
 	return subject, err
 }
