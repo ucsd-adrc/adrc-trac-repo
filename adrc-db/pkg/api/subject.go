@@ -54,6 +54,7 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf("%s ERROR: %s", SubjectRoute, err)
 		render.Render(w, r, ErrServerError(err))
+		return
 	}
 
 	render.Render(w, r, subjectResponseRenderer(subjects))
