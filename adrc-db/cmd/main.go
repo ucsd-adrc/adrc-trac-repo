@@ -29,11 +29,12 @@ func initializeDBClient() {
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
 	msClient, err = msclient.New(mysql.Config{
-		User:   os.Getenv("MYSQL_USER"),
-		Passwd: os.Getenv("MYSQL_PASSWORD"),
-		Net:    "tcp",
-		Addr:   addr,
-		DBName: os.Getenv("MYSQL_DATABASE"),
+		User:      os.Getenv("MYSQL_USER"),
+		Passwd:    os.Getenv("MYSQL_PASSWORD"),
+		Net:       "tcp",
+		Addr:      addr,
+		DBName:    os.Getenv("MYSQL_DATABASE"),
+		ParseTime: true,
 	})
 
 	if err != nil {
