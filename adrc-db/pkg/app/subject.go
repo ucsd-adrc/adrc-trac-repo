@@ -41,6 +41,9 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 
 	res, err := tx.NamedExec(query, subject)
 	if err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("INSERT critical error on subject! Unable to rolback, error: %s", rollbackErr)
+		}
 		return -1, err
 	}
 
