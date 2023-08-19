@@ -6,6 +6,7 @@ import (
 
 	"github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
+	"github.com/jmoiron/sqlx/reflectx"
 )
 
 type mySqlClient struct {
@@ -25,6 +26,7 @@ func New(cfg mysql.Config) (*mySqlClient, error) {
 	conn.SetConnMaxLifetime(time.Minute * 5)
 	conn.SetMaxIdleConns(15)
 	conn.SetMaxOpenConns(15)
+	conn.Mapper = reflectx.NewMapper("json")
 
 	return &mySqlClient{
 		db: conn,
