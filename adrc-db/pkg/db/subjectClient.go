@@ -44,7 +44,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			return -1, fmt.Errorf("INSERT critical error on subject! Unable to rolback, error: %s", rollbackErr)
 		}
-		return -1, err
+		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
@@ -53,7 +53,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 
 	id, err := res.LastInsertId()
 	if err != nil {
-		return -1, err
+		return -1, fmt.Errorf("error on %s detected. Failed to retrieve LastInsertID: %s", tableName, err)
 	}
 
 	return id, nil
