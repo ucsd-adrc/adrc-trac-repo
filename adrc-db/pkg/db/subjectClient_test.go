@@ -10,7 +10,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestGetByID(t *testing.T) {
+func TestSubjectClient_GetByID(t *testing.T) {
 	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
@@ -32,20 +32,16 @@ func TestGetByID(t *testing.T) {
 		},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got, err := subjectClient.GetByID(tt.id)
-			if err != nil {
-				if err != sql.ErrNoRows {
-					t.Fatalf("query failed, reason: %s", err)
-				}
-				t.Logf("query returned empty set: {}")
-				return
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := subjectClient.GetByID(tc.id)
+			if err != nil && err != sql.ErrNoRows {
+				t.Fatalf("query failed, error: %s", err)
 			}
 
 			jsonResult, err := json.MarshalIndent(got, "", "  ")
 			if err != nil {
-				t.Fatalf("json encoding failed, reason: %s", err)
+				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
 			t.Logf("query sucessful, received: %s", jsonResult)
@@ -53,25 +49,28 @@ func TestGetByID(t *testing.T) {
 	}
 }
 
-func TestGetAll(t *testing.T) {
+func TestSubjectClient_GetAll(t *testing.T) {
 	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	subjects, err := subjectClient.GetAll()
 	if err != nil {
-		t.Fatalf("query failed, reason: %s", err)
+		t.Fatalf("query failed, error: %s", err)
 	}
 
 	jsonResult, err := json.MarshalIndent(subjects, "", "  ")
 	if err != nil {
-		t.Fatalf("json encoding failed, reason: %s", err)
+		t.Fatalf("json encoding failed, error: %s", err)
 	}
 	t.Logf("query sucessful, received: %s", jsonResult)
 
 }
 
-func Test_Create(t *testing.T) {
+func TestSubjectClient_Create(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+	if err := subjectClient.DeleteAll(); err != nil {
+		t.Errorf("encountered error while clearing table first, err: %s", err)
+	}
 
 	tests := []struct {
 		name    string
@@ -92,15 +91,15 @@ func Test_Create(t *testing.T) {
 			wantErr: false,
 		},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got, err := subjectClient.Create(tt.subject)
-			if (err != nil) != tt.wantErr {
-				t.Errorf("subjectClient.Create() error = %v, wantErr %v", err, tt.wantErr)
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := subjectClient.Create(tc.subject)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("encountered unexpected error: %s", err)
 				return
 			}
-			if got != tt.want {
-				t.Errorf("subjectClient.Create() = %v, want %v", got, tt.want)
+			if got != tc.want {
+				t.Errorf("expected: %v, want: %v", got, tc.want)
 			}
 		})
 	}
