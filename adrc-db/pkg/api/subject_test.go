@@ -1,16 +1,20 @@
 package api
 
 import (
+	"bytes"
 	"context"
-	"io/ioutil"
+	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/app"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 type handlerTestCase struct {
@@ -43,7 +47,7 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 	}
 
 	var data []byte
-	data, err := ioutil.ReadAll(res.Body)
+	data, err := io.ReadAll(res.Body)
 	if err != nil {
 		t.Errorf("expected no errors while reading response body, got: %v", err)
 	}
@@ -102,4 +106,43 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 
 	h.GetSubjects(tc.rec, tc.req)
 	ValidateHandlerResponse(tc, t)
+}
+
+func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(T)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("POST", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
+}
+
+func Test_PostSubject(t *testing.T) {
+	s := app.NewSubjectClient(testMgr.dbClient)
+	h := NewSubjectHandler(s)
+
+	tests := []handlerTestCase{
+		{
+			name: "valid (Date,By,First,Last)",
+			rec:  httptest.NewRecorder(),
+			req: GeneratePostRequest(domain.Subject{
+				CreateDate: time.Now(),
+				CreateBy:   "test_postSubject",
+				FirstName:  "Hazel",
+				LastName:   "Lee",
+			}, SubjectRoute, t),
+			expectedBody:   "2",
+			expectedHeader: jsonHeader,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			h.PostSubject(tc.rec, tc.req)
+			ValidateHandlerResponse(tc, t)
+		})
+	}
 }
