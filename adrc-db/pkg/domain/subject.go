@@ -10,7 +10,7 @@ type Subject struct {
 	FirstName  string    `json:"first_name" validate:"required"`
 	MiddleName string    `json:"middle_name"`
 	LastName   string    `json:"last_name" validate:"required"`
-	Initial    string    `json:"initial" validate:"isdefault"`
+	Initials   string    `json:"initials" validate:"isdefault"`
 }
 
 type SubjectAccessor interface {

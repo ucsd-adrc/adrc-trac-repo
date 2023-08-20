@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     first_name VARCHAR(50) NOT NULL,
     middle_name VARCHAR(50),
     last_name VARCHAR(50) NOT NULL,
-    initial VARCHAR(3) GENERATED ALWAYS AS (
+    initials VARCHAR(3) GENERATED ALWAYS AS (
         CONCAT(
             LEFT(first_name, 1),
             LEFT(middle_name, 1),
