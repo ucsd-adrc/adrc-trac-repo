@@ -21,7 +21,7 @@ type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
 }
 
-// Constructs SubjectHandler, passing in client for db interaction
+// Constructs SubjectHandler, passing in client for db interaction.
 func NewSubjectHandler(subjectClient domain.SubjectAccessor) *SubjectHandler {
 	return &SubjectHandler{
 		subjectClient: subjectClient,
@@ -34,13 +34,13 @@ type subjectResponse struct {
 }
 
 // Render implements chi.Render.
-// Create HTTP response w/ JSON body for subjects
+// Create HTTP response w/ JSON body for subjects.
 func (s *subjectResponse) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, s.HTTPStatusCode)
 	return nil
 }
 
-// Create Renderer to render HTTP response for list of Subjects
+// Create Renderer to render HTTP response for list of Subjects.
 func subjectResponseRenderer(subjects []domain.Subject) render.Renderer {
 	return &subjectResponse{
 		Subjects:       subjects,
@@ -48,9 +48,9 @@ func subjectResponseRenderer(subjects []domain.Subject) render.Renderer {
 	}
 }
 
-// Handle HTTP GET request for all subjects endpoint
-// Send appropriate error response if needed
-// Rely on Renderer for JSON response
+// Handle HTTP GET request for all subjects endpoint.
+// Send appropriate error response if needed.
+// Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 	subjects, err := s.subjectClient.GetAll()
 	if err != nil {
@@ -62,10 +62,10 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 	render.Render(w, r, subjectResponseRenderer(subjects))
 }
 
-// Handle HTTP GET request for a single subject endpoint
-// Send err response if query params are invalid
-// Send err response if internal errors arise
-// Rely on Renderer for JSON response
+// Handle HTTP GET request for a single subject endpoint.
+// Send err response if query params are invalid.
+// Send err response if internal errors arise.
+// Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, idUrlParam)
 

@@ -13,8 +13,8 @@ type mySqlClient struct {
 	db *sqlx.DB
 }
 
-// Construct a new MySqlClient struct
-// Return error if unable to connect to database
+// Construct a new MySqlClient struct.
+// Return error if unable to connect to database.
 func New(cfg mysql.Config) (*mySqlClient, error) {
 	dsn := cfg.FormatDSN()
 	conn, err := sqlx.Open("mysql", dsn)
@@ -33,24 +33,24 @@ func New(cfg mysql.Config) (*mySqlClient, error) {
 	}, nil
 }
 
-// Check if database is reachable
-// Return error if not reachable
+// Check if database is reachable.
+// Return error if not reachable.
 func (msc *mySqlClient) Ping() error {
 	return msc.db.Ping()
 }
 
-// Close database connection
+// Close database connection.
 func (msc *mySqlClient) Close() {
 	msc.db.Close()
 }
 
-// Return pointer to underlying DB instance
+// Return pointer to underlying DB instance.
 func (msc *mySqlClient) DB() *sqlx.DB {
 	return msc.db
 }
 
-// Delete entry from table via ID
-// Return error if deletion is unsuccessful
+// Delete entry from table via ID.
+// Return error if deletion is unsuccessful.
 func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
 	query := fmt.Sprintf("DELETE FROM %s WHERE ID = ?", tableName)
 	tx := msc.db.MustBegin()

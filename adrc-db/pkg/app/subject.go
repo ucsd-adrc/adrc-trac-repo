@@ -33,8 +33,8 @@ func NewSubjectClient(msc domain.DBAccessor) domain.SubjectAccessor {
 }
 
 // Create implements domain.SubjectAccessor.
-// Return ID of Subject inserted into table
-// Return error upon encountering any failure in query or if ID is invalid
+// Return ID of Subject inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
 func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 	query := CreateInsertQuery(tableName, subject)
 	tx := s.DBClient.DB().MustBegin()
@@ -60,15 +60,15 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 }
 
 // Delete implements domain.SubjectAccessor.
-// Delete entry from subject table by ID
-// Return error if deletion is unsuccessful
+// Delete entry from subject table by ID.
+// Return error if deletion is unsuccessful.
 func (s subjectClient) Delete(id int64) error {
 	return s.DBClient.DeleteByID(id, tableName)
 }
 
 // GetAll implements domain.SubjectAccessor.
-// Return list of all Subjects currently in table
-// Return empty list with error upon encountering any failure in query or parsing results
+// Return list of all Subjects currently in table.
+// Return empty list with error upon encountering any failure in query or parsing results.
 func (s subjectClient) GetAll() ([]domain.Subject, error) {
 	subjects := []domain.Subject{}
 
@@ -80,8 +80,8 @@ func (s subjectClient) GetAll() ([]domain.Subject, error) {
 }
 
 // GetByID implements domain.SubjectAccessor.
-// Return Subject entry from table by ID
-// Return error if query is unsuccessful
+// Return Subject entry from table by ID.
+// Return error if query is unsuccessful.
 func (s subjectClient) GetByID(id int64) (domain.Subject, error) {
 	subject := domain.Subject{}
 

@@ -1,4 +1,4 @@
-// Hosts utility functions
+// Hosts utility functions.
 package app
 
 import (
@@ -7,8 +7,8 @@ import (
 	"strings"
 )
 
-// Return an INSERT query into tableName with bindVars for each field in data
-// useful for NamedQueries
+// Return an INSERT query into tableName with bindVars for each field in data.
+// useful for NamedQueries.
 func CreateInsertQuery(tableName string, data any) string {
 	structDef := reflect.TypeOf(data)
 
