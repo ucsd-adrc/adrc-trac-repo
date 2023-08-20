@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/app"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
@@ -59,7 +59,7 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 }
 
 func TestSubjectHandler_GetSubject(t *testing.T) {
-	s := app.NewSubjectClient(testMgr.dbClient)
+	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 
 	tests := []handlerTestCase{
@@ -91,7 +91,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 }
 
 func TestSubjectHandler_GetSubjects(t *testing.T) {
-	s := app.NewSubjectClient(testMgr.dbClient)
+	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 
 	tc := handlerTestCase{
@@ -121,7 +121,7 @@ func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
 }
 
 func TestSubjectHandler_PostSubject(t *testing.T) {
-	s := app.NewSubjectClient(testMgr.dbClient)
+	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 
 	tests := []handlerTestCase{

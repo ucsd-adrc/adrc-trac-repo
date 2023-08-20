@@ -1,5 +1,5 @@
 // Hosts utility functions.
-package app
+package db
 
 import (
 	"fmt"

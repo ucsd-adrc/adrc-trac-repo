@@ -1,4 +1,4 @@
-package app_test
+package db_test
 
 import (
 	"database/sql"
@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/app"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 func TestGetByID(t *testing.T) {
 	t.Parallel()
-	subjectClient := app.NewSubjectClient(testMgr.dbClient)
+	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
 		name string
@@ -55,7 +55,7 @@ func TestGetByID(t *testing.T) {
 
 func TestGetAll(t *testing.T) {
 	t.Parallel()
-	subjectClient := app.NewSubjectClient(testMgr.dbClient)
+	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	subjects, err := subjectClient.GetAll()
 	if err != nil {
@@ -71,7 +71,7 @@ func TestGetAll(t *testing.T) {
 }
 
 func Test_Create(t *testing.T) {
-	subjectClient := app.NewSubjectClient(testMgr.dbClient)
+	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
 		name    string

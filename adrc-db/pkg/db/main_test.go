@@ -1,4 +1,4 @@
-package app_test
+package db_test
 
 import (
 	"fmt"

@@ -9,7 +9,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-sql-driver/mysql"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/app"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
@@ -51,7 +51,7 @@ func TearDown() {
 func Setup() {
 	initDBClient()
 
-	s := app.NewSubjectClient(testMgr.dbClient)
+	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 
 	r := chi.NewRouter()

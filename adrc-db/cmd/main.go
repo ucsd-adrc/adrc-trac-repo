@@ -10,7 +10,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-sql-driver/mysql"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/app"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
@@ -56,7 +56,7 @@ func initializeRouter() {
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 
-	subjectAccessor := app.NewSubjectClient(msClient)
+	subjectAccessor := db.NewSubjectClient(msClient)
 	subjectHandler := api.NewSubjectHandler(subjectAccessor)
 
 	r := chi.NewRouter()
