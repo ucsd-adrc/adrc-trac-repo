@@ -126,7 +126,7 @@ func TestSubjectClient_Create(t *testing.T) {
 	}
 }
 
-func Test_Delete(t *testing.T) {
+func Test_DeleteByID(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
@@ -145,7 +145,7 @@ func Test_Delete(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := subjectClient.Delete(tc.id)
+			err := subjectClient.DeleteByID(tc.id)
 			if err != nil {
 				t.Fatalf("query failed, error: %s", err)
 			}

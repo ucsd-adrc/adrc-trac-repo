@@ -59,10 +59,10 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 	return id, nil
 }
 
-// Delete implements domain.SubjectAccessor.
-// Delete entry from subject table by ID.
+// DeleteByID implements domain.SubjectAccessor.
+// DeleteByID entry from subject table by ID.
 // Return error if deletion is unsuccessful.
-func (s subjectClient) Delete(id int64) error {
+func (s subjectClient) DeleteByID(id int64) error {
 	return s.DBClient.DeleteByID(id, tableName)
 }
 
