@@ -4,7 +4,7 @@ import "time"
 
 type Subject struct {
 	ID         int64     `json:"id" validate:"isdefault"`
-	CreateDate time.Time `json:"create_date"`
+	CreateDate time.Time `json:"create_date" validate:"default"`
 	CreateBy   string    `json:"create_by" validate:"required"`
 	RegtryId   int64     `json:"regtry_id"`
 	FirstName  string    `json:"first_name" validate:"required"`

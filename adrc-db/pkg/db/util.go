@@ -22,7 +22,7 @@ func CreateInsertQuery(tableName string, data any) string {
 		tags := structTypes.Field(index).Tag
 		dbTag := tags.Get("json")
 		valTag := tags.Get("validate")
-		if valTag == "isdefault" || (valTag != "required" && structValues.Field(index).IsZero()) {
+		if valTag == "isdefault" || (valTag == "default" && structValues.Field(index).IsZero()) {
 			continue
 		}
 		fields = append(fields, dbTag)
