@@ -90,6 +90,24 @@ func TestSubjectClient_Create(t *testing.T) {
 			want:    1,
 			wantErr: false,
 		},
+		{
+			name: "John Doe ()",
+			subject: domain.Subject{
+				FirstName: "John",
+				LastName:  "Doe",
+			},
+			want:    2,
+			wantErr: false,
+		},
+		{
+			name: "Jamie Doe ()",
+			subject: domain.Subject{
+				FirstName: "Jamie",
+				LastName:  "Doe",
+			},
+			want:    3,
+			wantErr: false,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
