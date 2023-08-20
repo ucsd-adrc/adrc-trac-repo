@@ -7,6 +7,7 @@ import (
 )
 
 const MissingQueryParams = "missing query params: %s"
+const MalformedPostPayload = "unparseable JSON payload: %s"
 
 type ErrResponse struct {
 	Err            error `json:"-"` // low-level runtime error
