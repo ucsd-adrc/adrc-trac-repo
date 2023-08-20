@@ -67,6 +67,7 @@ func TestSubjectClient_GetAll(t *testing.T) {
 }
 
 func TestSubjectClient_Create(t *testing.T) {
+	createBy := "test_SubjectClientCreate"
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 	if err := subjectClient.DeleteAll(); err != nil {
 		t.Errorf("encountered error while clearing table first, err: %s", err)
@@ -82,7 +83,7 @@ func TestSubjectClient_Create(t *testing.T) {
 			name: "Jane Doe (RegtryId:1, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
 				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
-				CreateBy:   "test_SubjectClientCreate",
+				CreateBy:   createBy,
 				RegtryId:   1,
 				FirstName:  "Jane",
 				LastName:   "Doe",
@@ -93,6 +94,7 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "John Doe ()",
 			subject: domain.Subject{
+				CreateBy:  createBy,
 				FirstName: "John",
 				LastName:  "Doe",
 			},
@@ -102,6 +104,7 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "Jamie Doe ()",
 			subject: domain.Subject{
+				CreateBy:  createBy,
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},
