@@ -8,12 +8,13 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 const SubjectRoute = "/subject"
-const subjectQueryParam = "id"
+const idUrlParam = "id"
 const failGetByID = "failed to get subject by ID"
 
 type SubjectHandler struct {
@@ -66,17 +67,16 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 // Send err response if internal errors arise
 // Rely on Renderer for JSON response
 func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
-	params := r.URL.Query()
+	idParam := chi.URLParam(r, idUrlParam)
 
-	if !params.Has(subjectQueryParam) {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("%s %s", MissingQueryParams, subjectQueryParam)))
+	if idParam == "" {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("%s %s", MissingQueryParams, idUrlParam)))
 		return
 	}
 
-	subjParam := params.Get(subjectQueryParam)
-	subjID, err := strconv.Atoi(subjParam)
+	subjID, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", subjectQueryParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", idUrlParam)))
 		return
 	}
 

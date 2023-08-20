@@ -65,14 +65,7 @@ func initializeRouter() {
 	r.Route(api.SubjectRoute, func(r chi.Router) {
 		r.Get("/", subjectHandler.GetSubjects)
 
-		r.Get("/{id}", func(w http.ResponseWriter, r *http.Request) {
-			id, err := strconv.Atoi(chi.URLParam(r, "id"))
-			if err != nil {
-				api.ErrInvalidRequest(err)
-				return
-			}
-			w.Write([]byte(fmt.Sprintf("accessing subject [%d]", id)))
-		})
+		r.Get("/{id}", subjectHandler.GetSubject)
 	})
 
 	fmt.Printf("Starting ADRC-DB Service on http://%s\n", addr)
