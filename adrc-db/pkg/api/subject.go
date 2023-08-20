@@ -38,6 +38,26 @@ func getResponseRenderer(subjects []domain.Subject) render.Renderer {
 	}
 }
 
+type postResponse struct {
+	ID             int64 `json:"id"`
+	HTTPStatusCode int   `json:"-"`
+}
+
+// Render implements chi.Render.
+// Create HTTP response w/ generated ID in JSON body for successful POST.
+func (resp *postResponse) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Create Renderer to render HTTP response for sucessful POST requests.
+func postResponseRenderer(id int64) render.Renderer {
+	return &postResponse{
+		ID:             id,
+		HTTPStatusCode: 200,
+	}
+}
+
 type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
 }
@@ -110,4 +130,5 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	render.Render(w, r, postResponseRenderer(id))
 }
