@@ -18,6 +18,26 @@ const SubjectRoute = "/subject"
 const idUrlParam = "id"
 const failGetByID = "failed to get subject by ID"
 
+type getResponse struct {
+	Subjects       []domain.Subject `json:"subjects"`
+	HTTPStatusCode int              `json:"-"`
+}
+
+// Render implements chi.Render.
+// Create HTTP response w/ JSON body for subjects.
+func (resp *getResponse) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Create Renderer to render HTTP response for sucessful GET requests.
+func getResponseRenderer(subjects []domain.Subject) render.Renderer {
+	return &getResponse{
+		Subjects:       subjects,
+		HTTPStatusCode: 200,
+	}
+}
+
 type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
 }
@@ -26,26 +46,6 @@ type SubjectHandler struct {
 func NewSubjectHandler(subjectClient domain.SubjectAccessor) *SubjectHandler {
 	return &SubjectHandler{
 		subjectClient: subjectClient,
-	}
-}
-
-type subjectResponse struct {
-	Subjects       []domain.Subject `json:"subjects"`
-	HTTPStatusCode int              `json:"-"`
-}
-
-// Render implements chi.Render.
-// Create HTTP response w/ JSON body for subjects.
-func (s *subjectResponse) Render(w http.ResponseWriter, r *http.Request) error {
-	render.Status(r, s.HTTPStatusCode)
-	return nil
-}
-
-// Create Renderer to render HTTP response for list of Subjects.
-func subjectResponseRenderer(subjects []domain.Subject) render.Renderer {
-	return &subjectResponse{
-		Subjects:       subjects,
-		HTTPStatusCode: 200,
 	}
 }
 
@@ -60,7 +60,7 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render.Render(w, r, subjectResponseRenderer(subjects))
+	render.Render(w, r, getResponseRenderer(subjects))
 }
 
 // Handle HTTP GET request for a single subject endpoint.
@@ -84,13 +84,14 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 	subject, err := s.subjectClient.GetByID(int64(subjID))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			render.Render(w, r, subjectResponseRenderer([]domain.Subject{}))
+			render.Render(w, r, getResponseRenderer([]domain.Subject{}))
 			return
 		}
 		render.Render(w, r, ErrServerError(errors.New(failGetByID)))
 		return
 	}
 
+	render.Render(w, r, getResponseRenderer([]domain.Subject{subject}))
 }
 
 // Handle HTTP POST request for inserting a single subject into database.
