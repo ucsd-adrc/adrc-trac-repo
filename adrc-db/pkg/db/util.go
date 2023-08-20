@@ -10,18 +10,19 @@ import (
 // Return an INSERT query into tableName with bindVars for each field in data.
 // useful for NamedQueries.
 func CreateInsertQuery(tableName string, data any) string {
-	structDef := reflect.TypeOf(data)
+	structTypes := reflect.TypeOf(data)
+	structValues := reflect.ValueOf(data)
 
 	var (
 		fields   []string
 		bindVars []string
 	)
 
-	for index := 0; index < structDef.NumField(); index++ {
-		tags := structDef.Field(index).Tag
+	for index := 0; index < structTypes.NumField(); index++ {
+		tags := structTypes.Field(index).Tag
 		dbTag := tags.Get("json")
 		valTag := tags.Get("validate")
-		if valTag == "isdefault" {
+		if valTag == "isdefault" || (valTag != "required" && structValues.Field(index).IsZero()) {
 			continue
 		}
 		fields = append(fields, dbTag)
