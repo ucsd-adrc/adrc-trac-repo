@@ -1,6 +1,7 @@
 package api
 
 import (
+	"database/sql"
 	"errors"
 	"fmt"
 	"log"
@@ -81,6 +82,10 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 
 	subject, err := s.subjectClient.GetByID(int64(subjID))
 	if err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, subjectResponseRenderer([]domain.Subject{}))
+			return
+		}
 		render.Render(w, r, ErrServerError(errors.New(failGetByID)))
 		return
 	}
