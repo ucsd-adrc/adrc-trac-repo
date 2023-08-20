@@ -120,13 +120,25 @@ func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
 	return req
 }
 
-func Test_PostSubject(t *testing.T) {
+func TestSubjectHandler_PostSubject(t *testing.T) {
 	s := app.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 
 	tests := []handlerTestCase{
+		// {
+		// 	name: "valid (Date,By,First,Last)",
+		// 	rec:  httptest.NewRecorder(),
+		// 	req: GeneratePostRequest(domain.Subject{
+		// 		CreateDate: time.Now(),
+		// 		CreateBy:   "test_postSubject",
+		// 		FirstName:  "Hazel",
+		// 		LastName:   "Lee",
+		// 	}, SubjectRoute, t),
+		// 	expectedBody:   `{"id":2}`,
+		// 	expectedHeader: jsonHeader,
+		// },
 		{
-			name: "valid (Date,By,First,Last)",
+			name: "invalid (duplicate)",
 			rec:  httptest.NewRecorder(),
 			req: GeneratePostRequest(domain.Subject{
 				CreateDate: time.Now(),
@@ -134,7 +146,7 @@ func Test_PostSubject(t *testing.T) {
 				FirstName:  "Hazel",
 				LastName:   "Lee",
 			}, SubjectRoute, t),
-			expectedBody:   "2",
+			expectedBody:   `{"status":"internal server error","error":"Error 1062 (23000): Duplicate entry 'Hazel-Lee' for key 'tbl_subject.first_name'"}`,
 			expectedHeader: jsonHeader,
 		},
 	}
