@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"encoding/json"
 	"testing"
 	"time"
 
@@ -8,19 +9,42 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-var subjectClient = app.NewSubjectClient(testMgr.dbClient)
-
-func TestGet(t *testing.T) {
+func TestGetByID(t *testing.T) {
 	t.Parallel()
+	subjectClient := app.NewSubjectClient(testMgr.dbClient)
 
-	_, err := subjectClient.GetByID(1)
+	subject, err := subjectClient.GetByID(1)
 	if err != nil {
 		t.Fatalf("query failed, reason: %s", err)
 	}
 
+	jsonResult, err := json.MarshalIndent(subject, "", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, reason: %s", err)
+	}
+	t.Logf("query sucessful, received: %s", jsonResult)
+}
+
+func TestGetAll(t *testing.T) {
+	t.Parallel()
+	subjectClient := app.NewSubjectClient(testMgr.dbClient)
+
+	subjects, err := subjectClient.GetAll()
+	if err != nil {
+		t.Fatalf("query failed, reason: %s", err)
+	}
+
+	jsonResult, err := json.MarshalIndent(subjects, "", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, reason: %s", err)
+	}
+	t.Logf("query sucessful, received: %s", jsonResult)
+
 }
 
 func Test_Create(t *testing.T) {
+	subjectClient := app.NewSubjectClient(testMgr.dbClient)
+
 	tests := []struct {
 		name    string
 		subject domain.Subject
