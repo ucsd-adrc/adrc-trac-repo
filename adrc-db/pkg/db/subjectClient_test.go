@@ -80,19 +80,16 @@ func Test_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "create_jane_doe",
+			name: "Jane Doe (RegtryId:1, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
-				ID:         1,
-				CreateDate: time.Now(),
-				CreateBy:   "test_create",
+				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
+				CreateBy:   "test_SubjectClientCreate",
 				RegtryId:   1,
 				FirstName:  "Jane",
-				MiddleName: "",
 				LastName:   "Doe",
-				Initial:    "JD",
 			},
-			want:    -1,
-			wantErr: true,
+			want:    1,
+			wantErr: false,
 		},
 	}
 	for _, tt := range tests {

@@ -142,7 +142,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 			rec:  httptest.NewRecorder(),
 			req: GeneratePostRequest(domain.Subject{
 				CreateDate: time.Now(),
-				CreateBy:   "test_postSubject",
+				CreateBy:   "test_SubjectHandlerPost",
 				FirstName:  "Hazel",
 				LastName:   "Lee",
 			}, SubjectRoute, t),
