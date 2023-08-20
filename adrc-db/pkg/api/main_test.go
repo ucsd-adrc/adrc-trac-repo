@@ -58,6 +58,7 @@ func Setup() {
 	r.Route(SubjectRoute, func(r chi.Router) {
 		r.Get("/", h.GetSubjects)
 		r.Get("/{id}", h.GetSubject)
+		r.Post("/", h.PostSubject)
 	})
 
 	testMgr.r = r

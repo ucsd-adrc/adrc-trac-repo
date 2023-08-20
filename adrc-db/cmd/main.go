@@ -66,6 +66,8 @@ func initializeRouter() {
 		r.Get("/", subjectHandler.GetSubjects)
 
 		r.Get("/{id}", subjectHandler.GetSubject)
+
+		r.Post("/", subjectHandler.PostSubject)
 	})
 
 	fmt.Printf("Starting ADRC-DB Service on http://%s\n", addr)
