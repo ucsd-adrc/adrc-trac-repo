@@ -104,3 +104,41 @@ func TestSubjectClient_Create(t *testing.T) {
 		})
 	}
 }
+
+func Test_Delete(t *testing.T) {
+	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+
+	tests := []struct {
+		name string
+		id   int64
+	}{
+		{
+			name: "invalid (id=0)",
+			id:   0,
+		},
+		{
+			name: "valid (id=1)",
+			id:   1,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := subjectClient.Delete(tc.id)
+			if err != nil {
+				t.Fatalf("query failed, error: %s", err)
+			}
+
+			t.Logf("sucessfully deleted by ID %d", tc.id)
+		})
+	}
+}
+
+func TestSubjectClient_DeleteAll(t *testing.T) {
+	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+
+	err := subjectClient.DeleteAll()
+	if err != nil {
+		t.Fatalf("query failed, error: %s", err)
+	}
+}
