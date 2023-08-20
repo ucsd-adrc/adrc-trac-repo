@@ -57,11 +57,15 @@ func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
 
 	_, err := tx.Exec(query, id)
 	if err != nil {
-		return err
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return fmt.Errorf("DELETE critical error on %s! Unable to rolback, error: %s", tableName, rollbackErr)
+		}
+
+		return fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return fmt.Errorf("failed to delete from table by id, err: %s", commitErr)
+		return fmt.Errorf("failed to DELETE entry %d from table %s, err: %s", id, tableName, commitErr)
 	}
 
 	return nil
