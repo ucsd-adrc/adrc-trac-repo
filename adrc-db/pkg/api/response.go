@@ -6,7 +6,6 @@ import (
 	"github.com/go-chi/render"
 )
 
-const MissingQueryParams = "missing query params: %s"
 const MalformedPostPayload = "unparseable JSON payload: %s"
 
 type ErrResponse struct {

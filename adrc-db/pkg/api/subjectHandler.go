@@ -90,11 +90,6 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, idUrlParam)
 
-	if idParam == "" {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("%s %s", MissingQueryParams, idUrlParam)))
-		return
-	}
-
 	subjID, err := strconv.Atoi(idParam)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", idUrlParam)))
