@@ -55,15 +55,15 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			expectedHeader: expHeader,
 		},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			h.GetSubject(tt.rec, tt.req)
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			h.GetSubject(tc.rec, tc.req)
 
-			res := tt.rec.Result()
+			res := tc.rec.Result()
 			defer res.Body.Close()
 
-			if !reflect.DeepEqual(res.Header, tt.expectedHeader) {
-				t.Errorf("expected header: %s\ngot: %s", tt.expectedHeader, res.Header)
+			if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+				t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
 			}
 
 			var data []byte
@@ -73,9 +73,53 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			}
 
 			got := strings.TrimSpace(string(data))
-			if string(got) != tt.expectedBody {
-				t.Errorf("expected body: %s\ngot: %s", tt.expectedBody, got)
+			if string(got) != tc.expectedBody {
+				t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
 			}
 		})
+	}
+}
+
+func TestSubjectHandler_GetSubjects(t *testing.T) {
+	s := app.NewSubjectClient(testMgr.dbClient)
+	h := NewSubjectHandler(s)
+
+	expHeader := http.Header{}
+	expHeader.Add("Content-Type", "application/json")
+
+	tc := struct {
+		name           string
+		rec            *httptest.ResponseRecorder
+		req            *http.Request
+		expectedBody   string
+		expectedHeader http.Header
+	}{
+		name: "OK_1",
+		rec:  httptest.NewRecorder(),
+		req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
+			"id": "1",
+		}),
+		expectedBody:   `{"subjects":[{"id":1,"create_date":"2023-08-18T21:56:06Z","create_by":"test_create","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initial":"JD"}]}`,
+		expectedHeader: expHeader,
+	}
+
+	h.GetSubjects(tc.rec, tc.req)
+
+	res := tc.rec.Result()
+	defer res.Body.Close()
+
+	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	got := strings.TrimSpace(string(data))
+	if string(got) != tc.expectedBody {
+		t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
 	}
 }
