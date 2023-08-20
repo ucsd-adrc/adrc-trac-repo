@@ -70,3 +70,25 @@ func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
 
 	return nil
 }
+
+// Delete all entries from table
+// Return error if truncate is unsuccessful
+func (msc *mySqlClient) DeleteAll(tableName string) error {
+	query := fmt.Sprintf("TRUNCATE TABLE %s", tableName)
+	tx := msc.db.MustBegin()
+
+	_, err := tx.Exec(query)
+	if err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return fmt.Errorf("TRUNCATE criticial error on %s! Unable to rollback, error: %s", tableName, rollbackErr)
+		}
+
+		return fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return fmt.Errorf("failed to TRUNCATE table %s, error: %s", tableName, err)
+	}
+
+	return nil
+}

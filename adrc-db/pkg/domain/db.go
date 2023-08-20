@@ -7,4 +7,5 @@ type DBAccessor interface {
 	Close()
 	DB() *sqlx.DB
 	DeleteByID(id int64, tablename string) error
+	DeleteAll(tablename string) error
 }

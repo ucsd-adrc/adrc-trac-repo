@@ -18,4 +18,5 @@ type SubjectAccessor interface {
 	GetAll() ([]Subject, error)
 	Create(subject Subject) (int64, error)
 	Delete(id int64) error
+	DeleteAll() error
 }

@@ -66,6 +66,13 @@ func (s subjectClient) Delete(id int64) error {
 	return s.DBClient.DeleteByID(id, tableName)
 }
 
+// DeleteAll implements domain.SubjectAccessor.
+// Delete all rows from subject table
+// Return error if TRUNCATE operation is unsuccessful.
+func (s subjectClient) DeleteAll() error {
+	return s.DBClient.DeleteAll(tableName)
+}
+
 // GetAll implements domain.SubjectAccessor.
 // Return list of all Subjects currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
