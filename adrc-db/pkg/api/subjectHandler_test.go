@@ -121,6 +121,12 @@ func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
 }
 
 func TestSubjectHandler_PostSubject(t *testing.T) {
+	// TODO: clear table first
+	// TODO: new test - "missing req fields: FirstName, LastName",
+	// TODO: new test - "missing req field: LastName",
+	// TODO: new test - "invalid X(invalid field type: RegtryID)",
+	// TODO: new test - "invalid X(invalid field: ID)"
+	// TODO: new test - "invalid X(invalid field: Initial)"
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s)
 

@@ -111,6 +111,26 @@ func TestSubjectClient_Create(t *testing.T) {
 			want:    3,
 			wantErr: false,
 		},
+		{
+			name: "duplicate unique field combo: (FirstName,LastName)",
+			subject: domain.Subject{
+				CreateBy:  createBy,
+				FirstName: "Jane",
+				LastName:  "Doe",
+			},
+			want:    -1,
+			wantErr: true,
+		},
+		{
+			name: "invalid field type (too long): first_name",
+			subject: domain.Subject{
+				CreateBy:  createBy,
+				FirstName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWX",
+				LastName:  "0         1         2         3         4         5",
+			},
+			want:    -1,
+			wantErr: true,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
