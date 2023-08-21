@@ -114,7 +114,10 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 // Send generated ID in OK response if subject was successfully created.
 func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 	var subject domain.Subject
-	if parseErr := json.NewDecoder(r.Body).Decode(&subject); parseErr != nil {
+
+	d := json.NewDecoder(r.Body)
+	d.DisallowUnknownFields()
+	if parseErr := d.Decode(&subject); parseErr != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error())))
 		return
 	}
