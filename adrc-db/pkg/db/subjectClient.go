@@ -16,7 +16,7 @@ SELECT
 	first_name,
 	middle_name,
 	last_name,
-	initial
+	initials
 `
 
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s", subjectSelect, tableName)
