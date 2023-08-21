@@ -10,6 +10,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
+	"github.com/go-playground/validator/v10"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
@@ -59,6 +60,7 @@ func postResponseRenderer(id int64) render.Renderer {
 
 type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
+	validate      validator.Validate
 }
 
 // Constructs SubjectHandler, passing in client for db interaction.
