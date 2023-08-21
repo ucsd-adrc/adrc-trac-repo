@@ -46,15 +46,11 @@ func initDBClient() {
 	testMgr.dbClient = msClient
 }
 
-func TearDown() {
-	testMgr.dbClient.Close()
+func initValidator() {
+	testMgr.v = validator.New()
 }
 
-func Setup() {
-	initDBClient()
-
-	testMgr.v = validator.New()
-
+func initRouter() {
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s, testMgr.v)
 
@@ -66,6 +62,18 @@ func Setup() {
 	})
 
 	testMgr.r = r
+}
+
+func TearDown() {
+	testMgr.dbClient.Close()
+}
+
+func Setup() {
+	initDBClient()
+
+	initValidator()
+
+	initRouter()
 }
 
 func TestMain(m *testing.M) {
