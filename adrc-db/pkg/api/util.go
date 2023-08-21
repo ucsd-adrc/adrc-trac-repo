@@ -21,5 +21,9 @@ func ParsePayloadPOST[T any](validate *validator.Validate, req *http.Request, da
 		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error()))
 	}
 
+	if validErr := validate.Struct(data); validErr != nil {
+		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, validErr.Error()))
+	}
+
 	return nil
 }
