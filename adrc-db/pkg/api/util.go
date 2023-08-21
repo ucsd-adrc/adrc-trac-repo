@@ -3,10 +3,7 @@ package api
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
-	"os"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
@@ -45,17 +42,10 @@ func InitializeValidator() *validator.Validate {
 
 // Initialize chi.router to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
-// Read API configurations from env vars
 // Setup routes with their respective handler functions
-// Listen and serve over HTTP upon successful setup
-// Exit if unaable to read configs or uncaught http errors occur
-func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) {
-	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
-	if err != nil {
-		log.Fatal("Invalid APP port supplied, expected a number value")
-	}
-	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
-
+// Return http Handler (chi Mux) upon successful initialization
+// Exit if unable to read configs or uncaught http errors occur
+func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) *chi.Mux {
 	subjectAccessor := db.NewSubjectClient(msClient)
 	subjectHandler := NewSubjectHandler(subjectAccessor, validate)
 
@@ -70,6 +60,5 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Post("/", subjectHandler.PostSubject)
 	})
 
-	fmt.Printf("Starting ADRC-DB Service on http://%s\n", addr)
-	log.Fatal(http.ListenAndServe(addr, r))
+	return r
 }
