@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-playground/validator/v10"
 	"github.com/go-sql-driver/mysql"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -17,6 +18,7 @@ import (
 type TestManager struct {
 	dbClient domain.DBAccessor
 	r        chi.Router
+	v        *validator.Validate
 }
 
 var testMgr TestManager
@@ -51,8 +53,10 @@ func TearDown() {
 func Setup() {
 	initDBClient()
 
+	testMgr.v = validator.New()
+
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s)
+	h := NewSubjectHandler(s, testMgr.v)
 
 	r := chi.NewRouter()
 	r.Route(SubjectRoute, func(r chi.Router) {

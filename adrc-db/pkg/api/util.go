@@ -6,17 +6,18 @@ import (
 	"net/http"
 
 	"github.com/go-chi/render"
+	"github.com/go-playground/validator/v10"
 )
 
 // Process payloads sent into POST - parsing and validating.
 // Parse request body with JSON decoder, dissallowing unknown fields.
 // Validate decoded value on validator tags defined in struct T.
 // Return renderer with ErrResponse if any issues arise.
-func ParsePayloadPOST[T any](r *http.Request, v *T) render.Renderer {
-	d := json.NewDecoder(r.Body)
+func ParsePayloadPOST[T any](validate *validator.Validate, req *http.Request, data *T) render.Renderer {
+	d := json.NewDecoder(req.Body)
 	d.DisallowUnknownFields()
 
-	if parseErr := d.Decode(&v); parseErr != nil {
+	if parseErr := d.Decode(&data); parseErr != nil {
 		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error()))
 	}
 

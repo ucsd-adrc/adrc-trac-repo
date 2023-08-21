@@ -60,13 +60,14 @@ func postResponseRenderer(id int64) render.Renderer {
 
 type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
-	validate      validator.Validate
+	validate      *validator.Validate
 }
 
 // Constructs SubjectHandler, passing in client for db interaction.
-func NewSubjectHandler(subjectClient domain.SubjectAccessor) *SubjectHandler {
+func NewSubjectHandler(subjectClient domain.SubjectAccessor, v *validator.Validate) *SubjectHandler {
 	return &SubjectHandler{
 		subjectClient: subjectClient,
+		validate:      v,
 	}
 }
 
@@ -116,7 +117,7 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 	var subject domain.Subject
 
-	if errRender := ParsePayloadPOST[domain.Subject](r, &subject); errRender != nil {
+	if errRender := ParsePayloadPOST[domain.Subject](s.validate, r, &subject); errRender != nil {
 		render.Render(w, r, errRender)
 	}
 

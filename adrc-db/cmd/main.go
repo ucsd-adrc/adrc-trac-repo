@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-playground/validator/v10"
 	"github.com/go-sql-driver/mysql"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -15,10 +16,14 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
 
-var msClient domain.DBAccessor
+var (
+	msClient domain.DBAccessor
+	validate *validator.Validate
+)
 
 func main() {
 	initializeDBClient()
+	initializeValidator()
 	initializeRouter()
 }
 
@@ -49,6 +54,10 @@ func initializeDBClient() {
 	log.Println("Connected!")
 }
 
+func initializeValidator() {
+	validate = validator.New()
+}
+
 func initializeRouter() {
 	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
 	if err != nil {
@@ -57,7 +66,7 @@ func initializeRouter() {
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 
 	subjectAccessor := db.NewSubjectClient(msClient)
-	subjectHandler := api.NewSubjectHandler(subjectAccessor)
+	subjectHandler := api.NewSubjectHandler(subjectAccessor, validate)
 
 	r := chi.NewRouter()
 

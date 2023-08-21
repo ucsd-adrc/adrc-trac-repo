@@ -60,7 +60,7 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 
 func TestSubjectHandler_GetSubject(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s)
+	h := NewSubjectHandler(s, testMgr.v)
 
 	tests := []handlerTestCase{
 		{
@@ -92,7 +92,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 
 func TestSubjectHandler_GetSubjects(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s)
+	h := NewSubjectHandler(s, testMgr.v)
 
 	tc := handlerTestCase{
 		name: "OK_1",
@@ -128,7 +128,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 	// TODO: new test - "invalid X(invalid field: ID)"
 	// TODO: new test - "invalid X(invalid field: Initial)"
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s)
+	h := NewSubjectHandler(s, testMgr.v)
 
 	tests := []handlerTestCase{
 		// {
