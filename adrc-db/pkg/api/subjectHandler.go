@@ -2,7 +2,6 @@ package api
 
 import (
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -110,16 +109,13 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 }
 
 // Handle HTTP POST request for inserting a single subject into database.
-// Send err response if POST body has missing or invalid fields.
+// Send err response if Payload Parser found any issues with user input.
 // Send generated ID in OK response if subject was successfully created.
 func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 	var subject domain.Subject
 
-	d := json.NewDecoder(r.Body)
-	d.DisallowUnknownFields()
-	if parseErr := d.Decode(&subject); parseErr != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error())))
-		return
+	if errRender := ParsePayloadPOST[domain.Subject](r, &subject); errRender != nil {
+		render.Render(w, r, errRender)
 	}
 
 	id, err := s.subjectClient.Create(subject)
