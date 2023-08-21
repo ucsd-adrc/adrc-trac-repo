@@ -58,9 +58,44 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 	}
 }
 
+func resetTable(s domain.SubjectAccessor, t *testing.T) {
+	createBy := "test_SubjectHandlerGet"
+	if err := s.DeleteAll(); err != nil {
+		t.Errorf("encountered error while clearing table first, err: %s", err)
+	}
+
+	initSubjects := []domain.Subject{
+		{
+			CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+			CreateBy:   createBy,
+			RegtryId:   1,
+			FirstName:  "Jane",
+			LastName:   "Doe",
+		},
+		{
+			CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+			CreateBy:   createBy,
+			RegtryId:   2,
+			FirstName:  "John",
+			LastName:   "Doe",
+		},
+	}
+	for expInd, subject := range initSubjects {
+		gotInd, err := s.Create(subject)
+		if err != nil {
+			t.Errorf("encountered error while populating table first, err: %s", err)
+		}
+		if gotInd != int64(expInd+1) {
+			t.Errorf("encountered discrepencency in generated ID. Expected: %d, Got: %d", expInd, gotInd)
+		}
+	}
+}
+
 func TestSubjectHandler_GetSubject(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s, testMgr.v)
+
+	resetTable(s, t)
 
 	tests := []handlerTestCase{
 		{
@@ -69,7 +104,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
 				"id": "1",
 			}),
-			expectedBody:   `{"subjects":[{"id":1,"create_date":"2023-08-18T21:56:06Z","create_by":"test_create","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initial":"JD"}]}`,
+			expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandlerGet","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -79,6 +114,15 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 				"id": "0",
 			}),
 			expectedBody:   `{"subjects":[]}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name: "OK_2",
+			rec:  httptest.NewRecorder(),
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/2", nil), map[string]string{
+				"id": "2",
+			}),
+			expectedBody:   `{"subjects":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandlerGet","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -94,18 +138,31 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s, testMgr.v)
 
+	resetTable(s, t)
+
 	tc := handlerTestCase{
-		name: "OK_1",
-		rec:  httptest.NewRecorder(),
-		req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
-			"id": "1",
-		}),
-		expectedBody:   `{"subjects":[{"id":1,"create_date":"2023-08-18T21:56:06Z","create_by":"test_create","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initial":"JD"}]}`,
+		name:           "OK_reset",
+		rec:            httptest.NewRecorder(),
+		req:            httptest.NewRequest("GET", "/subject/", nil),
+		expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandlerGet","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD"},{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandlerGet","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
 		expectedHeader: jsonHeader,
 	}
-
 	h.GetSubjects(tc.rec, tc.req)
 	ValidateHandlerResponse(tc, t)
+
+	if err := s.DeleteAll(); err != nil {
+		t.Errorf("encountered error while clearing table first, err: %s", err)
+	}
+	tc = handlerTestCase{
+		name:           "OK_Empty",
+		rec:            httptest.NewRecorder(),
+		req:            httptest.NewRequest("GET", "/subject/", nil),
+		expectedBody:   `{"subjects":[]}`,
+		expectedHeader: jsonHeader,
+	}
+	h.GetSubjects(tc.rec, tc.req)
+	ValidateHandlerResponse(tc, t)
+
 }
 
 func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
