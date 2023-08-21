@@ -3,8 +3,15 @@ package db
 
 import (
 	"fmt"
+	"log"
+	"os"
 	"reflect"
+	"strconv"
 	"strings"
+
+	"github.com/go-sql-driver/mysql"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
 
 // Return an INSERT query into tableName with bindVars for each field in data.
@@ -32,4 +39,39 @@ func CreateInsertQuery(tableName string, data any) string {
 	fieldList := strings.Join(fields, ",")
 	bindVarList := strings.Join(bindVars, ",")
 	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
+}
+
+// Initialize MySqlClient to be used by main executable
+// Will also be reused in "main_test" files to set up infrastructure for tests
+// Read database connection configurations from env vars
+// Test connection with a ping to verify
+// Return MySqlClient upon successful connection
+// Exit if unable to read configs or db connection fails
+func InitializeMySqlClient() domain.DBAccessor {
+	port, err := strconv.Atoi(os.Getenv("MYSQL_PORT"))
+	if err != nil {
+		log.Fatal("Invalid port supplied, expected a number value")
+	}
+	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
+	msClient, err := msclient.New(mysql.Config{
+		User:      os.Getenv("MYSQL_USER"),
+		Passwd:    os.Getenv("MYSQL_PASSWORD"),
+		Net:       "tcp",
+		Addr:      addr,
+		DBName:    os.Getenv("MYSQL_DATABASE"),
+		ParseTime: true,
+	})
+
+	if err != nil {
+		log.Fatal("Failed to connect to database")
+	}
+
+	pingErr := msClient.Ping()
+	if pingErr != nil {
+		log.Fatal(pingErr)
+	}
+
+	log.Println("Connected!")
+
+	return msClient
 }
