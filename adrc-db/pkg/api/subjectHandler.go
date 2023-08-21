@@ -119,6 +119,7 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 
 	if errRender := ParsePayloadPOST[domain.Subject](s.validate, r, &subject); errRender != nil {
 		render.Render(w, r, errRender)
+		return
 	}
 
 	id, err := s.subjectClient.Create(subject)
