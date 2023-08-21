@@ -121,40 +121,59 @@ func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
 }
 
 func TestSubjectHandler_PostSubject(t *testing.T) {
-	// TODO: clear table first
-	// TODO: new test - "missing req fields: FirstName, LastName",
-	// TODO: new test - "missing req field: LastName",
-	// TODO: new test - "invalid X(invalid field type: RegtryID)",
-	// TODO: new test - "invalid X(invalid field: ID)"
-	// TODO: new test - "invalid X(invalid field: Initial)"
+	createBy := "test_SubjectHandlerPOST"
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s, testMgr.v)
 
+	if err := s.DeleteAll(); err != nil {
+		t.Errorf("encountered error while clearing table first, err: %s", err)
+	}
+
 	tests := []handlerTestCase{
-		// {
-		// 	name: "valid (Date,By,First,Last)",
-		// 	rec:  httptest.NewRecorder(),
-		// 	req: GeneratePostRequest(domain.Subject{
-		// 		CreateDate: time.Now(),
-		// 		CreateBy:   "test_postSubject",
-		// 		FirstName:  "Hazel",
-		// 		LastName:   "Lee",
-		// 	}, SubjectRoute, t),
-		// 	expectedBody:   `{"id":2}`,
-		// 	expectedHeader: jsonHeader,
-		// },
 		{
-			name: "invalid (duplicate)",
-			rec:  httptest.NewRecorder(),
-			req: GeneratePostRequest(domain.Subject{
-				CreateDate: time.Now(),
-				CreateBy:   "test_SubjectHandlerPost",
-				FirstName:  "Hazel",
-				LastName:   "Lee",
-			}, SubjectRoute, t),
-			expectedBody:   `{"status":"internal server error","error":"Error 1062 (23000): Duplicate entry 'Hazel-Lee' for key 'tbl_subject.first_name'"}`,
+			name:           "Jane Doe (CreateDate: time.Now())",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			expectedBody:   `{"id":1}`,
 			expectedHeader: jsonHeader,
 		},
+		{
+			name:           "duplicate unique field combo: (FirstName,LastName)",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			expectedBody:   `{"status":"internal server error","error":"error on tbl_subject detected. ROLLBACK successful, error: Error 1062 (23000): Duplicate entry 'Jane-Doe' for key 'tbl_subject.first_name'"}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "missing req fields: FirstName, LastName",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy}, SubjectRoute, t),
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "missing req field: LastName",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane"}, SubjectRoute, t),
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "invalid field: ID)",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, ID: 1, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "invalid field: Initials)",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: "JD"}, SubjectRoute, t),
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
+			expectedHeader: jsonHeader,
+		},
+		// TODO: new test - "invalid X(invalid field type: RegtryID)",
+		// TODO: new test - "invalid X(unknown field: Initial)",
 	}
 
 	for _, tc := range tests {
