@@ -1,8 +1,53 @@
+-- "combo" table definitions
+CREATE TABLE IF NOT EXISTS combo_referral_src (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    source VARCHAR(255)
+);
+
+INSERT INTO
+    combo_referral_src (source)
+VALUES
+    ("Health Care Provider"),
+    (
+        "Health Association (e.g., Alzheimer's Association, Alzheimer's San Diego, Southern Caregiver Resource Center) "
+    ),
+    (
+        "ADRC Media (e.g. Website, Social Media, Newsletter, Ad)"
+    ),
+    ("non-ADRC Media (e.g. TV, newspaper, radio)"),
+    (
+        "Community Event (e.g., Memory Screening Day, Health Fair, Education Program)"
+    ),
+    ("ADRC Paricipant"),
+    ("Promotores"),
+    ("Other Research Study"),
+    ("Refresh Outreach"),
+    ("Other");
+
+CREATE TABLE IF NOT EXISTS combo_facilitating_program (
+    id INT AUTO_INCREMENT,
+    source VARCHAR(50)
+);
+
+INSERT INTO
+    combo_facilitating_program (source)
+VALUES
+    ("Meet and Greet"),
+    ("QOL-activity program"),
+    ("QOL-support group"),
+    ("Memory Screening - La Jolla"),
+    ("Memory Screening - Off Site"),
+    ("SMART"),
+    ("MAP"),
+    ("UCSD Memory Clinic");
+
+-- "main" table definitions
 CREATE TABLE IF NOT EXISTS tbl_subject (
     id INT AUTO_INCREMENT PRIMARY KEY,
     create_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     create_by VARCHAR(50),
-    regtry_id INT,
+    adrc TINYINT(1) DEFAULT 0,
+    regtry_id INT AUTO_INCREMENT,
     first_name VARCHAR(50) NOT NULL,
     middle_name VARCHAR(50),
     last_name VARCHAR(50) NOT NULL,
@@ -13,5 +58,44 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
             LEFT(last_name, 1)
         )
     ),
-    UNIQUE (first_name, last_name)
-)
+    -- recruitment.referral_src info
+    recruitment_exclude_all_protocols TINYINT(1) DEFAULT 0,
+    recruitment_exclude_all_date DATETIME,
+    recruitment_exclude_all_reason TEXT,
+    recruitment_referral_source_id INT,
+    recruitment_referral_is_nonprof TINYINT(1) DEFAULT 0,
+    recruitment_facilitating_program INT,
+    recruitment_referral_comment TEXT,
+    recruitment_recruitment_comment TEXT,
+    -- recruitment.med_rec info
+    recruitment_packet_mailed_date_1 DATETIME,
+    recruitment_packet_mailed_date_2 DATETIME,
+    recruitment_signed_auth_received DATETIME,
+    recruitment_perm_provide_enrollment_status_receive_date DATETIME,
+    recruitment_enrollment_status_send_date DATETIME,
+    -- additional fields (unused for now)
+    informant_id INT,
+    `status` Enum,
+    UNIQUE (first_name, last_name),
+    FOREIGN KEY (recruitment_referral_source_id) REFERENCES combo_referral_src(id),
+);
+
+CREATE TABLE IF NOT EXISTS tbl_staff (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    organization VARCHAR(50),
+    department VARCHAR(50),
+    tel_primary VARCHAR(10),
+    fax_primary VARCHAR(10)
+);
+
+-- "auxiliary" table definitions
+CREATE TABLE IF NOT EXISTS tbl_recruitment_med_record (
+    staff_id INT,
+    subject_id INT,
+    request_sent TINYINT(1) DEFAULT 0,
+    request_date DATETIME,
+    response_date DATETIME,
+    request_note TEXT,
+    FOREIGN KEY (staff_id) REFERENCES staff(id),
+    FOREIGN KEY (subject_id) REFERENCES tbl_subject(id)
+);
