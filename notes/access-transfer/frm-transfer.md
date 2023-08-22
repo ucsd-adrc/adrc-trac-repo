@@ -60,15 +60,15 @@ The tabs are kept as subforms that are displayed within the main subject form.
 
 ### Fields Table
 
-| name             | src         | type    | default value        | events                       | notes / constraints |
-| ---------------- | ----------- | ------- | -------------------- | ---------------------------- | ------------------- |
-| Text90           | unbound     | TEXT    | setCriteriaSubject() | Performs search              | frontend only       |
-| subIdText        | unbound     | INT     | ~~1~~ AUTO_INC       | Type Check + [subIdText][1]  | TODO: bind table    |
-| adrcText         | unbound     | INT     | **TBD**              | [adrcText][2]                | TODO: bind table    |
-| subject_fname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
-| subject_mname    | tbl_subject | VCHAR() | placeholder          |                              |                     |
-| subject_lname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
-| subject_initials | tbl_subject | VCHAR() | placeholder          | fml dynamically update inits | auto-generated      |
+| name             | rename      | src         | type    | default value        | events                       | notes / constraints |
+| ---------------- | ----------- | ----------- | ------- | -------------------- | ---------------------------- | ------------------- |
+| Text90           |             | unbound     | TEXT    | setCriteriaSubject() | Performs search              | frontend only       |
+| subIdText        |             | unbound     | INT     | ~~1~~ AUTO_INC       | Type Check + [subIdText][1]  | TODO: bind table    |
+| adrcText         |             | unbound     | INT     | **TBD**              | [adrcText][2]                | TODO: bind table    |
+| subject_fname    | first_name  | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
+| subject_mname    | middle_name | tbl_subject | VCHAR() | placeholder          |                              |                     |
+| subject_lname    | last_name   | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
+| subject_initials | initials    | tbl_subject | VCHAR() | placeholder          | fml dynamically update inits | auto-generated      |
 
 > Generally, noticing there's a lot of `(tbl)_fieldname` naming going on.
 >
@@ -100,10 +100,10 @@ The field "bindings" discovered so far seem to be:
 - subIdText --> subject_rec_id
 - adrcText --> Regtryid
 
-| name           | src         | type | default value | events         | notes / constraints                                 |
-| -------------- | ----------- | ---- | ------------- | -------------- | --------------------------------------------------- |
-| subject_rec_id | tbl_subject | INT  | AUTOINC       | [subIdText][1] | PRIMARY KEY                                         |
-| Regtryid       | tbl_subject | INT  |               | [adrcText][2]  | ADRC Longitudinal ID # that links to UDS and charts |
+| name           | rename    | src         | type | default value | events         | notes / constraints                                 |
+| -------------- | --------- | ----------- | ---- | ------------- | -------------- | --------------------------------------------------- |
+| subject_rec_id | id        | tbl_subject | INT  | AUTOINC       | [subIdText][1] | PRIMARY KEY                                         |
+| Regtryid       | regtry_id | tbl_subject | INT  |               | [adrcText][2]  | ADRC Longitudinal ID # that links to UDS and charts |
 
 #### subIdTextAfter
 
@@ -165,34 +165,33 @@ End Sub
 
 Referral Source section:
 
-| name                | src             | type     | default value | events             | notes / constraints     |
-| ------------------- | --------------- | -------- | ------------- | ------------------ | ----------------------- |
-| PhoneConsentReg     | tbl_recruitment | BOOL     | False         | commented out      | not in current frontend |
-| ExcludeAll          | tbl_recruitment | BOOL     | False         | toggle excludeDate | _point to tblReal?_     |
-| real_date           |                 | DATETIME |               |                    | _separate table?_       |
-| real_reason         |                 | TEXT     |               |                    | _separate table?_       |
-| r_referral_source   | combo           |          |               |                    | _hardcode?_             |
-| r_referral_nonprof  | "combo"         | BOOL     |               |                    | _comboYesNo..._         |
-| facilitatingProgram | combo           |          |               |                    |                         |
-| RefPhysician        | see query below |          |               |                    |                         |
-| r_referral_comment  | tbl_recruitment | TEXT     |               |                    |                         |
-| r_comments          | tbl_recruitment | TEXT     |               |                    | _date when contacted?_  |
+| name                | rename               | src             | type     | default value | events             | notes / constraints    |
+| ------------------- | -------------------- | --------------- | -------- | ------------- | ------------------ | ---------------------- |
+| ExcludeAll          | exclude_all_protocol | tbl_recruitment | BOOL     | False         | toggle excludeDate | _point to tblReal?_    |
+| real_date           | exclude_all_date     |                 | DATETIME |               |                    | _separate table?_      |
+| real_reason         | exclude_all_reason   |                 | TEXT     |               |                    | _separate table?_      |
+| r_referral_source   | referral_source      | combo           |          |               |                    | _hardcode?_            |
+| r_referral_nonprof  | referral_is_nonprof  | "combo"         | BOOL     |               |                    | _comboYesNo..._        |
+| facilitatingProgram | facilitating_program | combo           |          |               |                    |                        |
+| RefPhysician        | referrer_name        | see query below |          |               |                    |                        |
+| r_referral_comment  | referral_comment     | tbl_recruitment | TEXT     |               |                    |                        |
+| r_comments          | comments             | tbl_recruitment | TEXT     |               |                    | _date when contacted?_ |
+
+> real -> r recruitment_excluded_all_protocols  
+> r -> recruitment
 
 Medical Records section:
 
-| name               | src             | type     | default value | events | notes / constraints |
-| ------------------ | --------------- | -------- | ------------- | ------ | ------------------- |
-| rec_packetmailed_1 | tbl_recruitment | DATETIME |               |        |                     |
-| rec_packetmailed_2 | tbl_recruitment | DATETIME |               |        |                     |
-| rec_signedauthrcvd | tbl_recruitment | DATETIME |               |        |                     |
-| date_ppesr         | tbl_recruitment | DATETIME |               |        |                     |
-| date_ess           | tbl_recruitment | DATETIME |               |        |                     |
+| name               | rename                                      | src             | type     | default value | events | notes / constraints |
+| ------------------ | ------------------------------------------- | --------------- | -------- | ------------- | ------ | ------------------- |
+| rec_packetmailed_1 | rec_packet_mailed_1                         | tbl_recruitment | DATETIME |               |        |                     |
+| rec_packetmailed_2 | rec_packet_mailed_2                         | tbl_recruitment | DATETIME |               |        |                     |
+| rec_signedauthrcvd | rec_signed_auth_received                    | tbl_recruitment | DATETIME |               |        |                     |
+| date_ppesr         | perm_provide_enrollment_status_receive_date | tbl_recruitment | DATETIME |               |        |                     |
+| date_ess           | enrollment_status_send_date                 | tbl_recruitment | DATETIME |               |        |                     |
 
-> real -> r recruitment_excluded_all_protocols  
-> r -> recruitment  
 > rec -> record  
 > ppesr -> permission_provide_enrollment_status_received  
-> sns -> subject_neuropsych_screen  
 > ess -> enrollment_status_sent
 
 Removed Fields:
@@ -201,6 +200,7 @@ Removed Fields:
 - Date_LatestContact
 - Person_Interviewed
 - map_date_map_assigned
+- PhoneConsentReg
 
 Combos:
 
@@ -259,19 +259,21 @@ FROM
     LEFT JOIN tbl_staff ON tbl_recruitment_med_record_request.staff_rec_id=tbl_staff.staff_rec_id;
 ```
 
-| name              | src       | type     | default value | events | notes / constraints |
-| ----------------- | --------- | -------- | ------------- | ------ | ------------------- |
-| Name              | query     | VCHAR()  |               |        | _Gen, not stored_   |
-| s_organization    | tbl_staff | VCHAR()  |               |        | _Estimated N=60_    |
-| s_rec_id          | tbl_rmrr  | INT      |               |        | Foreign Key only    |
-| s_department      | tbl_staff | VCHAR()  |               |        | _Estimated N=100_   |
-| subject_rec_id    | tbl_rmrr  | INT      |               |        | Foreign Key only    |
-| s_tel_primary     | tbl_staff | VCHAR()  |               |        | _format prestore_   |
-| s_tel_fax_primary | tbl_staff | VCHAR()  |               |        | _format prestore_   |
-| rmrr_sent         | tbl_rmrr  | DATETIME |               |        |                     |
-| rmrr_date         | tbl_rmrr  | DATETIME |               |        |                     |
-| rmrresp_data      | tbl_rmrr  | DATETIME |               |        |                     |
-| rmrr_note         | tbl_rmrr  | TEXT     |               |        |                     |
+> Rename to tbl_recruitment_med_record
+
+| name              | rename        | src       | type     | default value | events | notes / constraints |
+| ----------------- | ------------- | --------- | -------- | ------------- | ------ | ------------------- |
+| Name              |               | query     | VCHAR()  |               |        | _Gen, not stored_   |
+| s_organization    | organization  | tbl_staff | VCHAR()  |               |        | _Estimated N=60_    |
+| s_rec_id          | staff_id      | tbl_rmrr  | INT      |               |        | Foreign Key only    |
+| s_department      | department    | tbl_staff | VCHAR()  |               |        | _Estimated N=100_   |
+| subject_rec_id    | subject_id    | tbl_rmrr  | INT      |               |        | Foreign Key only    |
+| s_tel_primary     | tel_primary   | tbl_staff | VCHAR()  |               |        | _format prestore_   |
+| s_tel_fax_primary | fax_primary   | tbl_staff | VCHAR()  |               |        | _format prestore_   |
+| rmrr_sent         | request_sent  | tbl_rmrr  | BOOL     |               |        |                     |
+| rmrr_date         | request_date  | tbl_rmrr  | DATETIME |               |        |                     |
+| rmrresp_date      | response_date | tbl_rmrr  | DATETIME |               |        |                     |
+| rmrr_note         | request_note  | tbl_rmrr  | TEXT     |               |        |                     |
 
 > s -> staff
 > rmrr -> recruitment_med_record_request
@@ -309,15 +311,28 @@ sub-`frm`s yet (to be updated while working through sub-forms):
 | Informant      | INT      |                   | ADRC ID acting as informant for |
 | GUID           | VCHAR()  |                   | Globally Unique ID _why?_       |
 | subject_status | ENUM     |                   | _enum values in admin?_         |
+| adrc           | BOOL     | FALSE             | trigger autoinc on regtry_id    |
 
 > Note: the GUID might be better to use as a pkey, to allow ID to be changed
 > Note: easier to keep ID/RegtryID READONLY though
+
+## Field renaming
+
+Generally, the I've found the field names in the AccessDB tables to be:
+
+- inconsistent naming (UPPERCASE, PascalCase, camelCase, lower_snake_case, mixed_Snake_Case)
+- redundant with respect to table name (e.g. subject.subject_Initials)
+
+I would like to clean up the field naming and stick to:
+
+- lower_snake case
+- field name extends from tbl_name (e.g. subject.initials)
 
 ## TBD:
 
 - [ ] verify adrcText/subjIdText "bindings"
 - [ ] verify understanding of [bookmarking](#advanced-events) is correct
-- [ ] verify shortened field names (based off tables) is viable
+- [ ] verify renaming fields is ok - shortened field names (based off tables)
 - [ ] verify tbl_subject.GUID is redundant
 - [ ] determine tbl_subject.status ENUM values
 - [ ] determine tbl_subject.status value setting in admin is viable
@@ -327,6 +342,8 @@ sub-`frm`s yet (to be updated while working through sub-forms):
   > TEXT for anything else
   > Consider [SO post][1] regarding efficiency
 - [ ] verify phone numbers are US only E.164
+- [ ] verify tbl_recruitment.nonprof is ComboYesNo,,, field desc says otherwise
+- [ ] verify if recruitment to subject mapping. Consolidate into subject if 1:1
 
 [1]: #subidtextafter
 [2]: #adrctextafter
