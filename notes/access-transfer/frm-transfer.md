@@ -60,15 +60,15 @@ The tabs are kept as subforms that are displayed within the main subject form.
 
 ### Fields Table
 
-| name             | src         | type    | default value        | events                         | notes / constraints |
-| ---------------- | ----------- | ------- | -------------------- | ------------------------------ | ------------------- |
-| Text90           | unbound     | TEXT    | setCriteriaSubject() | Performs search                | frontend only       |
-| subIdText        | unbound     | INT     | ~~1~~ AUTO_INC       | Type Check + [subIdText][1]    | TODO: bind table    |
-| adrcText         | unbound     | INT     | **TBD**              | [adrcText][2]                  | TODO: bind table    |
-| subject_fname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name      | required            |
-| subject_mname    | tbl_subject | VCHAR() | placeholder          |                                |                     |
-| subject_lname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name      | required            |
-| subject_initials | tbl_subject | VCHAR() | placeholder          | f,m,l dynamically update inits | auto-generated      |
+| name             | src         | type    | default value        | events                       | notes / constraints |
+| ---------------- | ----------- | ------- | -------------------- | ---------------------------- | ------------------- |
+| Text90           | unbound     | TEXT    | setCriteriaSubject() | Performs search              | frontend only       |
+| subIdText        | unbound     | INT     | ~~1~~ AUTO_INC       | Type Check + [subIdText][1]  | TODO: bind table    |
+| adrcText         | unbound     | INT     | **TBD**              | [adrcText][2]                | TODO: bind table    |
+| subject_fname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
+| subject_mname    | tbl_subject | VCHAR() | placeholder          |                              |                     |
+| subject_lname    | tbl_subject | VCHAR() | placeholder          | Check duplicate full name    | required            |
+| subject_initials | tbl_subject | VCHAR() | placeholder          | fml dynamically update inits | auto-generated      |
 
 > Generally, noticing there's a lot of `(tbl)_fieldname` naming going on.
 >
@@ -77,10 +77,10 @@ The tabs are kept as subforms that are displayed within the main subject form.
 
 ### Changes
 
-- subIdText --> ID
-- subject_fname --> fname
-- subject_mname --> mname
-- subject_lname --> lname
+- subIdText --> id
+- subject_fname --> first_name
+- subject_mname --> middle_name
+- subject_lname --> last_name
 - subject_initials -> initials
 
 ### Advanced Events
@@ -163,7 +163,132 @@ End Sub
 
 ## frm_subject_recruitment_subform
 
+Referral Source section:
+
+| name                | src             | type     | default value | events             | notes / constraints     |
+| ------------------- | --------------- | -------- | ------------- | ------------------ | ----------------------- |
+| PhoneConsentReg     | tbl_recruitment | BOOL     | False         | commented out      | not in current frontend |
+| ExcludeAll          | tbl_recruitment | BOOL     | False         | toggle excludeDate | _point to tblReal?_     |
+| real_date           |                 | DATETIME |               |                    | _separate table?_       |
+| real_reason         |                 | TEXT     |               |                    | _separate table?_       |
+| r_referral_source   | combo           |          |               |                    | _hardcode?_             |
+| r_referral_nonprof  | "combo"         | BOOL     |               |                    | _comboYesNo..._         |
+| facilitatingProgram | combo           |          |               |                    |                         |
+| RefPhysician        | see query below |          |               |                    |                         |
+| r_referral_comment  | tbl_recruitment | TEXT     |               |                    |                         |
+| r_comments          | tbl_recruitment | TEXT     |               |                    | _date when contacted?_  |
+
+Medical Records section:
+
+| name               | src             | type     | default value | events | notes / constraints |
+| ------------------ | --------------- | -------- | ------------- | ------ | ------------------- |
+| rec_packetmailed_1 | tbl_recruitment | DATETIME |               |        |                     |
+| rec_packetmailed_2 | tbl_recruitment | DATETIME |               |        |                     |
+| rec_signedauthrcvd | tbl_recruitment | DATETIME |               |        |                     |
+| date_ppesr         | tbl_recruitment | DATETIME |               |        |                     |
+| date_ess           | tbl_recruitment | DATETIME |               |        |                     |
+
+> real -> r recruitment_excluded_all_protocols  
+> r -> recruitment  
+> rec -> record  
+> ppesr -> permission_provide_enrollment_status_received  
+> sns -> subject_neuropsych_screen  
+> ess -> enrollment_status_sent
+
+Removed Fields:
+
+- date_initial_contact
+- Date_LatestContact
+- Person_Interviewed
+- map_date_map_assigned
+
+Combos:
+
+- r_referral_source: "Health Care Provider";"Health Association (e.g., Alzheimer's Association, Alzheimer's San Diego, Southern Caregiver Resource Center) ";"ADRC Media (e.g. Website, Social Media, Newsletter, Ad)";"non-ADRC Media (e.g. TV, newspaper, radio)";"Community Event (e.g., Memory Screening Day, Health Fair, Education Program)";"ADRC Paricipant";"Promotores";"Other Research Study";"Refresh Outreach";"Other"
+- r_refferal_nonprof:
+
+  | rec_id | facilitating_program        |
+  | ------ | --------------------------- |
+  | 1      | Meet and Greet              |
+  | 2      | QOL-activity program        |
+  | 3      | QOL-support group           |
+  | 4      | Memory Screening - La Jolla |
+  | 5      | Memory Screening - Off Site |
+  | 6      | SMART                       |
+  | 7      | MAP                         |
+  | 8      | UCSD Memory Clinic          |
+
+- RefPhyscian is sourced from the following query:
+
+```sql
+SELECT tbl_staff.staff_lname & ", " & [staff_fname] & " " & [staff_mname] & " " & [staff_credential] AS Name
+FROM tbl_staff
+WHERE (((tbl_staff.staff_active_ck)=True))
+ORDER BY tbl_staff.staff_lname & ", " & [staff_fname] & " " & [staff_mname] & " " & [staff_credential];
+```
+
+### Advanced Events
+
+#### mapDateAssignedAfter
+
+```vb
+Private Sub txt_map_assigned_date_AfterUpdate()
+   Dim new_MAP As String
+    If IsNull(Me.map_id) = True Then
+        new_MAP = DFirst("next_map_id", "qry_generate_new_map_id")
+        Me.map_id.Value = new_MAP
+    End If
+    If IsNull(Me.map_status_rec_id.Value) = True Then
+        Me.map_status_rec_id.Value = 1
+    End If
+End Sub
+```
+
+## frm_subject_recruitment_med_record_request_subform
+
+The table under Subject.Recruitment.Medical Record is another subform
+
+The data is sourced from the following query:
+
+```sql
+SELECT
+    [staff_lname] & ", " & [staff_fname] & " " & [staff_credential] AS Name,
+    *
+FROM
+    tbl_recruitment_med_record_request
+    LEFT JOIN tbl_staff ON tbl_recruitment_med_record_request.staff_rec_id=tbl_staff.staff_rec_id;
+```
+
+| name              | src       | type     | default value | events | notes / constraints |
+| ----------------- | --------- | -------- | ------------- | ------ | ------------------- |
+| Name              | query     | VCHAR()  |               |        | _Gen, not stored_   |
+| s_organization    | tbl_staff | VCHAR()  |               |        | _Estimated N=60_    |
+| s_rec_id          | tbl_rmrr  | INT      |               |        | Foreign Key only    |
+| s_department      | tbl_staff | VCHAR()  |               |        | _Estimated N=100_   |
+| subject_rec_id    | tbl_rmrr  | INT      |               |        | Foreign Key only    |
+| s_tel_primary     | tbl_staff | VCHAR()  |               |        | _format prestore_   |
+| s_tel_fax_primary | tbl_staff | VCHAR()  |               |        | _format prestore_   |
+| rmrr_sent         | tbl_rmrr  | DATETIME |               |        |                     |
+| rmrr_date         | tbl_rmrr  | DATETIME |               |        |                     |
+| rmrresp_data      | tbl_rmrr  | DATETIME |               |        |                     |
+| rmrr_note         | tbl_rmrr  | TEXT     |               |        |                     |
+
+> s -> staff
+> rmrr -> recruitment_med_record_request
+> rmrresp -> recruitment_med_record_response
+
+Note: Phone numbers will be formatted into E.164 prior to being stored on DB
+
+> VARCHAR(10) assumes US-only 10-digit numbers w/ sep extensions
+>
+> Also, if it gets too complex (e.g. codes and extensions), can store in a
+> separate "phone_numbers" table
+
 ## frm_subject-referred_subform
+
+(excluded from frontend)
+
+> should relevant fields still be transferred?
 
 ## Other Fields
 
@@ -185,6 +310,9 @@ sub-`frm`s yet (to be updated while working through sub-forms):
 | GUID           | VCHAR()  |                   | Globally Unique ID _why?_       |
 | subject_status | ENUM     |                   | _enum values in admin?_         |
 
+> Note: the GUID might be better to use as a pkey, to allow ID to be changed
+> Note: easier to keep ID/RegtryID READONLY though
+
 ## TBD:
 
 - [ ] verify adrcText/subjIdText "bindings"
@@ -193,7 +321,14 @@ sub-`frm`s yet (to be updated while working through sub-forms):
 - [ ] verify tbl_subject.GUID is redundant
 - [ ] determine tbl_subject.status ENUM values
 - [ ] determine tbl_subject.status value setting in admin is viable
+- [ ] estimate length of text fields and adjust data types accordingly
+  > current rule of thumb:
+  > VARCHAR(N) for fields you might want to index/search by
+  > TEXT for anything else
+  > Consider [SO post][1] regarding efficiency
+- [ ] verify phone numbers are US only E.164
 
 [1]: #subidtextafter
 [2]: #adrctextafter
 [ms]: https://learn.microsoft.com/en-us/office/vba/api/access.form.bookmark
+[3]: https://stackoverflow.com/a/23169977
