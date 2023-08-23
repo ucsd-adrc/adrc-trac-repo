@@ -1,11 +1,29 @@
--- "combo" table definitions
-CREATE TABLE IF NOT EXISTS combo_referral_src (
+-- "combo" table definitions (renamed to "enum" tables)
+CREATE TABLE IF NOT EXISTS enum_referred_status (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    source VARCHAR(255)
+    enum VARCHAR(50)
 );
+INSERT INTO enum_referred_status 
+    (enum)
+VALUES
+	("Accepted"),
+	("Pending"),
+	("Excluded"),
+	("Declined"),
+	("Referred"),
+	("Enrolled"),
+	("Unknown"),
+	("Completed"),
+	("Scheduled"),
+	("ScreenFail")
+;
 
-INSERT INTO
-    combo_referral_src (source)
+CREATE TABLE IF NOT EXISTS enum_referral_src (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    enum VARCHAR(255)
+);
+INSERT INTO enum_referral_src 
+    (enum)
 VALUES
     ("Health Care Provider"),
     (
@@ -22,15 +40,15 @@ VALUES
     ("Promotores"),
     ("Other Research Study"),
     ("Refresh Outreach"),
-    ("Other");
+    ("Other")
+;
 
-CREATE TABLE IF NOT EXISTS combo_facilitating_program (
-    id INT AUTO_INCREMENT,
-    source VARCHAR(50)
+CREATE TABLE IF NOT EXISTS enum_facilitating_program (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    enum VARCHAR(50)
 );
-
-INSERT INTO
-    combo_facilitating_program (source)
+INSERT INTO enum_facilitating_program 
+    (enum)
 VALUES
     ("Meet and Greet"),
     ("QOL-activity program"),
@@ -39,7 +57,8 @@ VALUES
     ("Memory Screening - Off Site"),
     ("SMART"),
     ("MAP"),
-    ("UCSD Memory Clinic");
+    ("UCSD Memory Clinic")
+;
 
 -- "main" table definitions
 CREATE TABLE IF NOT EXISTS tbl_subject (
@@ -75,9 +94,11 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     recruitment_enrollment_status_send_date DATETIME,
     -- additional fields (unused for now)
     informant_id INT,
-    `status` Enum,
+    status_id INT,
+    -- constraints
     UNIQUE (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id) REFERENCES combo_referral_src(id),
+    FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id),
+    FOREIGN KEY (status_id) REFERENCES enum_referred_status(id)
 );
 
 CREATE TABLE IF NOT EXISTS tbl_staff (
