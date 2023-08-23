@@ -97,8 +97,10 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     status_id INT,
     -- constraints
     UNIQUE (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id),
+    FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id)
+        ON UPDATE CASCADE,
     FOREIGN KEY (status_id) REFERENCES enum_referred_status(id)
+        ON UPDATE CASCADE
 );
 
 -- Trigger to conditionally auto_increment the regtry_id if ADRC flag is set
@@ -175,6 +177,10 @@ CREATE TABLE IF NOT EXISTS tbl_recruitment_med_record (
     request_date DATETIME,
     response_date DATETIME,
     request_note TEXT,
-    FOREIGN KEY (staff_id) REFERENCES staff(id),
+    FOREIGN KEY (staff_id) REFERENCES tbl_staff(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES tbl_subject(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
