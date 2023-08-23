@@ -1,15 +1,10 @@
-$queries = Get-ChildItem $PSScriptRoot | Where-Object -Property Name -Match '.sql'
-$prompt = "
-Available queries
------------------
-`t" + ($queries -join "`n`t") + "
+param(
+    [System.IO.FileInfo]$file,
+    [switch]$asAdmin = $false
+)
 
-Select Query to run"
+$user = if ($asAdmin) { "root" } else { "adrc-user" }
+$pass = if ($asAdmin) { "admin-secret" } else { "adrc-pw" }
+$sql_cmd = "cat | mysql -hadrc-sql -u$user -p$pass -Dadrc"
 
-while (-not ($query -in $queries.Name)) {
-    $query = Read-Host -Prompt $prompt
-}
-
-$sql_cmd = "cat | mysql -hadrc-sql -uadrc-user -padrc-pw -Dadrc"
-
-Get-Content "$PSScriptRoot/$query" | docker run --rm --network adrc-net -i mysql:latest /bin/bash -c $sql_cmd
+Get-Content $file | docker run --rm --network adrc-net -i mysql:latest /bin/bash -c $sql_cmd
