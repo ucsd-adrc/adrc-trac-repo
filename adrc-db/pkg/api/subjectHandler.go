@@ -2,7 +2,6 @@ package api
 
 import (
 	"database/sql"
-	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -16,7 +15,6 @@ import (
 
 const SubjectRoute = "/subject"
 const idUrlParam = "id"
-const failGetByID = "failed to get subject by ID"
 
 type getResponse struct {
 	Subjects       []domain.Subject `json:"subjects"`
@@ -104,7 +102,7 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 			render.Render(w, r, getResponseRenderer([]domain.Subject{}))
 			return
 		}
-		render.Render(w, r, ErrServerError(errors.New(failGetByID)))
+		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
@@ -129,4 +127,25 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 	}
 
 	render.Render(w, r, postResponseRenderer(id))
+}
+
+// Handle HTTP DELETE request for deleting a single subject from database.
+// Send err response if any internal issues arose
+// Send data in OK response if subject was successfully deleted.
+func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, idUrlParam)
+
+	subjID, err := strconv.Atoi(idParam)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", idUrlParam)))
+		return
+	}
+
+	err = s.subjectClient.DeleteByID(int64(subjID))
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, postResponseRenderer(int64(subjID)))
 }

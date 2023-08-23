@@ -58,6 +58,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectHandler.GetSubject)
 
 		r.Post("/", subjectHandler.PostSubject)
+
+		r.Delete("/{id}", subjectHandler.DeleteSubject)
 	})
 
 	return r
