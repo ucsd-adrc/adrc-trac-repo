@@ -118,6 +118,47 @@ CREATE TRIGGER adrc_id_trigger
     END; $$
 DELIMITER ;
 
+-- The following trigger was created as part of an attempt to keep the ADRC and
+-- Subject Record ID "Continuous" since the default behavior of AUTO_INCREMENT
+-- does not guarantee values will stay continuous.
+-- Generally having such triggers for IDs is warned against 
+/*
+DELIMITER $$
+DROP TRIGGER IF EXISTS id_insert_trigger;
+CREATE TRIGGER id_insert_trigger
+    BEFORE INSERT ON tbl_subject 
+    FOR EACH ROW BEGIN 
+    IF NEW.adrc = TRUE THEN
+        SET NEW.regtry_id = (
+            SELECT IF(
+                MIN(regtry_id) > 1 OR MIN(regtry_id) IS NULL,
+                1,
+                (
+                    SELECT MIN(regtry_id+1)
+                    FROM tbl_subject 
+                    WHERE (regtry_id+1) NOT IN (SELECT COALESCE(regtry_id,0) FROM tbl_subject)
+                )
+            ) as nextID
+            FROM tbl_subject
+        );
+    END IF;
+
+    SET NEW.subject_id = (
+        SELECT IF(
+            MIN(subject_id) > 1 OR MIN(subject_id) is NULL, 
+            1, 
+            (
+                SELECT IFNULL(MIN(subject_id + 1), 1)
+                FROM tbl_subject 
+                WHERE (subject_id+1) NOT IN (SELECT subject_id FROM tbl_subject)
+            )
+        ) 
+        FROM tbl_subject 
+    );
+    END; $$
+DELIMITER $$
+**/
+
 CREATE TABLE IF NOT EXISTS tbl_staff (
     id INT AUTO_INCREMENT PRIMARY KEY,
     organization VARCHAR(50),
