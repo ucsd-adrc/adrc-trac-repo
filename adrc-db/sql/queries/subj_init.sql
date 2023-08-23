@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     create_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     create_by VARCHAR(50),
     adrc TINYINT(1) DEFAULT 0,
-    regtry_id INT AUTO_INCREMENT,
+    regtry_id INT,
     first_name VARCHAR(50) NOT NULL,
     middle_name VARCHAR(50),
     last_name VARCHAR(50) NOT NULL,
@@ -100,6 +100,23 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id),
     FOREIGN KEY (status_id) REFERENCES enum_referred_status(id)
 );
+
+-- Trigger to conditionally auto_increment the regtry_id if ADRC flag is set
+DELIMITER $$
+DROP TRIGGER IF EXISTS adrc_id_trigger;
+CREATE TRIGGER adrc_id_trigger
+    BEFORE INSERT ON tbl_subject
+    FOR EACH ROW BEGIN
+    SET NEW.regtry_id = (
+        SELECT IF(
+            NEW.adrc = 1,
+            IFNULL(MAX(regtry_id), 0) + 1,
+            0
+        )
+        FROM tbl_subject
+    );
+    END; $$
+DELIMITER ;
 
 CREATE TABLE IF NOT EXISTS tbl_staff (
     id INT AUTO_INCREMENT PRIMARY KEY,
