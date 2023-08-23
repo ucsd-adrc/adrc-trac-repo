@@ -26,16 +26,10 @@ INSERT INTO enum_referral_src
     (enum)
 VALUES
     ("Health Care Provider"),
-    (
-        "Health Association (e.g., Alzheimer's Association, Alzheimer's San Diego, Southern Caregiver Resource Center) "
-    ),
-    (
-        "ADRC Media (e.g. Website, Social Media, Newsletter, Ad)"
-    ),
+    ("Health Association (e.g., Alzheimer's Association, Alzheimer's San Diego, Southern Caregiver Resource Center)"),
+    ("ADRC Media (e.g. Website, Social Media, Newsletter, Ad)"),
     ("non-ADRC Media (e.g. TV, newspaper, radio)"),
-    (
-        "Community Event (e.g., Memory Screening Day, Health Fair, Education Program)"
-    ),
+    ("Community Event (e.g., Memory Screening Day, Health Fair, Education Program)"),
     ("ADRC Paricipant"),
     ("Promotores"),
     ("Other Research Study"),
@@ -67,9 +61,9 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     create_by VARCHAR(50),
     adrc TINYINT(1) DEFAULT 0,
     regtry_id INT,
-    first_name VARCHAR(50) NOT NULL,
+    first_name VARCHAR(255) NOT NULL,
     middle_name VARCHAR(50),
-    last_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
     initials VARCHAR(3) GENERATED ALWAYS AS (
         CONCAT(
             LEFT(first_name, 1),
@@ -163,8 +157,8 @@ DELIMITER $$
 
 CREATE TABLE IF NOT EXISTS tbl_staff (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    organization VARCHAR(50),
-    department VARCHAR(50),
+    organization VARCHAR(60),
+    department VARCHAR(100),
     tel_primary VARCHAR(10),
     fax_primary VARCHAR(10)
 );
