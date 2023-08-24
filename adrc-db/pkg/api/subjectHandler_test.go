@@ -61,7 +61,7 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 func resetTable(s domain.SubjectAccessor, t *testing.T) {
 	createBy := "test_SubjectHandlerGet"
 	if err := s.DeleteAll(); err != nil {
-		t.Errorf("encountered error while clearing table first, err: %s", err)
+		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 
 	initSubjects := []domain.Subject{
@@ -83,10 +83,10 @@ func resetTable(s domain.SubjectAccessor, t *testing.T) {
 	for expInd, subject := range initSubjects {
 		gotInd, err := s.Create(subject)
 		if err != nil {
-			t.Errorf("encountered error while populating table first, err: %s", err)
+			t.Fatalf("encountered error while populating table first, err: %s", err)
 		}
 		if gotInd != int64(expInd+1) {
-			t.Errorf("encountered discrepencency in generated ID. Expected: %d, Got: %d", expInd, gotInd)
+			t.Fatalf("encountered discrepencency in generated ID. Expected: %d, Got: %d", expInd, gotInd)
 		}
 	}
 }
@@ -151,7 +151,7 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	ValidateHandlerResponse(tc, t)
 
 	if err := s.DeleteAll(); err != nil {
-		t.Errorf("encountered error while clearing table first, err: %s", err)
+		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 	tc = handlerTestCase{
 		name:           "OK_Empty",
@@ -183,7 +183,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 	h := NewSubjectHandler(s, testMgr.v)
 
 	if err := s.DeleteAll(); err != nil {
-		t.Errorf("encountered error while clearing table first, err: %s", err)
+		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 
 	tests := []handlerTestCase{

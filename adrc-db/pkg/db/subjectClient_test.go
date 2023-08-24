@@ -70,7 +70,7 @@ func TestSubjectClient_Create(t *testing.T) {
 	createBy := "test_SubjectClientCreate"
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 	if err := subjectClient.DeleteAll(); err != nil {
-		t.Errorf("encountered error while clearing table first, err: %s", err)
+		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 
 	tests := []struct {
