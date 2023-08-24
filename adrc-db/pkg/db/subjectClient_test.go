@@ -76,7 +76,7 @@ func TestSubjectClient_Create(t *testing.T) {
 	tests := []struct {
 		name    string
 		subject domain.Subject
-		want    int64
+		wantId  int64
 		wantErr bool
 	}{
 		{
@@ -88,7 +88,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName:  "Jane",
 				LastName:   "Doe",
 			},
-			want:    1,
+			wantId:  1,
 			wantErr: false,
 		},
 		{
@@ -98,7 +98,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "John",
 				LastName:  "Doe",
 			},
-			want:    2,
+			wantId:  2,
 			wantErr: false,
 		},
 		{
@@ -109,7 +109,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},
-			want:    3,
+			wantId:  3,
 			wantErr: false,
 		},
 		{
@@ -119,7 +119,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "Jane",
 				LastName:  "Doe",
 			},
-			want:    -1,
+			wantId:  -1,
 			wantErr: true,
 		},
 		{
@@ -129,7 +129,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWX",
 				LastName:  "0         1         2         3         4         5",
 			},
-			want:    -1,
+			wantId:  -1,
 			wantErr: true,
 		},
 	}
@@ -137,17 +137,17 @@ func TestSubjectClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := subjectClient.Create(tc.subject)
 			if (err != nil) != tc.wantErr {
-				t.Errorf("encountered unexpected error: %s", err)
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
 				return
 			}
-			if got != tc.want {
-				t.Errorf("expected: %v, want: %v", got, tc.want)
+			if got != tc.wantId {
+				t.Errorf("expected: %v, got: %v", tc.wantId, got)
 			}
 		})
 	}
 }
 
-func Test_DeleteByID(t *testing.T) {
+func TestSubjectClient_DeleteByID(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
@@ -155,7 +155,11 @@ func Test_DeleteByID(t *testing.T) {
 		id   int64
 	}{
 		{
-			name: "invalid (id=0)",
+			name: "valid (id=-1)",
+			id:   -1,
+		},
+		{
+			name: "valid (id=0)",
 			id:   0,
 		},
 		{
