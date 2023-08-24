@@ -80,7 +80,7 @@ func TestSubjectClient_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (RegtryId:1, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (RegtryId:True, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
 				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 				CreateBy:   createBy,
@@ -102,9 +102,10 @@ func TestSubjectClient_Create(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "Jamie Doe ()",
+			name: "Jamie Doe (RegtryId:True)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
+				RegtryId:  1,
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},

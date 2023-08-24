@@ -75,7 +75,7 @@ func resetTable(s domain.SubjectAccessor, t *testing.T) {
 		{
 			CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
 			CreateBy:   createBy,
-			RegtryId:   2,
+			RegtryId:   1,
 			FirstName:  "John",
 			LastName:   "Doe",
 		},
