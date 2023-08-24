@@ -52,7 +52,7 @@ func (resp *postResponse) Render(w http.ResponseWriter, r *http.Request) error {
 func postResponseRenderer(id int64) render.Renderer {
 	return &postResponse{
 		ID:             id,
-		HTTPStatusCode: 200,
+		HTTPStatusCode: 201,
 	}
 }
 
@@ -130,7 +130,7 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 }
 
 // Handle HTTP DELETE request for deleting a single subject from database.
-// Send err response if any internal issues arose
+// Send err response if any internal issues arise
 // Send data in OK response if subject was successfully deleted.
 func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, idUrlParam)
