@@ -72,11 +72,11 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
         )
     ),
     -- recruitment.referral_src info
-    recruitment_exclude_all_protocols   TINYINT(1) DEFAULT 0,
+    recruitment_exclude_all_protocols   BIT(1) DEFAULT 0,
     recruitment_exclude_all_date        DATETIME,
     recruitment_exclude_all_reason      TEXT,
     recruitment_referral_source_id      INT,
-    recruitment_referral_is_nonprof     TINYINT(1) DEFAULT 0,
+    recruitment_referral_is_nonprof     BIT(1) DEFAULT 0,
     recruitment_facilitating_program    INT,
     recruitment_referral_comments       TEXT,
     recruitment_comments                TEXT,
@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS tbl_staff (
 CREATE TABLE IF NOT EXISTS tbl_recruitment_med_record (
     staff_id        INT,
     subject_id      INT,
-    request_sent    TINYINT(1) DEFAULT 0,
+    request_sent    BIT(1) DEFAULT 0,
     request_date    DATETIME,
     response_date   DATETIME,
     request_note    TEXT,
