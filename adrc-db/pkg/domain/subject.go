@@ -61,21 +61,21 @@ func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error 
 	return nil
 }
 
-func GetSubjectRenderer(subjects []Subject) ResponseRenderer {
+func GetSubjectRenderer(subjects []Subject) render.Renderer {
 	return &getRenderer{
 		Subjects:       subjects,
 		HTTPStatusCode: 200,
 	}
 }
 
-func PostSubjectRenderer(id int64) ResponseRenderer {
+func PostSubjectRenderer(id int64) render.Renderer {
 	return &postRenderer{
 		ID:             id,
 		HTTPStatusCode: 201,
 	}
 }
 
-func DeleteSubjectRenderer() ResponseRenderer {
+func DeleteSubjectRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
 	}
