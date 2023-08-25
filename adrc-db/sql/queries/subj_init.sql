@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     recruitment_exclude_all_reason      TEXT,
     recruitment_referral_source_id      INT,
     recruitment_referral_is_nonprof     BIT(1) DEFAULT 0,
-    recruitment_facilitating_program    INT,
+    recruitment_facilitating_program_id INT,
     recruitment_referral_comments       TEXT,
     recruitment_comments                TEXT,
     -- recruitment.med_rec info
@@ -89,6 +89,8 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     -- constraints
     UNIQUE (first_name, last_name),
     FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id)
+        ON UPDATE CASCADE,
+    FOREIGN KEY (recruitment_facilitating_program_id) REFERENCES enum_facilitating_program(id)
         ON UPDATE CASCADE
 );
 
