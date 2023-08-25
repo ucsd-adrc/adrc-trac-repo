@@ -28,8 +28,8 @@ type SubjectAccessor interface {
 
 // HTTP response w/ retrieved subjects in JSON body for GET requests.
 type getRenderer struct {
-	Subjects       *[]Subject `json:"subjects"`
-	HTTPStatusCode int        `json:"-"`
+	Subjects       []Subject `json:"subjects"`
+	HTTPStatusCode int       `json:"-"`
 }
 
 // HTTP response w/ generated ID in JSON body for POST requests.
@@ -38,19 +38,30 @@ type postRenderer struct {
 	HTTPStatusCode int   `json:"-"`
 }
 
+// HTTP response w/o JSON body for DELETE requests.
+type deleteRenderer struct {
+	HTTPStatusCode int `json:"-"`
+}
+
 // Render implements render.Renderer.
-func (resp *getRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+func (resp getRenderer) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
 	return nil
 }
 
 // Render implements render.Renderer.
-func (resp *postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+func (resp postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
 	return nil
 }
 
-func GetSubjectRenderer(subjects *[]Subject) ResponseRenderer {
+// Render implements render.Renderer.
+func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+func GetSubjectRenderer(subjects []Subject) ResponseRenderer {
 	return &getRenderer{
 		Subjects:       subjects,
 		HTTPStatusCode: 200,
@@ -61,5 +72,11 @@ func PostSubjectRenderer(id int64) ResponseRenderer {
 	return &postRenderer{
 		ID:             id,
 		HTTPStatusCode: 201,
+	}
+}
+
+func DeleteSubjectRenderer() ResponseRenderer {
+	return &deleteRenderer{
+		HTTPStatusCode: 204,
 	}
 }

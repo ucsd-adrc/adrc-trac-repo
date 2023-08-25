@@ -40,7 +40,7 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render.Render(w, r, domain.GetSubjectRenderer(&subjects))
+	render.Render(w, r, domain.GetSubjectRenderer(subjects))
 }
 
 // Handle HTTP GET request for a single subject endpoint.
@@ -59,14 +59,14 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 	subject, err := s.subjectClient.GetByID(int64(subjID))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetSubjectRenderer(&[]domain.Subject{}))
+			render.Render(w, r, domain.GetSubjectRenderer([]domain.Subject{}))
 			return
 		}
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.GetSubjectRenderer(&[]domain.Subject{subject}))
+	render.Render(w, r, domain.GetSubjectRenderer([]domain.Subject{subject}))
 }
 
 // Handle HTTP POST request for inserting a single subject into database.
@@ -91,7 +91,7 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 
 // Handle HTTP DELETE request for deleting a single subject from database.
 // Send err response if any internal issues arise
-// Send data in OK response if subject was successfully deleted.
+// Send nothing in response if subject was successfully deleted.
 func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, idUrlParam)
 
@@ -107,5 +107,15 @@ func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render.Render(w, r, domain.PostSubjectRenderer(int64(subjID)))
+	render.Render(w, r, domain.DeleteSubjectRenderer())
+}
+
+func (s *SubjectHandler) DeleteAllSubjects(w http.ResponseWriter, r *http.Request) {
+	err := s.subjectClient.DeleteAll()
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.DeleteSubjectRenderer())
 }
