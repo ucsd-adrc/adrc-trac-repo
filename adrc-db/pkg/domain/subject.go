@@ -1,6 +1,11 @@
 package domain
 
-import "time"
+import (
+	"net/http"
+	"time"
+
+	"github.com/go-chi/render"
+)
 
 type Subject struct {
 	ID         int64     `json:"id" validate:"isdefault"`
@@ -19,4 +24,42 @@ type SubjectAccessor interface {
 	Create(subject Subject) (int64, error)
 	DeleteByID(id int64) error
 	DeleteAll() error
+}
+
+// HTTP response w/ retrieved subjects in JSON body for GET requests.
+type getRenderer struct {
+	Subjects       *[]Subject `json:"subjects"`
+	HTTPStatusCode int        `json:"-"`
+}
+
+// HTTP response w/ generated ID in JSON body for POST requests.
+type postRenderer struct {
+	ID             int64 `json:"id"`
+	HTTPStatusCode int   `json:"-"`
+}
+
+// Render implements render.Renderer.
+func (resp *getRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp *postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+func GetSubjectRenderer(subjects *[]Subject) ResponseRenderer {
+	return &getRenderer{
+		Subjects:       subjects,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PostSubjectRenderer(id int64) ResponseRenderer {
+	return &postRenderer{
+		ID:             id,
+		HTTPStatusCode: 201,
+	}
 }
