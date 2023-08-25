@@ -1,0 +1,144 @@
+# Overview
+
+Refer to [frm-transfer.md][1] for details on deciding fields to extract from
+AccessDB tables.
+
+Refer to [subj_init.sql][2] for an idempotent initialization of the "adrc"
+database on a local "adrc-sql" docker container hosting a MySQL server.
+
+> Use [run-query.ps1][3] as a powershell script to run any sql files on
+> adrc-sql like so:
+>
+> ```powershell
+> # Assumes user is in directory: ADRC\adrc-db\sql\queries
+> > .\run-query.ps1 .\subj_init.sql -asAdmin
+> ```
+>
+> Refer to [connect-sql.ps1][4] comments for an explanation on docker command
+> Assumptions:
+>
+> - user has powershell ("everybody has uno, it came with your x-box" -- sorry Mac users)
+> - default values for [.env][5] file assumed
+
+AcessDB query builder used with the `tbl_subject` and `tbl_recruitment` table
+to construct the following Query:
+
+```sql
+SELECT
+    tbl_subject.subject_rec_id,
+    tbl_subject.create_date,
+    tbl_subject.create_by,
+    tbl_subject.Regtryid,
+    tbl_subject.subject_fname,
+    tbl_subject.subject_lname,
+    tbl_subject.subject_mname,
+    tbl_subject.subject_Initials,
+    tbl_recruitment.ExcludeAll,
+    tbl_recruitment.recruitment_excluded_all_protocols_date,
+    tbl_recruitment.recruitment_excluded_all_protocols_reason,
+    tbl_recruitment.recruitment_referral_source,
+    tbl_recruitment.recruitment_referral_nonprof,
+    tbl_recruitment.facilitatingProgram,
+    tbl_recruitment.recruitment_referral_comment,
+    tbl_recruitment.recruitment_comments,
+    tbl_recruitment.record_packetmailed_1,
+    tbl_recruitment.record_packetmailed_2,
+    tbl_recruitment.record_signedauthrcvd,
+    tbl_recruitment.date_permission_provide_enrollment_status_received,
+    tbl_recruitment.date_enrollment_status_sent
+FROM        tbl_subject
+INNER JOIN  tbl_recruitment
+ON          tbl_subject.subject_rec_id = tbl_recruitment.subject_rec_id;
+```
+
+Data from this query will be copy data from AccessDB to MySQL container via
+the ODBC transfer method described in [table-notes.md][6]. The transferred
+data will be referred to as `transfer_subject` while the initialized table
+from the [subj_init.sql][2] file is referred to as `tbl_subject`.
+
+After transfer via the ODBC transfer method, rely on the ORDINAL_POSITION
+(based off order of initialization) to double check on the Column Names, Types,
+and Constraints between the two tables with the following query:
+
+```sql
+SELECT
+    -- ORDINAL_POSITION,
+    TABLE_NAME,
+    COLUMN_NAME,
+    COLUMN_TYPE,
+    IS_NULLABLE,
+    COLUMN_KEY,
+    COLUMN_DEFAULT,
+    EXTRA
+FROM information_schema.COLUMNS
+WHERE TABLE_NAME LIKE "%subject"
+ORDER BY
+    ORDINAL_POSITION,
+    TABLE_NAME;
+```
+
+| TABLE_NAME       | COLUMN_NAME                                             | COLUMN_TYPE  | IS_NULLABLE | COLUMN_KEY | COLUMN_DEFAULT    | EXTRA             |
+| ---------------- | ------------------------------------------------------- | ------------ | ----------- | ---------- | ----------------- | ----------------- |
+| tbl_subject      | id                                                      | int          | NO          | PRI        | NULL              | auto_increment    |
+| transfer_subject | subject_rec_id                                          | int          | YES         |            | NULL              |                   |
+| tbl_subject      | create_date                                             | datetime     | YES         |            | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| transfer_subject | create_date                                             | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | create_by                                               | varchar(50)  | YES         |            | NULL              |                   |
+| transfer_subject | create_by                                               | varchar(50)  | YES         |            | NULL              |                   |
+| tbl_subject      | regtry_id                                               | int          | YES         |            | 0                 |                   |
+| transfer_subject | Regtryid                                                | int          | YES         |            | NULL              |                   |
+| tbl_subject      | first_name                                              | varchar(255) | NO          | MUL        | NULL              |                   |
+| transfer_subject | subject_fname                                           | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | middle_name                                             | varchar(50)  | YES         |            | NULL              |                   |
+| transfer_subject | subject_mname                                           | varchar(50)  | YES         |            | NULL              |                   |
+| tbl_subject      | last_name                                               | varchar(255) | NO          |            | NULL              |                   |
+| transfer_subject | subject_lname                                           | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | initials                                                | varchar(3)   | YES         |            | NULL              | VIRTUAL GENERATED |
+| transfer_subject | subject_Initials                                        | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_exclude_all_protocols                       | bit(1)       | YES         |            | 0                 |                   |
+| transfer_subject | ExcludeAll                                              | bit(1)       | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_exclude_all_date                            | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | recruitment_excluded_all_protocols_date                 | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_exclude_all_reason                          | text         | YES         |            | NULL              |                   |
+| transfer_subject | recruitment_excluded_all_protocols_reason               | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_referral_source_id                          | int          | YES         | MUL        | NULL              |                   |
+| transfer_subject | recruitment_referral_source                             | varchar(150) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_referral_is_nonprof                         | bit(1)       | YES         |            | 0                 |                   |
+| transfer_subject | recruitment_referral_nonprof                            | varchar(10)  | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_facilitating_program                        | int          | YES         |            | NULL              |                   |
+| transfer_subject | facilitatingProgram                                     | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_referral_comments                           | text         | YES         |            | NULL              |                   |
+| transfer_subject | recruitment_referral_comment                            | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_comments                                    | text         | YES         |            | NULL              |                   |
+| transfer_subject | recruitment_comments                                    | varchar(255) | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_packet_mailed_date_1                        | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | record_packetmailed_1                                   | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_packet_mailed_date_2                        | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | record_packetmailed_2                                   | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_signed_auth_received                        | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | record_signedauthrcvd                                   | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_perm_provide_enrollment_status_receive_date | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | date_permission_provide_enrollment_status_received      | datetime     | YES         |            | NULL              |                   |
+| tbl_subject      | recruitment_enrollment_status_send_date                 | datetime     | YES         |            | NULL              |                   |
+| transfer_subject | date_enrollment_status_sent                             | datetime     | YES         |            | NULL              |                   |
+
+> 42 rows in set (0.00 sec)
+
+Explaining discrepencies between transferred data and initialized table:
+
+| transfer                                  | type         | init                           | type         | reason                                   |
+| ----------------------------------------- | ------------ | ------------------------------ | ------------ | ---------------------------------------- |
+| subject_Initials                          | varhar(255)  | initials                       | varchar(3)   | defaulted in orig DB. Now autogenerated  |
+| recruitment_excluded_all_protocols_reason | varchar(255) | recruitment_exclude_all_reason | text         | defaulted in orig DB. Expect large blurb |
+| recruitment_referral_source_id            | int          | recruitment_referral_source    | varchar(150) | moving to combo table                    |
+| recruitment_referral_is_nonprof           | bit(1)       | recruitment_referral_nonprof   | varchar(10)  | Y/N combo can be reduced to a bool field |
+| recruitment_facilitating_program          | int          | facilitatingProgram            | varchar(255) | moving to combo table                    |
+| recruitment_referral_comments             | text         | recruitment_referral_comment   | varchar(255) | defaulted in orig DB. Expect large blurb |
+| recruitment_comments                      | text         | recruitment_comments           | varchar(255) | defaulted in orig DB. Expect large blurb |
+
+[1]: ./frm-transfer.md#transfer-procedure
+[2]: ../../adrc-db/sql/queries/subj_init.sql
+[3]: ../../adrc-db/sql/queries/run-query.ps1
+[4]: ../../adrc-db/sql/scripts/connect-sql.ps1
+[5]: ../../adrc-db/.env
+[6]: ./table-notes.md#initial-transfer-via-odbc
