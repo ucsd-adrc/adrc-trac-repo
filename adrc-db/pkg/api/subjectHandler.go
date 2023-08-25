@@ -110,6 +110,9 @@ func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
 	render.Render(w, r, domain.DeleteSubjectRenderer())
 }
 
+// Handle HTTP DELETE request for deleting all subjects from database.
+// Send err response if any internal issues arise
+// Send nothing in response if subject ws successfully deleted.
 func (s *SubjectHandler) DeleteAllSubjects(w http.ResponseWriter, r *http.Request) {
 	err := s.subjectClient.DeleteAll()
 	if err != nil {
