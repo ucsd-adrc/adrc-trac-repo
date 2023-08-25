@@ -240,3 +240,87 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 		})
 	}
 }
+
+func TestSubjectHandler_DeleteSubject(t *testing.T) {
+	s := db.NewSubjectClient(testMgr.dbClient)
+	h := NewSubjectHandler(s, testMgr.v)
+
+	resetTable(s, t)
+
+	deleteByIDTests := []handlerTestCase{
+		{
+			name: "Jane (ID=1)",
+			rec:  httptest.NewRecorder(),
+			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+				"id": "1",
+			}),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name: "repeat Jane (ID=1)",
+			rec:  httptest.NewRecorder(),
+			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+				"id": "1",
+			}),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name: "nonexistant (ID=0)",
+			rec:  httptest.NewRecorder(),
+			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+				"id": "1",
+			}),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name: "John (ID=2)",
+			rec:  httptest.NewRecorder(),
+			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/2", nil), map[string]string{
+				"id": "1",
+			}),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+	}
+
+	for _, tc := range deleteByIDTests {
+		t.Run(tc.name, func(t *testing.T) {
+			h.DeleteSubject(tc.rec, tc.req)
+			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
+func TestSubjectHandler_DeleteAllSubjects(t *testing.T) {
+	s := db.NewSubjectClient(testMgr.dbClient)
+	h := NewSubjectHandler(s, testMgr.v)
+
+	resetTable(s, t)
+
+	deleteAllTests := []handlerTestCase{
+		{
+			name:           "All (ID=[1,2])",
+			rec:            httptest.NewRecorder(),
+			req:            httptest.NewRequest("DELETE", "/subject/", nil),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "repeat All (ID=[])",
+			rec:            httptest.NewRecorder(),
+			req:            httptest.NewRequest("DELETE", "/subject/", nil),
+			expectedBody:   `{}`,
+			expectedHeader: jsonHeader,
+		},
+	}
+
+	for _, tc := range deleteAllTests {
+		t.Run(tc.name, func(t *testing.T) {
+			h.DeleteAllSubjects(tc.rec, tc.req)
+			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
