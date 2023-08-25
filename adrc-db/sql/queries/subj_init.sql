@@ -1,9 +1,9 @@
 -- "combo" table definitions (renamed to "enum" tables)
 CREATE TABLE IF NOT EXISTS enum_referred_status (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    enum VARCHAR(50)
+    enum VARCHAR(50) UNIQUE
 );
-INSERT INTO enum_referred_status 
+INSERT IGNORE INTO enum_referred_status 
     (enum)
 VALUES
 	("Accepted"),
@@ -20,9 +20,9 @@ VALUES
 
 CREATE TABLE IF NOT EXISTS enum_referral_src (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    enum VARCHAR(255)
+    enum VARCHAR(255) UNIQUE
 );
-INSERT INTO enum_referral_src 
+INSERT IGNORE INTO enum_referral_src 
     (enum)
 VALUES
     ("Health Care Provider"),
@@ -34,14 +34,15 @@ VALUES
     ("Promotores"),
     ("Other Research Study"),
     ("Refresh Outreach"),
-    ("Other")
+    ("Other"),
+    ("Resource Referral Request")
 ;
 
 CREATE TABLE IF NOT EXISTS enum_facilitating_program (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    enum VARCHAR(50)
+    enum VARCHAR(50) UNIQUE
 );
-INSERT INTO enum_facilitating_program 
+INSERT IGNORE INTO enum_facilitating_program 
     (enum)
 VALUES
     ("Meet and Greet"),
