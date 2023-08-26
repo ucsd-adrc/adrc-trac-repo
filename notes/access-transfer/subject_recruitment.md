@@ -47,7 +47,7 @@ SELECT
     tbl_recruitment.date_permission_provide_enrollment_status_received,
     tbl_recruitment.date_enrollment_status_sent
 FROM        tbl_subject
-INNER JOIN  tbl_recruitment
+LEFT JOIN  tbl_recruitment
 ON          tbl_subject.subject_rec_id = tbl_recruitment.subject_rec_id;
 ```
 
