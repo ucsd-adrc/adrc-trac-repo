@@ -1,3 +1,5 @@
+USE adrc;
+
 -- "combo" table definitions (renamed to "enum" tables)
 CREATE TABLE IF NOT EXISTS enum_referred_status (
     id      INT AUTO_INCREMENT PRIMARY KEY,
