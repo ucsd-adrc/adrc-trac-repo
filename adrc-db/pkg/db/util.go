@@ -54,7 +54,7 @@ func InitializeMySqlClient(isTest bool) domain.DBAccessor {
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
 
-	db := os.Getenv("MYSQL_APP_DB")
+	db := os.Getenv("MYSQL_DATABASE")
 	if isTest {
 		db = os.Getenv("MYSQL_TEST_DB")
 	}
