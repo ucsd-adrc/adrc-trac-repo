@@ -1,6 +1,6 @@
 -- "combo" table definitions (renamed to "enum" tables)
 CREATE TABLE IF NOT EXISTS adrc.enum_referred_status (
-    id      INT AUTO_INCREMENT PRIMARY KEY,
+    id      INT         PRIMARY KEY AUTO_INCREMENT,
     enum    VARCHAR(50) UNIQUE
 );
 INSERT IGNORE INTO adrc.enum_referred_status 
@@ -19,8 +19,8 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.enum_referral_src (
-    id      INT AUTO_INCREMENT PRIMARY KEY,
-    enum    VARCHAR(255) UNIQUE
+    id      INT             PRIMARY KEY AUTO_INCREMENT,
+    enum    VARCHAR(255)    UNIQUE
 );
 INSERT IGNORE INTO adrc.enum_referral_src 
     (enum)
@@ -39,8 +39,8 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.enum_facilitating_program (
-    id      INT AUTO_INCREMENT PRIMARY KEY,
-    enum    VARCHAR(50) UNIQUE
+    id      INT             PRIMARY KEY AUTO_INCREMENT,
+    enum    VARCHAR(50)     UNIQUE
 );
 INSERT IGNORE INTO adrc.enum_facilitating_program 
     (enum)
@@ -57,14 +57,15 @@ VALUES
 
 -- "main" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    create_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    id          INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                ON UPDATE   CURRENT_TIMESTAMP,
     create_by   VARCHAR(50),
-    regtry_id   INT DEFAULT 0,
-    first_name  VARCHAR(255) NOT NULL,
+    regtry_id   INT             DEFAULT 0,
+    first_name  VARCHAR(255)    NOT NULL,
     middle_name VARCHAR(50),
-    last_name   VARCHAR(255) NOT NULL,
-    initials    VARCHAR(3) GENERATED ALWAYS AS (
+    last_name   VARCHAR(255)    NOT NULL,
+    initials    VARCHAR(3)      GENERATED ALWAYS AS (
         CONCAT(
             LEFT(first_name, 1),
             LEFT(middle_name, 1),
@@ -72,33 +73,33 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
         )
     ),
     -- recruitment.referral_src info
-    recruitment_exclude_all_protocols   BIT(1) DEFAULT 0,
-    recruitment_exclude_all_date        DATETIME,
-    recruitment_exclude_all_reason      TEXT,
-    recruitment_referral_source_id      INT,
-    recruitment_referral_is_nonprof     BIT(1) DEFAULT 0,
-    recruitment_facilitating_program_id INT,
-    recruitment_referral_comments       TEXT,
-    recruitment_comments                TEXT,
+    recruitment_exclude_all_protocols       BIT(1)      DEFAULT 0,
+    recruitment_exclude_all_date            DATETIME,
+    recruitment_exclude_all_reason          TEXT,
+    recruitment_referral_source_id          INT,
+    recruitment_referral_is_nonprof         BIT(1)      DEFAULT 0,
+    recruitment_facilitating_program_id     INT,
+    recruitment_referral_comments           TEXT,
+    recruitment_comments                    TEXT,
     -- recruitment.med_rec info
-    recruitment_packet_mailed_date_1                        DATETIME,
-    recruitment_packet_mailed_date_2                        DATETIME,
-    recruitment_signed_auth_received                        DATETIME,
-    recruitment_perm_provide_enrollment_status_receive_date DATETIME,
-    recruitment_enrollment_status_send_date                 DATETIME,
+    recruitment_packet_mailed_date_1                            DATETIME,
+    recruitment_packet_mailed_date_2                            DATETIME,
+    recruitment_signed_auth_received                            DATETIME,
+    recruitment_perm_provide_enrollment_status_receive_date     DATETIME,
+    recruitment_enrollment_status_send_date                     DATETIME,
     -- constraints
-    UNIQUE (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id) REFERENCES adrc.enum_referral_src(id)
-        ON UPDATE CASCADE,
-    FOREIGN KEY (recruitment_facilitating_program_id) REFERENCES adrc.enum_facilitating_program(id)
-        ON UPDATE CASCADE
+    UNIQUE      (first_name, last_name),
+    FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.enum_referral_src(id)
+                                                        ON UPDATE   CASCADE,
+    FOREIGN KEY (recruitment_facilitating_program_id)   REFERENCES  adrc.enum_facilitating_program(id)
+                                                        ON UPDATE   CASCADE
 );
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
 DELIMITER $$
-DROP TRIGGER IF EXISTS adrc.adrc_id_trigger;
-CREATE TRIGGER adrc.adrc_id_trigger
-    BEFORE INSERT ON adrc.tbl_subject
+DROP TRIGGER IF EXISTS  adrc.adrc_id_trigger;
+CREATE TRIGGER          adrc.adrc_id_trigger
+    BEFORE INSERT ON    adrc.tbl_subject
     FOR EACH ROW BEGIN
     SET NEW.regtry_id = (
         SELECT IF(
@@ -153,7 +154,7 @@ DELIMITER $$
 **/
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
+    id              INT         PRIMARY KEY AUTO_INCREMENT,
     organization    VARCHAR(60),
     department      VARCHAR(100),
     tel_primary     VARCHAR(10),
@@ -164,14 +165,14 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
     staff_id        INT,
     subject_id      INT,
-    request_sent    BIT(1) DEFAULT 0,
+    request_sent    BIT(1)      DEFAULT 0,
     request_date    DATETIME,
     response_date   DATETIME,
     request_note    TEXT,
-    FOREIGN KEY (staff_id)      REFERENCES tbl_staff(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    FOREIGN KEY (subject_id)    REFERENCES tbl_subject(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+    FOREIGN KEY (staff_id)      REFERENCES  tbl_staff(id)
+                                ON DELETE   CASCADE
+                                ON UPDATE   CASCADE,
+    FOREIGN KEY (subject_id)    REFERENCES  tbl_subject(id)
+                                ON DELETE   CASCADE
+                                ON UPDATE   CASCADE
 );
