@@ -15,7 +15,7 @@ type TestManager struct {
 var testMgr TestManager
 
 func Setup() {
-	testMgr.dbClient = db.InitializeMySqlClient()
+	testMgr.dbClient = db.InitializeMySqlClient(true)
 }
 
 func TearDown() {

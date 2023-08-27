@@ -17,7 +17,7 @@ import (
 // Read http listener configurations from env vars
 // Start http listener/server to handle API calls
 func main() {
-	msClient := db.InitializeMySqlClient()
+	msClient := db.InitializeMySqlClient(false)
 	validate := api.InitializeValidator()
 	router := api.InitializeRouter(msClient, validate)
 

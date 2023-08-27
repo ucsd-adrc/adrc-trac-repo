@@ -47,18 +47,24 @@ func CreateInsertQuery(tableName string, data any) string {
 // Test connection with a ping to verify
 // Return MySqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
-func InitializeMySqlClient() domain.DBAccessor {
+func InitializeMySqlClient(isTest bool) domain.DBAccessor {
 	port, err := strconv.Atoi(os.Getenv("MYSQL_PORT"))
 	if err != nil {
 		log.Fatal("Invalid port supplied, expected a number value")
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
+
+	db := os.Getenv("MYSQL_APP_DB")
+	if isTest {
+		db = os.Getenv("MYSQL_TEST_DB")
+	}
+
 	msClient, err := msclient.New(mysql.Config{
 		User:      os.Getenv("MYSQL_USER"),
 		Passwd:    os.Getenv("MYSQL_PASSWORD"),
 		Net:       "tcp",
 		Addr:      addr,
-		DBName:    os.Getenv("MYSQL_DATABASE"),
+		DBName:    db,
 		ParseTime: true,
 	})
 

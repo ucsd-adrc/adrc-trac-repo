@@ -23,7 +23,7 @@ func TearDown() {
 }
 
 func Setup() {
-	testMgr.dbClient = db.InitializeMySqlClient()
+	testMgr.dbClient = db.InitializeMySqlClient(true)
 	testMgr.v = InitializeValidator()
 	testMgr.r = InitializeRouter(testMgr.dbClient, testMgr.v)
 }
