@@ -200,8 +200,8 @@ SELECT * FROM (
 > Records: 11371 Duplicates: 0 Warnings: 0
 
 [1]: ./frm-transfer.md#transfer-procedure
-[2]: ../../adrc-db/sql/queries/subj_init.sql
-[3]: ../../adrc-db/sql/queries/run-query.ps1
+[2]: ../../adrc-db/sql/init/01_tbl_subject.sql
+[3]: ../../adrc-db/sql/scripts/run-query.ps1
 [4]: ../../adrc-db/sql/scripts/connect-sql.ps1
 [5]: ../../adrc-db/.env
 [6]: ./table-notes.md#initial-transfer-via-odbc

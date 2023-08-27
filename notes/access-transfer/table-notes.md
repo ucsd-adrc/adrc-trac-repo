@@ -56,8 +56,12 @@ mysqldump -p -hadrc-db adrc --result-file=/init/init.sql
 ```
 
 This will prompt for the root password, which you can check and set for
-yourself in [.env](../adrc-backend-api/.env). Due to volume binding, the
-dump will be found under the [init dir](../adrc-backend-api/init) too.
+yourself in [.env](../adrc-backend-api/.env). ~~Due to volume binding, the
+dump will be found under the [init dir](../adrc-backend-api/init) too.~~
+
+> Edit: please see [new transfer docs](./subject_recruitment.md) for how
+> transfers are handled now. The init folder is now populated with scripts to
+> initalize application/test DB, tables, triggers, etc.
 
 > Note: If not running as root, there will be an error stating:
 >
