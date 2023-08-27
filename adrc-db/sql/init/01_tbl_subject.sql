@@ -1,11 +1,9 @@
-USE adrc;
-
 -- "combo" table definitions (renamed to "enum" tables)
-CREATE TABLE IF NOT EXISTS enum_referred_status (
+CREATE TABLE IF NOT EXISTS adrc.enum_referred_status (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     enum    VARCHAR(50) UNIQUE
 );
-INSERT IGNORE INTO enum_referred_status 
+INSERT IGNORE INTO adrc.enum_referred_status 
     (enum)
 VALUES
 	("Accepted"),
@@ -20,11 +18,11 @@ VALUES
 	("ScreenFail")
 ;
 
-CREATE TABLE IF NOT EXISTS enum_referral_src (
+CREATE TABLE IF NOT EXISTS adrc.enum_referral_src (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     enum    VARCHAR(255) UNIQUE
 );
-INSERT IGNORE INTO enum_referral_src 
+INSERT IGNORE INTO adrc.enum_referral_src 
     (enum)
 VALUES
     ("Health Care Provider"),
@@ -40,11 +38,11 @@ VALUES
     ("Resource Referral Request")
 ;
 
-CREATE TABLE IF NOT EXISTS enum_facilitating_program (
+CREATE TABLE IF NOT EXISTS adrc.enum_facilitating_program (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     enum    VARCHAR(50) UNIQUE
 );
-INSERT IGNORE INTO enum_facilitating_program 
+INSERT IGNORE INTO adrc.enum_facilitating_program 
     (enum)
 VALUES
     ("Meet and Greet"),
@@ -58,7 +56,7 @@ VALUES
 ;
 
 -- "main" table definitions
-CREATE TABLE IF NOT EXISTS tbl_subject (
+CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     create_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     create_by   VARCHAR(50),
@@ -90,17 +88,17 @@ CREATE TABLE IF NOT EXISTS tbl_subject (
     recruitment_enrollment_status_send_date                 DATETIME,
     -- constraints
     UNIQUE (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id) REFERENCES enum_referral_src(id)
+    FOREIGN KEY (recruitment_referral_source_id) REFERENCES adrc.enum_referral_src(id)
         ON UPDATE CASCADE,
-    FOREIGN KEY (recruitment_facilitating_program_id) REFERENCES enum_facilitating_program(id)
+    FOREIGN KEY (recruitment_facilitating_program_id) REFERENCES adrc.enum_facilitating_program(id)
         ON UPDATE CASCADE
 );
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
 DELIMITER $$
-DROP TRIGGER IF EXISTS adrc_id_trigger;
-CREATE TRIGGER adrc_id_trigger
-    BEFORE INSERT ON tbl_subject
+DROP TRIGGER IF EXISTS adrc.adrc_id_trigger;
+CREATE TRIGGER adrc.adrc_id_trigger
+    BEFORE INSERT ON adrc.tbl_subject
     FOR EACH ROW BEGIN
     SET NEW.regtry_id = (
         SELECT IF(
@@ -108,7 +106,7 @@ CREATE TRIGGER adrc_id_trigger
             IFNULL(MAX(regtry_id), 0) + 1,
             0
         )
-        FROM tbl_subject
+        FROM adrc.tbl_subject
     );
     END; $$
 DELIMITER ;
@@ -154,7 +152,7 @@ CREATE TRIGGER id_insert_trigger
 DELIMITER $$
 **/
 
-CREATE TABLE IF NOT EXISTS tbl_staff (
+CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     organization    VARCHAR(60),
     department      VARCHAR(100),
@@ -163,7 +161,7 @@ CREATE TABLE IF NOT EXISTS tbl_staff (
 );
 
 -- "auxiliary" table definitions
-CREATE TABLE IF NOT EXISTS tbl_recruitment_med_record (
+CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
     staff_id        INT,
     subject_id      INT,
     request_sent    BIT(1) DEFAULT 0,
