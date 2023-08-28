@@ -1,0 +1,44 @@
+services:
+  db:
+    container_name: "adrc-sql"
+    ports:
+      - "${MYSQL_PORT}:${MYSQL_PORT}"
+    image: mysql:8.0.33
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
+    volumes:
+      - ./sql/init:/docker-entrypoint-initdb.d
+    networks:
+      - adrc-net
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 1s
+      retries: 10
+  api:
+    container_name: "adrc-api"
+    build:
+      context: .
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: "adrc-sql"
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PORT: ${MYSQL_PORT}
+      APP_PORT: ${APP_PORT}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    networks:
+      - adrc-net
+
+networks:
+  adrc-net:
+    external: true
+    name: adrc-net
