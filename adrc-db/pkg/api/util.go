@@ -51,6 +51,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	r := chi.NewRouter()
 
+	// Ugly CORS "middleware" to handle CORS headers for browser
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Add("Access-Control-Allow-Origin", "*")
+
+			next.ServeHTTP(w, r)
+		})
+	})
+
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
 		r.Get("/", subjectHandler.GetSubjects)
