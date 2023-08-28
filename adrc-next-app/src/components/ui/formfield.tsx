@@ -73,6 +73,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
+          defaultValue={defaultOption}
         />
       )}
     </label>

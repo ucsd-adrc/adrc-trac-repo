@@ -1,3 +1,4 @@
+'use client'
 import {
   ChevronDoubleLeftIcon,
   ChevronLeftIcon,
@@ -10,12 +11,26 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { PlaceholderComponent } from "@/app/constants";
+import { PlaceholderComponent, endpoints } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { useEffect, useState } from "react";
 
-function Header() {
+type HeaderData = {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  initials: string;
+  id: number;
+  regtry_id: number;
+};
+
+type JsonResponse = {
+  subjects: HeaderData[]
+}
+
+function Header({ data }: { data: HeaderData }) {
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -29,6 +44,7 @@ function Header() {
               labelName="fname"
               labelPrompt="First"
               className="grid gap-1"
+              defaultOption={data?.first_name}
             />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
@@ -37,6 +53,7 @@ function Header() {
               labelName="mname"
               labelPrompt="Middle"
               className="grid gap-1"
+              defaultOption={data?.middle_name}
             />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
@@ -45,6 +62,7 @@ function Header() {
               labelName="lname"
               labelPrompt="Last"
               className="grid gap-1"
+              defaultOption={data?.last_name}
             />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
@@ -53,6 +71,7 @@ function Header() {
               labelName="initls"
               labelPrompt="Initials"
               className="grid gap-1"
+              defaultOption={data?.initials}
             />
           </div>
         </div>
@@ -75,13 +94,16 @@ function Header() {
               labelPrompt="Subject ID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
+              defaultOption={String(data?.id)}
             />
             <FormField
               inputType="number"
               labelName="adrcNum"
               labelPrompt="ADRC #"
               labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid" />
+              className="flex gap-1 lg:grid"
+              defaultOption={String(data?.regtry_id)}
+            />
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
             <button title="first" type="button" className="col btn btn-gray">
@@ -131,10 +153,24 @@ export default function Subjects() {
     Recruitment: <Recruitments />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
+  const [datalist, setDatalist] = useState<JsonResponse>({
+    subjects: []
+  })
+
+  useEffect(() => {
+    fetch(`${endpoints.subjects}`)
+      .then(resp => resp.json())
+      .then(data => {
+        setDatalist(data)
+      })
+      .catch(err => console.log(err))
+  }, [])
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
-      <Header />
+      <Header
+        data={datalist.subjects[0]}
+      />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}

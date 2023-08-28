@@ -1,3 +1,8 @@
+const base_url = "http://localhost:8080"
+export const endpoints = {
+  subjects: `${base_url}/subject`,
+}
+
 export function PlaceholderComponent({ }: {}): React.JSX.Element {
   return (
     <section className="justify-center bg-slate-300 m-5">
