@@ -17,7 +17,7 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 
 function Header() {
   return (
-    <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white">
+    <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
