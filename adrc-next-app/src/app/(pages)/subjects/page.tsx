@@ -1,4 +1,3 @@
-'use client'
 import {
   ChevronDoubleLeftIcon,
   ChevronLeftIcon,
@@ -15,7 +14,6 @@ import { PlaceholderComponent, endpoints } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { useEffect, useState } from "react";
 
 type HeaderData = {
   first_name: string;
@@ -89,7 +87,7 @@ function Header({ data }: { data: HeaderData }) {
         <div className="flex-1 space-y-3">
           <div id="subjectId" className="grid grid-cols-2 gap-1">
             <FormField
-              inputType="text"
+              inputType="number"
               labelName="subjId"
               labelPrompt="Subject ID"
               labelStyles="whitespace-nowrap rtl:truncate"
@@ -136,7 +134,19 @@ function Header({ data }: { data: HeaderData }) {
   );
 }
 
-export default function Subjects() {
+async function getSubjectData(): Promise<JsonResponse> {
+  const res = await fetch(`${endpoints.subjects}`).catch(err => console.log(err))
+
+  if (!res?.ok) {
+    throw new Error('Failed to fetch data')
+  }
+
+  return res.json()
+}
+
+export default async function Subjects() {
+  const datalist = await getSubjectData()
+
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
   const SUBJECT_TABS = {
@@ -153,23 +163,11 @@ export default function Subjects() {
     Recruitment: <Recruitments />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
-  const [datalist, setDatalist] = useState<JsonResponse>({
-    subjects: []
-  })
-
-  useEffect(() => {
-    fetch(`${endpoints.subjects}`)
-      .then(resp => resp.json())
-      .then(data => {
-        setDatalist(data)
-      })
-      .catch(err => console.log(err))
-  }, [])
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
-        data={datalist.subjects[0]}
+        data={datalist?.subjects[0]}
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
