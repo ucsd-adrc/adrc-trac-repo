@@ -101,3 +101,32 @@ func (s subjectClient) GetByID(id int64) (domain.Subject, error) {
 
 	return subject, err
 }
+
+// GetRange implements domain.SubjectAccessor.
+// Return a range of Subject entries from table by offset and limit.
+// Return the total number of entries from table for pagination purposes.
+// Client should use the id of last returned subject as offset for pagination purposes.
+// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
+func (s subjectClient) GetRange(offset int64, limit int64) ([]domain.Subject, int64, error) {
+	subjects := []domain.Subject{}
+	var count int64
+
+	if err := s.DBClient.DB().Get(&count, subjectQueryCount); err != nil {
+		return subjects, count, err
+	}
+
+	if limit == 0 {
+		subjects, err := s.GetAll()
+		if err != nil {
+			return subjects, count, err
+		}
+
+		return subjects, count, nil
+	}
+
+	if err := s.DBClient.DB().Select(&subjects, subjectQueryLimit, offset, limit); err != nil {
+		return make([]domain.Subject, 0), count, err
+	}
+
+	return subjects, count, nil
+}

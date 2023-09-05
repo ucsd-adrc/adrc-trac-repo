@@ -21,6 +21,7 @@ type Subject struct {
 type SubjectAccessor interface {
 	GetByID(id int64) (Subject, error)
 	GetAll() ([]Subject, error)
+	GetRange(int64, int64) ([]Subject, int64, error)
 	Create(subject Subject) (int64, error)
 	DeleteByID(id int64) error
 	DeleteAll() error
