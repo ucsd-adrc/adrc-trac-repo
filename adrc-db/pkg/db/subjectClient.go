@@ -19,8 +19,13 @@ SELECT
 	initials
 `
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s", subjectSelect, tableName)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?", subjectSelect, tableName)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY id", subjectSelect, tableName)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\nORDER BY id", subjectSelect, tableName)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\nORDER BY id\nLIMIT ?", subjectSelect, tableName)
+var subjectQueryCount = fmt.Sprintf(`
+SELECT count(id)
+  FROM %s
+`, tableName)
 
 type subjectClient struct {
 	DBClient domain.DBAccessor
