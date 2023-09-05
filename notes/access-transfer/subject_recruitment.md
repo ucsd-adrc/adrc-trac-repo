@@ -168,12 +168,12 @@ INSERT INTO tbl_subject
 SELECT * FROM (
     SELECT
         -- subject_rec_id,
-        A.create_date                   AS create_date,
-        COALESCE(A.create_by, "")       AS create_by,
-        A.Regtryid                      AS regtry_id,
-        A.subject_fname                 AS first_name,
-        COALESCE(A.subject_mname, "")   AS middle_name,
-        A.subject_lname                 AS last_name,
+        A.create_date                               AS create_date,
+        COALESCE(A.create_by, CURRENT_TIMESTAMP)    AS create_by,
+        A.Regtryid                                  AS regtry_id,
+        A.subject_fname                             AS first_name,
+        COALESCE(A.subject_mname, "")               AS middle_name,
+        A.subject_lname                             AS last_name,
         -- A.subject_Initials  AS initials,
         A.ExcludeAll                                AS recruitment_exclude_all_protocols,
         A.recruitment_excluded_all_protocols_date   AS recruitment_exclude_all_date,
