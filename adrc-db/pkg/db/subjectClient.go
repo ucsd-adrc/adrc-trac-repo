@@ -78,10 +78,10 @@ func (s subjectClient) DeleteAll() error {
 	return s.DBClient.DeleteAll(tableName)
 }
 
-// GetAll implements domain.SubjectAccessor.
+// ReadAll implements domain.SubjectAccessor.
 // Return list of all Subjects currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
-func (s subjectClient) GetAll() ([]domain.Subject, error) {
+func (s subjectClient) ReadAll() ([]domain.Subject, error) {
 	subjects := []domain.Subject{}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryAll); err != nil {
@@ -91,10 +91,10 @@ func (s subjectClient) GetAll() ([]domain.Subject, error) {
 	return subjects, nil
 }
 
-// GetByID implements domain.SubjectAccessor.
+// ReadByID implements domain.SubjectAccessor.
 // Return Subject entry from table by ID.
 // Return error if query is unsuccessful.
-func (s subjectClient) GetByID(id int64) (domain.Subject, error) {
+func (s subjectClient) ReadByID(id int64) (domain.Subject, error) {
 	subject := domain.Subject{}
 
 	err := s.DBClient.DB().Get(&subject, subjectQueryByID, id)
@@ -102,12 +102,12 @@ func (s subjectClient) GetByID(id int64) (domain.Subject, error) {
 	return subject, err
 }
 
-// GetRange implements domain.SubjectAccessor.
+// ReadRange implements domain.SubjectAccessor.
 // Return a range of Subject entries from table by offset and limit.
 // Return the total number of entries from table for pagination purposes.
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
-func (s subjectClient) GetRange(offset int64, limit int64) ([]domain.Subject, int64, error) {
+func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, int64, error) {
 	subjects := []domain.Subject{}
 	var count int64
 
@@ -116,7 +116,7 @@ func (s subjectClient) GetRange(offset int64, limit int64) ([]domain.Subject, in
 	}
 
 	if limit == 0 {
-		subjects, err := s.GetAll()
+		subjects, err := s.ReadAll()
 		if err != nil {
 			return subjects, count, err
 		}

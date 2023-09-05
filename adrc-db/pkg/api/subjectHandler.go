@@ -33,7 +33,7 @@ func NewSubjectHandler(subjectClient domain.SubjectAccessor, v *validator.Valida
 // Send appropriate error response if needed.
 // Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
-	subjects, err := s.subjectClient.GetAll()
+	subjects, err := s.subjectClient.ReadAll()
 	if err != nil {
 		log.Printf("%s ERROR: %s", SubjectRoute, err)
 		render.Render(w, r, ErrServerError(err))
@@ -56,7 +56,7 @@ func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	subject, err := s.subjectClient.GetByID(int64(subjID))
+	subject, err := s.subjectClient.ReadByID(int64(subjID))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectRenderer([]domain.Subject{}))

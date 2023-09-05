@@ -18,7 +18,7 @@ func min[T int64 | uint](a, b T) T {
 	return b
 }
 
-func TestSubjectClient_GetByID(t *testing.T) {
+func TestSubjectClient_ReadByID(t *testing.T) {
 	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
@@ -42,7 +42,7 @@ func TestSubjectClient_GetByID(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := subjectClient.GetByID(tc.id)
+			got, err := subjectClient.ReadByID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}
@@ -57,11 +57,11 @@ func TestSubjectClient_GetByID(t *testing.T) {
 	}
 }
 
-func TestSubjectClient_GetAll(t *testing.T) {
+func TestSubjectClient_ReadAll(t *testing.T) {
 	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
-	subjects, err := subjectClient.GetAll()
+	subjects, err := subjectClient.ReadAll()
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -74,7 +74,7 @@ func TestSubjectClient_GetAll(t *testing.T) {
 
 }
 
-func TestSubjectClient_GetRange(t *testing.T) {
+func TestSubjectClient_ReadRange(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 	createBy := "test_SubjectClientCreate"
 	if err := subjectClient.DeleteAll(); err != nil {
@@ -159,7 +159,7 @@ func TestSubjectClient_GetRange(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			subjects, total, err := subjectClient.GetRange(tc.offset, tc.limit)
+			subjects, total, err := subjectClient.ReadRange(tc.offset, tc.limit)
 
 			var lastEvalKey int64
 			receivedLen := len(subjects)
