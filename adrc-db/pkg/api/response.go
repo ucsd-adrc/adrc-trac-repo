@@ -7,6 +7,8 @@ import (
 )
 
 const MalformedPostPayload = "unparseable JSON payload: %s"
+const InvalidOffsetParam = "invalid value for 'offset', must be unsigned int but received: %d"
+const InvalidLimitParam = "invalid value for 'limit', must be unsigned int but received: %d"
 
 type ErrResponse struct {
 	Err            error `json:"-"` // low-level runtime error

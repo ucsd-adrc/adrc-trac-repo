@@ -33,6 +33,14 @@ type getRenderer struct {
 	HTTPStatusCode int       `json:"-"`
 }
 
+// HTTP response w/ retrieved subjects, total for GET requests.
+type getRangeRenderer struct {
+	Subjects       []Subject `json:"subjects"`
+	Offset         int64     `json:"offset"`
+	Total          int64     `json:"total"`
+	HTTPStatusCode int       `json:"-"`
+}
+
 // HTTP response w/ generated ID in JSON body for POST requests.
 type postRenderer struct {
 	ID             int64 `json:"id"`
@@ -46,6 +54,12 @@ type deleteRenderer struct {
 
 // Render implements render.Renderer.
 func (resp getRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp getRangeRenderer) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
 	return nil
 }
@@ -65,6 +79,15 @@ func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error 
 func GetSubjectRenderer(subjects []Subject) render.Renderer {
 	return &getRenderer{
 		Subjects:       subjects,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetSubjectRangeRenderer(subjects []Subject, total int64, offset int64) render.Renderer {
+	return &getRangeRenderer{
+		Subjects:       subjects,
+		Offset:         offset,
+		Total:          total,
 		HTTPStatusCode: 200,
 	}
 }
