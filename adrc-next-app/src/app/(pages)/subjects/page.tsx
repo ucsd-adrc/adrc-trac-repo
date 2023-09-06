@@ -46,6 +46,7 @@ function Header({
   handleLast: MouseEventHandler<HTMLButtonElement>,
 }) {
   const data = datalist[index]
+  const subjectSearchlist = datalist.map(subject => `${subject.first_name} ${subject.last_name}`)
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -96,7 +97,13 @@ function Header({
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
+            datalistID="subjectSearchList"
           />
+          <datalist id="subjectSearchList">
+            {subjectSearchlist.map((option) => (
+              <option key={option} value={option} />
+            ))}
+          </datalist>
         </div>
       </div>
       <div className="lg:col-span-2 flex">
