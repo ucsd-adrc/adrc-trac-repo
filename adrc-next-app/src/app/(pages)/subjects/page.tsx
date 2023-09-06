@@ -1,3 +1,4 @@
+'use client'
 import {
   ChevronDoubleLeftIcon,
   ChevronLeftIcon,
@@ -14,6 +15,7 @@ import { PlaceholderComponent, endpoints } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { MouseEventHandler, useEffect, useState } from "react";
 
 type HeaderData = {
   first_name: string;
@@ -28,7 +30,13 @@ type JsonResponse = {
   subjects: HeaderData[]
 }
 
-function Header({ data }: { data: HeaderData }) {
+function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
+  data: HeaderData,
+  handleFirst: MouseEventHandler<HTMLButtonElement>,
+  handlePrev: MouseEventHandler<HTMLButtonElement>,
+  handleNext: MouseEventHandler<HTMLButtonElement>,
+  handleLast: MouseEventHandler<HTMLButtonElement>,
+}) {
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -104,16 +112,16 @@ function Header({ data }: { data: HeaderData }) {
             />
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray">
+            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst}>
               <ChevronDoubleLeftIcon className="h-6 w-6" />
             </button>
-            <button title="prev" type="button" className="col btn btn-gray">
+            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev}>
               <ChevronLeftIcon className="h-6 w-6" />
             </button>
-            <button title="next" type="button" className="col btn btn-gray">
+            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext}>
               <ChevronRightIcon className="h-6 w-6" />
             </button>
-            <button title="last" type="button" className="col btn btn-gray">
+            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast}>
               <ChevronDoubleRightIcon className="h-6 w-6" />
             </button>
           </div>
@@ -144,8 +152,32 @@ async function getSubjectData(): Promise<JsonResponse> {
   return res.json()
 }
 
-export default async function Subjects() {
-  const datalist = await getSubjectData()
+export default function Subjects() {
+  const [datalist, setDatalist] = useState<HeaderData[]>([{
+    id: 1,
+    first_name: "Jane",
+    middle_name: "",
+    last_name: "Doe",
+    initials: "JD",
+    regtry_id: 0,
+  }])
+
+  useEffect(() => {
+    getSubjectData()
+      .then(data => setDatalist(data.subjects))
+  }, [])
+
+  const [currIndex, setIndex] = useState(0)
+  const [currSubject, setSubject] = useState<HeaderData>(datalist[0])
+
+  useEffect(() => {
+    setSubject(datalist[currIndex])
+  }, [currIndex, datalist])
+
+  const handleFirst = () => setIndex(0);
+  const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
+  const handleNext = () => setIndex(Math.min(datalist.length - 1, currIndex + 1))
+  const handleLast = () => setIndex(datalist.length - 1)
 
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
@@ -167,7 +199,11 @@ export default async function Subjects() {
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
-        data={datalist?.subjects[0]}
+        data={currSubject}
+        handleFirst={handleFirst}
+        handlePrev={handlePrev}
+        handleNext={handleNext}
+        handleLast={handleLast}
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
