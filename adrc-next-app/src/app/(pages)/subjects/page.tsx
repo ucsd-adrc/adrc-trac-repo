@@ -15,7 +15,7 @@ import { PlaceholderComponent, endpoints } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { MouseEventHandler, useEffect, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, FocusEventHandler, KeyboardEventHandler, MouseEventHandler, useEffect, useMemo, useState } from "react";
 
 type HeaderData = {
   first_name: string;
@@ -32,21 +32,26 @@ type JsonResponse = {
 
 function Header({
   datalist,
+  subjectSearchList,
   index,
+  handleLookup,
+  handleSearch,
   handleFirst,
   handlePrev,
   handleNext,
   handleLast
 }: {
   datalist: HeaderData[],
+  subjectSearchList: JSX.Element,
   index: number,
+  handleLookup: KeyboardEventHandler<HTMLInputElement>,
+  handleSearch: FocusEventHandler<HTMLInputElement> | KeyboardEventHandler<HTMLInputElement> | ChangeEventHandler<HTMLInputElement>,
   handleFirst: MouseEventHandler<HTMLButtonElement>,
   handlePrev: MouseEventHandler<HTMLButtonElement>,
   handleNext: MouseEventHandler<HTMLButtonElement>,
   handleLast: MouseEventHandler<HTMLButtonElement>,
 }) {
   const data = datalist[index]
-  const subjectSearchlist = datalist.map(subject => `${subject.first_name} ${subject.last_name}`)
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -97,13 +102,12 @@ function Header({
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
-            datalistID="subjectSearchList"
+            datalistID={subjectSearchList.props.id}
+            onBlur={handleSearch as FocusEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
+            onSelect={handleSearch as ChangeEventHandler}
           />
-          <datalist id="subjectSearchList">
-            {subjectSearchlist.map((option) => (
-              <option key={option} value={option} />
-            ))}
-          </datalist>
+          {subjectSearchList}
         </div>
       </div>
       <div className="lg:col-span-2 flex">
@@ -117,6 +121,7 @@ function Header({
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
               defaultOption={String(data.id)}
+              onKeyDown={handleLookup}
             />
             <FormField
               inputType="number"
@@ -169,7 +174,7 @@ async function getSubjectData(): Promise<JsonResponse> {
 }
 
 export default function Subjects() {
-  const [datalist, setDatalist] = useState<HeaderData[]>([{
+  const [subjectList, setSubjectList] = useState<HeaderData[]>([{
     id: 1,
     first_name: "",
     middle_name: "",
@@ -180,20 +185,49 @@ export default function Subjects() {
 
   useEffect(() => {
     getSubjectData()
-      .then(data => setDatalist(data.subjects))
+      .then(data => setSubjectList(data.subjects))
   }, [])
 
   const [currIndex, setIndex] = useState(0)
-  const [currSubject, setSubject] = useState<HeaderData>(datalist[0])
+  const [currSubject, setSubject] = useState<HeaderData>(subjectList[0])
 
   useEffect(() => {
-    setSubject(datalist[currIndex])
-  }, [currIndex, datalist])
+    setSubject(subjectList[currIndex])
+  }, [currIndex, subjectList])
 
   const handleFirst = () => setIndex(0)
   const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
-  const handleNext = () => setIndex(Math.min(datalist.length - 1, currIndex + 1))
-  const handleLast = () => setIndex(datalist.length - 1)
+  const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
+  const handleLast = () => setIndex(subjectList.length - 1)
+  const handleSearch = (event: FocusEvent | KeyboardEvent | ChangeEvent) => {
+    if (event.type === 'blur' || event.type === 'select' || (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter')) {
+      const ind = subjectList.findIndex(subject => `${subject.first_name} ${subject.middle_name} ${subject.last_name}` === (event.target as HTMLInputElement).value)
+      if (ind != -1) {
+        setIndex(ind)
+      }
+    }
+  }
+  const handleLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter') {
+      const id = (event.target as HTMLInputElement).valueAsNumber
+      const ind = subjectList.findIndex(subject => subject.id === id)
+      if (ind != -1) {
+        setIndex(ind)
+      }
+    }
+  }
+
+  const subjectSearchlist = useMemo(() => (
+    <datalist id="subjectSearchList" className="w-full absolute">
+      {
+        subjectList.map(subject => {
+          const subjectName = `${subject.first_name} ${subject.middle_name} ${subject.last_name}`
+          return <option key={subjectName} value={subjectName} />
+        })
+      }
+    </datalist>),
+    [subjectList]
+  )
 
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
@@ -217,8 +251,11 @@ export default function Subjects() {
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
         key={currSubject.first_name + currSubject.last_name}
-        datalist={datalist}
+        datalist={subjectList}
+        subjectSearchList={subjectSearchlist}
         index={currIndex}
+        handleSearch={handleSearch}
+        handleLookup={handleLookup}
         handleFirst={handleFirst}
         handlePrev={handlePrev}
         handleNext={handleNext}
