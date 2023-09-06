@@ -34,22 +34,24 @@ function Header({
   datalist,
   subjectSearchList,
   index,
-  handleLookup,
   handleSearch,
+  handleLookup,
+  handleAdrcLookup,
   handleFirst,
   handlePrev,
   handleNext,
   handleLast
 }: {
-  datalist: HeaderData[],
-  subjectSearchList: JSX.Element,
-  index: number,
-  handleLookup: KeyboardEventHandler<HTMLInputElement>,
-  handleSearch: FocusEventHandler<HTMLInputElement> | KeyboardEventHandler<HTMLInputElement> | ChangeEventHandler<HTMLInputElement>,
-  handleFirst: MouseEventHandler<HTMLButtonElement>,
-  handlePrev: MouseEventHandler<HTMLButtonElement>,
-  handleNext: MouseEventHandler<HTMLButtonElement>,
-  handleLast: MouseEventHandler<HTMLButtonElement>,
+  datalist: HeaderData[];
+  subjectSearchList: JSX.Element;
+  index: number;
+  handleSearch: FocusEventHandler<HTMLInputElement> | KeyboardEventHandler<HTMLInputElement> | ChangeEventHandler<HTMLInputElement>;
+  handleLookup: KeyboardEventHandler<HTMLInputElement>;
+  handleAdrcLookup: KeyboardEventHandler<HTMLInputElement>;
+  handleFirst: MouseEventHandler<HTMLButtonElement>;
+  handlePrev: MouseEventHandler<HTMLButtonElement>;
+  handleNext: MouseEventHandler<HTMLButtonElement>;
+  handleLast: MouseEventHandler<HTMLButtonElement>;
 }) {
   const data = datalist[index]
   return (
@@ -130,6 +132,7 @@ function Header({
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
               defaultOption={String(data.regtry_id)}
+              onKeyDown={handleAdrcLookup}
             />
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
@@ -216,6 +219,19 @@ export default function Subjects() {
       }
     }
   }
+  const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter') {
+      const regtry_id = (event.target as HTMLInputElement).valueAsNumber
+      if (regtry_id < 0) {
+        return
+      }
+
+      const ind = subjectList.findIndex(subject => subject.regtry_id === regtry_id)
+      if (ind != -1) {
+        setIndex(ind)
+      }
+    }
+  }
 
   const subjectSearchlist = useMemo(() => (
     <datalist id="subjectSearchList" className="w-full absolute">
@@ -256,6 +272,7 @@ export default function Subjects() {
         index={currIndex}
         handleSearch={handleSearch}
         handleLookup={handleLookup}
+        handleAdrcLookup={handleAdrcLookup}
         handleFirst={handleFirst}
         handlePrev={handlePrev}
         handleNext={handleNext}
