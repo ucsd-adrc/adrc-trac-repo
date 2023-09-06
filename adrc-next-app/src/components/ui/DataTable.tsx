@@ -15,7 +15,7 @@ export default function DataTable<TData>({
   paginated?: boolean
   setData?: Dispatch<SetStateAction<TData[]>>
 }) {
-  const table = useReactTable({
+  const table = useReactTable<TData>({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
