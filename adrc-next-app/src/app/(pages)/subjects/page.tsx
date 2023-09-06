@@ -50,7 +50,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelName="fname"
               labelPrompt="First"
               className="grid gap-1"
-              defaultOption={data?.first_name}
+              defaultOption={data.first_name}
             />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
@@ -59,7 +59,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelName="mname"
               labelPrompt="Middle"
               className="grid gap-1"
-              defaultOption={data?.middle_name}
+              defaultOption={data.middle_name}
             />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
@@ -68,7 +68,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelName="lname"
               labelPrompt="Last"
               className="grid gap-1"
-              defaultOption={data?.last_name}
+              defaultOption={data.last_name}
             />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
@@ -77,7 +77,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelName="initls"
               labelPrompt="Initials"
               className="grid gap-1"
-              defaultOption={data?.initials}
+              defaultOption={data.initials}
             />
           </div>
         </div>
@@ -100,7 +100,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelPrompt="Subject ID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(data?.id)}
+              defaultOption={String(data.id)}
             />
             <FormField
               inputType="number"
@@ -108,7 +108,7 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
               labelPrompt="ADRC #"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(data?.regtry_id)}
+              defaultOption={String(data.regtry_id)}
             />
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
@@ -155,10 +155,10 @@ async function getSubjectData(): Promise<JsonResponse> {
 export default function Subjects() {
   const [datalist, setDatalist] = useState<HeaderData[]>([{
     id: 1,
-    first_name: "Jane",
+    first_name: "",
     middle_name: "",
-    last_name: "Doe",
-    initials: "JD",
+    last_name: "",
+    initials: "",
     regtry_id: 0,
   }])
 
@@ -174,7 +174,7 @@ export default function Subjects() {
     setSubject(datalist[currIndex])
   }, [currIndex, datalist])
 
-  const handleFirst = () => setIndex(0);
+  const handleFirst = () => setIndex(0)
   const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
   const handleNext = () => setIndex(Math.min(datalist.length - 1, currIndex + 1))
   const handleLast = () => setIndex(datalist.length - 1)
@@ -193,13 +193,14 @@ export default function Subjects() {
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned />,
-    Recruitment: (data?: HeaderData) => <Recruitments<HeaderData> subjectData={data} />,
+    Recruitment: (subjectData?: HeaderData) => <Recruitments<HeaderData> subjectData={subjectData} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
+        key={currSubject.first_name + currSubject.last_name}
         data={currSubject}
         handleFirst={handleFirst}
         handlePrev={handlePrev}
