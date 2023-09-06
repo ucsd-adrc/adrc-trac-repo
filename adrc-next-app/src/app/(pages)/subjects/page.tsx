@@ -181,18 +181,19 @@ export default function Subjects() {
 
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
+
   const SUBJECT_TABS = {
-    Contacts: <Contacts />,
-    Demographics: <PlaceholderComponent />,
-    "Congitive Hx": <PlaceholderComponent />,
-    "Medical Hx": <PlaceholderComponent />,
-    "📖 CONSENTS": <PlaceholderComponent />,
-    "📖 STATUS": <PlaceholderComponent />,
-    "📖 VISITS": <PlaceholderComponent />,
-    "📖 SCORES-BBL": <PlaceholderComponent />,
-    "📖 LAB/TESTING": <PlaceholderComponent />,
-    "Protocols Assigned": <ProtocolsAssigned />,
-    Recruitment: <Recruitments />,
+    Contacts: () => <Contacts />,
+    Demographics: () => <PlaceholderComponent />,
+    "Congitive Hx": () => <PlaceholderComponent />,
+    "Medical Hx": () => <PlaceholderComponent />,
+    "📖 CONSENTS": () => <PlaceholderComponent />,
+    "📖 STATUS": () => <PlaceholderComponent />,
+    "📖 VISITS": () => <PlaceholderComponent />,
+    "📖 SCORES-BBL": () => <PlaceholderComponent />,
+    "📖 LAB/TESTING": () => <PlaceholderComponent />,
+    "Protocols Assigned": () => <ProtocolsAssigned />,
+    Recruitment: (data?: HeaderData) => <Recruitments<HeaderData> subjectData={data} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
@@ -206,11 +207,12 @@ export default function Subjects() {
         handleLast={handleLast}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS>
+      <Navigator<ALLOWED_SUBJECT_TABS, HeaderData>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
+        data={currSubject}
       />
     </main>
   );

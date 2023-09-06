@@ -24,7 +24,7 @@ async function getData(): Promise<any[]> {
   }))
 }
 
-export function Recruitments() {
+export function Recruitments<T>({ subjectData }: { subjectData?: T }) {
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {

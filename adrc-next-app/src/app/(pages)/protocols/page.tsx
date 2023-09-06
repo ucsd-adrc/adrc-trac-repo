@@ -1,3 +1,4 @@
+'use client'
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import Navigator from "@/components/ui/navigator";
@@ -88,15 +89,15 @@ const Header = ({ className, ...props }: {
 
 export default function Protocols() {
   const PROTOCOL_TABS = {
-    "Protocol Data": <ProtocolData />,
-    "Protocol Subjects": <ProtocolSubjects />,
+    "Protocol Data": () => <ProtocolData />,
+    "Protocol Subjects": () => < ProtocolSubjects />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header />
-      <Navigator<ALLOWED_PROTOCOL_TABS>
+      <Navigator<ALLOWED_PROTOCOL_TABS, any>
         defaultTab="Protocol Data"
         tabMappings={PROTOCOL_TABS}
         className="px-5"
