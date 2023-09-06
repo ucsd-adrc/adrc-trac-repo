@@ -169,7 +169,7 @@ INSERT INTO tbl_subject
     SELECT
         -- subject_rec_id,
         COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
-        A.create_by                                 AS create_by,
+        COALESCE(A.create_by, "")                   AS create_by,
         A.Regtryid                                  AS regtry_id,
         A.subject_fname                             AS first_name,
         COALESCE(A.subject_mname, "")               AS middle_name,
