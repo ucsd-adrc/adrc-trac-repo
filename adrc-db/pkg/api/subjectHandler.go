@@ -3,7 +3,6 @@ package api
 import (
 	"database/sql"
 	"fmt"
-	"log"
 	"net/http"
 	"strconv"
 
@@ -15,6 +14,8 @@ import (
 
 const SubjectRoute = "/subject"
 const idUrlParam = "id"
+const offsetQueryParam = "offset"
+const limitQueryParam = "limit"
 
 type SubjectHandler struct {
 	subjectClient domain.SubjectAccessor
@@ -29,22 +30,52 @@ func NewSubjectHandler(subjectClient domain.SubjectAccessor, v *validator.Valida
 	}
 }
 
-// Handle HTTP GET request for all subjects endpoint.
+// Handle HTTP GET request for range/all subjects endpoint.
+// Send err response if query params are invalid
 // Send appropriate error response if needed.
 // Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
-	subjects, err := s.subjectClient.ReadAll()
+	var offset, limit, lastEvalKey int64
+	var err error
+
+	if r.URL.Query().Has(offsetQueryParam) {
+		offset, err = strconv.ParseInt(r.URL.Query().Get(offsetQueryParam), 10, 64)
+		if offset < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidOffsetParam, offset)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	if r.URL.Query().Has(limitQueryParam) {
+		limit, err = strconv.ParseInt(r.URL.Query().Get(limitQueryParam), 10, 64)
+		if limit < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidLimitParam, limit)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	subjects, total, err := s.subjectClient.ReadRange(offset, limit)
 	if err != nil {
-		log.Printf("%s ERROR: %s", SubjectRoute, err)
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.GetSubjectRenderer(subjects))
+	if len(subjects) != 0 {
+		lastEvalKey = subjects[len(subjects)-1].ID
+	}
+	render.Render(w, r, domain.GetSubjectRangeRenderer(subjects, total, lastEvalKey))
 }
 
 // Handle HTTP GET request for a single subject endpoint.
-// Send err response if query params are invalid.
+// Send err response if URL params are invalid.
 // Send err response if internal errors arise.
 // Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
