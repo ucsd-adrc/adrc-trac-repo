@@ -4,10 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -17,12 +19,58 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
+type handlerRangeResponse struct {
+	Subjects []domain.Subject `json:"subjects"`
+	Offset   int64            `json:"offset"`
+	Total    int64            `json:"total"`
+}
+
 type handlerTestCase struct {
 	name           string
 	rec            *httptest.ResponseRecorder
 	req            *http.Request
 	expectedBody   string
 	expectedHeader http.Header
+}
+
+const createBy = "test_SubjectHandler"
+
+var initSubjects = []domain.Subject{
+	{
+		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateBy:   createBy,
+		RegtryId:   1,
+		FirstName:  "Jane",
+		LastName:   "Doe",
+	},
+	{
+		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateBy:   createBy,
+		RegtryId:   1,
+		FirstName:  "John",
+		LastName:   "Doe",
+	},
+}
+
+var expectedSubjects = []domain.Subject{
+	{
+		ID:         1,
+		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateBy:   createBy,
+		RegtryId:   1,
+		FirstName:  "Jane",
+		LastName:   "Doe",
+		Initials:   "JD",
+	},
+	{
+		ID:         2,
+		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateBy:   createBy,
+		RegtryId:   2,
+		FirstName:  "John",
+		LastName:   "Doe",
+		Initials:   "JD",
+	},
 }
 
 var jsonHeader = http.Header{
@@ -59,27 +107,10 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 }
 
 func resetTable(s domain.SubjectAccessor, t *testing.T) {
-	createBy := "test_SubjectHandlerGet"
 	if err := s.DeleteAll(); err != nil {
 		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 
-	initSubjects := []domain.Subject{
-		{
-			CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-			CreateBy:   createBy,
-			RegtryId:   1,
-			FirstName:  "Jane",
-			LastName:   "Doe",
-		},
-		{
-			CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-			CreateBy:   createBy,
-			RegtryId:   1,
-			FirstName:  "John",
-			LastName:   "Doe",
-		},
-	}
 	for expInd, subject := range initSubjects {
 		gotInd, err := s.Create(subject)
 		if err != nil {
@@ -104,7 +135,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
 				"id": "1",
 			}),
-			expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandlerGet","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
+			expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandler","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -122,7 +153,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/2", nil), map[string]string{
 				"id": "2",
 			}),
-			expectedBody:   `{"subjects":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandlerGet","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
+			expectedBody:   `{"subjects":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandler","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -134,39 +165,159 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 	}
 }
 
+func GenerateRangeResponse(expectedSubjects []domain.Subject, expectedOffset int64, expectedTotal int64, t *testing.T) string {
+	response, err := json.Marshal(handlerRangeResponse{
+		Subjects: expectedSubjects,
+		Offset:   expectedOffset,
+		Total:    expectedTotal,
+	})
+	if err != nil {
+		t.Fatalf("issue encountered while generating expected repsonse: %s", err)
+	}
+
+	return string(response)
+}
+
+func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
+	req := httptest.NewRequest("GET", "/subject/", nil)
+	query := req.URL.Query()
+	query.Add("offset", fmt.Sprintf("%d", offset))
+	query.Add("limit", fmt.Sprintf("%d", limit))
+	req.URL.RawQuery = query.Encode()
+	return req
+}
+
 func TestSubjectHandler_GetSubjects(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := NewSubjectHandler(s, testMgr.v)
 
-	resetTable(s, t)
+	bulkInsertSubjects := make([]domain.Subject, 20)
+	bulkInsertedSubjects := make([]domain.Subject, 20)
+	for i := range bulkInsertedSubjects {
+		subject := domain.Subject{
+			CreateBy:   createBy,
+			CreateDate: time.Now().Round(time.Minute).UTC(),
+			FirstName:  fmt.Sprintf("%d", i+1),
+			LastName:   "",
+		}
+		bulkInsertSubjects[i] = subject
 
-	tc := handlerTestCase{
-		name:           "OK_reset",
-		rec:            httptest.NewRecorder(),
-		req:            httptest.NewRequest("GET", "/subject/", nil),
-		expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandlerGet","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD"},{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandlerGet","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD"}]}`,
-		expectedHeader: jsonHeader,
+		subject.ID = int64(i + 1)
+		subject.Initials = string(strconv.Itoa(i + 1)[0])
+		bulkInsertedSubjects[i] = subject
 	}
-	h.GetSubjects(tc.rec, tc.req)
-	ValidateHandlerResponse(tc, t)
 
-	if err := s.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
-	tc = handlerTestCase{
-		name:           "OK_Empty",
-		rec:            httptest.NewRecorder(),
-		req:            httptest.NewRequest("GET", "/subject/", nil),
-		expectedBody:   `{"subjects":[]}`,
-		expectedHeader: jsonHeader,
-	}
-	h.GetSubjects(tc.rec, tc.req)
-	ValidateHandlerResponse(tc, t)
+	tests := []struct {
+		*handlerTestCase
+		setup func()
+	}{
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "OK_reset",
+				rec:            httptest.NewRecorder(),
+				req:            httptest.NewRequest("GET", "/subject/", nil),
+				expectedBody:   GenerateRangeResponse(expectedSubjects, 2, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			setup: func() {
+				resetTable(s, t)
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "OK_Empty",
+				rec:            httptest.NewRecorder(),
+				req:            httptest.NewRequest("GET", "/subject/", nil),
+				expectedBody:   GenerateRangeResponse([]domain.Subject{}, 0, 0, t),
+				expectedHeader: jsonHeader,
+			},
+			setup: func() {
+				if err := s.DeleteAll(); err != nil {
+					t.Fatalf("encountered error while clearing table first, err: %s", err)
+				}
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Get whole table",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, 0, t),
+				expectedBody:   GenerateRangeResponse(bulkInsertedSubjects, 20, 20, t),
+				expectedHeader: jsonHeader,
+			},
+			setup: func() {
+				if err := s.DeleteAll(); err != nil {
+					t.Fatalf("encountered error while clearing table first, err: %s", err)
+				}
 
+				for i, subject := range bulkInsertSubjects {
+					_, err := s.Create(subject)
+					if err != nil {
+						t.Fatalf("encountered error while initializing table with subjects (%02d/20)", i)
+					}
+				}
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Page 1-10",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, 10, t),
+				expectedBody:   GenerateRangeResponse(bulkInsertedSubjects[0:10], 10, 20, t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Page 10-20",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(10, 10, t),
+				expectedBody:   GenerateRangeResponse(bulkInsertedSubjects[10:], 20, 20, t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Limit > total (whole table)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, 21, t),
+				expectedBody:   GenerateRangeResponse(bulkInsertedSubjects, 20, 20, t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Invalid Offset (-1)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(-1, 10, t),
+				expectedBody:   `{"status":"invalid request","error":"invalid value for 'offset', must be unsigned int but received: -1"}`,
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Invalid limit (-1)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, -1, t),
+				expectedBody:   `{"status":"invalid request","error":"invalid value for 'limit', must be unsigned int but received: -1"}`,
+				expectedHeader: jsonHeader,
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if !reflect.ValueOf(tc.setup).IsNil() {
+				tc.setup()
+			}
+			h.GetSubjects(tc.rec, tc.req)
+			ValidateHandlerResponse(*tc.handlerTestCase, t)
+		})
+	}
 }
 
-func GeneratePostRequest(T any, endpoint string, t *testing.T) *http.Request {
-	payload, err := json.Marshal(T)
+func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(data)
 	if err != nil {
 		t.Fatalf("issue encountered while generating payload: %s", err)
 	}

@@ -82,11 +82,14 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 	}
 
 	for i := 0; i < 20; i++ {
-		subjectClient.Create(domain.Subject{
+		_, err := subjectClient.Create(domain.Subject{
 			CreateBy:  createBy,
 			FirstName: fmt.Sprintf("%d", i),
 			LastName:  "",
 		})
+		if err != nil {
+			t.Fatalf("encountered error while initializing table with subjects (%02d/20)", i)
+		}
 	}
 
 	var wantTotal int64
