@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import React, { HTMLInputTypeAttribute, HTMLProps } from "react";
+import React, { ChangeEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
 
 export default function FormField({
   labelName,
@@ -11,7 +11,9 @@ export default function FormField({
   rows = 2,
   radioOptions = [],
   defaultOption,
-  flipped = false
+  flipped = false,
+  onChange,
+  onKeyDown
 }: {
   labelName: string;
   labelPrompt: string;
@@ -22,7 +24,9 @@ export default function FormField({
   rows?: number;
   radioOptions?: string[];
   defaultOption?: string;
-  flipped?: boolean
+  flipped?: boolean;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     return (
@@ -74,6 +78,8 @@ export default function FormField({
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultOption}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
         />
       )}
     </label>

@@ -1,4 +1,4 @@
-import React, { HTMLProps } from "react";
+import React, { ChangeEventHandler, FocusEventHandler, HTMLProps, KeyboardEventHandler } from "react";
 
 export default function Dropdown({
   labelName,
@@ -8,6 +8,9 @@ export default function Dropdown({
   inputStyles,
   datalistID = "placeholder",
   placeholder,
+  onBlur,
+  onKeyDown,
+  onSelect
 }: {
   labelName: string;
   labelPrompt: string;
@@ -16,6 +19,9 @@ export default function Dropdown({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   datalistID?: string;
   placeholder?: string;
+  onBlur?: FocusEventHandler<HTMLInputElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
+  onSelect?: ChangeEventHandler<HTMLInputElement>;
 }): React.JSX.Element {
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
@@ -28,6 +34,9 @@ export default function Dropdown({
         id={labelName}
         className={"flex-1 h-6 min-w-0 " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
+        onBlur={onBlur}
+        onSelect={onSelect}
+        onKeyDown={onKeyDown}
       />
     </div>
   );
