@@ -30,13 +30,22 @@ type JsonResponse = {
   subjects: HeaderData[]
 }
 
-function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
-  data: HeaderData,
+function Header({
+  datalist,
+  index,
+  handleFirst,
+  handlePrev,
+  handleNext,
+  handleLast
+}: {
+  datalist: HeaderData[],
+  index: number,
   handleFirst: MouseEventHandler<HTMLButtonElement>,
   handlePrev: MouseEventHandler<HTMLButtonElement>,
   handleNext: MouseEventHandler<HTMLButtonElement>,
   handleLast: MouseEventHandler<HTMLButtonElement>,
 }) {
+  const data = datalist[index]
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -112,16 +121,16 @@ function Header({ data, handleFirst, handlePrev, handleNext, handleLast }: {
             />
           </div>
           <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst}>
+            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={index === 0}>
               <ChevronDoubleLeftIcon className="h-6 w-6" />
             </button>
-            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev}>
+            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={index === 0}>
               <ChevronLeftIcon className="h-6 w-6" />
             </button>
-            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext}>
+            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={index === datalist.length - 1}>
               <ChevronRightIcon className="h-6 w-6" />
             </button>
-            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast}>
+            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={index === datalist.length - 1}>
               <ChevronDoubleRightIcon className="h-6 w-6" />
             </button>
           </div>
@@ -201,7 +210,8 @@ export default function Subjects() {
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
         key={currSubject.first_name + currSubject.last_name}
-        data={currSubject}
+        datalist={datalist}
+        index={currIndex}
         handleFirst={handleFirst}
         handlePrev={handlePrev}
         handleNext={handleNext}
