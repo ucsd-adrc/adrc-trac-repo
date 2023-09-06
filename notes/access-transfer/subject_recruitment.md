@@ -193,6 +193,7 @@ SELECT * FROM (
     FROM transfer_subject AS A
     LEFT JOIN enum_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN enum_facilitating_program AS C ON A.facilitatingProgram = C.enum
+    ORDER BY subject_rec_id
 ) AS tmp;
 ```
 
