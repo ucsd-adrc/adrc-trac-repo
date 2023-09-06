@@ -165,7 +165,7 @@ INSERT INTO tbl_subject
     recruitment_signed_auth_received,
     recruitment_perm_provide_enrollment_status_receive_date,
     recruitment_enrollment_status_send_date)
-SELECT * FROM (
+-- SELECT * FROM (
     SELECT
         -- subject_rec_id,
         COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
@@ -194,7 +194,7 @@ SELECT * FROM (
     LEFT JOIN enum_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN enum_facilitating_program AS C ON A.facilitatingProgram = C.enum
     ORDER BY subject_rec_id
-) AS tmp;
+-- ) AS tmp;
 ```
 
 > Query OK, 11371 rows affected (1 min 5.65 sec)  
