@@ -175,7 +175,7 @@ INSERT INTO tbl_subject
         A.subject_lname                             AS last_name,
         COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
         COALESCE(A.create_by, "")                   AS create_by,
-        A.Regtryid                                  AS regtry_id,
+        COALESCE(A.Regtryid, 0)                     AS regtry_id,
         -- A.subject_Initials  AS initials,
         A.ExcludeAll                                AS recruitment_exclude_all_protocols,
         A.recruitment_excluded_all_protocols_date   AS recruitment_exclude_all_date,
@@ -196,7 +196,8 @@ INSERT INTO tbl_subject
     LEFT JOIN enum_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN enum_facilitating_program AS C ON A.facilitatingProgram = C.enum
     ORDER BY subject_rec_id
--- ) AS tmp;
+-- ) AS tmp
+;
 ```
 
 > Query OK, 11371 rows affected (1 min 5.65 sec)  

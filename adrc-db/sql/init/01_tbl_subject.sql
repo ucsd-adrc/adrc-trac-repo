@@ -96,21 +96,21 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
 );
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
-DELIMITER $$
-DROP TRIGGER IF EXISTS  adrc.adrc_id_trigger;
-CREATE TRIGGER          adrc.adrc_id_trigger
-    BEFORE INSERT ON    adrc.tbl_subject
-    FOR EACH ROW BEGIN
-    SET NEW.regtry_id = (
-        SELECT IF(
-            NEW.regtry_id = 1,
-            IFNULL(MAX(regtry_id), 0) + 1,
-            0
-        )
-        FROM adrc.tbl_subject
-    );
-    END; $$
-DELIMITER ;
+-- DELIMITER $$
+-- DROP TRIGGER IF EXISTS  adrc.adrc_id_trigger;
+-- CREATE TRIGGER          adrc.adrc_id_trigger
+--     BEFORE INSERT ON    adrc.tbl_subject
+--     FOR EACH ROW BEGIN
+--     SET NEW.regtry_id = (
+--         SELECT IF(
+--             NEW.regtry_id != 0,
+--             IFNULL(MAX(regtry_id), 0) + 1,
+--             0
+--         )
+--         FROM adrc.tbl_subject
+--     );
+--     END; $$
+-- DELIMITE ;
 
 -- The following trigger was created as part of an attempt to keep the ADRC and
 -- Subject Record ID "Continuous" since the default behavior of AUTO_INCREMENT
