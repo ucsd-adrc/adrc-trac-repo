@@ -145,12 +145,13 @@ accept:
 
 ```sql
 INSERT INTO tbl_subject
-(create_date,
-    create_by,
-    regtry_id,
+(
     first_name,
     middle_name,
     last_name,
+    create_date,
+    create_by,
+    regtry_id,
     -- initials,
     recruitment_exclude_all_protocols,
     recruitment_exclude_all_date,
@@ -164,16 +165,17 @@ INSERT INTO tbl_subject
     recruitment_packet_mailed_date_2,
     recruitment_signed_auth_received,
     recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date)
+    recruitment_enrollment_status_send_date
+)
 -- SELECT * FROM (
     SELECT
         -- subject_rec_id,
-        COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
-        COALESCE(A.create_by, "")                   AS create_by,
-        A.Regtryid                                  AS regtry_id,
         A.subject_fname                             AS first_name,
         COALESCE(A.subject_mname, "")               AS middle_name,
         A.subject_lname                             AS last_name,
+        COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
+        COALESCE(A.create_by, "")                   AS create_by,
+        A.Regtryid                                  AS regtry_id,
         -- A.subject_Initials  AS initials,
         A.ExcludeAll                                AS recruitment_exclude_all_protocols,
         A.recruitment_excluded_all_protocols_date   AS recruitment_exclude_all_date,
