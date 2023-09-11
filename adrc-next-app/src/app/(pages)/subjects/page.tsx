@@ -28,6 +28,8 @@ type HeaderData = {
 
 type JsonResponse = {
   subjects: HeaderData[]
+  total: number
+  offset: number
 }
 
 function Header({
@@ -178,7 +180,7 @@ async function getSubjectData(): Promise<JsonResponse> {
 
 export default function Subjects() {
   const [subjectList, setSubjectList] = useState<HeaderData[]>([{
-    id: 1,
+    id: 0,
     first_name: "",
     middle_name: "",
     last_name: "",
@@ -188,7 +190,7 @@ export default function Subjects() {
 
   useEffect(() => {
     getSubjectData()
-      .then(data => setSubjectList(data.subjects))
+      .then(data => data.total ? setSubjectList(data.subjects) : {})
   }, [])
 
   const [currIndex, setIndex] = useState(0)
