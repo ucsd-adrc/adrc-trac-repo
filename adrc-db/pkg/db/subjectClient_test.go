@@ -88,7 +88,7 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 			LastName:  "",
 		})
 		if err != nil {
-			t.Fatalf("encountered error while initializing table with subjects (%02d/20)", i)
+			t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
 		}
 	}
 

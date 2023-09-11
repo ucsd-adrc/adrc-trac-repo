@@ -8,14 +8,27 @@ import (
 )
 
 type Subject struct {
-	ID         int64     `json:"id" validate:"isdefault"`
-	CreateDate time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy   string    `json:"create_by" validate:"required"`
-	RegtryId   int64     `json:"regtry_id" validate:"omitempty"`
-	FirstName  string    `json:"first_name" validate:"required"`
-	MiddleName string    `json:"middle_name"`
-	LastName   string    `json:"last_name" validate:"required"`
-	Initials   string    `json:"initials" validate:"isdefault"`
+	ID                     int64     `json:"id" validate:"isdefault"`
+	CreateDate             time.Time `json:"create_date" validate:"omitempty"`
+	CreateBy               string    `json:"create_by" validate:"required"`
+	RegtryId               int64     `json:"regtry_id" validate:"omitempty"`
+	FirstName              string    `json:"first_name" validate:"required"`
+	MiddleName             string    `json:"middle_name"`
+	LastName               string    `json:"last_name" validate:"required"`
+	Initials               string    `json:"initials" validate:"isdefault"`
+	ExcludeAll             bool      `json:"recruitment_exclude_all_protocols"`
+	ExcludeProtocolsDate   time.Time `json:"recruitment_exclude_all_date" validate:"omitempty"`
+	ExcludeProtocolsReason string    `json:"recruitment_exclude_all_reason"`
+	ReferralSourceID       int       `json:"recruitment_referral_source_id"`
+	ReferralIsNonProf      bool      `json:"recruitment_referral_is_nonprof"`
+	FacilitatingProgramID  int       `json:"recruitment_facilitating_program_id"`
+	ReferralComments       string    `json:"recruitment_referral_comments"`
+	RecruitmentComments    string    `json:"recruitment_comments"`
+	PacketMailedDate1      time.Time `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
+	PacketMailedDate2      time.Time `json:"recruitment_packet_mailed_date_2" validate:"omitempty"`
+	SignedAuthRcvdDate     time.Time `json:"recruitment_signed_auth_received" validate:"omitempty"`
+	PermissionStatusDate   time.Time `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
+	EnrollmentStatusDate   time.Time `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
 }
 
 type SubjectAccessor interface {

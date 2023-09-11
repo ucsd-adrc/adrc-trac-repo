@@ -16,7 +16,19 @@ SELECT
 	first_name,
 	middle_name,
 	last_name,
-	initials
+	initials,
+	(recruitment_exclude_all_protocols = b'1') as recruitment_exclude_all_protocols,
+	recruitment_exclude_all_date,
+	recruitment_exclude_all_reason,
+	recruitment_referral_source_id,
+	(recruitment_referral_is_nonprof = b'1') as recruitment_referral_is_nonprof,
+	recruitment_facilitating_program_id,
+	recruitment_referral_comments,
+	recruitment_comments,
+	recruitment_packet_mailed_date_1,
+	recruitment_packet_mailed_date_2,
+	recruitment_perm_provide_enrollment_status_receive_date,
+	recruitment_enrollment_status_send_date
 `
 
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY id", subjectSelect, tableName)
