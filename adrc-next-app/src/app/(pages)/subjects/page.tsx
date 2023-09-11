@@ -200,13 +200,15 @@ export default function Subjects() {
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
+  const getSubjectName = (subject: HeaderData) => ([subject.first_name, subject.middle_name, subject.last_name] as string[]).filter(a => a).join(' ')
+
   const handleFirst = () => setIndex(0)
   const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
   const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
   const handleLast = () => setIndex(subjectList.length - 1)
   const handleSearch = (event: FocusEvent | KeyboardEvent | ChangeEvent) => {
     if (event.type === 'blur' || event.type === 'select' || (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter')) {
-      const ind = subjectList.findIndex(subject => `${subject.first_name} ${subject.middle_name} ${subject.last_name}` === (event.target as HTMLInputElement).value)
+      const ind = subjectList.findIndex(subject => getSubjectName(subject) === (event.target as HTMLInputElement).value)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -239,7 +241,7 @@ export default function Subjects() {
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         subjectList.map(subject => {
-          const subjectName = `${subject.first_name} ${subject.middle_name} ${subject.last_name}`
+          const subjectName = getSubjectName(subject)
           return <option key={subjectName} value={subjectName} />
         })
       }
