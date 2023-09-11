@@ -175,7 +175,7 @@ INSERT INTO tbl_subject
         A.subject_lname                             AS last_name,
         COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
         COALESCE(A.create_by, "")                   AS create_by,
-        COALESCE(A.Regtryid, 0)                     AS regtry_id,
+        A.Regtryid                                  AS regtry_id,
         -- A.subject_Initials  AS initials,
         A.ExcludeAll                                AS recruitment_exclude_all_protocols,
         A.recruitment_excluded_all_protocols_date   AS recruitment_exclude_all_date,
