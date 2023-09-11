@@ -46,7 +46,7 @@ var initSubjects = []domain.Subject{
 	{
 		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
 		CreateBy:   createBy,
-		RegtryId:   1,
+		RegtryId:   2,
 		FirstName:  "John",
 		LastName:   "Doe",
 	},
