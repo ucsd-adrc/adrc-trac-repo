@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
     create_by   VARCHAR(50)     DEFAULT "",
-    regtry_id   INT             DEFAULT 0,
+    regtry_id   INT             DEFAULT 0   UNIQUE,
     first_name  VARCHAR(255)    NOT NULL,
     middle_name VARCHAR(50)     DEFAULT "",
     last_name   VARCHAR(255)    NOT NULL,
