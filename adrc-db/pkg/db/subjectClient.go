@@ -12,7 +12,7 @@ SELECT
 	id,
 	create_date,
 	create_by,
-	regtry_id,
+	COALESCE(regtry_id, 0) as regtry_id,
 	first_name,
 	middle_name,
 	last_name,
