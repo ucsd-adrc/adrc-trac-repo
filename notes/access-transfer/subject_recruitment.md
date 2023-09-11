@@ -143,6 +143,12 @@ Keeping these discrepencies in mind, built the following query to translate
 the data from the transfer_subject table into a form that tbl_subject would
 accept:
 
+SQL file is available as [subject_recruitment_transfer.sql][7]. Can be run using
+[run-query.ps1][3] for either `test` or `adrc` db. Also note the
+`adrc.transfer_subject` specifies the database, while the other table names
+are relative to the "current" database. This allows the query to be run to
+transfer data on the db of choice (test or adrc):
+
 ```sql
 INSERT INTO tbl_subject
 (
@@ -192,7 +198,7 @@ INSERT INTO tbl_subject
         A.record_signedauthrcvd                                 AS recruitment_signed_auth_received,
         A.date_permission_provide_enrollment_status_received    AS recruitment_perm_provide_enrollment_status_receive_date,
         A.date_enrollment_status_sent                           AS recruitment_enrollment_status_send_date
-    FROM transfer_subject AS A
+    FROM adrc.transfer_subject AS A
     LEFT JOIN enum_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN enum_facilitating_program AS C ON A.facilitatingProgram = C.enum
     ORDER BY subject_rec_id
@@ -209,3 +215,4 @@ INSERT INTO tbl_subject
 [4]: ../../adrc-db/sql/scripts/connect-sql.ps1
 [5]: ../../adrc-db/.env
 [6]: ./table-notes.md#initial-transfer-via-odbc
+[7]: ../../adrc-db/sql/queries/subject_recruitment_transfer.sql
