@@ -13,6 +13,7 @@ INSERT INTO tbl_subject
     recruitment_referral_source_id,
     recruitment_referral_is_nonprof,
     recruitment_facilitating_program_id,
+    recruitment_initial_contact_date,
     recruitment_referral_comments,
     recruitment_comments,
     recruitment_packet_mailed_date_1,
@@ -39,6 +40,7 @@ INSERT INTO tbl_subject
             IF(A.recruitment_referral_nonprof = 'No', 0, Null)
         )                                           AS recruitment_referral_is_nonprof,
         C.id                                        AS recruitment_facilitating_program_id ,
+        A.date_initial_contact                      AS recruitment_initial_contact_date,
         A.recruitment_referral_comment              AS recruitment_referral_comments,
         A.recruitment_comments                      AS recruitment_comments,
         A.record_packetmailed_1                                 AS recruitment_packet_mailed_date_1,
