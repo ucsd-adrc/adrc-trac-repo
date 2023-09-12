@@ -78,7 +78,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               inputType="date"
               labelName="excludeDate"
               labelPrompt="Date Excluded"
-              defaultOption={subjectData.recruitment_exclude_all_date ? subjectData.recruitment_exclude_all_date : ""}
+              defaultOption={subjectData.recruitment_exclude_all_date ?? ""}
             />
           </div>
           <FormField
@@ -117,6 +117,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               labelName="initDate"
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] xl:w-[8rem]"
+              defaultOption={subjectData.recruitment_initial_contact_date ?? ""}
             />
             <Dropdown
               labelName="initName"
@@ -130,15 +131,17 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
           <div id="commentsInfo" className="flex-1 space-y-3">
             <FormField
               inputType="textarea"
-              labelName="sourceComments"
+              labelName="referralComments"
               labelPrompt="Comments about Referral Source or Research Inquiry"
               className="grid gap-1"
+              defaultOption={subjectData.recruitment_referral_comments}
             />
             <FormField
               inputType="textarea"
               labelName="sourceComments"
               labelPrompt="Comments regarding Contact Availability"
               className="grid gap-1"
+              defaultOption={subjectData.recruitment_comments}
             />
           </div>
           <div id="previewInfo" className="grid">
@@ -162,18 +165,21 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               labelName="subDate1"
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
+              defaultOption={subjectData.recruitment_packet_mailed_date_1 ?? ""}
             />
             <FormField
               inputType="date"
               labelName="subDate2"
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
+              defaultOption={subjectData.recruitment_packet_mailed_date_2 ?? ""}
             />
             <FormField
               inputType="date"
               labelName="recDate"
               labelPrompt="Received"
               className="flex-1 grid items-end"
+              defaultOption={subjectData.recruitment_signed_auth_received ?? ""}
             />
             {faxSheetBtn}
           </div>
@@ -184,6 +190,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
+              defaultOption={subjectData.recruitment_perm_provide_enrollment_status_receive_date ?? ""}
             />
             <FormField
               inputType="date"
@@ -191,6 +198,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
+              defaultOption={subjectData.recruitment_enrollment_status_send_date ?? ""}
             />
           </div>
         </div>
