@@ -226,6 +226,90 @@ AccessDB `tbl_recruitment_med_record_request` table transfered over as
 
 AccessDB `tbl_staff` table transferred over as `transfer_staff`.
 
+The `staff_tel_primary` were all 10 digits but they were in different formats.
+
+- "(###) ###-####" as a 14 character string
+- "(###) ###-####." as a 15 character string
+
+The rest of the data were either NULL or a 10 character string consisting of just the phone digits.
+
+I converted all of the telephone numbers into the 10 character string format "##########" using the REGEXP_REPLACE to remove any non digit ([^0-9]) values.
+
+```sql
+> SELECT LENGTH(tel_primary), COUNT(*) FROM (SELECT REGEXP_REPLACE(staff_tel_primary, '^/d', '') as tel_primary FROM transfer_staff) as A GROUP BY LENGTH(tel_primary);
+
++---------------------+----------+
+| LENGTH(tel_primary) | COUNT(*) |
++---------------------+----------+
+|                NULL |      570 |
+|                  10 |      793 |
+|                  14 |      291 |
+|                  15 |        1 |
++---------------------+----------+
+
+> SELECT LENGTH(tel_primary), COUNT(*) FROM (SELECT REGEXP_REPLACE(staff_tel_primary, '[^0-9]', '') as tel_primary
+FROM transfer_staff) as A GROUP BY LENGTH(tel_primary);
++---------------------+----------+
+| LENGTH(tel_primary) | COUNT(*) |
++---------------------+----------+
+|                NULL |      570 |
+|                  10 |     1085 |
++---------------------+----------+
+```
+
+Likewise, the `staff_tel_fax_primary` were mostly 10 digits in different formats as well (except for one invalid 9 digit number). However, this time it was more spread out, so I took a look at the 6 longest
+
+```sql
+> select LENGTH(staff_tel_fax_primary), count(*) from transfer_staff GROUP BY LENGTH(staff_tel_fax_primary);
++-------------------------------+----------+
+| LENGTH(staff_tel_fax_primary) | count(*) |
++-------------------------------+----------+
+|                          NULL |     1075 |
+|                            10 |      530 |
+|                            14 |       45 |
+|                            13 |        1 |
+|                            18 |        1 |
+|                            12 |        1 |
+|                            15 |        1 |
+|                             9 |        1 |
++-------------------------------+----------+
+
+>  SELECT staff_tel_fax_primary FROM transfer_staff WHERE LENGTH(staff_tel_fax_primary) IN (13, 18, 12, 15, 9);
++-----------------------+
+| staff_tel_fax_primary |
++-----------------------+
+| (951) 6962939         |
+| (530) 823-8726��      |
+| 480-614-6333          |
+| (619) 691-5354        |
+| 858554612             |
++-----------------------+
+
+> SELECT LENGTH(staff_tel_fax_primary), COUNT(*) FROM (SELECT REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '') AS staff_tel_fax_primary FROM transfer_staff) as A GROUP BY LENGTH(staff_tel_fax_primary);
++-------------------------------+----------+
+| LENGTH(staff_tel_fax_primary) | COUNT(*) |
++-------------------------------+----------+
+|                          NULL |     1075 |
+|                            10 |      579 |
+|                             9 |        1 |
++-------------------------------+----------+
+
+> SELECT staff_tel_fax_primary FROM (SELECT REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '') AS staff_tel_fax_primary FROM transfer_staff) as A WHERE staff_tel_fax_primary IS NOT NULL ORDER BY LENGTH(staff_tel_fax_primary) ASC LIMIT
+ 6;
++-----------------------+
+| staff_tel_fax_primary |
++-----------------------+
+| 858554612             |
+| 8582461287            |
+| 8583128460            |
+| 6195433648            |
+| 6195437128            |
+| 8586576133            |
++-----------------------+
+```
+
+However, as you can see above, there was an invalid 9 digit number that wasn't transformed properly by this conversion.
+
 [1]: ./frm-transfer.md#transfer-procedure
 [2]: ../../adrc-db/sql/init/01_tbl_subject.sql
 [3]: ../../adrc-db/sql/scripts/run-query.ps1
@@ -233,3 +317,5 @@ AccessDB `tbl_staff` table transferred over as `transfer_staff`.
 [5]: ../../adrc-db/.env
 [6]: ./table-notes.md#initial-transfer-via-odbc
 [7]: ../../adrc-db/sql/queries/subject_recruitment_transfer.sql
+[8]: ../../adrc-db/sql/queries/recruitment_med_record_transfer.sql
+[9]: ../../adrc-db/sql/queries/
