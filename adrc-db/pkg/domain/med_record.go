@@ -1,5 +1,7 @@
 package domain
 
+import "github.com/go-chi/render"
+
 type MedRecord struct {
 	ID              int64    `json:"id" validate:"isdefault"`
 	StaffID         int64    `json:"staff_id" validate:"required"`
@@ -13,4 +15,24 @@ type MedRecordAccessor interface {
 	Create(MedRecord) (int64, error)
 	ReadBySubjectID(subjId int64) ([]MedRecord, error)
 	Delete(id int64) error
+}
+
+func GetRecordRenderer(records []MedRecord) render.Renderer {
+	return &getRenderer[MedRecord]{
+		Data:           records,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PostRecordRenderer(id int64) render.Renderer {
+	return &postRenderer{
+		ID:             id,
+		HTTPStatusCode: 201,
+	}
+}
+
+func DeleteRecordRenderer() render.Renderer {
+	return &deleteRenderer{
+		HTTPStatusCode: 204,
+	}
 }
