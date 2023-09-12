@@ -69,12 +69,12 @@ export function Recruitments<T>({ subjectData }: { subjectData?: T }) {
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
+              radioOptions={[""]}
             />
             <FormField
               inputType="date"
               labelName="excludeDate"
               labelPrompt="Date Excluded"
-              labelStyles="w-[16rem]"
             />
           </div>
           <FormField
