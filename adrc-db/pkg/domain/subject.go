@@ -22,7 +22,7 @@ type Subject struct {
 	ReferralSourceID       int       `json:"recruitment_referral_source_id"`
 	ReferralIsNonProf      bool      `json:"recruitment_referral_is_nonprof"`
 	FacilitatingProgramID  int       `json:"recruitment_facilitating_program_id"`
-	InitialContactDate     NullDate  `json:"recruitment_initial_contact_date"`
+	InitialContactDate     NullDate  `json:"recruitment_initial_contact_date" validate:"omitempty"`
 	ReferralComments       string    `json:"recruitment_referral_comments"`
 	RecruitmentComments    string    `json:"recruitment_comments"`
 	PacketMailedDate1      NullDate  `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
