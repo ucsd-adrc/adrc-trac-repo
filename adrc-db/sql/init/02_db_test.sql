@@ -13,10 +13,14 @@ DROP TABLE      IF EXISTS test.enum_facilitating_program;
 CREATE TABLE    test.enum_facilitating_program   LIKE adrc.enum_facilitating_program;
 INSERT INTO     test.enum_facilitating_program   SELECT * FROM adrc.enum_facilitating_program;
 
-CREATE TABLE IF NOT EXISTS test.tbl_subject                 LIKE adrc.tbl_subject;
-CREATE TABLE IF NOT EXISTS test.tbl_staff                   LIKE adrc.tbl_staff;
+DROP TABLE      IF EXISTS test.tbl_subject;
+CREATE TABLE    test.tbl_subject                   LIKE adrc.tbl_subject;
 
-CREATE TABLE IF NOT EXISTS test.tbl_recruitment_med_record  LIKE adrc.tbl_recruitment_med_record;
+DROP TABLE      IF EXISTS test.tbl_staff;
+CREATE TABLE    test.tbl_staff                     LIKE adrc.tbl_staff;
+
+DROP TABLE      IF EXISTS test.tbl_recruitment_med_record;
+CREATE TABLE    test.tbl_recruitment_med_record    LIKE adrc.tbl_recruitment_med_record;
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
 -- DELIMITER $$
