@@ -168,12 +168,15 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 -- "auxiliary" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
     id              INT         PRIMARY KEY AUTO_INCREMENT,
-    staff_id        INT,
+    create_date     DATETIME    DEFAULT     CURRENT_TIMESTAMP
+                                ON UPDATE   CURRENT_TIMESTAMP,
+    create_by       VARCHAR(50) DEFAULT "",
     subject_id      INT,
-    request_sent    BIT(1)      DEFAULT 0,
+    staff_id        INT,
     request_date    DATETIME,
     response_date   DATETIME,
     request_note    TEXT,
+    request_sent    BIT(1)      DEFAULT 0,
     FOREIGN KEY (staff_id)      REFERENCES  tbl_staff(id)
                                 ON DELETE   CASCADE
                                 ON UPDATE   CASCADE,
