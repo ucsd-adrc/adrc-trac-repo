@@ -79,6 +79,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_referral_source_id          INT,
     recruitment_referral_is_nonprof         BIT(1)      DEFAULT 0,
     recruitment_facilitating_program_id     INT,
+    recruitment_initial_contact_date        DATETIME,
     recruitment_referral_comments           TEXT,
     recruitment_comments                    TEXT,
     -- recruitment.med_rec info
