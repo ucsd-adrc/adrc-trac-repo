@@ -6,8 +6,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const tableName = `tbl_subject`
-const subjectSelect = `
+const subjectTablename = `tbl_subject`
+const subjectSelectClause = `
 SELECT
 	id,
 	create_date,
@@ -32,13 +32,13 @@ SELECT
 	recruitment_enrollment_status_send_date
 `
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY id", subjectSelect, tableName)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\nORDER BY id", subjectSelect, tableName)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\nORDER BY id\nLIMIT ?", subjectSelect, tableName)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY id", subjectSelectClause, subjectTablename)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\nORDER BY id", subjectSelectClause, subjectTablename)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\nORDER BY id\nLIMIT ?", subjectSelectClause, subjectTablename)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s
-`, tableName)
+`, subjectTablename)
 
 type subjectClient struct {
 	DBClient domain.DBAccessor
@@ -54,7 +54,7 @@ func NewSubjectClient(msc domain.DBAccessor) domain.SubjectAccessor {
 // Return ID of Subject inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s subjectClient) Create(subject domain.Subject) (int64, error) {
-	query := CreateInsertQuery(tableName, subject)
+	query := CreateInsertQuery(subjectTablename, subject)
 	tx := s.DBClient.DB().MustBegin()
 
 	res, err := tx.NamedExec(query, subject)
@@ -62,7 +62,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			return -1, fmt.Errorf("INSERT critical error on subject! Unable to rolback, error: %s", rollbackErr)
 		}
-		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
+		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
@@ -71,7 +71,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 
 	id, err := res.LastInsertId()
 	if err != nil {
-		return -1, fmt.Errorf("error on %s detected. Failed to retrieve LastInsertID: %s", tableName, err)
+		return -1, fmt.Errorf("error on %s detected. Failed to retrieve LastInsertID: %s", subjectTablename, err)
 	}
 
 	return id, nil
@@ -81,14 +81,14 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 // DeleteByID entry from subject table by ID.
 // Return error if deletion is unsuccessful.
 func (s subjectClient) DeleteByID(id int64) error {
-	return s.DBClient.DeleteByID(id, tableName)
+	return s.DBClient.DeleteByID(id, subjectTablename)
 }
 
 // DeleteAll implements domain.SubjectAccessor.
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s subjectClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(tableName)
+	return s.DBClient.DeleteAll(subjectTablename)
 }
 
 // ReadAll implements domain.SubjectAccessor.
