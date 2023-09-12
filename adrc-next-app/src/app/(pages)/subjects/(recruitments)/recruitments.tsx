@@ -5,6 +5,7 @@ import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
+import { SubjectData } from "../page";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -24,7 +25,8 @@ async function getData(): Promise<any[]> {
   }))
 }
 
-export function Recruitments<T>({ subjectData }: { subjectData?: T }) {
+export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
+  subjectData = subjectData!
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {
@@ -70,11 +72,13 @@ export function Recruitments<T>({ subjectData }: { subjectData?: T }) {
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
               radioOptions={[""]}
+              defaultOption={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
             />
             <FormField
               inputType="date"
               labelName="excludeDate"
               labelPrompt="Date Excluded"
+              defaultOption={subjectData.recruitment_exclude_all_date ? subjectData.recruitment_exclude_all_date : ""}
             />
           </div>
           <FormField
@@ -82,6 +86,7 @@ export function Recruitments<T>({ subjectData }: { subjectData?: T }) {
             labelName="excludeComments"
             labelPrompt="Comments regarding Exclusion from ALL Studies"
             className="flex-1 grid gap-1"
+            defaultOption={subjectData.recruitment_exclude_all_reason}
           />
         </div>
         <hr />

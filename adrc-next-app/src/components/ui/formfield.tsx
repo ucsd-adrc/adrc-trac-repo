@@ -23,7 +23,7 @@ export default function FormField({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
   radioOptions?: string[];
-  defaultOption?: string;
+  defaultOption?: string | number | readonly string[];
   flipped?: boolean;
   onChange?: ChangeEventHandler<HTMLInputElement>;
   onKeyDown?: KeyboardEventHandler<HTMLInputElement>;

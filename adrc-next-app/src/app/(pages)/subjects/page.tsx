@@ -289,7 +289,7 @@ export default function Subjects() {
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned />,
-    Recruitment: (subjectData?: SubjectData) => <Recruitments<SubjectData> subjectData={subjectData} />,
+    Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
