@@ -237,7 +237,7 @@ export default function Subjects() {
   const handleLast = () => setIndex(subjectList.length - 1)
   const handleSearch = (event: FocusEvent | KeyboardEvent | ChangeEvent) => {
     if (event.type === 'blur' || event.type === 'select' || (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter')) {
-      const ind = subjectList.findIndex(subject => getSubjectName(subject).toLowerCase() === (event.target as HTMLInputElement).value.toLowerCase())
+      const ind = subjectList.findIndex(subject => getSubjectName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
       if (ind != -1) {
         setIndex(ind)
       }
