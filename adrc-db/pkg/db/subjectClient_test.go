@@ -27,15 +27,15 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 		id   int64
 	}{
 		{
-			name: "GET /subject/1",
+			name: "GET id 1",
 			id:   1,
 		},
 		{
-			name: "GET /subject/2",
+			name: "GET id 2",
 			id:   2,
 		},
 		{
-			name: "GET /subject/0",
+			name: "GET id 0",
 			id:   0,
 		},
 	}
