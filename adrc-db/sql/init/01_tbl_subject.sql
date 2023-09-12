@@ -164,6 +164,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 
 -- "auxiliary" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
+    id              INT         PRIMARY KEY AUTO_INCREMENT,
     staff_id        INT,
     subject_id      INT,
     request_sent    BIT(1)      DEFAULT 0,
