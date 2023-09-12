@@ -17,17 +17,30 @@ import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { ChangeEvent, ChangeEventHandler, FocusEventHandler, KeyboardEventHandler, MouseEventHandler, useEffect, useMemo, useState } from "react";
 
-type HeaderData = {
+export type SubjectData = {
   first_name: string;
   middle_name: string;
   last_name: string;
   initials: string;
   id: number;
   regtry_id: number;
+  recruitment_exclude_all_protocols: boolean,
+  recruitment_exclude_all_date: string | null,
+  recruitment_exclude_all_reason: string,
+  recruitment_referral_source_id: number,
+  recruitment_referral_is_nonprof: boolean,
+  recruitment_facilitating_program_id: number,
+  recruitment_referral_comments: string,
+  recruitment_comments: string,
+  recruitment_packet_mailed_date_1: string | null,
+  recruitment_packet_mailed_date_2: string | null,
+  recruitment_signed_auth_received: string | null,
+  recruitment_perm_provide_enrollment_status_receive_date: string | null,
+  recruitment_enrollment_status_send_date: string | null,
 };
 
 type JsonResponse = {
-  subjects: HeaderData[]
+  subjects: SubjectData[]
   total: number
   offset: number
 }
@@ -44,7 +57,7 @@ function Header({
   handleNext,
   handleLast
 }: {
-  datalist: HeaderData[];
+  datalist: SubjectData[];
   subjectSearchList: JSX.Element;
   index: number;
   handleSearch: FocusEventHandler<HTMLInputElement> | KeyboardEventHandler<HTMLInputElement> | ChangeEventHandler<HTMLInputElement>;
@@ -179,13 +192,26 @@ async function getSubjectData(): Promise<JsonResponse> {
 }
 
 export default function Subjects() {
-  const [subjectList, setSubjectList] = useState<HeaderData[]>([{
+  const [subjectList, setSubjectList] = useState<SubjectData[]>([{
     id: 0,
     first_name: "",
     middle_name: "",
     last_name: "",
     initials: "",
     regtry_id: 0,
+    recruitment_exclude_all_protocols: false,
+    recruitment_exclude_all_date: null,
+    recruitment_exclude_all_reason: "",
+    recruitment_referral_source_id: 0,
+    recruitment_referral_is_nonprof: false,
+    recruitment_facilitating_program_id: 0,
+    recruitment_referral_comments: "",
+    recruitment_comments: "",
+    recruitment_packet_mailed_date_1: null,
+    recruitment_packet_mailed_date_2: null,
+    recruitment_signed_auth_received: null,
+    recruitment_perm_provide_enrollment_status_receive_date: null,
+    recruitment_enrollment_status_send_date: null,
   }])
 
   useEffect(() => {
@@ -194,13 +220,13 @@ export default function Subjects() {
   }, [])
 
   const [currIndex, setIndex] = useState(0)
-  const [currSubject, setSubject] = useState<HeaderData>(subjectList[0])
+  const [currSubject, setSubject] = useState<SubjectData>(subjectList[0])
 
   useEffect(() => {
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
-  const getSubjectName = (subject: HeaderData) => ([subject.first_name, subject.middle_name, subject.last_name] as string[]).filter(a => a).join(' ')
+  const getSubjectName = (subject: SubjectData) => ([subject.first_name, subject.middle_name, subject.last_name] as string[]).filter(a => a).join(' ')
 
   const handleFirst = () => setIndex(0)
   const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
@@ -263,7 +289,7 @@ export default function Subjects() {
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned />,
-    Recruitment: (subjectData?: HeaderData) => <Recruitments<HeaderData> subjectData={subjectData} />,
+    Recruitment: (subjectData?: SubjectData) => <Recruitments<SubjectData> subjectData={subjectData} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
@@ -283,7 +309,7 @@ export default function Subjects() {
         handleLast={handleLast}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS, HeaderData>
+      <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
