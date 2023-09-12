@@ -14,6 +14,9 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
 
+// "ORDER BY" clause ensures consistent ordering of retured data
+const orderClause = `ORDER BY ID`
+
 // Return an INSERT query into tableName with bindVars for each field in data.
 // useful for NamedQueries.
 func CreateInsertQuery(tableName string, data any) string {

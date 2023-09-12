@@ -32,9 +32,9 @@ SELECT
 	recruitment_enrollment_status_send_date
 `
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY id", subjectSelectClause, subjectTablename)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\nORDER BY id", subjectSelectClause, subjectTablename)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\nORDER BY id\nLIMIT ?", subjectSelectClause, subjectTablename)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, orderClause)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectSelectClause, subjectTablename, orderClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectSelectClause, subjectTablename, orderClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s
