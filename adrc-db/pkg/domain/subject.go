@@ -17,18 +17,18 @@ type Subject struct {
 	LastName               string    `json:"last_name" validate:"required"`
 	Initials               string    `json:"initials" validate:"isdefault"`
 	ExcludeAll             bool      `json:"recruitment_exclude_all_protocols"`
-	ExcludeProtocolsDate   NullTime  `json:"recruitment_exclude_all_date" validate:"omitempty"`
+	ExcludeProtocolsDate   NullDate  `json:"recruitment_exclude_all_date" validate:"omitempty"`
 	ExcludeProtocolsReason string    `json:"recruitment_exclude_all_reason"`
 	ReferralSourceID       int       `json:"recruitment_referral_source_id"`
 	ReferralIsNonProf      bool      `json:"recruitment_referral_is_nonprof"`
 	FacilitatingProgramID  int       `json:"recruitment_facilitating_program_id"`
 	ReferralComments       string    `json:"recruitment_referral_comments"`
 	RecruitmentComments    string    `json:"recruitment_comments"`
-	PacketMailedDate1      NullTime  `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
-	PacketMailedDate2      NullTime  `json:"recruitment_packet_mailed_date_2" validate:"omitempty"`
-	SignedAuthRcvdDate     NullTime  `json:"recruitment_signed_auth_received" validate:"omitempty"`
-	PermissionStatusDate   NullTime  `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
-	EnrollmentStatusDate   NullTime  `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
+	PacketMailedDate1      NullDate  `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
+	PacketMailedDate2      NullDate  `json:"recruitment_packet_mailed_date_2" validate:"omitempty"`
+	SignedAuthRcvdDate     NullDate  `json:"recruitment_signed_auth_received" validate:"omitempty"`
+	PermissionStatusDate   NullDate  `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
+	EnrollmentStatusDate   NullDate  `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
 }
 
 type SubjectAccessor interface {
