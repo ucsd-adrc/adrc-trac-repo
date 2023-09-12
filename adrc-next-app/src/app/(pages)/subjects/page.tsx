@@ -115,7 +115,8 @@ function Header({
           </div>
         </div>
         <div id="subjectSearch">
-          <Dropdown
+          <FormField
+            inputType="text"
             labelName="search"
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
@@ -123,7 +124,7 @@ function Header({
             datalistID={subjectSearchList.props.id}
             onBlur={handleSearch as FocusEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
-            onSelect={handleSearch as ChangeEventHandler}
+            onChange={handleSearch as ChangeEventHandler}
           />
           {subjectSearchList}
         </div>

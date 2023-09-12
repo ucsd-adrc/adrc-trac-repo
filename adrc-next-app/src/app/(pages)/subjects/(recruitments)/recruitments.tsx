@@ -6,6 +6,7 @@ import { PhysicianData, columns } from "./columns";
 import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
 import { SubjectData } from "../page";
+import { YES_NO_COMBO } from "@/app/constants";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -103,6 +104,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
+              datalist={YES_NO_COMBO}
             />
             <Dropdown
               labelName="initResearch"

@@ -22,6 +22,11 @@ export const MAIN_PAGES = {
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 
+export const YES_NO_COMBO = [
+  "Yes",
+  "No"
+]
+
 export const RADIO_OPTIONS_DIAGNOSIS = [
   "Normal Control",
   "MCI",
