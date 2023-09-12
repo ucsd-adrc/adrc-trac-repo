@@ -10,7 +10,6 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import Dropdown from "@/components/ui/dropdown";
 import { PlaceholderComponent, endpoints } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
