@@ -3,7 +3,10 @@ package domain
 import (
 	"database/sql"
 	"encoding/json"
+	"net/http"
 	"time"
+
+	"github.com/go-chi/render"
 )
 
 type NullDate struct {
@@ -15,4 +18,53 @@ func (nt *NullDate) MarshalJSON() ([]byte, error) {
 		return json.Marshal(nt.Time.Format(time.DateOnly))
 	}
 	return json.Marshal(nil)
+}
+
+// HTTP response w/ retrieved data in JSON body for GET requests.
+type getRenderer[T any] struct {
+	Data           []T `json:"data"`
+	HTTPStatusCode int `json:"-"`
+}
+
+// HTTP response w/ retrieved data, total for GET requests.
+type getRangeRenderer[T any] struct {
+	Data           []T   `json:"data"`
+	Offset         int64 `json:"offset"`
+	Total          int64 `json:"total"`
+	HTTPStatusCode int   `json:"-"`
+}
+
+// HTTP response w/ generated ID in JSON body for POST requests.
+type postRenderer struct {
+	ID             int64 `json:"id"`
+	HTTPStatusCode int   `json:"-"`
+}
+
+// HTTP response w/o JSON body for DELETE requests.
+type deleteRenderer struct {
+	HTTPStatusCode int `json:"-"`
+}
+
+// Render implements render.Renderer.
+func (resp getRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp getRangeRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
 }
