@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, endpoints } from "@/app/constants";
+import { PlaceholderComponent, endpoints, qualtrics_url } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
@@ -170,7 +170,7 @@ function Header({
           <button className="btn btn-padding w-full">
             <Link
               target="_blank"
-              href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+              href={qualtrics_url}
             >
               Add Subject
             </Link>

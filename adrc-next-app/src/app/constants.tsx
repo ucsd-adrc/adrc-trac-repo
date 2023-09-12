@@ -3,6 +3,8 @@ export const endpoints = {
   subjects: `${base_url}/subject`,
 }
 
+export const qualtrics_url = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+
 export function PlaceholderComponent({ }: {}): React.JSX.Element {
   return (
     <section className="justify-center bg-slate-300 m-5">
