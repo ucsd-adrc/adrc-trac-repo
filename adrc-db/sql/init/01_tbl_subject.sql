@@ -155,7 +155,10 @@ DELIMITER $$
 **/
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
-    id              INT         PRIMARY KEY AUTO_INCREMENT,
+    id              INT             PRIMARY KEY AUTO_INCREMENT,
+    first_name      VARCHAR(255)    NOT NULL,
+    middle_name     VARCHAR(50)     DEFAULT "",
+    last_name       VARCHAR(255)    NOT NULL,
     organization    VARCHAR(60),
     department      VARCHAR(100),
     tel_primary     VARCHAR(10),
