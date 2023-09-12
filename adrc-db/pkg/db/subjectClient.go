@@ -23,6 +23,7 @@ SELECT
 	COALESCE(recruitment_referral_source_id, 0)             AS recruitment_referral_source_id,
 	COALESCE((recruitment_referral_is_nonprof = b'1'), 0)   AS recruitment_referral_is_nonprof,
 	COALESCE(recruitment_facilitating_program_id, 0)        AS recruitment_facilitating_program_id,
+    recruitment_initial_contact_date,
 	COALESCE(recruitment_referral_comments, "")             AS recruitment_referral_comments,
 	COALESCE(recruitment_comments, "")                      AS recruitment_comments,
 	recruitment_packet_mailed_date_1,
