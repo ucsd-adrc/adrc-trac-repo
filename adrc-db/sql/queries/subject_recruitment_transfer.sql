@@ -1,5 +1,6 @@
 INSERT INTO tbl_subject
 (
+    id,
     first_name,
     middle_name,
     last_name,
@@ -24,7 +25,7 @@ INSERT INTO tbl_subject
 )
 -- SELECT * FROM (
     SELECT
-        -- subject_rec_id,
+        subject_rec_id,
         A.subject_fname                             AS first_name,
         COALESCE(A.subject_mname, "")               AS middle_name,
         A.subject_lname                             AS last_name,

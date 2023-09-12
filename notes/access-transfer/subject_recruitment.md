@@ -20,6 +20,8 @@ database on a local "adrc-sql" docker container hosting a MySQL server.
 > - user has powershell ("everybody has uno, it came with your x-box" -- sorry Mac users)
 > - default values for [.env][5] file assumed
 
+## tbl_subject
+
 AcessDB query builder used with the `tbl_subject` and `tbl_recruitment` table
 to construct the following Query:
 
@@ -155,6 +157,7 @@ transfer data on the db of choice (test or adrc):
 ```sql
 INSERT INTO tbl_subject
 (
+    id,
     first_name,
     middle_name,
     last_name,
@@ -179,7 +182,7 @@ INSERT INTO tbl_subject
 )
 -- SELECT * FROM (
     SELECT
-        -- subject_rec_id,
+        subject_rec_id,
         A.subject_fname                             AS first_name,
         COALESCE(A.subject_mname, "")               AS middle_name,
         A.subject_lname                             AS last_name,
@@ -213,6 +216,15 @@ INSERT INTO tbl_subject
 
 > Query OK, 11371 rows affected (1 min 5.65 sec)  
 > Records: 11371 Duplicates: 0 Warnings: 0
+
+## tbl_recruitment_med_record
+
+AccessDB `tbl_recruitment_med_record_request` table transfered over as
+`transfer_med_record`.
+
+## tbl_staff
+
+AccessDB `tbl_staff` table transferred over as `transfer_staff`.
 
 [1]: ./frm-transfer.md#transfer-procedure
 [2]: ../../adrc-db/sql/init/01_tbl_subject.sql
