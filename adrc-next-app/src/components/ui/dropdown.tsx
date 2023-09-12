@@ -1,4 +1,4 @@
-import { PLACEHOLDER_LIST } from "@/app/constants";
+import { ENUM_PLACEHOLDER } from "@/app/constants";
 import React, { HTMLProps } from "react";
 
 export default function Dropdown({
@@ -7,7 +7,7 @@ export default function Dropdown({
   className,
   labelStyles,
   inputStyles,
-  datalist = PLACEHOLDER_LIST,
+  datalist = ENUM_PLACEHOLDER,
   placeholder,
   defaultValue,
 }: {
@@ -16,7 +16,7 @@ export default function Dropdown({
   className?: HTMLProps<HTMLElement>["className"];
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
-  datalist?: string[];
+  datalist?: { [key: number]: string };
   placeholder?: string;
   defaultValue?: string | number | readonly string[];
 }): React.JSX.Element {
@@ -32,7 +32,7 @@ export default function Dropdown({
         placeholder={placeholder}
         defaultValue={defaultValue}
       >
-        {([""].concat(datalist)).map(option => <option value={option}>{option}</option>)}
+        {Object.entries(datalist).map(([key, val], _) => <option value={key}>{val}</option>)}
       </select>
     </div>
   );

@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { PLACEHOLDER_LIST } from "./constants";
+import { ENUM_PLACEHOLDER } from "./constants";
 import Titlebar from "@/components/ui/titlebar";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -25,11 +25,6 @@ export default function RootLayout({
         <div className="2xl:container !px-0 bg-pearl min-h-screen">
           {children}
         </div>
-        <datalist id={"placeholder"}>
-          {PLACEHOLDER_LIST.map((option) => (
-            <option key={option} value={option} />
-          ))}
-        </datalist>
       </body>
     </html>
   );
