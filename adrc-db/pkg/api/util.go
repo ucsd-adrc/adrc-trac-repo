@@ -46,8 +46,11 @@ func InitializeValidator() *validator.Validate {
 // Return http Handler (chi Mux) upon successful initialization
 // Exit if unable to read configs or uncaught http errors occur
 func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) *chi.Mux {
-	subjectAccessor := db.NewSubjectClient(msClient)
-	subjectHandler := NewSubjectHandler(subjectAccessor, validate)
+	subjectClient := db.NewSubjectClient(msClient)
+	subjectHandler := NewSubjectHandler(subjectClient, validate)
+
+	medrecordClient := db.NewMedRecordClient(msClient)
+	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
 	r := chi.NewRouter()
 
@@ -71,6 +74,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/", subjectHandler.DeleteAllSubjects)
 
 		r.Delete("/{id}", subjectHandler.DeleteSubject)
+	})
+
+	// Route for endpoint: /med_record
+	r.Route(MedRecordRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", medrecordHandler.GetRecords)
 	})
 
 	return r
