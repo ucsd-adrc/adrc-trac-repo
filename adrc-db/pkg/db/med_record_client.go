@@ -36,6 +36,9 @@ func (client medrecordClient) Delete(id int64) error {
 }
 
 // ReadBySubjectID implements domain.MedRecordAccessor.
+// Return MedRecord entry from table by ID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
 func (client medrecordClient) ReadBySubjectID(subjId int64) ([]domain.MedRecord, error) {
 	records := []domain.MedRecord{}
 
