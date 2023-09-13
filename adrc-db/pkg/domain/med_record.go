@@ -17,7 +17,7 @@ type MedRecordAccessor interface {
 	Delete(id int64) error
 }
 
-func GetRecordRenderer(records []MedRecord) render.Renderer {
+func GetRecordsRenderer(records []MedRecord) render.Renderer {
 	return &getRenderer[MedRecord]{
 		Data:           records,
 		HTTPStatusCode: 200,
