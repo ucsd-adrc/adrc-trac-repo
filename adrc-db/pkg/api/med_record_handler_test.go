@@ -10,7 +10,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedBody(client domain.MedRecordAccessor, subjectID int64, t *testing.T) string {
+func generateExpectedRecordBody(client domain.MedRecordAccessor, subjectID int64, t *testing.T) string {
 	records, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
@@ -35,7 +35,7 @@ func TestMedRecordHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/med_record/1", nil), map[string]string{
 				"subject_id": "1",
 			}),
-			expectedBody:   generateExpectedBody(client, 1, t),
+			expectedBody:   generateExpectedRecordBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -44,7 +44,7 @@ func TestMedRecordHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/med_record/2", nil), map[string]string{
 				"subject_id": "2",
 			}),
-			expectedBody:   generateExpectedBody(client, 2, t),
+			expectedBody:   generateExpectedRecordBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -53,7 +53,7 @@ func TestMedRecordHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/med_record/0", nil), map[string]string{
 				"subject_id": "0",
 			}),
-			expectedBody:   generateExpectedBody(client, 0, t),
+			expectedBody:   generateExpectedRecordBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
 	}
