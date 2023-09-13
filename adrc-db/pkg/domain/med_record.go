@@ -10,11 +10,17 @@ type MedRecord struct {
 	ID              int64     `json:"id" validate:"isdefault"`
 	CreateDate      time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy        string    `json:"create_by" validate:"required"`
-	StaffID         int64     `json:"staff_id" validate:"required"`
 	SubjID          int64     `json:"subject_id" validate:"required"`
 	RequestHasSent  bool      `json:"request_sent" validate:"omitempty"`
 	RequestSentDate NullDate  `json:"request_date" validate:"omitempty"`
 	RequestNote     string    `json:"request_note"`
+	FirstName       string    `json:"first_name" validate:"required"`
+	MiddleName      string    `json:"middle_name"`
+	LastName        string    `json:"last_name" validate:"required"`
+	Organization    string    `json:"organization"`
+	Department      string    `json:"department"`
+	TelPrimary      string    `json:"tel_primary"`
+	FaxPrimary      string    `json:"fax_primary"`
 }
 
 type MedRecordAccessor interface {
