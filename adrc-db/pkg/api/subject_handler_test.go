@@ -1,4 +1,4 @@
-package api
+package api_test
 
 import (
 	"bytes"
@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
@@ -124,7 +125,7 @@ func resetTable(s domain.SubjectAccessor, t *testing.T) {
 
 func TestSubjectHandler_GetSubject(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s, testMgr.v)
+	h := api.NewSubjectHandler(s, testMgr.v)
 
 	resetTable(s, t)
 
@@ -189,7 +190,7 @@ func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
 
 func TestSubjectHandler_GetSubjects(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s, testMgr.v)
+	h := api.NewSubjectHandler(s, testMgr.v)
 
 	bulkInsertSubjects := make([]domain.Subject, 20)
 	bulkInsertedSubjects := make([]domain.Subject, 20)
@@ -331,7 +332,7 @@ func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request 
 func TestSubjectHandler_PostSubject(t *testing.T) {
 	createBy := "test_SubjectHandlerPOST"
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s, testMgr.v)
+	h := api.NewSubjectHandler(s, testMgr.v)
 
 	if err := s.DeleteAll(); err != nil {
 		t.Fatalf("encountered error while clearing table first, err: %s", err)
@@ -341,42 +342,42 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 		{
 			name:           "Jane Doe (CreateDate: time.Now())",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"id":1}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "duplicate unique field combo: (FirstName,LastName)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"internal server error","error":"error on tbl_subject detected. ROLLBACK successful, error: Error 1062 (23000): Duplicate entry 'Jane-Doe' for key 'tbl_subject.first_name'"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req fields: FirstName, LastName",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req field: LastName",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane"}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: ID)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, ID: 1, FirstName: "Jane", LastName: "Doe"}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, ID: 1, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: Initials)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: "JD"}, SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: "JD"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
@@ -394,7 +395,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 
 func TestSubjectHandler_DeleteSubject(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s, testMgr.v)
+	h := api.NewSubjectHandler(s, testMgr.v)
 
 	resetTable(s, t)
 
@@ -447,7 +448,7 @@ func TestSubjectHandler_DeleteSubject(t *testing.T) {
 
 func TestSubjectHandler_DeleteAllSubjects(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
-	h := NewSubjectHandler(s, testMgr.v)
+	h := api.NewSubjectHandler(s, testMgr.v)
 
 	resetTable(s, t)
 
