@@ -28,6 +28,7 @@ SELECT
     A.subject_id,
     (A.request_sent = b'1')         AS request_sent,
     A.request_date,
+    A.response_date,
     COALESCE(A.request_note, "")    AS request_note,
     COALESCE(B.first_name, "")      AS first_name,
     COALESCE(B.middle_name, "")     AS middle_name,

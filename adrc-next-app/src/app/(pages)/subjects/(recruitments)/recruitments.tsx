@@ -56,7 +56,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
         fax: medrecord.fax_primary,
         sent: medrecord.request_sent,
         reqDate: medrecord.request_date,
-        respDate: '',
+        respDate: medrecord.response_date,
         note: medrecord.request_note,
       }))
       setData(table_data)
