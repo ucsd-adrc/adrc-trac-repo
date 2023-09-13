@@ -40,7 +40,7 @@ export type SubjectData = {
 };
 
 type JsonResponse = {
-  subjects: SubjectData[]
+  data: SubjectData[]
   total: number
   offset: number
 }
@@ -218,7 +218,7 @@ export default function Subjects() {
 
   useEffect(() => {
     getSubjectData()
-      .then(data => data.total ? setSubjectList(data.subjects) : {})
+      .then(data => data.total ? setSubjectList(data.data) : {})
   }, [])
 
   const [currIndex, setIndex] = useState(0)
