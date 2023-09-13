@@ -3,27 +3,40 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
-import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
 import { SubjectData } from "../page";
-import { ENUM_YES_NO } from "@/app/constants";
+import { ENUM_YES_NO, endpoints } from "@/app/constants";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
-async function getData(): Promise<any[]> {
-  return new Array(3).fill(null).map(() => ({
-    physName: "Physician Name",
-    org: "Organization",
-    dept: "Department",
-    phone: faker.phone.number('+1-123-###-####'),
-    fax: faker.phone.number('+1-123-###-####'),
-    sent: false,
-    reqDate: new Date(faker.date.past({ years: 10 })),
-    respDate: new Date(faker.date.past({ years: 10 })),
-    note: "Note"
-  }))
+type MedRecordData = {
+  request_sent: boolean,
+  request_date: string | null,
+  response_date: string | null,
+  request_note: string,
+  first_name: string,
+  middle_name: string,
+  last_name: string,
+  organization: string,
+  department: string,
+  tel_primary: string,
+  fax_primary: string,
+}
+
+type JsonResponse = {
+  data: MedRecordData[]
+}
+
+async function getMedRecordData(subjId: number): Promise<JsonResponse> {
+  const res = await fetch(`${endpoints.med_records}/${subjId}`).catch(err => console.log(err))
+
+  if (!res?.ok) {
+    throw new Error('Failed to fetch data')
+  }
+
+  return res.json()
 }
 
 export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
@@ -31,11 +44,24 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {
-      const result = await getData()
+      const result = await getMedRecordData(subjectData!.id)
       console.log(result)
-      setData(result)
+
+      // convert from JSON results --> table data
+      const table_data: PhysicianData[] = result.data.map(medrecord => ({
+        physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
+        org: medrecord.organization,
+        dept: medrecord.department,
+        phone: medrecord.tel_primary,
+        fax: medrecord.fax_primary,
+        sent: medrecord.request_sent,
+        reqDate: medrecord.request_date,
+        respDate: '',
+        note: medrecord.request_note,
+      }))
+      setData(table_data)
     })()
-  }, [])
+  }, [subjectData.id])
 
   const contactsBtn = <ContactsButton />;
 

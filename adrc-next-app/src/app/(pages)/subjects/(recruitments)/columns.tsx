@@ -7,8 +7,8 @@ export interface PhysicianData {
   phone: string,
   fax: string,
   sent: boolean,
-  reqDate: Date,
-  respDate: Date,
+  reqDate: string | null,
+  respDate: string | null,
   note: string,
 };
 
@@ -41,22 +41,14 @@ export const columns: ColumnDef<PhysicianData>[] = [
     accessorKey: "reqDate",
     header: "Request Date",
     cell: info => {
-      const getDateString = (date?: Date) => {
-        const newDate = date ? new Date(date) : new Date();
-        return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      };
-      return <input disabled title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
+      return <input disabled title='Status Date' type='date' defaultValue={(info.getValue() ?? '') as string} />
     }
   },
   {
     accessorKey: "respDate",
     header: "Response Date",
     cell: info => {
-      const getDateString = (date?: Date) => {
-        const newDate = date ? new Date(date) : new Date();
-        return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      };
-      return <input disabled title='Status Date' type='date' defaultValue={getDateString(info.getValue() as Date)} />
+      return <input disabled title='Status Date' type='date' defaultValue={(info.getValue() ?? '') as string} />
     }
   },
   {
