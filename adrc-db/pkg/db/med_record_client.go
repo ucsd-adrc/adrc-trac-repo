@@ -10,6 +10,8 @@ const medrecordTablename = `tbl_recruitment_med_record`
 const medrecordSelectClause = `
 SELECT
 	id,
+	create_date,
+	create_by,
 	COALESCE(staff_id, 0)		AS staff_id,
 	subject_id,
 	(request_sent = b'1') 		AS request_sent,

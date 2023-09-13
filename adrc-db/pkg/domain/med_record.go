@@ -1,14 +1,20 @@
 package domain
 
-import "github.com/go-chi/render"
+import (
+	"time"
+
+	"github.com/go-chi/render"
+)
 
 type MedRecord struct {
-	ID              int64    `json:"id" validate:"isdefault"`
-	StaffID         int64    `json:"staff_id" validate:"required"`
-	SubjID          int64    `json:"subject_id" validate:"required"`
-	RequestHasSent  bool     `json:"request_sent" validate:"omitempty"`
-	RequestSentDate NullDate `json:"request_date" validate:"omitempty"`
-	RequestNote     string   `json:"request_note"`
+	ID              int64     `json:"id" validate:"isdefault"`
+	CreateDate      time.Time `json:"create_date" validate:"omitempty"`
+	CreateBy        string    `json:"create_by" validate:"required"`
+	StaffID         int64     `json:"staff_id" validate:"required"`
+	SubjID          int64     `json:"subject_id" validate:"required"`
+	RequestHasSent  bool      `json:"request_sent" validate:"omitempty"`
+	RequestSentDate NullDate  `json:"request_date" validate:"omitempty"`
+	RequestNote     string    `json:"request_note"`
 }
 
 type MedRecordAccessor interface {
