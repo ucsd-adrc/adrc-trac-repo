@@ -1,6 +1,8 @@
 INSERT INTO tbl_staff
 SELECT
     staff_rec_id                AS staff,
+    CURRENT_TIMESTAMP           AS create_date,
+    "transferred_from_access"   AS create_by,
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
     COALESCE(staff_lname, "")   AS last_name,
