@@ -222,6 +222,45 @@ INSERT INTO tbl_subject
 AccessDB `tbl_recruitment_med_record_request` table transfered over as
 `transfer_med_record`.
 
+Noticed `tbl_recruitment_med_reord_request` has a few instances where either the request hasn't been sent yet (sent = b'0') or the request date is NULL, and yet there is still a response
+
+Here's some SQL queries showcasing the issue, along with some commentary:
+
+First, notice there are no NULL request_sent values
+
+```
+mysql> select count(*) FROM transfer_med_record WHERE recruitment_med_record_request_sent IS NULL;
++----------+
+| count(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+```
+
+The next query shows the existance of (195) responses without requests (
+only showing the last few results):
+
+```
+mysql> select recruitment_med_record_response_date resp_date, recruitment_med_record_request_date req_date, (recruitment_med_record_request_sent = b'1') sent FROM transfer_med_record WHERE (recruitment_med_record_request_date IS NULL OR recruitment_med_record_request_sent = b'0') AND recruitment_med_record_response_date IS NOT NULL ORDER BY sent;
+...
+| 2014-04-07 00:00:00 | NULL                |    0 |
+| 2018-04-23 00:00:00 | 2018-04-06 00:00:00 |    0 |
+| 2018-04-20 00:00:00 | 2018-04-19 00:00:00 |    0 |
+| 2018-04-20 00:00:00 | 2018-04-19 00:00:00 |    0 |
+| 2018-04-23 00:00:00 | 2018-03-05 00:00:00 |    0 |
+| 2018-04-23 00:00:00 | 2018-04-23 00:00:00 |    0 |
+| 2018-04-23 00:00:00 | 2018-04-23 00:00:00 |    0 |
+| 2019-12-24 00:00:00 | 2019-11-26 00:00:00 |    0 |
+| 2020-01-23 00:00:00 | NULL                |    0 |
+| 2007-03-13 00:00:00 | NULL                |    0 |
+| 2007-03-13 00:00:00 | NULL                |    0 |
+| 2007-10-02 00:00:00 | NULL                |    1 |
+| 2007-10-02 00:00:00 | NULL                |    1 |
++---------------------+---------------------+------+
+195 rows in set (0.00 sec)
+```
+
 ## tbl_staff
 
 AccessDB `tbl_staff` table transferred over as `transfer_staff`.
