@@ -47,7 +47,7 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 				t.Fatalf("query failed, error: %s", err)
 			}
 
-			jsonResult, err := json.MarshalIndent(got, "", "  ")
+			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
 			if err != nil {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
@@ -66,7 +66,7 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(subjects, "", "  ")
+	jsonResult, err := json.MarshalIndent(subjects, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
