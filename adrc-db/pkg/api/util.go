@@ -52,6 +52,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	medrecordClient := db.NewMedRecordClient(msClient)
 	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
+	staffClient := db.NewStaffClient(msClient)
+	staffHandler := NewStaffHandler(staffClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -79,6 +82,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /med_record
 	r.Route(MedRecordRoute, func(r chi.Router) {
 		r.Get("/{subject_id}", medrecordHandler.GetRecords)
+	})
+
+	// Route for endpoint: /staff
+	r.Route(StaffRoute, func(r chi.Router) {
+		r.Get("/{id}", staffHandler.GetStaff)
 	})
 
 	return r
