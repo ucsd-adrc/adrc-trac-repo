@@ -13,7 +13,7 @@ import (
 )
 
 const SubjectRoute = "/subject"
-const idUrlParam = "id"
+const subjectIdUrlParam = "id"
 const offsetQueryParam = "offset"
 const limitQueryParam = "limit"
 
@@ -79,11 +79,11 @@ func (s *SubjectHandler) GetSubjects(w http.ResponseWriter, r *http.Request) {
 // Send err response if internal errors arise.
 // Rely on Renderer for JSON response.
 func (s *SubjectHandler) GetSubject(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, idUrlParam)
+	idParam := chi.URLParam(r, subjectIdUrlParam)
 
 	subjID, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", idUrlParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectIdUrlParam, idParam)))
 		return
 	}
 
@@ -124,11 +124,11 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 // Send err response if any internal issues arise
 // Send nothing in response if subject was successfully deleted.
 func (s *SubjectHandler) DeleteSubject(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, idUrlParam)
+	idParam := chi.URLParam(r, subjectIdUrlParam)
 
 	subjID, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", idUrlParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", subjectIdUrlParam)))
 		return
 	}
 
