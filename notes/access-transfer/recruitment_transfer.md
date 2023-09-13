@@ -310,6 +310,53 @@ Likewise, the `staff_tel_fax_primary` were mostly 10 digits in different formats
 
 However, as you can see above, there was an invalid 9 digit number that wasn't transformed properly by this conversion.
 
+Also noted med_record table containing entries with missing staff_id and/or subject_ids:
+
+- NULL staff: 159
+- NULL subject: 15
+- NULL both: 2
+
+The following queries illustrate the issue:
+
+```sql
+> SELECT staff_id, count(*) from tbl_recruitment_med_record group by staff_id having count(*) > 8;
++----------+----------+
+| staff_id | count(*) |
++----------+----------+
+|     NULL |      159 |
+|       44 |       34 |
+|     1337 |       10 |
+|     1432 |        9 |
+|     1464 |       49 |
+|     1612 |        9 |
+|     1728 |       16 |
+|     1858 |       14 |
++----------+----------+
+
+> SELECT subject_id, count(*) from tbl_recruitment_med_record group by subject_id having count(*) > 8;
++------------+----------+
+| subject_id | count(*) |
++------------+----------+
+|       NULL |       15 |
+|          1 |       60 |
++------------+----------+
+
+> SELECT subject_id, staff_id, count(*) from tbl_recruitment_med_record where subject_id is null and staff_id is null group by subject_id, staff_id;
++------------+----------+----------+
+| subject_id | staff_id | count(*) |
++------------+----------+----------+
+|       NULL |     NULL |        2 |
++------------+----------+----------+
+
+> SELECT id, subject_id, staff_id FROM tbl_recruitment_med_record WHERE subject_id IS NULL AND staff_id IS NULL;
++-----+------------+----------+
+| id  | subject_id | staff_id |
++-----+------------+----------+
+| 612 |       NULL |     NULL |
+| 801 |       NULL |     NULL |
++-----+------------+----------+
+```
+
 [1]: ./frm-transfer.md#transfer-procedure
 [2]: ../../adrc-db/sql/init/01_tbl_subject.sql
 [3]: ../../adrc-db/sql/scripts/run-query.ps1
