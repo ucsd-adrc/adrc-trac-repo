@@ -20,7 +20,10 @@ type Staff struct {
 }
 
 type StaffAccessor interface {
-	ReadByID(id int64) (Staff, error)
+	ReadByID(id int64) ([]Staff, error)
+
+	GetTableCount() (int64, error)
+	GetMaxID() (int64, error)
 }
 
 func GetStaffRenderer(staff []Staff) render.Renderer {
