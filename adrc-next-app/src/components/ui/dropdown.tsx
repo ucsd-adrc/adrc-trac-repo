@@ -1,5 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
-import React, { HTMLProps } from "react";
+import React, { ChangeEvent, HTMLProps } from "react";
 
 export default function Dropdown({
   labelName,
@@ -20,6 +20,13 @@ export default function Dropdown({
   placeholder?: string;
   defaultValue?: string | number | readonly string[];
 }): React.JSX.Element {
+
+  const [selectedValue, setSelectedValue] = React.useState(defaultValue);
+
+  const handleChange = (event: ChangeEvent) => {
+    setSelectedValue((event.target as HTMLInputElement).value);
+  };
+
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -30,9 +37,10 @@ export default function Dropdown({
         id={labelName}
         className={"flex-1 h-6 min-w-0 " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
-        defaultValue={defaultValue}
+        value={selectedValue}
+        onChange={handleChange}
       >
-        {Object.entries(datalist).map(([key, val], _) => <option value={key}>{val}</option>)}
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
       </select>
     </div>
   );
