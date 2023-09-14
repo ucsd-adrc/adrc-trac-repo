@@ -5,7 +5,7 @@ import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
 import { SubjectData } from "../page";
-import { ENUM_YES_NO, endpoints } from "@/app/constants";
+import { ENUM_FACILITATING_PROGRAM, ENUM_REFERRAL_SRC, ENUM_YES_NO, endpoints } from "@/app/constants";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -77,11 +77,11 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
   );
 
   const physicianTable = (
-    <DataTable<PhysicianData> data={data} columns={columns} setData={setData} />
+    <DataTable<PhysicianData> data={data} columns={columns} setData={setData} /*paginated={true}*/ />
   )
 
   return (
-    <div className="space-y-10 my-10">
+    <div className="space-y-10 my-10" key={subjectData.id}>
       <section
         id="recruitInfo"
         className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
@@ -100,6 +100,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               inputStyles="flex-none"
               radioOptions={[""]}
               defaultOption={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
+              key={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
             />
             <FormField
               inputType="date"
@@ -117,13 +118,15 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
           />
         </div>
         <hr />
-        <div id="initInfo" className="space-y-3 xl:space-y-0 xl:flex gap-5">
+        <div id="initInfo" className="flex-wrap space-y-3 xl:space-y-0 xl:flex gap-5">
           <div className="flex-1 space-y-3">
             <Dropdown
               labelName="initSource"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
+              datalist={Object.values(ENUM_REFERRAL_SRC)}
+              defaultValue={subjectData.recruitment_referral_source_id}
             />
             <Dropdown
               labelName="initPeer"
@@ -131,12 +134,15 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
+              defaultValue={subjectData.recruitment_referral_is_nonprof ? 1 : 2}
             />
             <Dropdown
               labelName="initResearch"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
+              datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
+              defaultValue={subjectData.recruitment_facilitating_program_id}
             />
           </div>
           <div className="space-y-3">
