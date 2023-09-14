@@ -225,6 +225,7 @@ export default function Subjects() {
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[0])
 
   useEffect(() => {
+    console.log(subjectList[currIndex])
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
