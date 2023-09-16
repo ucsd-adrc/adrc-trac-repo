@@ -121,9 +121,8 @@ function Header({
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
             datalistID={subjectSearchList.props.id}
-            onBlur={handleSearch as FocusEventHandler}
-            onKeyDown={handleSearch as KeyboardEventHandler}
             onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
           />
           {subjectSearchList}
         </div>
@@ -235,12 +234,14 @@ export default function Subjects() {
   const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
   const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
   const handleLast = () => setIndex(subjectList.length - 1)
-  const handleSearch = (event: FocusEvent | KeyboardEvent | ChangeEvent) => {
-    if (event.type == 'change' || event.type === 'blur' || event.type === 'select' || (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter')) {
-      const ind = subjectList.findIndex(subject => getSubjectName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
-      if (ind != -1) {
-        setIndex(ind)
-      }
+  const handleSearch = (event: KeyboardEvent | ChangeEvent) => {
+    console.log(event.type)
+    const ind = subjectList.findIndex(subject => getSubjectName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
+    if (ind == -1) {
+      return
+    }
+    if (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter') {
+      setIndex(ind)
     }
   }
   const handleLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
