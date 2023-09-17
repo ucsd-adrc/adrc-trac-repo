@@ -63,6 +63,8 @@ export function getFullName(data: {
     .join(' ')
 }
 
+// server-side component wrapper for the Subject page
+// - uses server caching and prerending for faster page loadup
 export default async function Wrapper() {
   const subjectList = await getSubjectData()
 
