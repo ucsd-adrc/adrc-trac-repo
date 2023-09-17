@@ -235,14 +235,26 @@ export default function Subjects() {
   const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
   const handleLast = () => setIndex(subjectList.length - 1)
   const handleSearch = (event: KeyboardEvent | ChangeEvent) => {
-    console.log(event.type)
+    // index of first match using a case-insensitive substring search
     const ind = subjectList.findIndex(subject => getSubjectName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
+
+    // require at least one match
     if (ind == -1) {
       return
     }
-    if (event.type === 'keydown' && (event as KeyboardEvent).key === 'Enter') {
-      setIndex(ind)
+
+    // require "Enter" if KeyboardEvent
+    if (event.type === 'keydown' && (event as KeyboardEvent).key !== 'Enter') {
+      return
     }
+
+    // require exact match if ChangeEvent
+    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getSubjectName(subjectList.at(ind)!)) {
+      return
+    }
+
+    // perform search if passed all requirements
+    setIndex(ind)
   }
   const handleLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
