@@ -29,14 +29,23 @@ type JsonResponse = {
   data: MedRecordData[]
 }
 
-async function getMedRecordData(subjId: number): Promise<JsonResponse> {
+async function getMedRecordData(subjId: number) {
+  // async fetch on med_records endpoint
   const res = await fetch(`${endpoints.med_records}/${subjId}`).catch(err => console.log(err))
 
+  // log unsuccessful requests
   if (!res?.ok) {
-    throw new Error('Failed to fetch data')
+    console.log(`Failed to fetch ${endpoints.med_records}: ${res!.status}`)
   }
 
-  return res.json()
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const resp: Promise<JsonResponse> = await res!.json()
+
+  // retrieve data from response
+  const medRecords = (await resp).data
+
+  // return serversideprop (data)
+  return medRecords
 }
 
 export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
@@ -44,11 +53,10 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {
-      const result = await getMedRecordData(subjectData!.id)
-      console.log(result)
+      const medRecords = await getMedRecordData(subjectData!.id)
 
       // convert from JSON results --> table data
-      const table_data: PhysicianData[] = result.data.map(medrecord => ({
+      const table_data: PhysicianData[] = medRecords.map(medrecord => ({
         physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
         org: medrecord.organization,
         dept: medrecord.department,

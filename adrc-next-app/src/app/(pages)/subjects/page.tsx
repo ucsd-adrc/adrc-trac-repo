@@ -41,7 +41,6 @@ export async function getSubjectData() {
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
   const resp: Promise<JsonResponse> = await res!.json()
-  // console.log(resp)
 
   // retrieve data from response
   const subjectList = (await resp).data
