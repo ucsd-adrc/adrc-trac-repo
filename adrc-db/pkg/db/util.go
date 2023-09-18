@@ -44,6 +44,19 @@ func CreateInsertQuery(tableName string, data any) string {
 	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
 }
 
+// Return an UPDATE query into tableName using passed in bindVars
+// useful for NamedQueries
+func CreateUpdateQuery(tableName string, data any, bindVars []string) string {
+	var setVars []string
+
+	for _, bindVar := range bindVars {
+		setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVar))
+	}
+
+	setList := strings.Join(setVars, ",")
+	return fmt.Sprintf("UPDATE %s SET %s", tableName, setList)
+}
+
 // Initialize MySqlClient to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
 // Read database connection configurations from env vars
