@@ -97,6 +97,23 @@ function Header({
     }
   }
 
+  // handle setting data
+  const handleChange: ChangeEventHandler = (event: ChangeEvent) => {
+    const { name, value } = (event.target as HTMLInputElement)
+    const fieldname = (name as keyof SubjectData)
+
+    setSubjectList(subjectList.map((subject, ind) => {
+      if (ind !== currIndex) {
+        return subject;
+      }
+
+      return {
+        ...subject,
+        [fieldname]: value
+      };
+    }))
+  }
+
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -107,37 +124,42 @@ function Header({
           <div id="fnameCol" className="flex-grow-3 space-y-1">
             <FormField
               inputType="text"
-              labelName="fname"
+              labelName="first_name"
               labelPrompt="First"
               className="grid gap-1"
               defaultOption={currSubject.first_name}
+              onBlur={handleChange}
             />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
             <FormField
               inputType="text"
-              labelName="mname"
+              labelName="middle_name"
               labelPrompt="Middle"
               className="grid gap-1"
               defaultOption={currSubject.middle_name}
+              onBlur={handleChange}
             />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
             <FormField
               inputType="text"
-              labelName="lname"
+              labelName="last_name"
               labelPrompt="Last"
               className="grid gap-1"
               defaultOption={currSubject.last_name}
+              onBlur={handleChange}
             />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
             <FormField
               inputType="text"
-              labelName="initls"
+              labelName="initials"
               labelPrompt="Initials"
-              className="grid gap-1"
+              className="grid gap-1 bg-"
               defaultOption={currSubject.initials}
+              onBlur={handleChange}
+              disabled
             />
           </div>
         </div>
