@@ -22,11 +22,13 @@ function Header({
   currSubject,
   subjectList,
   setIndex,
+  setSubjectList,
 }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>
+  setSubjectList: Dispatch<SetStateAction<SubjectData[]>>
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectSearchList = useMemo(() => (
@@ -248,6 +250,7 @@ export function Subjects({
         currSubject={currSubject}
         subjectList={subjectList}
         setIndex={setIndex}
+        setSubjectList={setSubjectList}
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
