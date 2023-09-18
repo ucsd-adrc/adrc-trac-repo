@@ -6,7 +6,7 @@ import (
 	"github.com/go-chi/render"
 )
 
-const MalformedPostPayload = "unparseable JSON payload: %s"
+const MalformedPayload = "unparseable JSON payload: %s"
 const InvalidOffsetParam = "invalid value for 'offset', must be unsigned int but received: %d"
 const InvalidLimitParam = "invalid value for 'limit', must be unsigned int but received: %d"
 

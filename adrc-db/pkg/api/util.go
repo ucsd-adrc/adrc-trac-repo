@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"reflect"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
@@ -21,14 +22,72 @@ func ParsePayloadPOST[T any](validate *validator.Validate, req *http.Request, da
 	d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&data); parseErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, parseErr.Error()))
 	}
 
 	if validErr := validate.Struct(data); validErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, validErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, validErr.Error()))
 	}
 
 	return nil
+}
+
+// Process payloads sent into PATCH - parsing and validating.
+// Manually parse request body, dissallowing unknown fields.
+// Keep track of fieldnames supplied in request, using struct tag for db names.
+// Validate decoded value on validator tags defined in struct T.
+// -- except fields that validate for "required" / "isdefault".
+// -- patch updates only target specific fields, should allow blank fields.
+// Return renderer with ErrResponse if any issues arise.
+func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, data *T) (render.Renderer, []string) {
+	d := json.NewDecoder(req.Body)
+	d.DisallowUnknownFields()
+
+	var rawFields map[string]json.RawMessage
+	if parseErr := d.Decode(&rawFields); parseErr != nil {
+		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, parseErr.Error())), nil
+	}
+
+	fields := make([]string, 0, len(rawFields))
+	structValues := reflect.ValueOf(data).Elem()
+	structTypes := structValues.Type()
+
+	exceptFields := []string{}
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		fieldValue := structValues.Field(index)
+		fieldType := structTypes.Field(index)
+		tags := fieldType.Tag
+
+		fieldName := fieldType.Name
+		dbTag := tags.Get("json")
+		valTag := tags.Get("validate")
+
+		if valTag == "required" || valTag == "isdefault" {
+			exceptFields = append(exceptFields, fieldName)
+		}
+
+		if dbTag != "" {
+			fieldName = dbTag
+		}
+
+		rawMsg, ok := rawFields[fieldName]
+		if !ok {
+			continue
+		}
+
+		if err := json.Unmarshal(rawMsg, fieldValue.Addr().Interface()); err != nil {
+			return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, err.Error())), nil
+		}
+
+		fields = append(fields, fieldName)
+	}
+
+	if validErr := validate.StructExcept(data, exceptFields...); validErr != nil {
+		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, validErr.Error())), nil
+	}
+
+	return nil, fields
 }
 
 // Initialize validator to be used by main executable
