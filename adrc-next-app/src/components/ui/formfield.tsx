@@ -12,6 +12,7 @@ export default function FormField({
   radioOptions = [],
   defaultOption,
   flipped = false,
+  disabled = false,
   datalistID,
   onBlur,
   onKeyDown,
@@ -27,10 +28,11 @@ export default function FormField({
   radioOptions?: string[];
   defaultOption?: string | number | readonly string[];
   flipped?: boolean;
+  disabled?: boolean;
   datalistID?: string;
-  onBlur?: FocusEventHandler<HTMLInputElement>;
-  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
-  onChange?: ChangeEventHandler<HTMLInputElement>;
+  onBlur?: FocusEventHandler;
+  onKeyDown?: KeyboardEventHandler;
+  onChange?: ChangeEventHandler;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     return (
@@ -46,6 +48,9 @@ export default function FormField({
                   type={inputType}
                   name={labelName}
                   defaultChecked={option == defaultOption}
+                  onBlur={onBlur}
+                  onChange={onChange}
+                  onKeyDown={onKeyDown}
                 />
               </>
             ) : (
@@ -55,6 +60,9 @@ export default function FormField({
                   type={inputType}
                   name={labelName}
                   defaultChecked={option == defaultOption}
+                  onBlur={onBlur}
+                  onChange={onChange}
+                  onKeyDown={onKeyDown}
                 />
                 <label htmlFor={option}>{option}</label>
               </>
@@ -76,6 +84,9 @@ export default function FormField({
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultOption}
+          onBlur={onBlur}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
         />
       ) : (
         <input
@@ -87,6 +98,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          disabled={disabled}
         />
       )}
     </label>
