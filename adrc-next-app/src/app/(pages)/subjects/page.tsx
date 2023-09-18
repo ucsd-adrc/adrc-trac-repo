@@ -69,7 +69,7 @@ export default async function Wrapper() {
   const subjectList = await getSubjectData()
 
   return <Subjects
-    subjectList={subjectList ?? [{
+    subjectlist={subjectList ?? [{
       id: 0,
       first_name: "",
       middle_name: "",

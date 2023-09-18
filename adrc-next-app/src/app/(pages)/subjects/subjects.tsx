@@ -208,11 +208,12 @@ function Header({
 }
 
 export function Subjects({
-  subjectList,
+  subjectlist,
 }: {
-  subjectList: SubjectData[];
+  subjectlist: SubjectData[];
 }) {
 
+  const [subjectList, setSubjectList] = useState(subjectlist)
   const [currIndex, setIndex] = useState(0)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
