@@ -393,6 +393,77 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 	}
 }
 
+func GeneratePatchRequest(fields []string, data *domain.Subject, endpoint string, t *testing.T) *http.Request {
+	structValues := reflect.ValueOf(data).Elem()
+	structTypes := structValues.Type()
+
+	payloadMap := make(map[string]interface{})
+	for _, field := range fields {
+		for i := 0; i < structTypes.NumField(); i++ {
+			dbTag := structTypes.Field(i).Tag.Get("json")
+			if dbTag == field {
+				payloadMap[field] = structValues.Field(i).Interface()
+				break
+			}
+		}
+	}
+
+	payload, err := json.Marshal(payloadMap)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
+}
+
+func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64, t *testing.T) string {
+	subject, err := client.ReadByID(subjectID)
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.PatchSubjectRenderer(subject))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
+}
+func TestSubjectHandler_PatchSubject(t *testing.T) {
+	createBy := "test_SubjectHandlerPATCH"
+	s := db.NewSubjectClient(testMgr.dbClient)
+	h := api.NewSubjectHandler(s, testMgr.v)
+
+	resetTable(s, t)
+
+	tests := []handlerTestCase{
+		{
+			name:           "Jane Doe (Jane -> Jamie)",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePatchRequest([]string{"id", "first_name", "create_by"}, &domain.Subject{ID: 1, CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t),
+			expectedBody:   generateExpectedSubjectBody(s, 1, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "John Doe (John -> Jane)",
+			rec:            httptest.NewRecorder(),
+			req:            GeneratePatchRequest([]string{"id", "first_name", "create_by"}, &domain.Subject{ID: 1, CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t),
+			expectedBody:   generateExpectedSubjectBody(s, 2, t),
+			expectedHeader: jsonHeader,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			h.PatchSubject(tc.rec, tc.req)
+			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
 func TestSubjectHandler_DeleteSubject(t *testing.T) {
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := api.NewSubjectHandler(s, testMgr.v)
