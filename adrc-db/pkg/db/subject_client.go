@@ -145,7 +145,24 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 }
 
 // Update implements domain.SubjectAccessor.
-// Patch Subject entry in table with changes (based off )
-func (subjectClient) Update(subject domain.Subject, fields []string) (domain.Subject, error) {
-	panic("unimplemented")
+// Return modified entry for Subject entry updated in table.
+// Return error upon encountering any failure in query.
+func (s subjectClient) Update(subject domain.Subject, fields []string) (domain.Subject, error) {
+	query := CreateUpdateQuery(subjectTablename, subject, fields)
+	tx := s.DBClient.DB().MustBegin()
+
+	emptySubject := domain.Subject{}
+
+	if _, err := tx.NamedExec(query, subject); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubject, fmt.Errorf("UPDATE critical error on subject! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptySubject, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubject, fmt.Errorf("UPDATE failure on subject! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return s.ReadByID(subject.ID)
 }
