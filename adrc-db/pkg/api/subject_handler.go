@@ -120,6 +120,27 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 	render.Render(w, r, domain.PostSubjectRenderer(id))
 }
 
+// Handle HTTP PATCH request for inserting a single subject into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send updated data in OK response if subject was successfully updated.
+func (s *SubjectHandler) PatchSubject(w http.ResponseWriter, r *http.Request) {
+	var subject domain.Subject
+
+	errRender, fields := ParsePayloadPATCH[domain.Subject](s.validate, r, &subject)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	subject, err := s.subjectClient.Update(subject, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectRenderer(subject))
+}
+
 // Handle HTTP DELETE request for deleting a single subject from database.
 // Send err response if any internal issues arise
 // Send nothing in response if subject was successfully deleted.
