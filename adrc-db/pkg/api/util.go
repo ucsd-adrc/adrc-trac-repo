@@ -63,6 +63,8 @@ func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, d
 		dbTag := tags.Get("json")
 		valTag := tags.Get("validate")
 
+		// validation: allow any missing "required" fields
+		// validation: allow any provided "isdefault" fields
 		if valTag == "required" || valTag == "isdefault" {
 			exceptFields = append(exceptFields, fieldName)
 		}
@@ -73,6 +75,9 @@ func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, d
 
 		rawMsg, ok := rawFields[fieldName]
 		if !ok {
+			if fieldName == "ID" {
+				return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, "missing requird [ID] field")), nil
+			}
 			continue
 		}
 
