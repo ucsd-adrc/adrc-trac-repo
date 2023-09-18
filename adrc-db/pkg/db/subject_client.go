@@ -143,3 +143,9 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 
 	return subjects, count, nil
 }
+
+// Update implements domain.SubjectAccessor.
+// Patch Subject entry in table with changes (based off )
+func (subjectClient) Update(subject domain.Subject, fields []string) (domain.Subject, error) {
+	panic("unimplemented")
+}

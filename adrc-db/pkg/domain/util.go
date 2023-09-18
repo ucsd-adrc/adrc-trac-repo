@@ -45,6 +45,12 @@ type deleteRenderer struct {
 	HTTPStatusCode int `json:"-"`
 }
 
+// HTTP resonse w/ updated Data in JSON body for PATCH requests.
+type patchRenderer[T any] struct {
+	HTTPStatusCode int `json:"-"`
+	Data           T   `json:"data"`
+}
+
 // Render implements render.Renderer.
 func (resp getRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
@@ -59,6 +65,12 @@ func (resp getRangeRenderer[T]) Render(w http.ResponseWriter, r *http.Request) e
 
 // Render implements render.Renderer.
 func (resp postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp patchRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
 	return nil
 }
