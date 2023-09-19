@@ -467,6 +467,18 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			},
 			id: 2,
 		},
+		{
+			handlerTest: handlerTestCase{
+				name: "Jamie Doe ()",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
 	}
 
 	for _, tc := range tests {

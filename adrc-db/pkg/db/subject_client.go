@@ -148,6 +148,10 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 // Return modified entry for Subject entry updated in table.
 // Return error upon encountering any failure in query.
 func (s subjectClient) Update(id int64, subject domain.Subject, fields []string) (domain.Subject, error) {
+	if len(fields) == 0 {
+		return s.ReadByID(id)
+	}
+
 	query := CreateUpdateQuery(subjectTablename, subject, fields)
 	tx := s.DBClient.DB().MustBegin()
 
