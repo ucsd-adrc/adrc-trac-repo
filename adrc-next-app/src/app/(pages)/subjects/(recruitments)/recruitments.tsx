@@ -30,12 +30,16 @@ type JsonResponse = {
 }
 
 async function getMedRecordData(subjId: number) {
+  // Set the URL based off subjId
+  const url = `${endpoints.med_records}/${subjId}`
+
   // async fetch on med_records endpoint
-  const res = await fetch(`${endpoints.med_records}/${subjId}`).catch(err => console.log(err))
+  const res = await fetch(url).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${endpoints.med_records}: ${res!.status}`)
+    console.log(`Failed to fetch ${url}: ${res?.status}`)
+    return []
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
