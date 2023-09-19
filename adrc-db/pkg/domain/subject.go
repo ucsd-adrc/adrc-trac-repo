@@ -36,7 +36,7 @@ type SubjectAccessor interface {
 	ReadAll() ([]Subject, error)
 	ReadRange(int64, int64) ([]Subject, int64, error)
 	Create(subject Subject) (int64, error)
-	Update(subject Subject, fields []string) (Subject, error)
+	Update(id int64, subject Subject, fields []string) (Subject, error)
 	DeleteByID(id int64) error
 	DeleteAll() error
 }
@@ -66,7 +66,7 @@ func PostSubjectRenderer(id int64) render.Renderer {
 
 func PatchSubjectRenderer(subject Subject) render.Renderer {
 	return &patchRenderer[Subject]{
-		HTTPStatusCode: 0,
+		HTTPStatusCode: 200,
 		Data:           subject,
 	}
 }

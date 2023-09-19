@@ -54,7 +54,7 @@ func CreateUpdateQuery(tableName string, data any, bindVars []string) string {
 	}
 
 	setList := strings.Join(setVars, ",")
-	return fmt.Sprintf("UPDATE %s SET %s", tableName, setList)
+	return fmt.Sprintf("UPDATE %s SET %s WHERE ID=:id", tableName, setList)
 }
 
 // Initialize MySqlClient to be used by main executable

@@ -142,13 +142,13 @@ func (s *SubjectHandler) PatchSubject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	subject, err := s.subjectClient.Update(subject, fields)
+	resSubject, err := s.subjectClient.Update(int64(subjID), subject, fields)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PatchSubjectRenderer(subject))
+	render.Render(w, r, domain.PatchSubjectRenderer(resSubject))
 }
 
 // Handle HTTP DELETE request for deleting a single subject from database.
