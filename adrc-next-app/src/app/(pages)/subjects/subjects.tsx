@@ -98,20 +98,15 @@ function Header({
   }
 
   // handle setting data
-  const handleChange: ChangeEventHandler = (event: ChangeEvent) => {
+  const handleChange = (event: React.KeyboardEvent | React.FocusEvent) => {
+    // require "Enter" if Keyboard event
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return
+    }
+
+    // otherwise, trigger on any Focus (blur) event
     const { name, value } = (event.target as HTMLInputElement)
     const fieldname = (name as keyof SubjectData)
-
-    fetch(`${endpoints.subjects}/${currSubject.id}`,
-      {
-        mode: "no-cors",
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ [fieldname]: value })
-      }
-    ).catch(err => console.log(err))
 
     setSubjectList(subjectList.map((subject, ind) => {
       if (ind !== currIndex) {
@@ -124,6 +119,16 @@ function Header({
       }
 
       newSubject.initials = getInitials(newSubject)
+
+      fetch(`${endpoints.subjects}/${currSubject.id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ [fieldname]: value, initials: newSubject.initials })
+        }
+      ).catch(err => console.log(err))
 
       return newSubject
     }))
@@ -144,6 +149,7 @@ function Header({
               className="grid gap-1"
               defaultOption={currSubject.first_name}
               onBlur={handleChange}
+              onKeyDown={handleChange}
             />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
@@ -154,6 +160,7 @@ function Header({
               className="grid gap-1"
               defaultOption={currSubject.middle_name}
               onBlur={handleChange}
+              onKeyDown={handleChange}
             />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
@@ -164,6 +171,7 @@ function Header({
               className="grid gap-1"
               defaultOption={currSubject.last_name}
               onBlur={handleChange}
+              onKeyDown={handleChange}
             />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
@@ -175,6 +183,7 @@ function Header({
               className="grid gap-1 bg-"
               defaultOption={currSubject.initials}
               onBlur={handleChange}
+              onKeyDown={handleChange}
             />
           </div>
         </div>
