@@ -439,27 +439,41 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 
 	resetTable(s, t)
 
-	tests := []handlerTestCase{
+	tests := []struct {
+		handlerTest handlerTestCase
+		id          int
+	}{
 		{
-			name:           "Jane Doe (Jane -> Jamie)",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePatchRequest([]string{"id", "first_name", "create_by"}, &domain.Subject{ID: 1, CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t),
-			expectedBody:   generateExpectedSubjectBody(s, 1, t),
-			expectedHeader: jsonHeader,
+			handlerTest: handlerTestCase{
+				name: "Jane Doe (Jane -> Jamie)",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
 		},
 		{
-			name:           "John Doe (John -> Jane)",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePatchRequest([]string{"id", "first_name", "create_by"}, &domain.Subject{ID: 1, CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t),
-			expectedBody:   generateExpectedSubjectBody(s, 2, t),
-			expectedHeader: jsonHeader,
+			handlerTest: handlerTestCase{
+				name: "John Doe (John -> Jane)",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
+					"id": "2",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 2,
 		},
 	}
 
 	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			h.PatchSubject(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
+		t.Run(tc.handlerTest.name, func(t *testing.T) {
+			h.PatchSubject(tc.handlerTest.rec, tc.handlerTest.req)
+			tc.handlerTest.expectedBody = generateExpectedSubjectBody(s, int64(tc.id), t)
+			ValidateHandlerResponse(tc.handlerTest, t)
 		})
 	}
 }
