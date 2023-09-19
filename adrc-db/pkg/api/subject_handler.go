@@ -121,10 +121,20 @@ func (s *SubjectHandler) PostSubject(w http.ResponseWriter, r *http.Request) {
 }
 
 // Handle HTTP PATCH request for inserting a single subject into database.
+// Send err response if URL params are invalid.
 // Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
 // Send updated data in OK response if subject was successfully updated.
 func (s *SubjectHandler) PatchSubject(w http.ResponseWriter, r *http.Request) {
 	var subject domain.Subject
+
+	idParam := chi.URLParam(r, subjectIdUrlParam)
+
+	subjID, err := strconv.Atoi(idParam)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectIdUrlParam, idParam)))
+		return
+	}
 
 	errRender, fields := ParsePayloadPATCH[domain.Subject](s.validate, r, &subject)
 	if errRender != nil {
