@@ -120,10 +120,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Ugly CORS "middleware" to handle CORS headers for browser
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if r.Method == "OPTIONS" {
-				w.Header().Add("Access-Control-Allow-Origin", "*")
-				w.Header().Add("Allow-Methods", "GET, POST, PATCH, DELETE")
-			}
+			w.Header().Add("Access-Control-Allow-Origin", "*")
+			w.Header().Add("Access-Control-Allow-Methods", "OPTIONS, GET, POST, PATCH, DELETE")
+			w.Header().Add("Access-Control-Allow-Headers", "Content-Type,Accept,Authorization")
 
 			next.ServeHTTP(w, r)
 		})
@@ -131,6 +130,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectHandler.GetSubjects)
 
 		r.Get("/{id}", subjectHandler.GetSubject)
