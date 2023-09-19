@@ -126,7 +126,7 @@ function Header({
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ [fieldname]: value, initials: newSubject.initials })
+          body: JSON.stringify({ [fieldname]: value })
         }
       ).catch(err => console.log(err))
 
