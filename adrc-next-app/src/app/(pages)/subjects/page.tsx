@@ -49,11 +49,13 @@ export async function getSubjectData() {
   return subjectList
 }
 
-export function getFullName(data: {
-  first_name: string,
-  middle_name: string,
-  last_name: string,
-}) {
+type NamedData = {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+};
+
+export function getFullName(data: NamedData) {
   return ([
     data.first_name,
     data.middle_name,
@@ -62,6 +64,18 @@ export function getFullName(data: {
     .filter(a => a)
     .join(' ')
 }
+
+export function getInitials(data: NamedData) {
+  return ([
+    data.first_name,
+    data.middle_name,
+    data.last_name
+  ] as string[])
+    .filter(a => a)
+    .map(a => a.toUpperCase()[0])
+    .join('')
+}
+
 
 // server-side component wrapper for the Subject page
 // - uses server caching and prerending for faster page loadup
