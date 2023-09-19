@@ -22,11 +22,11 @@ func ParsePayloadPOST[T any](validate *validator.Validate, req *http.Request, da
 	d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&data); parseErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, parseErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, parseErr.Error()))
 	}
 
 	if validErr := validate.Struct(data); validErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, validErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, validErr.Error()))
 	}
 
 	return nil
@@ -45,7 +45,7 @@ func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, d
 
 	var rawFields map[string]json.RawMessage
 	if parseErr := d.Decode(&rawFields); parseErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, parseErr.Error())), nil
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, parseErr.Error())), nil
 	}
 
 	fields := make([]string, 0, len(rawFields))
@@ -64,8 +64,7 @@ func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, d
 		valTag := tags.Get("validate")
 
 		// validation: allow any missing "required" fields
-		// validation: allow any provided "isdefault" fields
-		if valTag == "required" || valTag == "isdefault" {
+		if valTag == "required" {
 			exceptFields = append(exceptFields, fieldName)
 		}
 
@@ -75,21 +74,18 @@ func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, d
 
 		rawMsg, ok := rawFields[fieldName]
 		if !ok {
-			if fieldName == "ID" {
-				return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, "missing requird [ID] field")), nil
-			}
 			continue
 		}
 
 		if err := json.Unmarshal(rawMsg, fieldValue.Addr().Interface()); err != nil {
-			return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, err.Error())), nil
+			return ErrInvalidRequest(fmt.Errorf(MalformedPayload, err.Error())), nil
 		}
 
 		fields = append(fields, fieldName)
 	}
 
 	if validErr := validate.StructExcept(data, exceptFields...); validErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPayload, validErr.Error())), nil
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, validErr.Error())), nil
 	}
 
 	return nil, fields
