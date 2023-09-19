@@ -10,11 +10,11 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, qualtrics_url } from "@/app/constants";
+import { PlaceholderComponent, endpoints, qualtrics_url } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { SubjectData, getFullName } from "./page";
+import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
 function Header({
@@ -102,15 +102,30 @@ function Header({
     const { name, value } = (event.target as HTMLInputElement)
     const fieldname = (name as keyof SubjectData)
 
+    fetch(`${endpoints.subjects}/${currSubject.id}`,
+      {
+        mode: "no-cors",
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ [fieldname]: value })
+      }
+    ).catch(err => console.log(err))
+
     setSubjectList(subjectList.map((subject, ind) => {
       if (ind !== currIndex) {
         return subject;
       }
 
-      return {
+      const newSubject = {
         ...subject,
-        [fieldname]: value
-      };
+        [fieldname]: value,
+      }
+
+      newSubject.initials = getInitials(newSubject)
+
+      return newSubject
     }))
   }
 
@@ -153,13 +168,13 @@ function Header({
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
             <FormField
+              key={currSubject.initials}
               inputType="text"
               labelName="initials"
               labelPrompt="Initials"
               className="grid gap-1 bg-"
               defaultOption={currSubject.initials}
               onBlur={handleChange}
-              disabled
             />
           </div>
         </div>
