@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -402,6 +403,15 @@ func GeneratePatchRequest(fields []string, data *domain.Subject, endpoint string
 		for i := 0; i < structTypes.NumField(); i++ {
 			dbTag := structTypes.Field(i).Tag.Get("json")
 			if dbTag == field {
+				if structTypes.Field(i).Type == reflect.TypeOf(domain.NullDate{}) {
+					nullDate := structValues.Field(i).Interface().(domain.NullDate)
+					if nullDate.Valid {
+						payloadMap[field] = nullDate.Time.Format(time.DateOnly)
+					} else {
+						payloadMap[field] = ""
+					}
+					break
+				}
 				payloadMap[field] = structValues.Field(i).Interface()
 				break
 			}
@@ -479,6 +489,31 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			},
 			id: 1,
 		},
+		{
+			handlerTest: handlerTestCase{
+				name: "Jamie Doe (recruitment_exclude_all_date -> \"2023-09-20\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "Jamie Doe (recruitment_exclude_all_date -> \"\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
+		// TODO: "Jamie Doe (recruitment_exclude_all_date -> improper-date)",
 	}
 
 	for _, tc := range tests {
