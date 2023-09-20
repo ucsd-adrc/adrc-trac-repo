@@ -22,13 +22,13 @@ function Header({
   currSubject,
   subjectList,
   setIndex,
-  setSubjectList,
+  changeHandler,
 }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>
-  setSubjectList: Dispatch<SetStateAction<SubjectData[]>>
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent) => void
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectSearchList = useMemo(() => (
@@ -97,48 +97,6 @@ function Header({
     }
   }
 
-  // handle setting data
-  const handleChange = (event: React.KeyboardEvent | React.FocusEvent) => {
-    // require "Enter" if Keyboard event
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
-    }
-
-    // otherwise, trigger on any Focus (blur) event
-    const { name, value } = (event.target as HTMLInputElement)
-    const fieldname = (name as keyof SubjectData)
-
-    // require change to target to trigger update
-    if (currSubject[fieldname] === value) {
-      return
-    }
-
-    setSubjectList(subjectList.map((subject, ind) => {
-      if (ind !== currIndex) {
-        return subject;
-      }
-
-      const newSubject = {
-        ...subject,
-        [fieldname]: value,
-      }
-
-      newSubject.initials = getInitials(newSubject)
-
-      fetch(`${endpoints.subjects}/${currSubject.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ [fieldname]: value })
-        }
-      ).catch(err => console.log(err))
-
-      return newSubject
-    }))
-  }
-
   return (
     <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
       <div className="lg:col-span-3 space-y-3">
@@ -153,8 +111,8 @@ function Header({
               labelPrompt="First"
               className="grid gap-1"
               defaultOption={currSubject.first_name}
-              onBlur={handleChange}
-              onKeyDown={handleChange}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <div id="mnameCol" className="flex-grow-2 space-y-1">
@@ -164,8 +122,8 @@ function Header({
               labelPrompt="Middle"
               className="grid gap-1"
               defaultOption={currSubject.middle_name}
-              onBlur={handleChange}
-              onKeyDown={handleChange}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <div id="lnameCol" className="flex-grow-3 space-y-1">
@@ -175,8 +133,8 @@ function Header({
               labelPrompt="Last"
               className="grid gap-1"
               defaultOption={currSubject.last_name}
-              onBlur={handleChange}
-              onKeyDown={handleChange}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <div id="initsCol" className="flex-1 space-y-1">
@@ -187,8 +145,8 @@ function Header({
               labelPrompt="Initials"
               className="grid gap-1 bg-"
               defaultOption={currSubject.initials}
-              onBlur={handleChange}
-              onKeyDown={handleChange}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -270,6 +228,54 @@ export function Subjects({
   const [currIndex, setIndex] = useState(0)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
+  // handle setting data
+  const handleChange = (event: React.KeyboardEvent | React.FocusEvent) => {
+    // require "Enter" if Keyboard event
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return
+    }
+
+    // require "ctrl+Enter" for textarea elements
+    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
+      return
+    }
+
+    // otherwise, trigger on any Focus (blur) event
+    const { name, value } = (event.target as HTMLInputElement)
+    const fieldname = (name as keyof SubjectData)
+
+    // require change to target to trigger update
+    if (currSubject[fieldname] === value) {
+      return
+    }
+
+    setSubjectList(subjectList.map((subject, ind) => {
+      if (ind !== currIndex) {
+        return subject;
+      }
+
+      const newSubject = {
+        ...subject,
+        [fieldname]: value,
+      }
+
+      newSubject.initials = getInitials(newSubject)
+
+      fetch(`${endpoints.subjects}/${currSubject.id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ [fieldname]: value })
+        }
+      ).catch(err => console.log(err))
+
+      return newSubject
+    }))
+  }
+
+
   useEffect(() => {
     console.log(subjectList[currIndex])
     setSubject(subjectList[currIndex])
@@ -301,7 +307,7 @@ export function Subjects({
         currSubject={currSubject}
         subjectList={subjectList}
         setIndex={setIndex}
-        setSubjectList={setSubjectList}
+        changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
