@@ -20,6 +20,28 @@ func (nt *NullDate) MarshalJSON() ([]byte, error) {
 	return json.Marshal(nil)
 }
 
+func (nt *NullDate) UnmarshalJSON(data []byte) error {
+	var str string
+	if err := json.Unmarshal(data, &str); err != nil {
+		return err
+	}
+
+	if str == "" {
+		nt.Valid = false
+		nt.Time = time.Time{}
+	} else {
+		parsedTime, err := time.Parse(time.DateOnly, str)
+		if err != nil {
+			return err
+		}
+
+		nt.Valid = true
+		nt.Time = parsedTime
+	}
+
+	return nil
+}
+
 // HTTP response w/ retrieved data in JSON body for GET requests.
 type getRenderer[T any] struct {
 	Data           []T `json:"data"`
