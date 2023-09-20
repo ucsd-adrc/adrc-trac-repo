@@ -108,6 +108,11 @@ function Header({
     const { name, value } = (event.target as HTMLInputElement)
     const fieldname = (name as keyof SubjectData)
 
+    // require change to target to trigger update
+    if (currSubject[fieldname] === value) {
+      return
+    }
+
     setSubjectList(subjectList.map((subject, ind) => {
       if (ind !== currIndex) {
         return subject;
