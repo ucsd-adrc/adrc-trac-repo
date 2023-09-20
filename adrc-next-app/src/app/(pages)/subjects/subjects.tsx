@@ -250,17 +250,21 @@ export function Subjects({
     }
 
     setSubjectList(subjectList.map((subject, ind) => {
+      // modifications only apply to current subject
       if (ind !== currIndex) {
         return subject;
       }
 
+      // use spread operator to deep copy, modifying the changed field
       const newSubject = {
         ...subject,
         [fieldname]: value,
       }
 
+      // handle initial generation
       newSubject.initials = getInitials(newSubject)
 
+      // push changes to db using subject endpoint's PATCH handler
       fetch(`${endpoints.subjects}/${currSubject.id}`,
         {
           method: "PATCH",
@@ -271,6 +275,7 @@ export function Subjects({
         }
       ).catch(err => console.log(err))
 
+      // map to subject w/ changes to field + generated initials
       return newSubject
     }))
   }
