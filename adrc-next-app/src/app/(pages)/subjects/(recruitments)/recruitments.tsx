@@ -52,7 +52,13 @@ async function getMedRecordData(subjId: number) {
   return medRecords
 }
 
-export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
+export function Recruitments({
+  subjectData,
+  changeHandler
+}: {
+  subjectData?: SubjectData,
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+}) {
   subjectData = subjectData!
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
@@ -105,7 +111,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
           <div className="space-y-5 sm:space-y-0 sm:flex sm:items-center gap-5 justify-between">
             <FormField
               inputType="checkbox"
-              labelName="excludeCheck"
+              labelName="recruitment_exclude_all_protocols"
               labelPrompt="Exclude from ALL Studies"
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
@@ -113,27 +119,32 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               radioOptions={[""]}
               defaultOption={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
               key={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
+              onChange={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="excludeDate"
+              labelName="recruitment_exclude_all_date"
               labelPrompt="Date Excluded"
               defaultOption={subjectData.recruitment_exclude_all_date ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <FormField
             inputType="textarea"
-            labelName="excludeComments"
+            labelName="recruitment_exclude_all_reason"
             labelPrompt="Comments regarding Exclusion from ALL Studies"
             className="flex-1 grid gap-1"
             defaultOption={subjectData.recruitment_exclude_all_reason}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
         <hr />
         <div id="initInfo" className="flex-wrap space-y-3 xl:space-y-0 xl:flex gap-5">
           <div className="flex-1 space-y-3">
             <Dropdown
-              labelName="initSource"
+              labelName="recruitment_referral_source_id"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
@@ -141,7 +152,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               defaultValue={subjectData.recruitment_referral_source_id}
             />
             <Dropdown
-              labelName="initPeer"
+              labelName="recruitment_referral_is_nonprof"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
@@ -149,7 +160,7 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
               defaultValue={subjectData.recruitment_referral_is_nonprof ? 1 : 2}
             />
             <Dropdown
-              labelName="initResearch"
+              labelName="recruitment_facilitating_program_id"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
@@ -160,10 +171,12 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
           <div className="space-y-3">
             <FormField
               inputType="date"
-              labelName="initDate"
+              labelName="recruitment_initial_contact_date"
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] xl:w-[8rem]"
               defaultOption={subjectData.recruitment_initial_contact_date ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <Dropdown
               labelName="initName"
@@ -177,17 +190,21 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
           <div id="commentsInfo" className="flex-1 space-y-3">
             <FormField
               inputType="textarea"
-              labelName="referralComments"
+              labelName="recruitment_referral_comments"
               labelPrompt="Comments about Referral Source or Research Inquiry"
               className="grid gap-1"
               defaultOption={subjectData.recruitment_referral_comments}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="textarea"
-              labelName="sourceComments"
+              labelName="recruitment_comments"
               labelPrompt="Comments regarding Contact Availability"
               className="grid gap-1"
               defaultOption={subjectData.recruitment_comments}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <div id="previewInfo" className="grid">
@@ -208,43 +225,53 @@ export function Recruitments({ subjectData }: { subjectData?: SubjectData }) {
             <div className="shrink-0 self-end">Authorization / Packet</div>
             <FormField
               inputType="date"
-              labelName="subDate1"
+              labelName="recruitment_packet_mailed_date_1"
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_packet_mailed_date_1 ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="subDate2"
+              labelName="recruitment_packet_mailed_date_2"
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_packet_mailed_date_2 ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="recDate"
+              labelName="recruitment_signed_auth_received"
               labelPrompt="Received"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_signed_auth_received ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             {faxSheetBtn}
           </div>
           <div className="flex gap-3">
             <FormField
               inputType="date"
-              labelName="permDate"
+              labelName="recruitment_perm_provide_enrollment_status_receive_date"
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
               defaultOption={subjectData.recruitment_perm_provide_enrollment_status_receive_date ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="sendDate"
+              labelName="recruitment_enrollment_status_send_date"
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
               defaultOption={subjectData.recruitment_enrollment_status_send_date ?? ""}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>

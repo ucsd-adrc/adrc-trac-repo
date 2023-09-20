@@ -28,7 +28,7 @@ function Header({
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent) => void
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectSearchList = useMemo(() => (
@@ -229,7 +229,7 @@ export function Subjects({
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
   // handle setting data
-  const handleChange = (event: React.KeyboardEvent | React.FocusEvent) => {
+  const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
     // require "Enter" if Keyboard event
     if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
       return
@@ -295,7 +295,7 @@ export function Subjects({
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned />,
-    Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} />,
+    Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
