@@ -126,8 +126,7 @@ export function Recruitments({
               labelName="recruitment_exclude_all_date"
               labelPrompt="Date Excluded"
               defaultOption={subjectData.recruitment_exclude_all_date ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
           </div>
           <FormField
@@ -175,8 +174,7 @@ export function Recruitments({
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] xl:w-[8rem]"
               defaultOption={subjectData.recruitment_initial_contact_date ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
             <Dropdown
               labelName="initName"
@@ -229,8 +227,7 @@ export function Recruitments({
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_packet_mailed_date_1 ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
             <FormField
               inputType="date"
@@ -238,8 +235,7 @@ export function Recruitments({
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_packet_mailed_date_2 ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
             <FormField
               inputType="date"
@@ -247,8 +243,7 @@ export function Recruitments({
               labelPrompt="Received"
               className="flex-1 grid items-end"
               defaultOption={subjectData.recruitment_signed_auth_received ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
             {faxSheetBtn}
           </div>
@@ -260,8 +255,7 @@ export function Recruitments({
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
               defaultOption={subjectData.recruitment_perm_provide_enrollment_status_receive_date ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
             <FormField
               inputType="date"
@@ -270,8 +264,7 @@ export function Recruitments({
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
               defaultOption={subjectData.recruitment_enrollment_status_send_date ?? ""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
           </div>
         </div>
