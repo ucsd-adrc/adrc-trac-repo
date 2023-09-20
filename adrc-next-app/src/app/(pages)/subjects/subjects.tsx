@@ -241,11 +241,12 @@ export function Subjects({
     }
 
     // otherwise, trigger on any Focus (blur) event
-    const { name, value } = (event.target as HTMLInputElement)
+    const { name, value, checked, type } = (event.target as HTMLInputElement)
     const fieldname = (name as keyof SubjectData)
+    const newVal = type === 'checkbox' ? checked : value
 
     // require change to target to trigger update
-    if (currSubject[fieldname] === value) {
+    if (currSubject[fieldname] === newVal) {
       return
     }
 
@@ -258,7 +259,7 @@ export function Subjects({
       // use spread operator to deep copy, modifying the changed field
       const newSubject = {
         ...subject,
-        [fieldname]: value,
+        [fieldname]: newVal,
       }
 
       // handle initial generation
@@ -271,7 +272,7 @@ export function Subjects({
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ [fieldname]: value })
+          body: JSON.stringify({ [fieldname]: newVal })
         }
       ).catch(err => console.log(err))
 
