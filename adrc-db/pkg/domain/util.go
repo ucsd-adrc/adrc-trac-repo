@@ -4,10 +4,58 @@ import (
 	"database/sql"
 	"encoding/json"
 	"net/http"
+	"reflect"
+	"strconv"
 	"time"
 
 	"github.com/go-chi/render"
 )
+
+type Bool struct {
+	bool
+}
+
+func (b *Bool) MarshalJSON() ([]byte, error) {
+	return json.Marshal(b.bool)
+}
+
+func (b *Bool) UnmarshalJSON(data []byte) error {
+	// parse json --> str
+	var str string
+	if err := json.Unmarshal(data, &str); err != nil {
+		return err
+	}
+
+	// try to conv str --> bool
+	parsedBool, err := strconv.ParseBool(str)
+	if err == nil {
+		b.bool = parsedBool
+		return nil
+	}
+
+	// try to conv str --> int
+	parsedInt, err := strconv.Atoi(str)
+	if err != nil {
+		return err
+	}
+
+	// try to conv int --> bool
+	if parsedInt == 0 {
+		b.bool = false
+		return nil
+	}
+
+	if parsedInt == 1 {
+		b.bool = true
+		return nil
+	}
+
+	// err if unable to conv int --> bool
+	return &json.UnmarshalTypeError{
+		Value: str,
+		Type:  reflect.TypeOf(b.bool),
+	}
+}
 
 type NullDate struct {
 	sql.NullTime
