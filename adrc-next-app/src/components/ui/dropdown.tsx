@@ -1,5 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
-import React, { ChangeEvent, HTMLProps } from "react";
+import React, { ChangeEvent, ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
   labelName,
@@ -10,6 +10,7 @@ export default function Dropdown({
   datalist = ENUM_PLACEHOLDER,
   placeholder,
   defaultValue,
+  onChange,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -19,12 +20,14 @@ export default function Dropdown({
   datalist?: { [key: number]: string };
   placeholder?: string;
   defaultValue?: string | number | readonly string[];
+  onChange?: ChangeEventHandler;
 }): React.JSX.Element {
 
   const [selectedValue, setSelectedValue] = React.useState(defaultValue);
 
   const handleChange = (event: ChangeEvent) => {
-    setSelectedValue((event.target as HTMLInputElement).value);
+    setSelectedValue((event.target as HTMLInputElement).value)
+    onChange ? onChange(event) : {}
   };
 
   return (
