@@ -15,11 +15,11 @@ type Subject struct {
 	MiddleName             string    `json:"middle_name"`
 	LastName               string    `json:"last_name" validate:"required"`
 	Initials               string    `json:"initials" validate:"isdefault"`
-	ExcludeAll             bool      `json:"recruitment_exclude_all_protocols"`
+	ExcludeAll             Bool      `json:"recruitment_exclude_all_protocols"`
 	ExcludeProtocolsDate   NullDate  `json:"recruitment_exclude_all_date" validate:"omitempty"`
 	ExcludeProtocolsReason string    `json:"recruitment_exclude_all_reason"`
 	ReferralSourceID       int       `json:"recruitment_referral_source_id"`
-	ReferralIsNonProf      bool      `json:"recruitment_referral_is_nonprof"`
+	ReferralIsNonProf      Bool      `json:"recruitment_referral_is_nonprof"`
 	FacilitatingProgramID  int       `json:"recruitment_facilitating_program_id"`
 	InitialContactDate     NullDate  `json:"recruitment_initial_contact_date" validate:"omitempty"`
 	ReferralComments       string    `json:"recruitment_referral_comments"`
