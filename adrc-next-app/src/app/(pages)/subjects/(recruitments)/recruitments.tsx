@@ -149,6 +149,7 @@ export function Recruitments({
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
               defaultValue={subjectData.recruitment_referral_source_id}
+              onChange={changeHandler}
             />
             <Dropdown
               labelName="recruitment_referral_is_nonprof"
@@ -157,6 +158,7 @@ export function Recruitments({
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
               defaultValue={subjectData.recruitment_referral_is_nonprof ? 1 : 2}
+              onChange={changeHandler}
             />
             <Dropdown
               labelName="recruitment_facilitating_program_id"
@@ -165,6 +167,7 @@ export function Recruitments({
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
               defaultValue={subjectData.recruitment_facilitating_program_id}
+              onChange={changeHandler}
             />
           </div>
           <div className="space-y-3">
