@@ -513,6 +513,18 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			},
 			id: 1,
 		},
+		{
+			handlerTest: handlerTestCase{
+				name: "Jamie Doe (recruitment_exclude_all_protocols -> \"\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedSubjectBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
 		// TODO: "Jamie Doe (recruitment_exclude_all_date -> improper-date)",
 	}
 
