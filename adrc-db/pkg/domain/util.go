@@ -2,10 +2,11 @@ package domain
 
 import (
 	"database/sql"
+	"database/sql/driver"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"reflect"
-	"strconv"
 	"time"
 
 	"github.com/go-chi/render"
@@ -47,6 +48,42 @@ func (b *Bool) UnmarshalJSON(data []byte) error {
 		Value: string(data[:]),
 		Type:  reflect.TypeOf(b.bool),
 	}
+}
+
+// Scan implements the Scanner interface
+// Define how sql driver should handle reading from database for the custom struct
+func (b *Bool) Scan(data interface{}) error {
+	if data == nil {
+		b.bool = false
+		return nil
+	}
+
+	switch dType := data.(type) {
+	case int:
+		if dType == 0 {
+			b.bool = false
+			return nil
+		}
+		if dType == 1 {
+			b.bool = true
+			return nil
+		}
+
+		return fmt.Errorf("type: non-{0,1} int value cannot convert to bool")
+	case bool:
+		b.bool = dType
+		return nil
+	case *any:
+		return fmt.Errorf("type: %v cannot convert to bool", dType)
+	}
+
+	return nil
+}
+
+// Value implements the driver Valuer interface
+// Define how sql driver should handle writing to database for the custom struct
+func (b Bool) Value() (driver.Value, error) {
+	return b.bool, nil
 }
 
 type NullDate struct {
