@@ -29,7 +29,7 @@ way it would be used to populate data on the Protocols page.
 | name                            | rename                     | type    | default value | events | notes / constraints |
 | ------------------------------- | -------------------------- | ------- | ------------- | ------ | ------------------- |
 | protocol_rec_id                 | id                         | INT     | AUTOINC       |        | diff from Combo677  |
-| protocol_status                 | status                     | INT     |               |        | fkey into combo_tbl |
+| protocol_status                 | status_id                  | INT     |               |        | fkey into combo_tbl |
 | protocol_start_date             | start_date                 | DATE    |               |        | required?           |
 | protocol_end_date               | end_date                   | DATE    |               |        | requred?            |
 | protocol_title                  | title                      | VARCHAR |               |        | max 255?            |
@@ -37,7 +37,7 @@ way it would be used to populate data on the Protocols page.
 | protocol_description            | description                | TEXT    |               |        |                     |
 | primary_investigator_rec_id     | primary_investigator_id    | INT     |               |        | fkey into tbl_staff |
 | secondary_investigator_rec_id   | secondary_investigator_id  | INT     |               |        | fkey into tbl_staff |
-| funding_source                  | funding_src_id             |         |               |        | missing combo?      |
+| funding_source                  | funding_src_id             |         |               |        | fkey into combo_tbl |
 | funding_period_begin            | funding_start_date         | DATE    |               |        |                     |
 | funding_period_end              | funding_end_date           | DATE    |               |        |                     |
 | grant_number                    |                            | INT     |               |        | ID?                 |
@@ -62,7 +62,9 @@ way it would be used to populate data on the Protocols page.
 | age_max                         | subject_age_max            | DATE    |               |        |                     |
 | mmse_min                        | subject_mmse_min           | DATE    |               |        |                     |
 | mmse_max                        | subject_mmse_max           | DATE    |               |        |                     |
-| english_only/spanish_only/...   | subject_language_id        | INT     |               |        | fkey into combo_tbl |
+| english_only                    | subject_lang_english       | BOOL    |               |        |                     |
+| spanish_only                    | subject_lang_spanish       | BOOL    |               |        |                     |
+| english_and_spanish             | subject_lang_bilingual     | BOOL    |               |        |                     |
 | scannerType                     | scanner_type_id            | INT     |               |        | fkey into combo_tbl |
 | scannerLocation                 | scanner_location           | VARCHAR |               |        | 255?                |
 | require_blood                   | require_blood_work         | BOOL    |               |        |                     |
@@ -83,7 +85,7 @@ way it would be used to populate data on the Protocols page.
 - funding_source seems to be a combo ID that's missing it's table
 - protocol_number_of_subjects could be a separate query rather than a field
 - adrc_enroll_necessary_no/adrc_enroll_necessary_yes consolidated into a single field (combo id)
-- english_only, spanish_only, english_and_spanish consolidated into a single field (combo id)
+- english_only, spanish_only, english_and_spanish can be consolidated into a single field (combo id)
 - require_pet - was requested to create separate PET Tau vs PET Amyloid fields. Which one did the existing PET field go to?
 - How to more efficiently represent select-multi fields? (check all that apply)
   - dx\_\[diagnosis here\]: Protocol Data Subject Diagnosis (should this even be here?)
@@ -101,6 +103,7 @@ The following will be created similarly
 - combo_protocol_status (list)
 - combo_subject_language (Eng, Spn, Eng + Spn)
 - combo_scanner_type (1.5, 3T)
+- combo_funding_src (list)
 
 #### Untransferred fields
 
@@ -119,6 +122,34 @@ Combo677 (Find by ID)
 AccessDB `tbl_protocol` table transferred over as `transfer_protocol`.
 
 The following will be a thread of issues noticed during data transfer:
+
+```sql
+mysql> SELECT
+    english_only,
+    spanish_only,
+    english_and_spanish
+FROM adrc.transfer_protocol
+WHERE
+    (english_only = 0x01 AND spanish_only = 0x01) OR
+    (english_only = 0x01 AND english_and_spanish = 0x01) OR
+    (spanish_only = 0x01 AND english_and_spanish = 0x01);
++----------------------------+----------------------------+------------------------------------------+
+| english_only               | spanish_only               | english_and_spanish                      |
++----------------------------+----------------------------+------------------------------------------+
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x01                       | 0x01                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x00                       | 0x01                       | 0x01                                     |
+| 0x01                       | 0x01                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x01                       | 0x01                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
+| 0x01                       | 0x00                       | 0x01                                     |
++----------------------------+----------------------------+------------------------------------------+
+11 rows in set (0.00 sec)
+```
 
 [1]: .\frm-transfer.md
 [2]: ../../adrc-db/sql/init/03_tbl_protocols.sql
