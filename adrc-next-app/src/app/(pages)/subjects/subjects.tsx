@@ -243,7 +243,16 @@ export function Subjects({
     // otherwise, trigger on any Focus (blur) event
     const { name, value, checked, type } = (event.target as HTMLInputElement)
     const fieldname = (name as keyof SubjectData)
-    const newVal = type === 'checkbox' ? checked : value
+    const newVal = (() => {
+      switch (type) {
+        case 'checkbox':
+          return checked
+        case 'select-one':
+          return Number(value)
+        default:
+          return value
+      }
+    })()
 
     // require change to target to trigger update
     if (currSubject[fieldname] === newVal) {
