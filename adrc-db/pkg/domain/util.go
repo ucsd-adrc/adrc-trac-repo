@@ -20,22 +20,14 @@ func (b Bool) MarshalJSON() ([]byte, error) {
 }
 
 func (b *Bool) UnmarshalJSON(data []byte) error {
-	// parse json --> str
-	var str string
-	if err := json.Unmarshal(data, &str); err != nil {
-		return err
-	}
-
-	// try to conv str --> bool
-	parsedBool, err := strconv.ParseBool(str)
-	if err == nil {
-		b.bool = parsedBool
+	// try to parse as bool (1/2 allowed forms); continue if able to parse
+	if err := json.Unmarshal(data, &b.bool); err == nil {
 		return nil
 	}
 
-	// try to conv str --> int
-	parsedInt, err := strconv.Atoi(str)
-	if err != nil {
+	// try to parse as int (2/2 allowed forms); err if unable to parse
+	var parsedInt int
+	if err := json.Unmarshal(data, &parsedInt); err != nil {
 		return err
 	}
 
@@ -52,7 +44,7 @@ func (b *Bool) UnmarshalJSON(data []byte) error {
 
 	// err if unable to conv int --> bool
 	return &json.UnmarshalTypeError{
-		Value: str,
+		Value: string(data[:]),
 		Type:  reflect.TypeOf(b.bool),
 	}
 }
