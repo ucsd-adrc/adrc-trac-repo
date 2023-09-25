@@ -15,7 +15,7 @@ type Bool struct {
 	bool
 }
 
-func (b *Bool) MarshalJSON() ([]byte, error) {
+func (b Bool) MarshalJSON() ([]byte, error) {
 	return json.Marshal(b.bool)
 }
 
