@@ -3,7 +3,7 @@
 Refer to [frm-transfer.md][1] section on "Transfer Procedure" for details on
 deciding which fields to extract from AccessDB tables.
 
-Refer to [03_tbl_protocols.sql][2] for an idempotent initialization of the "adrc"
+Refer to [02_tbl_protocol.sql][2] for an idempotent initialization of the "adrc"
 database (if needed) on a local "adrc-sql" docker container hosting a MySQL
 server. The sql script also defines the structure of the protocols table the
 way it would be used to populate data on the Protocols page.
@@ -23,7 +23,7 @@ way it would be used to populate data on the Protocols page.
 > - default values for [.env][5] file assumed
 
 Data is copied from AccessDB to MySQL via the ODBC transfer method described in
-[table-notes.md][7]. The transferred data will be referred to as `transfer_protocol` while the initalized table from the [`03_tbl_protocols.sql`][2] will be referred to as `tbl_protocol`.
+[table-notes.md][7]. The transferred data will be referred to as `transfer_protocol` while the initalized table from the [`02_tbl_protocol.sql`][2] will be referred to as `tbl_protocol`.
 
 Data will be transferred frm the `transfer_protocol` copied from AccessDB to the `tbl_protocol` to be used in production via the [protocol_transfer.sql][8] script. This will populate the table with data chosen to be transferred over (based off inspection of form fields in relevant pages). Any reverse referencing to determine combo table IDs from values in the transferred data is done here as well.
 
@@ -255,7 +255,7 @@ protocol_ucsd_IRB_Number: Zlatar-Subjective Cognitive Decline (SCD) R01
 ```
 
 [1]: .\frm-transfer.md
-[2]: ../../adrc-db/sql/init/03_tbl_protocols.sql
+[2]: ../../adrc-db/sql/init/02_tbl_protocol.sql
 [3]: ../../adrc-db/sql/scripts/run-query.ps1
 [4]: ../../adrc-db/sql/scripts/connect-sql.ps1
 [5]: ../../adrc-db/.env

@@ -3,7 +3,7 @@
 Refer to [frm-transfer.md][1] for details on deciding fields to extract from
 AccessDB tables.
 
-Refer to [subj_init.sql][2] for an idempotent initialization of the "adrc"
+Refer to [01_tbl_subject.sql][2] for an idempotent initialization of the "adrc"
 database on a local "adrc-sql" docker container hosting a MySQL server.
 
 > Use [run-query.ps1][3] as a powershell script to run any sql files on
