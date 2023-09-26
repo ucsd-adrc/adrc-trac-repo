@@ -1,17 +1,17 @@
 CREATE DATABASE IF NOT EXISTS test;
 GRANT ALL ON `test`.* TO 'adrc-user'@'%';
 
-DROP TABLE      IF EXISTS test.enum_referred_status;
-CREATE TABLE    test.enum_referred_status   LIKE adrc.enum_referred_status;
-INSERT INTO     test.enum_referred_status   SELECT * FROM adrc.enum_referred_status;
+DROP TABLE      IF EXISTS test.combo_referred_status;
+CREATE TABLE    test.combo_referred_status   LIKE adrc.combo_referred_status;
+INSERT INTO     test.combo_referred_status   SELECT * FROM adrc.combo_referred_status;
 
-DROP TABLE      IF EXISTS test.enum_referral_src;
-CREATE TABLE    test.enum_referral_src   LIKE adrc.enum_referral_src;
-INSERT INTO     test.enum_referral_src   SELECT * FROM adrc.enum_referral_src;
+DROP TABLE      IF EXISTS test.combo_referral_src;
+CREATE TABLE    test.combo_referral_src   LIKE adrc.combo_referral_src;
+INSERT INTO     test.combo_referral_src   SELECT * FROM adrc.combo_referral_src;
 
-DROP TABLE      IF EXISTS test.enum_facilitating_program;
-CREATE TABLE    test.enum_facilitating_program   LIKE adrc.enum_facilitating_program;
-INSERT INTO     test.enum_facilitating_program   SELECT * FROM adrc.enum_facilitating_program;
+DROP TABLE      IF EXISTS test.combo_facilitating_program;
+CREATE TABLE    test.combo_facilitating_program   LIKE adrc.combo_facilitating_program;
+INSERT INTO     test.combo_facilitating_program   SELECT * FROM adrc.combo_facilitating_program;
 
 DROP TABLE      IF EXISTS test.tbl_subject;
 CREATE TABLE    test.tbl_subject                LIKE adrc.tbl_subject;

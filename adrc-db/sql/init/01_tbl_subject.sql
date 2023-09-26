@@ -1,9 +1,9 @@
--- "combo" table definitions (renamed to "enum" tables)
-CREATE TABLE IF NOT EXISTS adrc.enum_referred_status (
+-- combo table definitions
+CREATE TABLE IF NOT EXISTS adrc.combo_referred_status (
     id      INT         PRIMARY KEY AUTO_INCREMENT,
     enum    VARCHAR(50) UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_referred_status 
+INSERT IGNORE INTO adrc.combo_referred_status 
     (enum)
 VALUES
 	("Accepted"),
@@ -18,11 +18,11 @@ VALUES
 	("ScreenFail")
 ;
 
-CREATE TABLE IF NOT EXISTS adrc.enum_referral_src (
+CREATE TABLE IF NOT EXISTS adrc.combo_referral_src (
     id      INT             PRIMARY KEY AUTO_INCREMENT,
     enum    VARCHAR(255)    UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_referral_src 
+INSERT IGNORE INTO adrc.combo_referral_src 
     (enum)
 VALUES
     ("Health Care Provider"),
@@ -38,11 +38,11 @@ VALUES
     ("Resource Referral Request")
 ;
 
-CREATE TABLE IF NOT EXISTS adrc.enum_facilitating_program (
+CREATE TABLE IF NOT EXISTS adrc.combo_facilitating_program (
     id      INT             PRIMARY KEY AUTO_INCREMENT,
     enum    VARCHAR(50)     UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_facilitating_program 
+INSERT IGNORE INTO adrc.combo_facilitating_program 
     (enum)
 VALUES
     ("Meet and Greet"),
@@ -90,9 +90,9 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_enrollment_status_send_date                     DATETIME,
     -- constraints
     UNIQUE      (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.enum_referral_src(id)
+    FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.combo_referral_src(id)
                                                         ON UPDATE   CASCADE,
-    FOREIGN KEY (recruitment_facilitating_program_id)   REFERENCES  adrc.enum_facilitating_program(id)
+    FOREIGN KEY (recruitment_facilitating_program_id)   REFERENCES  adrc.combo_facilitating_program(id)
                                                         ON UPDATE   CASCADE
 );
 
