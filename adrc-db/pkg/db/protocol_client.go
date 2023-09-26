@@ -82,12 +82,40 @@ func (client protocolClient) Delete(id int) error {
 // Return Protocol entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client protocolClient) ReadByID(subjId int) (domain.Protocol, error) {
+func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	protocol := domain.Protocol{}
 
-	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, subjId)
+	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
 
 	return protocol, err
+}
+
+// Update implements domain.ProtocolAccessor.
+// Return modified entry for Protocol entry updated in table.
+// Return error upon encountering any failure in the query.
+func (client protocolClient) Update(id int, protocol domain.Protocol, fields []string) (domain.Protocol, error) {
+	if len(fields) == 0 {
+		return client.ReadByID(id)
+	}
+
+	query := CreateUpdateQuery(protocolTablename, protocol, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyProtocol := domain.Protocol{}
+
+	protocol.ID = id
+	if _, err := tx.NamedExec(query, protocol); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyProtocol, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyProtocol, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyProtocol, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.ReadByID(protocol.ID)
 }
 
 func NewProtocolClient(msc domain.DBAccessor) domain.ProtocolAccessor {

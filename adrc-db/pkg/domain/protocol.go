@@ -63,6 +63,7 @@ type Protocol struct {
 type ProtocolAccessor interface {
 	Create(Protocol) (int, error)
 	ReadByID(id int) (Protocol, error)
+	Update(int, Protocol, []string) (Protocol, error)
 	Delete(id int) error
 }
 
