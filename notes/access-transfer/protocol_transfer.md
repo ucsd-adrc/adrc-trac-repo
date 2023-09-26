@@ -100,6 +100,7 @@ Data will be transferred frm the `transfer_protocol` copied from AccessDB to the
 - protocol_ucsd_IRB_Number seems like uses alphnumberic keys, renamed for clarity
   - see [Access -> MySql](#access---mysql) below for details
 - grant_number is similarly named despite being alphanumeric, renamed for clarity
+- assigned_query_count could be a separate query as opposed to a separate field
 
 #### Related tables
 
