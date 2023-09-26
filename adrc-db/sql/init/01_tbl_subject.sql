@@ -1,7 +1,7 @@
 -- combo table definitions
 CREATE TABLE IF NOT EXISTS adrc.combo_referred_status (
     id      INT         PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(50) UNIQUE
+    enum    VARCHAR(255) UNIQUE
 );
 INSERT IGNORE INTO adrc.combo_referred_status 
     (enum)
@@ -40,7 +40,7 @@ VALUES
 
 CREATE TABLE IF NOT EXISTS adrc.combo_facilitating_program (
     id      INT             PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(50)     UNIQUE
+    enum    VARCHAR(255)     UNIQUE
 );
 INSERT IGNORE INTO adrc.combo_facilitating_program 
     (enum)
@@ -60,10 +60,10 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     id          INT             PRIMARY KEY AUTO_INCREMENT,
     create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
-    create_by   VARCHAR(50)     DEFAULT "",
+    create_by   VARCHAR(255)     DEFAULT "",
     regtry_id   INT             UNIQUE,
     first_name  VARCHAR(255)    NOT NULL,
-    middle_name VARCHAR(50)     DEFAULT "",
+    middle_name VARCHAR(255)     DEFAULT "",
     last_name   VARCHAR(255)    NOT NULL,
     initials    VARCHAR(3)      GENERATED ALWAYS AS (
         CONCAT(
@@ -158,12 +158,12 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id              INT             PRIMARY KEY AUTO_INCREMENT,
     create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                     ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(50)     DEFAULT "",
+    create_by       VARCHAR(255)     DEFAULT "",
     first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(50)     DEFAULT "",
+    middle_name     VARCHAR(255)     DEFAULT "",
     last_name       VARCHAR(255)    NOT NULL,
-    organization    VARCHAR(60),
-    department      VARCHAR(100),
+    organization    VARCHAR(255),
+    department      VARCHAR(255),
     tel_primary     VARCHAR(10),
     fax_primary     VARCHAR(10)
 );
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
     id              INT         PRIMARY KEY AUTO_INCREMENT,
     create_date     DATETIME    DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(50) DEFAULT "",
+    create_by       VARCHAR(255) DEFAULT "",
     subject_id      INT,
     staff_id        INT,
     request_date    DATETIME,
