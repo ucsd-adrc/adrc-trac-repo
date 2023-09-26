@@ -26,29 +26,55 @@ way it would be used to populate data on the Protocols page.
 
 ### form field selection
 
-| name                            | rename                    | type    | default value | events | notes / constraints |
-| ------------------------------- | ------------------------- | ------- | ------------- | ------ | ------------------- |
-| protocol_rec_id                 | id                        | INT     | AUTOINC       |        | diff from Combo677  |
-| protocol_status                 | status                    | INT     |               |        | fkey into combo_tbl |
-| protocol_start_date             | start_date                | DATE    |               |        | required?           |
-| protocol_end_date               | end_date                  | DATE    |               |        | requred?            |
-| protocol_title                  | title                     | VARCHAR |               |        | max 255?            |
-| protocol_abbreviation           | abbreviation              | VARCHAR |               |        | max 255? shorter    |
-| protocol_description            | description               | TEXT    |               |        |                     |
-| primary_investigator_rec_id     | primary_investigator_id   | INT     |               |        | fkey into tbl_staff |
-| secondary_investigator_rec_id   | secondary_investigator_id | INT     |               |        | fkey into tbl_staff |
-| funding_source                  | funding_src_id            |         |               |        | missing combo?      |
-| funding_period_begin            | funding_start_date        | DATE    |               |        |                     |
-| funding_period_end              | funding_end_date          | DATE    |               |        |                     |
-| grant_number                    | grant_number              | INT     |               |        | ID?                 |
-| protocol_ucsd_IRB_Number        | ucsd_IRB_num              | INT     |               |        | ID?                 |
-| protocol_ucsd_IRB_submit_date   | ucsd_IRB_submit_date      | DATE    |               |        |                     |
-| protocol_ucsd_IRB_approval_date | ucsd_IRB_approval_date    | DATE    |               |        |                     |
-| protocol_ucsd_IRB_expire_date   | ucsd_IRB_expire_date      | DATE    |               |        |                     |
-| enrollment_period_start_date    | enrollment_start_date     | DATE    |               |        |                     |
-| enrollment_period_end_date      | enrollment_end_date       | DATE    |               |        |                     |
-| protocol_number_of_subjects     | assigned_subjects_count   | INT     |               |        |                     |
-| adrc_enroll_necessary_no        | adrc_enroll_necessary_no  | BOOL    |               |        |                     |
+| name                            | rename                     | type    | default value | events | notes / constraints |
+| ------------------------------- | -------------------------- | ------- | ------------- | ------ | ------------------- |
+| protocol_rec_id                 | id                         | INT     | AUTOINC       |        | diff from Combo677  |
+| protocol_status                 | status                     | INT     |               |        | fkey into combo_tbl |
+| protocol_start_date             | start_date                 | DATE    |               |        | required?           |
+| protocol_end_date               | end_date                   | DATE    |               |        | requred?            |
+| protocol_title                  | title                      | VARCHAR |               |        | max 255?            |
+| protocol_abbreviation           | abbreviation               | VARCHAR |               |        | max 255? shorter    |
+| protocol_description            | description                | TEXT    |               |        |                     |
+| primary_investigator_rec_id     | primary_investigator_id    | INT     |               |        | fkey into tbl_staff |
+| secondary_investigator_rec_id   | secondary_investigator_id  | INT     |               |        | fkey into tbl_staff |
+| funding_source                  | funding_src_id             |         |               |        | missing combo?      |
+| funding_period_begin            | funding_start_date         | DATE    |               |        |                     |
+| funding_period_end              | funding_end_date           | DATE    |               |        |                     |
+| grant_number                    |                            | INT     |               |        | ID?                 |
+| protocol_ucsd_IRB_Number        | ucsd_IRB_num               | INT     |               |        | ID?                 |
+| protocol_ucsd_IRB_submit_date   | ucsd_IRB_submit_date       | DATE    |               |        |                     |
+| protocol_ucsd_IRB_approval_date | ucsd_IRB_approval_date     | DATE    |               |        |                     |
+| protocol_ucsd_IRB_expire_date   | ucsd_IRB_expire_date       | DATE    |               |        |                     |
+| enrollment_period_start_date    | enrollment_start_date      | DATE    |               |        |                     |
+| enrollment_period_end_date      | enrollment_end_date        | DATE    |               |        |                     |
+| protocol_number_of_subjects     | assigned_subjects_count    | INT     |               |        |                     |
+| adrc_enroll_necessary_no        | adrc_enroll_is_necessary   | BOOL    |               |        | fkey into combo_tbl |
+| dx_normal                       | subject_dx_normal          | BOOL    |               |        |                     |
+| dx_mci                          | subject_dx_mci             | BOOL    |               |        |                     |
+| dx_ad                           | subject_dx_ad              | BOOL    |               |        |                     |
+| dx_dlb                          | subject_dx_dlb             | BOOL    |               |        |                     |
+| dx_pdd                          | subject_dx_pdd             | BOOL    |               |        |                     |
+| dx_ftd                          | subject_dx_ftd             | BOOL    |               |        |                     |
+| dx_pdmci                        | subject_dx_pdmci           | BOOL    |               |        |                     |
+| dx_psp                          | subject_dx_psp             | BOOL    |               |        |                     |
+| dx_cbd                          | subject_dx_cbd             | BOOL    |               |        |                     |
+| age_min                         | subject_age_min            | DATE    |               |        |                     |
+| age_max                         | subject_age_max            | DATE    |               |        |                     |
+| mmse_min                        | subject_mmse_min           | DATE    |               |        |                     |
+| mmse_max                        | subject_mmse_max           | DATE    |               |        |                     |
+| english_only/spanish_only/...   | subject_language_id        | INT     |               |        | fkey into combo_tbl |
+| scannerType                     | scanner_type_id            | INT     |               |        | fkey into combo_tbl |
+| scannerLocation                 | scanner_location           | VARCHAR |               |        | 255?                |
+| require_blood                   | require_blood_work         | BOOL    |               |        |                     |
+| protocol_requires_mri           | require_mri                | BOOL    |               |        |                     |
+| require_neuropsych              | require_neuropsych_testing | BOOL    |               |        |                     |
+| protocol_requires_lp            | require_lumbar_puncture    | BOOL    |               |        |                     |
+| require_pet                     | require_pet_tau            | BOOL    |               |        | PET imaging         |
+|                                 | require_pet_amyloid        | BOOL    |               |        |                     |
+|                                 | require_skin_biopsy        | BOOL    |               |        |                     |
+|                                 | require_brain_autopsy      | BOOL    |               |        |                     |
+| require_other                   |                            | BOOL    |               |        |                     |
+| require_other_note              |                            | VARCHAR |               |        | 255?                |
 
 #### Field notes
 
@@ -58,6 +84,7 @@ way it would be used to populate data on the Protocols page.
 - protocol_number_of_subjects could be a separate query rather than a field
 - adrc_enroll_necessary_no/adrc_enroll_necessary_yes consolidated into a single field (combo id)
 - english_only, spanish_only, english_and_spanish consolidated into a single field (combo id)
+- require_pet - was requested to create separate PET Tau vs PET Amyloid fields. Which one did the existing PET field go to?
 - How to more efficiently represent select-multi fields? (check all that apply)
   - dx\_\[diagnosis here\]: Protocol Data Subject Diagnosis (should this even be here?)
   - require\_\[required procedure\]: Protocol Data Study Procedured
@@ -71,8 +98,9 @@ There are a few combo tables that are referenced similar to the enum tables like
 
 The following will be created similarly
 
-- combo_protocol_status
--
+- combo_protocol_status (list)
+- combo_subject_language (Eng, Spn, Eng + Spn)
+- combo_scanner_type (1.5, 3T)
 
 #### Untransferred fields
 
