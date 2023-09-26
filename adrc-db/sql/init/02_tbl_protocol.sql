@@ -79,6 +79,9 @@ VALUES
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_protocol (
     id                          INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date                 DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                                ON UPDATE   CURRENT_TIMESTAMP,
+    create_by                   VARCHAR(255)    DEFAULT "",
     status_id                   INT,
     start_date                  DATE,
     end_date                    DATE,

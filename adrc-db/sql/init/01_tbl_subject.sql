@@ -60,10 +60,10 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     id          INT             PRIMARY KEY AUTO_INCREMENT,
     create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
-    create_by   VARCHAR(255)     DEFAULT "",
+    create_by   VARCHAR(255)    DEFAULT "",
     regtry_id   INT             UNIQUE,
     first_name  VARCHAR(255)    NOT NULL,
-    middle_name VARCHAR(255)     DEFAULT "",
+    middle_name VARCHAR(255)    DEFAULT "",
     last_name   VARCHAR(255)    NOT NULL,
     initials    VARCHAR(3)      GENERATED ALWAYS AS (
         CONCAT(
@@ -158,9 +158,9 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id              INT             PRIMARY KEY AUTO_INCREMENT,
     create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                     ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(255)     DEFAULT "",
+    create_by       VARCHAR(255)    DEFAULT "",
     first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(255)     DEFAULT "",
+    middle_name     VARCHAR(255)    DEFAULT "",
     last_name       VARCHAR(255)    NOT NULL,
     organization    VARCHAR(255),
     department      VARCHAR(255),
@@ -170,10 +170,10 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 
 -- "auxiliary" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
-    id              INT         PRIMARY KEY AUTO_INCREMENT,
-    create_date     DATETIME    DEFAULT     CURRENT_TIMESTAMP
-                                ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(255) DEFAULT "",
+    id              INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                    ON UPDATE   CURRENT_TIMESTAMP,
+    create_by       VARCHAR(255)    DEFAULT "",
     subject_id      INT,
     staff_id        INT,
     request_date    DATETIME,

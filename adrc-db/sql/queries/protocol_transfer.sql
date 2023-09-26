@@ -1,6 +1,8 @@
 INSERT INTO tbl_protocol
 (
     id,
+    create_date,
+    create_by,
     status_id,
     start_date,
     end_date,
@@ -51,6 +53,8 @@ INSERT INTO tbl_protocol
 )
 SELECT 
     A.protocol_rec_id                   AS id,
+    COALESCE(create_date, CURRENT_DATE) AS create_date,
+    COALESCE(create_by, "")             AS create_by,
     B.id                                AS status_id,
     A.protocol_start_date               AS start_date,
     A.protocol_end_date                 AS end_date,
