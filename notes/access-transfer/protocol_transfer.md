@@ -32,23 +32,23 @@ way it would be used to populate data on the Protocols page.
 | protocol_status                 | status_id                  | INT     |               |        | fkey into combo_tbl |
 | protocol_start_date             | start_date                 | DATE    |               |        | required?           |
 | protocol_end_date               | end_date                   | DATE    |               |        | requred?            |
-| protocol_title                  | title                      | VARCHAR |               |        | max 255?            |
-| protocol_abbreviation           | abbreviation               | VARCHAR |               |        | max 255? shorter    |
+| protocol_title                  | title                      | VARCHAR |               |        |                     |
+| protocol_abbreviation           | abbreviation               | VARCHAR |               |        |                     |
 | protocol_description            | description                | TEXT    |               |        |                     |
 | primary_investigator_rec_id     | primary_investigator_id    | INT     |               |        | fkey into tbl_staff |
 | secondary_investigator_rec_id   | secondary_investigator_id  | INT     |               |        | fkey into tbl_staff |
 | funding_source                  | funding_src_id             |         |               |        | fkey into combo_tbl |
 | funding_period_begin            | funding_start_date         | DATE    |               |        |                     |
 | funding_period_end              | funding_end_date           | DATE    |               |        |                     |
-| grant_number                    |                            | INT     |               |        | ID?                 |
-| protocol_ucsd_IRB_Number        | ucsd_IRB_num               | INT     |               |        | ID?                 |
+| grant_number                    | grant_key                  | VARCHAR |               |        | renamed for clarity |
+| protocol_ucsd_IRB_Number        | ucsd_IRB_key               | VARCHAR |               |        | name + dirty data   |
 | protocol_ucsd_IRB_submit_date   | ucsd_IRB_submit_date       | DATE    |               |        |                     |
 | protocol_ucsd_IRB_approval_date | ucsd_IRB_approval_date     | DATE    |               |        |                     |
 | protocol_ucsd_IRB_expire_date   | ucsd_IRB_expire_date       | DATE    |               |        |                     |
 | enrollment_period_start_date    | enrollment_start_date      | DATE    |               |        |                     |
 | enrollment_period_end_date      | enrollment_end_date        | DATE    |               |        |                     |
 | protocol_number_of_subjects     | assigned_subjects_count    | INT     |               |        |                     |
-| adrc_enroll_necessary_no        | adrc_enroll_is_necessary   | BOOL    |               |        | fkey into combo_tbl |
+| adrc_enroll_necessary_yes       | adrc_enroll_is_necessary   | BOOL    |               |        | fkey into combo_tbl |
 | dx_normal                       | subject_dx_normal          | BOOL    |               |        |                     |
 | dx_mci                          | subject_dx_mci             | BOOL    |               |        |                     |
 | dx_ad                           | subject_dx_ad              | BOOL    |               |        |                     |
@@ -58,15 +58,15 @@ way it would be used to populate data on the Protocols page.
 | dx_pdmci                        | subject_dx_pdmci           | BOOL    |               |        |                     |
 | dx_psp                          | subject_dx_psp             | BOOL    |               |        |                     |
 | dx_cbd                          | subject_dx_cbd             | BOOL    |               |        |                     |
-| age_min                         | subject_age_min            | DATE    |               |        |                     |
-| age_max                         | subject_age_max            | DATE    |               |        |                     |
-| mmse_min                        | subject_mmse_min           | DATE    |               |        |                     |
-| mmse_max                        | subject_mmse_max           | DATE    |               |        |                     |
+| age_min                         | subject_age_min            | INT     |               |        |                     |
+| age_max                         | subject_age_max            | INT     |               |        |                     |
+| mmse_min                        | subject_mmse_min           | INT     |               |        |                     |
+| mmse_max                        | subject_mmse_max           | INT     |               |        |                     |
 | english_only                    | subject_lang_english       | BOOL    |               |        |                     |
 | spanish_only                    | subject_lang_spanish       | BOOL    |               |        |                     |
 | english_and_spanish             | subject_lang_bilingual     | BOOL    |               |        |                     |
 | scannerType                     | scanner_type_id            | INT     |               |        | fkey into combo_tbl |
-| scannerLocation                 | scanner_location           | VARCHAR |               |        | 255?                |
+| scannerLocation                 | scanner_location           | VARCHAR |               |        |                     |
 | require_blood                   | require_blood_work         | BOOL    |               |        |                     |
 | protocol_requires_mri           | require_mri                | BOOL    |               |        |                     |
 | require_neuropsych              | require_neuropsych_testing | BOOL    |               |        |                     |
@@ -76,7 +76,7 @@ way it would be used to populate data on the Protocols page.
 |                                 | require_skin_biopsy        | BOOL    |               |        |                     |
 |                                 | require_brain_autopsy      | BOOL    |               |        |                     |
 | require_other                   |                            | BOOL    |               |        |                     |
-| require_other_note              |                            | VARCHAR |               |        | 255?                |
+| require_other_note              |                            | VARCHAR |               |        |                     |
 
 #### Field notes
 
@@ -92,6 +92,9 @@ way it would be used to populate data on the Protocols page.
   - require\_\[required procedure\]: Protocol Data Study Procedured
   - difficult to handle select-multi as a combo (exponentially increasing combinations)
   - lazy/current soln: separate fields for option ([]BOOL)
+- protocol_ucsd_IRB_Number seems like uses alphnumberic keys, renamed for clarity
+  - see [Access -> MySql](#access---mysql) below for details
+- grant_number is similarly named despite being alphanumeric, renamed for clarity
 
 #### Related tables
 
@@ -100,10 +103,11 @@ There are a few combo tables that are referenced similar to the enum tables like
 
 The following will be created similarly
 
-- combo_protocol_status (list)
-- combo_subject_language (Eng, Spn, Eng + Spn)
-- combo_scanner_type (1.5, 3T)
-- combo_funding_src (list)
+- transfer: combo_protocol_status (list)
+- ~~create: combo_subject_language (Eng, Spn, Eng + Spn)~~
+  > still debating this for now. transferring multi-select --> combo is hard
+- create: combo_scanner_type (1.5, 3T)
+- create: combo_funding_src (list)
 
 #### Untransferred fields
 
@@ -122,6 +126,8 @@ Combo677 (Find by ID)
 AccessDB `tbl_protocol` table transferred over as `transfer_protocol`.
 
 The following will be a thread of issues noticed during data transfer:
+
+Some entries check off more than one of what are supposed to be exclusive vals:
 
 ```sql
 mysql> SELECT
@@ -149,6 +155,98 @@ WHERE
 | 0x01                       | 0x00                       | 0x01                                     |
 +----------------------------+----------------------------+------------------------------------------+
 11 rows in set (0.00 sec)
+```
+
+I'm not quite sure what the IRB number is, but some of the entries are def not
+numbers. Maybe it's an alphanumeric key?
+
+The "Zlatar" one seems like a misinput:
+
+```sql
+> select protocol_title, protocol_abbreviation, protocol_ucsd_IRB_Number from adrc.transfer_protocol WHERE protocol_ucsd_IRB_Number LIKE 'Zlatar%'\G
+*************************** 1. row ***************************
+          protocol_title: Zlatar-Subjective Cognitive Decline (SCD) in older latinos R01
+   protocol_abbreviation: Zlatar-Subjective Cognitive Decline (SCD) R01
+protocol_ucsd_IRB_Number: Zlatar-Subjective Cognitive Decline (SCD) R01
+1 row in set (0.00 sec)
+```
+
+```sql
+> select distinct protocol_ucsd_IRB_Number  from adrc.transfer_protocol WHERE protocol_ucsd_IRB_Number IS NOT NULL;
++-----------------------------------------------+
+| protocol_ucsd_IRB_Number                      |
++-----------------------------------------------+
+| 171020                                        |
+| 090239                                        |
+| 060371/100153                                 |
+| 080152                                        |
+| 101606                                        |
+| 100419                                        |
+| 101400                                        |
+| 070608                                        |
+| 110943                                        |
+| 0713285                                       |
+| 11719                                         |
+| 20096                                         |
+| 110584                                        |
+| 080012                                        |
+| 110445                                        |
+| 121355                                        |
+| 121189                                        |
+| 121643                                        |
+| 101562                                        |
+| H130022                                       |
+| 080360                                        |
+| 130731                                        |
+| 131334                                        |
+| 131443                                        |
+| 130833                                        |
+| 131428                                        |
+| 140191                                        |
+| 101789                                        |
+| 141049                                        |
+| 140789                                        |
+| 141386                                        |
+| 1008877                                       |
+| 140445                                        |
+| H140057                                       |
+| 151102                                        |
+| 140889                                        |
+| 160195                                        |
+| ABM1024                                       |
+| 151278                                        |
+| 161200                                        |
+| 151037                                        |
+| H160022                                       |
+| 170488                                        |
+| 161829                                        |
+| VD-178-0418                                   |
+| 171823                                        |
+| 172019                                        |
+| NA                                            |
+| H170028                                       |
+| H160090                                       |
+| 120193                                        |
+| 172053                                        |
+| 170289                                        |
+| 181255                                        |
+| 191455                                        |
+| 200383                                        |
+| 200750                                        |
+| 182152                                        |
+| 180753                                        |
+| 180250                                        |
+| 180579                                        |
+| 200174                                        |
+| 202063                                        |
+| 210197                                        |
+| Zlatar-Subjective Cognitive Decline (SCD) R01 |
+| 201172                                        |
+| 200335                                        |
+| 8535                                          |
+| 804677                                        |
++-----------------------------------------------+
+69 rows in set (0.00 sec)
 ```
 
 [1]: .\frm-transfer.md
