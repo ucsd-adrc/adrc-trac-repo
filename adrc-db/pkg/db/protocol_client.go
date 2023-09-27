@@ -64,6 +64,11 @@ SELECT
 
 var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolSelectClause, protocolTablename, orderClause)
 var protocolQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", protocolSelectClause, protocolTablename, orderClause)
+var protocolQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", protocolSelectClause, protocolTablename, orderClause)
+var protocolQueryCount = fmt.Sprintf(`
+SELECT count(id)
+  FROM %s
+`, protocolTablename)
 
 type protocolClient struct {
 	DBClient domain.DBAccessor
@@ -89,6 +94,35 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
 
 	return protocol, err
+}
+
+// ReadRange implements domain.ProtocolAccessor.
+// Return a range of Protocol entries from table by offset and limit.
+// Return the total number of entries from table for pagination purposes.
+// Client should use the id of last returned protocol as offset for pagination purposes.
+// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
+func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol, int, error) {
+	protocols := []domain.Protocol{}
+	var count int
+
+	if err := client.DBClient.DB().Get(&count, protocolQueryCount); err != nil {
+		return protocols, count, err
+	}
+
+	if limit == 0 {
+		protocols, err := client.ReadAll()
+		if err != nil {
+			return protocols, count, err
+		}
+
+		return protocols, count, nil
+	}
+
+	if err := client.DBClient.DB().Select(&protocols, protocolQueryLimit, offset, limit); err != nil {
+		return make([]domain.Protocol, 0), count, err
+	}
+
+	return protocols, count, nil
 }
 
 // ReadAll implements domain.ProtocolAccessor.
