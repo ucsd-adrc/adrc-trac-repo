@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -67,6 +68,115 @@ func TestProtocolHandler_GetProtocol(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			handler.GetProtocol(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
+func generateExpectedProtocolPatchBody(client domain.ProtocolAccessor, id int, t *testing.T) string {
+	protocol, err := client.ReadByID(id)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return string(`{"data":[]}`)
+		}
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.PatchProtocolRenderer(protocol))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
+}
+func TestProtocolHandler_PatchProtocol(t *testing.T) {
+	createBy := "test_ProtocolHandlerPATCH"
+	s := db.NewProtocolClient(testMgr.dbClient)
+	h := api.NewProtocolHandler(s, testMgr.v)
+
+	tests := []struct {
+		handlerTest handlerTestCase
+		id          int
+	}{
+		{
+			handlerTest: handlerTestCase{
+				name: "df (abbreviation NULL -> 'd')",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"abbreviation", "create_by"}, &domain.Protocol{CreateBy: createBy, Abbreviation: "D"}, api.ProtocolRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "X - Normal Aging MRI (assigned_subjects_count -> 10)",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"assigned_subjects_count", "create_by"}, &domain.Protocol{CreateBy: createBy, AssignedSubjectsCount: 10}, api.ProtocolRoute, t), map[string]string{
+					"id": "2",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 2,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "df ()",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{}, &domain.Protocol{}, api.ProtocolRoute, t), map[string]string{
+					"id": "1",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 1, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 1,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "X - Normal Aging MRI (funding_start_date -> \"2023-09-26\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"funding_start_date"}, &domain.Protocol{FundingStartDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.ProtocolRoute, t), map[string]string{
+					"id": "2",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 2,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "X - Normal Aging MRI (funding_start_date -> \"\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"funding_start_date"}, &domain.Protocol{}, api.ProtocolRoute, t), map[string]string{
+					"id": "2",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 2,
+		},
+		{
+			handlerTest: handlerTestCase{
+				name: "X - Normal Aging MRI (require_mri -> \"\")",
+				rec:  httptest.NewRecorder(),
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"require_mri"}, &domain.Protocol{}, api.ProtocolRoute, t), map[string]string{
+					"id": "2",
+				}),
+				expectedBody:   generateExpectedProtocolPatchBody(s, 2, t),
+				expectedHeader: jsonHeader,
+			},
+			id: 2,
+		},
+		// TODO: "Jamie Doe (recruitment_exclude_all_date -> improper-date)",
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.handlerTest.name, func(t *testing.T) {
+			h.PatchProtocol(tc.handlerTest.rec, tc.handlerTest.req)
+			tc.handlerTest.expectedBody = generateExpectedProtocolPatchBody(s, tc.id, t)
+			ValidateHandlerResponse(tc.handlerTest, t)
 		})
 	}
 }

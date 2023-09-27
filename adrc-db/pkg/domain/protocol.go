@@ -81,6 +81,13 @@ func PostProtocolRenderer(id int) render.Renderer {
 	}
 }
 
+func PatchProtocolRenderer(protocol Protocol) render.Renderer {
+	return &patchRenderer[Protocol]{
+		HTTPStatusCode: 200,
+		Data:           protocol,
+	}
+}
+
 func DeleteProtocolRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
