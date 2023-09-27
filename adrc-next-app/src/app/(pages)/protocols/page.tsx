@@ -42,7 +42,7 @@ export type ProtocolData = {
   subject_lang_spanish: boolean,
   subject_lang_bilingual: boolean,
   scanner_type_id: number,
-  scanner_location: boolean,
+  scanner_location: string,
   require_blood_work: boolean,
   require_mri: boolean,
   require_neuropsych_testing: boolean,
@@ -57,6 +57,15 @@ export type ProtocolData = {
 
 type JsonResponse = {
   data: ProtocolData[]
+}
+
+export function getProtocolName(data: { id: number, title: string }) {
+  return ([
+    data.id,
+    data.title
+  ] as string[])
+    .filter(a => a)
+    .join(') ')
 }
 
 async function getProtocolData() {

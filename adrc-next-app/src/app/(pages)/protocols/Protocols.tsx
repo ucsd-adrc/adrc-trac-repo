@@ -154,7 +154,7 @@ export default function Protocols({
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
   const PROTOCOL_TABS = {
-    "Protocol Data": () => <ProtocolDataTab />,
+    "Protocol Data": () => <ProtocolDataTab protocolData={currProtocol} />,
     "Protocol Subjects": () => < ProtocolSubjectsTab />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
