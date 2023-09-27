@@ -57,7 +57,9 @@ function Header({
     }
 
     // perform search if passed all requirements
-    setIndex(ind)
+    setIndex(ind);
+
+    (event.target as HTMLInputElement).value = ""
   }
 
   return (
@@ -160,7 +162,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Data": () => <ProtocolDataTab protocolData={currProtocol} />,
+    "Protocol Data": () => <ProtocolDataTab key={currProtocol.id} protocolData={currProtocol} />,
     "Protocol Subjects": () => < ProtocolSubjectsTab />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
