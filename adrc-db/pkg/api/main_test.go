@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -102,6 +103,44 @@ func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
 			t.Errorf("expected body: %s\ngot: %s", gotField, expField)
 		}
 	}
+}
+
+func GenerateRangeResponse[T any](expectedSubjects []T, expectedOffset int64, expectedTotal int64, t *testing.T) string {
+	response, err := json.Marshal(struct {
+		Data   []T   `json:"data"`
+		Offset int64 `json:"offset"`
+		Total  int64 `json:"total"`
+	}{
+		Data:   expectedSubjects,
+		Offset: expectedOffset,
+		Total:  expectedTotal,
+	})
+	if err != nil {
+		t.Fatalf("issue encountered while generating expected repsonse: %s", err)
+	}
+
+	return string(response)
+}
+
+func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
+	req := httptest.NewRequest("GET", "/subject/", nil)
+	query := req.URL.Query()
+	query.Add("offset", fmt.Sprintf("%d", offset))
+	query.Add("limit", fmt.Sprintf("%d", limit))
+	req.URL.RawQuery = query.Encode()
+	return req
+}
+
+func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(data)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("POST", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
 }
 
 func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *testing.T) *http.Request {

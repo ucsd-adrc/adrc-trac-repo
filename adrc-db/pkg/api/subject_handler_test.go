@@ -1,7 +1,6 @@
 package api_test
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -18,12 +17,6 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
-
-type handlerRangeResponse struct {
-	Subjects []domain.Subject `json:"data"`
-	Offset   int64            `json:"offset"`
-	Total    int64            `json:"total"`
-}
 
 type handlerTestCase struct {
 	name           string
@@ -143,28 +136,6 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			ValidateHandlerResponse(tc, t)
 		})
 	}
-}
-
-func GenerateRangeResponse(expectedSubjects []domain.Subject, expectedOffset int64, expectedTotal int64, t *testing.T) string {
-	response, err := json.Marshal(handlerRangeResponse{
-		Subjects: expectedSubjects,
-		Offset:   expectedOffset,
-		Total:    expectedTotal,
-	})
-	if err != nil {
-		t.Fatalf("issue encountered while generating expected repsonse: %s", err)
-	}
-
-	return string(response)
-}
-
-func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
-	req := httptest.NewRequest("GET", "/subject/", nil)
-	query := req.URL.Query()
-	query.Add("offset", fmt.Sprintf("%d", offset))
-	query.Add("limit", fmt.Sprintf("%d", limit))
-	req.URL.RawQuery = query.Encode()
-	return req
 }
 
 func TestSubjectHandler_GetSubjects(t *testing.T) {
@@ -296,18 +267,6 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	}
 }
 
-func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request {
-	payload, err := json.Marshal(data)
-	if err != nil {
-		t.Fatalf("issue encountered while generating payload: %s", err)
-	}
-
-	req := httptest.NewRequest("POST", endpoint, bytes.NewReader(payload))
-	req.Header.Set("content-type", "application/json")
-
-	return req
-}
-
 func TestSubjectHandler_PostSubject(t *testing.T) {
 	createBy := "test_SubjectHandlerPOST"
 	s := db.NewSubjectClient(testMgr.dbClient)
@@ -385,6 +344,7 @@ func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64,
 
 	return string(response)
 }
+
 func TestSubjectHandler_PatchSubject(t *testing.T) {
 	createBy := "test_SubjectHandlerPATCH"
 	s := db.NewSubjectClient(testMgr.dbClient)
