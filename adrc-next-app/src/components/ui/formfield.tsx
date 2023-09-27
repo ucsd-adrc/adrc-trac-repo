@@ -14,6 +14,7 @@ export default function FormField({
   flipped = false,
   disabled = false,
   datalistID,
+  placeholder,
   onBlur,
   onKeyDown,
   onChange
@@ -30,6 +31,7 @@ export default function FormField({
   flipped?: boolean;
   disabled?: boolean;
   datalistID?: string;
+  placeholder?: string;
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
@@ -84,6 +86,7 @@ export default function FormField({
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultOption}
+          placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
@@ -95,6 +98,7 @@ export default function FormField({
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultOption}
+          placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
