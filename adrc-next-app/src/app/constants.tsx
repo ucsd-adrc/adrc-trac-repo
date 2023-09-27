@@ -73,6 +73,13 @@ export const ENUM_FACILITATING_PROGRAM = {
   8: "UCSD Memory Clinic"
 }
 
+export const ENUM_PROTOCOL_STATUS = {
+  0: "",
+  1: "Active",
+  2: "Closed",
+  3: "Pending"
+}
+
 export const ENUM_PLACEHOLDER = {
   0: ""
 }

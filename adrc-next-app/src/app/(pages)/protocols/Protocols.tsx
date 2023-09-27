@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ProtocolDataTab } from "./ProtocolData";
 import { ProtocolSubjectsTab } from "./ProtocolSubjects";
 import { ProtocolData } from "./page";
+import { ENUM_PROTOCOL_STATUS } from "@/app/constants";
 
 function Header({
   currIndex,
@@ -29,7 +30,7 @@ function Header({
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         protocolList.map(protocol => (
-          <option key={protocol.id} value={protocol.title} />
+          <option key={protocol.id} value={`${protocol.id}) ${protocol.title}`} />
         ))
       }
     </datalist>),
@@ -82,51 +83,58 @@ function Header({
         <div className="flex-1 grid gap-3">
           <FormField
             inputType="text"
-            labelName="protoFormal"
+            labelName="title"
             labelPrompt="Formal Protocol Title"
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
+            defaultOption={currProtocol.title}
           />
           <FormField
             inputType="text"
-            labelName="protoNickname"
+            labelName="abbreviation"
             labelPrompt="Working Protocol Title"
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
+            defaultOption={currProtocol.abbreviation}
           />
         </div>
         <FormField
           inputType="number"
-          labelName="recId"
+          labelName="id"
           labelPrompt="Protocol ID"
           labelStyles="w-max"
           className="grid gap-3 w-min self-end"
+          defaultOption={currProtocol.id}
         />
       </div>
       <div className="grid lg:grid-flow-col gap-3">
         <Dropdown
-          labelName="protoStatus"
+          labelName="status_id"
           labelPrompt="Status"
           labelStyles="w-[12rem]"
           className="flex gap-3"
           inputStyles="w-0"
+          datalist={Object.values(ENUM_PROTOCOL_STATUS)}
+          defaultValue={currProtocol.status_id}
         />
         <div className="flex gap-3">
           <FormField
             inputType="date"
-            labelName="protoStart"
+            labelName="start_date"
             labelPrompt="Start Date"
             labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
             className="flex gap-3 flex-1"
             inputStyles="w-0"
+            defaultOption={currProtocol.start_date}
           />
           <FormField
             inputType="date"
-            labelName="protoEnd"
+            labelName="end_date"
             labelPrompt="End Date"
             labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
             className="flex gap-3 flex-1"
             inputStyles="w-0"
+            defaultOption={currProtocol.end_date}
           />
         </div>
       </div>
