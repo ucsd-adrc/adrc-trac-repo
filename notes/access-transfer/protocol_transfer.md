@@ -65,6 +65,8 @@ Data will be transferred frm the `transfer_protocol` copied from AccessDB to the
 | dx_cbd                          | subject_dx_cbd             | BOOL    |               |        |                     |
 | age_min                         | subject_age_min            | INT     |               |        |                     |
 | age_max                         | subject_age_max            | INT     |               |        |                     |
+| moca_min                        | subject_moca_min           | INT     |               |        |                     |
+| moca_max                        | subject_moca_max           | INT     |               |        |                     |
 | mmse_min                        | subject_mmse_min           | INT     |               |        |                     |
 | mmse_max                        | subject_mmse_max           | INT     |               |        |                     |
 | english_only                    | subject_lang_english       | BOOL    |               |        |                     |

@@ -35,6 +35,8 @@ INSERT INTO tbl_protocol
     subject_dx_cbd,
     subject_age_min,
     subject_age_max,
+    subject_moca_min,
+    subject_moca_max,
     subject_mmse_min,
     subject_mmse_max,
     -- subject_language_id,
@@ -87,6 +89,8 @@ SELECT
     dx_cbd      AS subject_dx_cbd,
     age_min     AS subject_age_min,
     age_max     AS subject_age_max,
+    moca_min    AS subject_moca_min,
+    moca_max    AS subject_moca_max,
     mmse_min    AS subject_mmse_min,
     mmse_max    AS subject_mmse_max,
     -- CASE 

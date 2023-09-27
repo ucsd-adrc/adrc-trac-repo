@@ -41,6 +41,8 @@ type Protocol struct {
 	SubjectDxCbd             Bool      `json:"subject_dx_cbd"`
 	SubjectAgeMin            int       `json:"subject_age_min"`
 	SubjectAgeMax            int       `json:"subject_age_max"`
+	SubjectMocaMin           int       `json:"subject_moca_min"`
+	SubjectMocaMax           int       `json:"subject_moca_max"`
 	SubjectMmseMin           int       `json:"subject_mmse_min"`
 	SubjectMmseMax           int       `json:"subject_mmse_max"`
 	SubjectLangEnglish       Bool      `json:"subject_lang_english"`

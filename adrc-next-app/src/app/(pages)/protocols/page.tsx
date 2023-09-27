@@ -34,6 +34,8 @@ export type ProtocolData = {
   subject_dx_cbd: boolean,
   subject_age_min: number,
   subject_age_max: number,
+  subject_moca_min: number,
+  subject_moca_max: number,
   subject_mmse_min: number,
   subject_mmse_max: number,
   subject_lang_english: boolean,
