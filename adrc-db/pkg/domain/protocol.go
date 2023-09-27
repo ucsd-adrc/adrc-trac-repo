@@ -76,6 +76,15 @@ func GetProtocolRenderer(protocol []Protocol) render.Renderer {
 	}
 }
 
+func GetProtocolRangeRenderer(protocols []Protocol, total int, offset int) render.Renderer {
+	return &getRangeRenderer[Protocol]{
+		Data:           protocols,
+		Offset:         int64(offset),
+		Total:          int64(total),
+		HTTPStatusCode: 200,
+	}
+}
+
 func PostProtocolRenderer(id int) render.Renderer {
 	return &postRenderer{
 		ID:             int64(id),

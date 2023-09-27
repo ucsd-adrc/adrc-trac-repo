@@ -28,6 +28,50 @@ func NewProtocolHandler(protocolClient domain.ProtocolAccessor, v *validator.Val
 	}
 }
 
+// Handle HTTP GET request for range/all protocols endpoint.
+// Send err response if query params are invalid
+// Send appropriate error response if needed.
+// Rely on Renderer for JSON response.
+func (s *ProtocolHandler) GetProtocols(w http.ResponseWriter, r *http.Request) {
+	var offset, limit, lastEvalKey int
+	var err error
+
+	if r.URL.Query().Has(offsetQueryParam) {
+		offset, err = strconv.Atoi(r.URL.Query().Get(offsetQueryParam))
+		if offset < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidOffsetParam, offset)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	if r.URL.Query().Has(limitQueryParam) {
+		limit, err = strconv.Atoi(r.URL.Query().Get(limitQueryParam))
+		if limit < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidLimitParam, limit)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	protocols, total, err := s.protocolClient.ReadRange(offset, limit)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	if len(protocols) != 0 {
+		lastEvalKey = protocols[len(protocols)-1].ID
+	}
+	render.Render(w, r, domain.GetProtocolRangeRenderer(protocols, total, lastEvalKey))
+}
+
 // Handle HTTP GET request for a single protocol endpoint.
 // Send err response if URL params are invalid.
 // Send err response if internal errors arise.
