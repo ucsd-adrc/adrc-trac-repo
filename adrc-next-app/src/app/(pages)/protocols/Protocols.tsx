@@ -2,12 +2,12 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import Navigator from "@/components/ui/navigator";
-import { ChangeEvent, Dispatch, HTMLProps, SetStateAction, useMemo, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLProps, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolDataTab } from "./ProtocolData";
 import { ProtocolSubjectsTab } from "./ProtocolSubjects";
-import { ProtocolData } from "./page";
+import { ProtocolData, getProtocolName } from "./page";
 import { ENUM_PROTOCOL_STATUS } from "@/app/constants";
 
 function Header({
@@ -16,7 +16,6 @@ function Header({
   protocolList,
   setIndex,
   className,
-  ...props
 }: {
   currIndex: number;
   currProtocol: ProtocolData;
@@ -30,7 +29,7 @@ function Header({
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         protocolList.map(protocol => (
-          <option key={protocol.id} value={`${protocol.id}) ${protocol.title}`} />
+          <option key={protocol.id} value={getProtocolName(protocol)} />
         ))
       }
     </datalist>),
@@ -40,7 +39,7 @@ function Header({
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
-    const ind = protocolList.findIndex(subject => subject.title.toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
+    const ind = protocolList.findIndex(protocol => getProtocolName(protocol).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
 
     // require at least one match
     if (ind == -1) {
@@ -53,7 +52,7 @@ function Header({
     }
 
     // require exact match if ChangeEvent
-    if (event.type === 'change' && (event.target as HTMLInputElement).value !== (protocolList.at(ind) ?? {}).title) {
+    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getProtocolName(protocolList.at(ind) ?? { id: -1, title: "" })) {
       return
     }
 
@@ -64,16 +63,18 @@ function Header({
   return (
     <section className={cn(className, "p-5 space-y-5 bg-charcoal [&_label]:text-white [&_input]:text-black")}>
       <div className="flex flex-wrap gap-3">
-        <div className="flex w-full">
+        <div id="protocolSearch" className="flex w-full">
           <FormField
             inputType="text"
-            labelName="protoSearch"
+            labelName="search"
             labelPrompt=""
             labelStyles="hidden"
             inputStyles="rounded-l-md w-full"
             className="w-full"
             placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
             datalistID={protocolSearchList.props.id}
+            onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
           />
           {protocolSearchList}
           <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
@@ -153,6 +154,11 @@ export default function Protocols({
   const [currIndex, setIndex] = useState(0)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
+  useEffect(() => {
+    console.log(protocolList[currIndex])
+    setProtocol(protocolList[currIndex])
+  }, [currIndex, protocolList])
+
   const PROTOCOL_TABS = {
     "Protocol Data": () => <ProtocolDataTab protocolData={currProtocol} />,
     "Protocol Subjects": () => < ProtocolSubjectsTab />,
@@ -162,6 +168,7 @@ export default function Protocols({
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <Header
+        key={currProtocol.id}
         currIndex={currIndex}
         currProtocol={currProtocol}
         protocolList={protocolList}
