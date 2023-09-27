@@ -67,9 +67,9 @@ type ProtocolAccessor interface {
 	Delete(id int) error
 }
 
-func GetProtocolsRenderer(records []Protocol) render.Renderer {
+func GetProtocolRenderer(protocol []Protocol) render.Renderer {
 	return &getRenderer[Protocol]{
-		Data:           records,
+		Data:           protocol,
 		HTTPStatusCode: 200,
 	}
 }
