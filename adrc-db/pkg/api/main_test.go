@@ -3,10 +3,12 @@ package api_test
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -40,6 +42,26 @@ func TestMain(m *testing.M) {
 	exit := m.Run()
 	TearDown()
 	os.Exit(exit)
+}
+
+func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
+	res := tc.rec.Result()
+	defer res.Body.Close()
+
+	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	got := strings.TrimSpace(string(data))
+	if string(got) != tc.expectedBody {
+		t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
+	}
 }
 
 func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *testing.T) *http.Request {

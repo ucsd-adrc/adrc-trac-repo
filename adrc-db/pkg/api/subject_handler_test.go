@@ -6,12 +6,10 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
 	"strconv"
-	"strings"
 	"testing"
 	"time"
 
@@ -86,26 +84,6 @@ func AddChiUrlParams(req *http.Request, params map[string]string) *http.Request 
 	}
 
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
-}
-
-func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
-	res := tc.rec.Result()
-	defer res.Body.Close()
-
-	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
-		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
-	}
-
-	var data []byte
-	data, err := io.ReadAll(res.Body)
-	if err != nil {
-		t.Errorf("expected no errors while reading response body, got: %v", err)
-	}
-
-	got := strings.TrimSpace(string(data))
-	if string(got) != tc.expectedBody {
-		t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
-	}
 }
 
 func resetTable(s domain.SubjectAccessor, t *testing.T) {
