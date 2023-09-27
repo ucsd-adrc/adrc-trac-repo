@@ -80,7 +80,7 @@ export default async function Wrapper() {
   const protocolList = await getProtocolData()
 
   return <Protocols
-    protocolList={protocolList ?? [{
+    protocollist={protocolList.sort((a, b) => a.title > b.title ? 1 : a.title < b.title ? -1 : 0) ?? [{
       id: 0,
       status_id: 0,
       start_date: null,
