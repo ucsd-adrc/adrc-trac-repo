@@ -162,6 +162,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(ProtocolRoute, func(r chi.Router) {
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
+		r.Get("/", protocolHandler.GetProtocols)
+
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
