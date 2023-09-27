@@ -74,9 +74,9 @@ func GetProtocolRenderer(protocol []Protocol) render.Renderer {
 	}
 }
 
-func PostProtocolRenderer(id int64) render.Renderer {
+func PostProtocolRenderer(id int) render.Renderer {
 	return &postRenderer{
-		ID:             id,
+		ID:             int64(id),
 		HTTPStatusCode: 201,
 	}
 }
