@@ -80,6 +80,50 @@ export const ENUM_PROTOCOL_STATUS = {
   3: "Pending"
 }
 
+export const ENUM_SCANNER_TYPE = {
+  0: "",
+  1: "1.5",
+  2: "3T"
+}
+
+export const ENUM_FUNDING_SRC = {
+  0: "",
+  1: "ADCS",
+  2: "ADRC pilot",
+  3: "ADRC Pilot Award",
+  4: "Alzheimer's Association",
+  5: "Avanir pharma",
+  6: "CHIME grant",
+  7: "CIRM",
+  8: "K24 grant",
+  9: "Merck",
+  10: "MJFF",
+  11: "NIA",
+  12: "NIA R01",
+  13: "NIARO1",
+  14: "NIH",
+  15: "NIH-NIA",
+  16: "NIH/ADCS",
+  17: "NIH/NIA",
+  18: "NIH/NIDCD",
+  19: "NIMH",
+  20: "NINDS",
+  21: "NINDS-Cleveland clinic",
+  22: "private donor",
+  23: "siddell kagan foundation",
+  24: "state of CA Public Health",
+  25: "Teva Pharmaceuticals",
+  26: "UCSD CTRI",
+  27: "UCSD MEG Center RADMEG1",
+  28: "UCSD-LJI Program in Immunology Grant",
+  29: "UCSF",
+  30: "VA Clinical Science R&D",
+  31: "VA Merit",
+  32: "VERASCI",
+  33: "Veterans Affairs",
+  34: "Vivoryon Therapeutics"
+}
+
 export const ENUM_PLACEHOLDER = {
   0: ""
 }

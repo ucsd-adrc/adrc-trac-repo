@@ -1,6 +1,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES } from "@/app/constants";
+import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
 import { ProtocolData } from "./page";
 
 export function ProtocolDataTab({
@@ -10,6 +10,8 @@ export function ProtocolDataTab({
   protocolData: ProtocolData,
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+
+
   return (
     <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
@@ -41,10 +43,12 @@ export function ProtocolDataTab({
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="fundSrc"
+            labelName="funding_src_id"
             labelPrompt="Funding Source"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
+            datalist={Object.values(ENUM_FUNDING_SRC)}
+            defaultValue={protocolData.funding_src_id}
           />
           <div className="flex-1 flex gap-5">
             <FormField
@@ -233,9 +237,11 @@ export function ProtocolDataTab({
         <div className="border border-blue-700 p-5 space-y-5">
           <div className="flex flex-wrap gap-5">
             <Dropdown
-              labelName="scannerType"
+              labelName="scanner_type_id"
               labelPrompt="Scanner Type"
               labelStyles="w-[10rem]"
+              datalist={Object.values(ENUM_SCANNER_TYPE)}
+              defaultValue={protocolData.scanner_type_id}
             />
             <FormField
               inputType="text"
