@@ -64,6 +64,46 @@ func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
 	}
 }
 
+func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
+	res := tc.rec.Result()
+	defer res.Body.Close()
+
+	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	var got, exp struct {
+		Data []T
+	}
+	if parseErr := json.Unmarshal([]byte(tc.expectedBody), &exp); parseErr != nil {
+		t.Errorf("expected no errors while parsing expected body, got: %v", parseErr)
+	}
+
+	if parseErr := json.Unmarshal(data, &got); parseErr != nil {
+		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
+	}
+	if validErr := testMgr.v.Struct(got); validErr != nil {
+		t.Errorf("expected no errors while validating response body, got: %v", validErr)
+	}
+
+	gotValues := reflect.ValueOf(got)
+	expValues := reflect.ValueOf(exp)
+	for i := 0; i < gotValues.NumField(); i++ {
+		gotField := gotValues.Field(i)
+		expField := expValues.Field(i)
+
+		if !gotField.Equal(expField) {
+			t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+		}
+	}
+}
+
 func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *testing.T) *http.Request {
 	structValues := reflect.ValueOf(data).Elem()
 	structTypes := structValues.Type()
