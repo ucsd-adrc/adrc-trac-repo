@@ -124,6 +124,8 @@ export default async function Wrapper() {
       subject_dx_cbd: false,
       subject_age_min: 0,
       subject_age_max: 0,
+      subject_moca_min: 0,
+      subject_moca_max: 0,
       subject_mmse_min: 0,
       subject_mmse_max: 0,
       subject_lang_english: false,
