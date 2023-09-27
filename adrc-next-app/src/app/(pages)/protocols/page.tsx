@@ -4,23 +4,23 @@ import Protocols from "./Protocols";
 export type ProtocolData = {
   id: number,
   status_id: number,
-  start_date: string | null,
-  end_date: string | null,
+  start_date: string,
+  end_date: string,
   title: string,
   abbreviation: string,
   description: string,
   primary_investigator_id: number,
   secondary_investigator_id: number,
   funding_src_id: number,
-  funding_start_date: string | null,
-  funding_end_date: string | null,
+  funding_start_date: string,
+  funding_end_date: string,
   grant_key: string,
   ucsd_IRB_key: string,
-  ucsd_IRB_submit_date: string | null,
-  ucsd_IRB_approval_date: string | null,
-  ucsd_IRB_expire_date: string | null,
-  enrollment_start_date: string | null,
-  enrollment_end_date: string | null,
+  ucsd_IRB_submit_date: string,
+  ucsd_IRB_approval_date: string,
+  ucsd_IRB_expire_date: string,
+  enrollment_start_date: string,
+  enrollment_end_date: string,
   assigned_subjects_count: number,
   adrc_enroll_is_necessary: boolean,
   subject_dx_normal: boolean,
@@ -80,7 +80,7 @@ export default async function Wrapper() {
   const protocolList = await getProtocolData()
 
   return <Protocols
-    protocollist={protocolList.sort((a, b) => a.title > b.title ? 1 : a.title < b.title ? -1 : 0) ?? [{
+    protocollist={protocolList ?? [{
       id: 0,
       status_id: 0,
       start_date: null,
