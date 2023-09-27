@@ -47,6 +47,23 @@ func TestProtocolClient_ReadByID(t *testing.T) {
 	}
 }
 
+func TestProtocolClient_ReadAll(t *testing.T) {
+	t.Parallel()
+	protocolClient := db.NewProtocolClient(testMgr.dbClient)
+
+	protocols, err := protocolClient.ReadAll()
+	if err != nil {
+		t.Fatalf("query failed, error: %s", err)
+	}
+
+	jsonResult, err := json.MarshalIndent(protocols, "\n", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, error: %s", err)
+	}
+	t.Logf("query sucessful, received: %s", jsonResult)
+
+}
+
 func TestProtocolClient_Update(t *testing.T) {
 	recordClient := db.NewProtocolClient(testMgr.dbClient)
 

@@ -62,6 +62,7 @@ SELECT
 	COALESCE(require_other_note, "")        AS require_other_note
 `
 
+var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolSelectClause, protocolTablename, orderClause)
 var protocolQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", protocolSelectClause, protocolTablename, orderClause)
 
 type protocolClient struct {
@@ -88,6 +89,19 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
 
 	return protocol, err
+}
+
+// ReadAll implements domain.ProtocolAccessor.
+// Return list of all Protocols currently in table.
+// Return empty list with error upon encountering any failure in query or parsing results.
+func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
+	protocols := []domain.Protocol{}
+
+	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
+		return make([]domain.Protocol, 0), err
+	}
+
+	return protocols, nil
 }
 
 // Update implements domain.ProtocolAccessor.
