@@ -2,7 +2,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES } from "@/app/constants";
 
-export function ProtocolData() {
+export function ProtocolDataTab() {
   return (
     <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
