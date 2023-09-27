@@ -115,6 +115,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	staffClient := db.NewStaffClient(msClient)
 	staffHandler := NewStaffHandler(staffClient, validate)
 
+	protocolClient := db.NewProtocolClient(msClient)
+	protocolHandler := NewProtocolHandler(protocolClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -153,6 +156,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /staff
 	r.Route(StaffRoute, func(r chi.Router) {
 		r.Get("/{id}", staffHandler.GetStaff)
+	})
+
+	// Route for endpoint: /protocol
+	r.Route(ProtocolRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{id}", protocolHandler.GetProtocol)
+
+		r.Patch("/{id}", protocolHandler.PatchProtocol)
 	})
 
 	return r
