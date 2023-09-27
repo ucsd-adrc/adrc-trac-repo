@@ -2,7 +2,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import Navigator from "@/components/ui/navigator";
-import { ComponentProps, HTMLProps } from "react";
+import { ChangeEvent, Dispatch, HTMLProps, SetStateAction, useMemo, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { PROTOCOL_SEARCH_LIST } from "@/app/constants";
@@ -89,11 +89,16 @@ const Header = ({ className, ...props }: {
 )
 
 export default function Protocols({
-  protocolList,
+  protocollist,
 }: {
-  protocolList: ProtocolData[];
+  protocollist: ProtocolData[];
 }
 ) {
+
+  const [protocolList, setProtocolList] = useState(protocollist)
+  const [currIndex, setIndex] = useState(0)
+  const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
+
   const PROTOCOL_TABS = {
     "Protocol Data": () => <ProtocolDataTab />,
     "Protocol Subjects": () => < ProtocolSubjectsTab />,
