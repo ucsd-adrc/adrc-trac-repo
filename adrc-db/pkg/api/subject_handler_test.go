@@ -394,41 +394,6 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 	}
 }
 
-func GeneratePatchRequest(fields []string, data *domain.Subject, endpoint string, t *testing.T) *http.Request {
-	structValues := reflect.ValueOf(data).Elem()
-	structTypes := structValues.Type()
-
-	payloadMap := make(map[string]interface{})
-	for _, field := range fields {
-		for i := 0; i < structTypes.NumField(); i++ {
-			dbTag := structTypes.Field(i).Tag.Get("json")
-			if dbTag == field {
-				if structTypes.Field(i).Type == reflect.TypeOf(domain.NullDate{}) {
-					nullDate := structValues.Field(i).Interface().(domain.NullDate)
-					if nullDate.Valid {
-						payloadMap[field] = nullDate.Time.Format(time.DateOnly)
-					} else {
-						payloadMap[field] = ""
-					}
-					break
-				}
-				payloadMap[field] = structValues.Field(i).Interface()
-				break
-			}
-		}
-	}
-
-	payload, err := json.Marshal(payloadMap)
-	if err != nil {
-		t.Fatalf("issue encountered while generating payload: %s", err)
-	}
-
-	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
-	req.Header.Set("content-type", "application/json")
-
-	return req
-}
-
 func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64, t *testing.T) string {
 	subject, err := client.ReadByID(subjectID)
 	if err != nil {
@@ -457,7 +422,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jane Doe (Jane -> Jamie)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -469,7 +434,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "John Doe (John -> Jane)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
 					"id": "2",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 2, t),
@@ -481,7 +446,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe ()",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -493,7 +458,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_date -> \"2023-09-20\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -505,7 +470,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_date -> \"\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -517,7 +482,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_protocols -> \"\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
