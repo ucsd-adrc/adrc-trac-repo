@@ -1,6 +1,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
+import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
 import { ProtocolData } from "./page";
 
 export function ProtocolDataTab({
@@ -155,14 +155,17 @@ export function ProtocolDataTab({
             inputType="radio"
             labelName="longEnrollmentReq"
             labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
-            radioOptions={["YES", "NO"]}
+            radioOptionsMap={{
+              "YES": false,
+              "NO": true
+            }}
           />
           <FormField
             inputType="checkbox"
             labelName="diagnosis"
             labelPrompt="Diagnosis (check all that apply)"
             className="flex-wrap"
-            radioOptions={RADIO_OPTIONS_DIAGNOSIS}
+            radioOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP}
           />
           <div id="rangeInfo" className="flex flex-wrap gap-5">
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -228,7 +231,7 @@ export function ProtocolDataTab({
             labelName="language"
             labelPrompt="Language"
             labelStyles="w-[6rem]"
-            radioOptions={CHECK_OPTIONS_LANGUAGE}
+            radioOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP}
           />
         </div>
       </div>
@@ -258,7 +261,7 @@ export function ProtocolDataTab({
             labelStyles="hidden"
             className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             inputStyles="md:col-span-1"
-            radioOptions={CHECK_OPTIONS_PROCEDURES}
+            radioOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP}
           />
           <div className="flex gap-5">
             <div className="flex gap-1">

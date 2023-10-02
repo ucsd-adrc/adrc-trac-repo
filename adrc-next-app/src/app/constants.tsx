@@ -129,42 +129,42 @@ export const ENUM_PLACEHOLDER = {
 }
 
 
-export const RADIO_OPTIONS_DIAGNOSIS = [
-  "Normal Control",
-  "MCI",
-  "AD",
-  "DLB",
-  "PDD",
-  "FTD",
-  "PDMCI",
-  "PSP",
-  "CBD",
-];
+export const CHECK_OPTIONS_DIAGNOSIS_MAP = {
+  "Normal Control": false,
+  "MCI": false,
+  "AD": false,
+  "DLB": false,
+  "PDD": false,
+  "FTD": false,
+  "PDMCI": false,
+  "PSP": false,
+  "CBD": false,
+};
 
-export const CHECK_OPTIONS_LANGUAGE = [
-  "English Only",
-  "Spanish Only",
-  "Bilingual (English/Spanish)",
-];
+export const CHECK_OPTIONS_LANGUAGE_MAP = {
+  "English Only": false,
+  "Spanish Only": false,
+  "Bilingual (English/Spanish)": false,
+};
 
-export const CHECK_OPTIONS_PROCEDURES = [
-  "Blood Work",
-  "MRI",
-  "Neuropsych Testing",
-  "Lumbar Puncture",
-  "PET Imaging Tau",
-  "PET Imaging Amyloid",
-  "Skin Biopsy",
-  "Brain Autopsy",
-];
+export const CHECK_OPTIONS_PROCEDURES_MAP = {
+  "Blood Work": false,
+  "MRI": false,
+  "Neuropsych Testing": false,
+  "Lumbar Puncture": false,
+  "PET Imaging Tau": false,
+  "PET Imaging Amyloid": false,
+  "Skin Biopsy": false,
+  "Brain Autopsy": false,
+};
 
-export const CHECK_STAFF_CHARACTERISTICS = [
-  "Active",
-  "Physician",
-  "UCSD",
-  "ADRC",
-  "Promatora"
-]
+export const CHECK_STAFF_CHARACTERISTICS_MAP = {
+  "Active": false,
+  "Physician": false,
+  "UCSD": false,
+  "ADRC": false,
+  "Promatora": false,
+}
 
 export const LANGUAGES = [
   "English",

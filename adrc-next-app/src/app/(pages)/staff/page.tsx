@@ -6,7 +6,7 @@ import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useSt
 import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS, STATES_ABBREV_LIST } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, STATES_ABBREV_LIST } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 
 function SearchBar() {
@@ -169,7 +169,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="staffCharacteristics"
                 labelPrompt=""
                 inputStyles="justify-between"
-                radioOptions={CHECK_STAFF_CHARACTERISTICS}
+                radioOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP}
                 className="grid gap-3 w-min -mt-3"
                 flipped
               />

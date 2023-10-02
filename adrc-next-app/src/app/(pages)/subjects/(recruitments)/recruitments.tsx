@@ -116,7 +116,6 @@ export function Recruitments({
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
-              radioOptions={[""]}
               defaultOption={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
               key={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
               onChange={changeHandler}
