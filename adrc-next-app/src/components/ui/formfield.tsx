@@ -10,6 +10,7 @@ export default function FormField({
   inputStyles,
   rows = 2,
   radioOptions = [],
+  radioOptionsMap = {},
   defaultOption,
   flipped = false,
   disabled = false,
@@ -27,6 +28,7 @@ export default function FormField({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
   radioOptions?: string[];
+  radioOptionsMap?: { [key: string]: boolean }
   defaultOption?: string | number | readonly string[];
   flipped?: boolean;
   disabled?: boolean;
@@ -40,7 +42,7 @@ export default function FormField({
     return (
       <div className={cn("flex gap-5", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {radioOptions.map((option) => (
+        {Object.entries(radioOptionsMap).map(([option, val], _) => (
           <div key={option} className={"h-6 flex gap-1 " + inputStyles}>
             {flipped ? (
               <>
@@ -49,7 +51,7 @@ export default function FormField({
                   title={option}
                   type={inputType}
                   name={labelName}
-                  defaultChecked={option == defaultOption}
+                  defaultChecked={val}
                   onBlur={onBlur}
                   onChange={onChange}
                   onKeyDown={onKeyDown}
@@ -61,7 +63,7 @@ export default function FormField({
                   title={option}
                   type={inputType}
                   name={labelName}
-                  defaultChecked={option == defaultOption}
+                  defaultChecked={val}
                   onBlur={onBlur}
                   onChange={onChange}
                   onKeyDown={onKeyDown}
