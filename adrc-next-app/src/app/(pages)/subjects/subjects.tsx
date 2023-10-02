@@ -110,7 +110,7 @@ function Header({
               labelName="first_name"
               labelPrompt="First"
               className="grid gap-1"
-              defaultOption={currSubject.first_name}
+              defaultValue={currSubject.first_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -121,7 +121,7 @@ function Header({
               labelName="middle_name"
               labelPrompt="Middle"
               className="grid gap-1"
-              defaultOption={currSubject.middle_name}
+              defaultValue={currSubject.middle_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -132,7 +132,7 @@ function Header({
               labelName="last_name"
               labelPrompt="Last"
               className="grid gap-1"
-              defaultOption={currSubject.last_name}
+              defaultValue={currSubject.last_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -144,7 +144,7 @@ function Header({
               labelName="initials"
               labelPrompt="Initials"
               className="grid gap-1 bg-"
-              defaultOption={currSubject.initials}
+              defaultValue={currSubject.initials}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -174,7 +174,7 @@ function Header({
               labelPrompt="Subject ID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(currSubject.id)}
+              defaultValue={String(currSubject.id)}
               onKeyDown={handleIdLookup}
             />
             <FormField
@@ -183,7 +183,7 @@ function Header({
               labelPrompt="ADRC #"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(currSubject.regtry_id)}
+              defaultValue={String(currSubject.regtry_id)}
               onKeyDown={handleAdrcLookup}
             />
           </div>

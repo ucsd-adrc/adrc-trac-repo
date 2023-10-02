@@ -11,7 +11,7 @@ export default function FormField({
   rows = 2,
   radioOptions = [],
   radioOptionsMap = {},
-  defaultOption,
+  defaultValue,
   flipped = false,
   disabled = false,
   datalistID,
@@ -29,7 +29,7 @@ export default function FormField({
   rows?: number;
   radioOptions?: string[];
   radioOptionsMap?: { [key: string]: boolean }
-  defaultOption?: string | number | readonly string[];
+  defaultValue?: string | number | readonly string[];
   flipped?: boolean;
   disabled?: boolean;
   datalistID?: string;
@@ -87,7 +87,7 @@ export default function FormField({
           name={labelName}
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
-          defaultValue={defaultOption}
+          defaultValue={defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}
@@ -99,7 +99,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
-          defaultValue={defaultOption}
+          defaultValue={defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}

@@ -20,7 +20,7 @@ export function ProtocolDataTab({
           labelName="description"
           labelPrompt="Description"
           labelStyles="w-[8rem]"
-          defaultOption={protocolData.description}
+          defaultValue={protocolData.description}
         />
         <Dropdown
           labelName="primaryContact"
@@ -57,7 +57,7 @@ export function ProtocolDataTab({
               labelPrompt="Funding Start Date"
               labelStyles="w-max"
               className="flex-1 grid"
-              defaultOption={protocolData.funding_start_date}
+              defaultValue={protocolData.funding_start_date}
             />
             <FormField
               inputType="date"
@@ -65,7 +65,7 @@ export function ProtocolDataTab({
               labelPrompt="End Date"
               labelStyles="w-max"
               className="flex-1 grid"
-              defaultOption={protocolData.funding_end_date}
+              defaultValue={protocolData.funding_end_date}
             />
             <div className="w-min">
               <FormField
@@ -74,7 +74,7 @@ export function ProtocolDataTab({
                 labelPrompt="Grant No."
                 labelStyles="w-max"
                 className="grid"
-                defaultOption={protocolData.grant_key}
+                defaultValue={protocolData.grant_key}
               />
             </div>
           </div>
@@ -89,21 +89,21 @@ export function ProtocolDataTab({
               labelName="ucsd_IRB_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[14rem]"
-              defaultOption={protocolData.ucsd_IRB_key}
+              defaultValue={protocolData.ucsd_IRB_key}
             />
             <FormField
               inputType="date"
               labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultOption={protocolData.ucsd_IRB_submit_date}
+              defaultValue={protocolData.ucsd_IRB_submit_date}
             />
             <FormField
               inputType="date"
               labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultOption={protocolData.ucsd_IRB_approval_date}
+              defaultValue={protocolData.ucsd_IRB_approval_date}
             />
           </div>
           <div
@@ -115,7 +115,7 @@ export function ProtocolDataTab({
               labelName="ucsd_IRB_expire_date"
               labelPrompt="IRB Expires on"
               labelStyles="w-[10rem]"
-              defaultOption={protocolData.ucsd_IRB_expire_date}
+              defaultValue={protocolData.ucsd_IRB_expire_date}
             />
             <div className="flex gap-3">
               <p className="whitespace-nowrap w-[10rem] self-end">
@@ -127,14 +127,14 @@ export function ProtocolDataTab({
                   labelName="enrollment_start_date"
                   labelPrompt="From"
                   className="flex-1 grid"
-                  defaultOption={protocolData.enrollment_start_date}
+                  defaultValue={protocolData.enrollment_start_date}
                 />
                 <FormField
                   inputType="date"
                   labelName="enrollment_end_date"
                   labelPrompt="To"
                   className="flex-1 grid"
-                  defaultOption={protocolData.enrollment_end_date}
+                  defaultValue={protocolData.enrollment_end_date}
                 />
               </div>
             </div>
@@ -143,7 +143,7 @@ export function ProtocolDataTab({
               labelName="assigned_subjects_count"
               labelPrompt="Number of Subjects"
               labelStyles="w-[10rem]"
-              defaultOption={protocolData.assigned_subjects_count}
+              defaultValue={protocolData.assigned_subjects_count}
             />
           </div>
         </div>
@@ -176,7 +176,7 @@ export function ProtocolDataTab({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_age_min}
+                defaultValue={protocolData.subject_age_min}
               />
               <FormField
                 inputType="number"
@@ -184,7 +184,7 @@ export function ProtocolDataTab({
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_age_max}
+                defaultValue={protocolData.subject_age_max}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -195,7 +195,7 @@ export function ProtocolDataTab({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_moca_min}
+                defaultValue={protocolData.subject_moca_min}
               />
               <FormField
                 inputType="number"
@@ -203,7 +203,7 @@ export function ProtocolDataTab({
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_moca_max}
+                defaultValue={protocolData.subject_moca_max}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -214,7 +214,7 @@ export function ProtocolDataTab({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_mmse_min}
+                defaultValue={protocolData.subject_mmse_min}
               />
               <FormField
                 inputType="number"
@@ -222,7 +222,7 @@ export function ProtocolDataTab({
                 labelPrompt="To"
                 className="grid flex-1 max-w-3xl"
                 inputStyles="min-w-[8rem]"
-                defaultOption={protocolData.subject_mmse_max}
+                defaultValue={protocolData.subject_mmse_max}
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export function ProtocolDataTab({
               labelName="scanner_location"
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
-              defaultOption={protocolData.scanner_location}
+              defaultValue={protocolData.scanner_location}
             />
           </div>
           <FormField

@@ -90,7 +90,7 @@ function Header({
             labelPrompt="Formal Protocol Title"
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
-            defaultOption={currProtocol.title}
+            defaultValue={currProtocol.title}
           />
           <FormField
             inputType="text"
@@ -98,7 +98,7 @@ function Header({
             labelPrompt="Working Protocol Title"
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
-            defaultOption={currProtocol.abbreviation}
+            defaultValue={currProtocol.abbreviation}
           />
         </div>
         <FormField
@@ -107,7 +107,7 @@ function Header({
           labelPrompt="Protocol ID"
           labelStyles="w-max"
           className="grid gap-3 w-min self-end"
-          defaultOption={currProtocol.id}
+          defaultValue={currProtocol.id}
         />
       </div>
       <div className="grid lg:grid-flow-col gap-3">
@@ -128,7 +128,7 @@ function Header({
             labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
             className="flex gap-3 flex-1"
             inputStyles="w-0"
-            defaultOption={currProtocol.start_date}
+            defaultValue={currProtocol.start_date}
           />
           <FormField
             inputType="date"
@@ -137,7 +137,7 @@ function Header({
             labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
             className="flex gap-3 flex-1"
             inputStyles="w-0"
-            defaultOption={currProtocol.end_date}
+            defaultValue={currProtocol.end_date}
           />
         </div>
       </div>
