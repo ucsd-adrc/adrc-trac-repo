@@ -265,3 +265,50 @@ protocol_ucsd_IRB_Number: Zlatar-Subjective Cognitive Decline (SCD) R01
 [6]: ../../adrc-db/sql/init/01_tbl_subject.sql
 [7]: ./table-notes.md#initial-transfer-via-odbc
 [8]: ../../adrc-db/sql/queries/protocol_transfer.sql
+
+## tbl_protocol_subject
+
+Protocol Subject tab consists of a single table whose fields are supplied from
+the following query:
+
+```sql
+SELECT
+    tbl_recruitment.date_initial_contact,
+    tbl_subject_referred.subject_rec_id,
+    tbl_subject.regtryid,
+    tbl_subject.subject_fname,
+    tbl_subject.subject_lname,
+    tbl_subject.subject_demographic_hispanic,
+    tbl_subject.subject_demographic_language_1,
+    IIf(tbl_subject.lstdx Is Not Null,
+      tbl_subject.lstdx,
+      tbl_subject_screen.contact_dx
+    ) AS clinical_impression,
+    tbl_subject_referred.status,
+    tbl_subject_referred.status_reason,
+    tbl_subject_referred.protocol_rec_id,
+    tbl_subject_referred.status_date,
+    tbl_subject_referred.status_comment,
+    tbl_recruitment.RefPhysician,
+    tbl_recruitment.recruitment_referral_source,
+    tbl_subject_referred.protocol_id
+FROM
+  (
+    (
+      tbl_subject_referred LEFT JOIN
+      tbl_subject ON tbl_subject_referred.subject_rec_id = tbl_subject.subject_rec_id
+    ) LEFT JOIN
+    tbl_recruitment ON tbl_subject_referred.subject_rec_id = tbl_recruitment.subject_rec_id
+  ) LEFT JOIN
+  tbl_subject_screen ON tbl_subject_referred.subject_rec_id = tbl_subject_screen.subject_rec_id;
+```
+
+> Ok wow, this looks like quite the doozy to work through. I'll have to check if
+> the existing subject and recruitment table has all the necessary data and update
+> them otherwise.
+>
+> If the otherwise happens, I'll also need to reorganize how these notes are kept
+> since discovery of field uses in other forms might cause the notes on table during
+> earlier forms to be outdated.
+>
+> Hmm. Difficult to say right now, will figure it out after this one.
