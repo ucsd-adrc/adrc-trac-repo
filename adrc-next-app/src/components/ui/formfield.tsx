@@ -9,7 +9,6 @@ export default function FormField({
   labelStyles,
   inputStyles,
   rows = 2,
-  radioOptions = [],
   radioOptionsMap = {},
   defaultValue,
   flipped = false,
@@ -27,7 +26,6 @@ export default function FormField({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
-  radioOptions?: string[];
   radioOptionsMap?: { [key: string]: boolean }
   defaultValue?: string | number | readonly string[];
   flipped?: boolean;
