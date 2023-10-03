@@ -12,7 +12,7 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
     <section className="justify-center bg-slate-300 m-5">
       <div className="text-center">Placeholder Component</div>
     </section>
-  );
+  )
 }
 
 export const MAIN_PAGES = {
@@ -22,9 +22,9 @@ export const MAIN_PAGES = {
   "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",
-} as const;
+} as const
 
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
@@ -128,35 +128,91 @@ export const ENUM_PLACEHOLDER = {
   0: ""
 }
 
+export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
+  adrc_enroll_is_necessary,
+}: {
+  adrc_enroll_is_necessary: boolean
+}
+) => ({
+  "Yes": adrc_enroll_is_necessary,
+  "No": !adrc_enroll_is_necessary,
+})
 
-export const CHECK_OPTIONS_DIAGNOSIS_MAP = {
-  "Normal Control": false,
-  "MCI": false,
-  "AD": false,
-  "DLB": false,
-  "PDD": false,
-  "FTD": false,
-  "PDMCI": false,
-  "PSP": false,
-  "CBD": false,
-};
+export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
+  subject_dx_normal,
+  subject_dx_mci,
+  subject_dx_ad,
+  subject_dx_dlb,
+  subject_dx_pdd,
+  subject_dx_ftd,
+  subject_dx_pdmci,
+  subject_dx_psp,
+  subject_dx_cbd,
+}: {
+  subject_dx_normal: boolean,
+  subject_dx_mci: boolean,
+  subject_dx_ad: boolean,
+  subject_dx_dlb: boolean,
+  subject_dx_pdd: boolean,
+  subject_dx_ftd: boolean,
+  subject_dx_pdmci: boolean,
+  subject_dx_psp: boolean,
+  subject_dx_cbd: boolean,
+}) => ({
+  "Normal Control": subject_dx_normal,
+  "MCI": subject_dx_mci,
+  "AD": subject_dx_ad,
+  "DLB": subject_dx_dlb,
+  "PDD": subject_dx_pdd,
+  "FTD": subject_dx_ftd,
+  "PDMCI": subject_dx_pdmci,
+  "PSP": subject_dx_psp,
+  "CBD": subject_dx_cbd,
+})
 
-export const CHECK_OPTIONS_LANGUAGE_MAP = {
-  "English Only": false,
-  "Spanish Only": false,
-  "Bilingual (English/Spanish)": false,
-};
+export const CHECK_OPTIONS_LANGUAGE_MAP = ({
+  subject_lang_english,
+  subject_lang_spanish,
+  subject_lang_bilingual,
+}: {
+  subject_lang_english: boolean,
+  subject_lang_spanish: boolean,
+  subject_lang_bilingual: boolean,
+}
+) => ({
+  "English Only": subject_lang_english,
+  "Spanish Only": subject_lang_spanish,
+  "Bilingual (English/Spanish)": subject_lang_bilingual,
+})
 
-export const CHECK_OPTIONS_PROCEDURES_MAP = {
-  "Blood Work": false,
-  "MRI": false,
-  "Neuropsych Testing": false,
-  "Lumbar Puncture": false,
-  "PET Imaging Tau": false,
-  "PET Imaging Amyloid": false,
-  "Skin Biopsy": false,
-  "Brain Autopsy": false,
-};
+export const CHECK_OPTIONS_PROCEDURES_MAP = ({
+  require_blood_work,
+  require_mri,
+  require_neuropsych_testing,
+  require_lumbar_puncture,
+  require_pet_tau,
+  require_pet_amyloid,
+  require_skin_biopsy,
+  require_brain_autopsy,
+}: {
+  require_blood_work: boolean,
+  require_mri: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_pet_tau: boolean,
+  require_pet_amyloid: boolean,
+  require_skin_biopsy: boolean,
+  require_brain_autopsy: boolean,
+}) => ({
+  "Blood Work": require_blood_work,
+  "MRI": require_mri,
+  "Neuropsych Testing": require_neuropsych_testing,
+  "Lumbar Puncture": require_lumbar_puncture,
+  "PET Imaging Tau": require_pet_tau,
+  "PET Imaging Amyloid": require_pet_amyloid,
+  "Skin Biopsy": require_skin_biopsy,
+  "Brain Autopsy": require_brain_autopsy,
+})
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = {
   "Active": false,
@@ -170,7 +226,7 @@ export const LANGUAGES = [
   "English",
   "Spanish",
   "Bilingual"
-] as const;
+] as const
 
 export type Language = typeof LANGUAGES[number]
 

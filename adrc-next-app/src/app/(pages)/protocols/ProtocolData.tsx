@@ -1,6 +1,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
+import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { ProtocolData } from "./page";
 
 export function ProtocolDataTab({
@@ -155,17 +155,26 @@ export function ProtocolDataTab({
             inputType="radio"
             labelName="longEnrollmentReq"
             labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
-            radioOptionsMap={{
-              "YES": false,
-              "NO": true
-            }}
+            radioOptionsMap={RADIO_ADRC_ENROLL_IS_NECESSARY_MAP({
+              adrc_enroll_is_necessary: protocolData.adrc_enroll_is_necessary
+            })}
           />
           <FormField
             inputType="checkbox"
             labelName="diagnosis"
             labelPrompt="Diagnosis (check all that apply)"
             className="flex-wrap"
-            radioOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP}
+            radioOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP({
+              subject_dx_normal: protocolData.subject_dx_normal,
+              subject_dx_mci: protocolData.subject_dx_mci,
+              subject_dx_ad: protocolData.subject_dx_ad,
+              subject_dx_dlb: protocolData.subject_dx_dlb,
+              subject_dx_pdd: protocolData.subject_dx_pdd,
+              subject_dx_ftd: protocolData.subject_dx_ftd,
+              subject_dx_pdmci: protocolData.subject_dx_pdmci,
+              subject_dx_psp: protocolData.subject_dx_psp,
+              subject_dx_cbd: protocolData.subject_dx_cbd,
+            })}
           />
           <div id="rangeInfo" className="flex flex-wrap gap-5">
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -231,7 +240,11 @@ export function ProtocolDataTab({
             labelName="language"
             labelPrompt="Language"
             labelStyles="w-[6rem]"
-            radioOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP}
+            radioOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP({
+              subject_lang_english: protocolData.subject_lang_english,
+              subject_lang_spanish: protocolData.subject_lang_spanish,
+              subject_lang_bilingual: protocolData.subject_lang_bilingual,
+            })}
           />
         </div>
       </div>
@@ -261,7 +274,16 @@ export function ProtocolDataTab({
             labelStyles="hidden"
             className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             inputStyles="md:col-span-1"
-            radioOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP}
+            radioOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
+              require_blood_work: protocolData.require_blood_work,
+              require_mri: protocolData.require_mri,
+              require_neuropsych_testing: protocolData.require_neuropsych_testing,
+              require_lumbar_puncture: protocolData.require_lumbar_puncture,
+              require_pet_tau: protocolData.require_pet_tau,
+              require_pet_amyloid: protocolData.require_pet_amyloid,
+              require_skin_biopsy: protocolData.require_skin_biopsy,
+              require_brain_autopsy: protocolData.require_brain_autopsy,
+            })}
           />
           <div className="flex gap-5">
             <div className="flex gap-1">
