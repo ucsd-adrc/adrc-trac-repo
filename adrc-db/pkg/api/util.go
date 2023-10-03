@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"reflect"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
@@ -21,14 +22,73 @@ func ParsePayloadPOST[T any](validate *validator.Validate, req *http.Request, da
 	d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&data); parseErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, parseErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, parseErr.Error()))
 	}
 
 	if validErr := validate.Struct(data); validErr != nil {
-		return ErrInvalidRequest(fmt.Errorf("%s %s", MalformedPostPayload, validErr.Error()))
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, validErr.Error()))
 	}
 
 	return nil
+}
+
+// Process payloads sent into PATCH - parsing and validating.
+// Manually parse request body, dissallowing unknown fields.
+// Keep track of fieldnames supplied in request, using struct tag for db names.
+// Validate decoded value on validator tags defined in struct T.
+// -- except fields that validate for "required" / "isdefault".
+// -- patch updates only target specific fields, should allow blank fields.
+// Return renderer with ErrResponse if any issues arise.
+func ParsePayloadPATCH[T any](validate *validator.Validate, req *http.Request, data *T) (render.Renderer, []string) {
+	d := json.NewDecoder(req.Body)
+	d.DisallowUnknownFields()
+
+	var rawFields map[string]json.RawMessage
+	if parseErr := d.Decode(&rawFields); parseErr != nil {
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, parseErr.Error())), nil
+	}
+
+	fields := make([]string, 0, len(rawFields))
+	structValues := reflect.ValueOf(data).Elem()
+	structTypes := structValues.Type()
+
+	exceptFields := []string{}
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		fieldValue := structValues.Field(index)
+		fieldType := structTypes.Field(index)
+		tags := fieldType.Tag
+
+		fieldName := fieldType.Name
+		dbTag := tags.Get("json")
+		valTag := tags.Get("validate")
+
+		// validation: allow any missing "required" fields
+		if valTag == "required" {
+			exceptFields = append(exceptFields, fieldName)
+		}
+
+		if dbTag != "" {
+			fieldName = dbTag
+		}
+
+		rawMsg, ok := rawFields[fieldName]
+		if !ok {
+			continue
+		}
+
+		if err := json.Unmarshal(rawMsg, fieldValue.Addr().Interface()); err != nil {
+			return ErrInvalidRequest(fmt.Errorf(MalformedPayload, err.Error())), nil
+		}
+
+		fields = append(fields, fieldName)
+	}
+
+	if validErr := validate.StructExcept(data, exceptFields...); validErr != nil {
+		return ErrInvalidRequest(fmt.Errorf(MalformedPayload, validErr.Error())), nil
+	}
+
+	return nil, fields
 }
 
 // Initialize validator to be used by main executable
@@ -46,22 +106,53 @@ func InitializeValidator() *validator.Validate {
 // Return http Handler (chi Mux) upon successful initialization
 // Exit if unable to read configs or uncaught http errors occur
 func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) *chi.Mux {
-	subjectAccessor := db.NewSubjectClient(msClient)
-	subjectHandler := NewSubjectHandler(subjectAccessor, validate)
+	subjectClient := db.NewSubjectClient(msClient)
+	subjectHandler := NewSubjectHandler(subjectClient, validate)
+
+	medrecordClient := db.NewMedRecordClient(msClient)
+	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
+
+	staffClient := db.NewStaffClient(msClient)
+	staffHandler := NewStaffHandler(staffClient, validate)
 
 	r := chi.NewRouter()
 
+	// Ugly CORS "middleware" to handle CORS headers for browser
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Add("Access-Control-Allow-Origin", "*")
+			w.Header().Add("Access-Control-Allow-Methods", "OPTIONS, GET, POST, PATCH, DELETE")
+			w.Header().Add("Access-Control-Allow-Headers", "Content-Type,Accept,Authorization")
+
+			next.ServeHTTP(w, r)
+		})
+	})
+
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectHandler.GetSubjects)
 
 		r.Get("/{id}", subjectHandler.GetSubject)
 
 		r.Post("/", subjectHandler.PostSubject)
 
+		r.Patch("/{id}", subjectHandler.PatchSubject)
+
 		r.Delete("/", subjectHandler.DeleteAllSubjects)
 
 		r.Delete("/{id}", subjectHandler.DeleteSubject)
+	})
+
+	// Route for endpoint: /med_record
+	r.Route(MedRecordRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", medrecordHandler.GetRecords)
+	})
+
+	// Route for endpoint: /staff
+	r.Route(StaffRoute, func(r chi.Router) {
+		r.Get("/{id}", staffHandler.GetStaff)
 	})
 
 	return r

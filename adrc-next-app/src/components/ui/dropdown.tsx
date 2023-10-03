@@ -1,4 +1,5 @@
-import React, { HTMLProps } from "react";
+import { ENUM_PLACEHOLDER } from "@/app/constants";
+import React, { ChangeEvent, ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
   labelName,
@@ -6,29 +7,44 @@ export default function Dropdown({
   className,
   labelStyles,
   inputStyles,
-  datalistID = "placeholder",
+  datalist = ENUM_PLACEHOLDER,
   placeholder,
+  defaultValue,
+  onChange,
 }: {
   labelName: string;
   labelPrompt: string;
   className?: HTMLProps<HTMLElement>["className"];
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
-  datalistID?: string;
+  datalist?: { [key: number]: string };
   placeholder?: string;
+  defaultValue?: string | number | readonly string[];
+  onChange?: ChangeEventHandler;
 }): React.JSX.Element {
+
+  const [selectedValue, setSelectedValue] = React.useState(defaultValue);
+
+  const handleChange = (event: ChangeEvent) => {
+    setSelectedValue((event.target as HTMLInputElement).value)
+    onChange ? onChange(event) : {}
+  };
+
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
-      <input
-        list={datalistID}
+      <select
         name={labelName}
         id={labelName}
         className={"flex-1 h-6 min-w-0 " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
-      />
+        value={selectedValue}
+        onChange={handleChange}
+      >
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
+      </select>
     </div>
   );
 }

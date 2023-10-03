@@ -165,17 +165,18 @@ End Sub
 
 Referral Source section:
 
-| name                | rename                | src             | type     | default value | events             | notes / constraints    |
-| ------------------- | --------------------- | --------------- | -------- | ------------- | ------------------ | ---------------------- |
-| ExcludeAll          | exclude_all_protocols | tbl_recruitment | BOOL     | False         | toggle excludeDate | _point to tblReal?_    |
-| real_date           | exclude_all_date      |                 | DATETIME |               |                    | _separate table?_      |
-| real_reason         | exclude_all_reason    |                 | TEXT     |               |                    | _separate table?_      |
-| r_referral_source   | referral_source       | combo           |          |               |                    | _hardcode?_            |
-| r_referral_nonprof  | referral_is_nonprof   | "combo"         | BOOL     |               |                    | _comboYesNo..._        |
-| facilitatingProgram | facilitating_program  | combo           |          |               |                    |                        |
-| RefPhysician        | referrer_name         | see query below |          |               |                    |                        |
-| r_referral_comment  | referral_comment      | tbl_recruitment | TEXT     |               |                    |                        |
-| r_comments          | comments              | tbl_recruitment | TEXT     |               |                    | _date when contacted?_ |
+| name                 | rename                | src             | type     | default value | events             | notes / constraints    |
+| -------------------- | --------------------- | --------------- | -------- | ------------- | ------------------ | ---------------------- |
+| ExcludeAll           | exclude_all_protocols | tbl_recruitment | BOOL     | False         | toggle excludeDate | _point to tblReal?_    |
+| real_date            | exclude_all_date      |                 | DATETIME |               |                    | _separate table?_      |
+| real_reason          | exclude_all_reason    |                 | TEXT     |               |                    | _separate table?_      |
+| r_referral_source    | referral_source       | combo           |          |               |                    | _hardcode?_            |
+| r_referral_nonprof   | referral_is_nonprof   | "combo"         | BOOL     |               |                    | _comboYesNo..._        |
+| facilitatingProgram  | facilitating_program  | combo           |          |               |                    |                        |
+| date_initial_contact | initial_contact_date  | tbl_recruitment | DATETIME |               |                    |                        |
+| RefPhysician         | referrer_name         | see query below |          |               |                    |                        |
+| r_referral_comment   | referral_comment      | tbl_recruitment | TEXT     |               |                    |                        |
+| r_comments           | comments              | tbl_recruitment | TEXT     |               |                    | _date when contacted?_ |
 
 > real -> r recruitment_excluded_all_protocols  
 > r -> recruitment
@@ -196,7 +197,6 @@ Medical Records section:
 
 Removed Fields:
 
-- date_initial_contact
 - Date_LatestContact
 - Person_Interviewed
 - map_date_map_assigned

@@ -14,6 +14,9 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
 )
 
+// "ORDER BY" clause ensures consistent ordering of retured data
+const orderClause = `ORDER BY ID`
+
 // Return an INSERT query into tableName with bindVars for each field in data.
 // useful for NamedQueries.
 func CreateInsertQuery(tableName string, data any) string {
@@ -39,6 +42,19 @@ func CreateInsertQuery(tableName string, data any) string {
 	fieldList := strings.Join(fields, ",")
 	bindVarList := strings.Join(bindVars, ",")
 	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
+}
+
+// Return an UPDATE query into tableName using passed in bindVars
+// useful for NamedQueries
+func CreateUpdateQuery(tableName string, data any, bindVars []string) string {
+	var setVars []string
+
+	for _, bindVar := range bindVars {
+		setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVar))
+	}
+
+	setList := strings.Join(setVars, ",")
+	return fmt.Sprintf("UPDATE %s SET %s WHERE ID=:id", tableName, setList)
 }
 
 // Initialize MySqlClient to be used by main executable

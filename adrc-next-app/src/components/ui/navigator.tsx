@@ -13,20 +13,22 @@ interface NavbarMouseEvent<ALLOWED_TABS>
   target: NavbarEventTarget<ALLOWED_TABS>;
 }
 
-export default function Navigator<ALLOWED_TABS extends string>({
+export default function Navigator<ALLOWED_TABS extends string, T>({
   defaultTab,
   tabMappings,
   className,
   tabClasses,
   currTabClass,
   selectionClass,
+  data,
 }: {
   defaultTab: ALLOWED_TABS;
-  tabMappings: { [key in ALLOWED_TABS]: React.ReactNode };
+  tabMappings: { [key in ALLOWED_TABS]: (data?: T) => React.ReactNode };
   className?: HTMLProps<HTMLElement>["className"];
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
+  data?: T
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -71,7 +73,9 @@ export default function Navigator<ALLOWED_TABS extends string>({
           </li>
         ))}
       </ul>
-      <div className={selectionClass}>{tabMappings[currTab]}</div>
+      <div className={selectionClass}>
+        {tabMappings[currTab](data)}
+      </div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-package api
+package api_test
 
 import (
 	"os"
@@ -6,6 +6,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
@@ -24,8 +25,8 @@ func TearDown() {
 
 func Setup() {
 	testMgr.dbClient = db.InitializeMySqlClient(true)
-	testMgr.v = InitializeValidator()
-	testMgr.r = InitializeRouter(testMgr.dbClient, testMgr.v)
+	testMgr.v = api.InitializeValidator()
+	testMgr.r = api.InitializeRouter(testMgr.dbClient, testMgr.v)
 }
 
 func TestMain(m *testing.M) {

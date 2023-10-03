@@ -46,6 +46,11 @@
   textarea, input {
     @apply pl-2
   }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }
 
 @layer components {
@@ -67,5 +72,9 @@
 
   .btn:hover, .btn:focus, .btn:active {
     @apply bg-light-cyan
+  }
+
+  .btn:disabled {
+    @apply bg-gray-100 text-opacity-25 cursor-not-allowed
   }
 }

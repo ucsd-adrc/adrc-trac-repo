@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
     create_by   VARCHAR(50)     DEFAULT "",
-    regtry_id   INT             DEFAULT 0,
+    regtry_id   INT             UNIQUE,
     first_name  VARCHAR(255)    NOT NULL,
     middle_name VARCHAR(50)     DEFAULT "",
     last_name   VARCHAR(255)    NOT NULL,
@@ -79,6 +79,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_referral_source_id          INT,
     recruitment_referral_is_nonprof         BIT(1)      DEFAULT 0,
     recruitment_facilitating_program_id     INT,
+    recruitment_initial_contact_date        DATETIME,
     recruitment_referral_comments           TEXT,
     recruitment_comments                    TEXT,
     -- recruitment.med_rec info
@@ -96,21 +97,21 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
 );
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
-DELIMITER $$
-DROP TRIGGER IF EXISTS  adrc.adrc_id_trigger;
-CREATE TRIGGER          adrc.adrc_id_trigger
-    BEFORE INSERT ON    adrc.tbl_subject
-    FOR EACH ROW BEGIN
-    SET NEW.regtry_id = (
-        SELECT IF(
-            NEW.regtry_id = 1,
-            IFNULL(MAX(regtry_id), 0) + 1,
-            0
-        )
-        FROM adrc.tbl_subject
-    );
-    END; $$
-DELIMITER ;
+-- DELIMITER $$
+-- DROP TRIGGER IF EXISTS  adrc.adrc_id_trigger;
+-- CREATE TRIGGER          adrc.adrc_id_trigger
+--     BEFORE INSERT ON    adrc.tbl_subject
+--     FOR EACH ROW BEGIN
+--     SET NEW.regtry_id = (
+--         SELECT IF(
+--             NEW.regtry_id != 0,
+--             IFNULL(MAX(regtry_id), 0) + 1,
+--             0
+--         )
+--         FROM adrc.tbl_subject
+--     );
+--     END; $$
+-- DELIMITE ;
 
 -- The following trigger was created as part of an attempt to keep the ADRC and
 -- Subject Record ID "Continuous" since the default behavior of AUTO_INCREMENT
@@ -154,7 +155,13 @@ DELIMITER $$
 **/
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
-    id              INT         PRIMARY KEY AUTO_INCREMENT,
+    id              INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                    ON UPDATE   CURRENT_TIMESTAMP,
+    create_by       VARCHAR(50)     DEFAULT "",
+    first_name      VARCHAR(255)    NOT NULL,
+    middle_name     VARCHAR(50)     DEFAULT "",
+    last_name       VARCHAR(255)    NOT NULL,
     organization    VARCHAR(60),
     department      VARCHAR(100),
     tel_primary     VARCHAR(10),
@@ -163,12 +170,16 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 
 -- "auxiliary" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
-    staff_id        INT,
+    id              INT         PRIMARY KEY AUTO_INCREMENT,
+    create_date     DATETIME    DEFAULT     CURRENT_TIMESTAMP
+                                ON UPDATE   CURRENT_TIMESTAMP,
+    create_by       VARCHAR(50) DEFAULT "",
     subject_id      INT,
-    request_sent    BIT(1)      DEFAULT 0,
+    staff_id        INT,
     request_date    DATETIME,
     response_date   DATETIME,
     request_note    TEXT,
+    request_sent    BIT(1)      DEFAULT 0,
     FOREIGN KEY (staff_id)      REFERENCES  tbl_staff(id)
                                 ON DELETE   CASCADE
                                 ON UPDATE   CASCADE,

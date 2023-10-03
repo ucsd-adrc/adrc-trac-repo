@@ -1,147 +1,109 @@
-import {
-  ChevronDoubleLeftIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronDoubleRightIcon,
-} from "@heroicons/react/24/solid";
+import { endpoints } from "@/app/constants";
+import { Subjects } from "./subjects";
 
-import Link from "next/link";
+export type SubjectData = {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  initials: string;
+  id: number;
+  regtry_id: number;
+  recruitment_exclude_all_protocols: boolean,
+  recruitment_exclude_all_date: string | null,
+  recruitment_exclude_all_reason: string,
+  recruitment_referral_source_id: number,
+  recruitment_referral_is_nonprof: boolean,
+  recruitment_facilitating_program_id: number,
+  recruitment_initial_contact_date: string | null,
+  recruitment_referral_comments: string,
+  recruitment_comments: string,
+  recruitment_packet_mailed_date_1: string | null,
+  recruitment_packet_mailed_date_2: string | null,
+  recruitment_signed_auth_received: string | null,
+  recruitment_perm_provide_enrollment_status_receive_date: string | null,
+  recruitment_enrollment_status_send_date: string | null,
+};
 
-import Navigator from "@/components/ui/navigator";
-import FormField from "@/components/ui/formfield";
-import Dropdown from "@/components/ui/dropdown";
-import { PlaceholderComponent } from "@/app/constants";
-import { Contacts } from "./contacts";
-import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
-import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-
-function Header() {
-  return (
-    <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white">
-      <div className="lg:col-span-3 space-y-3">
-        <div id="subjectName" className="flex gap-1">
-          <div id="rowLabels" className="grid grid-rows-2 gap-1">
-            <p className="row row-start-2 text-right w-16 pr-2 text-white">Name</p>
-          </div>
-          <div id="fnameCol" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="fname"
-              labelPrompt="First"
-              className="grid gap-1"
-            />
-          </div>
-          <div id="mnameCol" className="flex-grow-2 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="mname"
-              labelPrompt="Middle"
-              className="grid gap-1"
-            />
-          </div>
-          <div id="lnameCol" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="lname"
-              labelPrompt="Last"
-              className="grid gap-1"
-            />
-          </div>
-          <div id="initsCol" className="flex-1 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="initls"
-              labelPrompt="Initials"
-              className="grid gap-1"
-            />
-          </div>
-        </div>
-        <div id="subjectSearch">
-          <Dropdown
-            labelName="search"
-            labelPrompt="Search"
-            labelStyles="w-16 text-right pr-2"
-            className="flex gap-1"
-          />
-        </div>
-      </div>
-      <div className="lg:col-span-2 flex">
-        <div id="spacer" className="w-16 mr-1 lg:hidden"></div>
-        <div className="flex-1 space-y-3">
-          <div id="subjectId" className="grid grid-cols-2 gap-1">
-            <FormField
-              inputType="text"
-              labelName="subjId"
-              labelPrompt="Subject ID"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid"
-            />
-            <FormField
-              inputType="number"
-              labelName="adrcNum"
-              labelPrompt="ADRC #"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid" />
-          </div>
-          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray">
-              <ChevronDoubleLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="prev" type="button" className="col btn btn-gray">
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="next" type="button" className="col btn btn-gray">
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-            <button title="last" type="button" className="col btn btn-gray">
-              <ChevronDoubleRightIcon className="h-6 w-6" />
-            </button>
-          </div>
-        </div>
-        <div className="ml-3 space-y-3">
-          <button className="btn btn-padding w-full">
-            <Link
-              target="_blank"
-              href="https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-            >
-              Add Subject
-            </Link>
-          </button>
-          <ContactsButton />
-        </div>
-      </div>
-    </section>
-  );
+type JsonResponse = {
+  data: SubjectData[]
+  total: number
+  offset: number
 }
 
-export default function Subjects() {
-  // TODO: conditionally render Book Icon rather than keeping emoji in tabname
-  // -- will need additional data structure determining which tabs need book icon
-  const SUBJECT_TABS = {
-    Contacts: <Contacts />,
-    Demographics: <PlaceholderComponent />,
-    "Congitive Hx": <PlaceholderComponent />,
-    "Medical Hx": <PlaceholderComponent />,
-    "📖 CONSENTS": <PlaceholderComponent />,
-    "📖 STATUS": <PlaceholderComponent />,
-    "📖 VISITS": <PlaceholderComponent />,
-    "📖 SCORES-BBL": <PlaceholderComponent />,
-    "📖 LAB/TESTING": <PlaceholderComponent />,
-    "Protocols Assigned": <ProtocolsAssigned />,
-    Recruitment: <Recruitments />,
-  } as const;
-  type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
+export async function getSubjectData() {
+  // async fetch on subjects endpoint
+  const res = await fetch(`${endpoints.subjects}`).catch(err => console.log(err))
 
-  return (
-    <main className="sm:overflow-auto min-w-[640px]">
-      <Header />
-      {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"Recruitment"}
-        tabMappings={SUBJECT_TABS}
-        className="px-5"
-        selectionClass="px-5"
-      />
-    </main>
-  );
+  // log unsuccessful requests
+  if (!res!.ok) {
+    console.log(`Failed to fetch ${endpoints.subjects}: ${res!.status}`)
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const resp: Promise<JsonResponse> = await res!.json()
+
+  // retrieve data from response
+  const subjectList = (await resp).data
+
+  // return serversideprop (data)
+  return subjectList
+}
+
+type NamedData = {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+};
+
+export function getFullName(data: NamedData) {
+  return ([
+    data.first_name,
+    data.middle_name,
+    data.last_name
+  ] as string[])
+    .filter(a => a)
+    .join(' ')
+}
+
+export function getInitials(data: NamedData) {
+  return ([
+    data.first_name,
+    data.middle_name,
+    data.last_name
+  ] as string[])
+    .filter(a => a)
+    .map(a => a.toUpperCase()[0])
+    .join('')
+}
+
+
+// server-side component wrapper for the Subject page
+// - uses server caching and prerending for faster page loadup
+export default async function Wrapper() {
+  const subjectList = await getSubjectData()
+
+  return <Subjects
+    subjectlist={subjectList ?? [{
+      id: 0,
+      first_name: "",
+      middle_name: "",
+      last_name: "",
+      initials: "",
+      regtry_id: 0,
+      recruitment_exclude_all_protocols: false,
+      recruitment_exclude_all_date: null,
+      recruitment_exclude_all_reason: "",
+      recruitment_referral_source_id: 0,
+      recruitment_referral_is_nonprof: false,
+      recruitment_facilitating_program_id: 0,
+      recruitment_initial_contact_date: null,
+      recruitment_referral_comments: "",
+      recruitment_comments: "",
+      recruitment_packet_mailed_date_1: null,
+      recruitment_packet_mailed_date_2: null,
+      recruitment_signed_auth_received: null,
+      recruitment_perm_provide_enrollment_status_receive_date: null,
+      recruitment_enrollment_status_send_date: null,
+    }]}
+  />
 }

@@ -1,28 +1,60 @@
 CREATE DATABASE IF NOT EXISTS test;
 GRANT ALL ON `test`.* TO 'adrc-user'@'%';
 
-CREATE TABLE IF NOT EXISTS test.enum_referred_status        LIKE adrc.enum_referred_status;
-CREATE TABLE IF NOT EXISTS test.enum_referral_src           LIKE adrc.enum_referral_src;
-CREATE TABLE IF NOT EXISTS test.enum_facilitating_program   LIKE adrc.enum_facilitating_program;
+DROP TABLE      IF EXISTS test.enum_referred_status;
+CREATE TABLE    test.enum_referred_status   LIKE adrc.enum_referred_status;
+INSERT INTO     test.enum_referred_status   SELECT * FROM adrc.enum_referred_status;
 
-CREATE TABLE IF NOT EXISTS test.tbl_subject                 LIKE adrc.tbl_subject;
-CREATE TABLE IF NOT EXISTS test.tbl_staff                   LIKE adrc.tbl_staff;
+DROP TABLE      IF EXISTS test.enum_referral_src;
+CREATE TABLE    test.enum_referral_src   LIKE adrc.enum_referral_src;
+INSERT INTO     test.enum_referral_src   SELECT * FROM adrc.enum_referral_src;
 
-CREATE TABLE IF NOT EXISTS test.tbl_recruitment_med_record  LIKE adrc.tbl_recruitment_med_record;
+DROP TABLE      IF EXISTS test.enum_facilitating_program;
+CREATE TABLE    test.enum_facilitating_program   LIKE adrc.enum_facilitating_program;
+INSERT INTO     test.enum_facilitating_program   SELECT * FROM adrc.enum_facilitating_program;
+
+DROP TABLE      IF EXISTS test.tbl_subject;
+CREATE TABLE    test.tbl_subject                LIKE adrc.tbl_subject;
+INSERT INTO     test.tbl_subject 
+    (id, create_date, create_by, regtry_id, first_name, middle_name, last_name, 
+    recruitment_exclude_all_protocols, recruitment_exclude_all_date, recruitment_exclude_all_reason,
+    recruitment_referral_source_id, recruitment_referral_is_nonprof, recruitment_facilitating_program_id,
+    recruitment_initial_contact_date, recruitment_referral_comments, recruitment_comments,
+    recruitment_packet_mailed_date_1, recruitment_packet_mailed_date_2,
+    recruitment_signed_auth_received, recruitment_perm_provide_enrollment_status_receive_date,
+    recruitment_enrollment_status_send_date)
+SELECT 
+    id, create_date, create_by, regtry_id, first_name, middle_name, last_name,
+    recruitment_exclude_all_protocols, recruitment_exclude_all_date, recruitment_exclude_all_reason,
+    recruitment_referral_source_id, recruitment_referral_is_nonprof, recruitment_facilitating_program_id,
+    recruitment_initial_contact_date, recruitment_referral_comments, recruitment_comments,
+    recruitment_packet_mailed_date_1, recruitment_packet_mailed_date_2,
+    recruitment_signed_auth_received, recruitment_perm_provide_enrollment_status_receive_date,
+    recruitment_enrollment_status_send_date
+FROM adrc.tbl_subject;
+
+
+DROP TABLE      IF EXISTS test.tbl_staff;
+CREATE TABLE    test.tbl_staff                  LIKE adrc.tbl_staff;
+INSERT INTO     test.tbl_staff                  SELECT * FROM adrc.tbl_staff;
+
+DROP TABLE      IF EXISTS test.tbl_recruitment_med_record;
+CREATE TABLE    test.tbl_recruitment_med_record LIKE adrc.tbl_recruitment_med_record;
+INSERT INTO     test.tbl_recruitment_med_record SELECT * FROM adrc.tbl_recruitment_med_record;
 
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
-DELIMITER $$
-DROP TRIGGER IF EXISTS test.adrc_id_trigger;
-CREATE TRIGGER test.adrc_id_trigger
-    BEFORE INSERT ON test.tbl_subject
-    FOR EACH ROW BEGIN
-    SET NEW.regtry_id = (
-        SELECT IF(
-            NEW.regtry_id = 1,
-            IFNULL(MAX(regtry_id), 0) + 1,
-            0
-        )
-        FROM test.tbl_subject
-    );
-    END; $$
-DELIMITER ;
+-- DELIMITER $$
+-- DROP TRIGGER IF EXISTS test.adrc_id_trigger;
+-- CREATE TRIGGER test.adrc_id_trigger
+--     BEFORE INSERT ON test.tbl_subject
+--     FOR EACH ROW BEGIN
+--     SET NEW.regtry_id = (
+--         SELECT IF(
+--             NEW.regtry_id = 1,
+--             IFNULL(MAX(regtry_id), 0) + 1,
+--             0
+--         )
+--         FROM test.tbl_subject
+--     );
+--     END; $$
+-- DELIMITER ;

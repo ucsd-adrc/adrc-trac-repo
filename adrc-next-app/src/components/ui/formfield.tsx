@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import React, { HTMLInputTypeAttribute, HTMLProps } from "react";
+import React, { ChangeEventHandler, FocusEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
 
 export default function FormField({
   labelName,
@@ -11,7 +11,12 @@ export default function FormField({
   rows = 2,
   radioOptions = [],
   defaultOption,
-  flipped = false
+  flipped = false,
+  disabled = false,
+  datalistID,
+  onBlur,
+  onKeyDown,
+  onChange
 }: {
   labelName: string;
   labelPrompt: string;
@@ -21,8 +26,13 @@ export default function FormField({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
   radioOptions?: string[];
-  defaultOption?: string;
-  flipped?: boolean
+  defaultOption?: string | number | readonly string[];
+  flipped?: boolean;
+  disabled?: boolean;
+  datalistID?: string;
+  onBlur?: FocusEventHandler;
+  onKeyDown?: KeyboardEventHandler;
+  onChange?: ChangeEventHandler;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     return (
@@ -38,6 +48,9 @@ export default function FormField({
                   type={inputType}
                   name={labelName}
                   defaultChecked={option == defaultOption}
+                  onBlur={onBlur}
+                  onChange={onChange}
+                  onKeyDown={onKeyDown}
                 />
               </>
             ) : (
@@ -47,6 +60,9 @@ export default function FormField({
                   type={inputType}
                   name={labelName}
                   defaultChecked={option == defaultOption}
+                  onBlur={onBlur}
+                  onChange={onChange}
+                  onKeyDown={onKeyDown}
                 />
                 <label htmlFor={option}>{option}</label>
               </>
@@ -67,12 +83,22 @@ export default function FormField({
           name={labelName}
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
+          defaultValue={defaultOption}
+          onBlur={onBlur}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
         />
       ) : (
         <input
+          list={datalistID}
           type={inputType}
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
+          defaultValue={defaultOption}
+          onBlur={onBlur}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
+          disabled={disabled}
         />
       )}
     </label>
