@@ -43,10 +43,10 @@ async function getMedRecordData(subjId: number) {
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res!.json()
+  const resp: Promise<JsonResponse> = await res?.json()
 
   // retrieve data from response
-  const medRecords = (await resp).data
+  const medRecords = (await resp)?.data
 
   // return serversideprop (data)
   return medRecords
@@ -63,7 +63,7 @@ export function Recruitments({
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {
-      const medRecords = await getMedRecordData(subjectData!.id)
+      const medRecords = subjectData?.id ? await getMedRecordData(subjectData.id) : []
 
       // convert from JSON results --> table data
       const table_data: PhysicianData[] = medRecords.map(medrecord => ({
