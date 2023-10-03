@@ -28,6 +28,10 @@ func TestProtocolClient_ReadByID(t *testing.T) {
 			name: "GET id 0",
 			id:   0,
 		},
+		{
+			name: "GET id 237",
+			id:   237,
+		},
 	}
 
 	for _, tc := range tests {

@@ -45,6 +45,8 @@ SELECT
 	COALESCE(subject_age_max, 0)            AS subject_age_max,
 	COALESCE(subject_mmse_min, 0)           AS subject_mmse_min,
 	COALESCE(subject_mmse_max, 0)           AS subject_mmse_max,
+	COALESCE(subject_moca_min, 0)           AS subject_moca_min,
+	COALESCE(subject_moca_max, 0)           AS subject_moca_max,
 	subject_lang_english,
 	subject_lang_spanish,
 	subject_lang_bilingual,
