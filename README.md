@@ -1,32 +1,65 @@
 # ADRC Database
 
-## Getting started
+Welcome, this repo will host the implementation of a web interface for the
+[Shiley-Marcos Alzheimer's Disease Research Center](https://neurosciences.ucsd.edu/centers-programs/adrc/index.html)'s dataset.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Overview
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Prior, the group was using a set of AccessDB forms as an interface. We are
+currently in the process of porting over some sample data into a MySQL database
+and porting the existing form interface to a React App.
 
-## Add your files
+![](images/2023-10-03-22-04-18.png)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+A glimpse of the old state can be seen above:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/sdsc-rds/client-repos/adrc-db.git
-git branch -M main
-git push -uf origin main
-```
+- left: various tables (most of which aren't used anymore)
+- center: a view of the (Subjects page) (Recruitment tab)
+- right: "home page" with navigational buttons to main pages
 
-Documentation TODO:
+## Codebase
+
+![](images/2023-10-03-22-13-08.png)
+
+> Link to full LucidChart Diagram [here](https://lucid.app/lucidchart/f9f1aede-fbf8-45fb-b258-95ae7c4d7019/edit?viewport_loc=-2376%2C-766%2C4608%2C2302%2CzxzmIDe-CSI2&invitationId=inv_b3370041-422f-4e46-8f0a-e427f1111dac)
+
+### Frontend
+
+Used NextJS framework to quickly ramp up into developing initial pages. Ran
+`npx create-next-app` with the following options/tooling:
+
+- Typescript: Adds static typing (type annotations are optional, strict superset of JS) and improves tooling.
+- ESLint: Static code analyzer. Lints issues within code during development.
+- Tailwind CSS: Utility class based CSS. Works well with React components.
+- `src/`: option organizes src files from configs
+- App Router: latest NextJS router, reccomended due to working well w/ new React features (SSR)
+
+### Backend
+
+Entirely containerized using docker as a backend service. Read more on Docker
+compose to understand exposed ports and custom/optimized image building.
+
+![](images/2023-10-03-22-20-31.png)
+
+The above is a demo of the related Go internal packages and how they interact
+with eachother, the incoming http requests, and the MySQL database.
+
+- GoLang
+  - API endpoint handler
+  - client DB abstraction
+- MySQL DB
+  - hosts data
+
+## Documentation TODO:
 
 - [ ] Write up on project description
+  - [x] ADRC project
   - [ ] ADRC goal and team info
   - [ ] Database relations
   - [ ] Main pages
   - [ ] Page tabs
 - [ ] Write up overview on codebase
-  - [ ] tech stack
+  - [x] tech stack
   - [ ] file hierarchy
   - [ ] git etiquette
   - [ ] development workflow
