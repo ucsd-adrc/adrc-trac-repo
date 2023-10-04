@@ -51,30 +51,30 @@ See [Backend README.md](./adrc-db/README.md) for more details.
 
 Go
 
-- [Tour of Go](3). An overview of major features of GoLang
-- [Stuff I Wish I’d Known Sooner About Go](4). Explains how the short decl operator works in certain situations
-- [Illustrated guide to SQLX](5). Explains how to use bindvars, queries, get vs select, struct scanning, etc.
-- [Golang HttpTest example](6). Reference for testing handlers with the built in net/http/httptest lib.
+- [Tour of Go][3]. An overview of major features of GoLang
+- [Stuff I Wish I’d Known Sooner About Go][4]. Explains how the short decl operator works in certain situations
+- [Illustrated guide to SQLX][5]. Explains how to use bindvars, queries, get vs select, struct scanning, etc.
+- [Golang HttpTest example][6]. Reference for testing handlers with the built in net/http/httptest lib.
 
 Docker
 
-- [Use containers for development](7). Demo for containerizing a db service (Go + Cockroach)
-- [Best practices for containerizing Go apps w/ Docker](8). Minimize image size, multi-stage builds, etc.
-- [Docker docs: Compose file - Networks](9). Top-level networks for connecting to existing/reusable networks.
+- [Use containers for development][7]. Demo for containerizing a db service (Go + Cockroach)
+- [Best practices for containerizing Go apps w/ Docker][8]. Minimize image size, multi-stage builds, etc.
+- [Docker docs: Compose file - Networks][9]. Top-level networks for connecting to existing/reusable networks.
 
 React
 
-- [NextJS: From Javascript to React](10). Rampup from HTML -> DOM -> JS -> React.
-- [NextJS: React Server Side Components](11). How routing works for server side components.
+- [NextJS: From Javascript to React][10]. Rampup from HTML -> DOM -> JS -> React.
+- [NextJS: React Server Side Components][11]. How routing works for server side components.
 
 Tailwind CSS
 
-- [CSS utility classes and separation of concerns](12). Article exploring the question "Why utility classes?".
-- [Tailwind util class cheatsheet](13). Handy reference for looking up the class you want. Links to tw docs.
+- [CSS utility classes and separation of concerns][12]. Article exploring the question "Why utility classes?".
+- [Tailwind util class cheatsheet][13]. Handy reference for looking up the class you want. Links to tw docs.
 
 Typescript
 
-- [Why Typescript](14). Explains the typescript system and how it helps with internal tooling and catching bugs.
+- [Why Typescript][14]. Explains the typescript system and how it helps with internal tooling and catching bugs.
 
 # Documentation TODO:
 
