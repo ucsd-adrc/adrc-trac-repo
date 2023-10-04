@@ -73,10 +73,8 @@ packages.
 <details>
 <summary>
 <b>msclient</b> defines a mysql "client" implementation for the "DBAcessor" interface
-
-> Note: the reflect Mapper stuff is for using a custom "json" struct tag
-
 </summary>
+> Note: the reflect Mapper stuff is for using a custom "json" struct tag
 </details>
 
 <details>
