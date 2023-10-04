@@ -21,6 +21,8 @@ export function ProtocolDataTab({
           labelPrompt="Description"
           labelStyles="w-[8rem]"
           defaultValue={protocolData.description}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
         />
         <Dropdown
           labelName="primaryContact"
@@ -49,6 +51,7 @@ export function ProtocolDataTab({
             className="flex-1 flex gap-3 self-end"
             datalist={Object.values(ENUM_FUNDING_SRC)}
             defaultValue={protocolData.funding_src_id}
+            onChange={changeHandler}
           />
           <div className="flex-1 flex gap-5">
             <FormField
@@ -58,6 +61,9 @@ export function ProtocolDataTab({
               labelStyles="w-max"
               className="flex-1 grid"
               defaultValue={protocolData.funding_start_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
@@ -66,15 +72,20 @@ export function ProtocolDataTab({
               labelStyles="w-max"
               className="flex-1 grid"
               defaultValue={protocolData.funding_end_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
             />
             <div className="w-min">
               <FormField
-                inputType="number"
+                inputType="text"
                 labelName="grant_key"
                 labelPrompt="Grant No."
                 labelStyles="w-max"
                 className="grid"
                 defaultValue={protocolData.grant_key}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
           </div>
@@ -85,11 +96,13 @@ export function ProtocolDataTab({
             className="flex-1 border border-blue-700 p-5 space-y-5"
           >
             <FormField
-              inputType="number"
+              inputType="text"
               labelName="ucsd_IRB_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[14rem]"
               defaultValue={protocolData.ucsd_IRB_key}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
@@ -97,6 +110,9 @@ export function ProtocolDataTab({
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
               defaultValue={protocolData.ucsd_IRB_submit_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
@@ -104,6 +120,9 @@ export function ProtocolDataTab({
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
               defaultValue={protocolData.ucsd_IRB_approval_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <div
@@ -116,6 +135,9 @@ export function ProtocolDataTab({
               labelPrompt="IRB Expires on"
               labelStyles="w-[10rem]"
               defaultValue={protocolData.ucsd_IRB_expire_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
             />
             <div className="flex gap-3">
               <p className="whitespace-nowrap w-[10rem] self-end">
@@ -128,6 +150,9 @@ export function ProtocolDataTab({
                   labelPrompt="From"
                   className="flex-1 grid"
                   defaultValue={protocolData.enrollment_start_date}
+                  onBlur={changeHandler}
+                  onChange={changeHandler}
+                  onKeyDown={changeHandler}
                 />
                 <FormField
                   inputType="date"
@@ -135,6 +160,9 @@ export function ProtocolDataTab({
                   labelPrompt="To"
                   className="flex-1 grid"
                   defaultValue={protocolData.enrollment_end_date}
+                  onBlur={changeHandler}
+                  onChange={changeHandler}
+                  onKeyDown={changeHandler}
                 />
               </div>
             </div>
@@ -144,6 +172,8 @@ export function ProtocolDataTab({
               labelPrompt="Number of Subjects"
               labelStyles="w-[10rem]"
               defaultValue={protocolData.assigned_subjects_count}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -186,6 +216,8 @@ export function ProtocolDataTab({
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_age_min}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -194,6 +226,8 @@ export function ProtocolDataTab({
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_age_max}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -205,6 +239,8 @@ export function ProtocolDataTab({
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_moca_min}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -213,6 +249,8 @@ export function ProtocolDataTab({
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_moca_max}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -224,6 +262,8 @@ export function ProtocolDataTab({
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_mmse_min}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -232,6 +272,8 @@ export function ProtocolDataTab({
                 className="grid flex-1 max-w-3xl"
                 inputStyles="min-w-[8rem]"
                 defaultValue={protocolData.subject_mmse_max}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
           </div>
@@ -258,6 +300,7 @@ export function ProtocolDataTab({
               labelStyles="w-[10rem]"
               datalist={Object.values(ENUM_SCANNER_TYPE)}
               defaultValue={protocolData.scanner_type_id}
+              onChange={changeHandler}
             />
             <FormField
               inputType="text"
@@ -265,6 +308,8 @@ export function ProtocolDataTab({
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
               defaultValue={protocolData.scanner_location}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <FormField
@@ -292,6 +337,7 @@ export function ProtocolDataTab({
                 name="require_other"
                 id="otherProcedure"
                 defaultChecked={protocolData.require_other}
+                onChange={changeHandler}
               />
               <label htmlFor="otherProcedure">Other</label>
             </div>
@@ -302,6 +348,8 @@ export function ProtocolDataTab({
               id="otherInput"
               className="flex-1"
               defaultValue={protocolData.require_other_note}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
