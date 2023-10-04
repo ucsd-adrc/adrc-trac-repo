@@ -246,8 +246,10 @@ export function Subjects({
     const newVal = (() => {
       switch (type) {
         case 'checkbox':
+        case 'radio':
           return checked
         case 'select-one':
+        case 'number':
           return Number(value)
         default:
           return value

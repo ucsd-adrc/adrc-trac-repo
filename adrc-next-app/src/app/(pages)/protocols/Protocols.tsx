@@ -186,9 +186,11 @@ export default function Protocols({
     const fieldname = (name as keyof ProtocolData)
     const newVal = (() => {
       switch (type) {
-        case 'checkbox' || 'radio':
+        case 'checkbox':
+        case 'radio':
           return checked
         case 'select-one':
+        case 'number':
           return Number(value)
         default:
           return value
@@ -235,7 +237,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Data": () => <ProtocolDataTab key={currProtocol.id} protocolData={currProtocol} />,
+    "Protocol Data": () => <ProtocolDataTab key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
     "Protocol Subjects": () => < ProtocolSubjectsTab />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
