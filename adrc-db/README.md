@@ -54,7 +54,10 @@ of this project:
 Like a "src" folder. All the app source code is kept here, within various
 packages.
 
-**domain**: type, interface, and struct definitions kept here
+<details>
+<summary>
+<b>domain</b> type, interface, and struct definitions kept here
+</summary>
 
 - struct definitions for data types that will be used to interpret the values stored within the database.
 - interface definitions. Mainly "Accessor" definitions that describe methods for interacting with the database that a implementation ("client") would need to support.
@@ -65,10 +68,21 @@ packages.
 
   - custom data types for proper DB driver and JSON parsing
   - renders for various http methods, implementing render.Renderer (library for rendering http responses)
+  </details>
 
-**msclient**: defines a mysql "client" implementation for the "DBAcessor" interface
+<details>
+<summary>
+<b>msclient</b> defines a mysql "client" implementation for the "DBAcessor" interface
 
-**db**: defines "client" structs implementing various "Accessor" interfaces
+> Note: the reflect Mapper stuff is for using a custom "json" struct tag
+
+</summary>
+</details>
+
+<details>
+<summary>
+<b>db</b> defines "client" structs implementing various "Accessor" interfaces
+</summary>
 
 - tests for each "client" are written, testing each method implemented w/ test db
 
@@ -76,8 +90,12 @@ packages.
 
 - utility function for programatically generating certain queries
 - utility function for initializing a MySQL client used by **cmd** and main_test
+</details>
 
-**api**: defines "handler" structs for each endpoint in the API
+<details>
+<summary>
+<b>api</b> defines "handler" structs for each endpoint in the API
+</summary>
 
 > http handler for each supported method are defined, delegating to appropriate "client" method
 > Create (POST), Read (GET), Update (PATCH), Delete (DELETE)
@@ -91,6 +109,9 @@ packages.
 - utility function for parsing POST/PATCH payloads handled here (read internal docs for more info)
 - utility function for handling validator (using external library)
 - utility function for initializing an HTTP listener to handle incoming requests defined.
+</details>
+
+</br>
 
 ![](../images/adrc-db%20services%20overview.svg)
 
