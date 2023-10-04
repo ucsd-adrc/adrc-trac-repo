@@ -1,7 +1,7 @@
 # ADRC Database
 
 Welcome, this repo will host the implementation of a web interface for the
-[Shiley-Marcos Alzheimer's Disease Research Center](https://neurosciences.ucsd.edu/centers-programs/adrc/index.html)'s dataset.
+[Shiley-Marcos Alzheimer's Disease Research Center](1)'s dataset.
 
 ## Overview
 
@@ -21,7 +21,7 @@ A glimpse of the old state can be seen above:
 
 ![](images/2023-10-03-22-13-08.png)
 
-> Link to full LucidChart Diagram [here](https://lucid.app/lucidchart/f9f1aede-fbf8-45fb-b258-95ae7c4d7019/edit?viewport_loc=-2376%2C-766%2C4608%2C2302%2CzxzmIDe-CSI2&invitationId=inv_b3370041-422f-4e46-8f0a-e427f1111dac)
+> Link to full LucidChart Diagram [here](2)
 
 ### Frontend
 
@@ -39,16 +39,34 @@ Used NextJS framework to quickly ramp up into developing initial pages. Ran
 Entirely containerized using docker as a backend service. Read more on Docker
 compose to understand exposed ports and custom/optimized image building.
 
-![](images/2023-10-03-22-20-31.png)
-
-The above is a demo of the related Go internal packages and how they interact
-with eachother, the incoming http requests, and the MySQL database.
+See [Backend README.md](./adrc-db/README.md) for more details.
 
 - GoLang
   - API endpoint handler
   - client DB abstraction
 - MySQL DB
   - hosts data
+
+### Prescribed Reading
+
+Go
+
+- [Tour of Go](3). An overview of major features of GoLang
+- [Stuff I Wish I’d Known Sooner About Go](4). Explains how the short decl operator works in certain situations
+- [Illustrated guide to SQLX](5). Explains how to use bindvars, queries, get vs select, struct scanning, etc.
+- [Golang HttpTest example](6). Reference for testing handlers with the built in net/http/httptest lib.
+
+Docker
+
+- [Use containers for development](7). Demo for containerizing a db service (Go + Cockroach)
+- [Best practices for containerizing Go apps w/ Docker](8). Minimize image size, multi-stage builds, etc.
+- [Docker docs: Compose file - Networks](9). Top-level networks for connecting to existing/reusable networks.
+
+React
+
+-
+
+Tailwind CSS
 
 # Documentation TODO:
 
@@ -112,3 +130,16 @@ with eachother, the incoming http requests, and the MySQL database.
 - [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
 - [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
 - [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+
+[1]: https://neurosciences.ucsd.edu/centers-programs/adrc/index.html
+[2]: https://lucid.app/lucidchart/f9f1aede-fbf8-45fb-b258-95ae7c4d7019/edit?viewport_loc=-2376%2C-766%2C4608%2C2302%2CzxzmIDe-CSI2&invitationId=inv_b3370041-422f-4e46-8f0a-e427f1111dac
+[3]: https://go.dev/tour/welcome/1
+[4]: https://medium.com/swlh/stuff-i-wish-id-known-sooner-about-variable-assignments-in-golang-f00317b57bcb
+[5]: http://jmoiron.github.io/sqlx
+[6]: https://golang.cafe/blog/golang-httptest-example.html
+[7]: https://docs.docker.com/language/golang/develop/
+[8]: https://snyk.io/blog/containerizing-go-applications-with-docker/
+[9]: https://docs.docker.com/compose/compose-file/06-networks/
+[10]: https://tailwindcomponents.com/cheatsheet/
+[11]: https://adamwathan.me/css-utility-classes-and-separation-of-concerns/
+[12]: https://basarat.gitbook.io/typescript/
