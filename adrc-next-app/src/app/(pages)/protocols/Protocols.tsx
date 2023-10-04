@@ -8,19 +8,21 @@ import { cn } from "@/lib/utils";
 import { ProtocolDataTab } from "./ProtocolData";
 import { ProtocolSubjectsTab } from "./ProtocolSubjects";
 import { ProtocolData, getProtocolName } from "./page";
-import { ENUM_PROTOCOL_STATUS } from "@/app/constants";
+import { ENUM_PROTOCOL_STATUS, endpoints } from "@/app/constants";
 
 function Header({
   currIndex,
   currProtocol,
   protocolList,
   setIndex,
+  changeHandler,
   className,
 }: {
   currIndex: number;
   currProtocol: ProtocolData;
   protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
   className?: HTMLProps<HTMLElement>['className'],
 }) {
 
@@ -91,6 +93,8 @@ function Header({
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
             defaultValue={currProtocol.title}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
           <FormField
             inputType="text"
@@ -99,6 +103,8 @@ function Header({
             labelStyles="w-[12rem]"
             inputStyles="flex-1"
             defaultValue={currProtocol.abbreviation}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
         <FormField
@@ -119,6 +125,7 @@ function Header({
           inputStyles="w-0"
           datalist={Object.values(ENUM_PROTOCOL_STATUS)}
           defaultValue={currProtocol.status_id}
+          onChange={changeHandler}
         />
         <div className="flex gap-3">
           <FormField
@@ -129,6 +136,9 @@ function Header({
             className="flex gap-3 flex-1"
             inputStyles="w-0"
             defaultValue={currProtocol.start_date}
+            onBlur={changeHandler}
+            onChange={changeHandler}
+            onKeyDown={changeHandler}
           />
           <FormField
             inputType="date"
@@ -138,6 +148,9 @@ function Header({
             className="flex gap-3 flex-1"
             inputStyles="w-0"
             defaultValue={currProtocol.end_date}
+            onBlur={changeHandler}
+            onChange={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
       </div>
@@ -155,6 +168,70 @@ export default function Protocols({
   const [protocolList, setProtocolList] = useState(protocollist)
   const [currIndex, setIndex] = useState(0)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
+
+  // handle setting data
+  const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+    // require "Enter" if Keyboard event
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return
+    }
+
+    // require "ctrl+Enter" for textarea elements
+    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
+      return
+    }
+
+    // otherwise, trigger on any Focus (blur) event
+    const { name, value, checked, type } = (event.target as HTMLInputElement)
+    const fieldname = (name as keyof ProtocolData)
+    const newVal = (() => {
+      switch (type) {
+        case 'checkbox' || 'radio':
+          return checked
+        case 'select-one':
+          return Number(value)
+        default:
+          return value
+      }
+    })()
+
+    // require change to target to trigger update
+    if (currProtocol[fieldname] === newVal) {
+      return
+    }
+
+    setProtocolList(protocolList.map((protocol, ind) => {
+      // modifications only apply to current subject
+      if (ind !== currIndex) {
+        return protocol;
+      }
+
+      // use spread operator to deep copy, modifying the changed field
+      const newProtocol = {
+        ...protocol,
+        [fieldname]: newVal,
+      }
+
+      // push changes to db using subject endpoint's PATCH handler
+      fetch(`${endpoints.protocols}/${currProtocol.id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ [fieldname]: newVal })
+        }
+      )
+        .catch(err => console.log(err))
+        .then(res =>
+          res?.ok ?
+            console.log(`Sucessfully patched  [${fieldname}]: ${newVal}`) :
+            console.log(res!.status))
+
+      // map to subject w/ changes to field + generated initials
+      return newProtocol
+    }))
+  }
 
   useEffect(() => {
     console.log(protocolList[currIndex])
@@ -175,6 +252,7 @@ export default function Protocols({
         currProtocol={currProtocol}
         protocolList={protocolList}
         setIndex={setIndex}
+        changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS, any>
         defaultTab="Protocol Data"
