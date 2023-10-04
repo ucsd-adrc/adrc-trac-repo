@@ -4,10 +4,13 @@ Handles DB and API setup
 
 ## Requirements
 
-Technically, all you need is docker to run the service
+Technically, all you need is docker to run the service, but you'll need Go
+if you plan to develop and want linting services + be able to test.
+
+> well technically, you could also use a docker container for that too but it'll be slower
 
 - Docker Desktop
-- Go 1.21├─
+- Go 1.21
 - MySQL
 
 ## Project Structure
@@ -89,7 +92,7 @@ packages.
   - utility function for handling validator (using external library)
   - utility function for initializing an HTTP listener to handle incoming requests defined.
 
-![](../images/2023-10-03-22-20-31.png)
+![](../images/adrc-db%20services%20overview.svg)
 
 The above is a demo of the related Go internal packages and how they interact
 with eachother, the incoming http requests, and the MySQL database.
