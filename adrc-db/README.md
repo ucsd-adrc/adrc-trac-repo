@@ -19,10 +19,10 @@ if you plan to develop and want linting services + be able to test.
 ├── cmd
 ├── vendor
 ├── pkg
-|   ├─ api
-|   ├─ db
 |   ├─ domain
-|   └─ msclient
+|   ├─ msclient
+|   ├─ db
+|   └─ api
 |
 └── sql
     ├─ init
@@ -74,7 +74,9 @@ packages.
 <summary>
 <b>msclient</b> defines a mysql "client" implementation for the "DBAcessor" interface
 </summary>
+
 > Note: the reflect Mapper stuff is for using a custom "json" struct tag
+
 </details>
 
 <details>
