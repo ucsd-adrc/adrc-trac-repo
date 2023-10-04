@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { ProtocolDataTab } from "./ProtocolData";
 import { ProtocolSubjectsTab } from "./ProtocolSubjects";
 import { ProtocolData, getProtocolName } from "./page";
-import { ENUM_PROTOCOL_STATUS, endpoints } from "@/app/constants";
+import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 
 function Header({
   currIndex,
@@ -213,7 +213,7 @@ export default function Protocols({
       }
 
       // push changes to db using subject endpoint's PATCH handler
-      fetch(`${endpoints.protocols}/${currProtocol.id}`,
+      fetch(`${ENDPOINTS.protocols}/${currProtocol.id}`,
         {
           method: "PATCH",
           headers: {

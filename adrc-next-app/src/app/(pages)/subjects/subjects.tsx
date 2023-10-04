@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, endpoints, qualtrics_url } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
@@ -206,7 +206,7 @@ function Header({
           <button className="btn btn-padding w-full">
             <Link
               target="_blank"
-              href={qualtrics_url}
+              href={QUALTRICS_URL}
             >
               Add Subject
             </Link>
@@ -275,7 +275,7 @@ export function Subjects({
       newSubject.initials = getInitials(newSubject)
 
       // push changes to db using subject endpoint's PATCH handler
-      fetch(`${endpoints.subjects}/${currSubject.id}`,
+      fetch(`${ENDPOINTS.subjects}/${currSubject.id}`,
         {
           method: "PATCH",
           headers: {

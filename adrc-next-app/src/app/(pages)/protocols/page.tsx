@@ -1,4 +1,4 @@
-import { endpoints } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import Protocols from "./Protocols";
 
 export type ProtocolData = {
@@ -70,11 +70,11 @@ export function getProtocolName(data: { id: number, title: string }) {
 
 async function getProtocolData() {
   // async fetch on protocols endpoint
-  const res = await fetch(`${endpoints.protocols}`).catch(err => console.log(err))
+  const res = await fetch(`${ENDPOINTS.protocols}`).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${endpoints.protocols}: ${res?.status}`)
+    console.log(`Failed to fetch ${ENDPOINTS.protocols}: ${res?.status}`)
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)

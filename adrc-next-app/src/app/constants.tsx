@@ -1,11 +1,11 @@
-const base_url = "http://localhost:8080"
-export const endpoints = {
-  subjects: `${base_url}/subject`,
-  med_records: `${base_url}/med_record`,
-  protocols: `${base_url}/protocol`
+const BASE_URL = "http://localhost:8080"
+export const ENDPOINTS = {
+  subjects: `${BASE_URL}/subject`,
+  med_records: `${BASE_URL}/med_record`,
+  protocols: `${BASE_URL}/protocol`
 } as const
 
-export const qualtrics_url = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
 export function PlaceholderComponent({ }: {}): React.JSX.Element {
   return (

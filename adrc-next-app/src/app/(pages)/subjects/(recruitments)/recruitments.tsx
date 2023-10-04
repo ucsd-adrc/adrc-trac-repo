@@ -5,7 +5,7 @@ import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
 import { SubjectData } from "../page";
-import { ENUM_FACILITATING_PROGRAM, ENUM_REFERRAL_SRC, ENUM_YES_NO, endpoints } from "@/app/constants";
+import { ENUM_FACILITATING_PROGRAM, ENUM_REFERRAL_SRC, ENUM_YES_NO, ENDPOINTS } from "@/app/constants";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -31,7 +31,7 @@ type JsonResponse = {
 
 async function getMedRecordData(subjId: number) {
   // Set the URL based off subjId
-  const url = `${endpoints.med_records}/${subjId}`
+  const url = `${ENDPOINTS.med_records}/${subjId}`
 
   // async fetch on med_records endpoint
   const res = await fetch(url).catch(err => console.log(err))
