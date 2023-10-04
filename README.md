@@ -1,7 +1,7 @@
 # ADRC Database
 
 Welcome, this repo will host the implementation of a web interface for the
-[Shiley-Marcos Alzheimer's Disease Research Center](1)'s dataset.
+[Shiley-Marcos Alzheimer's Disease Research Center][1]'s dataset.
 
 ## Overview
 
@@ -21,7 +21,7 @@ A glimpse of the old state can be seen above:
 
 ![](images/2023-10-03-22-13-08.png)
 
-> Link to full LucidChart Diagram [here](2)
+> Link to full LucidChart Diagram [here][2]
 
 ### Frontend
 
