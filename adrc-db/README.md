@@ -66,31 +66,31 @@ packages.
   - custom data types for proper DB driver and JSON parsing
   - renders for various http methods, implementing render.Renderer (library for rendering http responses)
 
-- **msclient**: defines a mysql "client" implementation for the "DBAcessor" interface
+**msclient**: defines a mysql "client" implementation for the "DBAcessor" interface
 
-- **db**: defines "client" structs implementing various "Accessor" interfaces
+**db**: defines "client" structs implementing various "Accessor" interfaces
 
-  - tests for each "client" are written, testing each method implemented w/ test db
+- tests for each "client" are written, testing each method implemented w/ test db
 
-    > db_test package is "outside" the db package. Read [this SO post][2] for what this implies.
+  > db_test package is "outside" the db package. Read [this SO post][2] for what this implies.
 
-  - utility function for programatically generating certain queries
-  - utility function for initializing a MySQL client used by **cmd** and main_test
+- utility function for programatically generating certain queries
+- utility function for initializing a MySQL client used by **cmd** and main_test
 
-- **api**: defines "handler" structs for each endpoint in the API
+**api**: defines "handler" structs for each endpoint in the API
 
-  > http handler for each supported method are defined, delegating to appropriate "client" method
-  > Create (POST), Read (GET), Update (PATCH), Delete (DELETE)
+> http handler for each supported method are defined, delegating to appropriate "client" method
+> Create (POST), Read (GET), Update (PATCH), Delete (DELETE)
 
-  - errors are handled to render an appropriate error message (e.g. 4XX req issue, 5XX internal issue)
+- errors are handled to render an appropriate error message (e.g. 4XX req issue, 5XX internal issue)
 
-  - tests for each "handler" are written, testing each method handled w/ test db client
+- tests for each "handler" are written, testing each method handled w/ test db client
 
-    > simiarly, api_test is "outside" the db package. Read [above SO post][2] for what this implies.
+  > simiarly, api_test is "outside" the db package. Read [above SO post][2] for what this implies.
 
-  - utility function for parsing POST/PATCH payloads handled here (read internal docs for more info)
-  - utility function for handling validator (using external library)
-  - utility function for initializing an HTTP listener to handle incoming requests defined.
+- utility function for parsing POST/PATCH payloads handled here (read internal docs for more info)
+- utility function for handling validator (using external library)
+- utility function for initializing an HTTP listener to handle incoming requests defined.
 
 ![](../images/adrc-db%20services%20overview.svg)
 
