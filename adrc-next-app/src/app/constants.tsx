@@ -3,7 +3,7 @@ export const endpoints = {
   subjects: `${base_url}/subject`,
   med_records: `${base_url}/med_record`,
   protocols: `${base_url}/protocol`
-}
+} as const
 
 export const qualtrics_url = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -30,7 +30,7 @@ export const ENUM_YES_NO = {
   0: "",
   1: "Yes",
   2: "No"
-}
+} as const
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
@@ -44,7 +44,7 @@ export const ENUM_REFERRED_STATUS = {
   8: "Completed",
   9: "Scheduled",
   10: "ScreenFail",
-}
+} as const
 
 export const ENUM_REFERRAL_SRC = {
   0: "",
@@ -59,7 +59,7 @@ export const ENUM_REFERRAL_SRC = {
   9: "Refresh Outreach",
   10: "Other",
   11: "Resource Referral Request"
-}
+} as const
 
 export const ENUM_FACILITATING_PROGRAM = {
   0: "",
@@ -71,20 +71,20 @@ export const ENUM_FACILITATING_PROGRAM = {
   6: "SMART",
   7: "MAP",
   8: "UCSD Memory Clinic"
-}
+} as const
 
 export const ENUM_PROTOCOL_STATUS = {
   0: "",
   1: "Active",
   2: "Closed",
   3: "Pending"
-}
+} as const
 
 export const ENUM_SCANNER_TYPE = {
   0: "",
   1: "1.5",
   2: "3T"
-}
+} as const
 
 export const ENUM_FUNDING_SRC = {
   0: "",
@@ -122,11 +122,11 @@ export const ENUM_FUNDING_SRC = {
   32: "VERASCI",
   33: "Veterans Affairs",
   34: "Vivoryon Therapeutics"
-}
+} as const
 
 export const ENUM_PLACEHOLDER = {
   0: ""
-}
+} as const
 
 export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   adrc_enroll_is_necessary,
