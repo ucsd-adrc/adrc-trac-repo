@@ -283,7 +283,9 @@ export function Subjects({
           },
           body: JSON.stringify({ [fieldname]: newVal })
         }
-      ).catch(err => console.log(err))
+      )
+        .catch(err => console.log(err))
+        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
 
       // map to subject w/ changes to field + generated initials
       return newSubject

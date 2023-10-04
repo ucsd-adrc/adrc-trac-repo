@@ -223,11 +223,7 @@ export default function Protocols({
         }
       )
         .catch(err => console.log(err))
-        .then(res =>
-          res?.ok ?
-            console.log(`Sucessfully patched  [${fieldname}]: ${newVal}`) :
-            console.log(res!.status))
-
+        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
       // map to subject w/ changes to field + generated initials
       return newProtocol
     }))
