@@ -64,9 +64,17 @@ Docker
 
 React
 
--
+- [NextJS: From Javascript to React](10). Rampup from HTML -> DOM -> JS -> React.
+- [NextJS: React Server Side Components](11). How routing works for server side components.
 
 Tailwind CSS
+
+- [CSS utility classes and separation of concerns](12). Article exploring the question "Why utility classes?".
+- [Tailwind util class cheatsheet](13). Handy reference for looking up the class you want. Links to tw docs.
+
+Typescript
+
+- [Why Typescript](14). Explains the typescript system and how it helps with internal tooling and catching bugs.
 
 # Documentation TODO:
 
@@ -93,7 +101,7 @@ Tailwind CSS
     - VSCode extensions
     - Go/MySQL/node versions
     - Linting for style/standards (eslint)
-  - [ ] Frontend (reading + reference material)
+  - [x] Frontend (reading + reference material)
     - HTML -> React -> nextJS
     - Typescript JS
     - Tailwind CSS
@@ -140,6 +148,8 @@ Tailwind CSS
 [7]: https://docs.docker.com/language/golang/develop/
 [8]: https://snyk.io/blog/containerizing-go-applications-with-docker/
 [9]: https://docs.docker.com/compose/compose-file/06-networks/
-[10]: https://tailwindcomponents.com/cheatsheet/
-[11]: https://adamwathan.me/css-utility-classes-and-separation-of-concerns/
-[12]: https://basarat.gitbook.io/typescript/
+[10]: https://nextjs.org/learn/foundations/from-javascript-to-react
+[11]: https://nextjs.org/docs/app/building-your-application/rendering#server-components
+[12]: https://adamwathan.me/css-utility-classes-and-separation-of-concerns/
+[13]: https://tailwindcomponents.com/cheatsheet/
+[14]: https://basarat.gitbook.io/typescript/getting-started/why-typescript
