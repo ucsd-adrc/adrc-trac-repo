@@ -52,6 +52,9 @@ See [Backend README.md](./adrc-db/README.md) for more details.
 Go
 
 - [Tour of Go][3]. An overview of major features of GoLang
+- [Effective Go][15]. Note on conventions and properties of the language.
+  > Serves more as a reference. I'll refer to specific sections during code review
+  > if any code changes don't allign with conventions or have unintended side effects
 - [Stuff I Wish I’d Known Sooner About Go][4]. Explains how the short decl operator works in certain situations
 - [Illustrated guide to SQLX][5]. Explains how to use bindvars, queries, get vs select, struct scanning, etc.
 - [Golang HttpTest example][6]. Reference for testing handlers with the built in net/http/httptest lib.
@@ -153,3 +156,4 @@ Typescript
 [12]: https://adamwathan.me/css-utility-classes-and-separation-of-concerns/
 [13]: https://tailwindcomponents.com/cheatsheet/
 [14]: https://basarat.gitbook.io/typescript/getting-started/why-typescript
+[15]: https://go.dev/doc/effective_go#package-names
