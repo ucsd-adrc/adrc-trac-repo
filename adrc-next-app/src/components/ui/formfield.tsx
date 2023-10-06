@@ -26,7 +26,7 @@ export default function FormField({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
-  radioOptionsMap?: { [key: string]: boolean }
+  radioOptionsMap?: { [key: string]: { label: string, value: boolean } }
   defaultValue?: string | number | readonly string[];
   flipped?: boolean;
   disabled?: boolean;
@@ -40,16 +40,16 @@ export default function FormField({
     return (
       <div className={cn("flex gap-5", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {Object.entries(radioOptionsMap).map(([option, val], _) => (
-          <div key={option} className={"h-6 flex gap-1 " + inputStyles}>
+        {Object.entries(radioOptionsMap).map(([key, { label, value }], _) => (
+          <div key={key} className={"h-6 flex gap-1 " + inputStyles}>
             {flipped ? (
               <>
-                <label htmlFor={option}>{option}</label>
+                <label htmlFor={label}>{label}</label>
                 <input
-                  title={option}
+                  title={label}
                   type={inputType}
-                  name={labelName}
-                  defaultChecked={val}
+                  name={key}
+                  defaultChecked={value}
                   onBlur={onBlur}
                   onChange={onChange}
                   onKeyDown={onKeyDown}
@@ -58,15 +58,15 @@ export default function FormField({
             ) : (
               <>
                 <input
-                  title={option}
+                  title={label}
                   type={inputType}
-                  name={labelName}
-                  defaultChecked={val}
+                  name={key}
+                  defaultChecked={value}
                   onBlur={onBlur}
                   onChange={onChange}
                   onKeyDown={onKeyDown}
                 />
-                <label htmlFor={option}>{option}</label>
+                <label htmlFor={label}>{label}</label>
               </>
             )
             }
