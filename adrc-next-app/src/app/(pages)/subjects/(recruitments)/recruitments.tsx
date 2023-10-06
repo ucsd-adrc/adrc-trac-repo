@@ -125,7 +125,7 @@ export function Recruitments({
               inputType="date"
               labelName="recruitment_exclude_all_date"
               labelPrompt="Date Excluded"
-              defaultOption={subjectData.recruitment_exclude_all_date ?? ""}
+              defaultOption={subjectData.recruitment_exclude_all_date}
               onChange={changeHandler}
             />
           </div>
@@ -176,7 +176,7 @@ export function Recruitments({
               labelName="recruitment_initial_contact_date"
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] xl:w-[8rem]"
-              defaultOption={subjectData.recruitment_initial_contact_date ?? ""}
+              defaultOption={subjectData.recruitment_initial_contact_date}
               onChange={changeHandler}
             />
             <Dropdown
@@ -229,7 +229,7 @@ export function Recruitments({
               labelName="recruitment_packet_mailed_date_1"
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
-              defaultOption={subjectData.recruitment_packet_mailed_date_1 ?? ""}
+              defaultOption={subjectData.recruitment_packet_mailed_date_1}
               onChange={changeHandler}
             />
             <FormField
@@ -237,7 +237,7 @@ export function Recruitments({
               labelName="recruitment_packet_mailed_date_2"
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
-              defaultOption={subjectData.recruitment_packet_mailed_date_2 ?? ""}
+              defaultOption={subjectData.recruitment_packet_mailed_date_2}
               onChange={changeHandler}
             />
             <FormField
@@ -245,7 +245,7 @@ export function Recruitments({
               labelName="recruitment_signed_auth_received"
               labelPrompt="Received"
               className="flex-1 grid items-end"
-              defaultOption={subjectData.recruitment_signed_auth_received ?? ""}
+              defaultOption={subjectData.recruitment_signed_auth_received}
               onChange={changeHandler}
             />
             {faxSheetBtn}
@@ -257,7 +257,7 @@ export function Recruitments({
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultOption={subjectData.recruitment_perm_provide_enrollment_status_receive_date ?? ""}
+              defaultOption={subjectData.recruitment_perm_provide_enrollment_status_receive_date}
               onChange={changeHandler}
             />
             <FormField
@@ -266,7 +266,7 @@ export function Recruitments({
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultOption={subjectData.recruitment_enrollment_status_send_date ?? ""}
+              defaultOption={subjectData.recruitment_enrollment_status_send_date}
               onChange={changeHandler}
             />
           </div>

@@ -1,108 +1,149 @@
-'use client'
-import Dropdown from "@/components/ui/dropdown";
-import FormField from "@/components/ui/formfield";
-import Navigator from "@/components/ui/navigator";
-import { ComponentProps, HTMLProps } from "react";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
-import { cn } from "@/lib/utils";
-import { PROTOCOL_SEARCH_LIST } from "@/app/constants";
-import { ProtocolData } from "./ProtocolData";
-import { ProtocolSubjects } from "./ProtocolSubjects";
+import { endpoints } from "@/app/constants";
+import Protocols from "./Protocols";
 
-const Header = ({ className, ...props }: {
-  className: HTMLProps<HTMLElement>['className'],
-} | & ComponentProps<'section'>) => (
-  <section className={cn(className, "p-5 space-y-5 bg-charcoal [&_label]:text-white")}>
-    <div className="flex flex-wrap gap-3">
-      <search className="flex w-full">
-        <Dropdown
-          labelName="protoSearch"
-          labelPrompt=""
-          labelStyles="hidden"
-          inputStyles="rounded-l-md w-full"
-          className="w-full"
-          placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
-          datalistID="protoSearchList"
-        />
-        <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
-        <datalist id="protoSearchList">
-          {PROTOCOL_SEARCH_LIST.map((option) => (
-            <option key={option} value={option} />
-          ))}
-        </datalist>
-      </search>
-    </div>
-    <div className="flex gap-3">
-      <div className="flex-1 grid gap-3">
-        <FormField
-          inputType="text"
-          labelName="protoFormal"
-          labelPrompt="Formal Protocol Title"
-          labelStyles="w-[12rem]"
-          inputStyles="flex-1"
-        />
-        <FormField
-          inputType="text"
-          labelName="protoNickname"
-          labelPrompt="Working Protocol Title"
-          labelStyles="w-[12rem]"
-          inputStyles="flex-1"
-        />
-      </div>
-      <FormField
-        inputType="number"
-        labelName="recId"
-        labelPrompt="Protocol ID"
-        labelStyles="w-max"
-        className="grid gap-3 w-min self-end"
-      />
-    </div>
-    <div className="grid lg:grid-flow-col gap-3">
-      <Dropdown
-        labelName="protoStatus"
-        labelPrompt="Status"
-        labelStyles="w-[12rem]"
-        className="flex gap-3"
-        inputStyles="w-0"
-      />
-      <div className="flex gap-3">
-        <FormField
-          inputType="date"
-          labelName="protoStart"
-          labelPrompt="Start Date"
-          labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
-          className="flex gap-3 flex-1"
-          inputStyles="w-0"
-        />
-        <FormField
-          inputType="date"
-          labelName="protoEnd"
-          labelPrompt="End Date"
-          labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
-          className="flex gap-3 flex-1"
-          inputStyles="w-0"
-        />
-      </div>
-    </div>
-  </section>
-)
+export type ProtocolData = {
+  id: number,
+  status_id: number,
+  start_date: string,
+  end_date: string,
+  title: string,
+  abbreviation: string,
+  description: string,
+  primary_investigator_id: number,
+  secondary_investigator_id: number,
+  funding_src_id: number,
+  funding_start_date: string,
+  funding_end_date: string,
+  grant_key: string,
+  ucsd_IRB_key: string,
+  ucsd_IRB_submit_date: string,
+  ucsd_IRB_approval_date: string,
+  ucsd_IRB_expire_date: string,
+  enrollment_start_date: string,
+  enrollment_end_date: string,
+  assigned_subjects_count: number,
+  adrc_enroll_is_necessary: boolean,
+  subject_dx_normal: boolean,
+  subject_dx_mci: boolean,
+  subject_dx_ad: boolean,
+  subject_dx_dlb: boolean,
+  subject_dx_pdd: boolean,
+  subject_dx_ftd: boolean,
+  subject_dx_pdmci: boolean,
+  subject_dx_psp: boolean,
+  subject_dx_cbd: boolean,
+  subject_age_min: number,
+  subject_age_max: number,
+  subject_moca_min: number,
+  subject_moca_max: number,
+  subject_mmse_min: number,
+  subject_mmse_max: number,
+  subject_lang_english: boolean,
+  subject_lang_spanish: boolean,
+  subject_lang_bilingual: boolean,
+  scanner_type_id: number,
+  scanner_location: string,
+  require_blood_work: boolean,
+  require_mri: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_pet_tau: boolean,
+  require_pet_amyloid: boolean,
+  require_skin_biopsy: boolean,
+  require_brain_autopsy: boolean,
+  require_other: boolean,
+  require_other_note: string,
+}
 
-export default function Protocols() {
-  const PROTOCOL_TABS = {
-    "Protocol Data": () => <ProtocolData />,
-    "Protocol Subjects": () => < ProtocolSubjects />,
-  } as const;
-  type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
+type JsonResponse = {
+  data: ProtocolData[]
+}
 
-  return (
-    <main className="sm:overflow-auto min-w-[640px]">
-      <Header />
-      <Navigator<ALLOWED_PROTOCOL_TABS, any>
-        defaultTab="Protocol Data"
-        tabMappings={PROTOCOL_TABS}
-        className="px-5"
-        selectionClass="mt-5 p-5"
-      />
-    </main>
-  );
+export function getProtocolName(data: { id: number, title: string }) {
+  return ([
+    data.id,
+    data.title
+  ] as string[])
+    .filter(a => a)
+    .join(') ')
+}
+
+async function getProtocolData() {
+  // async fetch on protocols endpoint
+  const res = await fetch(`${endpoints.protocols}`).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!res!.ok) {
+    console.log(`Failed to fetch ${endpoints.protocols}: ${res!.status}`)
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const resp: Promise<JsonResponse> = await res!.json()
+
+  // retrieve data from response
+  const protocolList = (await resp).data
+
+  // return serversideprop (data)
+  return protocolList
+}
+
+export default async function Wrapper() {
+  const protocolList = await getProtocolData()
+
+  return <Protocols
+    protocollist={protocolList ?? [{
+      id: 0,
+      status_id: 0,
+      start_date: null,
+      end_date: null,
+      title: "",
+      abbreviation: "",
+      description: "",
+      primary_investigator_id: 0,
+      secondary_investigator_id: 0,
+      funding_src_id: 0,
+      funding_start_date: null,
+      funding_end_date: null,
+      grant_key: "",
+      ucsd_IRB_key: "",
+      ucsd_IRB_submit_date: null,
+      ucsd_IRB_approval_date: null,
+      ucsd_IRB_expire_date: null,
+      enrollment_start_date: null,
+      enrollment_end_date: null,
+      assigned_subjects_count: 0,
+      adrc_enroll_is_necessary: false,
+      subject_dx_normal: false,
+      subject_dx_mci: false,
+      subject_dx_ad: false,
+      subject_dx_dlb: false,
+      subject_dx_pdd: false,
+      subject_dx_ftd: false,
+      subject_dx_pdmci: false,
+      subject_dx_psp: false,
+      subject_dx_cbd: false,
+      subject_age_min: 0,
+      subject_age_max: 0,
+      subject_moca_min: 0,
+      subject_moca_max: 0,
+      subject_mmse_min: 0,
+      subject_mmse_max: 0,
+      subject_lang_english: false,
+      subject_lang_spanish: false,
+      subject_lang_bilingual: false,
+      scanner_type_id: 0,
+      scanner_location: false,
+      require_blood_work: false,
+      require_mri: false,
+      require_neuropsych_testing: false,
+      require_lumbar_puncture: false,
+      require_pet_tau: false,
+      require_pet_amyloid: false,
+      require_skin_biopsy: false,
+      require_brain_autopsy: false,
+      require_other: false,
+      require_other_note: "",
+
+    }]}
+  />
 }

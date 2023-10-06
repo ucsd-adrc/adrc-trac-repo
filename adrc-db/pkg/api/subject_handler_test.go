@@ -1,17 +1,14 @@
 package api_test
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
 	"strconv"
-	"strings"
 	"testing"
 	"time"
 
@@ -20,12 +17,6 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
-
-type handlerRangeResponse struct {
-	Subjects []domain.Subject `json:"subjects"`
-	Offset   int64            `json:"offset"`
-	Total    int64            `json:"total"`
-}
 
 type handlerTestCase struct {
 	name           string
@@ -88,26 +79,6 @@ func AddChiUrlParams(req *http.Request, params map[string]string) *http.Request 
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
 }
 
-func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
-	res := tc.rec.Result()
-	defer res.Body.Close()
-
-	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
-		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
-	}
-
-	var data []byte
-	data, err := io.ReadAll(res.Body)
-	if err != nil {
-		t.Errorf("expected no errors while reading response body, got: %v", err)
-	}
-
-	got := strings.TrimSpace(string(data))
-	if string(got) != tc.expectedBody {
-		t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
-	}
-}
-
 func resetTable(s domain.SubjectAccessor, t *testing.T) {
 	if err := s.DeleteAll(); err != nil {
 		t.Fatalf("encountered error while clearing table first, err: %s", err)
@@ -137,7 +108,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
 				"id": "1",
 			}),
-			expectedBody:   `{"subjects":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandler","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
+			expectedBody:   `{"data":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandler","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -146,7 +117,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/0", nil), map[string]string{
 				"id": "0",
 			}),
-			expectedBody:   `{"subjects":[]}`,
+			expectedBody:   `{"data":[]}`,
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -155,7 +126,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/2", nil), map[string]string{
 				"id": "2",
 			}),
-			expectedBody:   `{"subjects":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandler","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
+			expectedBody:   `{"data":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandler","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -165,28 +136,6 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			ValidateHandlerResponse(tc, t)
 		})
 	}
-}
-
-func GenerateRangeResponse(expectedSubjects []domain.Subject, expectedOffset int64, expectedTotal int64, t *testing.T) string {
-	response, err := json.Marshal(handlerRangeResponse{
-		Subjects: expectedSubjects,
-		Offset:   expectedOffset,
-		Total:    expectedTotal,
-	})
-	if err != nil {
-		t.Fatalf("issue encountered while generating expected repsonse: %s", err)
-	}
-
-	return string(response)
-}
-
-func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
-	req := httptest.NewRequest("GET", "/subject/", nil)
-	query := req.URL.Query()
-	query.Add("offset", fmt.Sprintf("%d", offset))
-	query.Add("limit", fmt.Sprintf("%d", limit))
-	req.URL.RawQuery = query.Encode()
-	return req
 }
 
 func TestSubjectHandler_GetSubjects(t *testing.T) {
@@ -318,18 +267,6 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	}
 }
 
-func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request {
-	payload, err := json.Marshal(data)
-	if err != nil {
-		t.Fatalf("issue encountered while generating payload: %s", err)
-	}
-
-	req := httptest.NewRequest("POST", endpoint, bytes.NewReader(payload))
-	req.Header.Set("content-type", "application/json")
-
-	return req
-}
-
 func TestSubjectHandler_PostSubject(t *testing.T) {
 	createBy := "test_SubjectHandlerPOST"
 	s := db.NewSubjectClient(testMgr.dbClient)
@@ -394,41 +331,6 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 	}
 }
 
-func GeneratePatchRequest(fields []string, data *domain.Subject, endpoint string, t *testing.T) *http.Request {
-	structValues := reflect.ValueOf(data).Elem()
-	structTypes := structValues.Type()
-
-	payloadMap := make(map[string]interface{})
-	for _, field := range fields {
-		for i := 0; i < structTypes.NumField(); i++ {
-			dbTag := structTypes.Field(i).Tag.Get("json")
-			if dbTag == field {
-				if structTypes.Field(i).Type == reflect.TypeOf(domain.NullDate{}) {
-					nullDate := structValues.Field(i).Interface().(domain.NullDate)
-					if nullDate.Valid {
-						payloadMap[field] = nullDate.Time.Format(time.DateOnly)
-					} else {
-						payloadMap[field] = ""
-					}
-					break
-				}
-				payloadMap[field] = structValues.Field(i).Interface()
-				break
-			}
-		}
-	}
-
-	payload, err := json.Marshal(payloadMap)
-	if err != nil {
-		t.Fatalf("issue encountered while generating payload: %s", err)
-	}
-
-	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
-	req.Header.Set("content-type", "application/json")
-
-	return req
-}
-
 func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64, t *testing.T) string {
 	subject, err := client.ReadByID(subjectID)
 	if err != nil {
@@ -442,6 +344,7 @@ func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64,
 
 	return string(response)
 }
+
 func TestSubjectHandler_PatchSubject(t *testing.T) {
 	createBy := "test_SubjectHandlerPATCH"
 	s := db.NewSubjectClient(testMgr.dbClient)
@@ -457,7 +360,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jane Doe (Jane -> Jamie)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -469,7 +372,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "John Doe (John -> Jane)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
 					"id": "2",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 2, t),
@@ -481,7 +384,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe ()",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -493,7 +396,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_date -> \"2023-09-20\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -505,7 +408,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_date -> \"\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -517,7 +420,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jamie Doe (recruitment_exclude_all_protocols -> \"\")",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),

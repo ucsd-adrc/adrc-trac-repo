@@ -9,19 +9,19 @@ export type SubjectData = {
   id: number;
   regtry_id: number;
   recruitment_exclude_all_protocols: boolean,
-  recruitment_exclude_all_date: string | null,
+  recruitment_exclude_all_date: string,
   recruitment_exclude_all_reason: string,
   recruitment_referral_source_id: number,
   recruitment_referral_is_nonprof: boolean,
   recruitment_facilitating_program_id: number,
-  recruitment_initial_contact_date: string | null,
+  recruitment_initial_contact_date: string,
   recruitment_referral_comments: string,
   recruitment_comments: string,
-  recruitment_packet_mailed_date_1: string | null,
-  recruitment_packet_mailed_date_2: string | null,
-  recruitment_signed_auth_received: string | null,
-  recruitment_perm_provide_enrollment_status_receive_date: string | null,
-  recruitment_enrollment_status_send_date: string | null,
+  recruitment_packet_mailed_date_1: string,
+  recruitment_packet_mailed_date_2: string,
+  recruitment_signed_auth_received: string,
+  recruitment_perm_provide_enrollment_status_receive_date: string,
+  recruitment_enrollment_status_send_date: string,
 };
 
 type JsonResponse = {

@@ -1,9 +1,9 @@
--- "combo" table definitions (renamed to "enum" tables)
-CREATE TABLE IF NOT EXISTS adrc.enum_referred_status (
+-- combo table definitions
+CREATE TABLE IF NOT EXISTS adrc.combo_referred_status (
     id      INT         PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(50) UNIQUE
+    enum    VARCHAR(255) UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_referred_status 
+INSERT IGNORE INTO adrc.combo_referred_status 
     (enum)
 VALUES
 	("Accepted"),
@@ -18,11 +18,11 @@ VALUES
 	("ScreenFail")
 ;
 
-CREATE TABLE IF NOT EXISTS adrc.enum_referral_src (
+CREATE TABLE IF NOT EXISTS adrc.combo_referral_src (
     id      INT             PRIMARY KEY AUTO_INCREMENT,
     enum    VARCHAR(255)    UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_referral_src 
+INSERT IGNORE INTO adrc.combo_referral_src 
     (enum)
 VALUES
     ("Health Care Provider"),
@@ -38,11 +38,11 @@ VALUES
     ("Resource Referral Request")
 ;
 
-CREATE TABLE IF NOT EXISTS adrc.enum_facilitating_program (
+CREATE TABLE IF NOT EXISTS adrc.combo_facilitating_program (
     id      INT             PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(50)     UNIQUE
+    enum    VARCHAR(255)     UNIQUE
 );
-INSERT IGNORE INTO adrc.enum_facilitating_program 
+INSERT IGNORE INTO adrc.combo_facilitating_program 
     (enum)
 VALUES
     ("Meet and Greet"),
@@ -60,10 +60,10 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     id          INT             PRIMARY KEY AUTO_INCREMENT,
     create_date DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                 ON UPDATE   CURRENT_TIMESTAMP,
-    create_by   VARCHAR(50)     DEFAULT "",
+    create_by   VARCHAR(255)    DEFAULT "",
     regtry_id   INT             UNIQUE,
     first_name  VARCHAR(255)    NOT NULL,
-    middle_name VARCHAR(50)     DEFAULT "",
+    middle_name VARCHAR(255)    DEFAULT "",
     last_name   VARCHAR(255)    NOT NULL,
     initials    VARCHAR(3)      GENERATED ALWAYS AS (
         CONCAT(
@@ -90,9 +90,9 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_enrollment_status_send_date                     DATETIME,
     -- constraints
     UNIQUE      (first_name, last_name),
-    FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.enum_referral_src(id)
+    FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.combo_referral_src(id)
                                                         ON UPDATE   CASCADE,
-    FOREIGN KEY (recruitment_facilitating_program_id)   REFERENCES  adrc.enum_facilitating_program(id)
+    FOREIGN KEY (recruitment_facilitating_program_id)   REFERENCES  adrc.combo_facilitating_program(id)
                                                         ON UPDATE   CASCADE
 );
 
@@ -158,22 +158,22 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id              INT             PRIMARY KEY AUTO_INCREMENT,
     create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                     ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(50)     DEFAULT "",
+    create_by       VARCHAR(255)    DEFAULT "",
     first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(50)     DEFAULT "",
+    middle_name     VARCHAR(255)    DEFAULT "",
     last_name       VARCHAR(255)    NOT NULL,
-    organization    VARCHAR(60),
-    department      VARCHAR(100),
+    organization    VARCHAR(255),
+    department      VARCHAR(255),
     tel_primary     VARCHAR(10),
     fax_primary     VARCHAR(10)
 );
 
 -- "auxiliary" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_recruitment_med_record (
-    id              INT         PRIMARY KEY AUTO_INCREMENT,
-    create_date     DATETIME    DEFAULT     CURRENT_TIMESTAMP
-                                ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(50) DEFAULT "",
+    id              INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                    ON UPDATE   CURRENT_TIMESTAMP,
+    create_by       VARCHAR(255)    DEFAULT "",
     subject_id      INT,
     staff_id        INT,
     request_date    DATETIME,
