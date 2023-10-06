@@ -188,6 +188,7 @@ export function ProtocolDataTab({
             radioOptionsMap={RADIO_ADRC_ENROLL_IS_NECESSARY_MAP({
               adrc_enroll_is_necessary: protocolData.adrc_enroll_is_necessary
             })}
+            onChange={changeHandler}
           />
           <FormField
             inputType="checkbox"
@@ -205,6 +206,7 @@ export function ProtocolDataTab({
               subject_dx_psp: protocolData.subject_dx_psp,
               subject_dx_cbd: protocolData.subject_dx_cbd,
             })}
+            onChange={changeHandler}
           />
           <div id="rangeInfo" className="flex flex-wrap gap-5">
             <div className="flex-1 flex gap-3 max-w-sm">
@@ -287,6 +289,7 @@ export function ProtocolDataTab({
               subject_lang_spanish: protocolData.subject_lang_spanish,
               subject_lang_bilingual: protocolData.subject_lang_bilingual,
             })}
+            onChange={changeHandler}
           />
         </div>
       </div>
@@ -329,6 +332,7 @@ export function ProtocolDataTab({
               require_skin_biopsy: protocolData.require_skin_biopsy,
               require_brain_autopsy: protocolData.require_brain_autopsy,
             })}
+            onChange={changeHandler}
           />
           <div className="flex gap-5">
             <div className="flex gap-1">
