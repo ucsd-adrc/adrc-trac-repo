@@ -25,7 +25,7 @@ way it would be used to populate data on the Protocols page.
 Data is copied from AccessDB to MySQL via the ODBC transfer method described in
 [table-notes.md][7]. The transferred data will be referred to as `transfer_protocol` while the initalized table from the [`02_tbl_protocol.sql`][2] will be referred to as `tbl_protocol`.
 
-Data will be transferred frm the `transfer_protocol` copied from AccessDB to the `tbl_protocol` to be used in production via the [protocol_transfer.sql][8] script. This will populate the table with data chosen to be transferred over (based off inspection of form fields in relevant pages). Any reverse referencing to determine combo table IDs from values in the transferred data is done here as well.
+Data will be transferred frm the `transfer_protocol` copied from AccessDB to the `tbl_protocol` to be used in production via the [protocol_data_transfer.sql][8] script. This will populate the table with data chosen to be transferred over (based off inspection of form fields in relevant pages). Any reverse referencing to determine combo table IDs from values in the transferred data is done here as well.
 
 ## tbl_protocol
 
@@ -264,4 +264,4 @@ protocol_ucsd_IRB_Number: Zlatar-Subjective Cognitive Decline (SCD) R01
 [5]: ../../adrc-db/.env
 [6]: ../../adrc-db/sql/init/01_tbl_subject.sql
 [7]: ./table-notes.md#initial-transfer-via-odbc
-[8]: ../../adrc-db/sql/queries/protocol_transfer.sql
+[8]: ../../adrc-db/sql/queries/protocol_data_transfer.sql
