@@ -79,6 +79,74 @@ Typescript
 
 - [Why Typescript][14]. Explains the typescript system and how it helps with internal tooling and catching bugs.
 
+## Onboarding
+
+In this section, I'll be describing the development workflow for contributing
+to the project. 
+> As of writing, the project is currently hosted on Gitlab and maintained by 
+the team at San Diego Supercomputer Center
+
+### SSH Key Setup
+
+See [Gitlab docs: Generate SSH Key Pair][16] for info on genearting keys if
+needed (check if you have an `~/.ssh/id_rsa.pub` file)
+
+See [Gitlab docs: Add an SSH key to your Gitlab Account][17] for instructions
+on adding the generated public key to your Gitlab account (authenticates you
+when you pull/push to/from Gitlab using the git@gitlab.com:project/path url)
+
+See [Gitlab docs: Verify that you can connect][18] for ways to check if SSH
+keys were properly set up under your accoun and if you can properly push/pull
+with Gitlab.
+
+### Cloning Repo
+
+Once SSH keys are set up under your account, you can clone the repo from 
+[Gitlab][19] using the git@gitlab.com:sdsc-rds/client-repos/adrc.git url
+
+```sh
+git clone git@gitlab.com:sdsc-rds/client-repos/adrc.git
+```
+
+### Dev Workflow
+
+0. Always pull first to keep your loca repo up to date with the most recent changes from the remote repo
+    ```sh
+    git pull
+    ```
+
+1. Branch off of `main`, with the following convention for the feature branch name (issue number prepended, lowercase, kebab-case)
+    ```sh
+    git checkout -b main ###-feature-name-here
+    ```
+
+2. Once progress has been made on your feature/fix, push the new branch to the remote repo with the following:
+    ```sh
+    git push -u origin HEAD
+    ```
+
+3. Open a new Gitlab Merge Request and follow the provided template to help the assigned reviewer understand your changes.
+    ```md
+    **Overview**:
+    - brief description of code changes
+    - expected behavior
+    - notable features
+
+    **Advisory**:
+    - [ ] any known issues or odd behaviour
+    - [ ] any pending changes to fix minor bugs discovered
+    - [ ] any dependencies or potential effect on other features
+
+    **Related**:
+    - issue number this addresses (auto-generated if branch starts with issue number)
+    - any other tangentially related merge requests or issues
+
+    /assign @aks012
+    /milestone %"ADRC Sprint 7" 
+    ```
+
+    - the last 2 are [Gitlab quick actions][20] used for internal tracking purposes
+
 # Documentation TODO:
 
 - [ ] Write up on project description
@@ -89,13 +157,13 @@ Typescript
   - [ ] Page tabs
 - [ ] Write up overview on codebase
   - [x] tech stack
-  - [ ] file hierarchy
+  - [ ] file hierarchy (delegate to backend/frontend README)
   - [ ] git etiquette
-  - [ ] development workflow
+  - [x] development workflow
 - [ ] Write up onboarding docs for contributing to codebase
-  - [ ] Cloning repo
-  - [ ] SSH key setup
-  - [ ] Installation
+  - [x] Cloning repo
+  - [x] SSH key setup
+  - [ ] Installation (delegate to backend/frontend README)
     - node
     - Docker Desktop
     - AccessDB
@@ -157,3 +225,8 @@ Typescript
 [13]: https://tailwindcomponents.com/cheatsheet/
 [14]: https://basarat.gitbook.io/typescript/getting-started/why-typescript
 [15]: https://go.dev/doc/effective_go#package-names
+[16]: https://docs.gitlab.com/ee/user/ssh.html#generate-an-ssh-key-pair
+[17]: https://docs.gitlab.com/ee/user/ssh.html#add-an-ssh-key-to-your-gitlab-account
+[18]: https://docs.gitlab.com/ee/user/ssh.html#verify-that-you-can-connect
+[19]: https://gitlab.com/sdsc-rds/client-repos/ADRC
+[20]: https://docs.gitlab.com/ee/user/project/quick_actions.html
