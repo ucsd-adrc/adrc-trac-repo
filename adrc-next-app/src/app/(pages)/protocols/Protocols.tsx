@@ -1,0 +1,187 @@
+'use client'
+import Dropdown from "@/components/ui/dropdown";
+import FormField from "@/components/ui/formfield";
+import Navigator from "@/components/ui/navigator";
+import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLProps, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
+import { cn } from "@/lib/utils";
+import { ProtocolDataTab } from "./ProtocolData";
+import { ProtocolSubjectsTab } from "./ProtocolSubjects";
+import { ProtocolData, getProtocolName } from "./page";
+import { ENUM_PROTOCOL_STATUS } from "@/app/constants";
+
+function Header({
+  currIndex,
+  currProtocol,
+  protocolList,
+  setIndex,
+  className,
+}: {
+  currIndex: number;
+  currProtocol: ProtocolData;
+  protocolList: ProtocolData[];
+  setIndex: Dispatch<SetStateAction<number>>
+  className?: HTMLProps<HTMLElement>['className'],
+}) {
+
+  // <datalist> used by <input> for searching by protocol title
+  const protocolSearchList = useMemo(() => (
+    <datalist id="subjectSearchList" className="w-full absolute">
+      {
+        protocolList.map(protocol => (
+          <option key={protocol.id} value={getProtocolName(protocol)} />
+        ))
+      }
+    </datalist>),
+    [protocolList]
+  )
+
+  // handle search for protocol title
+  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
+    // index of first match using a case-insensitive substring search
+    const ind = protocolList.findIndex(protocol => getProtocolName(protocol).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
+
+    // require at least one match
+    if (ind == -1) {
+      return
+    }
+
+    // require "Enter" if KeyboardEvent
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return
+    }
+
+    // require exact match if ChangeEvent
+    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getProtocolName(protocolList.at(ind) ?? { id: -1, title: "" })) {
+      return
+    }
+
+    // perform search if passed all requirements
+    setIndex(ind);
+
+    (event.target as HTMLInputElement).value = ""
+  }
+
+  return (
+    <section className={cn(className, "p-5 space-y-5 bg-charcoal [&_label]:text-white [&_input]:text-black")}>
+      <div className="flex flex-wrap gap-3">
+        <div id="protocolSearch" className="flex w-full">
+          <FormField
+            inputType="text"
+            labelName="search"
+            labelPrompt=""
+            labelStyles="hidden"
+            inputStyles="rounded-l-md w-full"
+            className="w-full"
+            placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
+            datalistID={protocolSearchList.props.id}
+            onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
+          />
+          {protocolSearchList}
+          <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
+        </div>
+      </div>
+      <div className="flex gap-3">
+        <div className="flex-1 grid gap-3">
+          <FormField
+            inputType="text"
+            labelName="title"
+            labelPrompt="Formal Protocol Title"
+            labelStyles="w-[12rem]"
+            inputStyles="flex-1"
+            defaultOption={currProtocol.title}
+          />
+          <FormField
+            inputType="text"
+            labelName="abbreviation"
+            labelPrompt="Working Protocol Title"
+            labelStyles="w-[12rem]"
+            inputStyles="flex-1"
+            defaultOption={currProtocol.abbreviation}
+          />
+        </div>
+        <FormField
+          inputType="number"
+          labelName="id"
+          labelPrompt="Protocol ID"
+          labelStyles="w-max"
+          className="grid gap-3 w-min self-end"
+          defaultOption={currProtocol.id}
+        />
+      </div>
+      <div className="grid lg:grid-flow-col gap-3">
+        <Dropdown
+          labelName="status_id"
+          labelPrompt="Status"
+          labelStyles="w-[12rem]"
+          className="flex gap-3"
+          inputStyles="w-0"
+          datalist={Object.values(ENUM_PROTOCOL_STATUS)}
+          defaultValue={currProtocol.status_id}
+        />
+        <div className="flex gap-3">
+          <FormField
+            inputType="date"
+            labelName="start_date"
+            labelPrompt="Start Date"
+            labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
+            className="flex gap-3 flex-1"
+            inputStyles="w-0"
+            defaultOption={currProtocol.start_date}
+          />
+          <FormField
+            inputType="date"
+            labelName="end_date"
+            labelPrompt="End Date"
+            labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
+            className="flex gap-3 flex-1"
+            inputStyles="w-0"
+            defaultOption={currProtocol.end_date}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Protocols({
+  protocollist,
+}: {
+  protocollist: ProtocolData[];
+}
+) {
+
+  const [protocolList, setProtocolList] = useState(protocollist)
+  const [currIndex, setIndex] = useState(0)
+  const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
+
+  useEffect(() => {
+    console.log(protocolList[currIndex])
+    setProtocol(protocolList[currIndex])
+  }, [currIndex, protocolList])
+
+  const PROTOCOL_TABS = {
+    "Protocol Data": () => <ProtocolDataTab key={currProtocol.id} protocolData={currProtocol} />,
+    "Protocol Subjects": () => < ProtocolSubjectsTab />,
+  } as const;
+  type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
+
+  return (
+    <main className="sm:overflow-auto min-w-[640px]">
+      <Header
+        key={currProtocol.id}
+        currIndex={currIndex}
+        currProtocol={currProtocol}
+        protocolList={protocolList}
+        setIndex={setIndex}
+      />
+      <Navigator<ALLOWED_PROTOCOL_TABS, any>
+        defaultTab="Protocol Data"
+        tabMappings={PROTOCOL_TABS}
+        className="px-5"
+        selectionClass="mt-5 p-5"
+      />
+    </main>
+  );
+}

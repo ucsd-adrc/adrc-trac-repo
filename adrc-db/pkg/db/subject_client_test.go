@@ -11,13 +11,6 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func min[T int64 | uint](a, b T) T {
-	if a < b {
-		return a
-	}
-	return b
-}
-
 func TestSubjectClient_ReadByID(t *testing.T) {
 	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)

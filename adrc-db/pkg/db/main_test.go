@@ -28,3 +28,10 @@ func TestMain(m *testing.M) {
 	TearDown()
 	os.Exit(exit)
 }
+
+func min[T int64 | uint | int](a, b T) T {
+	if a < b {
+		return a
+	}
+	return b
+}

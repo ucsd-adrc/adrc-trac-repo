@@ -1,16 +1,26 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES } from "@/app/constants";
+import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
+import { ProtocolData } from "./page";
 
-export function ProtocolData() {
+export function ProtocolDataTab({
+  protocolData,
+  changeHandler
+}: {
+  protocolData: ProtocolData,
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+}) {
+
+
   return (
     <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
         <FormField
           inputType="textarea"
-          labelName="protoDesc"
+          labelName="description"
           labelPrompt="Description"
           labelStyles="w-[8rem]"
+          defaultOption={protocolData.description}
         />
         <Dropdown
           labelName="primaryContact"
@@ -33,33 +43,38 @@ export function ProtocolData() {
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="fundSrc"
+            labelName="funding_src_id"
             labelPrompt="Funding Source"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
+            datalist={Object.values(ENUM_FUNDING_SRC)}
+            defaultValue={protocolData.funding_src_id}
           />
           <div className="flex-1 flex gap-5">
             <FormField
               inputType="date"
-              labelName="fundStart"
+              labelName="funding_start_date"
               labelPrompt="Funding Start Date"
               labelStyles="w-max"
               className="flex-1 grid"
+              defaultOption={protocolData.funding_start_date}
             />
             <FormField
               inputType="date"
-              labelName="fundEnd"
+              labelName="funding_end_date"
               labelPrompt="End Date"
               labelStyles="w-max"
               className="flex-1 grid"
+              defaultOption={protocolData.funding_end_date}
             />
             <div className="w-min">
               <FormField
                 inputType="number"
-                labelName="grantNum"
+                labelName="grant_key"
                 labelPrompt="Grant No."
                 labelStyles="w-max"
                 className="grid"
+                defaultOption={protocolData.grant_key}
               />
             </div>
           </div>
@@ -71,21 +86,24 @@ export function ProtocolData() {
           >
             <FormField
               inputType="number"
-              labelName="irbApprovNum"
+              labelName="ucsd_IRB_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[14rem]"
+              defaultOption={protocolData.ucsd_IRB_key}
             />
             <FormField
               inputType="date"
-              labelName="irbInitApprovDate"
+              labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
+              defaultOption={protocolData.ucsd_IRB_submit_date}
             />
             <FormField
               inputType="date"
-              labelName="irbCurrApprovDate"
+              labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
+              defaultOption={protocolData.ucsd_IRB_approval_date}
             />
           </div>
           <div
@@ -94,9 +112,10 @@ export function ProtocolData() {
           >
             <FormField
               inputType="date"
-              labelName="irbExpirationDate"
+              labelName="ucsd_IRB_expire_date"
               labelPrompt="IRB Expires on"
               labelStyles="w-[10rem]"
+              defaultOption={protocolData.ucsd_IRB_expire_date}
             />
             <div className="flex gap-3">
               <p className="whitespace-nowrap w-[10rem] self-end">
@@ -105,23 +124,26 @@ export function ProtocolData() {
               <div className="flex-1 flex gap-5">
                 <FormField
                   inputType="date"
-                  labelName="enrollmentStart"
+                  labelName="enrollment_start_date"
                   labelPrompt="From"
                   className="flex-1 grid"
+                  defaultOption={protocolData.enrollment_start_date}
                 />
                 <FormField
                   inputType="date"
-                  labelName="enrollmentEnd"
+                  labelName="enrollment_end_date"
                   labelPrompt="To"
                   className="flex-1 grid"
+                  defaultOption={protocolData.enrollment_end_date}
                 />
               </div>
             </div>
             <FormField
               inputType="number"
-              labelName="irbNumSubjects"
+              labelName="assigned_subjects_count"
               labelPrompt="Number of Subjects"
               labelStyles="w-[10rem]"
+              defaultOption={protocolData.assigned_subjects_count}
             />
           </div>
         </div>
@@ -147,51 +169,57 @@ export function ProtocolData() {
               <p className="self-end w-[8rem]"> Age Range </p>
               <FormField
                 inputType="number"
-                labelName="ageStart"
+                labelName="subject_age_min"
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_age_min}
               />
               <FormField
                 inputType="number"
-                labelName="ageEnd"
+                labelName="subject_age_max"
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_age_max}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
               <p className="self-end w-[8rem]"> MoCA Range </p>
               <FormField
                 inputType="number"
-                labelName="mocaStart"
+                labelName="subject_moca_min"
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_moca_min}
               />
               <FormField
                 inputType="number"
-                labelName="mocaEnd"
+                labelName="subject_moca_max"
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_moca_max}
               />
             </div>
             <div className="flex-1 flex gap-3 max-w-sm">
               <p className="self-end w-[8rem]"> MMSE Range </p>
               <FormField
                 inputType="number"
-                labelName="mmseStart"
+                labelName="subject_mmse_min"
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_mmse_min}
               />
               <FormField
                 inputType="number"
-                labelName="mmseEnd"
+                labelName="subject_mmse_max"
                 labelPrompt="To"
                 className="grid flex-1 max-w-3xl"
                 inputStyles="min-w-[8rem]"
+                defaultOption={protocolData.subject_mmse_max}
               />
             </div>
           </div>
@@ -209,15 +237,18 @@ export function ProtocolData() {
         <div className="border border-blue-700 p-5 space-y-5">
           <div className="flex flex-wrap gap-5">
             <Dropdown
-              labelName="scannerType"
+              labelName="scanner_type_id"
               labelPrompt="Scanner Type"
               labelStyles="w-[10rem]"
+              datalist={Object.values(ENUM_SCANNER_TYPE)}
+              defaultValue={protocolData.scanner_type_id}
             />
             <FormField
               inputType="text"
-              labelName="scannerLocal"
+              labelName="scanner_location"
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
+              defaultOption={protocolData.scanner_location}
             />
           </div>
           <FormField
@@ -231,15 +262,21 @@ export function ProtocolData() {
           />
           <div className="flex gap-5">
             <div className="flex gap-1">
-              <input type="checkbox" name="reqProcedures" id="otherProcedure" />
+              <input
+                type="checkbox"
+                name="require_other"
+                id="otherProcedure"
+                defaultChecked={protocolData.require_other}
+              />
               <label htmlFor="otherProcedure">Other</label>
             </div>
             <input
               title="otherProcedureInput"
               type="text"
-              name="reqProcedures"
+              name="require_other_note"
               id="otherInput"
               className="flex-1"
+              defaultValue={protocolData.require_other_note}
             />
           </div>
         </div>

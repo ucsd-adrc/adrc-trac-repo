@@ -1,8 +1,17 @@
 package api_test
 
 import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"reflect"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -34,4 +43,137 @@ func TestMain(m *testing.M) {
 	exit := m.Run()
 	TearDown()
 	os.Exit(exit)
+}
+
+func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
+	res := tc.rec.Result()
+	defer res.Body.Close()
+
+	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	got := strings.TrimSpace(string(data))
+	if string(got) != tc.expectedBody {
+		t.Errorf("expected body: %s\ngot: %s", tc.expectedBody, got)
+	}
+}
+
+func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
+	res := tc.rec.Result()
+	defer res.Body.Close()
+
+	if !reflect.DeepEqual(res.Header, tc.expectedHeader) {
+		t.Errorf("expected header: %s\ngot: %s", tc.expectedHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	var got, exp struct {
+		Data []T
+	}
+	if parseErr := json.Unmarshal([]byte(tc.expectedBody), &exp); parseErr != nil {
+		t.Errorf("expected no errors while parsing expected body, got: %v", parseErr)
+	}
+
+	if parseErr := json.Unmarshal(data, &got); parseErr != nil {
+		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
+	}
+	if validErr := testMgr.v.Struct(got); validErr != nil {
+		t.Errorf("expected no errors while validating response body, got: %v", validErr)
+	}
+
+	gotValues := reflect.ValueOf(got)
+	expValues := reflect.ValueOf(exp)
+	for i := 0; i < gotValues.NumField(); i++ {
+		gotField := gotValues.Field(i)
+		expField := expValues.Field(i)
+
+		if !gotField.Equal(expField) {
+			t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+		}
+	}
+}
+
+func GenerateRangeResponse[T any](expectedSubjects []T, expectedOffset int64, expectedTotal int64, t *testing.T) string {
+	response, err := json.Marshal(struct {
+		Data   []T   `json:"data"`
+		Offset int64 `json:"offset"`
+		Total  int64 `json:"total"`
+	}{
+		Data:   expectedSubjects,
+		Offset: expectedOffset,
+		Total:  expectedTotal,
+	})
+	if err != nil {
+		t.Fatalf("issue encountered while generating expected repsonse: %s", err)
+	}
+
+	return string(response)
+}
+
+func GenerateGetRequest(offset int64, limit int64, t *testing.T) *http.Request {
+	req := httptest.NewRequest("GET", "/subject/", nil)
+	query := req.URL.Query()
+	query.Add("offset", fmt.Sprintf("%d", offset))
+	query.Add("limit", fmt.Sprintf("%d", limit))
+	req.URL.RawQuery = query.Encode()
+	return req
+}
+
+func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(data)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("POST", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
+}
+
+func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *testing.T) *http.Request {
+	structValues := reflect.ValueOf(data).Elem()
+	structTypes := structValues.Type()
+
+	payloadMap := make(map[string]interface{})
+	for _, field := range fields {
+		for i := 0; i < structTypes.NumField(); i++ {
+			dbTag := structTypes.Field(i).Tag.Get("json")
+			if dbTag == field {
+				if structTypes.Field(i).Type == reflect.TypeOf(domain.NullDate{}) {
+					nullDate := structValues.Field(i).Interface().(domain.NullDate)
+					if nullDate.Valid {
+						payloadMap[field] = nullDate.Time.Format(time.DateOnly)
+					} else {
+						payloadMap[field] = ""
+					}
+					break
+				}
+				payloadMap[field] = structValues.Field(i).Interface()
+				break
+			}
+		}
+	}
+
+	payload, err := json.Marshal(payloadMap)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
 }

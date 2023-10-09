@@ -1,17 +1,18 @@
+-- 01_tbl_subject tables
 CREATE DATABASE IF NOT EXISTS test;
 GRANT ALL ON `test`.* TO 'adrc-user'@'%';
 
-DROP TABLE      IF EXISTS test.enum_referred_status;
-CREATE TABLE    test.enum_referred_status   LIKE adrc.enum_referred_status;
-INSERT INTO     test.enum_referred_status   SELECT * FROM adrc.enum_referred_status;
+DROP TABLE      IF EXISTS test.combo_referred_status;
+CREATE TABLE    test.combo_referred_status   LIKE adrc.combo_referred_status;
+INSERT INTO     test.combo_referred_status   SELECT * FROM adrc.combo_referred_status;
 
-DROP TABLE      IF EXISTS test.enum_referral_src;
-CREATE TABLE    test.enum_referral_src   LIKE adrc.enum_referral_src;
-INSERT INTO     test.enum_referral_src   SELECT * FROM adrc.enum_referral_src;
+DROP TABLE      IF EXISTS test.combo_referral_src;
+CREATE TABLE    test.combo_referral_src   LIKE adrc.combo_referral_src;
+INSERT INTO     test.combo_referral_src   SELECT * FROM adrc.combo_referral_src;
 
-DROP TABLE      IF EXISTS test.enum_facilitating_program;
-CREATE TABLE    test.enum_facilitating_program   LIKE adrc.enum_facilitating_program;
-INSERT INTO     test.enum_facilitating_program   SELECT * FROM adrc.enum_facilitating_program;
+DROP TABLE      IF EXISTS test.combo_facilitating_program;
+CREATE TABLE    test.combo_facilitating_program   LIKE adrc.combo_facilitating_program;
+INSERT INTO     test.combo_facilitating_program   SELECT * FROM adrc.combo_facilitating_program;
 
 DROP TABLE      IF EXISTS test.tbl_subject;
 CREATE TABLE    test.tbl_subject                LIKE adrc.tbl_subject;
@@ -58,3 +59,25 @@ INSERT INTO     test.tbl_recruitment_med_record SELECT * FROM adrc.tbl_recruitme
 --     );
 --     END; $$
 -- DELIMITER ;
+
+-- 02_tbl_protocol tables
+DROP TABLE      IF EXISTS test.combo_protocol_status;
+CREATE TABLE    test.combo_protocol_status  LIKE adrc.combo_protocol_status;
+INSERT INTO     test.combo_protocol_status  SELECT * FROM adrc.combo_protocol_status;
+
+DROP TABLE      IF EXISTS test.combo_subject_language;
+CREATE TABLE    test.combo_subject_language LIKE adrc.combo_subject_language;
+INSERT INTO     test.combo_subject_language SELECT * FROM adrc.combo_subject_language;
+
+DROP TABLE      IF EXISTS test.combo_scanner_type;
+CREATE TABLE    test.combo_scanner_type     LIKE adrc.combo_scanner_type;
+INSERT INTO     test.combo_scanner_type     SELECT * FROM adrc.combo_scanner_type;
+
+DROP TABLE      IF EXISTS test.combo_funding_src;
+CREATE TABLE    test.combo_funding_src      LIKE adrc.combo_funding_src;
+INSERT INTO     test.combo_funding_src      SELECT * FROM adrc.combo_funding_src;
+
+
+DROP TABLE      IF EXISTS test.tbl_protocol;
+CREATE TABLE    test.tbl_protocol   LIKE adrc.tbl_protocol;
+INSERT INTO     test.tbl_protocol   SELECT * FROM adrc.tbl_protocol;
