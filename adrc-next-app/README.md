@@ -1,4 +1,4 @@
-This is a [Next.js](1) project bootstrapped with [`create-next-app`](2).
+This is a [Next.js][1] project bootstrapped with [`create-next-app`][2].
 
 The following options/tooling were enabled:
 
@@ -10,7 +10,7 @@ The following options/tooling were enabled:
 
 ## Project Structure
 
-See [nextjs docs: project structure](3)
+See [nextjs docs: project structure][3]
 for general info on typical NextJS project structure.
 
 This will delve a little more into the specifics for ADRC specifically, and will
@@ -43,7 +43,7 @@ link any related topics to external sources.
 
 ### app
 
-Used by the App Router (latest NextJS router) (see [nextjs docs: routing](4))
+Used by the App Router (latest NextJS router) (see [nextjs docs: routing][4])
 to understand how routing works first. This will help explain most of the
 file hierarchy.
 
@@ -124,20 +124,20 @@ yarn dev
 pnpm dev
 ```
 
-Open [http://localhost:3000](5) with your browser to see the result.
+Open [http://localhost:3000][5] with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](6) to automatically optimize and load Inter, a custom Google Font.
+This project uses [`next/font`][6] to automatically optimize and load Inter, a custom Google Font.
 
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](7) - learn about Next.js features and API.
-- [Learn Next.js](8) - an interactive Next.js tutorial.
+- [Next.js Documentation][7] - learn about Next.js features and API.
+- [Learn Next.js][8] - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](9) - your feedback and contributions are welcome!
+You can check out [the Next.js GitHub repository][9] - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
