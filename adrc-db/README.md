@@ -11,7 +11,18 @@ if you plan to develop and want linting services + be able to test.
 
 - Docker Desktop
 - Go 1.21
-- MySQL
+- MySQL 8.0.33
+
+For Storage, the Docker images should take up around:
+
+- 814MB for golang:1.21
+- 565MB for mysql:8.0.33
+- 9.78MB for adrc-db-api (project build)
+
+Images should around 1.36GB total.
+
+Please see official install sites for info on System Requirements for
+Docker Desktop and Go
 
 ## Project Structure
 
