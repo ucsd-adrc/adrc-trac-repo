@@ -3,7 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { RADIO_OPTIONS_DIAGNOSIS, CHECK_OPTIONS_LANGUAGE, CHECK_OPTIONS_PROCEDURES, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE } from "@/app/constants";
 import { ProtocolData } from "./page";
 
-export function ProtocolDataTab({
+export function ProtocolInfo({
   protocolData,
   changeHandler
 }: {
