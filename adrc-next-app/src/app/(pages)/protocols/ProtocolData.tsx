@@ -96,14 +96,14 @@ export function ProtocolDataTab({
               labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultOption={protocolData.ucsd_IRB_submit_date}
+              defaultOption={protocolData.ucsd_IRB_initial_approval_date}
             />
             <FormField
               inputType="date"
               labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultOption={protocolData.ucsd_IRB_approval_date}
+              defaultOption={protocolData.ucsd_IRB_current_approval_date}
             />
           </div>
           <div
