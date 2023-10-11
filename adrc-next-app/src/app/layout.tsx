@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={inter.className}> 
         <Titlebar />
         {/* TODO: form separated from background + borders */}
         <div className="2xl:container !px-0 bg-pearl min-h-screen">
