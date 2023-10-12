@@ -141,7 +141,7 @@ export function ProtocolInfo({
             <FormField
               inputType="number"
               labelName="assigned_subjects_count"
-              labelPrompt="Number of Subjects"
+              labelPrompt="Target number of Subjects"
               labelStyles="w-[10rem]"
               defaultOption={protocolData.assigned_subjects_count}
             />
