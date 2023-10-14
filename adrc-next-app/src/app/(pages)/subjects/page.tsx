@@ -35,15 +35,15 @@ export async function getSubjectData() {
   const res = await fetch(`${endpoints.subjects}`).catch(err => console.log(err))
 
   // log unsuccessful requests
-  if (!res!.ok) {
-    console.log(`Failed to fetch ${endpoints.subjects}: ${res!.status}`)
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${endpoints.subjects}: ${res?.status}`)
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res!.json()
+  const resp: Promise<JsonResponse> = await res?.json()
 
   // retrieve data from response
-  const subjectList = (await resp).data
+  const subjectList = (await resp)?.data
 
   // return serversideprop (data)
   return subjectList

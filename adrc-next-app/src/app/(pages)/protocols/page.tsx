@@ -73,15 +73,15 @@ async function getProtocolData() {
   const res = await fetch(`${endpoints.protocols}`).catch(err => console.log(err))
 
   // log unsuccessful requests
-  if (!res!.ok) {
-    console.log(`Failed to fetch ${endpoints.protocols}: ${res!.status}`)
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${endpoints.protocols}: ${res?.status}`)
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res!.json()
+  const resp: Promise<JsonResponse> = await res?.json()
 
   // retrieve data from response
-  const protocolList = (await resp).data
+  const protocolList = (await resp)?.data
 
   // return serversideprop (data)
   return protocolList
