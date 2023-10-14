@@ -237,7 +237,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} />,
+    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
     "Protocol Subjects": () => < ProtocolSubjects />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
