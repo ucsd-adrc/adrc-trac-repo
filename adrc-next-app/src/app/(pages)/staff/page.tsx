@@ -6,7 +6,7 @@ import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useSt
 import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, STATES_ABBREV_LIST } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 
 function SearchBar() {
@@ -169,7 +169,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="staffCharacteristics"
                 labelPrompt=""
                 inputStyles="justify-between"
-                optionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
+                checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
                   is_active: false,
                   is_physician: false,
                   is_ucsd: false,
@@ -291,13 +291,8 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="state"
                 labelPrompt="State"
                 inputStyles="w-16"
-                datalistID="states_list"
+                datalist={ENUM_STATES_ABBREV}
               />
-              <datalist id={"states_list"}>
-                {STATES_ABBREV_LIST.map((option) => (
-                  <option key={option} value={option} />
-                ))}
-              </datalist>
               <FormField
                 inputType="number"
                 labelName="zip"

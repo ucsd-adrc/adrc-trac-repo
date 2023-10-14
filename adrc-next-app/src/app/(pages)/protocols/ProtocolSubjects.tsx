@@ -28,7 +28,7 @@ async function getData(): Promise<ProtocolSubjectData[]> {
   }))
 }
 
-export function ProtocolSubjectsTab() {
+export function ProtocolSubjects() {
   const [data, setData] = useState<ProtocolSubjectData[]>([]);
   useEffect(() => {
     (async () => {

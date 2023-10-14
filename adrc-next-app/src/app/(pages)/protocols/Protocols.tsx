@@ -5,8 +5,8 @@ import Navigator from "@/components/ui/navigator";
 import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLProps, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
-import { ProtocolDataTab } from "./ProtocolData";
-import { ProtocolSubjectsTab } from "./ProtocolSubjects";
+import { ProtocolInfo } from "./ProtocolInfo";
+import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ProtocolData, getProtocolName } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 
@@ -237,8 +237,8 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Data": () => <ProtocolDataTab key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
-    "Protocol Subjects": () => < ProtocolSubjectsTab />,
+    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} />,
+    "Protocol Subjects": () => < ProtocolSubjects />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
@@ -253,7 +253,7 @@ export default function Protocols({
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS, any>
-        defaultTab="Protocol Data"
+        defaultTab="Protocol Info"
         tabMappings={PROTOCOL_TABS}
         className="px-5"
         selectionClass="mt-5 p-5"

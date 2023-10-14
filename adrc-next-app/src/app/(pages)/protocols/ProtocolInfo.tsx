@@ -3,7 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { ProtocolData } from "./page";
 
-export function ProtocolDataTab({
+export function ProtocolInfo({
   protocolData,
   changeHandler
 }: {
@@ -169,7 +169,7 @@ export function ProtocolDataTab({
             <FormField
               inputType="number"
               labelName="assigned_subjects_count"
-              labelPrompt="Number of Subjects"
+              labelPrompt="Target number of Subjects"
               labelStyles="w-[10rem]"
               defaultValue={protocolData.assigned_subjects_count}
               onBlur={changeHandler}
