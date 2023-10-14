@@ -214,13 +214,25 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   "require_brain_autopsy": { label: "Brain Autopsy", value: require_brain_autopsy },
 })
 
-export const CHECK_STAFF_CHARACTERISTICS_MAP = {
-  "Active": false,
-  "Physician": false,
-  "UCSD": false,
-  "ADRC": false,
-  "Promatora": false,
-}
+export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
+  is_active,
+  is_physician,
+  is_ucsd,
+  is_adrc,
+  is_promatora,
+}: {
+  is_active: boolean,
+  is_physician: boolean,
+  is_ucsd: boolean,
+  is_adrc: boolean,
+  is_promatora: boolean,
+}) => ({
+  "is_active": { label: "Active", value: false },
+  "is_physician": { label: "Physician", value: false },
+  "is_ucsd": { label: "UCSD", value: false },
+  "is_adrc": { label: "ADRC", value: false },
+  "is_promatora": { label: "Promatora", value: false },
+})
 
 export const LANGUAGES = [
   "English",

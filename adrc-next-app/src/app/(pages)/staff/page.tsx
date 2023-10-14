@@ -169,7 +169,13 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="staffCharacteristics"
                 labelPrompt=""
                 inputStyles="justify-between"
-                radioOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP}
+                optionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
+                  is_active: false,
+                  is_physician: false,
+                  is_ucsd: false,
+                  is_adrc: false,
+                  is_promatora: false,
+                })}
                 className="grid gap-3 w-min -mt-3"
                 flipped
               />
