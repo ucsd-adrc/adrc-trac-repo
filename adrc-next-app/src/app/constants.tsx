@@ -134,8 +134,10 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   adrc_enroll_is_necessary: boolean
 }
 ) => ({
-  "adrc_enroll_is_necessary": { label: "Yes", value: adrc_enroll_is_necessary },
-  "!adrc_enroll_is_necessary": { label: "No", value: !adrc_enroll_is_necessary },
+  "adrc_enroll_is_necessary": [
+    { label: "Yes", value: 1, checked: adrc_enroll_is_necessary },
+    { label: "No", value: 0, checked: !adrc_enroll_is_necessary },
+  ],
 })
 
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
@@ -159,15 +161,15 @@ export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_psp: boolean,
   subject_dx_cbd: boolean,
 }) => ({
-  "subject_dx_normal": { label: "Normal Control", value: subject_dx_normal },
-  "subject_dx_mci": { label: "MCI", value: subject_dx_mci },
-  "subject_dx_ad": { label: "AD", value: subject_dx_ad },
-  "subject_dx_dlb": { label: "DLB", value: subject_dx_dlb },
-  "subject_dx_pdd": { label: "PDD", value: subject_dx_pdd },
-  "subject_dx_ftd": { label: "FTD", value: subject_dx_ftd },
-  "subject_dx_pdmci": { label: "PDMCI", value: subject_dx_pdmci },
-  "subject_dx_psp": { label: "PSP", value: subject_dx_psp },
-  "subject_dx_cbd": { label: "CBD", value: subject_dx_cbd },
+  "subject_dx_normal": { label: "Normal Control", checked: subject_dx_normal },
+  "subject_dx_mci": { label: "MCI", checked: subject_dx_mci },
+  "subject_dx_ad": { label: "AD", checked: subject_dx_ad },
+  "subject_dx_dlb": { label: "DLB", checked: subject_dx_dlb },
+  "subject_dx_pdd": { label: "PDD", checked: subject_dx_pdd },
+  "subject_dx_ftd": { label: "FTD", checked: subject_dx_ftd },
+  "subject_dx_pdmci": { label: "PDMCI", checked: subject_dx_pdmci },
+  "subject_dx_psp": { label: "PSP", checked: subject_dx_psp },
+  "subject_dx_cbd": { label: "CBD", checked: subject_dx_cbd },
 })
 
 export const CHECK_OPTIONS_LANGUAGE_MAP = ({
@@ -180,9 +182,9 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   subject_lang_bilingual: boolean,
 }
 ) => ({
-  "subject_lang_english": { label: "English Only", value: subject_lang_english },
-  "subject_lang_spanish": { label: "Spanish Only", value: subject_lang_spanish },
-  "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", value: subject_lang_bilingual },
+  "subject_lang_english": { label: "English Only", checked: subject_lang_english },
+  "subject_lang_spanish": { label: "Spanish Only", checked: subject_lang_spanish },
+  "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
 })
 
 export const CHECK_OPTIONS_PROCEDURES_MAP = ({
@@ -204,14 +206,14 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_skin_biopsy: boolean,
   require_brain_autopsy: boolean,
 }) => ({
-  "require_blood_work": { label: "Blood Work", value: require_blood_work },
-  "require_mri": { label: "MRI", value: require_mri },
-  "require_neuropsych_testing": { label: "Neuropsych Testing", value: require_neuropsych_testing },
-  "require_lumbar_puncture": { label: "Lumbar Puncture", value: require_lumbar_puncture },
-  "require_pet_tau": { label: "PET Imaging Tau", value: require_pet_tau },
-  "require_pet_amyloid": { label: "PET Imaging Amyloid", value: require_pet_amyloid },
-  "require_skin_biopsy": { label: "Skin Biopsy", value: require_skin_biopsy },
-  "require_brain_autopsy": { label: "Brain Autopsy", value: require_brain_autopsy },
+  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
+  "require_mri": { label: "MRI", checked: require_mri },
+  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
+  "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
+  "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+  "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
+  "require_brain_autopsy": { label: "Brain Autopsy", checked: require_brain_autopsy },
 })
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({

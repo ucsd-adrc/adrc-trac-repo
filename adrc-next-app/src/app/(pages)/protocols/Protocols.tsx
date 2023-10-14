@@ -187,10 +187,10 @@ export default function Protocols({
     const newVal = (() => {
       switch (type) {
         case 'checkbox':
-        case 'radio':
           return checked
         case 'select-one':
         case 'number':
+        case 'radio':
           return Number(value)
         default:
           return value

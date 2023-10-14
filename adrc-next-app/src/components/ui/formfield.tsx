@@ -9,6 +9,7 @@ export default function FormField({
   labelStyles,
   inputStyles,
   rows = 2,
+  checkOptionsMap = {},
   radioOptionsMap = {},
   defaultValue,
   flipped = false,
@@ -26,7 +27,8 @@ export default function FormField({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
-  radioOptionsMap?: { [key: string]: { label: string, value: boolean } }
+  checkOptionsMap?: { [key: string]: { label: string, checked: boolean } };
+  radioOptionsMap?: { [key: string]: { label: string, checked: boolean, value: number }[] }
   defaultValue?: string | number | readonly string[];
   flipped?: boolean;
   disabled?: boolean;
@@ -37,41 +39,69 @@ export default function FormField({
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
+    const generate_options_map = ({
+      key,
+      label,
+      checked,
+      value
+    }: {
+      key: string,
+      label: string,
+      checked?: boolean,
+      value?: string
+    }) => (
+      <div key={label} className={"h-6 flex gap-1 " + inputStyles}>
+        {flipped ? (
+          <>
+            <label htmlFor={label}>{label}</label>
+            <input
+              title={label}
+              type={inputType}
+              name={key}
+              value={value}
+              defaultChecked={checked}
+              onBlur={onBlur}
+              onChange={onChange}
+              onKeyDown={onKeyDown}
+            />
+          </>
+        ) : (
+          <>
+            <input
+              title={label}
+              type={inputType}
+              name={key}
+              value={value}
+              defaultChecked={checked}
+              onBlur={onBlur}
+              onChange={onChange}
+              onKeyDown={onKeyDown}
+            />
+            <label htmlFor={label}>{label}</label>
+          </>
+        )
+        }
+      </div>
+    )
+
     return (
       <div className={cn("flex gap-5", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {Object.entries(radioOptionsMap).map(([key, { label, value }], _) => (
-          <div key={key} className={"h-6 flex gap-1 " + inputStyles}>
-            {flipped ? (
-              <>
-                <label htmlFor={label}>{label}</label>
-                <input
-                  title={label}
-                  type={inputType}
-                  name={key}
-                  defaultChecked={value}
-                  onBlur={onBlur}
-                  onChange={onChange}
-                  onKeyDown={onKeyDown}
-                />
-              </>
-            ) : (
-              <>
-                <input
-                  title={label}
-                  type={inputType}
-                  name={key}
-                  defaultChecked={value}
-                  onBlur={onBlur}
-                  onChange={onChange}
-                  onKeyDown={onKeyDown}
-                />
-                <label htmlFor={label}>{label}</label>
-              </>
-            )
-            }
-          </div>
-        ))
+        {
+          inputType == "radio" ?
+            Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+              return valuesList.map(({ label, value, checked }, _) => generate_options_map({
+                key: key,
+                label: label,
+                checked: checked,
+                value: String(value)
+              }))
+            }) :
+            Object.entries(checkOptionsMap).map(([key, { label, checked }], _) => generate_options_map({
+              key: key,
+              label: label,
+              checked: checked
+            }))
         }
       </div >
     );

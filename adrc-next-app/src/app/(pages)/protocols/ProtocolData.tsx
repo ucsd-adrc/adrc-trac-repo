@@ -195,7 +195,7 @@ export function ProtocolDataTab({
             labelName="diagnosis"
             labelPrompt="Diagnosis (check all that apply)"
             className="flex-wrap"
-            radioOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP({
+            checkOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP({
               subject_dx_normal: protocolData.subject_dx_normal,
               subject_dx_mci: protocolData.subject_dx_mci,
               subject_dx_ad: protocolData.subject_dx_ad,
@@ -284,7 +284,7 @@ export function ProtocolDataTab({
             labelName="language"
             labelPrompt="Language"
             labelStyles="w-[6rem]"
-            radioOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP({
+            checkOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP({
               subject_lang_english: protocolData.subject_lang_english,
               subject_lang_spanish: protocolData.subject_lang_spanish,
               subject_lang_bilingual: protocolData.subject_lang_bilingual,
@@ -322,7 +322,7 @@ export function ProtocolDataTab({
             labelStyles="hidden"
             className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             inputStyles="md:col-span-1"
-            radioOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
+            checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
               require_blood_work: protocolData.require_blood_work,
               require_mri: protocolData.require_mri,
               require_neuropsych_testing: protocolData.require_neuropsych_testing,
