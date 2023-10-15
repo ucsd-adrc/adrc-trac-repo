@@ -1,18 +1,18 @@
-const base_url = "http://localhost:8080"
-export const endpoints = {
-  subjects: `${base_url}/subject`,
-  med_records: `${base_url}/med_record`,
-  protocols: `${base_url}/protocol`
-}
+const BASE_URL = "http://localhost:8080"
+export const ENDPOINTS = {
+  subjects: `${BASE_URL}/subject`,
+  med_records: `${BASE_URL}/med_record`,
+  protocols: `${BASE_URL}/protocol`
+} as const
 
-export const qualtrics_url = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
 export function PlaceholderComponent({ }: {}): React.JSX.Element {
   return (
     <section className="justify-center bg-slate-300 m-5">
       <div className="text-center">Placeholder Component</div>
     </section>
-  );
+  )
 }
 
 export const MAIN_PAGES = {
@@ -22,15 +22,15 @@ export const MAIN_PAGES = {
   "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",
-} as const;
+} as const
 
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
   1: "Yes",
   2: "No"
-}
+} as const
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
@@ -44,7 +44,7 @@ export const ENUM_REFERRED_STATUS = {
   8: "Completed",
   9: "Scheduled",
   10: "ScreenFail",
-}
+} as const
 
 export const ENUM_REFERRAL_SRC = {
   0: "",
@@ -59,7 +59,7 @@ export const ENUM_REFERRAL_SRC = {
   9: "Refresh Outreach",
   10: "Other",
   11: "Resource Referral Request"
-}
+} as const
 
 export const ENUM_FACILITATING_PROGRAM = {
   0: "",
@@ -71,20 +71,20 @@ export const ENUM_FACILITATING_PROGRAM = {
   6: "SMART",
   7: "MAP",
   8: "UCSD Memory Clinic"
-}
+} as const
 
 export const ENUM_PROTOCOL_STATUS = {
   0: "",
   1: "Active",
   2: "Closed",
   3: "Pending"
-}
+} as const
 
 export const ENUM_SCANNER_TYPE = {
   0: "",
   1: "1.5",
   2: "3T"
-}
+} as const
 
 export const ENUM_FUNDING_SRC = {
   0: "",
@@ -122,55 +122,125 @@ export const ENUM_FUNDING_SRC = {
   32: "VERASCI",
   33: "Veterans Affairs",
   34: "Vivoryon Therapeutics"
-}
+} as const
 
 export const ENUM_PLACEHOLDER = {
   0: ""
+} as const
+
+export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
+  adrc_enroll_is_necessary,
+}: {
+  adrc_enroll_is_necessary: boolean
 }
+) => ({
+  "adrc_enroll_is_necessary": [
+    { label: "Yes", value: 1, checked: adrc_enroll_is_necessary },
+    { label: "No", value: 0, checked: !adrc_enroll_is_necessary },
+  ],
+})
 
+export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
+  subject_dx_normal,
+  subject_dx_mci,
+  subject_dx_ad,
+  subject_dx_dlb,
+  subject_dx_pdd,
+  subject_dx_ftd,
+  subject_dx_pdmci,
+  subject_dx_psp,
+  subject_dx_cbd,
+}: {
+  subject_dx_normal: boolean,
+  subject_dx_mci: boolean,
+  subject_dx_ad: boolean,
+  subject_dx_dlb: boolean,
+  subject_dx_pdd: boolean,
+  subject_dx_ftd: boolean,
+  subject_dx_pdmci: boolean,
+  subject_dx_psp: boolean,
+  subject_dx_cbd: boolean,
+}) => ({
+  "subject_dx_normal": { label: "Normal Control", checked: subject_dx_normal },
+  "subject_dx_mci": { label: "MCI", checked: subject_dx_mci },
+  "subject_dx_ad": { label: "AD", checked: subject_dx_ad },
+  "subject_dx_dlb": { label: "DLB", checked: subject_dx_dlb },
+  "subject_dx_pdd": { label: "PDD", checked: subject_dx_pdd },
+  "subject_dx_ftd": { label: "FTD", checked: subject_dx_ftd },
+  "subject_dx_pdmci": { label: "PDMCI", checked: subject_dx_pdmci },
+  "subject_dx_psp": { label: "PSP", checked: subject_dx_psp },
+  "subject_dx_cbd": { label: "CBD", checked: subject_dx_cbd },
+})
 
-export const RADIO_OPTIONS_DIAGNOSIS = [
-  "Normal Control",
-  "MCI",
-  "AD",
-  "DLB",
-  "PDD",
-  "FTD",
-  "PDMCI",
-  "PSP",
-  "CBD",
-];
+export const CHECK_OPTIONS_LANGUAGE_MAP = ({
+  subject_lang_english,
+  subject_lang_spanish,
+  subject_lang_bilingual,
+}: {
+  subject_lang_english: boolean,
+  subject_lang_spanish: boolean,
+  subject_lang_bilingual: boolean,
+}
+) => ({
+  "subject_lang_english": { label: "English Only", checked: subject_lang_english },
+  "subject_lang_spanish": { label: "Spanish Only", checked: subject_lang_spanish },
+  "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
+})
 
-export const CHECK_OPTIONS_LANGUAGE = [
-  "English Only",
-  "Spanish Only",
-  "Bilingual (English/Spanish)",
-];
+export const CHECK_OPTIONS_PROCEDURES_MAP = ({
+  require_blood_work,
+  require_mri,
+  require_neuropsych_testing,
+  require_lumbar_puncture,
+  require_pet_tau,
+  require_pet_amyloid,
+  require_skin_biopsy,
+  require_brain_autopsy,
+}: {
+  require_blood_work: boolean,
+  require_mri: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_pet_tau: boolean,
+  require_pet_amyloid: boolean,
+  require_skin_biopsy: boolean,
+  require_brain_autopsy: boolean,
+}) => ({
+  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
+  "require_mri": { label: "MRI", checked: require_mri },
+  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
+  "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
+  "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+  "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
+  "require_brain_autopsy": { label: "Brain Autopsy", checked: require_brain_autopsy },
+})
 
-export const CHECK_OPTIONS_PROCEDURES = [
-  "Blood Work",
-  "MRI",
-  "Neuropsych Testing",
-  "Lumbar Puncture",
-  "PET Imaging Tau",
-  "PET Imaging Amyloid",
-  "Skin Biopsy",
-  "Brain Autopsy",
-];
-
-export const CHECK_STAFF_CHARACTERISTICS = [
-  "Active",
-  "Physician",
-  "UCSD",
-  "ADRC",
-  "Promatora"
-]
+export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
+  is_active,
+  is_physician,
+  is_ucsd,
+  is_adrc,
+  is_promatora,
+}: {
+  is_active: boolean,
+  is_physician: boolean,
+  is_ucsd: boolean,
+  is_adrc: boolean,
+  is_promatora: boolean,
+}) => ({
+  "is_active": { label: "Active", checked: false },
+  "is_physician": { label: "Physician", checked: false },
+  "is_ucsd": { label: "UCSD", checked: false },
+  "is_adrc": { label: "ADRC", checked: false },
+  "is_promatora": { label: "Promatora", checked: false },
+})
 
 export const LANGUAGES = [
   "English",
   "Spanish",
   "Bilingual"
-] as const;
+] as const
 
 export type Language = typeof LANGUAGES[number]
 

@@ -1,4 +1,4 @@
-import { endpoints } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import { Subjects } from "./subjects";
 
 export type SubjectData = {
@@ -32,11 +32,11 @@ type JsonResponse = {
 
 export async function getSubjectData() {
   // async fetch on subjects endpoint
-  const res = await fetch(`${endpoints.subjects}`).catch(err => console.log(err))
+  const res = await fetch(`${ENDPOINTS.subjects}`).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${endpoints.subjects}: ${res?.status}`)
+    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`)
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
