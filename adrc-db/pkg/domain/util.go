@@ -59,6 +59,11 @@ func (b *Bool) Scan(data interface{}) error {
 	}
 
 	switch dType := data.(type) {
+	case []byte:
+		if len(dType) > 0 {
+			b.bool = (dType[0] == 1)
+			return nil
+		}
 	case int:
 		if dType == 0 {
 			b.bool = false
@@ -83,7 +88,11 @@ func (b *Bool) Scan(data interface{}) error {
 // Value implements the driver Valuer interface
 // Define how sql driver should handle writing to database for the custom struct
 func (b Bool) Value() (driver.Value, error) {
-	return b.bool, nil
+	if b.bool {
+		return []byte{1}, nil
+	} else {
+		return []byte{0}, nil
+	}
 }
 
 type NullDate struct {

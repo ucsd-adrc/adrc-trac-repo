@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, endpoints, qualtrics_url } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
@@ -110,7 +110,7 @@ function Header({
               labelName="first_name"
               labelPrompt="First"
               className="grid gap-1"
-              defaultOption={currSubject.first_name}
+              defaultValue={currSubject.first_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -121,7 +121,7 @@ function Header({
               labelName="middle_name"
               labelPrompt="Middle"
               className="grid gap-1"
-              defaultOption={currSubject.middle_name}
+              defaultValue={currSubject.middle_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -132,7 +132,7 @@ function Header({
               labelName="last_name"
               labelPrompt="Last"
               className="grid gap-1"
-              defaultOption={currSubject.last_name}
+              defaultValue={currSubject.last_name}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -144,7 +144,7 @@ function Header({
               labelName="initials"
               labelPrompt="Initials"
               className="grid gap-1 bg-"
-              defaultOption={currSubject.initials}
+              defaultValue={currSubject.initials}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -174,7 +174,7 @@ function Header({
               labelPrompt="Subject ID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(currSubject.id)}
+              defaultValue={String(currSubject.id)}
               onKeyDown={handleIdLookup}
             />
             <FormField
@@ -183,7 +183,7 @@ function Header({
               labelPrompt="ADRC #"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultOption={String(currSubject.regtry_id)}
+              defaultValue={String(currSubject.regtry_id)}
               onKeyDown={handleAdrcLookup}
             />
           </div>
@@ -206,7 +206,7 @@ function Header({
           <button className="btn btn-padding w-full">
             <Link
               target="_blank"
-              href={qualtrics_url}
+              href={QUALTRICS_URL}
             >
               Add Subject
             </Link>
@@ -248,6 +248,8 @@ export function Subjects({
         case 'checkbox':
           return checked
         case 'select-one':
+        case 'number':
+        case 'radio':
           return Number(value)
         default:
           return value
@@ -275,7 +277,7 @@ export function Subjects({
       newSubject.initials = getInitials(newSubject)
 
       // push changes to db using subject endpoint's PATCH handler
-      fetch(`${endpoints.subjects}/${currSubject.id}`,
+      fetch(`${ENDPOINTS.subjects}/${currSubject.id}`,
         {
           method: "PATCH",
           headers: {
@@ -283,7 +285,9 @@ export function Subjects({
           },
           body: JSON.stringify({ [fieldname]: newVal })
         }
-      ).catch(err => console.log(err))
+      )
+        .catch(err => console.log(err))
+        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
 
       // map to subject w/ changes to field + generated initials
       return newSubject
