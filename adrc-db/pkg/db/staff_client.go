@@ -15,6 +15,7 @@ SELECT
 	first_name,
 	COALESCE(middle_name, "")	AS middle_name,
 	last_name,
+	credentials,
 	COALESCE(organization, "") 	AS organization,
 	COALESCE(department, "") 	AS department,
 	COALESCE(tel_primary, "") 	AS tel_primary,
