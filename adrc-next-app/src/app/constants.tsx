@@ -2,7 +2,8 @@ const BASE_URL = "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`
+  protocols: `${BASE_URL}/protocol`,
+  staff: `${BASE_URL}/staff`
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
