@@ -13,6 +13,7 @@ type Staff struct {
 	FirstName    string    `json:"first_name" validate:"required"`
 	MiddleName   string    `json:"middle_name"`
 	LastName     string    `json:"last_name" validate:"required"`
+	Credentials  string    `json:"credentials"`
 	Organization string    `json:"organization"`
 	Department   string    `json:"department"`
 	TelPrimary   string    `json:"tel_primary"`
