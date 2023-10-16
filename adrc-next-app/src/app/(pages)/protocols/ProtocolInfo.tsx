@@ -109,7 +109,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultValue={protocolData.ucsd_IRB_submit_date}
+              defaultValue={protocolData.ucsd_IRB_initial_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -119,7 +119,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultValue={protocolData.ucsd_IRB_approval_date}
+              defaultValue={protocolData.ucsd_IRB_current_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}

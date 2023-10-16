@@ -31,59 +31,59 @@ Data will be transferred frm the `transfer_protocol` copied from AccessDB to the
 
 ### form field selection
 
-| name                            | rename                     | type    | default value | events | notes / constraints |
-| ------------------------------- | -------------------------- | ------- | ------------- | ------ | ------------------- |
-| protocol_rec_id                 | id                         | INT     | AUTOINC       |        | diff from Combo677  |
-| protocol_status                 | status_id                  | INT     |               |        | fkey into combo_tbl |
-| protocol_start_date             | start_date                 | DATE    |               |        | required?           |
-| protocol_end_date               | end_date                   | DATE    |               |        | requred?            |
-| protocol_title                  | title                      | VARCHAR |               |        |                     |
-| protocol_abbreviation           | abbreviation               | VARCHAR |               |        |                     |
-| protocol_description            | description                | TEXT    |               |        |                     |
-| primary_investigator_rec_id     | primary_investigator_id    | INT     |               |        | fkey into tbl_staff |
-| secondary_investigator_rec_id   | secondary_investigator_id  | INT     |               |        | fkey into tbl_staff |
-| funding_source                  | funding_src_id             |         |               |        | fkey into combo_tbl |
-| funding_period_begin            | funding_start_date         | DATE    |               |        |                     |
-| funding_period_end              | funding_end_date           | DATE    |               |        |                     |
-| grant_number                    | grant_key                  | VARCHAR |               |        | renamed for clarity |
-| protocol_ucsd_IRB_Number        | ucsd_IRB_key               | VARCHAR |               |        | name + dirty data   |
-| protocol_ucsd_IRB_submit_date   | ucsd_IRB_submit_date       | DATE    |               |        |                     |
-| protocol_ucsd_IRB_approval_date | ucsd_IRB_approval_date     | DATE    |               |        |                     |
-| protocol_ucsd_IRB_expire_date   | ucsd_IRB_expire_date       | DATE    |               |        |                     |
-| enrollment_period_start_date    | enrollment_start_date      | DATE    |               |        |                     |
-| enrollment_period_end_date      | enrollment_end_date        | DATE    |               |        |                     |
-| protocol_number_of_subjects     | assigned_subjects_count    | INT     |               |        |                     |
-| adrc_enroll_necessary_yes       | adrc_enroll_is_necessary   | BOOL    |               |        | fkey into combo_tbl |
-| dx_normal                       | subject_dx_normal          | BOOL    |               |        |                     |
-| dx_mci                          | subject_dx_mci             | BOOL    |               |        |                     |
-| dx_ad                           | subject_dx_ad              | BOOL    |               |        |                     |
-| dx_dlb                          | subject_dx_dlb             | BOOL    |               |        |                     |
-| dx_pdd                          | subject_dx_pdd             | BOOL    |               |        |                     |
-| dx_ftd                          | subject_dx_ftd             | BOOL    |               |        |                     |
-| dx_pdmci                        | subject_dx_pdmci           | BOOL    |               |        |                     |
-| dx_psp                          | subject_dx_psp             | BOOL    |               |        |                     |
-| dx_cbd                          | subject_dx_cbd             | BOOL    |               |        |                     |
-| age_min                         | subject_age_min            | INT     |               |        |                     |
-| age_max                         | subject_age_max            | INT     |               |        |                     |
-| moca_min                        | subject_moca_min           | INT     |               |        |                     |
-| moca_max                        | subject_moca_max           | INT     |               |        |                     |
-| mmse_min                        | subject_mmse_min           | INT     |               |        |                     |
-| mmse_max                        | subject_mmse_max           | INT     |               |        |                     |
-| english_only                    | subject_lang_english       | BOOL    |               |        |                     |
-| spanish_only                    | subject_lang_spanish       | BOOL    |               |        |                     |
-| english_and_spanish             | subject_lang_bilingual     | BOOL    |               |        |                     |
-| scannerType                     | scanner_type_id            | INT     |               |        | fkey into combo_tbl |
-| scannerLocation                 | scanner_location           | VARCHAR |               |        |                     |
-| require_blood                   | require_blood_work         | BOOL    |               |        |                     |
-| protocol_requires_mri           | require_mri                | BOOL    |               |        |                     |
-| require_neuropsych              | require_neuropsych_testing | BOOL    |               |        |                     |
-| protocol_requires_lp            | require_lumbar_puncture    | BOOL    |               |        |                     |
-| require_pet                     | require_pet_tau            | BOOL    |               |        | PET imaging         |
-|                                 | require_pet_amyloid        | BOOL    |               |        |                     |
-|                                 | require_skin_biopsy        | BOOL    |               |        |                     |
-|                                 | require_brain_autopsy      | BOOL    |               |        |                     |
-| require_other                   |                            | BOOL    |               |        |                     |
-| require_other_note              |                            | VARCHAR |               |        |                     |
+| name                            | rename                         | type    | default value | events | notes / constraints |
+| ------------------------------- | ------------------------------ | ------- | ------------- | ------ | ------------------- |
+| protocol_rec_id                 | id                             | INT     | AUTOINC       |        | diff from Combo677  |
+| protocol_status                 | status_id                      | INT     |               |        | fkey into combo_tbl |
+| protocol_start_date             | start_date                     | DATE    |               |        | required?           |
+| protocol_end_date               | end_date                       | DATE    |               |        | requred?            |
+| protocol_title                  | title                          | VARCHAR |               |        |                     |
+| protocol_abbreviation           | abbreviation                   | VARCHAR |               |        |                     |
+| protocol_description            | description                    | TEXT    |               |        |                     |
+| primary_investigator_rec_id     | primary_investigator_id        | INT     |               |        | fkey into tbl_staff |
+| secondary_investigator_rec_id   | secondary_investigator_id      | INT     |               |        | fkey into tbl_staff |
+| funding_source                  | funding_src_id                 |         |               |        | fkey into combo_tbl |
+| funding_period_begin            | funding_start_date             | DATE    |               |        |                     |
+| funding_period_end              | funding_end_date               | DATE    |               |        |                     |
+| grant_number                    | grant_key                      | VARCHAR |               |        | renamed for clarity |
+| protocol_ucsd_IRB_Number        | ucsd_IRB_key                   | VARCHAR |               |        | name + dirty data   |
+| protocol_ucsd_IRB_submit_date   | ucsd_IRB_initial_approval_date | DATE    |               |        | renamed for clarity |
+| protocol_ucsd_IRB_approval_date | ucsd_IRB_current_approval_date | DATE    |               |        | renamed for clarity |
+| protocol_ucsd_IRB_expire_date   | ucsd_IRB_expire_date           | DATE    |               |        |                     |
+| enrollment_period_start_date    | enrollment_start_date          | DATE    |               |        |                     |
+| enrollment_period_end_date      | enrollment_end_date            | DATE    |               |        |                     |
+| protocol_number_of_subjects     | assigned_subjects_count        | INT     |               |        |                     |
+| adrc_enroll_necessary_yes       | adrc_enroll_is_necessary       | BOOL    |               |        | fkey into combo_tbl |
+| dx_normal                       | subject_dx_normal              | BOOL    |               |        |                     |
+| dx_mci                          | subject_dx_mci                 | BOOL    |               |        |                     |
+| dx_ad                           | subject_dx_ad                  | BOOL    |               |        |                     |
+| dx_dlb                          | subject_dx_dlb                 | BOOL    |               |        |                     |
+| dx_pdd                          | subject_dx_pdd                 | BOOL    |               |        |                     |
+| dx_ftd                          | subject_dx_ftd                 | BOOL    |               |        |                     |
+| dx_pdmci                        | subject_dx_pdmci               | BOOL    |               |        |                     |
+| dx_psp                          | subject_dx_psp                 | BOOL    |               |        |                     |
+| dx_cbd                          | subject_dx_cbd                 | BOOL    |               |        |                     |
+| age_min                         | subject_age_min                | INT     |               |        |                     |
+| age_max                         | subject_age_max                | INT     |               |        |                     |
+| moca_min                        | subject_moca_min               | INT     |               |        |                     |
+| moca_max                        | subject_moca_max               | INT     |               |        |                     |
+| mmse_min                        | subject_mmse_min               | INT     |               |        |                     |
+| mmse_max                        | subject_mmse_max               | INT     |               |        |                     |
+| english_only                    | subject_lang_english           | BOOL    |               |        |                     |
+| spanish_only                    | subject_lang_spanish           | BOOL    |               |        |                     |
+| english_and_spanish             | subject_lang_bilingual         | BOOL    |               |        |                     |
+| scannerType                     | scanner_type_id                | INT     |               |        | fkey into combo_tbl |
+| scannerLocation                 | scanner_location               | VARCHAR |               |        |                     |
+| require_blood                   | require_blood_work             | BOOL    |               |        |                     |
+| protocol_requires_mri           | require_mri                    | BOOL    |               |        |                     |
+| require_neuropsych              | require_neuropsych_testing     | BOOL    |               |        |                     |
+| protocol_requires_lp            | require_lumbar_puncture        | BOOL    |               |        |                     |
+| require_pet                     | require_pet_tau                | BOOL    |               |        | PET imaging         |
+|                                 | require_pet_amyloid            | BOOL    |               |        |                     |
+|                                 | require_skin_biopsy            | BOOL    |               |        |                     |
+|                                 | require_brain_autopsy          | BOOL    |               |        |                     |
+| require_other                   |                                | BOOL    |               |        |                     |
+| require_other_note              |                                | VARCHAR |               |        |                     |
 
 #### Field notes
 
