@@ -162,6 +162,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     first_name      VARCHAR(255)    NOT NULL,
     middle_name     VARCHAR(255)    DEFAULT "",
     last_name       VARCHAR(255)    NOT NULL,
+    credentials     VARCHAR(255)    DEFAULT "",
     organization    VARCHAR(255),
     department      VARCHAR(255),
     tel_primary     VARCHAR(10),
