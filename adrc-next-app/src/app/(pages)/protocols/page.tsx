@@ -1,4 +1,4 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, ENUM_STAFF, ENUM_FUNDING_SRC } from "@/app/constants";
 import Protocols from "./Protocols";
 
 export type ProtocolData = {
@@ -127,7 +127,7 @@ export default async function Wrapper() {
   const protocolList = await getProtocolData()
   const staffList = await getPIData()
 
-  
+
 
   return <Protocols
     protocollist={protocolList ?? [{
@@ -183,6 +183,20 @@ export default async function Wrapper() {
       require_other: false,
       require_other_note: "",
 
-    }]}
+    }]} 
+    staffList = { staffList ?? [
+        {
+          id: 0,
+          create_data: Date,
+          create_by: "",
+          first_name: "",
+          middle_name: "",
+          last_name: "",
+          organization: "",
+          department: "",
+          tel_primary: ""
+        }
+      ] 
+    }
   />
 }

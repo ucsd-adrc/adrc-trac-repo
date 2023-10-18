@@ -1,7 +1,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { ProtocolData } from "./page";
+import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, ENUM_STAFF } from "@/app/constants";
+import Wrapper, { ProtocolData } from "./page";
 
 export function ProtocolInfo({
   protocolData,
@@ -35,12 +35,18 @@ export function ProtocolInfo({
             labelPrompt="Primary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
+            datalist={Object.values(ENUM_STAFF)}
+            defaultValue={0}
+            onChange={changeHandler}
           />
           <Dropdown
             labelName="secondaryPI"
             labelPrompt="Secondary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
+            datalist={Object.values(ENUM_STAFF)}
+            defaultValue={""}
+            onChange={changeHandler}
           />
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
