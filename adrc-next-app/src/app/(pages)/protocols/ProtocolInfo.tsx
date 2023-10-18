@@ -45,7 +45,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={Object.values(ENUM_STAFF)}
-            defaultValue={""}
+            defaultValue={0}
             onChange={changeHandler}
           />
         </div>
