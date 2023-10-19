@@ -53,17 +53,16 @@ func TestStaffClient_ReadByID(t *testing.T) {
 	}
 }
 
-
 func TestStaffClient_ReadAll(t *testing.T) {
 	t.Parallel()
 	staffClient := db.NewStaffClient(testMgr.dbClient)
 
-	staff, err := staff.ReadAll()
+	staff, err := staffClient.ReadAll()
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(protocols, "\n", "  ")
+	jsonResult, err := json.MarshalIndent(staff, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
