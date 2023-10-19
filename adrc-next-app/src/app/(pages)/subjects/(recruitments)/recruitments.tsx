@@ -139,13 +139,13 @@ export function Recruitments({
           />
         </div>
         <hr />
-        <div id="initInfo" className="flex-wrap space-y-3 xl:space-y-0 xl:flex gap-5">
+        <div id="initInfo" className="space-y-3 xl:space-y-0 xl:flex gap-5">
           <div className="flex-1 space-y-3">
             <Dropdown
               labelName="recruitment_referral_source_id"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
-              className="grid gap-3 lg:flex lg:justify-between"
+              className="grid gap-3 lg:flex lg:justify-between lg:max-w-4xl"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
               defaultValue={subjectData.recruitment_referral_source_id}
               onChange={changeHandler}
@@ -153,7 +153,7 @@ export function Recruitments({
             <Dropdown
               labelName="recruitment_referral_is_nonprof"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
-              className="grid gap-3 lg:flex lg:justify-between"
+              className="grid gap-3 lg:flex lg:justify-between lg:max-w-4xl"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
               defaultValue={subjectData.recruitment_referral_is_nonprof ? 1 : 2}
@@ -162,7 +162,7 @@ export function Recruitments({
             <Dropdown
               labelName="recruitment_facilitating_program_id"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
-              className="grid gap-3 lg:flex lg:justify-between"
+              className="grid gap-3 lg:flex lg:justify-between lg:max-w-4xl"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
               defaultValue={subjectData.recruitment_facilitating_program_id}
