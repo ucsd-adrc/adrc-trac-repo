@@ -129,6 +129,10 @@ export const ENUM_PLACEHOLDER = {
   0: ""
 } as const
 
+export const ENUM_STAFF:{[key: number]: string }  = {
+  0: ""
+} as const 
+
 export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   adrc_enroll_is_necessary,
 }: {
