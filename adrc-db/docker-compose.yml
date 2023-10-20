@@ -14,9 +14,23 @@ services:
       - ./sql/init:/docker-entrypoint-initdb.d
     networks:
       - adrc-net
+
+    # https://stackoverflow.com/a/51496711 for healthcheck
+    # waits until initialization is done, rather than server just accepting reqs
+    # test db initializes last, by then all other tables have been initialized
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
-      interval: 10s
+      test:
+        [
+          "CMD-SHELL",
+          "mysql",
+          "--database=${MYSQL_TEST_DB}",
+          "--user=${MYSQL_USER}",
+          "--password=${MYSQL_PASSWORD}",
+          "--skip-column-names",
+          "--batch",
+          "--execute=\"SELECT COUNT(table_name) > 0 FROM information_schema.tables;\""
+        ]
+      interval: 5s
       timeout: 1s
       retries: 10
   api:
@@ -28,6 +42,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    restart: on-failure
     environment:
       MYSQL_HOST: "adrc-sql"
       MYSQL_USER: ${MYSQL_USER}
