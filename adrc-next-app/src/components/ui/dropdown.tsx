@@ -38,7 +38,7 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
-        className={"flex-1 h-6 min-w-0 " + (inputStyles ? inputStyles : "")}
+        className={"flex-1 h-6 min-w-0 truncate " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
         value={selectedValue}
         onChange={handleChange}
