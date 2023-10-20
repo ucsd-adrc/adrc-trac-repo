@@ -146,7 +146,6 @@ export function Recruitments({
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
-              inputStyles="truncate"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
               defaultValue={subjectData.recruitment_referral_source_id}
               onChange={changeHandler}
