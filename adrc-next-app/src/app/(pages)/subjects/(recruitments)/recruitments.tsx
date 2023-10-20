@@ -139,8 +139,8 @@ export function Recruitments({
           />
         </div>
         <hr />
-        <div id="initInfo" className="space-y-3 xl:space-y-0 xl:flex gap-5">
-          <div className="flex-1 space-y-3 xl:w-3/4">
+        <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
+          <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
               labelName="recruitment_referral_source_id"
               labelPrompt="How did Caller hear about ADRC?"
@@ -170,19 +170,19 @@ export function Recruitments({
               onChange={changeHandler}
             />
           </div>
-          <div className="space-y-3 xl:w-1/4">
+          <div className="space-y-3 lg:w-1/3">
             <FormField
               inputType="date"
               labelName="recruitment_initial_contact_date"
               labelPrompt="Date Initial Contact"
-              labelStyles="w-[16rem] xl:w-[8rem]"
+              labelStyles="w-[16rem] lg:w-[8rem]"
               defaultValue={subjectData.recruitment_initial_contact_date}
               onChange={changeHandler}
             />
             <Dropdown
               labelName="initName"
               labelPrompt="Physician Name"
-              labelStyles="w-[16rem] xl:w-[8rem]"
+              labelStyles="w-[16rem] lg:w-[8rem]"
             />
             <p>(or Recruiter's Name, if not a Physician Referral)</p>
           </div>
