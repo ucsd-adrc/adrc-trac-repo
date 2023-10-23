@@ -251,6 +251,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_referring_physician_name                        VARCHAR(255),
     demographic_hispanic                                        VARCHAR(255),
     demographic_primary_language                                VARCHAR(255),
+    last_dx                                                     VARCHAR(255),
     -- constraints
     UNIQUE      (first_name, last_name),
     FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.combo_referral_src(id)
