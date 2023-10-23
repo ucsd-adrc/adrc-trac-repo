@@ -36,7 +36,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={Object.values(ENUM_STAFF)}
-            defaultValue={0}
+            defaultValue={protocolData.primary_investigator_id}
             onChange={changeHandler}
           />
           <Dropdown
@@ -45,7 +45,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={Object.values(ENUM_STAFF)}
-            defaultValue={0}
+            defaultValue={protocolData.secondary_investigator_id}
             onChange={changeHandler}
           />
         </div>
