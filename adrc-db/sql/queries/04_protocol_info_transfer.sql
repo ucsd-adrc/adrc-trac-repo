@@ -1,4 +1,4 @@
-INSERT INTO tbl_protocol
+INSERT INTO adrc.tbl_protocol
 (
     id,
     create_date,
@@ -110,7 +110,7 @@ SELECT
     protocol_requires_lp    AS require_lumbar_puncture,
     require_other,
     require_other_note
-FROM adrc.transfer_protocol AS A
+FROM transfers.tbl_protocol AS A
 LEFT JOIN adrc.combo_protocol_status    AS B ON A.protocol_status = B.id
 LEFT JOIN adrc.combo_funding_src        AS C ON A.funding_source = C.enum
 LEFT JOIN adrc.combo_scanner_type       AS D ON A.scannerType = D.enum

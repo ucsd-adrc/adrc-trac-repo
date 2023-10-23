@@ -1,4 +1,4 @@
-INSERT INTO tbl_subject
+INSERT INTO adrc.tbl_subject
 (
     id,
     first_name,
@@ -49,9 +49,9 @@ INSERT INTO tbl_subject
         A.record_signedauthrcvd                                 AS recruitment_signed_auth_received,
         A.date_permission_provide_enrollment_status_received    AS recruitment_perm_provide_enrollment_status_receive_date,
         A.date_enrollment_status_sent                           AS recruitment_enrollment_status_send_date
-    FROM adrc.transfer_subject AS A
-    LEFT JOIN combo_referral_src AS B ON A.recruitment_referral_source = B.enum
-    LEFT JOIN combo_facilitating_program AS C ON A.facilitatingProgram = C.enum
+    FROM transfers.transfer_subject AS A
+    LEFT JOIN adrc.combo_referral_src AS B ON A.recruitment_referral_source = B.enum
+    LEFT JOIN adrc.combo_facilitating_program AS C ON A.facilitatingProgram = C.enum
     ORDER BY subject_rec_id
 -- ) AS tmp
 ;

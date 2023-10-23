@@ -1,3 +1,9 @@
+param(
+    [switch]$asAdmin = $false,
+    [switch]$shell = $false,
+    [ValidateSet("adrc", "test", "transfers")]$database
+)
+
 # Connect to an interactive MySQL Shell session on the MySQL container
 # 
 # Docker command:
@@ -10,9 +16,23 @@
 # Command:
 #   mysql                   mysql shell for interacting w/ mysql server
 # 
-# Command args:
+# Command args (w/ defaults):
 #   -hadrc-sql              (h)ostname: adrc-sql
-#   -uadrc-user             (u)ser:     adrc-user
-#   -padrc-pw               (p)assword: adrc-pw
-#   adrc                    (database): adrc
-docker exec -it adrc-sql mysql -hadrc-sql -uadrc-user -padrc-pw -Dadrc
+#   -uadrc-user             (u)ser:     adrc-user   | root
+#   -padrc-pw               (p)assword: adrc-pw     | admin-secret
+#   -Dadrc                  (database): adrc | test | transfers | ""
+
+$user = if ($asAdmin) { "root" } else { "adrc-user" }
+$pass = if ($asAdmin) { "admin-secret" } else { "adrc-pw" }
+
+$exec_cmd = "mysql -hadrc-sql -u$user -p$pass"
+
+if ($database) {
+    $exec_cmd += " -D$database"
+}
+
+if ($shell) {
+    $exec_cmd = "/bin/bash"
+}
+
+docker exec -it adrc-sql /bin/bash -c $exec_cmd
