@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject_referred (
     create_by                       VARCHAR(255)    DEFAULT "",
     subject_id                      INT,
     protocol_id                     INT,
+    protocol_key                    VARCHAR(255),
     subject_referred_status_id      INT,
     subject_referred_status_date    DATE,
     subject_referred_status_reason  VARCHAR(255),
