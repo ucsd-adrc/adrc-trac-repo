@@ -21,11 +21,12 @@ INSERT INTO adrc.tbl_subject
     recruitment_packet_mailed_date_2,
     recruitment_signed_auth_received,
     recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date
+    recruitment_enrollment_status_send_date,
+    recruitment_referring_physician_name
 )
 -- SELECT * FROM (
     SELECT
-        subject_rec_id,
+        A.subject_rec_id,
         A.subject_fname                             AS first_name,
         COALESCE(A.subject_mname, "")               AS middle_name,
         A.subject_lname                             AS last_name,
@@ -48,10 +49,12 @@ INSERT INTO adrc.tbl_subject
         A.record_packetmailed_2                                 AS recruitment_packet_mailed_date_2,
         A.record_signedauthrcvd                                 AS recruitment_signed_auth_received,
         A.date_permission_provide_enrollment_status_received    AS recruitment_perm_provide_enrollment_status_receive_date,
-        A.date_enrollment_status_sent                           AS recruitment_enrollment_status_send_date
+        A.date_enrollment_status_sent                           AS recruitment_enrollment_status_send_date,
+        D.RefPhysician                                          AS recruitment_referring_physician_name
     FROM transfers.transfer_subject AS A
     LEFT JOIN adrc.combo_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN adrc.combo_facilitating_program AS C ON A.facilitatingProgram = C.enum
+    LEFT JOIN transfers.tbl_recruitment AS D ON A.subject_rec_id = D.subject_rec_id
     ORDER BY subject_rec_id
 -- ) AS tmp
 ;
