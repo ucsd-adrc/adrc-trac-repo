@@ -15,21 +15,8 @@ services:
     networks:
       - adrc-net
 
-    # https://stackoverflow.com/a/51496711 for healthcheck
-    # waits until initialization is done, rather than server just accepting reqs
-    # test db initializes last, by then all other tables have been initialized
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "mysql",
-          "--database=${MYSQL_TEST_DB}",
-          "--user=${MYSQL_USER}",
-          "--password=${MYSQL_PASSWORD}",
-          "--skip-column-names",
-          "--batch",
-          "--execute=\"SELECT COUNT(table_name) > 0 FROM information_schema.tables;\""
-        ]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       interval: 5s
       timeout: 1s
       retries: 10
