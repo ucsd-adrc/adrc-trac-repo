@@ -22,7 +22,9 @@ INSERT INTO adrc.tbl_subject
     recruitment_signed_auth_received,
     recruitment_perm_provide_enrollment_status_receive_date,
     recruitment_enrollment_status_send_date,
-    recruitment_referring_physician_name
+    recruitment_referring_physician_name,
+    demographic_hispanic,
+    demographic_primary_language
 )
 -- SELECT * FROM (
     SELECT
@@ -50,7 +52,9 @@ INSERT INTO adrc.tbl_subject
         A.record_signedauthrcvd                                 AS recruitment_signed_auth_received,
         A.date_permission_provide_enrollment_status_received    AS recruitment_perm_provide_enrollment_status_receive_date,
         A.date_enrollment_status_sent                           AS recruitment_enrollment_status_send_date,
-        D.RefPhysician                                          AS recruitment_referring_physician_name
+        D.RefPhysician                                          AS recruitment_referring_physician_name,
+        A.subject_demographic_hispanic                          AS demographic_hispanic,
+        A.subject_demographic_language_1                        AS demographic_primary_language
     FROM transfers.transfer_subject AS A
     LEFT JOIN adrc.combo_referral_src AS B ON A.recruitment_referral_source = B.enum
     LEFT JOIN adrc.combo_facilitating_program AS C ON A.facilitatingProgram = C.enum
