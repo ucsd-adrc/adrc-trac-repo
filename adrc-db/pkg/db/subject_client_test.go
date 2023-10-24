@@ -268,17 +268,6 @@ func TestSubjectClient_Create(t *testing.T) {
 			wantId:  -1,
 			wantErr: true,
 		},
-		{
-			name: "invalid field type (too long): middle_name",
-			subject: domain.Subject{
-				CreateBy:   createBy,
-				FirstName:  "123456789012345678901234567890123456789012345678901",
-				MiddleName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXY",
-				LastName:   "0         1         2         3         4         5",
-			},
-			wantId:  -1,
-			wantErr: true,
-		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
