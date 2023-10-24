@@ -6,7 +6,7 @@ import (
 	"github.com/go-chi/render"
 )
 
-type ReferredSubject struct {
+type SubjectReferred struct {
 	ID            int       `json:"id" validate:"isdefault"`
 	CreateDate    time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy      string    `json:"create_by" validate:"required"`
@@ -19,14 +19,14 @@ type ReferredSubject struct {
 	StatusComment string    `json:"subject_referred_status_comment"`
 }
 
-type ReferredSubjectAccessor interface {
-	ReadByID(id int) (ReferredSubject, error)
-	ReadAll() ([]ReferredSubject, error)
-	ReadRange(int, int) ([]ReferredSubject, int, error)
+type SubjectReferredAccessor interface {
+	ReadByID(id int) (SubjectReferred, error)
+	ReadAll() ([]SubjectReferred, error)
+	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
 
-func GetReferredSubjectsRenderer(records []ReferredSubject) render.Renderer {
-	return &getRenderer[ReferredSubject]{
+func GetReferredSubjectsRenderer(records []SubjectReferred) render.Renderer {
+	return &getRenderer[SubjectReferred]{
 		Data:           records,
 		HTTPStatusCode: 200,
 	}
