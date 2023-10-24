@@ -10,8 +10,8 @@ type SubjectReferred struct {
 	ID            int       `json:"id" validate:"isdefault"`
 	CreateDate    time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy      string    `json:"create_by" validate:"required"`
-	SubjectID     int64     `json:"subject_id" validate:"requied"`
-	ProtocolID    int       `json:"protocol_id" validate:"requied"`
+	SubjectID     int64     `json:"subject_id" validate:"required"`
+	ProtocolID    int       `json:"protocol_id"`
 	ProtocolKey   string    `json:"protocol_key"`
 	StatusID      int       `json:"subject_referred_status_id"`
 	StatusDate    NullDate  `json:"subject_referred_status_date"`
