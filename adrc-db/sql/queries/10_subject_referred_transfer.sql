@@ -1,6 +1,5 @@
 INSERT INTO adrc.tbl_subject_referred 
 (
-    id,
     create_date,
     create_by,
     subject_id,
@@ -12,7 +11,6 @@ INSERT INTO adrc.tbl_subject_referred
     subject_referred_status_comment
 )
 SELECT 
-    A.subject_referred_rec_id               AS id,
     COALESCE(A.create_date, CURRENT_DATE)   AS create_date,
     COALESCE(A.create_by, "")               AS create_by,
     A.subject_rec_id                        AS subject_id,
