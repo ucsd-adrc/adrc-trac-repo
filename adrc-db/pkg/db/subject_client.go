@@ -29,7 +29,10 @@ SELECT
 	recruitment_packet_mailed_date_1,
 	recruitment_packet_mailed_date_2,
 	recruitment_perm_provide_enrollment_status_receive_date,
-	recruitment_enrollment_status_send_date
+	recruitment_enrollment_status_send_date,
+	demographic_hispanic,
+	demographic_primary_language,
+	last_dx
 `
 
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, orderClause)
