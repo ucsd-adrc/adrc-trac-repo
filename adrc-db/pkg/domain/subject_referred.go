@@ -25,9 +25,18 @@ type SubjectReferredAccessor interface {
 	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
 
-func GetReferredSubjectsRenderer(records []SubjectReferred) render.Renderer {
+func GetSubjectReferredRenderer(subjects []SubjectReferred) render.Renderer {
 	return &getRenderer[SubjectReferred]{
-		Data:           records,
+		Data:           subjects,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetSubjectReferredRangeRenderer(subjects []SubjectReferred, total int, offset int) render.Renderer {
+	return &getRangeRenderer[SubjectReferred]{
+		Data:           subjects,
+		Offset:         int64(offset),
+		Total:          int64(total),
 		HTTPStatusCode: 200,
 	}
 }
