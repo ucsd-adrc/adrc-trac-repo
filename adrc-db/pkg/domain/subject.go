@@ -29,6 +29,9 @@ type Subject struct {
 	SignedAuthRcvdDate     NullDate  `json:"recruitment_signed_auth_received" validate:"omitempty"`
 	PermissionStatusDate   NullDate  `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
 	EnrollmentStatusDate   NullDate  `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
+	HispanicStatus         string    `json:"demographic_hispanic"`
+	PrimaryLanguage        string    `json:"demographic_primary_language"`
+	LastDiagnosis          string    `json:"last_dx"`
 }
 
 type SubjectAccessor interface {
