@@ -1,17 +1,31 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, ENUM_STAFF } from "@/app/constants";
-import Wrapper, { ProtocolData } from "./page";
+import Wrapper, { ProtocolData, StaffData } from "./page";
+import { useMemo } from "react";
 
 export function ProtocolInfo({
   protocolData,
+  staffs,
   changeHandler
 }: {
   protocolData: ProtocolData,
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
+  staffs: StaffData[]
 }) {
 
-
+  const staffSearchList = useMemo(() => (
+    <datalist id="staffSearchList" className="w-full absolute">
+      {
+        staffs.map(staff => (
+          <option key={staff.id} value={`${staff.last_name}, ${staff.first_name}`} />
+        ))
+      }
+    </datalist>),
+    [staffs]
+  )
+  
+  console.log(staffSearchList);
   return (
     <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
@@ -35,7 +49,7 @@ export function ProtocolInfo({
             labelPrompt="Primary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
-            datalist={Object.values(ENUM_STAFF)}
+            memDatalist={staffSearchList.props.children}
             defaultValue={protocolData.primary_investigator_id}
             onChange={changeHandler}
           />
@@ -44,7 +58,7 @@ export function ProtocolInfo({
             labelPrompt="Secondary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
-            datalist={Object.values(ENUM_STAFF)}
+            memDatalist={staffSearchList.props.children}
             defaultValue={protocolData.secondary_investigator_id}
             onChange={changeHandler}
           />

@@ -1,4 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
+import { data } from "autoprefixer";
 import React, { ChangeEvent, ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
@@ -8,6 +9,7 @@ export default function Dropdown({
   labelStyles,
   inputStyles,
   datalist = ENUM_PLACEHOLDER,
+  memDatalist,
   placeholder,
   defaultValue,
   onChange,
@@ -18,6 +20,7 @@ export default function Dropdown({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   datalist?: { [key: number]: string };
+  memDatalist?: React.ReactNode
   placeholder?: string;
   defaultValue?: string | number | readonly string[];
   onChange?: ChangeEventHandler;
@@ -43,7 +46,10 @@ export default function Dropdown({
         value={selectedValue}
         onChange={handleChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
+        {typeof datalist === "object" && typeof memDatalist === 'undefined' ? (Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)) 
+        : Object.entries(memDatalist as Object).map(([id, val], _) => {
+          return <option key={id} value={id}>{val.props.value}</option>
+        })}
       </select>
     </div>
   );

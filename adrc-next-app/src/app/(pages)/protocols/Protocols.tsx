@@ -37,7 +37,6 @@ function Header({
     </datalist>),
     [protocolList]
   )
-
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
@@ -171,12 +170,6 @@ export default function Protocols({
   const [currIndex, setIndex] = useState(0)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
-  staffList.forEach((staff) => {
-    if(staff.last_name && staff.first_name) {
-      ENUM_STAFF[staff.id + 1] = `${staff.last_name}, ${staff.first_name}`;
-    }
-  })
-
   // handle setting data
   const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
     // require "Enter" if Keyboard event
@@ -245,7 +238,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
+    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} staffs={staffList} changeHandler={handleChange} />,
     "Protocol Subjects": () => < ProtocolSubjects />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
