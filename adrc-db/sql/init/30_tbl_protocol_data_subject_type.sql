@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS tbl_protocol_data_subject_type (
+    id                  INT                 PRIMARY KEY AUTO_INCREMENT,
+    dx_normal           BIT(1),
+    dx_mci              BIT(1),
+    dx_ad               BIT(1),
+    dx_dlb              BIT(1),
+    dx_pdd              BIT(1),
+    dx_ftd              BIT(1),
+    dx_pdmci            BIT(1),
+    dx_psp              BIT(1),
+    dx_cbd              BIT(1),
+    age_min             INT,
+    age_max             INT,
+    moca_min            INT,
+    moca_max            INT,
+    mmse_min            INT,
+    mmse_max            INT,
+    protocol_id         INT,
+    FOREIGN KEY(protocol_id) REFERENCES adrc.tbl_protocol(id)
+);
