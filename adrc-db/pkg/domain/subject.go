@@ -32,6 +32,7 @@ type Subject struct {
 	HispanicStatus         string    `json:"demographic_hispanic"`
 	PrimaryLanguage        string    `json:"demographic_primary_language"`
 	LastDiagnosis          string    `json:"last_dx"`
+	ContactDiagnosis       string    `json:"contact_dx"`
 }
 
 type SubjectAccessor interface {
