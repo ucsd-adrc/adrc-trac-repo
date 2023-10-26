@@ -12,6 +12,17 @@ import (
 	"github.com/go-chi/render"
 )
 
+type ClientAccessor[T any] interface {
+	ReadByID(id int64) (T, error)
+}
+
+func GetRenderer[T any](data []T) render.Renderer {
+	return &getRenderer[T]{
+		Data:           data,
+		HTTPStatusCode: 200,
+	}
+}
+
 type Bool struct {
 	bool
 }

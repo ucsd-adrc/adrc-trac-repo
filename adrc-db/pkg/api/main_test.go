@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"bytes"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -43,6 +44,23 @@ func TestMain(m *testing.M) {
 	exit := m.Run()
 	TearDown()
 	os.Exit(exit)
+}
+
+func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t *testing.T) string {
+	data, err := client.ReadByID(id)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return string(`{"data":[]}`)
+		}
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.GetRenderer([]T{data}))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
 }
 
 func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
