@@ -99,7 +99,7 @@ type NullDate struct {
 	sql.NullTime
 }
 
-func (nt *NullDate) MarshalJSON() ([]byte, error) {
+func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
 		return json.Marshal(nt.Time.Format(time.DateOnly))
 	}
