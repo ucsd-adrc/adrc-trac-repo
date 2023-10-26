@@ -12,7 +12,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const SubjectReferredRoute = "/SubjectReferred"
+const SubjectReferredRoute = "/subject_referred"
 const SubjectReferredIdUrlParam = "id"
 
 type SubjectReferredHandler struct {
