@@ -1,4 +1,3 @@
--- 01_tbl_subject tables
 CREATE DATABASE IF NOT EXISTS test;
 GRANT ALL ON `test`.* TO 'adrc-user'@'%';
 
@@ -17,23 +16,15 @@ INSERT INTO     test.combo_facilitating_program   SELECT * FROM adrc.combo_facil
 DROP TABLE      IF EXISTS test.tbl_subject;
 CREATE TABLE    test.tbl_subject                LIKE adrc.tbl_subject;
 INSERT INTO     test.tbl_subject 
-    (id, create_date, create_by, regtry_id, first_name, middle_name, last_name, 
-    recruitment_exclude_all_protocols, recruitment_exclude_all_date, recruitment_exclude_all_reason,
-    recruitment_referral_source_id, recruitment_referral_is_nonprof, recruitment_facilitating_program_id,
-    recruitment_initial_contact_date, recruitment_referral_comments, recruitment_comments,
-    recruitment_packet_mailed_date_1, recruitment_packet_mailed_date_2,
-    recruitment_signed_auth_received, recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date)
+    (id, create_date, create_by, regtry_id, first_name, middle_name, last_name)
 SELECT 
-    id, create_date, create_by, regtry_id, first_name, middle_name, last_name,
-    recruitment_exclude_all_protocols, recruitment_exclude_all_date, recruitment_exclude_all_reason,
-    recruitment_referral_source_id, recruitment_referral_is_nonprof, recruitment_facilitating_program_id,
-    recruitment_initial_contact_date, recruitment_referral_comments, recruitment_comments,
-    recruitment_packet_mailed_date_1, recruitment_packet_mailed_date_2,
-    recruitment_signed_auth_received, recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date
+    id, create_date, create_by, regtry_id, first_name, middle_name, last_name 
 FROM adrc.tbl_subject;
 
+
+DROP TABLE      IF EXISTS test.tbl_recruitment_referral;
+CREATE TABLE    test.tbl_recruitment_referral                  LIKE adrc.tbl_recruitment_referral;
+INSERT INTO     test.tbl_recruitment_referral                  SELECT * FROM adrc.tbl_recruitment_referral;
 
 DROP TABLE      IF EXISTS test.tbl_staff;
 CREATE TABLE    test.tbl_staff                  LIKE adrc.tbl_staff;
@@ -42,7 +33,6 @@ INSERT INTO     test.tbl_staff                  SELECT * FROM adrc.tbl_staff;
 DROP TABLE      IF EXISTS test.tbl_recruitment_med_record;
 CREATE TABLE    test.tbl_recruitment_med_record LIKE adrc.tbl_recruitment_med_record;
 INSERT INTO     test.tbl_recruitment_med_record SELECT * FROM adrc.tbl_recruitment_med_record;
-
 -- Trigger to conditionally auto_increment the regtry_id if attempted to be set
 -- DELIMITER $$
 -- DROP TRIGGER IF EXISTS test.adrc_id_trigger;
@@ -50,16 +40,15 @@ INSERT INTO     test.tbl_recruitment_med_record SELECT * FROM adrc.tbl_recruitme
 --     BEFORE INSERT ON test.tbl_subject
 --     FOR EACH ROW BEGIN
 --     SET NEW.regtry_id = (
---         SELECT IF(
---             NEW.regtry_id = 1,
---             IFNULL(MAX(regtry_id), 0) + 1,
---             0
---         )
---         FROM test.tbl_subject
---     );
---     END; $$
--- DELIMITER ;
-
+    --         SELECT IF(
+        --             NEW.regtry_id = 1,
+        --             IFNULL(MAX(regtry_id), 0) + 1,
+        --             0
+        --         )
+        --         FROM test.tbl_subject
+        --     );
+    --     END; $$
+    -- DELIMITER ;
 -- 02_tbl_protocol tables
 DROP TABLE      IF EXISTS test.combo_protocol_status;
 CREATE TABLE    test.combo_protocol_status  LIKE adrc.combo_protocol_status;
@@ -77,12 +66,18 @@ DROP TABLE      IF EXISTS test.combo_funding_src;
 CREATE TABLE    test.combo_funding_src      LIKE adrc.combo_funding_src;
 INSERT INTO     test.combo_funding_src      SELECT * FROM adrc.combo_funding_src;
 
-
 DROP TABLE      IF EXISTS test.tbl_protocol;
 CREATE TABLE    test.tbl_protocol   LIKE adrc.tbl_protocol;
 INSERT INTO     test.tbl_protocol   SELECT * FROM adrc.tbl_protocol;
 
--- 10_tbl_subject_referred.sql
-DROP TABLE      IF EXISTS test.tbl_subject_referred;
-CREATE TABLE    test.tbl_subject_referred   LIKE adrc.tbl_subject_referred;
-INSERT INTO     test.tbl_subject_referred   SELECT * FROM adrc.tbl_subject_referred;
+
+DROP TABLE      IF EXISTS test.tbl_protocol_data_subject_type;
+CREATE TABLE    test.tbl_protocol_data_subject_type   LIKE adrc.tbl_protocol_data_subject_type;
+INSERT INTO     test.tbl_protocol_data_subject_type   SELECT * FROM adrc.tbl_protocol_data_subject_type;
+
+
+DROP TABLE      IF EXISTS test.tbl_protocol_data_study_procedure;
+CREATE TABLE    test.tbl_protocol_data_study_procedure   LIKE adrc.tbl_protocol_data_study_procedure;
+INSERT INTO     test.tbl_protocol_data_study_procedure   SELECT * FROM adrc.tbl_protocol_data_study_procedure;
+
+
