@@ -24,6 +24,6 @@ FROM transfers.tbl_subject_referred AS A
 LEFT JOIN adrc.combo_referred_status AS B ON A.status = B.enum
 WHERE A.subject_rec_id IN (
     SELECT  subject_rec_id
-    FROM    transfers.transfer_subject
+    FROM    transfers.qry_subject
 )
 ;
