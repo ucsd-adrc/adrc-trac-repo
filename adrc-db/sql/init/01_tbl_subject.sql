@@ -155,17 +155,47 @@ DELIMITER $$
 **/
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
-    id              INT             PRIMARY KEY AUTO_INCREMENT,
-    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
+    id                  INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date         DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                     ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(255)    DEFAULT "",
-    first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(255)    DEFAULT "",
-    last_name       VARCHAR(255)    NOT NULL,
-    organization    VARCHAR(255),
-    department      VARCHAR(255),
-    tel_primary     VARCHAR(10),
-    fax_primary     VARCHAR(10)
+    create_by           VARCHAR(255)    DEFAULT "",
+    is_active           DATE            DEFAULT     CURRENT_TIMESTAMP,
+    inactive_date       DATE,
+    has_physician       BIT(1)          DEFAULT 0,
+    from_ucsd           BIT(1)          DEFAULT 0,
+    from_adrc           BIT(1)          DEFAULT 0,
+    is_promatora        BIT(1)          DEFAULT 0,
+    staff_type_id       INT, 
+    location_id         INT,
+    first_name          VARCHAR(255)    NOT NULL,
+    middle_name         VARCHAR(255)    DEFAULT "",
+    last_name           VARCHAR(255)    NOT NULL,
+    credentials         VARCHAR(255),   DEFAULT "",
+    organization        VARCHAR(255),
+    department          VARCHAR(255),
+    medical_group       VARCHAR(255),
+    outreach_specialty  VARCHAR(255),
+    ucsd_mail_code      VARCHAR(255),
+    email_primary       VARCHAR(255),
+    email_alternate     VARCHAR(255),
+    tel_primary         VARCHAR(10), /* Not sure if this should be changed to 255 */
+    tel_primary_ext     VARCHAR(255), 
+    fax_primary         VARCHAR(10),
+    fax_primary_note    VARCHAR(255),
+    med_record_tel      VARCHAR(255),
+    med_record_fax      VARCHAR(255),
+    address1_street1    VARCHAR(255),
+    address1_street2    VARCHAR(255),
+    address1_city       VARCHAR(255),
+    address1_state      VARCHAR(255),
+    address1_zip        VARCHAR(255),
+    outreach_visit_date DATE,
+    visit_notes         VARCHAR(255)
+    
+    /* TODO: Eventually add the staff_url field */
+
+
+
 );
 
 -- "auxiliary" table definitions
