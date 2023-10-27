@@ -14,7 +14,7 @@ type SubjectReferred struct {
 	ProtocolID    int       `json:"protocol_id"`
 	ProtocolKey   string    `json:"protocol_key"`
 	StatusID      int       `json:"subject_referred_status_id"`
-	StatusDate    NullDate  `json:"subject_referred_status_date"`
+	StatusDate    NullDate  `json:"subject_referred_status_date" validate:"omitempty"`
 	StatusReason  string    `json:"subject_referred_status_reason"`
 	StatusComment string    `json:"subject_referred_status_comment"`
 }
