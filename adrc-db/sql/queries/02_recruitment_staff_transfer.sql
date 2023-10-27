@@ -3,12 +3,39 @@ SELECT
     staff_rec_id                AS staff,
     CURRENT_TIMESTAMP           AS create_date,
     "transferred_from_access"   AS create_by,
+    staff_active_ck             AS is_active, 
+    inactive_date               AS inactive_date,
+    staff_physician_ck          AS has_physician
+    staff_ucsd_ck               AS from_ucsd,
+    staff_prom_ck               AS is_promatora,
+    staff_type_rec_id           AS type_rec_id, 
+    staff_location_id           AS location_id, 
+    staff_full_name             AS full_name, 
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
     COALESCE(staff_lname, "")   AS last_name,
     staff_organization          AS organization,
     staff_department            AS department,
+    staff_medical_group         AS medical_group, 
+    staff_outreach_specialty    AS outreach_specialty, 
+    staff_ucsd_mail_code        AS ucsd_mail_code, 
+    staff_email_primary         AS email_primary, 
+    staff_email_alternate       AS email_alternate, 
     REGEXP_REPLACE(staff_tel_primary, '[^0-9]', '')     AS tel_primary,
-    REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '') AS fax_primary
+    staff_tel_primary_ext       AS tel_primary_ext, 
+    REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '') AS fax_primary,
+    staff_tel_fax_primary_note  AS fax_primary_note,
+    staff_med_record_tel        AS med_record_tel, 
+    staff_med_record_fax        AS med_record_fax, 
+    staff_address1_street1      AS address1_street1,
+    staff_address1_sstreet2     AS address1_street2,
+    staff_address1_city         AS address1_city, 
+    staff_address1_state        AS address1_state,
+    staff_address1_zip          AS address1_zip, 
+    outreach_visit_made         AS outreach_visit_date, 
+    staff_visit_notes           AS visit_notes
+
+
+
 FROM transfers.tbl_staff
 ORDER BY staff_rec_id

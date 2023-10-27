@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     is_promatora        BIT(1)          DEFAULT 0,
     type_rec_id         INT, 
     location_id         INT,
+    full_name           VARCHAR(255), 
     first_name          VARCHAR(255)    NOT NULL,
     middle_name         VARCHAR(255)    DEFAULT "",
     last_name           VARCHAR(255)    NOT NULL,
