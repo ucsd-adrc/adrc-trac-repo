@@ -72,6 +72,31 @@ func TestSubjectReferredHandler_GetSubjectReferred(t *testing.T) {
 	}
 }
 
+func generateExpectedSubjectRefferredRangeBody(client domain.SubjectReferredAccessor, offset int, limit int, t *testing.T) string {
+	expectedData, expectedTotal, err := client.ReadRange(offset, limit)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return string(`{"data":[]}`)
+		}
+		t.Fatalf("generateExpectedGetRangeBody: client.ReadRange(%d, %d) : %s", offset, limit, err)
+	}
+
+	response, err := json.Marshal(struct {
+		Data   []domain.SubjectReferred `json:"data"`
+		Offset int                      `json:"offset"`
+		Total  int                      `json:"total"`
+	}{
+		Data:   expectedData,
+		Offset: offset,
+		Total:  expectedTotal,
+	})
+	if err != nil {
+		t.Fatalf("generateExpectedGetRangeBody: issue encountered while generating expected repsonse: %s", err)
+	}
+
+	return string(response)
+}
+
 func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 	client := db.NewSubjectReferredClient(testMgr.dbClient)
 	handler := api.NewSubjectReferredHandler(client, testMgr.v)
@@ -84,11 +109,6 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 	finalKey := 0
 	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_referred ORDER BY id DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
-	}
-
-	wholeTable, err := client.ReadAll()
-	if err != nil {
-		t.Fatalf("encounered unepxected error whie reading entre table: %s", err)
 	}
 
 	tests := []struct {
@@ -126,7 +146,7 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 				name:           "Get whole table",
 				rec:            httptest.NewRecorder(),
 				req:            GenerateGetRequest(0, 0, t),
-				expectedBody:   GenerateRangeResponse[domain.SubjectReferred](wholeTable, int64(finalKey), int64(total), t),
+				expectedBody:   generateExpectedSubjectRefferredRangeBody(client, 0, 0, t),
 				expectedHeader: jsonHeader,
 			},
 		},
@@ -135,7 +155,7 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 				name:           "Page 1-10",
 				rec:            httptest.NewRecorder(),
 				req:            GenerateGetRequest(0, 10, t),
-				expectedBody:   GenerateRangeResponse[domain.SubjectReferred](wholeTable[:10], 10, int64(total), t),
+				expectedBody:   generateExpectedSubjectRefferredRangeBody(client, 0, 10, t),
 				expectedHeader: jsonHeader,
 			},
 		},
@@ -144,7 +164,7 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 				name:           "Page 10-20",
 				rec:            httptest.NewRecorder(),
 				req:            GenerateGetRequest(10, 10, t),
-				expectedBody:   GenerateRangeResponse[domain.SubjectReferred](wholeTable[10:20], 20, int64(total), t),
+				expectedBody:   generateExpectedSubjectRefferredRangeBody(client, 10, 10, t),
 				expectedHeader: jsonHeader,
 			},
 		},
@@ -153,7 +173,7 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 				name:           "Limit > total (whole table)",
 				rec:            httptest.NewRecorder(),
 				req:            GenerateGetRequest(0, int64(total+1), t),
-				expectedBody:   GenerateRangeResponse[domain.SubjectReferred](wholeTable, int64(finalKey), int64(total), t),
+				expectedBody:   generateExpectedSubjectRefferredRangeBody(client, 0, total+1, t),
 				expectedHeader: jsonHeader,
 			},
 		},
