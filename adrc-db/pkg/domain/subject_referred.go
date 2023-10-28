@@ -20,7 +20,7 @@ type SubjectReferred struct {
 }
 
 type SubjectReferredAccessor interface {
-	ReadByID(id int) (SubjectReferred, error)
+	ReadBySubjectID(id int) (SubjectReferred, error)
 	ReadAll() ([]SubjectReferred, error)
 	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
