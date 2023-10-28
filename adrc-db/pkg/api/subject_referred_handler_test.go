@@ -13,7 +13,7 @@ import (
 )
 
 func generateExpectedSubjectReferredBody(client domain.SubjectReferredAccessor, id int, t *testing.T) string {
-	subjectReferred, err := client.ReadByID(id)
+	subjectReferred, err := client.ReadBySubjectID(id)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return string(`{"data":[]}`)

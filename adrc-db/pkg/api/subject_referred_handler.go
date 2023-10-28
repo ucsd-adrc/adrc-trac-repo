@@ -85,7 +85,7 @@ func (s *SubjectReferredHandler) GetSubjectReferred(w http.ResponseWriter, r *ht
 		return
 	}
 
-	SubjectReferred, err := s.SubjectReferredClient.ReadByID(id)
+	SubjectReferred, err := s.SubjectReferredClient.ReadBySubjectID(id)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectReferredRenderer([]domain.SubjectReferred{}))
