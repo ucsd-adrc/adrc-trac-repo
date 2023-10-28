@@ -52,12 +52,12 @@ func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t
 		if err == sql.ErrNoRows {
 			return string(`{"data":[]}`)
 		}
-		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+		t.Fatalf("generateExpectedGetBody: issue encountered while reading from DB: %s", err)
 	}
 
 	response, err := json.Marshal(domain.GetRenderer([]T{data}))
 	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+		t.Fatalf("generateExpectedGetBody: issue encountered while encoding into JSON: %s", err)
 	}
 
 	return string(response)
@@ -111,14 +111,20 @@ func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
 		t.Errorf("expected no errors while validating response body, got: %v", validErr)
 	}
 
-	gotValues := reflect.ValueOf(got)
-	expValues := reflect.ValueOf(exp)
-	for i := 0; i < gotValues.NumField(); i++ {
-		gotField := gotValues.Field(i)
-		expField := expValues.Field(i)
+	if len(got.Data) != len(exp.Data) {
+		t.Errorf("expected %d entries, got: %d", len(exp.Data), len(got.Data))
+	}
 
-		if !gotField.Equal(expField) {
-			t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+	for i := 0; i < len(got.Data); i++ {
+		gotValues := reflect.ValueOf(got.Data[i])
+		expValues := reflect.ValueOf(exp.Data[i])
+		for i := 0; i < gotValues.NumField(); i++ {
+			gotField := gotValues.Field(i)
+			expField := expValues.Field(i)
+
+			if !gotField.Equal(expField) {
+				t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+			}
 		}
 	}
 }
