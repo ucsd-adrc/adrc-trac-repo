@@ -183,7 +183,7 @@ func TestSubjectReferredHandler_GetSubjectReferredRange(t *testing.T) {
 				tc.setup()
 			}
 			handler.GetSubjectReferredRange(tc.rec, tc.req)
-			ValidateHandlerResponse(*tc.handlerTestCase, t)
+			ValidateHandlerResponseV2[domain.SubjectReferred](*tc.handlerTestCase, t)
 		})
 	}
 }
