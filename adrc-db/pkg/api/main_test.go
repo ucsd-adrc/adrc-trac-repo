@@ -118,12 +118,13 @@ func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
 	for i := 0; i < len(got.Data); i++ {
 		gotValues := reflect.ValueOf(got.Data[i])
 		expValues := reflect.ValueOf(exp.Data[i])
-		for i := 0; i < gotValues.NumField(); i++ {
-			gotField := gotValues.Field(i)
-			expField := expValues.Field(i)
+		for j := 0; j < gotValues.NumField(); j++ {
+			fieldName := gotValues.Type().Field(j).Name
+			gotField := gotValues.Field(j)
+			expField := expValues.Field(j)
 
 			if !gotField.Equal(expField) {
-				t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+				t.Errorf("\nData[%d].%s\n%-10s: %v\n%-10s: %v", i, fieldName, "expected", expField, "got", gotField)
 			}
 		}
 	}
