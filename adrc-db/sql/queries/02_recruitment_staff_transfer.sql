@@ -7,6 +7,7 @@ SELECT
     inactive_date               AS inactive_date,
     staff_physician_ck          AS has_physician
     staff_ucsd_ck               AS from_ucsd,
+    staff_adrc_ck               AS from_adrc
     staff_prom_ck               AS is_promatora,
     staff_type_rec_id           AS type_rec_id, 
     staff_location_id           AS location_id, 

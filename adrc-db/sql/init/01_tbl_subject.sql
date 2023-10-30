@@ -165,7 +165,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     from_ucsd           BIT(1)          DEFAULT 0,
     from_adrc           BIT(1)          DEFAULT 0,
     is_promatora        BIT(1)          DEFAULT 0,
-    type_rec_id         INT, 
+    type_rec_id         INT,          
     location_id         INT,
     full_name           VARCHAR(255), 
     first_name          VARCHAR(255)    NOT NULL,
