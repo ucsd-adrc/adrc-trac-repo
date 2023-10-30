@@ -1,13 +1,19 @@
-CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
-    id              INT             PRIMARY KEY AUTO_INCREMENT,
-    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
-                                    ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(255)    DEFAULT "",
-    first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(255)    DEFAULT "",
-    last_name       VARCHAR(255)    NOT NULL,
-    organization    VARCHAR(255),
-    department      VARCHAR(255),
-    tel_primary     VARCHAR(10),
-    fax_primary     VARCHAR(10)
+create table adrc.tbl_staff
+(
+    id           serial
+        primary key,
+    create_date  timestamp with time zone default CURRENT_TIMESTAMP,
+    create_by    varchar(255)             default ''::character varying,
+    first_name   varchar(255) not null,
+    middle_name  varchar(255)             default ''::character varying,
+    last_name    varchar(255) not null,
+    organization varchar(255),
+    department   varchar(255),
+    tel_primary  varchar(10),
+    fax_primary  varchar(10)
 );
+
+alter table adrc.tbl_staff
+    owner to "adrc-admin";
+
+

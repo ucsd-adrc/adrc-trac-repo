@@ -1,83 +1,46 @@
-CREATE DATABASE IF NOT EXISTS test;
-GRANT ALL ON `test`.* TO 'adrc-user'@'%';
+create schema if not exists test;
+DROP TABLE IF EXISTS test.combo_referred_status;
+CREATE TABLE test.combo_referred_status AS TABLE adrc.combo_referred_status;
 
-DROP TABLE      IF EXISTS test.combo_referred_status;
-CREATE TABLE    test.combo_referred_status   LIKE adrc.combo_referred_status;
-INSERT INTO     test.combo_referred_status   SELECT * FROM adrc.combo_referred_status;
+DROP TABLE IF EXISTS test.combo_referral_src;
+CREATE TABLE test.combo_referral_src AS TABLE adrc.combo_referral_src;
 
-DROP TABLE      IF EXISTS test.combo_referral_src;
-CREATE TABLE    test.combo_referral_src   LIKE adrc.combo_referral_src;
-INSERT INTO     test.combo_referral_src   SELECT * FROM adrc.combo_referral_src;
+DROP TABLE IF EXISTS test.combo_facilitating_program;
+CREATE TABLE test.combo_facilitating_program AS TABLE adrc.combo_facilitating_program;
 
-DROP TABLE      IF EXISTS test.combo_facilitating_program;
-CREATE TABLE    test.combo_facilitating_program   LIKE adrc.combo_facilitating_program;
-INSERT INTO     test.combo_facilitating_program   SELECT * FROM adrc.combo_facilitating_program;
+DROP TABLE IF EXISTS test.tbl_subject;
+CREATE TABLE test.tbl_subject AS TABLE adrc.tbl_subject;
 
-DROP TABLE      IF EXISTS test.tbl_subject;
-CREATE TABLE    test.tbl_subject                LIKE adrc.tbl_subject;
-INSERT INTO     test.tbl_subject 
-    (id, create_date, create_by, regtry_id, first_name, middle_name, last_name)
-SELECT 
-    id, create_date, create_by, regtry_id, first_name, middle_name, last_name 
-FROM adrc.tbl_subject;
+DROP TABLE IF EXISTS test.tbl_recruitment_referral;
+CREATE TABLE test.tbl_recruitment_referral AS TABLE adrc.tbl_recruitment_referral;
 
+DROP TABLE IF EXISTS test.tbl_staff;
+CREATE TABLE test.tbl_staff AS TABLE adrc.tbl_staff;
 
-DROP TABLE      IF EXISTS test.tbl_recruitment_referral;
-CREATE TABLE    test.tbl_recruitment_referral                  LIKE adrc.tbl_recruitment_referral;
-INSERT INTO     test.tbl_recruitment_referral                  SELECT * FROM adrc.tbl_recruitment_referral;
+DROP TABLE IF EXISTS test.tbl_recruitment_med_record;
+CREATE TABLE test.tbl_recruitment_med_record AS TABLE adrc.tbl_recruitment_med_record;
 
-DROP TABLE      IF EXISTS test.tbl_staff;
-CREATE TABLE    test.tbl_staff                  LIKE adrc.tbl_staff;
-INSERT INTO     test.tbl_staff                  SELECT * FROM adrc.tbl_staff;
+DROP TABLE IF EXISTS test.combo_protocol_status;
+CREATE TABLE test.combo_protocol_status AS TABLE adrc.combo_protocol_status;
 
-DROP TABLE      IF EXISTS test.tbl_recruitment_med_record;
-CREATE TABLE    test.tbl_recruitment_med_record LIKE adrc.tbl_recruitment_med_record;
-INSERT INTO     test.tbl_recruitment_med_record SELECT * FROM adrc.tbl_recruitment_med_record;
--- Trigger to conditionally auto_increment the regtry_id if attempted to be set
--- DELIMITER $$
--- DROP TRIGGER IF EXISTS test.adrc_id_trigger;
--- CREATE TRIGGER test.adrc_id_trigger
---     BEFORE INSERT ON test.tbl_subject
---     FOR EACH ROW BEGIN
---     SET NEW.regtry_id = (
-    --         SELECT IF(
-        --             NEW.regtry_id = 1,
-        --             IFNULL(MAX(regtry_id), 0) + 1,
-        --             0
-        --         )
-        --         FROM test.tbl_subject
-        --     );
-    --     END; $$
-    -- DELIMITER ;
--- 02_tbl_protocol tables
-DROP TABLE      IF EXISTS test.combo_protocol_status;
-CREATE TABLE    test.combo_protocol_status  LIKE adrc.combo_protocol_status;
-INSERT INTO     test.combo_protocol_status  SELECT * FROM adrc.combo_protocol_status;
+DROP TABLE IF EXISTS test.combo_subject_language;
+CREATE TABLE test.combo_subject_language AS TABLE adrc.combo_subject_language;
 
-DROP TABLE      IF EXISTS test.combo_subject_language;
-CREATE TABLE    test.combo_subject_language LIKE adrc.combo_subject_language;
-INSERT INTO     test.combo_subject_language SELECT * FROM adrc.combo_subject_language;
+DROP TABLE IF EXISTS test.combo_scanner_type;
+CREATE TABLE test.combo_scanner_type AS TABLE adrc.combo_scanner_type;
 
-DROP TABLE      IF EXISTS test.combo_scanner_type;
-CREATE TABLE    test.combo_scanner_type     LIKE adrc.combo_scanner_type;
-INSERT INTO     test.combo_scanner_type     SELECT * FROM adrc.combo_scanner_type;
+DROP TABLE IF EXISTS test.combo_funding_src;
+CREATE TABLE test.combo_funding_src AS TABLE adrc.combo_funding_src;
 
-DROP TABLE      IF EXISTS test.combo_funding_src;
-CREATE TABLE    test.combo_funding_src      LIKE adrc.combo_funding_src;
-INSERT INTO     test.combo_funding_src      SELECT * FROM adrc.combo_funding_src;
-
-DROP TABLE      IF EXISTS test.tbl_protocol;
-CREATE TABLE    test.tbl_protocol   LIKE adrc.tbl_protocol;
-INSERT INTO     test.tbl_protocol   SELECT * FROM adrc.tbl_protocol;
+DROP TABLE IF EXISTS test.tbl_protocol;
+CREATE TABLE test.tbl_protocol AS TABLE adrc.tbl_protocol;
 
 
-DROP TABLE      IF EXISTS test.tbl_protocol_data_subject_type;
-CREATE TABLE    test.tbl_protocol_data_subject_type   LIKE adrc.tbl_protocol_data_subject_type;
-INSERT INTO     test.tbl_protocol_data_subject_type   SELECT * FROM adrc.tbl_protocol_data_subject_type;
+DROP TABLE IF EXISTS test.tbl_protocol_data_subject_type;
+CREATE TABLE test.tbl_protocol_data_subject_type AS TABLE adrc.tbl_protocol_data_subject_type;
 
 
-DROP TABLE      IF EXISTS test.tbl_protocol_data_study_procedure;
-CREATE TABLE    test.tbl_protocol_data_study_procedure   LIKE adrc.tbl_protocol_data_study_procedure;
-INSERT INTO     test.tbl_protocol_data_study_procedure   SELECT * FROM adrc.tbl_protocol_data_study_procedure;
+DROP TABLE IF EXISTS test.tbl_protocol_data_study_procedure;
+CREATE TABLE test.tbl_protocol_data_study_procedure AS TABLE adrc.tbl_protocol_data_study_procedure;
 
 
