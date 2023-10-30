@@ -19,6 +19,7 @@ export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
+  Medical: "med_record",
   "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",
