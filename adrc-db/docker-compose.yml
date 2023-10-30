@@ -8,8 +8,9 @@ services:
       POSTGRES_USER: ${POSTGRES_SUPER_USER}
       POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_ADD_USER: ${POSTGRES_USER}
-      POSTGRES_ADD_USER_PASSWORD: ${POSTUSER_PASSWORD}
+      POSTGRES_ADD_USER: ${POSTGRES_ADD_USER}
+      POSTGRES_ADD_PASSWORD: ${POSTGRES_ADD_PASSWORD}
+      POSTGRES_PORT: ${POSTGRES_PORT}
     volumes:
       - ./sql/init:/docker-entrypoint-initdb.d
     networks:
@@ -18,6 +19,7 @@ services:
     # https://stackoverflow.com/a/51496711 for healthcheck
     # waits until initialization is done, rather than server just accepting reqs
     # test db initializes last, by then all other tables have been initialized
+    # TODO: will need to change for postgres
     healthcheck:
       test:
         [
