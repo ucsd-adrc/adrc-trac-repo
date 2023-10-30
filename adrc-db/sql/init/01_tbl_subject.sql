@@ -179,9 +179,9 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     ucsd_mail_code      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
-    tel_primary         VARCHAR(10), /* Not sure if this should be changed to 255 */
+    tel_primary         VARCHAR(255), /* Not sure if this should be changed to 255 */
     tel_primary_ext     VARCHAR(255), 
-    fax_primary         VARCHAR(10),
+    fax_primary         VARCHAR(255),
     fax_primary_note    VARCHAR(255),
     med_record_tel      VARCHAR(255),
     med_record_fax      VARCHAR(255),
