@@ -2,14 +2,14 @@ services:
   db:
     container_name: "adrc-sql"
     ports:
-      - "${MYSQL_PORT}:${MYSQL_PORT}"
-    image: mysql:8.0.33
+      - "${POSGRES_PORT}:${POSGRES_PORT}"
+    image: postgres:16.0
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
+      POSTGRES_USER: ${POSTGRES_SUPER_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_ADD_USER: ${POSTGRES_USER}
+      POSTGRES_ADD_USER_PASSWORD: ${POSTUSER_PASSWORD}
     volumes:
       - ./sql/init:/docker-entrypoint-initdb.d
     networks:
@@ -24,8 +24,8 @@ services:
           "CMD-SHELL",
           "mysql",
           "--database=${MYSQL_TEST_DB}",
-          "--user=${MYSQL_USER}",
-          "--password=${MYSQL_PASSWORD}",
+          "--user=${POSTGRES_USER}",
+          "--password=${POSTGRES_PASSWORD}",
           "--skip-column-names",
           "--batch",
           "--execute=\"SELECT COUNT(table_name) > 0 FROM information_schema.tables;\""
@@ -44,12 +44,12 @@ services:
         condition: service_healthy
     restart: on-failure
     environment:
-      MYSQL_HOST: "adrc-sql"
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PORT: ${MYSQL_PORT}
+      POSTGRES_HOST: "adrc-sql"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PORT: ${POSTGRES_PORT}
       APP_PORT: ${APP_PORT}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     networks:
       - adrc-net
 

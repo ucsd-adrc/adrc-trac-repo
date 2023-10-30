@@ -1,38 +1,45 @@
-CREATE TABLE IF NOT EXISTS adrc.tbl_protocol (
-    id                          INT             PRIMARY KEY AUTO_INCREMENT,
-    create_date                 DATETIME        DEFAULT     CURRENT_TIMESTAMP
-                                                ON UPDATE   CURRENT_TIMESTAMP,
-    create_by                   VARCHAR(255)    DEFAULT "",
-    status_id                   INT,
-    start_date                  DATE,
-    end_date                    DATE,
-    title                       VARCHAR(255),
-    abbreviation                VARCHAR(255),
-    description                 TEXT,
-    primary_investigator_id     INT,
-    secondary_investigator_id   INT,
-    funding_src_id              INT,
-    funding_start_date          DATE,
-    funding_end_date            DATE,
-    grant_key                   VARCHAR(255),
-    ucsd_IRB_key                VARCHAR(255),
-    ucsd_IRB_initial_approval_date  DATE,
-    ucsd_IRB_current_approval_date  DATE,
-    ucsd_IRB_expire_date            DATE,
-    enrollment_start_date           DATE,
-    enrollment_end_date             DATE,
-    assigned_subjects_count         INT,
-    adrc_enroll_is_necessary        BIT(1),
-    subject_lang_english        BIT(1),
-    subject_lang_spanish        BIT(1),
-    subject_lang_bilingual      BIT(1),
-    UNIQUE  (title),
-    FOREIGN KEY (primary_investigator_id)   REFERENCES  adrc.tbl_staff(id)
-                                            ON UPDATE   CASCADE,
-    FOREIGN KEY (secondary_investigator_id) REFERENCES  adrc.tbl_staff(id)
-                                            ON UPDATE   CASCADE,
-    FOREIGN KEY (status_id)                 REFERENCES  adrc.combo_protocol_status(id)
-                                            ON UPDATE   CASCADE,
-    FOREIGN KEY (funding_src_id)            REFERENCES  adrc.combo_funding_src(id)
-                                            ON UPDATE   CASCADE
-)
+create table adrc.tbl_protocol
+(
+    id                             serial primary key,
+    create_date                    timestamp with time zone default CURRENT_TIMESTAMP,
+    create_by                      varchar(255)             default ''::character varying,
+    status_id                      integer
+        references adrc.combo_protocol_status
+            on update cascade,
+    start_date                     date,
+    end_date                       date,
+    title                          varchar(255),
+    abbreviation                   varchar(255),
+    description                    text,
+    primary_investigator_id        integer
+        references adrc.tbl_staff
+            on update cascade,
+    secondary_investigator_id      integer
+        references adrc.tbl_staff
+            on update cascade,
+    funding_src_id                 integer
+        references adrc.combo_funding_src
+            on update cascade,
+    funding_start_date             date,
+    funding_end_date               date,
+    grant_key                      varchar(255),
+    ucsd_irb_key                   varchar(255),
+    ucsd_irb_initial_approval_date date,
+    ucsd_irb_current_approval_date date,
+    ucsd_irb_expire_date           date,
+    enrollment_start_date          date,
+    enrollment_end_date            date,
+    assigned_subjects_count        integer,
+    adrc_enroll_is_necessary       boolean,
+    subject_lang_english           boolean,
+    subject_lang_spanish           boolean,
+    subject_lang_bilingual         boolean
+);
+
+alter table adrc.tbl_protocol
+    owner to "adrc-admin";
+
+create unique index title
+    on adrc.tbl_protocol (title);
+
+
