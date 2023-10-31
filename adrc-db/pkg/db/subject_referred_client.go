@@ -29,8 +29,46 @@ SELECT count(id)
 FROM %s
 `, subjectReferredTablename)
 
+var subjectReferredQueryByProtocolID = fmt.Sprintf(`
+SELECT
+	A.id,
+    A.create_date,
+    A.create_by,
+    A.subject_id,
+    COALESCE(A.protocol_id, 0)                      AS protocol_id,
+    COALESCE(A.protocol_key, "")                    AS protocol_key,
+    COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
+    A.subject_referred_status_date                  AS subject_referred_status_date,
+    COALESCE(A.subject_referred_status_reason, "")  AS subject_referred_status_reason,
+    COALESCE(A.subject_referred_status_comment, "") AS subject_referred_status_comment,
+    COALESCE(B.first_name, "")                          AS first_name,
+    COALESCE(B.last_name, "")                           AS last_name,
+    COALESCE(B.regtry_id, 0)                            AS regtry_id,
+    B.recruitment_initial_contact_date                  AS initial_contact_date,
+    COALESCE(B.demographic_hispanic, "")                AS demographic_hispanic,
+    COALESCE(B.demographic_primary_language, "")        AS demographic_primary_language,
+    COALESCE(B.last_dx, "")                             AS last_dx,
+    COALESCE(B.contact_dx, "")                          AS contact_dx
+FROM        %s as A
+LEFT JOIN   %s as B ON A.subject_id = B.id
+WHERE       protocol_id = ?
+ORDER BY    A.subject_id
+`, subjectReferredTablename, subjectTablename)
+
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor
+}
+
+// ReadByID implements domain.SubjectReferredAccessor.
+// Return range of SubjectReferred entry from table associated with given protocol ID.
+// Return result as either as an array (empty if no associated SubjectReferred entries).
+// Return error if query is unsuccessful.
+func (client subjectReferredClient) ReadByProtocolID(protocolId int) ([]domain.SubjectReferred, error) {
+	subjectReferreds := []domain.SubjectReferred{}
+
+	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryByProtocolID, protocolId)
+
+	return subjectReferreds, err
 }
 
 // ReadByID implements domain.SubjectReferredAccessor.
