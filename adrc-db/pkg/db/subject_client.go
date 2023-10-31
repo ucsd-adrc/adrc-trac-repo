@@ -29,10 +29,7 @@ SELECT
     recruitment_packet_mailed_date_1,
     recruitment_packet_mailed_date_2,
     recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date,
-    COALESCE(demographic_hispanic, "") 						AS demographic_hispanic,
-    COALESCE(demographic_primary_language, "") 				AS demographic_primary_language,
-    COALESCE(last_dx, "") 									AS last_dx
+    recruitment_enrollment_status_send_date
 `
 
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, orderClause)
