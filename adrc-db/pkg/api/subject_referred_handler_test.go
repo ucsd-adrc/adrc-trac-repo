@@ -13,7 +13,7 @@ import (
 )
 
 func generateExpectedSubjectReferredBody(client domain.SubjectReferredAccessor, id int, t *testing.T) string {
-	subjectReferred, err := client.ReadByID(id)
+	subjectReferred, err := client.ReadByProtocolID(id)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return string(`{"data":[]}`)
@@ -21,7 +21,7 @@ func generateExpectedSubjectReferredBody(client domain.SubjectReferredAccessor, 
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
 
-	response, err := json.Marshal(domain.GetSubjectReferredRenderer([]domain.SubjectReferred{subjectReferred}))
+	response, err := json.Marshal(domain.GetSubjectReferredRenderer(subjectReferred))
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
 	}
