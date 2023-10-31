@@ -157,16 +157,17 @@ DELIMITER $$
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id                  INT             PRIMARY KEY AUTO_INCREMENT,
     create_date         DATETIME        DEFAULT     CURRENT_TIMESTAMP
-                                    ON UPDATE   CURRENT_TIMESTAMP,
+                                        ON UPDATE   CURRENT_TIMESTAMP,
     create_by           VARCHAR(255)    DEFAULT "",
-    is_active           BIT(1)            DEFAULT     CURRENT_TIMESTAMP,
+    is_active           BOOLEAN         DEFAULT     CURRENT_TIMESTAMP,
     inactive_date       DATE,
-    has_physician       BIT(1)          DEFAULT 0,
-    is_from_ucsd           BIT(1)          DEFAULT 0,
-    is_from_adrc           BIT(1)          DEFAULT 0,
-    is_promatora        BIT(1)          DEFAULT 0,
-    staff_type_id         INT,          
-    staff_location_id         INT,
+    has_physician       BOOLEAN         DEFAULT 0,
+    is_from_ucsd        BOOLEAN         DEFAULT 0,
+    is_from_adrc        BOOLEAN         DEFAULT 0,
+    is_promatora        BOOLEAN         DEFAULT 0,
+    staff_type_id       INT,          
+    staff_location_id   INT,
+    staff_url           VARCHAR(255),    
     full_name           VARCHAR(255), 
     first_name          VARCHAR(255)    NOT NULL,
     middle_name         VARCHAR(255)    DEFAULT "",
@@ -192,11 +193,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     staff_address1_zip        VARCHAR(255),
     outreach_visit_date DATE,
     visit_notes         VARCHAR(255)
-    
-    /* TODO: Eventually add the staff_url field */
-
-
-
 );
 
 -- "auxiliary" table definitions
