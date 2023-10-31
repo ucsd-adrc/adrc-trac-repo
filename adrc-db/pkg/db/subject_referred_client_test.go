@@ -59,12 +59,12 @@ func TestSubjectReferredClient_ReadRange(t *testing.T) {
 
 	var wantTotal int
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject_referred;"); err != nil {
-		t.Fatalf("encountered error while checking total number of entries in table")
+		t.Fatalf("encountered error while checking total number of entries in table: %s", err.Error())
 	}
 
 	finalKey := 0
 	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_referred ORDER BY id DESC limit 1;"); err != nil {
-		t.Fatalf("encountered error while checking id for final entry")
+		t.Fatalf("encountered error while checking id for final entry: %s", err.Error())
 	}
 
 	tests := []struct {
@@ -81,20 +81,20 @@ func TestSubjectReferredClient_ReadRange(t *testing.T) {
 			wantLastEvalKey: int(finalKey),
 			wantErr:         false,
 		},
-		// {
-		// 	name:            "Page 1-10",
-		// 	offset:          0,
-		// 	limit:           10,
-		// 	wantLastEvalKey: 10,
-		// 	wantErr:         false,
-		// },
-		// {
-		// 	name:            "Page 10-20",
-		// 	offset:          10,
-		// 	limit:           10,
-		// 	wantLastEvalKey: 20,
-		// 	wantErr:         false,
-		// },
+		{
+			name:            "Page 1-10",
+			offset:          0,
+			limit:           10,
+			wantLastEvalKey: 10,
+			wantErr:         false,
+		},
+		{
+			name:            "Page 10-20",
+			offset:          10,
+			limit:           10,
+			wantLastEvalKey: 20,
+			wantErr:         false,
+		},
 		{
 			name:            "Page 10-...",
 			offset:          10,
@@ -109,13 +109,13 @@ func TestSubjectReferredClient_ReadRange(t *testing.T) {
 			wantLastEvalKey: int(finalKey),
 			wantErr:         false,
 		},
-		// {
-		// 	name:            "Offset (-1) treated as (0)",
-		// 	offset:          -1,
-		// 	limit:           10,
-		// 	wantLastEvalKey: 10,
-		// 	wantErr:         false,
-		// },
+		{
+			name:            "Offset (-1) treated as (0)",
+			offset:          -1,
+			limit:           10,
+			wantLastEvalKey: 10,
+			wantErr:         false,
+		},
 		{
 			name:            "Invalid limit (-1)",
 			offset:          0,

@@ -23,7 +23,7 @@ SELECT
 
 var subjectReferredQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
 var subjectReferredQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = ?\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
-var subjectReferredQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id > ?\n%s\nLIMIT ?", subjectReferredSelectClause, subjectReferredTablename, orderClause)
+var subjectReferredQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectReferredSelectClause, subjectReferredTablename, orderClause)
 var subjectReferredQueryCount = fmt.Sprintf(`
 SELECT count(id)
 FROM %s
