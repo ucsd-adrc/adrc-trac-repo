@@ -11,7 +11,7 @@ SELECT
     staff_prom_ck               AS is_promatora,
     staff_type_rec_id           AS staff_type_id, 
     staff_location_id           AS staff_location_id, 
-    staff_url                   AS staff_url,
+    staff_url                   AS staff_url,  
     staff_full_name             AS full_name, 
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
@@ -32,8 +32,8 @@ SELECT
     staff_address1_street1      AS address1_street1,
     staff_address1_sstreet2     AS address1_street2,
     staff_address1_city         AS address1_city, 
-    staff_address1_state        AS staff_address1_state,
-    staff_address1_zip          AS staff_address1_zip, 
+    staff_address1_state        AS address1_state,
+    staff_address1_zip          AS address1_zip, 
     outreach_visit_made         AS outreach_visit_date, 
     staff_visit_notes           AS visit_notes
 
