@@ -189,8 +189,8 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     address1_street1    VARCHAR(255),
     address1_street2    VARCHAR(255),
     address1_city       VARCHAR(255),
-    staff_address1_state      VARCHAR(255),
-    staff_address1_zip        VARCHAR(255),
+    address1_state      VARCHAR(255),
+    address1_zip        VARCHAR(255),
     outreach_visit_date DATE,
     visit_notes         VARCHAR(255)
 );
