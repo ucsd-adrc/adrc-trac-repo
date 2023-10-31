@@ -55,6 +55,112 @@ VALUES
     ("UCSD Memory Clinic")
 ;
 
+
+CREATE TABLE IF NOT EXISTS adrc.combo_staff_location (
+    id          INT          PRIMARY KEY AUTO_INCREMENT,
+    suite       VARCHAR(255),
+    room        VARCHAR(255),
+    description VARCHAR(255),
+    sort_order  INT,
+    UNIQUE(suite, room)
+);
+
+
+CREATE TABLE IF NOT EXISTS adrc.combo_USPS_state_abbrev(
+    id      INT             PRIMARY KEY AUTO_INCREMENT,
+    enum    VARCHAR(255)    UNIQUE
+);
+INSERT IGNORE INTO adrc.combo_facilitating_program 
+    (enum)
+VALUES
+    ("AL"),
+    ("AK"),
+    ("AS"),
+    ("AZ"),
+    ("AR"),
+    ("CA"),
+    ("CO"),
+    ("CT"),
+    ("DE"),
+    ("DC"),
+    ("FM"),
+    ("FL"),
+    ("GA"),
+    ("GU"),
+    ("HI"),
+    ("ID"),
+    ("IL"),
+    ("IN"),
+    ("IA"),
+    ("KS"),
+    ("KY"),
+    ("LA"),
+    ("ME"),
+    ("MH"),
+    ("MD"),
+    ("MA"),
+    ("MI"),
+    ("MN"),
+    ("MS"),
+    ("MO"),
+    ("MT"),
+    ("NE"),
+    ("NV"),
+    ("NH"),
+    ("NJ"),
+    ("NM"),
+    ("NY"),
+    ("NC"),
+    ("ND"),
+    ("MP"),
+    ("OH"),
+    ("OK"),
+    ("OR"),
+    ("PW"),
+    ("PA"),
+    ("PR"),
+    ("RI"),
+    ("SC"),
+    ("SD"),
+    ("TN"),
+    ("TX"),
+    ("UT"),
+    ("VT"),
+    ("VI"),
+    ("VA"),
+    ("WA"),
+    ("WV"),
+    ("WI"),
+    ("WY"),
+    ("AE"),
+    ("AA"),
+    ("AE"),
+    ("AE"),
+    ("AE"),
+    ("AP")
+;
+
+
+CREATE TABLE IF NOT EXISTS adrc.combo_staff_type(
+    id      INT             PRIMARY KEY AUTO_INCREMENT,  
+    enum    VARCHAR(255)    UNIQUE
+);
+INSERT IGNORE INTO adrc.combo_facilitating_program 
+    (enum)
+VALUES
+    ("Unknown"),
+    ("ADRC-Staff"),
+    ("ADRC-Student"),
+    ("Non-ADRC"),
+    ("Diener"),
+    ("Consultant"),
+    ("Promatora"),
+    ("Community Partner"),
+    ("ADRC-Related P.I")
+;
+
+
+
 -- "main" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     id          INT             PRIMARY KEY AUTO_INCREMENT,
@@ -159,7 +265,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     create_date         DATETIME        DEFAULT     CURRENT_TIMESTAMP
                                         ON UPDATE   CURRENT_TIMESTAMP,
     create_by           VARCHAR(255)    DEFAULT "",
-    is_active           BOOLEAN         DEFAULT     CURRENT_TIMESTAMP,
+    is_active           BOOLEAN,
     inactive_date       DATE,
     has_physician       BOOLEAN         DEFAULT 0,
     is_from_ucsd        BOOLEAN         DEFAULT 0,
@@ -168,15 +274,14 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     staff_type_id       INT,          
     staff_location_id   INT,
     staff_url           VARCHAR(255),    
-    full_name           VARCHAR(255), 
     first_name          VARCHAR(255)    NOT NULL,
     middle_name         VARCHAR(255)    DEFAULT "",
     last_name           VARCHAR(255)    NOT NULL,
-    credentials         VARCHAR(255),   DEFAULT "",
+    credentials         VARCHAR(255)    DEFAULT "",
     organization        VARCHAR(255),
     department          VARCHAR(255),
     medical_group       VARCHAR(255),
-    outreach_specialty  VARCHAR(255),
+    outreach_speciality VARCHAR(255),
     ucsd_mail_code      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
@@ -184,8 +289,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     tel_primary_ext     VARCHAR(255), 
     fax_primary         VARCHAR(255),
     fax_primary_note    VARCHAR(255),
-    med_record_tel      VARCHAR(255),
-    med_record_fax      VARCHAR(255),
     address1_street1    VARCHAR(255),
     address1_street2    VARCHAR(255),
     address1_city       VARCHAR(255),
@@ -193,6 +296,14 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     address1_zip        VARCHAR(255),
     outreach_visit_date DATE,
     visit_notes         VARCHAR(255)
+
+    --constraints 
+    -- FOREIGN KEY (staff_type_id)         REFERENCES combo_staff_type(id) 
+    -- FOREIGN KEY (staff_location_id)     REFERENCES combo_staff_location(id) 
+
+    -- staff_address1_state references combo_USPS_state_abbrev but since it's 
+    -- a varchar, i'm not sure how to pass in an id into the combo table
+
 );
 
 -- "auxiliary" table definitions
