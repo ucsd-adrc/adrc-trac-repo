@@ -72,20 +72,20 @@ func (s *SubjectReferredHandler) GetSubjectReferredRange(w http.ResponseWriter, 
 	render.Render(w, r, domain.GetSubjectReferredRangeRenderer(SubjectReferreds, total, lastEvalKey))
 }
 
-// Handle HTTP GET request for a single SubjectReferred endpoint.
+// Handle HTTP GET request for SubjectReferred entries by protocolID.
 // Send err response if URL params are invalid.
 // Send err response if internal errors arise.
 // Rely on Renderer for JSON response.
 func (s *SubjectReferredHandler) GetSubjectReferred(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, SubjectReferredIdUrlParam)
 
-	id, err := strconv.Atoi(idParam)
+	protocolId, err := strconv.Atoi(idParam)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectReferredIdUrlParam, idParam)))
 		return
 	}
 
-	SubjectReferred, err := s.SubjectReferredClient.ReadByID(id)
+	SubjectReferred, err := s.SubjectReferredClient.ReadByProtocolID(protocolId)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectReferredRenderer([]domain.SubjectReferred{}))
@@ -95,5 +95,5 @@ func (s *SubjectReferredHandler) GetSubjectReferred(w http.ResponseWriter, r *ht
 		return
 	}
 
-	render.Render(w, r, domain.GetSubjectReferredRenderer([]domain.SubjectReferred{SubjectReferred}))
+	render.Render(w, r, domain.GetSubjectReferredRenderer(SubjectReferred))
 }

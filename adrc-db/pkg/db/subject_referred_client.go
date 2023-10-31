@@ -22,7 +22,6 @@ SELECT
 `
 
 var subjectReferredQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
-var subjectReferredQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE protocol_id = ?\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
 var subjectReferredQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectReferredSelectClause, subjectReferredTablename, orderClause)
 var subjectReferredQueryCount = fmt.Sprintf(`
 SELECT count(id)
@@ -69,18 +68,6 @@ func (client subjectReferredClient) ReadByProtocolID(protocolId int) ([]domain.S
 	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryByProtocolID, protocolId)
 
 	return subjectReferreds, err
-}
-
-// ReadByID implements domain.SubjectReferredAccessor.
-// Return SubjectReferred entry from table by ID.
-// Return result as either single entry in array or empty array.
-// Return error if query is unsuccessful.
-func (client subjectReferredClient) ReadByID(id int) (domain.SubjectReferred, error) {
-	subjectReferred := domain.SubjectReferred{}
-
-	err := client.DBClient.DB().Get(&subjectReferred, subjectReferredQueryByID, id)
-
-	return subjectReferred, err
 }
 
 // ReadRange implements domain.SubjectReferredAccessor.
