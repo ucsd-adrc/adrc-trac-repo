@@ -37,7 +37,7 @@ type subjectReferredClient struct {
 // Return SubjectReferred entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client subjectReferredClient) ReadBySubjectID(id int) (domain.SubjectReferred, error) {
+func (client subjectReferredClient) ReadByID(id int) (domain.SubjectReferred, error) {
 	subjectReferred := domain.SubjectReferred{}
 
 	err := client.DBClient.DB().Get(&subjectReferred, subjectReferredQueryByID, id)

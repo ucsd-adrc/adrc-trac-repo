@@ -28,7 +28,7 @@ func TestSubjectReferredClient_ReadByID(t *testing.T) {
 			id:   0,
 		},
 		{
-			name: "GET id 7", // Expects value for subject_referred_status_date
+			name: "GET id 7",
 			id:   7,
 		},
 		{
@@ -39,7 +39,7 @@ func TestSubjectReferredClient_ReadByID(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := recordClient.ReadBySubjectID(tc.id)
+			got, err := recordClient.ReadByID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}
