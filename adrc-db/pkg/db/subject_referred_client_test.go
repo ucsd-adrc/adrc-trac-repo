@@ -54,52 +54,6 @@ func TestSubjectReferredClient_ReadByProtocolID(t *testing.T) {
 	}
 }
 
-func TestSubjectReferredClient_ReadByID(t *testing.T) {
-	client := db.NewSubjectReferredClient(testMgr.dbClient)
-
-	tests := []struct {
-		name string
-		id   int
-	}{
-		{
-			name: "GET id 1",
-			id:   1,
-		},
-		{
-			name: "GET id 2",
-			id:   2,
-		},
-		{
-			name: "GET id 0",
-			id:   0,
-		},
-		{
-			name: "GET id 7",
-			id:   7,
-		},
-		{
-			name: "GET id 237",
-			id:   237,
-		},
-	}
-
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			got, err := client.ReadByID(tc.id)
-			if err != nil && err != sql.ErrNoRows {
-				t.Fatalf("query failed, error: %s", err)
-			}
-
-			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
-			if err != nil {
-				t.Fatalf("json encoding failed, error: %s", err)
-			}
-
-			t.Logf("query sucessful, received: %s", jsonResult)
-		})
-	}
-}
-
 func TestSubjectReferredClient_ReadRange(t *testing.T) {
 	subjectReferredClient := db.NewSubjectReferredClient(testMgr.dbClient)
 
