@@ -40,14 +40,16 @@ SELECT
     A.subject_referred_status_date                  AS subject_referred_status_date,
     COALESCE(A.subject_referred_status_reason, "")  AS subject_referred_status_reason,
     COALESCE(A.subject_referred_status_comment, "") AS subject_referred_status_comment,
-    COALESCE(B.first_name, "")                          AS first_name,
-    COALESCE(B.last_name, "")                           AS last_name,
-    COALESCE(B.regtry_id, 0)                            AS regtry_id,
-    B.recruitment_initial_contact_date                  AS initial_contact_date,
-    COALESCE(B.demographic_hispanic, "")                AS demographic_hispanic,
-    COALESCE(B.demographic_primary_language, "")        AS demographic_primary_language,
-    COALESCE(B.last_dx, "")                             AS last_dx,
-    COALESCE(B.contact_dx, "")                          AS contact_dx
+    COALESCE(B.first_name, "")                              AS first_name,
+    COALESCE(B.last_name, "")                               AS last_name,
+    COALESCE(B.regtry_id, 0)                                AS regtry_id,
+    B.recruitment_initial_contact_date                      AS initial_contact_date,
+    COALESCE(B.recruitment_referral_source_id, 0)           AS recruitment_referral_source_id,
+    COALESCE(B.recruitment_referring_physician_name, "")    AS recruitment_referring_physician_name,
+    COALESCE(B.demographic_hispanic, "")                    AS demographic_hispanic,
+    COALESCE(B.demographic_primary_language, "")            AS demographic_primary_language,
+    COALESCE(B.last_dx, "")                                 AS last_dx,
+    COALESCE(B.contact_dx, "")                              AS contact_dx
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       protocol_id = ?
