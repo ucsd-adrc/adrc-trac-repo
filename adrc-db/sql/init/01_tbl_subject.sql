@@ -302,7 +302,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     outreach_visit_date DATE,
     visit_notes         VARCHAR(255)
 
-    --constraints 
+    -- constraints 
     -- FOREIGN KEY (staff_type_id)         REFERENCES combo_staff_type(id) 
     -- FOREIGN KEY (staff_location_id)     REFERENCES combo_staff_location(id) 
 
