@@ -68,7 +68,7 @@ export function ProtocolSubjects({
 
       setData(table_data)
     })()
-  }, [])
+  }, [protocol_id])
 
   return (
     <section>
