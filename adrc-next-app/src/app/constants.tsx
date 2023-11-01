@@ -20,15 +20,10 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
 }
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const getDateString = (date?: Date) => {
-    const newDate = date ? new Date(date) : new Date();
-    return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  };
-
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={getDateString(info.getValue() as Date)}
+    defaultValue={info.getValue() as string}
   />);
 }
 
