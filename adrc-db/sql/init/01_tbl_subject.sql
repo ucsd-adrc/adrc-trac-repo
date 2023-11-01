@@ -64,6 +64,11 @@ CREATE TABLE IF NOT EXISTS adrc.combo_staff_location (
     sort_order  INT,
     UNIQUE(suite, room)
 );
+INSERT IGNORE INTO adrc.combo_staff_location
+    (suite, room, description, sort_order)
+VALUES
+    ('C129', 'Reception', 'Front Desk', 0),
+    -- etc. for the other 49 rows
 
 
 CREATE TABLE IF NOT EXISTS adrc.combo_USPS_state_abbrev(
