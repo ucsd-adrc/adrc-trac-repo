@@ -29,7 +29,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
 
 export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
+  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
     👓
   </Link>
 }
