@@ -1,3 +1,6 @@
+import { CellContext } from "@tanstack/react-table"
+import Link from 'next/link'
+
 const BASE_URL = "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
@@ -14,6 +17,26 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
       <div className="text-center">Placeholder Component</div>
     </section>
   )
+}
+
+export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const getDateString = (date?: Date) => {
+    const newDate = date ? new Date(date) : new Date();
+    return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+
+  return (<input
+    title={info.column.columnDef.header as string}
+    type='date'
+    defaultValue={getDateString(info.getValue() as Date)}
+  />);
+}
+
+export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const link = info.getValue() as string
+  return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
+    👓
+  </Link>
 }
 
 export const MAIN_PAGES = {

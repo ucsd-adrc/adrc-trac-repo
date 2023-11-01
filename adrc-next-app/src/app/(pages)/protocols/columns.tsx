@@ -1,4 +1,4 @@
-import { DateCell, LinkCell } from "../subjects/(protocols-assigned)/columns";
+import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
 
 export interface ProtocolSubjectData {
