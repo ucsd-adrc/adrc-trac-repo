@@ -97,3 +97,35 @@ func InitializeMySqlClient(isTest bool) domain.DBAccessor {
 
 	return msClient
 }
+
+func InitializePGSqlClient(isTest bool) domain.DBAccessor {
+	port, err := strconv.Atoi(os.Getenv("POSTGRES_PORT"))
+	if err != nil {
+		log.Fatal("Invalid port supplied, expected a number value")
+	}
+	addr := fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_HOST"), port)
+
+	db := os.Getenv("POSTGRES_DB")
+	schema := os.Getenv("POSTGRES_SCHEMA")
+	if isTest {
+		db = os.Getenv("POSTGRES_TEST_SCHEMA")
+	}
+
+	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
+		os.Getenv("POSTGRES_USER"), os.Getenv("POSTGRES_PASSWORD"), addr, db, schema)
+	pgClient, err := msclient.NewPgDBClient(dsn)
+
+	if err != nil {
+		fmt.Printf("err: %s", err)
+		log.Fatal("Failed to connect to database")
+	}
+
+	pingErr := pgClient.Ping()
+	if pingErr != nil {
+		log.Fatal(pingErr)
+	}
+
+	log.Println("Connected!")
+
+	return pgClient
+}
