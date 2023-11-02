@@ -32,10 +32,10 @@ INSERT INTO adrc.tbl_subject
     SELECT
         A.subject_rec_id,
         A.subject_fname                             AS first_name,
-        COALESCE(A.subject_mname, "")               AS middle_name,
+        COALESCE(A.subject_mname, '')               AS middle_name,
         A.subject_lname                             AS last_name,
         COALESCE(A.create_date, CURRENT_TIMESTAMP)  AS create_date,
-        COALESCE(A.create_by, "")                   AS create_by,
+        COALESCE(A.create_by, '')                   AS create_by,
         A.Regtryid                                  AS regtry_id,
         -- A.subject_Initials  AS initials,
         B.ExcludeAll                                AS recruitment_exclude_all_protocols,

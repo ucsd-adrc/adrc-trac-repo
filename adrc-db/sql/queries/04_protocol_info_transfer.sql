@@ -56,7 +56,7 @@ INSERT INTO adrc.tbl_protocol
 SELECT 
     A.protocol_rec_id                           AS id,
     COALESCE(create_date, CURRENT_DATE)         AS create_date,
-    COALESCE(create_by, "")                     AS create_by,
+    COALESCE(create_by, '')                     AS create_by,
     B.id                                        AS status_id,
     A.protocol_start_date                       AS start_date,
     A.protocol_end_date                         AS end_date,
@@ -110,7 +110,7 @@ SELECT
     protocol_requires_lp    AS require_lumbar_puncture,
     require_other,
     require_other_note
-FROM transfers.tbl_protocol AS A
+FROM transfer.tbl_protocol AS A
 LEFT JOIN adrc.combo_protocol_status    AS B ON A.protocol_status = B.id
 LEFT JOIN adrc.combo_funding_src        AS C ON A.funding_source = C.enum
 LEFT JOIN adrc.combo_scanner_type       AS D ON A.scannerType = D.enum
