@@ -57,7 +57,8 @@ while (( "$#" )); do
   esac
 done
 
-exec="$PWD/run-query.sh -asAdmin"
+script_dir=$(dirname "$0")
+exec="$script_dir/run-query.sh -asAdmin"
 
 if [ "$skipADRC" = false ] ; then
     echo "DROP SCHEMA adrc CASCADE;" | $exec
@@ -67,7 +68,7 @@ fi
 if [ "$dump" = true ] ; then
     echo "DROP SCHEMA transfer CASCADE;" | $exec
 
-    for file in $PWD/../init/00_db*; do 
+    for file in $script_dir/../init/00_db*; do 
         exec_cmd="docker exec -i adrc-sql psql -dadrc -f /docker-entrypoint-initdb.d/$(basename $file)"
         echo -e "\n$exec_cmd"
         eval $exec_cmd 
@@ -75,7 +76,7 @@ if [ "$dump" = true ] ; then
 fi
 
 if [ "$skipADRC" = false ] ; then 
-    for file in $PWD/../init/*; do 
+    for file in $script_dir/../init/*; do 
         if [[ ! $(basename $file) =~ 00_db|99_db|\.sh$ ]]; then 
             echo -e "\n$(basename $file)"
             $exec -file $file 
@@ -84,14 +85,14 @@ if [ "$skipADRC" = false ] ; then
 fi 
 
 if [ "$skipTransfer" = false ] ; then 
-    for file in $PWD/../queries/*; do 
+    for file in $script_dir/../queries/*; do 
         echo -e "\n$(basename $file)"
         $exec -file $file 
     done 
 fi 
 
 if [ "$skipTest" = false ] ; then 
-    for file in $PWD/../init/99_db*; do 
+    for file in $script_dir/../init/99_db*; do 
         echo -e "\n$(basename $file)"
         $exec -file $file 
     done 
