@@ -63,6 +63,10 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.table_subject_cognitive (
+    id                                      INT             PRIMARY KEY AUTO_INCREMENT,
+    create_date                             DATETIME        DEFAULT     CURRENT_TIMESTAMP
+                                            ON UPDATE       CURRENT_TIMESTAMP,
+    create_by                               VARCHAR(255)    DEFAULT "",
     contact_memory_prob_onset_yr            VARCHAR(255),
     contact_dx                              VARCHAR(255),
     contact_diagnosis_date                  VARCHAR(255),
