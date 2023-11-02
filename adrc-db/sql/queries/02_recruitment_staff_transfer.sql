@@ -30,11 +30,10 @@ SELECT
     staff_address1_street1      AS address1_street1,
     staff_address1_street2      AS address1_street2,
     staff_address1_city         AS address1_city, 
-    staff_address1_state        AS address1_state,
+    TRIM(' ' FROM staff_address1_state)                  AS address1_state,
     staff_address1_zip          AS address1_zip, 
     outreach_visit_made         AS outreach_visit_date, 
     staff_visit_notes           AS visit_notes
-
 
 
 FROM transfers.tbl_staff

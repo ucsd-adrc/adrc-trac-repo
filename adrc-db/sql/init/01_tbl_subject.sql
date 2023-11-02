@@ -126,7 +126,7 @@ CREATE TABLE IF NOT EXISTS adrc.combo_USPS_state_abbrev(
 );
 
 INSERT IGNORE INTO adrc.combo_USPS_state_abbrev
-    (state, abbrev)
+    (state,abbrev)
 
 VALUES
     ("ALABAMA", "AL"),
@@ -201,7 +201,7 @@ CREATE TABLE IF NOT EXISTS adrc.combo_staff_type(
     id      INT             PRIMARY KEY AUTO_INCREMENT,  
     enum    VARCHAR(255)    UNIQUE
 );
-INSERT IGNORE INTO adrc.combo_facilitating_program 
+INSERT IGNORE INTO adrc.combo_staff_type
     (enum)
 VALUES
     ("Unknown"),
