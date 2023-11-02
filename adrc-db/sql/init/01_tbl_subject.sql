@@ -56,7 +56,7 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.combo_staff_location (
-    id          INT          PRIMARY KEY AUTO_INCREMENT,
+    id   INT    PRIMARY KEY AUTO_INCREMENT,
     suite       VARCHAR(255),
     room        VARCHAR(255),
     description VARCHAR(255),
@@ -85,12 +85,13 @@ VALUES
     ('C129', '213', 'Exam Room', 0),
     ('C129', '214', '', 0),
     ('C129', '215', 'File Room #2', 0),
-    ('C129', '216', 'Lab Room #1', 0),
+    ('C129', '216', 'Lab #1', 0),
     ('C129', '217', 'Exam Room', 0),
     ('C129', '218', 'Conference Room', 0),
     ('C129', '219', 'Social Work', 0),
     ('C129', '220', 'Storage', 0),
     ('C129', '221', '', 0),
+    ('C129', '222', '', 0),
     ('C129', '300', '', 0),
     ('C129', '301', '', 0),
     ('C129', '302', '', 0),
@@ -113,7 +114,7 @@ VALUES
     ('B109', '104', '', 0),
     ('B109', '105', '', 0),
     ('B109', '106', '', 0),
-    ('Home', 'Home', '', 0),
+    ('Home', 'Home', 'Home', 0),
     ('C129', 'L #1', 'Lobby - Front Entrance', 0),
     ('C212', 'HML', 'HML', 0)
 ;
@@ -364,10 +365,9 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
 
     -- constraints 
     FOREIGN KEY (staff_type_id)      REFERENCES combo_staff_type(id),
-    FOREIGN KEY (address1_state)     REFERENCES combo_USPS_state_abbrev(abbrev) 
+    FOREIGN KEY (address1_state)     REFERENCES combo_USPS_state_abbrev(abbrev),
+    FOREIGN KEY (staff_location_id)  REFERENCES combo_staff_location(id)
 
-    -- staff_address1_state references combo_USPS_state_abbrev but since it's 
-    -- a varchar, i'm not sure how to pass in an id into the combo table
 
 );
 
