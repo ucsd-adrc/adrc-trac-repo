@@ -20,8 +20,8 @@ export const MAIN_PAGES = {
   Protocols: "/protocols",
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
-  "Subject Reports": "#",
-  Administration: "#",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
