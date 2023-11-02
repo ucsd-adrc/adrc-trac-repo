@@ -178,3 +178,96 @@ insert into adrc.combo_subject_language (id, enum)
 values  (3, 'Bilingual (English + Spanish)'),
         (1, 'English Only'),
         (2, 'Spanish Only');
+
+/* begin subject contact combo tables */
+
+create table adrc.combo_subject_contact_type
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_type_enum
+            unique
+)
+
+alter table adrc.combo_subject_contact_type
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_type (id, enum)
+values  (1, 'Subject'),
+        (2, 'Informant'),
+        (3, 'Next of Kin'),
+        (4, 'Facility')
+
+create table adrc.combo_subject_contact_relationship
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_relationship_enum
+            unique
+)
+
+alter table adrc.combo_subject_contact_relationship
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_relationship (id, enum)
+values  (1, 'Partner'),
+        (2, 'Sibling'),
+        (3, 'Other NON RELATIVE'),
+        (4, 'Child'),
+        (5, 'Other relative'),
+        (6, 'Ex-spouse'),
+        (7, 'Parent'),
+        (8, 'Spouse'),
+        (9, 'In-law')
+
+create table adrc.combo_subject_contact_facility_type
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_facility_type_enum
+            unique
+)
+
+alter table adrc.combo_subject_contact_facility_type
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_facility_type (id, enum)
+values  (1, 'Independent Living'),
+        (2, 'Assisted Living'),
+        (3, 'SNF')
+
+create table adrc.combo_yes_no
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_yes_no_enum
+            unique
+)
+
+alter table adrc.combo_yes_no
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no (id, enum)
+values  (0, 'Yes'),
+        (1, 'No')
+
+create table adrc.combo_yes_no_unknown
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_yes_no_unknown_enum
+            unique
+)
+
+alter table adrc.combo_yes_no_unknown
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_unknown (id, enum)
+values  (0, 'Yes'),
+        (1, 'No'),
+        (9, 'Unknown')
