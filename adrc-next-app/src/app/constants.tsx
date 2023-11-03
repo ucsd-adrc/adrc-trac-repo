@@ -300,15 +300,17 @@ export const ENUM_STATES_ABBREV = {
 }
 
 export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
-  0: 'No',
-  1: 'Yes',
-  2: 'Yes, within past year',
-  3: 'Yes, more than year ago',
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'Yes, within past year',
+  4: 'Yes, more than year ago',
   9: 'Unknown',
 } as const
 
 export const ENUM_COMBO_YES_NO_UNKNOWN = {
-  0: 'No',
-  1: 'Yes',
+  0: '',
+  1: 'No',
+  2: 'Yes',
   9: 'Unknown',
 } as const
