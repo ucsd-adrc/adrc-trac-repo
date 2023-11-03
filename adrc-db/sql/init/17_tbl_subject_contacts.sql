@@ -6,8 +6,6 @@ create table adrc.tbl_subject_contacts
     create_by    varchar(255)             default ''::character varying,
     contact_type                        varchar(255)
     relationship_with_subject           varchar(255)
-    relationship_duration               varchar(255)
-    live_alone                          boolean default 0
     live_with_subject                   boolean
     mailing_address                     integer
     contact_for_scheduling              integer
@@ -15,11 +13,9 @@ create table adrc.tbl_subject_contacts
     first_name                          varchar(255)
     middle_name                         varchar(255)
     last_name                           varchar(255)
-    facility_type                       varchar(255)
     salutation                          varchar(255)
     salutation_2                        varchar(255)
     include_in_email_blasts             varchar(255) default 'No'
-    organization_company                varchar(255)
     address_street1                     varchar(255)
     address_street2                     varchar(255)
     address_city                        varchar(255)
