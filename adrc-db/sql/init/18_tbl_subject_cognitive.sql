@@ -65,14 +65,16 @@ VALUES
 CREATE TABLE IF NOT EXISTS adrc.table_subject_cognitive (
     id                                      INT             PRIMARY KEY AUTO_INCREMENT,
     create_date                             DATETIME        DEFAULT     CURRENT_TIMESTAMP
-                                            ON UPDATE       CURRENT_TIMESTAMP,
+                                                                ON UPDATE CURRENT_TIMESTAMP,
     create_by                               VARCHAR(255)    DEFAULT "",
     contact_memory_prob_onset_yr            VARCHAR(255),
-    contact_dx                              VARCHAR(255),
+    contact_dx                              VARCHAR(255)    REFERENCES adrc.Tbl_ComboDx
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
     contact_diagnosis_date                  VARCHAR(255),
-    contact_dx_source                       VARCHAR(255),
-    ms_brainscan                            VARCHAR(255),
-    ms_brainscan_type                       VARCHAR(255),
+    contact_dx_source                       VARCHAR(255)    REFERENCES adrc.tbl_combodx_source
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_brainscan                            VARCHAR(255),   -- not sure values for hardcoded combo list
+    ms_brainscan_type                       VARCHAR(255),   -- not sure values for hardcoded combo list
     ms_brainscan_date                       VARCHAR(255),
     cont_MemProb_desc                       TEXT,
     mmse                                    INT,
@@ -85,7 +87,8 @@ CREATE TABLE IF NOT EXISTS adrc.table_subject_cognitive (
     drs_date                                DATETIME,
     drs_comment                             VARCHAR(255),
     ms_day_date                             VARCHAR(255),
-    ms_day_category                         VARCHAR(255),
+    ms_day_category                         VARCHAR(255)    REFERENCES adrc.combo_subject_screen_category
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
     ms_day_wms_r_immediate_recall_A         VARCHAR(255),
     ms_day_wms_r_delayed_recall_A           VARCHAR(255),
     MoCA_visual                             INT,
@@ -100,22 +103,36 @@ CREATE TABLE IF NOT EXISTS adrc.table_subject_cognitive (
     MoCA_recall_cue_cat                     INT,
     MoCA_recall_cue_choice                  INT,
     MoCA_orient                             INT,
-    ms_day_self_assess_q1b                  VARCHAR(255),
-    ms_day_self_assess_q2b                  VARCHAR(255),
-    ms_day_self_assess_q3b                  VARCHAR(255),
-    ms_day_self_assess_q4b                  VARCHAR(255),
-    ms_day_self_assess_q5b                  VARCHAR(255),
-    ms_day_self_assess_q6b                  VARCHAR(255),
-    ms_day_self_assess_q7                   VARCHAR(255),
-    ms_day_self_assess_q8                   VARCHAR(255),
-    ms_day_self_assess_q9                   VARCHAR(255),
+    -- hard coded combo list (YES, NO); use instead of combo_yes_no? 
+    ms_day_self_assess_q1b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q2b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q3b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q4b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q5b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q6b                  VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q7                   VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q8                   VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
+    ms_day_self_assess_q9                   VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,
     ms_day_self_assess_q10                  INT,
-    ms_day_self_assess_q11                  VARCHAR(255),
-    contact_memory_prob                     VARCHAR(255),
+    ms_day_self_assess_q11                  VARCHAR(255),   -- not sure values for hardcoded combo list
+    contact_memory_prob                     VARCHAR(255)    REFERENCES adrc.combo_yes_no
+                                                                ON UPDATE CASCADE ON DELETE CASCADE,,
     CERAD_Trial1                            INT,
     CERAD_Trial2                            VARCHAR(255),
     CERAD_Trial3                            INT,
     CERAD_Delay                             INT,
     CERAD_Recog                             INT,
     ms_day_mmse                             INT
-)
+);
+
+ALTER TABLE adrc.table_subject_cognitive
+    OWNER TO "adrc-admin";
