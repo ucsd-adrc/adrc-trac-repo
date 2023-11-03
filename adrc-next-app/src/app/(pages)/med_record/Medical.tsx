@@ -1,12 +1,54 @@
 'use client'
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
+import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
+
 
 export function Medical({
     changeHandler
   }: {
     changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   }){
+
+    const dropdownFields = [
+        {
+          labelName: "stroke",
+          labelPrompt: "Stroke",
+          defaultValue: "ms_stroke_memo"
+        },
+        {
+          labelName: "cancer",
+          labelPrompt: "Cancer",
+          defaultValue: "ms_cancer_memo"
+        },
+        {
+          labelName: "diabetes",
+          labelPrompt: "Diabetes Insulin Dep",
+          defaultValue: ""
+        },
+        {
+          labelName: "head-injury",
+          labelPrompt: "Head Injury",
+          defaultValue: "ms_head-injury_memo"
+        },
+        {
+          labelName: "psychiatric",
+          labelPrompt: "Psychiatric Diagnosis",
+          defaultValue: "ms_psychiatric_memo"
+        },
+        {
+          labelName: "dementia",
+          labelPrompt: "Dementia Diagnosis",
+          defaultValue: "ms_dementia_memo"
+        },
+        {
+          labelName: "mci",
+          labelPrompt: "MCI Diagnosis",
+          defaultValue: "ms_mci_memo"
+        },
+        // Add more dropdown fields here
+      ];
+
     return (
         <main className="sm:overflow-auto min-w-[640px]">
             <section className="mt-5 p-5">
@@ -14,112 +56,106 @@ export function Medical({
 
                 <div className="flex flex-wrap gap-10 p-10">
 
-                    <div className="flex flex-col gap-5">
-
-                        <div id="Condition" className="space-y-3">
+                    {/* <div className="flex flex-col gap-5"> */}
+                        <div id="Condition" className="space-y-5 flex-container">
                             <h2>Grouping #1</h2>
                             <div className="border border-blue-700 p-5 space-y-5">
-                                <div className="flex flex-wrap gap-20">
-                                    <h3>Condition</h3>
+                                <div className="flex flex-row gap-8">
+                                    <h3 className="pr-20">Condition</h3>
                                     <h3>Yes/No</h3>
                                 </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="heart-attack"
-                                        labelPrompt="Heart Attack"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="heart-attack-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_heartattack_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
+
+                                <div className="flex flex-col gap-5">
+                                    {dropdownFields.map((field) => (
+                                        <div key={field.labelName} className="flex flex-row gap-5">
+                                        <Dropdown
+                                            labelName={field.labelName}
+                                            labelPrompt={field.labelPrompt}
+                                            labelStyles="w-[12rem]"
+                                            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN_MED_HX)}
+                                            defaultValue={"Unknown"}
+                                            onChange={changeHandler}
+                                            inputStyles="w-12 text-clip overflow-hidden"
                                         />
+                                        {field.defaultValue !== "" ? (
+                                            <FormField
+                                            inputType="text"
+                                            labelName={`${field.labelName}-memo`}
+                                            labelPrompt=""
+                                            labelStyles="w-[1rem]"
+                                            defaultValue={field.defaultValue}
+                                            onBlur={changeHandler}
+                                            onKeyDown={changeHandler}
+                                            />
+                                        ) : null}
+                                        </div>
+                                    ))}       
                                 </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="pacemaker"
-                                        labelPrompt="Pacemaker"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="pacemaker-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_pacemaker_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="other-heart"
-                                        labelPrompt="Other Heart Problems"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="other-heart-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_otherheart_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="stroke"
-                                        labelPrompt="Stroke"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="stroke-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_stroke_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="hypertenstion"
-                                        labelPrompt="Hypertension"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="hypertension-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_hypertension_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                                <Dropdown
-                                    labelName="diabetes"
-                                    labelPrompt="Diabetes Insulin Dep"
-                                    labelStyles="w-[10rem]"
-                                    className="flex gap-3 w-1/2"
-                                />
-                            </div>
+                            </div> 
                         </div>
 
 
+                        <div id="Treatments" className="space-y-5 flex-container w-1/2">
+                            <h2>Treatments</h2>
 
-                        <div id="Biomarker Contraindications" className="space-y-3">
+                            <div className="border border-blue-700 p-5 space-y-5 h-5/6">
+                                <div className="flex flex-row gap-8">
+                                    <h3 className="pr-20">Treatment</h3>
+                                    <h3>Yes/No</h3>
+                                    <h3>Memo</h3>
+                                </div>
+                                <div className="flex flex-wrap gap-5">
+                                    <Dropdown
+                                        labelName="disease-modify"
+                                        labelPrompt="Disease Modifying"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
+                                    />
+                                    <FormField
+                                        inputType="text"
+                                        labelName="disease-modify-memo"
+                                        labelPrompt=""
+                                        labelStyles="w-[1rem]"
+                                        defaultValue={"ms_disease-modify_memo"}
+                                        onBlur={changeHandler}
+                                        onKeyDown={changeHandler}
+                                    />
+                                </div>
+                                <h4>(i.e. Lecanemab, Donanemab) </h4>
+                                <div className="flex flex-wrap gap-5">
+                                    <Dropdown
+                                        labelName="symptomatic"
+                                        labelPrompt="Symptomatic"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
+                                    />
+                                    <FormField
+                                        inputType="text"
+                                        labelName="symptomatic-memo"
+                                        labelPrompt=""
+                                        labelStyles="w-[1rem]"
+                                        defaultValue={"ms_symptomatic_memo"}
+                                        onBlur={changeHandler}
+                                        onKeyDown={changeHandler}
+                                    />
+                                </div>
+                                <h4>(i.e. cholinesterase inhibitors, Exeioni, Aricept,...) </h4>
+                            </div>
+                        </div>
+                    {/* </div> */}
+                    {/* <div className="flex flex-col gap-5"> */}
+                        <div id="Biomarker Contraindications" className="space-y-5 flex-container w-3/7">
                             <h2>Biomarker Contraindications</h2>
 
-                            <div className="border border-blue-700 p-5 space-y-5">
-                                <div className="flex flex-wrap gap-20">
-                                    <h3>Conditions</h3>
+                            <div className="border border-blue-700 p-5 space-y-5 h-4/5">
+                                <div className="flex flex-row gap-8">
+                                    <h3 className="pr-20">Treatment</h3>
                                     <h3>Yes/No</h3>
                                     <h3>Memo</h3>
                                 </div>
@@ -127,7 +163,11 @@ export function Medical({
                                     <Dropdown
                                         labelName="lpcontraindications"
                                         labelPrompt="LP Contraindications"
-                                        labelStyles="w-[10rem]"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
@@ -143,66 +183,18 @@ export function Medical({
                                     <Dropdown
                                         labelName="mricontraindications"
                                         labelPrompt="MRI Contraindications"
-                                        labelStyles="w-[10rem]"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
                                         labelName="mricontraindications-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"ms_pdmeds_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-
-
-
-                    <div className="flex flex-col gap-5">
-
-                        <div id="Treatments" className="space-y-3">
-                            <h2>Treatments</h2>
-
-                            <div className="border border-blue-700 p-5 space-y-5">
-                                <div className="flex flex-wrap gap-20">
-                                    <h3>Treatment</h3>
-                                    <h3>Yes/No</h3>
-                                    <h3>Memo</h3>
-                                </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="admeds"
-                                        labelPrompt="AD Meds"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="admeds-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_admeds_memo"}
-                                        onBlur={changeHandler}
-                                        onKeyDown={changeHandler}
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5">
-                                    <Dropdown
-                                        labelName="pdmeds"
-                                        labelPrompt="PD Meds"
-                                        labelStyles="w-[10rem]"
-                                    />
-                                    <FormField
-                                        inputType="text"
-                                        labelName="pdmeds-memo"
-                                        labelPrompt=""
-                                        labelStyles="w-[1rem]"
-                                        defaultValue={"ms_pdmeds_memo"}
+                                        defaultValue={"mricontraindications_memo"}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -211,123 +203,33 @@ export function Medical({
                         </div>
 
 
-                        <div id="Fammily Hx" className="space-y-3">
+                        <div id="Fammily Hx" className="space-y-5 flex-container w-1/2">
                             <h2>Family Hx</h2>
 
-                            <div className="border border-blue-700 p-5 space-y-5">
+                            <div className="border border-blue-700 p-5 space-y-5 h-4/5">
                                 <Dropdown
                                         labelName="familypdmeds"
-                                        labelPrompt="Family Hx of PD?"
-                                        labelStyles="w-[10rem]"
+                                        labelPrompt="Family Hx of AD or Dementia?"
+                                        labelStyles="w-[15rem]"
                                         className="flex gap-3 w-3/5"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
                                     />
-                                <div className="flex flex-wrap gap-20 px-5">
-                                    <h4>If Positive Fam Hx</h4>
-                                    <h4>Relatives with PD</h4>
-                                    <h4>Age Onset</h4>
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-pd-1"
-                                        labelPrompt="Relative #1"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-1"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-pd-2"
-                                        labelPrompt="Relative #2"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-2"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-pd-3"
-                                        labelPrompt="Relative #3"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-3"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
-
-
-                                <Dropdown
-                                        labelName="familyadmeds"
-                                        labelPrompt="Family Hx of AD?"
-                                        labelStyles="w-[10rem]"
-                                        className="flex gap-3 w-3/5"
-                                    />
-                                <div className="flex flex-wrap gap-20 px-5">
-                                    <h4>If Positive Fam Hx</h4>
-                                    <h4>Relatives with AD</h4>
-                                    <h4>Age Onset</h4>
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-ad-1"
-                                        labelPrompt="Relative #1"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-1"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-ad-2"
-                                        labelPrompt="Relative #2"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-2"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
-                                <div className="flex flex-wrap gap-5 px-5">
-                                    <Dropdown
-                                        labelName="relative-ad-3"
-                                        labelPrompt="Relative #3"
-                                        labelStyles="w-[13rem]"
-                                    />
-                                    <Dropdown
-                                        labelName="age-onset-3"
-                                        labelPrompt=""
-                                        labelStyles="w-[8rem]"
-                                    />
-                                </div>
+                                <FormField
+                                    inputType="text"
+                                    labelName="familyhx-notes"
+                                    labelPrompt="Family Hx Notes:"
+                                    labelStyles="w-[12rem]"
+                                    defaultValue={""}
+                                    onBlur={changeHandler}
+                                    onKeyDown={changeHandler}
+                                />
                             </div>
                         </div>
-                    </div>  
+                    {/* </div>   */}
                 </div>
-                <div id="Commnets" className="space-y-3 w-1/2">
-                        <h2>All Other Med Hx Comments</h2>
-                        <FormField
-                            inputType="textarea"
-                            labelName="comments-memo"
-                            labelPrompt=""
-                            labelStyles="w-[0rem]"
-                            defaultValue={"ms_memo"}
-                            onBlur={changeHandler}
-                            onKeyDown={changeHandler}
-                        />
-                    </div>
-
             </section> 
         </main>
     );

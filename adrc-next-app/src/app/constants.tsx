@@ -298,3 +298,17 @@ export const ENUM_STATES_ABBREV = {
   49: 'WI',
   50: 'WY',
 }
+
+export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
+  0: 'No',
+  1: 'Yes',
+  2: 'Yes, within past year',
+  3: 'Yes, more than year ago',
+  9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_YES_NO_UNKNOWN = {
+  0: 'No',
+  1: 'Yes',
+  9: 'Unknown',
+} as const
