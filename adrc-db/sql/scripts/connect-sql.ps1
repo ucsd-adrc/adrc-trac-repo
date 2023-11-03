@@ -1,10 +1,9 @@
 param(
     [switch]$asAdmin = $false,
-    [switch]$shell = $false,
-    [ValidateSet("adrc", "test", "transfers")]$database
+    [switch]$shell = $false
 )
 
-# Connect to an interactive MySQL Shell session on the MySQL container
+# Connect to an interactive postgres Shell session on the db container
 # 
 # Docker command:
 #   exec                    execute a command on a running container
@@ -14,22 +13,15 @@ param(
 #   -(t)ty:                 allocates a psuedo tty (terminal) for interacting w/ user input
 # 
 # Command:
-#   mysql                   mysql shell for interacting w/ mysql server
+#   psql                    shell for interacting w/ postgres server
 # 
 # Command args (w/ defaults):
-#   -hadrc-sql              (h)ostname: adrc-sql
-#   -uadrc-user             (u)ser:     adrc-user   | root
-#   -padrc-pw               (p)assword: adrc-pw     | admin-secret
-#   -Dadrc                  (database): adrc | test | transfers | ""
+#   -Uadrc-user             (u)ser:     adrc_user   | adrc-admin
+#   -dadrc                  (d)atabase: adrc
 
-$user = if ($asAdmin) { "root" } else { "adrc-user" }
-$pass = if ($asAdmin) { "admin-secret" } else { "adrc-pw" }
+$user = if ($asAdmin) { "adrc-admin" } else { "adrc_user" }
 
-$exec_cmd = "mysql -hadrc-sql -u$user -p$pass"
-
-if ($database) {
-    $exec_cmd += " -D$database"
-}
+$exec_cmd = "psql -U$user -dadrc"
 
 if ($shell) {
     $exec_cmd = "/bin/bash"
