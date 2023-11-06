@@ -15,7 +15,7 @@ create table adrc.tbl_subject_medical
             on update cascade,
     ms_pacemaker_memo                                           varchar(255),
     ms_otherheart                                               integer
-        constraint tbl_subject_medical_ms_otherheart _fk
+        constraint tbl_subject_medical_ms_otherheart_fk
             references adrc.combo_yes_no_med_hx
             on update cascade,
     ms_otherheart_memo                                          varchar(255),
@@ -33,16 +33,16 @@ create table adrc.tbl_subject_medical
         constraint tbl_subject_medical_ms_diabetes_insulinDep_fk
             references adrc.combo_yes_no_med_hx
             on update cascade,
-    demographic_procedure_agree_lumbar_puncture_con             integer
-        constraint tbl_subject_medical_demographic_procedure_agree_lumbar_puncture_con_fk
+    procedure_agree_lumbar_puncture_con             integer
+        constraint tbl_subject_medical_procedure_agree_lumbar_puncture_con_fk
             references adrc.combo_yes_no_unknown
             on update cascade,
-    demographic_procedure_agree_consent_lumbar_puncture_note    text,
-    demographic_procedure_agree_consent_imaging_con             integer
-        constraint tbl_subject_medical_demographic_procedure_agree_consent_imaging_con_fk
+    procedure_agree_consent_lumbar_puncture_note    text,
+    procedure_agree_consent_imaging_con             integer
+        constraint tbl_subject_medical_procedure_agree_consent_imaging_con_fk
             references adrc.combo_yes_no_unknown
             on update cascade,
-    demographic_procedure_agree_consent_imaging_note            text,
+    procedure_agree_consent_imaging_note            text,
     ms_notes                                                    text,
     ms_admeds                                                   integer
         constraint tbl_subject_medical_ms_admeds_fk
