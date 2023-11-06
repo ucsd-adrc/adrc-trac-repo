@@ -86,14 +86,14 @@ create table adrc.tbl_subject_demographics
             references adrc.combo_demographic_language_degree
             on update cascade,
     language_2_degree_id                                        integer
-        constraint tbl_subject_demographics_language_1_degree_id_fk
+        constraint tbl_subject_demographics_language_2_degree_id_fk
             references adrc.combo_demographic_language_degree
             on update cascade,
     language_3_degree_id                                        integer
-        constraint tbl_subject_demographics_language_1_degree_id_fk
+        constraint tbl_subject_demographics_language_3_degree_id_fk
             references adrc.combo_demographic_language_degree
             on update cascade,
-    comments                                                    text,
+    comments                                                    text
 );
 
 alter table adrc.tbl_subject_demographics
