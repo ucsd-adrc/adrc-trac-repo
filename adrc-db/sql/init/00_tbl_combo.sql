@@ -289,9 +289,9 @@ alter table adrc.combo_subject_ageon
     owner to "adrc-admin";
 
 insert into adrc.combo_subject_ageon (id, enum)
-values  (0, "40's"),
-        (1, "50's"),
-        (2, "60's"),
-        (3, "70's"),
-        (4, "80's"),
-        (5, "90's");
+values  (0, '40''s'),
+        (1, '50''s'),
+        (2, '60''s'),
+        (3, '70''s'),
+        (4, '80''s'),
+        (5, '90''s');
