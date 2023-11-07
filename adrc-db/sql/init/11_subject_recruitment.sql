@@ -1,7 +1,11 @@
-create table adrc.tbl_recruitment_referral
+create table adrc.tbl_recruitment
 (
     id                      serial
         primary key,
+    subject_id              integer,
+        constraint tbl_recruitment_referral_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade
     exclude_all_protocols   boolean,
     exclude_all_date        timestamp with time zone,
     exclude_all_reason      text,
@@ -17,13 +21,14 @@ create table adrc.tbl_recruitment_referral
     initial_contact_date    timestamp with time zone,
     referral_comments       text,
     comments                text,
-    subject_id              integer
-        constraint tbl_recruitment_referral_subject_id_fk
-            references adrc.tbl_subject
-            on update cascade
+    med_record_packet_mailed_date_1         timestamp with time zone,
+    med_record_packet_mailed_date_2         timestamp with time zone,
+    med_record_signed_auth_receive_date     timestamp with time zone,
+    med_record_permission_receive_date      timestamp with time zone,
+    med_record_enrollment_status_send_date  timestamp with time zone,
 );
 
-alter table adrc.tbl_recruitment_referral
+alter table adrc.tbl_recruitment
     owner to "adrc-admin";
 
 
