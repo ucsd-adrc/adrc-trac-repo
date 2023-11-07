@@ -1,6 +1,18 @@
 INSERT INTO adrc.tbl_staff
+(
+    id,
+    create_date,
+    create_by,
+    first_name,
+    middle_name,
+    last_name,
+    organization,
+    department,
+    tel_primary,
+    fax_primary
+)
 SELECT
-    staff_rec_id                AS staff,
+    staff_rec_id                AS id,
     CURRENT_TIMESTAMP           AS create_date,
     COALESCE(create_by, '')     AS create_by,
     COALESCE(staff_fname, '')   AS first_name,
