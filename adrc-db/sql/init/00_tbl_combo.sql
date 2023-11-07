@@ -182,10 +182,10 @@ values  (3, 'Bilingual (English + Spanish)'),
 -- for tbl_subject_medical
 create table adrc.combo_yes_no_med_hx
 (
-    id   serial
+    yes_no_unknown_rec_id   serial
         constraint combo_yes_no_med_hx_pk
             primary key,
-    enum varchar(255)
+    yes_no_unknown varchar(255)
         constraint combo_yes_no_med_hx_enum
             unique
 );
@@ -193,7 +193,7 @@ create table adrc.combo_yes_no_med_hx
 alter table adrc.combo_yes_no_med_hx
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no_med_hx (id, enum)
+insert into adrc.combo_yes_no_med_hx (yes_no_unknown_rec_id, yes_no_unknown)
 values  (0, 'No'),
         (1, 'Yes'),
         (2, 'Yes, within past year'),
@@ -202,10 +202,10 @@ values  (0, 'No'),
 
 create table adrc.combo_yes_no_unknown
 (
-    id   serial
+    yes_no_unknown_rec_id   serial
         constraint combo_yes_no_unknown_pk
             primary key,
-    enum varchar(255)
+    yes_no_unknown varchar(255)
         constraint combo_yes_no_unknown_enum
             unique
 );
@@ -213,7 +213,7 @@ create table adrc.combo_yes_no_unknown
 alter table adrc.combo_yes_no_unknown
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no_unknown (id, enum)
+insert into adrc.combo_yes_no_unknown (yes_no_unknown_rec_id, yes_no_unknown)
 values  (0, 'No'),
         (1, 'Yes'),
         (9, 'Unknown');
