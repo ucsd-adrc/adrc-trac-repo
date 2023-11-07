@@ -1,31 +1,31 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, ENUM_STAFF } from "@/app/constants";
-import Wrapper, { ProtocolData, StaffData } from "./page";
+import { ProtocolData, StaffData } from "./page";
 import { useMemo } from "react";
+import { getFullName } from "../subjects/page";
 
 export function ProtocolInfo({
   protocolData,
-  staffs,
+  staffList,
   changeHandler
 }: {
   protocolData: ProtocolData,
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
-  staffs: StaffData[]
+  staffList: StaffData[]
 }) {
 
-  const staffSearchList = useMemo(() => (
-    <datalist id="staffSearchList" className="w-full absolute">
-      {
-        staffs.map(staff => (
-          <option key={staff.id} value={`${staff.last_name}, ${staff.first_name}`} />
-        ))
-      }
-    </datalist>),
-    [staffs]
+  const staffSearchList = useMemo(() => staffList.reduce((
+    acc: { [key: number]: string },
+    staff,
+    ind
+  ) => {
+    acc[ind+1] = getFullName(staff)
+    return acc
+  }, {0: ""}),
+    [staffList]
   )
-  
-  console.log(staffSearchList);
+
   return (
     <section className="space-y-10">
       <div id="protocolOverview" className="space-y-3">
@@ -49,7 +49,7 @@ export function ProtocolInfo({
             labelPrompt="Primary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
-            memDatalist={staffSearchList.props.children}
+            datalist={staffSearchList}
             defaultValue={protocolData.primary_investigator_id}
             onChange={changeHandler}
           />
@@ -58,7 +58,7 @@ export function ProtocolInfo({
             labelPrompt="Secondary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
-            memDatalist={staffSearchList.props.children}
+            datalist={staffSearchList}
             defaultValue={protocolData.secondary_investigator_id}
             onChange={changeHandler}
           />
