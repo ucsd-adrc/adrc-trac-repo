@@ -64,6 +64,9 @@ CREATE TABLE IF NOT EXISTS adrc.combo_staff_location (
     UNIQUE(suite, room)
 );
 
+
+
+
 INSERT IGNORE INTO adrc.combo_staff_location
     (suite, room, description, sort_order)
 
@@ -118,6 +121,17 @@ VALUES
     ('C129', 'L #1', 'Lobby - Front Entrance', 0),
     ('C212', 'HML', 'HML', 0)
 ;
+
+/* Update the new combo table id column*/
+-- UPDATE adrc.combo_staff_location 
+-- SET adrc.combo_staff_location.id  = transfers.combo_staff_location.location_rec_id 
+
+-- WHERE  adrc.combo_staff_location.room =  transfers.combo_staff_location.location_room
+-- AND   adrc.combo_staff_location.description =  transfers.combo_staff_location.location_description;
+
+
+
+
 
 
 CREATE TABLE IF NOT EXISTS adrc.combo_USPS_state_abbrev(
