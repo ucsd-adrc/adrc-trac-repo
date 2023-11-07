@@ -11,8 +11,8 @@ CREATE TABLE test.combo_facilitating_program AS TABLE adrc.combo_facilitating_pr
 DROP TABLE IF EXISTS test.tbl_subject;
 CREATE TABLE test.tbl_subject AS TABLE adrc.tbl_subject;
 
-DROP TABLE IF EXISTS test.tbl_recruitment_referral;
-CREATE TABLE test.tbl_recruitment_referral AS TABLE adrc.tbl_recruitment_referral;
+DROP TABLE IF EXISTS test.tbl_recruitment;
+CREATE TABLE test.tbl_recruitment AS TABLE adrc.tbl_recruitment;
 
 DROP TABLE IF EXISTS test.tbl_staff;
 CREATE TABLE test.tbl_staff AS TABLE adrc.tbl_staff;
