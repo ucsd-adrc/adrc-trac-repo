@@ -10,16 +10,7 @@ SELECT
     staff_adrc_ck               AS is_from_adrc,
     staff_prom_ck               AS is_promatora,
     staff_type_rec_id           AS staff_type_id, 
-
-    (SELECT adrc.tbl_staff.id
-        FROM    adrc.tbl_staff
-        JOIN    transfers.combo_staff_location
-        ON      adrc.tbl_staff.staff_location_id = location_rec_id
-        WHERE   transfers.combo_staff_location.locaton_suite = adrc.combo_staff_location.suite
-        AND     transfers.combo_staff_location.location_room = adrc.combo_staff_location.room
-    )                           AS staff_location_id,
-  
-
+    C.id                        AS staff_location_id,
     staff_url                   AS staff_url,  
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
@@ -44,8 +35,11 @@ SELECT
     outreach_visit_made         AS outreach_visit_date, 
     staff_visit_notes           AS visit_notes
 
-
-FROM transfers.tbl_staff
-JOIN adrc.combo_staff_location
+FROM transfers.tbl_staff AS A
+LEFT JOIN transfers.combo_staff_location AS B 
+    ON A.location_rec_id = B.location_rec_id
+LEFT JOIN adrc.combo_staff_location AS C 
+    ON  B.locaton_suite = C.suite
+    AND B.location_room = C.room
 ORDER BY staff_rec_id
 
