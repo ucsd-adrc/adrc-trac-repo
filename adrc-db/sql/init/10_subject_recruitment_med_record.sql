@@ -15,11 +15,6 @@ create table adrc.tbl_recruitment_med_record
     response_date                               timestamp with time zone,
     request_note                                text,
     request_sent                                boolean,
-    packet_mailed_date_1                        timestamp with time zone,
-    packet_mailed_date_2                        timestamp with time zone,
-    signed_auth_received                        timestamp with time zone,
-    perm_provide_enrollment_status_receive_date timestamp with time zone,
-    enrollment_status_send_date                 timestamp with time zone
 );
 
 alter table adrc.tbl_recruitment_med_record
