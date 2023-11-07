@@ -14,7 +14,7 @@ create table adrc.tbl_recruitment_med_record
     request_date                                timestamp with time zone,
     response_date                               timestamp with time zone,
     request_note                                text,
-    request_sent                                boolean,
+    request_sent                                boolean
 );
 
 alter table adrc.tbl_recruitment_med_record
