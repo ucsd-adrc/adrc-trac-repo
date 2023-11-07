@@ -45,7 +45,7 @@ export function ProtocolInfo({
         />
         <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="primaryPI"
+            labelName="primary_investigator_id"
             labelPrompt="Primary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
@@ -54,7 +54,7 @@ export function ProtocolInfo({
             onChange={changeHandler}
           />
           <Dropdown
-            labelName="secondaryPI"
+            labelName="secondary_investigator_id"
             labelPrompt="Secondary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
