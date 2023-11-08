@@ -17,5 +17,3 @@ create table adrc.tbl_subject
 
 alter table adrc.tbl_subject
     owner to "adrc-admin";
-
-
