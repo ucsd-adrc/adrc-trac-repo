@@ -1,6 +1,6 @@
 INSERT INTO adrc.tbl_protocol_info
 (
-    -- general_info
+    -- general_info section
     primary_investigator_id,
     secondary_investigator_id,
     funding_src_id,
@@ -15,7 +15,7 @@ INSERT INTO adrc.tbl_protocol_info
     enrollment_end_date,
     assigned_subjects_count,
 
-    -- subject_type
+    -- subject_type section
     adrc_enroll_is_necessary,
     subject_dx_normal,
     subject_dx_mci,
@@ -38,17 +38,22 @@ INSERT INTO adrc.tbl_protocol_info
     subject_lang_spanish,
     subject_lang_bilingual,
 
-    -- protocol.protocol_data.study_procedure info
+    -- study_procedure section
     scanner_type_id,
     scanner_location,
     require_blood_work,
     require_mri,
     require_neuropsych_testing,
     require_lumbar_puncture,
+
+    -- Still need to figure out how to map existing pet to tau/amyloids
     -- require_pet_tau,
     -- require_pet_amyloid,
+
+    -- New fields, don't exist in the db yet.
     -- require_skin_biopsy,
     -- require_brain_autopsy,
+
     require_other,
     require_other_note
 )
