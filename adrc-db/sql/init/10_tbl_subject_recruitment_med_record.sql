@@ -19,4 +19,3 @@ create table adrc.tbl_recruitment_med_record
 
 alter table adrc.tbl_recruitment_med_record
     owner to "adrc-admin";
-
