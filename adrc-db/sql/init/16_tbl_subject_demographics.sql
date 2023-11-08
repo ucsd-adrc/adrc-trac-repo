@@ -5,10 +5,15 @@ create table adrc.tbl_subject_demographics
     create_date                                                 timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                                                   varchar(255)             default ''::character varying,
     dob                                                         date,
+    demographic_sex_at_birth_id                                 integer
+        constraint tbl_subject_demographics_demographic_sex_at_birth_id_fk
+            references adrc.combo_demographic_sex_at_birth
+            on update cascade,
     demographic_gender_id                                       integer
         constraint tbl_subject_demographics_demographic_gender_id_fk
             references adrc.combo_demographic_gender
             on update cascade,
+    demographic_gender_other                                    varchar(255)        
     demographic_marital_status_id                               integer
         constraint tbl_subject_demographics_demographic_marital_status_id_fk
             references adrc.combo_demographic_marital_status
@@ -39,24 +44,8 @@ create table adrc.tbl_subject_demographics
             references adrc.combo_demographic_country_origin
             on update cascade,
     education_comment                                           text,
-    education_literate                                          integer
-        constraint tbl_subject_demographics_education_literate_fk
-            references adrc.combo_yes_no_maybe
-            on update cascade,
     education_potential                                         varchar(255),
-    study_partner                                               integer
-        constraint tbl_subject_demographics_study_partner_fk
-            references adrc.combo_yes_no_maybe
-            on update cascade,
-    vip                                                         integer
-        constraint tbl_subject_demographics_vip_fk
-            references adrc.combo_yes_unknown
-            on update cascade,
     informant                                                   integer,
-    ucsd_med_rec_number                                         varchar(255),
-    ucsd_billing_number                                         varchar(255),
-    ucsd_billing_expiration                                     date,
-    guid                                                        varchar(255),
     demographic_language_1_id                                   integer
         constraint tbl_subject_demographics_demographic_language_1_id_fk
             references adrc.combo_demographic_language
@@ -93,7 +82,6 @@ create table adrc.tbl_subject_demographics
         constraint tbl_subject_demographics_demographic_language_3_degree_id_fk
             references adrc.combo_demographic_language_degree
             on update cascade,
-    comments                                                    text
 );
 
 alter table adrc.tbl_subject_demographics
