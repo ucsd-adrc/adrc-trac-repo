@@ -1,14 +1,6 @@
-INSERT INTO adrc.tbl_protocol
+INSERT INTO adrc.tbl_protocol_info
 (
-    id,
-    create_date,
-    create_by,
-    status_id,
-    start_date,
-    end_date,
-    title,
-    abbreviation,
-    description,
+    -- general_info
     primary_investigator_id,
     secondary_investigator_id,
     funding_src_id,
@@ -22,8 +14,9 @@ INSERT INTO adrc.tbl_protocol
     enrollment_start_date,
     enrollment_end_date,
     assigned_subjects_count,
+
+    -- subject_type
     adrc_enroll_is_necessary,
-    -- protocol.protocol_data.subject_type info
     subject_dx_normal,
     subject_dx_mci,
     subject_dx_ad,
@@ -33,16 +26,18 @@ INSERT INTO adrc.tbl_protocol
     subject_dx_pdmci,
     subject_dx_psp,
     subject_dx_cbd,
+
     subject_age_min,
     subject_age_max,
     subject_moca_min,
     subject_moca_max,
     subject_mmse_min,
     subject_mmse_max,
-    -- subject_language_id,
+
     subject_lang_english,
     subject_lang_spanish,
     subject_lang_bilingual,
+
     -- protocol.protocol_data.study_procedure info
     scanner_type_id,
     scanner_location,
@@ -50,34 +45,29 @@ INSERT INTO adrc.tbl_protocol
     require_mri,
     require_neuropsych_testing,
     require_lumbar_puncture,
+    -- require_pet_tau,
+    -- require_pet_amyloid,
+    -- require_skin_biopsy,
+    -- require_brain_autopsy,
     require_other,
     require_other_note
 )
-SELECT 
-    A.protocol_rec_id                           AS id,
-    COALESCE(create_date, CURRENT_DATE)         AS create_date,
-    COALESCE(create_by, '')                     AS create_by,
-    B.id                                        AS status_id,
-    A.protocol_start_date                       AS start_date,
-    A.protocol_end_date                         AS end_date,
-    A.protocol_title                            AS title,
-    A.protocol_abbreviation                     AS abbreviation,
-    A.protocol_description                      AS description,
-    A.primary_investigator_rec_id               AS primary_investigator_id,
-    A.secondary_investigator_rec_id             AS secondary_investigator_id,
-    C.id                                        AS funding_src_id,
-    A.funding_period_begin                      AS funding_start_date,
-    A.funding_period_end                        AS funding_end_date,
-    A.grant_number                              AS grant_key,
-    A.protocol_ucsd_IRB_Number                  AS ucsd_IRB_key,
-    A.protocol_ucsd_IRB_submit_date             AS ucsd_IRB_initial_approval_date,
-    A.protocol_ucsd_IRB_approval_date           AS ucsd_IRB_current_approval_date,
-    A.protocol_ucsd_IRB_expire_date             AS ucsd_IRB_expire_date,
-    A.enrollment_period_start_date              AS enrollment_start_date,
-    A.enrollment_period_end_date                AS enrollment_end_date,
-    A.protocol_number_of_subjects               AS assigned_subjects_count,
-    A.adrc_enroll_necessary_yes                 AS adrc_enroll_is_necessary,
-    -- protocol.protocol_data.subject_type info
+SELECT
+    primary_investigator_rec_id         AS primary_investigator_id,
+    secondary_investigator_rec_id       AS secondary_investigator_id,
+    B.id                                AS funding_src_id,
+    funding_period_begin                AS funding_start_date,
+    funding_period_end                  AS funding_end_date,
+    grant_number                        AS grant_key,
+    "protocol_ucsd_IRB_Number"          AS ucsd_IRB_key,
+    "protocol_ucsd_IRB_submit_date"     AS ucsd_IRB_initial_approval_date,
+    "protocol_ucsd_IRB_approval_date"   AS ucsd_IRB_current_approval_date,
+    "protocol_ucsd_IRB_expire_date"     AS ucsd_IRB_expire_date,
+    enrollment_period_start_date        AS enrollment_start_date,
+    enrollment_period_end_date          AS enrollment_end_date,
+    protocol_number_of_subjects         AS assigned_subjects_count,
+    adrc_enroll_necessary_yes           AS adrc_enroll_is_necessary,
+
     dx_normal   AS subject_dx_normal,
     dx_mci      AS subject_dx_mci,
     dx_ad       AS subject_dx_ad,
@@ -93,6 +83,8 @@ SELECT
     moca_max    AS subject_moca_max,
     mmse_min    AS subject_mmse_min,
     mmse_max    AS subject_mmse_max,
+
+    -- attempt to transcribe existing multiple switches for language into a combo table:
     -- CASE 
     --     WHEN A.english_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'English Only')
     --     WHEN A.spanish_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Spanish Only')
@@ -101,9 +93,9 @@ SELECT
     english_only        AS subject_lang_english,
     spanish_only        AS subject_lang_spanish,
     english_and_spanish AS subject_lang_bilingual,
-    -- protocol.protocol_data.study_procedure info
-    D.id                    AS scanner_type_id,
-    scannerLocation         AS scanner_location,
+
+    C.id                    AS scanner_type_id,
+    "scannerLocation"       AS scanner_location,
     require_blood           AS require_blood_work,
     protocol_requires_mri   AS require_mri,
     require_neuropsych      AS require_neuropsych_testing,
@@ -111,7 +103,7 @@ SELECT
     require_other,
     require_other_note
 FROM transfer.tbl_protocol AS A
-LEFT JOIN adrc.combo_protocol_status    AS B ON A.protocol_status = B.id
-LEFT JOIN adrc.combo_funding_src        AS C ON A.funding_source = C.enum
-LEFT JOIN adrc.combo_scanner_type       AS D ON A.scannerType = D.enum
-;
+LEFT JOIN adrc.combo_funding_src AS B
+    ON A.funding_source = B.enum
+LEFT JOIN adrc.combo_scanner_type AS C
+    ON A."scannerType" = C.enum
