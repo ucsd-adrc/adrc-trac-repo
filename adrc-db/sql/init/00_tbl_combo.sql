@@ -202,6 +202,24 @@ values  ('No'),
 
 -- demographic combo tables
 
+create table adrc.combo_demographic_sex_at_birth
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_demographic_sex_at_birth_enum
+            unique
+);
+
+alter table adrc.combo_demographic_sex_at_birth
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_sex_at_birth (id, enum)
+values  (1, 'Male'),
+        (2, 'Female')
+        (3, 'Don''t know')
+        (4, 'Prefer not to answer');
+
 create table adrc.combo_demographic_gender
 (
     id   serial
@@ -215,8 +233,15 @@ alter table adrc.combo_demographic_gender
     owner to "adrc-admin";
 
 insert into adrc.combo_demographic_gender (id, enum)
-values  (1, 'Male'),
-        (2, 'Female');
+values  (1, 'Man'),
+        (2, 'Woman'),
+        (3, 'Transgender man'),
+        (4, 'Transgender woman'),
+        (5, 'Non-binary/genderqueer'),
+        (6, 'Two-Spirit (if you are AIAN)'),
+        (7, 'I use a different term (SPECIFY)'),
+        (8, 'Don''t know '),
+        (9, 'Prefer not to answer');
 
 
 create table adrc.combo_demographic_marital_status
