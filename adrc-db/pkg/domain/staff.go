@@ -11,6 +11,7 @@ type Staff struct {
 	CreateDate        time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy          string    `json:"create_by" validate:"required"`
 	IsActive          bool      `json:"is_active"`
+	InactiveDate      time.Time `json:"inactive_date"`
 	HasPhysician      bool      `json:"has_physician"`
 	IsFromUCSD        bool      `json:"is_from_ucsd"`
 	IsPromatora       bool      `json:"is_promatora"`
