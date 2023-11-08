@@ -32,12 +32,12 @@ create table adrc.tbl_protocol_info (
     subject_dx_psp              boolean,
     subject_dx_cbd              boolean,
 
-    subject_age_min             boolean,
-    subject_age_max             boolean,
-    subject_moca_min            boolean,
-    subject_moca_max            boolean,
-    subject_mmse_min            boolean,
-    subject_mmse_max            boolean,
+    subject_age_min             integer,
+    subject_age_max             integer,
+    subject_moca_min            integer,
+    subject_moca_max            integer,
+    subject_mmse_min            integer,
+    subject_mmse_max            integer,
 
     subject_lang_english        boolean,
     subject_lang_spanish        boolean,
@@ -52,10 +52,10 @@ create table adrc.tbl_protocol_info (
     require_mri                 boolean,
     require_neuropsych_testing  boolean,
     require_lumbar_puncture     boolean,
-    require_pet_tau            boolean,
-    require_pet_amyloid        boolean,
-    require_skin_biopsy        boolean,
-    require_brain_autopsy      boolean,
+    require_pet_tau             boolean,
+    require_pet_amyloid         boolean,
+    require_skin_biopsy         boolean,
+    require_brain_autopsy       boolean,
     require_other               boolean,
     require_other_note          varchar(255)
 );
