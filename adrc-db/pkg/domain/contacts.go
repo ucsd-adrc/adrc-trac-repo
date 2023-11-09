@@ -12,16 +12,16 @@ type Contacts struct {
 	CreateBy     				string    `json:"create_by" validate:"required"`
 	contact_type        		string
     relationship_with_subject   string
-    live_with_subject           boolean
-    mailing_address             integer
-    contact_for_scheduling      integer
-    autopsy_contact             boolean default false
+    live_with_subject           bool
+    mailing_address             int64
+    contact_for_scheduling      int64
+    autopsy_contact             bool
     first_name                  string
     middle_name                 string
     last_name                   string
     salutation                  string
     salutation_2                string
-    include_in_email_blasts     string default 'No'
+    include_in_email_blasts     string
     address_street1             string
     address_street2             string
     address_city                string
@@ -38,14 +38,14 @@ type Contacts struct {
 
 }
 
-type ContactAccessor interface {
+type ContactsAccessor interface {
 	ReadByID(id int64) ([]Contacts, error)
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
 
-func GetContactsRenderer(contact []Contacts) render.Renderer {
+func GetContactsRenderer(contacts []Contacts) render.Renderer {
 	return &getRenderer[Contacts]{
 		Data:           contacts,
 		HTTPStatusCode: 200,
