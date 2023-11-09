@@ -12,6 +12,17 @@ import (
 	"github.com/go-chi/render"
 )
 
+type ClientAccessor[T any] interface {
+	ReadByID(id int64) (T, error)
+}
+
+func GetRenderer[T any](data []T) render.Renderer {
+	return &getRenderer[T]{
+		Data:           data,
+		HTTPStatusCode: 200,
+	}
+}
+
 type Bool struct {
 	bool
 }
@@ -99,7 +110,7 @@ type NullDate struct {
 	sql.NullTime
 }
 
-func (nt *NullDate) MarshalJSON() ([]byte, error) {
+func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
 		return json.Marshal(nt.Time.Format(time.DateOnly))
 	}

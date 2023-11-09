@@ -39,8 +39,8 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.combo_facilitating_program (
-    id      INT              PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(255)     UNIQUE
+    id      INT             PRIMARY KEY AUTO_INCREMENT,
+    enum    VARCHAR(255)    UNIQUE
 );
 INSERT IGNORE INTO adrc.combo_facilitating_program 
     (enum)
@@ -247,6 +247,13 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_signed_auth_received                            DATETIME,
     recruitment_perm_provide_enrollment_status_receive_date     DATETIME,
     recruitment_enrollment_status_send_date                     DATETIME,
+    -- protocol.protocol_subject info
+    recruitment_referring_physician_name                        VARCHAR(255),
+    demographic_hispanic                                        VARCHAR(255),
+    demographic_primary_language                                VARCHAR(255),
+    last_dx                                                     VARCHAR(255),
+    -- transferred from tbl_subject_screen
+    contact_dx                                                  VARCHAR(255),
     -- constraints
     UNIQUE      (first_name, last_name),
     FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.combo_referral_src(id)

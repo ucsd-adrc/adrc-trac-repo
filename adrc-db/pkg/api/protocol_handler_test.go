@@ -73,23 +73,6 @@ func TestProtocolHandler_GetProtocol(t *testing.T) {
 	}
 }
 
-func generateExpectedProtocolRangeBody(client domain.ProtocolAccessor, id int, t *testing.T) string {
-	protocol, err := client.ReadByID(id)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			return string(`{"data":[]}`)
-		}
-		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
-	}
-
-	response, err := json.Marshal(domain.GetProtocolRenderer([]domain.Protocol{protocol}))
-	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
-	}
-
-	return string(response)
-}
-
 func TestProtocolHandler_GetProtocols(t *testing.T) {
 	client := db.NewProtocolClient(testMgr.dbClient)
 	handler := api.NewProtocolHandler(client, testMgr.v)
