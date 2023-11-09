@@ -191,6 +191,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     department          VARCHAR(255),
     medical_group       VARCHAR(255),
     outreach_speciality  VARCHAR(255),
+    outreach_speciality  VARCHAR(255),
     ucsd_mail_code      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
@@ -207,9 +208,11 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     visit_notes         VARCHAR(255),
 
     -- constraints 
-    FOREIGN KEY (staff_type_id)         REFERENCES adrc.combo_staff_type(id),
-    FOREIGN KEY (address1_state)        REFERENCES adrc.combo_USPS_state_abbrev(abbrev),
-    FOREIGN KEY (staff_location_id)     REFERENCES adrc.combo_staff_location(id)
+    FOREIGN KEY (staff_type_id)      REFERENCES combo_staff_type(id),
+    FOREIGN KEY (address1_state)     REFERENCES combo_USPS_state_abbrev(abbrev),
+    FOREIGN KEY (staff_location_id)  REFERENCES combo_staff_location(id)
+
+
 );
 
 -- "auxiliary" table definitions
