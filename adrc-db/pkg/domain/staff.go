@@ -7,6 +7,7 @@ import (
 )
 
 type Staff struct {
+<<<<<<< HEAD
 	ID                int64     `json:"id" validate:"isdefault"`
 	CreateDate        time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy          string    `json:"create_by" validate:"required"`
@@ -39,11 +40,25 @@ type Staff struct {
 	Address1Zip       string    `json:"address1_zip"`
 	OutreachVisitDate time.Time `json:"outreach_visit_date"`
 	VisitNotes        string    `json:"visit_notes"`
+=======
+	ID           int64     `json:"id" validate:"isdefault"`
+	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
+	CreateBy     string    `json:"create_by" validate:"required"`
+	FirstName    string    `json:"first_name" validate:"required"`
+	MiddleName   string    `json:"middle_name"`
+	LastName     string    `json:"last_name" validate:"required"`
+	Credentials  string    `json:"credentials"`
+	Organization string    `json:"organization"`
+	Department   string    `json:"department"`
+	TelPrimary   string    `json:"tel_primary"`
+	FaxPrimary   string    `json:"fax_primary"`
+>>>>>>> 58/feat/PI_dropdowns
 }
 
 type StaffAccessor interface {
 	ReadByID(id int64) ([]Staff, error)
-
+	ReadAll()([]Staff, error)
+	ReadRange(int64, int64) ([]Staff, int64, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
@@ -54,6 +69,17 @@ func GetStaffRenderer(staff []Staff) render.Renderer {
 		HTTPStatusCode: 200,
 	}
 }
+
+
+func GetStaffRangeRenderer(staff []Staff, total int64, offset int64) render.Renderer {
+	return &getRangeRenderer[Staff]{
+		Data:           staff,
+		Offset:         offset,
+		Total:          total,
+		HTTPStatusCode: 200,
+	}
+}
+
 
 func PostStaffRenderer(id int64) render.Renderer {
 	return &postRenderer{

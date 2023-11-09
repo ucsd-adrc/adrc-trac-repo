@@ -1,4 +1,4 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, ENUM_STAFF, ENUM_FUNDING_SRC } from "@/app/constants";
 import Protocols from "./Protocols";
 
 export type ProtocolData = {
@@ -55,8 +55,25 @@ export type ProtocolData = {
   require_other_note: string,
 }
 
+export type StaffData = {
+  id: number,
+  create_data: Date,
+  create_by: string,
+  first_name: string,
+  middle_name: string,
+  last_name: string,
+  organization: string,
+  department: string,
+  tel_primary: string
+  fax_primary: string,
+}
+
 type JsonResponse = {
   data: ProtocolData[]
+}
+
+type StaffJsonResponse = {
+  data: StaffData[]
 }
 
 export function getProtocolName(data: { id: number, title: string }) {
@@ -87,8 +104,30 @@ async function getProtocolData() {
   return protocolList
 }
 
+async function getPIData() {
+  // async fetch on protocols endpoint
+  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
+  }
+
+  // retrieve entire JSON resonse
+  const resp: Promise<StaffJsonResponse> = await res?.json()
+
+  // retrieve data from response
+  const staffList = (await resp)?.data
+
+  // return serversideprop (data)
+  return staffList
+}
+
 export default async function Wrapper() {
   const protocolList = await getProtocolData()
+  const staffList = await getPIData()
+
+
 
   return <Protocols
     protocollist={protocolList ?? [{
@@ -144,6 +183,20 @@ export default async function Wrapper() {
       require_other: false,
       require_other_note: "",
 
-    }]}
+    }]} 
+    staffList = { staffList ?? [
+        {
+          id: 0,
+          create_data: Date,
+          create_by: "",
+          first_name: "",
+          middle_name: "",
+          last_name: "",
+          organization: "",
+          department: "",
+          tel_primary: ""
+        }
+      ] 
+    }
   />
 }

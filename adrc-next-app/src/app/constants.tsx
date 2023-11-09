@@ -2,7 +2,8 @@ const BASE_URL = "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`
+  protocols: `${BASE_URL}/protocol`,
+  staff: `${BASE_URL}/staff`
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -127,6 +128,10 @@ export const ENUM_FUNDING_SRC = {
 export const ENUM_PLACEHOLDER = {
   0: ""
 } as const
+
+export const ENUM_STAFF:{[key: number]: string }  = {
+  0: ""
+} as const 
 
 export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   adrc_enroll_is_necessary,

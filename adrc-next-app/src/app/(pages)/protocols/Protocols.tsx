@@ -7,8 +7,8 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { ProtocolData, StaffData, getProtocolName } from "./page";
+import { ENUM_PROTOCOL_STATUS, ENDPOINTS, ENUM_STAFF } from "@/app/constants";
 
 function Header({
   currIndex,
@@ -160,14 +160,22 @@ function Header({
 
 export default function Protocols({
   protocollist,
+  staffList
 }: {
-  protocollist: ProtocolData[];
+  protocollist: ProtocolData[],
+  staffList: StaffData[]
 }
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
   const [currIndex, setIndex] = useState(0)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
+
+  staffList.forEach((staff) => {
+    if(staff.last_name && staff.first_name) {
+      ENUM_STAFF[staff.id + 1] = `${staff.last_name}, ${staff.first_name}`;
+    }
+  })
 
   // handle setting data
   const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
