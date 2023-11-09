@@ -53,7 +53,7 @@ SELECT
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       protocol_id = ?
-ORDER BY    A.subject_id
+ORDER BY    B.regtry_id
 `, subjectReferredTablename, subjectTablename)
 
 type subjectReferredClient struct {

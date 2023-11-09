@@ -1,59 +1,59 @@
-import { Language } from "@/app/constants";
-import { DateCell, LinkCell, protocolStatus } from "../subjects/(protocols-assigned)/columns";
+import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
 
 export interface ProtocolSubjectData {
-  initContact: Date,
-  subjID: number,
-  adrcID: number,
-  protocolSubjID: number,
-  hispanic: boolean,
-  language: Language,
-  firstName: string,
-  lastName: string,
+  initial_contact_date: string,
+  subject_id: number,
+  regtry_id: number,
+  protocol_subject_id: number,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  first_name: string,
+  last_name: string,
   link: string,
-  clinImpression: string,
-  status: protocolStatus,
-  statusDate: Date,
-  statusReason: string
-  statusComment: string
-  referralSrc: string
-  referringPhys: string
+  last_dx: string,
+  contact_dx: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
   del: string
 }
 
 export const columns: ColumnDef<ProtocolSubjectData>[] = [
   {
-    accessorKey: 'initContact',
+    accessorKey: 'initial_contact_date',
     header: 'Initial Contact',
     cell: info => DateCell(info)
   },
   {
-    accessorKey: 'subjID',
+    accessorKey: 'subject_id',
     header: 'Subject ID #',
   },
   {
-    accessorKey: 'adrcID',
+    accessorKey: 'regtry_id',
     header: 'ADRC ID #',
   },
   {
-    accessorKey: 'protocolSubjID',
+    accessorKey: 'subject_id',
     header: 'Protocol Subject ID',
   },
   {
-    accessorKey: 'hispanic',
+    accessorKey: 'demographic_hispanic',
     header: 'Hispanic',
   },
   {
-    accessorKey: 'language',
+    accessorKey: 'demographic_primary_language',
     header: 'Language',
   },
   {
-    accessorKey: 'firstName',
+    accessorKey: 'first_name',
     header: 'First Name',
   },
   {
-    accessorKey: 'lastName',
+    accessorKey: 'last_name',
     header: 'Last Name',
   },
   {
@@ -62,32 +62,32 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     cell: LinkCell<ProtocolSubjectData>
   },
   {
-    accessorKey: 'clinImpression',
+    accessorKey: 'last_dx',
     header: 'Clinical Impression',
   },
   {
-    accessorKey: 'status',
+    accessorKey: 'subject_referred_status_id',
     header: 'Status',
   },
   {
-    accessorKey: 'statusDate',
+    accessorKey: 'subject_referred_status_date',
     header: 'Status Date',
     cell: DateCell<ProtocolSubjectData>
   },
   {
-    accessorKey: 'statusReason',
+    accessorKey: 'subject_referred_status_reason',
     header: 'Status Reason',
   },
   {
-    accessorKey: 'statusComment',
+    accessorKey: 'subject_referred_status_comment',
     header: 'Status Comment',
   },
   {
-    accessorKey: 'referralSrc',
+    accessorKey: 'recruitment_referral_src_id',
     header: 'Referral Source',
   },
   {
-    accessorKey: 'referringPhys',
+    accessorKey: 'recruitment_referring_physician_name',
     header: 'Referring Physician',
   },
 ]
