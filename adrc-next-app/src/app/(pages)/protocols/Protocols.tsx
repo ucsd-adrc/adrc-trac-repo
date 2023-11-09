@@ -7,8 +7,8 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { ProtocolData, StaffData, getProtocolName } from "./page";
+import { ENUM_PROTOCOL_STATUS, ENDPOINTS, ENUM_STAFF } from "@/app/constants";
 
 function Header({
   currIndex,
@@ -37,7 +37,6 @@ function Header({
     </datalist>),
     [protocolList]
   )
-
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
@@ -160,8 +159,10 @@ function Header({
 
 export default function Protocols({
   protocollist,
+  staffList
 }: {
-  protocollist: ProtocolData[];
+  protocollist: ProtocolData[],
+  staffList: StaffData[]
 }
 ) {
 
