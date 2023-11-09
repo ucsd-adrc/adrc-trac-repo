@@ -6,6 +6,7 @@ SELECT
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
     COALESCE(staff_lname, "")   AS last_name,
+    staff_credential            AS credentials,
     staff_organization          AS organization,
     staff_department            AS department,
     REGEXP_REPLACE(staff_tel_primary, '[^0-9]', '')     AS tel_primary,
