@@ -69,38 +69,40 @@ export function PopupWindow({ togglePopup, changeHandler }: {
             <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
                 <h2>Enter data for visit and push SUBMIT</h2>
 
-                <div id="fnameCol" className="flex flex-row space-x-1 w-full">
-                    <div id="visit-date" className="flex-1 space-y-1">
+                <div id="frameRow" className="flex flex-row space-x-1 w-full">
+                    <div id="visit-date" className="flex-grow-3 space-y-1">
                         <FormField
                             inputType="date"
                             labelName="visit_date"
                             labelPrompt= "Visit Date"
                             labelStyles="whitespace-nowrap w-[10rem] lg:w-auto"
-                            className="flex gap-3 flex-1"
-                            inputStyles="w-fit"
+                            className="grid gap-1"
+                            inputStyles="w-2/3"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
                     </div>
-                    <div id="source" className="flex-1 space-y-1">
+                    <div id="source" className="flex-grow-2 space-y-1">
                         <FormField
                         inputType="text"
                         labelName="source"
                         labelPrompt="Source"
+                        className="grid gap-1"
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
-                        inputStyles="w-20"
+                        inputStyles="w-fit"
                         />
                     </div>
-                    <div id="comnent" className="flex-1 space-y-1">
+                    <div id="comnent" className="flex-grow-3 space-y-1">
                         <FormField
                         inputType="text"
                         labelName="comment"
                         labelPrompt="Comment"
+                        className="grid gap-1"
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
-                        inputStyles="w-20"
+                        inputStyles="w-fit"
                         />
                     </div>
                 </div>
@@ -146,7 +148,7 @@ export function PopupWindow({ togglePopup, changeHandler }: {
                 </div>
 
                 <h3 className="left-0">NOTE: will automatically be added into row by date</h3>
-                <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={togglePopup}> Close </button>
+                <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={togglePopup}> SUBMIT </button>
 
             </div>
         </div>
