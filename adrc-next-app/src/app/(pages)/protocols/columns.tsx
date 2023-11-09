@@ -5,7 +5,7 @@ export interface ProtocolSubjectData {
   initial_contact_date: string,
   subject_id: number,
   regtry_id: number,
-  protocol_subject_id: number,
+  protocol_key: string,
   demographic_hispanic: string,
   demographic_primary_language: string,
   first_name: string,
@@ -37,7 +37,7 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     header: 'ADRC ID #',
   },
   {
-    accessorKey: 'subject_id',
+    accessorKey: 'protocol_key',
     header: 'Protocol Subject ID',
   },
   {
