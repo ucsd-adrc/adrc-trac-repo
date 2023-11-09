@@ -3,6 +3,7 @@ package api_test
 import (
 	"encoding/json"
 	"net/http/httptest"
+	"reflect"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
@@ -24,7 +25,7 @@ func generateExpectedStaffBody(client domain.StaffAccessor, subjectID int64, t *
 	return string(response)
 }
 
-func TestStaffHandler_GetStaff(t *testing.T) {
+func TestStaffHandler_GetStaffByID(t *testing.T) {
 	client := db.NewStaffClient(testMgr.dbClient)
 	handler := api.NewStaffHandler(client, testMgr.v)
 
@@ -61,8 +62,141 @@ func TestStaffHandler_GetStaff(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			handler.GetStaff(tc.rec, tc.req)
+			handler.GetStaffByID(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
 		})
 	}
+}
+
+func TestStaffHandler_GetAllStaff(t *testing.T) {
+
+	client := db.NewStaffClient(testMgr.dbClient)
+	handler := api.NewStaffHandler(client, testMgr.v)
+
+	var total int
+	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(ID) FROM tbl_staff;"); err != nil {
+		t.Fatalf("encountered error while checking total number of entries in table")
+	}
+
+	finalKey := 0
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_staff ORDER BY id DESC limit 1;"); err != nil {
+		t.Fatalf("encountered error while checking id for final entry")
+	}
+
+	wholeTable, err := client.ReadAll()
+	if err != nil {
+		t.Fatalf("encountered unepxected error whie reading entre table: %s", err)
+	}
+
+	tests := []struct {
+		*handlerTestCase
+		setup func()
+	}{
+
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Get whole table",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, 0, t),
+				expectedBody:   GenerateRangeResponse[domain.Staff](wholeTable, int64(finalKey), int64(total), t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Page 1-10",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, 10, t),
+				expectedBody:   GenerateRangeResponse[domain.Staff](wholeTable[:10], 10, int64(total), t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Page 10-20",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(10, 10, t),
+				expectedBody:   GenerateRangeResponse[domain.Staff](wholeTable[10:20], 20, int64(total), t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Limit > total (whole table)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, int64(total+1), t),
+				expectedBody:   GenerateRangeResponse[domain.Staff](wholeTable, int64(finalKey), int64(total), t),
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Invalid Offset (-1)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(-1, 10, t),
+				expectedBody:   `{"status":"invalid request","error":"invalid value for 'offset', must be unsigned int but received: -1"}`,
+				expectedHeader: jsonHeader,
+			},
+		},
+		{
+			handlerTestCase: &handlerTestCase{
+				name:           "Invalid limit (-1)",
+				rec:            httptest.NewRecorder(),
+				req:            GenerateGetRequest(0, -1, t),
+				expectedBody:   `{"status":"invalid request","error":"invalid value for 'limit', must be unsigned int but received: -1"}`,
+				expectedHeader: jsonHeader,
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if !reflect.ValueOf(tc.setup).IsNil() {
+				tc.setup()
+			}
+			handler.GetStaff(tc.rec, tc.req)
+			ValidateHandlerResponse(*tc.handlerTestCase, t)
+		})
+	}
+
+	// client := db.NewStaffClient(testMgr.dbClient)
+	// handler := api.NewStaffHandler(client, testMgr.v)
+
+	// tests := []handlerTestCase{
+	// 	{
+	// 		name:           "OK_1",
+	// 		rec:            httptest.NewRecorder(),
+	// 		req:            AddChiUrlParams(httptest.NewRequest("GET", "/staff/1", nil), map[string]string{"id": "1"}),
+	// 		expectedBody:   generateExpectedStaffBody(client, 1, t),
+	// 		expectedHeader: jsonHeader,
+	// 	},
+	// 	{
+	// 		name:           "OK_2",
+	// 		rec:            httptest.NewRecorder(),
+	// 		req:            AddChiUrlParams(httptest.NewRequest("GET", "/staff/2", nil), map[string]string{"id": "2"}),
+	// 		expectedBody:   generateExpectedStaffBody(client, 2, t),
+	// 		expectedHeader: jsonHeader,
+	// 	},
+	// 	{
+	// 		name:           "OK_3",
+	// 		rec:            httptest.NewRecorder(),
+	// 		req:            AddChiUrlParams(httptest.NewRequest("GET", "/staff/3", nil), map[string]string{"id": "3"}),
+	// 		expectedBody:   generateExpectedStaffBody(client, 3, t),
+	// 		expectedHeader: jsonHeader,
+	// 	},
+	// 	{
+	// 		name:           "OK_EMPTY_0",
+	// 		rec:            httptest.NewRecorder(),
+	// 		req:            AddChiUrlParams(httptest.NewRequest("GET", "/staff/0", nil), map[string]string{"id": "0"}),
+	// 		expectedBody:   generateExpectedStaffBody(client, 0, t),
+	// 		expectedHeader: jsonHeader,
+	// 	},
+	// }
+
+	// for _, tc := range tests {
+	// 	t.Run(tc.name, func(t *testing.T) {
+	// 		handler.GetStaff(tc.rec, tc.req)
+	// 		ValidateHandlerResponse(tc, t)
+	// 	})
+	// }
 }
