@@ -28,7 +28,7 @@ SELECT
 	COALESCE(organization, "") 	AS organization,
 	COALESCE(department, "") 	AS department,
 	medical_group, 
-	outreach_specialty,
+	outreach_speciality,
 	ucsd_mail_code,
 	email_alternate,
 	COALESCE(tel_primary, "") 	AS tel_primary,

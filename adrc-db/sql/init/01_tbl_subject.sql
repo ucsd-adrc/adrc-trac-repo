@@ -333,7 +333,6 @@ DELIMITER $$
 
 CREATE TABLE IF NOT EXISTS adrc.tbl_medical_record (
     id              INT             PRIMARY KEY AUTO_INCREMENT,
-<<<<<<< HEAD
     organization    VARCHAR(255)    UNIQUE,
     mr_tel          VARCHAR(255),
     mr_fax          VARCHAR(255)
@@ -362,7 +361,7 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     organization        VARCHAR(255),
     department          VARCHAR(255),
     medical_group       VARCHAR(255),
-    outreach_speciality VARCHAR(255),
+    outreach_speciality  VARCHAR(255),
     ucsd_mail_code      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
@@ -384,19 +383,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     FOREIGN KEY (staff_location_id)  REFERENCES combo_staff_location(id)
 
 
-=======
-    create_date     DATETIME        DEFAULT     CURRENT_TIMESTAMP
-                                    ON UPDATE   CURRENT_TIMESTAMP,
-    create_by       VARCHAR(255)    DEFAULT "",
-    first_name      VARCHAR(255)    NOT NULL,
-    middle_name     VARCHAR(255)    DEFAULT "",
-    last_name       VARCHAR(255)    NOT NULL,
-    credentials     VARCHAR(255)    DEFAULT "",
-    organization    VARCHAR(255),
-    department      VARCHAR(255),
-    tel_primary     VARCHAR(10),
-    fax_primary     VARCHAR(10)
->>>>>>> 58/feat/PI_dropdowns
 );
 
 -- "auxiliary" table definitions
