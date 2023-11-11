@@ -43,16 +43,17 @@ type Staff struct {
 }
 
 type StaffAccessor interface {
-	ReadByID(id int64) ([]Staff, error)
+	ReadByID(id int64) (Staff, error)
 	ReadAll() ([]Staff, error)
 	ReadRange(int64, int64) ([]Staff, int64, error)
+	Update(id int64, staff Staff, fields []string) (Staff, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
 
-func GetStaffRenderer(staff []Staff) render.Renderer {
+func GetStaffRenderer(staffs []Staff) render.Renderer {
 	return &getRenderer[Staff]{
-		Data:           staff,
+		Data:           staffs,
 		HTTPStatusCode: 200,
 	}
 }
@@ -70,6 +71,13 @@ func PostStaffRenderer(id int64) render.Renderer {
 	return &postRenderer{
 		ID:             id,
 		HTTPStatusCode: 201,
+	}
+}
+
+func PatchStaffRenderer(staff Staff) render.Renderer {
+	return &patchRenderer[Staff]{
+		HTTPStatusCode: 200,
+		Data:           staff,
 	}
 }
 

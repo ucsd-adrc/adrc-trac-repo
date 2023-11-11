@@ -17,7 +17,7 @@ func generateExpectedStaffBody(client domain.StaffAccessor, subjectID int64, t *
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
 
-	response, err := json.Marshal(domain.GetStaffRenderer(staff))
+	response, err := json.Marshal(domain.GetStaffRenderer([]domain.Staff{staff}))
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
 	}

@@ -65,10 +65,10 @@ type staffClient struct {
 // Return Staff entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client staffClient) ReadByID(id int64) ([]domain.Staff, error) {
-	staff := []domain.Staff{}
+func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
+	staff := domain.Staff{}
 
-	err := client.DBClient.DB().Select(&staff, staffQueryByID, id)
+	err := client.DBClient.DB().Get(&staff, staffQueryByID, id)
 
 	return staff, err
 }
@@ -113,6 +113,34 @@ func (client staffClient) ReadAll() ([]domain.Staff, error) {
 	}
 
 	return staff, nil
+}
+
+// Update implements domain.SubjectAccessor.
+// Return modified entry for Subject entry updated in table.
+// Return error upon encountering any failure in query.
+func (client staffClient) Update(id int64, staff domain.Staff, fields []string) (domain.Staff, error) {
+	if len(fields) == 0 {
+		return client.ReadByID(id)
+	}
+
+	query := CreateUpdateQuery(staffTablename, staff, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyStaff := domain.Staff{}
+
+	staff.ID = id
+	if _, err := tx.NamedExec(query, staff); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyStaff, fmt.Errorf("UPDATE critical error on subject! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyStaff, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", staffTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyStaff, fmt.Errorf("UPDATE failure on subject! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.ReadByID(staff.ID)
 }
 
 func NewStaffClient(msc domain.DBAccessor) domain.StaffAccessor {
