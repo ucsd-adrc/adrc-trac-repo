@@ -43,7 +43,7 @@ type Staff struct {
 }
 
 type StaffAccessor interface {
-	ReadByID(id int64) ([]Staff, error)
+	ReadByID(id int64) (Staff, error)
 	ReadAll() ([]Staff, error)
 	ReadRange(int64, int64) ([]Staff, int64, error)
 	Update(id int64, staff Staff, fields []string) (Staff, error)
