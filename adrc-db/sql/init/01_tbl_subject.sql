@@ -39,8 +39,8 @@ VALUES
 ;
 
 CREATE TABLE IF NOT EXISTS adrc.combo_facilitating_program (
-    id      INT              PRIMARY KEY AUTO_INCREMENT,
-    enum    VARCHAR(255)     UNIQUE
+    id      INT             PRIMARY KEY AUTO_INCREMENT,
+    enum    VARCHAR(255)    UNIQUE
 );
 INSERT IGNORE INTO adrc.combo_facilitating_program 
     (enum)
@@ -63,9 +63,6 @@ CREATE TABLE IF NOT EXISTS adrc.combo_staff_location (
     sort_order  INT,
     UNIQUE(suite, room)
 );
-
-
-
 
 INSERT IGNORE INTO adrc.combo_staff_location
     (suite, room, description, sort_order)
@@ -121,18 +118,6 @@ VALUES
     ('C129', 'L #1', 'Lobby - Front Entrance', 0),
     ('C212', 'HML', 'HML', 0)
 ;
-
-/* Update the new combo table id column*/
--- UPDATE adrc.combo_staff_location 
--- SET adrc.combo_staff_location.id  = transfers.combo_staff_location.location_rec_id 
-
--- WHERE  adrc.combo_staff_location.room =  transfers.combo_staff_location.location_room
--- AND   adrc.combo_staff_location.description =  transfers.combo_staff_location.location_description;
-
-
-
-
-
 
 CREATE TABLE IF NOT EXISTS adrc.combo_USPS_state_abbrev(
     id      INT             PRIMARY KEY AUTO_INCREMENT,
@@ -211,7 +196,6 @@ VALUES
     ("Armed Forces Pacific","AP")
 ;
 
-
 CREATE TABLE IF NOT EXISTS adrc.combo_staff_type(
     id      INT             PRIMARY KEY AUTO_INCREMENT,  
     enum    VARCHAR(255)    UNIQUE
@@ -229,8 +213,6 @@ VALUES
     ("Community Partner"),
     ("ADRC-Related P.I")
 ;
-
-
 
 -- "main" table definitions
 CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
@@ -265,6 +247,13 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject (
     recruitment_signed_auth_received                            DATETIME,
     recruitment_perm_provide_enrollment_status_receive_date     DATETIME,
     recruitment_enrollment_status_send_date                     DATETIME,
+    -- protocol.protocol_subject info
+    recruitment_referring_physician_name                        VARCHAR(255),
+    demographic_hispanic                                        VARCHAR(255),
+    demographic_primary_language                                VARCHAR(255),
+    last_dx                                                     VARCHAR(255),
+    -- transferred from tbl_subject_screen
+    contact_dx                                                  VARCHAR(255),
     -- constraints
     UNIQUE      (first_name, last_name),
     FOREIGN KEY (recruitment_referral_source_id)        REFERENCES  adrc.combo_referral_src(id)
@@ -338,8 +327,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_medical_record (
     mr_fax          VARCHAR(255)
 );
 
-
-
 CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     id                  INT             PRIMARY KEY AUTO_INCREMENT,
     create_date         DATETIME        DEFAULT     CURRENT_TIMESTAMP
@@ -381,8 +368,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     FOREIGN KEY (staff_type_id)      REFERENCES combo_staff_type(id),
     FOREIGN KEY (address1_state)     REFERENCES combo_USPS_state_abbrev(abbrev),
     FOREIGN KEY (staff_location_id)  REFERENCES combo_staff_location(id)
-
-
 );
 
 -- "auxiliary" table definitions

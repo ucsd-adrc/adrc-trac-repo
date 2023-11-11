@@ -1,5 +1,5 @@
-import { CellContext, ColumnDef } from '@tanstack/react-table';
-import Link from 'next/link';
+import { LinkCell, DateCell } from '@/app/constants';
+import { ColumnDef } from '@tanstack/react-table';
 
 export const STATUSES = [
   "Completed",
@@ -22,26 +22,6 @@ export interface ProtocolData {
   statusComment: string
   protocolSubjID: number
   del: string
-}
-
-export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const getDateString = (date?: Date) => {
-    const newDate = date ? new Date(date) : new Date();
-    return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  };
-
-  return (<input
-    title={info.column.columnDef.header as string}
-    type='date'
-    defaultValue={getDateString(info.getValue() as Date)}
-  />);
-}
-
-export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
-    👓
-  </Link>
 }
 
 export const columns: ColumnDef<ProtocolData>[] = [

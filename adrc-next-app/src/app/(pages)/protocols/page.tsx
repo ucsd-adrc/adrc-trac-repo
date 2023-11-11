@@ -1,4 +1,4 @@
-import { ENDPOINTS, ENUM_STAFF, ENUM_FUNDING_SRC } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import Protocols from "./Protocols";
 
 export type ProtocolData = {
