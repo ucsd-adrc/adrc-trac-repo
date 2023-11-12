@@ -13,6 +13,7 @@ INSERT INTO adrc.tbl_subject_demographics
     demographic_race_additional,
     hispanic,
     demographic_country_origin,
+    education_level,
     education_comment,
     education_potential,
     demographic_language_1,

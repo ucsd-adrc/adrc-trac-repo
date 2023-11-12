@@ -27,7 +27,7 @@ create table adrc.tbl_subject_demographics
     subject_contact_type                                        varchar(255),
     demographic_language_1_degree                               varchar(255),
     demographic_language_2_degree                               varchar(255),
-    demographic_language_3_degree                               varchar(255),
+    demographic_language_3_degree                               varchar(255)
 );
 
 alter table adrc.tbl_subject_demographics
