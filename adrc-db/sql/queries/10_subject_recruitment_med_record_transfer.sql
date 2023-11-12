@@ -1,4 +1,15 @@
 INSERT INTO adrc.tbl_recruitment_med_record
+(
+    id,
+    create_date,
+    create_by,
+    subject_id,
+    staff_id,
+    request_date,
+    response_date,
+    request_note,
+    request_sent
+)
 SELECT
     recruitment_med_record_request_rec_id   AS id,
     COALESCE(create_date, CURRENT_DATE)     AS create_date,
