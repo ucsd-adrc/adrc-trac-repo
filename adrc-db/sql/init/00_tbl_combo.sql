@@ -233,19 +233,16 @@ create table adrc.combo_demographic_gender
 alter table adrc.combo_demographic_gender
     owner to "adrc-admin";
 
-insert into adrc.combo_demographic_gender (id, enum)
-values  (1, 'Man'),
-        (2, 'Woman'),
-        (3, 'Transgender man'),
-        (4, 'Transgender woman'),
-        (5, 'Non-binary/genderqueer'),
-        (6, 'Two-Spirit (if you are AIAN)'),
-        (7, 'I use a different term (SPECIFY)'),
-        (8, 'Don''t know '),
-        (9, 'Prefer not to answer');
 insert into adrc.combo_demographic_gender (enum)
-values  ('Male'),
-        ('Female');
+values  ('Man'),
+        ('Woman'),
+        ('Transgender man'),
+        ('Transgender woman'),
+        ('Non-binary/genderqueer'),
+        ('Two-Spirit (if you are AIAN)'),
+        ('I use a different term (SPECIFY)'),
+        ('Don''t know '),
+        ('Prefer not to answer');
 
 create table adrc.combo_demographic_marital_status
 (
