@@ -11,14 +11,14 @@ type Staff struct {
 	CreateDate         time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy           string    `json:"create_by" validate:"required"`
 	IsActive           bool      `json:"is_active"`
-	InactiveDate       time.Time `json:"inactive_date"`
+	InactiveDate       NullDate  `json:"inactive_date"`
 	HasPhysician       bool      `json:"has_physician"`
 	IsFromUCSD         bool      `json:"is_from_ucsd"`
 	IsFromADRC         bool      `json:"is_from_adrc"`
 	IsPromatora        bool      `json:"is_promatora"`
 	StaffTypeID        int64     `json:"staff_type_id"`
 	StaffLocationID    int64     `json:"staff_location_id"`
-	StaffURL           bool      `json:"staff_url"`
+	StaffURL           string    `json:"staff_url"`
 	FirstName          string    `json:"first_name" validate:"required"`
 	MiddleName         string    `json:"middle_name"`
 	LastName           string    `json:"last_name" validate:"required"`
@@ -38,7 +38,7 @@ type Staff struct {
 	Address1City       string    `json:"address1_city"`
 	Address1State      string    `json:"address1_state"`
 	Address1Zip        string    `json:"address1_zip"`
-	OutreachVisitDate  time.Time `json:"outreach_visit_date"`
+	OutreachVisitDate  NullDate  `json:"outreach_visit_date"`
 	VisitNotes         string    `json:"visit_notes"`
 }
 
