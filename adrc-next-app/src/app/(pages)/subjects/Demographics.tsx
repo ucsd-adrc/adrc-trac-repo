@@ -2,130 +2,128 @@ import React from 'react';
 
 function GeneralDemographics() {
   return (
-    <div className="flex space-x-5">
-      <div className="border p-4">
-        <h2 className="font-bold text-xl mb-4">General Demographics</h2>
+    <div className="w-1/3 p-4">
+      <h2 className="font-bold text-sm mb-2">General Demographics</h2>
 
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">DOB:</label>
-          <div className="col-span-2">
-            <input type="date" className="border rounded p-2 w-full" />
-          </div>
-          <label className="w-1/3 text-left pr-4">Age:</label>
-          <input type="number" className="border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Gender:</label>
-          <select className="col-span-2">
-            <option value="">Select Gender</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="No Answer">Decline to Answer</option>
-          </select>
-        </div>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Marital Status:</label>
-          <select className="col-span-2">
-            <option value="">Select Marital Status</option>
-            <option value="single">Single</option>
-            <option value="married">Married</option>
-          </select>
-        </div>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Handedness:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Occupation:</label>
-          <input type="text" className="border rounded p-2 text-sm"  />
-          <label className="w-1/3 text-left pr-4">Veteran:</label>
-          <select className="col-span-2">
-            <option value="">Select Veteran Status</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Race:</label>
-          <select className="col-span-2">
-            <option value="">Select Race</option>
-            <option value="caucasian">Caucasian</option>
-            <option value="african-american">African American</option>
-            <option value="hispanic-latino">Hispanic or Latino</option>
-            <option value="asian">Asian</option>
-            <option value="native-american">Native American</option>
-            <option value="middle-eastern">Middle Eastern</option>
-            <option value="pacific-islander">Pacific Islander</option>
-
-          </select>
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Race (other):</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Hispanic?</label>
-          <select className="col-span-2">
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-            
-          </select>
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">If yes, origin:</label>
-          <input type="text" className= "border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Education Level (year):</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Education comment:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Literate:</label>
-          <select className="col-span-2">
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Woodcock-Munoz reading Test Education Equivalent:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Study Partner:</label>
-          <select className="col-span-2">
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-          <label className="w-1/6 text-left pr-4">VIP:</label>
-          <select className="col-span-2">
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Study Partner Registry ID:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">DOB:</label>
+        <div className="w-1/3">
+          <input type="date" className="border rounded p-1 w-full text-sm" />
         </div>
       </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Age:</label>
+        <input type="number" className="border rounded p-1 w-2/5 text-sm" />
+        &nbsp;&nbsp; 
+        <label className="w-1/5 text-sm pr-2">Gender:</label>
+        <select className="w-2/5 border rounded p-1 text-sm">
+          <option value="">Select Gender</option>
+          <option value="man">Man</option>
+          <option value="woman">Woman</option>
+          <option value="transgender_man">Transgender Man</option>
+          <option value="transgender_woman">Transgender Woman</option>
+          <option value="non_binary_genderqueer">Non-binary/genderqueer</option>
+          <option value="two_spirit">Two-Spirit (If you are AIAN)</option>
+          <option value="other">I use a different term</option>
+          <option value="dont_know">Don't Know</option>
+          <option value="prefer_not_to_answer">Prefer not to answer</option>
+        </select>
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Marital Status:</label>
+        <select className="w-2/3 border rounded p-1 text-sm">
+          <option value="">Select Marital Status</option>
+          <option value="single">Single</option>
+          <option value="married">Married</option>
+          {/* Add other options if necessary */}
+        </select>
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Handedness:</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Occupation:</label>
+        <input type="text" className="border rounded p-1 w-1/2 text-sm"  />
+        &nbsp;&nbsp; 
+        <label className="w-1/4 text-sm pr-2">Veteran:</label>
+        <select className="w-1/4 border rounded p-1 text-sm">
+          <option value="">Select Veteran Status</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          {/* Add other options if necessary */}
+        </select>
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Race:</label>
+        <select className="w-2/3 border rounded p-1 text-sm">
+          <option value="">Select Race</option>
+          <option value="caucasian">Caucasian</option>
+          <option value="african-american">African American</option>
+          <option value="hispanic-latino">Hispanic or Latino</option>
+          <option value="asian">Asian</option>
+          <option value="native-american">Native American</option>
+          <option value="middle-eastern">Middle Eastern</option>
+          <option value="pacific-islander">Pacific Islander</option>
+          {/* Add other race options if necessary */}
+        </select>
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Race (other):</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Hispanic?</label>
+        <select className="w-2/3 border rounded p-1 text-sm">
+          <option value="">Select</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          {/* Add other options if necessary */}
+        </select>
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">If yes, origin:</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3  text-sm pr-2">Education Level (year):</label>
+        <input type="number" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Education comment:</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">Study Partner:</label>
+        <select className="w-2/3 border rounded p-1 text-sm">
+          <option value="">Select</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          {/* Add other options if necessary */}
+        </select>
+        &nbsp;&nbsp; 
+        <label className="w-1/6 text-sm pr-2">VIP:</label>
+        <select className="w-5/12 border rounded p-1 text-sm">
+          <option value="">Select</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          {/* Add other options if necessary */}
+        </select>
+      </div>
+
+     
     </div>
   );
 }
@@ -133,45 +131,23 @@ function GeneralDemographics() {
 
 function LanguageInformation() {
   return (
-    <div className="w-3/8 pr-8">
-      <div className="border p-4">
-        <h2 className="font-bold text-xl mb-4">Language Information</h2>
+    <div className="w-1/2 pr-8">
+      <div className="border p-2">
+        <h2 className="font-bold text-sm mb-2">Language Information</h2>
 
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Language of Proficiency:</label>
-          <select className="col-span-2 border rounded p-2">
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Language of Proficiency:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
             <option value="french">French</option>
             <option value="german">German</option>
             <option value="chinese">Chinese</option>
-            
           </select>
-          <label className="w-1/3 text-left pr-4">Degree of Proficiency:</label>
-          <select className="col-span-2 border rounded p-2">
-            <option value="">Select Proficiency</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
-            
-          </select>
-        </div>
-
-        
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Other Language Known #2:</label>
-          <select className="col-span-2 border rounded p-2">
-            <option value="">Select Language</option>
-            <option value="english">English</option>
-            <option value="spanish">Spanish</option>
-            <option value="french">French</option>
-            <option value="german">German</option>
-            <option value="chinese">Chinese</option>
-           
-          </select>
-          <label className="w-1/3 text-left pr-4">Degree of Proficiency:</label>
-          <select className="col-span-2 border rounded p-2">
+          &nbsp;&nbsp; 
+          <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Proficiency</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -179,20 +155,19 @@ function LanguageInformation() {
           </select>
         </div>
 
-       
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Other Language Known #3:</label>
-          <select className="col-span-2 border rounded p-2">
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Other Language Known #2:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
             <option value="french">French</option>
             <option value="german">German</option>
             <option value="chinese">Chinese</option>
-            
           </select>
-          <label className="w-1/3 text-left pr-4">Degree of Proficiency:</label>
-          <select className="col-span-2 border rounded p-2">
+          &nbsp;&nbsp; 
+          <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Proficiency</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -200,9 +175,29 @@ function LanguageInformation() {
           </select>
         </div>
 
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Language of Testing:</label>
-          <select className="col-span-2 border rounded p-2">
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Other Language Known #3:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
+            <option value="">Select Language</option>
+            <option value="english">English</option>
+            <option value="spanish">Spanish</option>
+            <option value="french">French</option>
+            <option value="german">German</option>
+            <option value="chinese">Chinese</option>
+          </select>
+          &nbsp;&nbsp; 
+          <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
+            <option value="">Select Proficiency</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Language of Testing:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -212,9 +207,9 @@ function LanguageInformation() {
           </select>
         </div>
 
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Language of Informant:</label>
-          <select className="col-span-2 border rounded p-2">
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Language of Informant:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -224,9 +219,9 @@ function LanguageInformation() {
           </select>
         </div>
 
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">Language Info provided by:</label>
-          <select className="col-span-2 border rounded p-2">
+        <div className="mb-2 flex flex-row items-center">
+          <label className="w-1/3 text-sm pr-2">Language Info provided by:</label>
+          <select className="w-2/3 border rounded p-1 text-sm">
             <option value="">Select Provider</option>
             <option value="provider1">Provider 1</option>
             <option value="provider2">Provider 2</option>
@@ -241,21 +236,22 @@ function LanguageInformation() {
 
 function UCSDInfo() {
   return (
-    <div className="w-5/8">
-      <div className="border p-4">
-        <h2 className="font-bold text-xl mb-4">Pertinent to UCSD</h2>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">UCSD Medical Record Number:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">UCSD Billing Pt. Number:</label>
-          <input type="text" className="border rounded p-2 text-sm" />
-        </div>
-        <div className="mb-4 flex flex-row items-center">
-          <label className="w-1/3 text-left pr-4">UCSD Billing Expiration Date:</label>
-          <input type="date" className="col-span-2" />
-        </div>
+    <div className="w-1/4 p-4">
+      <h2 className="font-bold text-sm mb-2">Pertinent to UCSD</h2>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">UCSD Medical Record Number:</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">UCSD Billing Pt. Number:</label>
+        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+        <label className="w-1/3 text-sm pr-2">UCSD Billing Expiration Date:</label>
+        <input type="date" className="border rounded p-1 w-2/3 text-sm" />
       </div>
     </div>
   );
@@ -265,32 +261,15 @@ function UCSDInfo() {
 export function Demographics() {
     return (
       <div className="p-20 space-y-5">
-        <div className="flex space-x-5">
-          <button type="button" title="addendum" className="btn btn-padding">
-            Print A1 Addendum
-          </button>
-          <button type="button" title="autopsy" className="btn btn-padding">
-            Print Autopsy Report
-          </button>
-          <button type="button" title="DWS" className="btn btn-padding">
-            Print DWS Report
-          </button>
-        </div>
+
         <div className="flex space-x-5">
           <GeneralDemographics />
-          <UCSDInfo />
           
         </div>
         <div className="flex space-x-5">
           <LanguageInformation />
         </div>
-        
-        <div className="border p-4">
-          <h2 className="font-bold text-xl mb-4">Comments</h2>
-          <div className="mb-4">
-            <textarea className="border rounded p-2 w-1/2" rows={4}></textarea>
-        </div>
-        </div>
+
       </div>
 
 
