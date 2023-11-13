@@ -213,7 +213,7 @@ create table adrc.combo_demographic_gender
 alter table adrc.combo_demographic_gender
     owner to "adrc-admin";
 
-insert into adrc.combo_demographic_gender (id, enum)
+insert into adrc.combo_demographic_gender (enum)
 values  ('Man'),
         ('Woman'),
         ('Transgender man'),
