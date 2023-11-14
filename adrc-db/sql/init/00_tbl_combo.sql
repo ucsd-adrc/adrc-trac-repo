@@ -214,11 +214,12 @@ create table adrc.combo_demographic_sex_at_birth
 alter table adrc.combo_demographic_sex_at_birth
     owner to "adrc-admin";
 
-insert into adrc.combo_demographic_sex_at_birth (id, enum)
-values  (1, 'Male'),
-        (2, 'Female')
-        (3, 'Don''t know')
-        (4, 'Prefer not to answer');
+
+insert into adrc.combo_demographic_sex_at_birth (enum)
+values  ('Male'),
+        ('Female'),
+        ('Don''t know '),
+        ('Prefer not to answer');
 
 create table adrc.combo_demographic_gender
 (
