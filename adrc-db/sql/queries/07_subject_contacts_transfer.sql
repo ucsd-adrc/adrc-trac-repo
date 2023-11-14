@@ -25,4 +25,4 @@ select
     subject_contact_tel_fax                 as tel_other
     subject_contact_preferred_phone         as preferred_phone
     subject_contact_comment                 as comment
-from transfer.tbl_subject_contacts_request
+from transfer.tbl_subject_contacts
