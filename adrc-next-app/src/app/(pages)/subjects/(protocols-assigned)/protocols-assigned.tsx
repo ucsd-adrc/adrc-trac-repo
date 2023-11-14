@@ -44,7 +44,7 @@ export function ProtocolsAssigned({
       const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({
         ...protocolAssignedEntry,
         subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[protocolAssignedEntry.subject_referred_status_id],
-        link: `./protocols/${protocolAssignedEntry.protocol_id}`,
+        link: `/protocols/${protocolAssignedEntry.protocol_id}`,
         del: ''
       }))
 
