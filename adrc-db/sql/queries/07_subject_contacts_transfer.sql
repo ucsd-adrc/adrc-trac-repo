@@ -26,4 +26,3 @@ select
     subject_contact_preferred_phone         as preferred_phone
     subject_contact_comment                 as comment
 from transfer.tbl_subject_contacts_request
-order by subject_contact_request_rec_id;
