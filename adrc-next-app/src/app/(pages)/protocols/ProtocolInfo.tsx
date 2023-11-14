@@ -1,7 +1,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { ProtocolData } from "./[id]/page";
+import { ProtocolData } from "./page";
 
 export function ProtocolInfo({
   protocolData,

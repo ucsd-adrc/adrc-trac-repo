@@ -1,6 +1,7 @@
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
-import Protocols from "../Protocols";
+import Protocols from "./Protocols";
 import { redirect } from "next/navigation";
+import { resolveParam } from "@/lib/utils";
 
 export type ProtocolData = {
   id: number,
@@ -88,16 +89,16 @@ async function getProtocolData() {
   return protocolList
 }
 
-export default async function Wrapper({params} : {
-  params: {
-    id: string
-  }
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined }
 }) {
   const protocolList = await getProtocolData()
-  const initialID= parseInt(params.id) ?? 0
+  const initialID= parseInt(resolveParam('id', searchParams) ?? '1')
   let initialIndex = protocolList.findIndex(protocol => protocol.id === initialID)
   if (initialIndex === -1) {
-    redirect(MAIN_PAGES.Protocols)
+    redirect(`${MAIN_PAGES.Protocols}?id=1`)
   }
 
   return <Protocols

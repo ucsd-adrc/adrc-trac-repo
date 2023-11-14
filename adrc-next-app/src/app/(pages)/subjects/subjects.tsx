@@ -14,7 +14,7 @@ import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants"
 import { Contacts } from "./Contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { SubjectData, getFullName, getInitials } from "./[id]/page";
+import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
 function Header({
