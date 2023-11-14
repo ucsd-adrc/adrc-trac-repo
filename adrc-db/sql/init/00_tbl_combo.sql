@@ -194,11 +194,97 @@ alter table adrc.combo_yes_no_med_hx
     owner to "adrc-admin";
 
 insert into adrc.combo_yes_no_med_hx (id, enum)
-values  (0, 'No'),
-        (1, 'Yes'),
-        (2, 'Yes, within past year'),
-        (3, 'Yes, more than year ago'),
-        (9, 'Unknown');
+values  ('No'),
+        ('Yes'),
+        ('Yes, within past year'),
+        ('Yes, more than year ago'),
+        ('Unknown');
+
+-- demographic combo tables
+
+create table adrc.combo_demographic_sex_at_birth
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_demographic_sex_at_birth_enum
+            unique
+);
+
+alter table adrc.combo_demographic_sex_at_birth
+    owner to "adrc-admin";
+
+
+insert into adrc.combo_demographic_sex_at_birth (enum)
+values  ('Male'),
+        ('Female'),
+        ('Don''t know '),
+        ('Prefer not to answer');
+
+create table adrc.combo_demographic_gender
+(
+    id   serial
+        constraint combo_demographic_gender_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_gender_enum
+            unique
+);
+
+alter table adrc.combo_demographic_gender
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_gender (enum)
+values  ('Man'),
+        ('Woman'),
+        ('Transgender man'),
+        ('Transgender woman'),
+        ('Non-binary/genderqueer'),
+        ('Two-Spirit (if you are AIAN)'),
+        ('Don''t know '),
+        ('Prefer not to answer');
+
+create table adrc.combo_demographic_marital_status
+(
+    id   serial
+        constraint combo_demographic_marital_status_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_marital_status_enum
+            unique
+);
+
+alter table adrc.combo_demographic_marital_status
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_marital_status (enum)
+values  ('Married'),
+        ('Divorced'),
+        ('Separated'),
+        ('Widowed'),
+        ('Never married'),
+        ('Living as married'),
+        ('Other'),
+        ('Unknown');
+
+
+create table adrc.combo_demographic_handedness
+(
+    id   serial
+        constraint combo_demographic_handedness_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_handedness_enum
+            unique
+);
+
+alter table adrc.combo_demographic_handedness
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_handedness (enum)
+values  ('Right Handed'),
+        ('Left Handed'),
+        ('Ambidextrous');
 
 create table adrc.combo_yes_no_unknown
 (
@@ -213,7 +299,156 @@ create table adrc.combo_yes_no_unknown
 alter table adrc.combo_yes_no_unknown
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no_unknown (id, enum)
-values  (0, 'No'),
-        (1, 'Yes'),
-        (9, 'Unknown');
+insert into adrc.combo_yes_no_unknown (enum)
+values  ('No'),
+        ('Yes'),
+        ('Unknown');
+
+
+create table adrc.combo_demographic_race
+(
+    id   serial
+        constraint combo_demographic_race_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_race_enum
+            unique
+);
+
+alter table adrc.combo_demographic_race
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_race (enum)
+values  ('White'),
+        ('Black or African American'),
+        ('American Indian or Alaska Native'),
+        ('Native Hawaiian or other Pacific Islander'),
+        ('Asian'),
+        ('Other'),
+        ('Unknown');
+
+
+create table adrc.combo_yes_no_decline
+(
+    id   serial
+        constraint combo_yes_no_decline_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_no_decline_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_decline
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_decline (enum)
+values  ('No'),
+        ('Yes'),
+        ('Decline to State');
+
+
+create table adrc.combo_demographic_country_origin
+(
+    id   serial
+        constraint combo_demographic_country_origin_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_country_origin_enum
+            unique
+);
+
+alter table adrc.combo_demographic_country_origin
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_country_origin (enum)
+values  ('Mexican/Chicano/Mexican-American'),
+        ('Puerto Rican'),
+        ('Cuban'),
+        ('Dominican'),
+        ('Central American'),
+        ('South American'),
+        ('Other'),
+        ('Portuguese');
+
+
+create table adrc.combo_demographic_language
+(
+    id   serial
+        constraint combo_demographic_language_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_language_enum
+            unique
+);
+
+alter table adrc.combo_demographic_language
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_language (enum)
+values  ('English'),
+        ('Spanish'),
+        ('English and Spanish - Bot'),
+        ('French'),
+        ('German'),
+        ('Chinese'),
+        ('Japanese'),
+        ('Tagalog'),
+        ('Italian'),
+        ('Russian'),
+        ('Vietnamese'),
+        ('Korean'),
+        ('Polish'),
+        ('Farsi'),
+        ('Czech'),
+        ('Arabic'),
+        ('Ilacano'),
+        ('Other'),
+        ('Samoan'),
+        ('Swiss'),
+        ('Norwegian'),
+        ('Croatian'),
+        ('Gujarata');
+
+
+create table adrc.combo_subject_contact_type
+(
+    id   serial
+        constraint combo_subject_contact_type_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_type_enum
+            unique
+);
+
+alter table adrc.combo_subject_contact_type
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_type (enum)
+values  ('Subject'),
+        ('Informant'),
+        ('Next of Kin'),
+        ('Facility');
+
+
+create table adrc.combo_demographic_language_degree
+(
+    id   serial
+        constraint combo_demographic_language_degree_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_demographic_language_degree_enum
+            unique
+);
+
+alter table adrc.combo_demographic_language_degree
+    owner to "adrc-admin";
+
+insert into adrc.combo_demographic_language_degree (enum)
+values  ('Almost None'),
+        ('Very Poor'),
+        ('Fair'),
+        ('Functional'),
+        ('Good'),
+        ('Very Good'),
+        ('Like Native'),
+        ('Unknown');
