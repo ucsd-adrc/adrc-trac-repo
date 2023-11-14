@@ -87,14 +87,14 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined}
 }) {
   const subjectList = await getSubjectData()
-  const initialID = parseInt(resolveParam('id', searchParams) ?? '1')
-  let initialIndex = subjectList.findIndex(subject => subject.id === initialID)
-  if (initialIndex === -1 && initialID != 1) {
+  const id = parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = subjectList.findIndex(subject => subject.id === id)
+  if (index == -1 && id != 1) {
     redirect(`${MAIN_PAGES.Subjects}?id=1`)
   }
 
   return <Subjects
-    initialIndex={initialIndex}
+    initialIndex={index}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
       id: 0,
       first_name: "",

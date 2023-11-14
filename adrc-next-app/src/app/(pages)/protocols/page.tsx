@@ -95,14 +95,14 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined }
 }) {
   const protocolList = await getProtocolData()
-  const initialID= parseInt(resolveParam('id', searchParams) ?? '1')
-  let initialIndex = protocolList.findIndex(protocol => protocol.id === initialID)
-  if (initialIndex === -1) {
+  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = protocolList.findIndex(protocol => protocol.id === id)
+  if (index == -1 && id != -1 ) {
     redirect(`${MAIN_PAGES.Protocols}?id=1`)
   }
 
   return <Protocols
-  initialIndex={initialIndex}
+  initialIndex={index}
     protocollist={protocolList ?? [{
       id: 0,
       status_id: 0,
