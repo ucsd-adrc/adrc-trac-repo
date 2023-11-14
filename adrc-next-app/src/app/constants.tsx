@@ -1,7 +1,6 @@
 const BASE_URL = "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
-  med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`
 } as const
 
@@ -19,7 +18,6 @@ export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
-  Medical: "med_record",
   "Professional Contacts": "/staff",
   "Subject Reports": "#",
   Administration: "#",

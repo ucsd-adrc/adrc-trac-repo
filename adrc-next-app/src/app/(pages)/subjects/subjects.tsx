@@ -14,6 +14,7 @@ import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants"
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { Medical} from "./(med_record)/med_record";
 import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
@@ -307,7 +308,7 @@ export function Subjects({
     Contacts: () => <Contacts />,
     Demographics: () => <PlaceholderComponent />,
     "Congitive Hx": () => <PlaceholderComponent />,
-    "Medical Hx": () => <PlaceholderComponent />,
+    "Medical Hx": () => <Medical />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
