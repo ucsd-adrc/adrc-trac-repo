@@ -13,6 +13,8 @@ INSERT INTO adrc.tbl_subject_medical
     procedure_agree_consent_lumbar_puncture_note,
     procedure_agree_consent_imaging_con,
     procedure_agree_consent_imaging_note,
+    procedure_agree_consent_amyloid_imaging_con,
+    procedure_agree_consent_pet_note,
     ms_famhxad,
     ADhx_comment
 )
@@ -30,6 +32,8 @@ SELECT
     B.subject_demographic_procedure_agree_consent_lumbar_puncture_note      AS procedure_agree_consent_lumbar_puncture_note,
     B.subject_demographic_procedure_agree_consent_imaging_con               AS procedure_agree_consent_imaging_con,
     B.subject_demographic_procedure_agree_consent_imaging_note              AS procedure_agree_consent_imaging_note,
+    B.subject_demographic_procedure_agree_consent_amyloid_imaging_con       AS procedure_agree_consent_amyloid_imaging_con,
+    B.subject_demographic_procedure_agree_consent_pet_note                  AS procedure_agree_consent_pet_note,
     A.ms_famhxad                                                            AS ms_famhxad,
     A."ADhx_comment"                                                        AS ADhx_comment
 FROM transfer.tbl_subject_screen AS A, transfer.tbl_subject AS B
