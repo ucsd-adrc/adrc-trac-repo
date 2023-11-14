@@ -168,7 +168,7 @@ export default function Protocols({
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
-  const [currIndex, setIndex] = useState(protocolList.findIndex(protocol => protocol.id === initialID) ?? 0)
+  const [currIndex, setIndex] = useState((a => a === -1 ? 0 : a)(protocolList.findIndex(protocol => protocol.id === initialID) ?? 0))
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
   // handle setting data
