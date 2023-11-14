@@ -1,5 +1,5 @@
 import { ENDPOINTS } from "@/app/constants";
-import { Subjects } from "./subjects";
+import { Subjects } from "../subjects";
 
 export type SubjectData = {
   first_name: string;
@@ -79,10 +79,15 @@ export function getInitials(data: NamedData) {
 
 // server-side component wrapper for the Subject page
 // - uses server caching and prerending for faster page loadup
-export default async function Wrapper() {
+export default async function Wrapper({params} : {
+  params: {
+    id: string
+  }
+}) {
   const subjectList = await getSubjectData()
 
   return <Subjects
+    initialID={parseInt(params.id) ?? 0}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
       id: 0,
       first_name: "",
