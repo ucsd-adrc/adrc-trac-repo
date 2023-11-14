@@ -42,7 +42,7 @@ export type StaffData = {
 type StaffJsonResponse = {
     data: StaffData[]
 }
-
+  
 async function getData(): Promise<ProfessionalContactData[]> {
     // async fetch on protocols endpoint
     const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))

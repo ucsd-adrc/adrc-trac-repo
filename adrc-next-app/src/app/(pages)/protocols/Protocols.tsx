@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ProtocolData, StaffData, getProtocolName } from "./page";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS, ENUM_STAFF } from "@/app/constants";
+import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 
 function Header({
   currIndex,
@@ -238,7 +238,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
+    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} staffList={staffList} />,
     "Protocol Subjects": () => < ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
