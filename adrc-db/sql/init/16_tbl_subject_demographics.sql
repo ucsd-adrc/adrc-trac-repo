@@ -7,6 +7,7 @@ create table adrc.tbl_subject_demographics
     dob                                                         date,
     demographic_sex_at_birth                                    varchar(255),
     demographic_gender                                          varchar(255),
+    demographic_gender_is_other                                 boolean,
     demographic_gender_other                                    varchar(255),
     demographic_marital_status                                  varchar(255),
     demographic_handedness                                      varchar(255),

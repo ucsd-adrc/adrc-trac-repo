@@ -220,7 +220,6 @@ values  ('Man'),
         ('Transgender woman'),
         ('Non-binary/genderqueer'),
         ('Two-Spirit (if you are AIAN)'),
-        ('I use a different term (SPECIFY)'),
         ('Don''t know '),
         ('Prefer not to answer');
 
