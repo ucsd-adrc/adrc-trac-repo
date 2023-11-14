@@ -193,7 +193,7 @@ create table adrc.combo_yes_no_med_hx
 alter table adrc.combo_yes_no_med_hx
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no_med_hx (id, enum)
+insert into adrc.combo_yes_no_med_hx (enum)
 values  ('No'),
         ('Yes'),
         ('Yes, within past year'),
