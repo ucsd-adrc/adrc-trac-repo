@@ -17,7 +17,7 @@ export interface ProtocolAssignedData {
   link: string
   recruitment_referral_source_id: number
   subject_referred_status_date: string,
-  subject_referred_status_id: number,
+  subject_referred_status: string,
   subject_referred_status_reason: string,
   subject_referred_status_comment: string,
   protocol_key: string
@@ -51,7 +51,7 @@ export const columns: ColumnDef<ProtocolAssignedData>[] = [
     cell: DateCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'subject_referred_status_id',
+    accessorKey: 'subject_referred_status',
     header: 'Status',
     cell: info => {
       return <input title='Status' type='text' defaultValue={info.getValue() as protocolStatus} />

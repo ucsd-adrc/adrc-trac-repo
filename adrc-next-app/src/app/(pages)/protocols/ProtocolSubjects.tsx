@@ -2,7 +2,7 @@
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolSubjectData, columns } from "./columns";
-import { ENDPOINTS, SubjReferredData } from "@/app/constants";
+import { ENDPOINTS, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, SubjReferredData } from "@/app/constants";
 
 async function getData(subject_id: number): Promise<SubjReferredData[]> {
   // async fetch on subject_referred endpoint
@@ -38,6 +38,8 @@ export function ProtocolSubjects({
       // convert from JSON results --> table data
       const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
         ...subjectReferredEntry,
+        recruitment_referral_source: Object.values(ENUM_REFERRAL_SRC)[subjectReferredEntry.recruitment_referral_source_id],
+        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[subjectReferredEntry.subject_referred_status_id],
         protocol_subject_id: subjectReferredEntry.id,
         link: `./subjects/${subjectReferredEntry.subject_id}`,
         del: ''

@@ -13,11 +13,11 @@ export interface ProtocolSubjectData {
   link: string,
   last_dx: string,
   contact_dx: string,
-  subject_referred_status_id: number,
+  subject_referred_status: string,
   subject_referred_status_date: string,
   subject_referred_status_reason: string,
   subject_referred_status_comment: string,
-  recruitment_referral_source_id: number,
+  recruitment_referral_source: string,
   recruitment_referring_physician_name: string,
   del: string
 }
@@ -66,7 +66,7 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     header: 'Clinical Impression',
   },
   {
-    accessorKey: 'subject_referred_status_id',
+    accessorKey: 'subject_referred_status',
     header: 'Status',
   },
   {
@@ -83,7 +83,7 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     header: 'Status Comment',
   },
   {
-    accessorKey: 'recruitment_referral_src_id',
+    accessorKey: 'recruitment_referral_source',
     header: 'Referral Source',
   },
   {

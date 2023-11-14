@@ -3,7 +3,7 @@ import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolAssignedData, STATUSES, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
-import { ENDPOINTS, SubjReferredData } from "@/app/constants";
+import { ENDPOINTS, ENUM_REFERRED_STATUS, SubjReferredData } from "@/app/constants";
 
 async function getData(subject_id: number): Promise<SubjReferredData[]> {
   // async fetch on subject_referred endpoint
@@ -43,6 +43,7 @@ export function ProtocolsAssigned({
       // convert from JSON results --> table data
       const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({
         ...protocolAssignedEntry,
+        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[protocolAssignedEntry.subject_referred_status_id],
         link: `./protocols/${protocolAssignedEntry.protocol_id}`,
         del: ''
       }))
