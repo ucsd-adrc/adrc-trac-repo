@@ -188,7 +188,7 @@ create table adrc.combo_subject_contact_type
     enum varchar(255)
         constraint combo_subject_contact_type_enum
             unique
-)
+);
 
 alter table adrc.combo_subject_contact_type
     owner to "adrc-admin";
@@ -197,7 +197,7 @@ insert into adrc.combo_subject_contact_type (id, enum)
 values  (1, 'Subject'),
         (2, 'Informant'),
         (3, 'Next of Kin'),
-        (4, 'Facility')
+        (4, 'Facility');
 
 create table adrc.combo_subject_contact_relationship
 (
@@ -206,7 +206,7 @@ create table adrc.combo_subject_contact_relationship
     enum varchar(255)
         constraint combo_subject_contact_relationship_enum
             unique
-)
+);
 
 alter table adrc.combo_subject_contact_relationship
     owner to "adrc-admin";
@@ -220,7 +220,7 @@ values  (1, 'Partner'),
         (6, 'Ex-spouse'),
         (7, 'Parent'),
         (8, 'Spouse'),
-        (9, 'In-law')
+        (9, 'In-law');
 
 create table adrc.combo_subject_contact_facility_type
 (
@@ -229,7 +229,7 @@ create table adrc.combo_subject_contact_facility_type
     enum varchar(255)
         constraint combo_subject_contact_facility_type_enum
             unique
-)
+);
 
 alter table adrc.combo_subject_contact_facility_type
     owner to "adrc-admin";
@@ -237,7 +237,7 @@ alter table adrc.combo_subject_contact_facility_type
 insert into adrc.combo_subject_contact_facility_type (id, enum)
 values  (1, 'Independent Living'),
         (2, 'Assisted Living'),
-        (3, 'SNF')
+        (3, 'SNF');
 
 create table adrc.combo_yes_no
 (
@@ -246,14 +246,14 @@ create table adrc.combo_yes_no
     enum varchar(255)
         constraint combo_yes_no_enum
             unique
-)
+);
 
 alter table adrc.combo_yes_no
     owner to "adrc-admin";
 
 insert into adrc.combo_yes_no (id, enum)
 values  (0, 'Yes'),
-        (1, 'No')
+        (1, 'No');
 
 create table adrc.combo_yes_no_unknown
 (
@@ -262,7 +262,7 @@ create table adrc.combo_yes_no_unknown
     enum varchar(255)
         constraint combo_yes_no_unknown_enum
             unique
-)
+);
 
 alter table adrc.combo_yes_no_unknown
     owner to "adrc-admin";
@@ -270,4 +270,4 @@ alter table adrc.combo_yes_no_unknown
 insert into adrc.combo_yes_no_unknown (id, enum)
 values  (0, 'Yes'),
         (1, 'No'),
-        (9, 'Unknown')
+        (9, 'Unknown');
