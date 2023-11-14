@@ -160,15 +160,15 @@ function Header({
 
 export default function Protocols({
   protocollist,
-  initialID
+  initialIndex
 }: {
   protocollist: ProtocolData[];
-  initialID: number;
+  initialIndex: number;
 }
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
-  const [currIndex, setIndex] = useState((a => a === -1 ? 0 : a)(protocolList.findIndex(protocol => protocol.id === initialID) ?? 0))
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
   // handle setting data

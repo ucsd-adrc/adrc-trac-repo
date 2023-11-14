@@ -220,14 +220,14 @@ function Header({
 
 export function Subjects({
   subjectlist,
-  initialID
+  initialIndex
 }: {
   subjectlist: SubjectData[];
-  initialID: number;
+  initialIndex: number;
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState((a => a === -1 ? 0 : a)(subjectList.findIndex(subject => subject.id === initialID) ?? 0))
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
   // handle setting data

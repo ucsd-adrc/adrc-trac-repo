@@ -1,5 +1,6 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "../subjects";
+import { redirect } from "next/navigation";
 
 export type SubjectData = {
   first_name: string;
@@ -85,9 +86,14 @@ export default async function Wrapper({params} : {
   }
 }) {
   const subjectList = await getSubjectData()
+  const initialID = parseInt(params.id) ?? 0
+  let initialIndex = subjectList.findIndex(subject => subject.id === initialID)
+  if (initialIndex === -1) {
+    redirect(MAIN_PAGES.Subjects)
+  }
 
   return <Subjects
-    initialID={parseInt(params.id) ?? 0}
+    initialIndex={initialIndex}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
       id: 0,
       first_name: "",
