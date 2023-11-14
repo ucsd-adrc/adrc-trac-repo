@@ -7,7 +7,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
+import { ProtocolData, getProtocolName } from "./[id]/page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 
 function Header({
@@ -160,13 +160,15 @@ function Header({
 
 export default function Protocols({
   protocollist,
+  initialID
 }: {
   protocollist: ProtocolData[];
+  initialID: number;
 }
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(protocolList.findIndex(protocol => protocol.id === initialID) ?? 0)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
   // handle setting data

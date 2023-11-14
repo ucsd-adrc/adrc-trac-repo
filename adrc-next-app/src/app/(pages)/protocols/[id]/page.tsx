@@ -1,5 +1,5 @@
 import { ENDPOINTS } from "@/app/constants";
-import Protocols from "./Protocols";
+import Protocols from "../Protocols";
 
 export type ProtocolData = {
   id: number,
@@ -87,10 +87,15 @@ async function getProtocolData() {
   return protocolList
 }
 
-export default async function Wrapper() {
+export default async function Wrapper({params} : {
+  params: {
+    id: string
+  }
+}) {
   const protocolList = await getProtocolData()
 
   return <Protocols
+    initialID={parseInt(params.id) ?? 0}
     protocollist={protocolList ?? [{
       id: 0,
       status_id: 0,

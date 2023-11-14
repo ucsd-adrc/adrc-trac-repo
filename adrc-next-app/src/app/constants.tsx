@@ -61,7 +61,7 @@ export type SubjReferredData = {
 
 export const MAIN_PAGES = {
   Home: "/",
-  Protocols: "/protocols",
+  Protocols: "/protocols/1",
   Subjects: "/subjects/1",
   "Professional Contacts": "/staff",
   "Subject Reports": "#",
