@@ -32,7 +32,7 @@ type JsonResponse = {
 
 export async function getSubjectData() {
   // async fetch on subjects endpoint
-  const res = await fetch(`${ENDPOINTS.subjects}`).catch(err => console.log(err))
+  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {

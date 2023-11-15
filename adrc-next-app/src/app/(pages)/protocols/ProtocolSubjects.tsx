@@ -2,30 +2,7 @@
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolSubjectData, columns } from "./columns";
-import { ENDPOINTS } from "@/app/constants";
-
-type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
-}
+import { ENDPOINTS, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, SubjReferredData } from "@/app/constants";
 
 async function getData(subject_id: number): Promise<SubjReferredData[]> {
   // async fetch on subject_referred endpoint
@@ -61,6 +38,8 @@ export function ProtocolSubjects({
       // convert from JSON results --> table data
       const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
         ...subjectReferredEntry,
+        recruitment_referral_source: Object.values(ENUM_REFERRAL_SRC)[subjectReferredEntry.recruitment_referral_source_id],
+        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[subjectReferredEntry.subject_referred_status_id],
         protocol_subject_id: subjectReferredEntry.id,
         link: `./subjects/${subjectReferredEntry.subject_id}`,
         del: ''
