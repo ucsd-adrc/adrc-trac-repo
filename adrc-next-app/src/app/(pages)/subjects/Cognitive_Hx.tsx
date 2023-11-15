@@ -1,118 +1,96 @@
-// Cognitive_Hx.tsx
-import React from 'react';
 
+// cognitive_hx.tsx
+import React, { useState } from "react";
+import DataTable from "@/components/ui/DataTable";
+import { CognitiveData, columns } from "./cog-column/columns";
 
-const TableComponent: React.FC = () => {
-      const numRows = 11;
-      const numCols = 15;
+interface Cognitive_HxProps {
+  // Add any props you may need
+}
 
-      const generateTableRows = () => {
-        const rows = [];
+type SubjReferredData = {
+  ardc_visit_number: number;
+  date: string;
+  mmse: number;
+  moca: number;
+  drs: number;
+  cdr: number;
+  immed_1: number;
+  delay_1: number;
+  immed_2: number;
+  delay_2: number;
+  subjective_complaint: string;
+  clinical_impression: string;
+  adrc_diagnosis: string;
+  source_protocol: string;
+  comment: string;
+};
 
-        for (let i = 1; i <= numRows; i++) {
-          const cells = [];
+export function Cognitive_Hx({}: Cognitive_HxProps) {
+  const [data, setData] = useState<SubjReferredData[]>([]);
+  const [editingRow, setEditingRow] = useState<number | null>(null);
 
-       
-            cells.push(
-              <td key={i} className="py-2 px-4 border border-black">
-                {i}
-              </td>
-            );
-          
-
-
-
-          for (let j = 1; j <= numCols; j++) {
-            cells.push(
-              <td key={j} className="py-2 px-4 border border-black">
-                {}
-              </td>
-            );
-          }
-
-          rows.push(<tr key={i}>{cells}</tr>);
-        }
-
-        return rows;
-      };
-
-    return (
-      <div className="max-w-screen-lg mx-auto">
-        {/* Table Header */}
-        <div className="mb-2 flex text-xs font-semibold justify-center">
-          <div className="">Logical Memory</div>
-          &nbsp;
-          &nbsp;
-          &nbsp;
-          &nbsp;
-          <div className="">Craft Story</div>
-        </div>
-
-        <div className="mb-2 flex text-xs font-semibold">
-          <div className="flex-1">Ardc visit#</div>
-          <div className="flex-1">Date</div>
-          <div className="flex-1">MMSE</div>
-          <div className="flex-1">MOCA</div>
-          <div className="flex-1">DRS</div>
-          <div className="flex-1">CDR</div>
-          <div className="flex-1">Immed</div>
-          <div className="flex-1">Delay</div>
-          <div className="flex-1">Immed</div>
-          <div className="flex-1">Delay</div>
-          <div className="flex-1">Subjective Complaint</div>
-          <div className="flex-1">Clinical Impression</div>
-          <div className="flex-1">ADRC Diagnosis</div>
-          <div className="flex-1">Source Protocol</div>
-          <div className="flex-1">Comment</div>
-        </div>
-
-
-        {/* Table Body */}
-        <table className="min-w-full bg-white border border-black">
-          <tbody>{generateTableRows()}</tbody>
-        </table>
-      </div>
-    );
+  const handleEditRow = (rowIndex: number) => {
+    setEditingRow(rowIndex);
   };
-  
 
-  interface ButtonProps {
-    onClick: () => void;
-    label: string;
-  }
-  
-  const BlackButton: React.FC<ButtonProps> = ({ onClick, label }) => {
-    return (
-      <button
-        className="bg-black text-white py-2 px-4 rounded"
-        onClick={onClick}
-      >
-        {label}
-      </button>
-    );
+  const handleSaveRow = (editedData: SubjReferredData, rowIndex: number) => {
+    // Save the edited data to your backend or perform any other necessary logic
+    const newData = [...data];
+    newData[rowIndex] = editedData;
+    setData(newData);
+
+    // Clear the editing state
+    setEditingRow(null);
   };
-  
 
-export function Cognitive_Hx() {
-  const handleHideClick = () => {
-    // Implement the logic for hiding non-ADRC here
-    console.log('Hide non-ADRC clicked');
+  const handleCancelEdit = () => {
+    // Clear the editing state without saving changes
+    setEditingRow(null);
   };
 
   const handleAddRowClick = () => {
-    // Implement the logic for adding a new row here
-    console.log('Add new row clicked');
+    // Add a new empty row to the data
+    setData([
+      ...data,
+      {
+        ardc_visit_number: 0,
+        date: "",
+        mmse: 0,
+        moca: 0,
+        drs: 0,
+        cdr: 0,
+        immed_1: 0,
+        delay_1: 0,
+        immed_2: 0,
+        delay_2: 0,
+        subjective_complaint: "",
+        clinical_impression: "",
+        adrc_diagnosis: "",
+        source_protocol: "",
+        comment: "",
+      },
+    ]);
   };
 
   return (
     <div className="p-20 space-y-5">
-      <TableComponent />
+      <DataTable<SubjReferredData>
+        data={data}
+        columns={columns}
+        editable={true}
+        setData={setData}
+      />
+
+      {/* Your existing buttons */}
       <div className="flex justify-center">
         <div className="flex space-x-4">
-          <BlackButton onClick={handleHideClick} label="Push to hide non-ADRC" />
-          <BlackButton onClick={handleAddRowClick} label="Push to add new row" />
+          <button className="bg-black text-white py-2 px-4 rounded" onClick={handleAddRowClick}>
+            Push to Add New Row
+          </button>
+          {/* Add your other existing buttons here */}
         </div>
       </div>
     </div>
   );
-};
+}
