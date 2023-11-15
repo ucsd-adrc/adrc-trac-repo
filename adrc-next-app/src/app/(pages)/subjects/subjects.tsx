@@ -15,6 +15,7 @@ import { Contacts } from "./Contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
@@ -325,8 +326,8 @@ export function Subjects({
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
+    "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
-    "Medical Hx": () => <PlaceholderComponent />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
