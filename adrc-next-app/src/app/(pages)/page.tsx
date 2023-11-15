@@ -13,7 +13,7 @@ export default function Home() {
         </div>
       </section>
       <section id="homeNav" className="px-5">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4 whitespace-nowrap">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap">
           {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
