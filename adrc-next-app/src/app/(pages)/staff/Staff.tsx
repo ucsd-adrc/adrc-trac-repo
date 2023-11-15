@@ -324,59 +324,6 @@ const StaffInfo = ({ className, ...props }: {
     </div >);
 }
 
-export type StaffData = {
-  id: number,
-  create_data: Date,
-  create_by: string,
-  first_name: string,
-  middle_name: string,
-  last_name: string,
-  organization: string,
-  department: string,
-  tel_primary: string
-  fax_primary: string,
-}
-
-type StaffJsonResponse = {
-  data: StaffData[]
-}
-
-async function getData(): Promise<ProfessionalContactData[]> {
-  // async fetch on protocols endpoint
-  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
-
-  // log unsuccessful requests
-  if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
-  }
-
-  // retrieve entire JSON resonse
-  const resp: Promise<StaffJsonResponse> = await res?.json()
-
-  // retrieve data from response
-  const staffList = (await resp)?.data
-
-  // maps staff list to professional contact data
-  const professionalContactData = staffList.map((staffData) => {
-    const fullName = getFullName(staffData)
-    // const email = staffData.email;
-    const phone = staffData.tel_primary
-    const organization = staffData.organization
-
-    const professionalContact: ProfessionalContactData = {
-      name: fullName,
-      org: organization,
-      phone: phone,
-      email: faker.internet.email(),
-    };
-
-    return professionalContact
-  })
-
-  // return serversideprop (data)
-  return professionalContactData
-}
-
 export default function Staff({
   professionalContactList
 } :
