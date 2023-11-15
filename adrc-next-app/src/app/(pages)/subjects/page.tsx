@@ -1,5 +1,7 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
+import { redirect } from "next/navigation";
+import { resolveParam } from "@/lib/utils";
 
 export type SubjectData = {
   first_name: string;
@@ -79,10 +81,20 @@ export function getInitials(data: NamedData) {
 
 // server-side component wrapper for the Subject page
 // - uses server caching and prerending for faster page loadup
-export default async function Wrapper() {
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined}
+}) {
   const subjectList = await getSubjectData()
+  const id = parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = subjectList.findIndex(subject => subject.id === id)
+  if (index == -1 && id != 1) {
+    redirect(`${MAIN_PAGES.Subjects}?id=1`)
+  }
 
   return <Subjects
+    initialIndex={index}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
       id: 0,
       first_name: "",

@@ -17,6 +17,8 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Congitive } from "./(congitive)/congitive";
 import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { createQueryString } from "@/lib/utils";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 function Header({
   currIndex,
@@ -221,13 +223,28 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  initialIndex
 }: {
   subjectlist: SubjectData[];
+  initialIndex: number;
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
+
+  const router = useRouter()
+  const pathname = usePathname()
+  const currParams = useSearchParams()!
+
+  // updates index state as well as query param
+  const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
+    setIndex(value)
+
+    const id = subjectList[value.valueOf() as number].id;
+    const newRoute = `${pathname}?${createQueryString('id', `${id}`, currParams)}`
+    router.replace(newRoute);
+  }
 
   // handle setting data
   const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
@@ -326,7 +343,7 @@ export function Subjects({
         currIndex={currIndex}
         currSubject={currSubject}
         subjectList={subjectList}
-        setIndex={setIndex}
+        setIndex={handleSetIndex}
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
