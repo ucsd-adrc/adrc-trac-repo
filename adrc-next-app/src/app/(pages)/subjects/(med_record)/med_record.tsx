@@ -51,7 +51,7 @@ export function Medical({
 
     return (
         <main className="sm:overflow-auto min-w-[640px]">
-            <section className="mt-5 p-5">
+            <section className="mt-5">
                 <h1>Problem List</h1>
 
                 <div className="flex flex-wrap gap-10 p-10">
