@@ -4,11 +4,12 @@ import FormField from "@/components/ui/formfield";
 import Navigator from "@/components/ui/navigator";
 import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLProps, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
-import { cn } from "@/lib/utils";
+import { cn, createQueryString } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
+import { ProtocolData, StaffData, getProtocolName } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 function Header({
   currIndex,
@@ -37,7 +38,6 @@ function Header({
     </datalist>),
     [protocolList]
   )
-
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
@@ -160,14 +160,31 @@ function Header({
 
 export default function Protocols({
   protocollist,
+  initialIndex,
+  staffList
 }: {
   protocollist: ProtocolData[];
+  initialIndex: number;
+  staffList: StaffData[];
 }
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
+
+  const router = useRouter()
+  const pathname = usePathname()
+  const currParams = useSearchParams()!
+
+  // updates index state as well as query param
+  const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
+    setIndex(value)
+
+    const id = protocolList[value.valueOf() as number].id;
+    const newRoute = `${pathname}?${createQueryString('id', `${id}`, currParams)}`
+    router.replace(newRoute);
+  }
 
   // handle setting data
   const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
@@ -237,8 +254,8 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
-    "Protocol Subjects": () => < ProtocolSubjects />,
+    "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
+    "Protocol Subjects": () => < ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
@@ -249,7 +266,7 @@ export default function Protocols({
         currIndex={currIndex}
         currProtocol={currProtocol}
         protocolList={protocolList}
-        setIndex={setIndex}
+        setIndex={handleSetIndex}
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS, any>

@@ -81,3 +81,8 @@ INSERT INTO     test.combo_funding_src      SELECT * FROM adrc.combo_funding_src
 DROP TABLE      IF EXISTS test.tbl_protocol;
 CREATE TABLE    test.tbl_protocol   LIKE adrc.tbl_protocol;
 INSERT INTO     test.tbl_protocol   SELECT * FROM adrc.tbl_protocol;
+
+-- 10_tbl_subject_referred.sql
+DROP TABLE      IF EXISTS test.tbl_subject_referred;
+CREATE TABLE    test.tbl_subject_referred   LIKE adrc.tbl_subject_referred;
+INSERT INTO     test.tbl_subject_referred   SELECT * FROM adrc.tbl_subject_referred;

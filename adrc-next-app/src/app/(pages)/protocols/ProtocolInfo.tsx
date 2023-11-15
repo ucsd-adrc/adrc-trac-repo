@@ -1,16 +1,30 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { ProtocolData } from "./page";
+import { ProtocolData, StaffData } from "./page";
+import { useMemo } from "react";
+import { getFullName } from "../subjects/page";
 
 export function ProtocolInfo({
   protocolData,
+  staffList,
   changeHandler
 }: {
   protocolData: ProtocolData,
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
+  staffList: StaffData[]
 }) {
 
+  const staffSearchList = useMemo(() => staffList.reduce((
+    acc: { [key: number]: string },
+    staff,
+    ind
+  ) => {
+    acc[ind+1] = getFullName(staff)
+    return acc
+  }, {0: ""}),
+    [staffList]
+  )
 
   return (
     <section className="space-y-10">
@@ -31,16 +45,22 @@ export function ProtocolInfo({
         />
         <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="primaryPI"
+            labelName="primary_investigator_id"
             labelPrompt="Primary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
+            datalist={staffSearchList}
+            defaultValue={protocolData.primary_investigator_id}
+            onChange={changeHandler}
           />
           <Dropdown
-            labelName="secondaryPI"
+            labelName="secondary_investigator_id"
             labelPrompt="Secondary PI"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
+            datalist={staffSearchList}
+            defaultValue={protocolData.secondary_investigator_id}
+            onChange={changeHandler}
           />
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
@@ -350,7 +370,7 @@ export function ProtocolInfo({
               type="text"
               name="require_other_note"
               id="otherInput"
-              className="flex-1"
+              className={protocolData.require_other ? "flex-1" : "flex-1 hidden"}
               defaultValue={protocolData.require_other_note}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
