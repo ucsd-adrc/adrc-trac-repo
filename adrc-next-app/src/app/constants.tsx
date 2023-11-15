@@ -38,9 +38,10 @@ export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
+  Medical: "med_record",
   "Professional Contacts": "/staff",
-  "Subject Reports": "#",
-  Administration: "#",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
@@ -316,3 +317,19 @@ export const ENUM_STATES_ABBREV = {
   49: 'WI',
   50: 'WY',
 }
+
+export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'Yes, within past year',
+  4: 'Yes, more than year ago',
+  9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_YES_NO_UNKNOWN = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  9: 'Unknown',
+} as const

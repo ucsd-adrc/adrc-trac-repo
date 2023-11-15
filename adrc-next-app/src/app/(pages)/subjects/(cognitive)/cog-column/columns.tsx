@@ -2,7 +2,7 @@ import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
 
 export interface CognitiveData {
-  ardc_visit_number: number,
+  ardc_visit_number: string,
   date: string,
   mmse: number,
   moca: number,

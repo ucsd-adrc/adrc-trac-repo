@@ -13,8 +13,9 @@ import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./Contacts";
 import { Cognitive_Hx } from "./Cognitive_Hx";
-import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
+import { ContactsButton, Recruitments } from "./(cognitive)/(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { Cognitive } from "./(cognitive)/cognitive";
 import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
@@ -307,7 +308,7 @@ export function Subjects({
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <PlaceholderComponent />,
-    Cognitive_Hx: () => <Cognitive_Hx />,
+    "Cognitive_Hx": () => <Cognitive />,
     "Medical Hx": () => <PlaceholderComponent />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
