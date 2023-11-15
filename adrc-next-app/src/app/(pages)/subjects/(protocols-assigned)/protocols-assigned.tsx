@@ -1,38 +1,56 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
-import { ProtocolData, STATUSES, columns } from "./columns";
+import { ProtocolAssignedData, STATUSES, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
+import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES, SubjReferredData } from "@/app/constants";
 
-async function getData(): Promise<ProtocolData[]> {
-  return new Array(5).fill(null).map(() => ({
-    protocolID: faker.number.int(1000),
-    protocol: "Protocol Name",
-    link: "./protocols",
-    referralSrc: "Source",
-    statusDate: new Date(faker.date.past({ years: 10 })),
-    status: faker.helpers.arrayElement(STATUSES),
-    statusReason: "Reason",
-    statusComment: "Comment",
-    protocolSubjID: faker.number.int(100),
-    del: "🗑️",
-  }))
+async function getData(subject_id: number): Promise<SubjReferredData[]> {
+  // async fetch on subject_referred endpoint
+  const subj_ref_res = await fetch(`${ENDPOINTS.subject_referred}/${subject_id}?queryBy=subject`).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!subj_ref_res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.subject_referred}: ${subj_ref_res?.status}`)
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const subj_ref_json: Promise<{
+    data: SubjReferredData[]
+  }> = await subj_ref_res?.json()
+
+  // retrieve data from response
+  const subjectRefferredList = (await subj_ref_json)?.data
+
+  // return serversideprop (data)
+  return subjectRefferredList
 }
 
 export function ADRCButton() {
   return <button className="btn btn-padding self-end">ADRC #</button>;
 }
 
-export function ProtocolsAssigned() {
-  const [data, setData] = useState<ProtocolData[]>([]);
+export function ProtocolsAssigned({
+  subject_id
+} : {
+  subject_id: number
+}) {
+  const [data, setData] = useState<ProtocolAssignedData[]>([]);
   useEffect(() => {
     (async () => {
-      const result = await getData()
-      console.log(result)
-      setData(result)
+      const protocolAssignedList = subject_id ? await getData(subject_id) : []
+
+      // convert from JSON results --> table data
+      const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({
+        ...protocolAssignedEntry,
+        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[protocolAssignedEntry.subject_referred_status_id],
+        link: `${MAIN_PAGES.Protocols}?id=${protocolAssignedEntry.protocol_id}`,
+        del: ''
+      }))
+
+      setData(table_data)
     })()
-  }, [])
+  }, [subject_id])
 
   return (
     <div className="m-5 space-y-5">
@@ -41,7 +59,7 @@ export function ProtocolsAssigned() {
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<ProtocolData> columns={columns} data={data} setData={setData} editable />
+        <DataTable<ProtocolAssignedData> columns={columns} data={data} setData={setData} editable />
       </section>
     </div>
   );
