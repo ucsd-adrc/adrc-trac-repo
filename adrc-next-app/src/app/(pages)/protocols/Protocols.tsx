@@ -7,7 +7,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn, createQueryString } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
+import { ProtocolData, StaffData, getProtocolName } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
@@ -38,7 +38,6 @@ function Header({
     </datalist>),
     [protocolList]
   )
-
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
@@ -161,10 +160,12 @@ function Header({
 
 export default function Protocols({
   protocollist,
-  initialIndex
+  initialIndex,
+  staffList
 }: {
   protocollist: ProtocolData[];
   initialIndex: number;
+  staffList: StaffData[];
 }
 ) {
 
@@ -253,7 +254,7 @@ export default function Protocols({
   }, [currIndex, protocolList])
 
   const PROTOCOL_TABS = {
-    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
+    "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
     "Protocol Subjects": () => < ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
