@@ -44,6 +44,7 @@ export function Cognitive() {
 
   return (
     <div className="p-20 space-y-5">
+      <div className="flex justify-center"><h1>Cognitive Scores Summary</h1></div>
       <DataTable<SubjReferredData>
         data={data}
         columns={columns}
