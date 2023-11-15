@@ -29,7 +29,7 @@ type SubjReferredData = {
 
 async function getData(subject_id: number): Promise<SubjReferredData[]> {
   // async fetch on subject_referred endpoint
-  const subj_ref_res = await fetch(`${ENDPOINTS.subject_referred}/${subject_id}`).catch(err => console.log(err))
+  const subj_ref_res = await fetch(`${ENDPOINTS.subject_referred}/${subject_id}?queryBy=protocol`).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!subj_ref_res?.ok) {
