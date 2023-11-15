@@ -10,7 +10,7 @@ SELECT
     staff_adrc_ck               AS is_from_adrc,
     staff_prom_ck               AS is_promatora,
     staff_type_rec_id           AS staff_type_id, 
-    location_rec_id             AS staff_location_id,
+    C.id                        AS staff_location_id,
     staff_url                   AS staff_url,  
     COALESCE(staff_fname, "")   AS first_name,
     staff_mname                 AS middle_name,
@@ -36,10 +36,10 @@ SELECT
     staff_visit_notes           AS visit_notes
 
 FROM transfers.tbl_staff AS A
--- LEFT JOIN transfers.combo_staff_location AS B 
---     ON A.location_rec_id = B.location_rec_id
--- LEFT JOIN adrc.combo_staff_location AS C 
---     ON  B.locaton_suite = C.suite
---     AND B.location_room = C.room
+LEFT JOIN transfers.combo_staff_location AS B 
+    ON A.location_rec_id = B.location_rec_id
+LEFT JOIN adrc.combo_staff_location AS C 
+    ON  B.locaton_suite = C.suite
+    AND B.location_room = C.room
 ORDER BY staff_rec_id
 
