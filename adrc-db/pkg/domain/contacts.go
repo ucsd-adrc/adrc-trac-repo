@@ -13,15 +13,15 @@ type Contacts struct {
 	contact_type        		string      `json:"contact_type"`
     relationship_with_subject   string      `json:"relationship_with_subject"`
     live_with_subject           bool        `json:"live_with_subject"`
-    mailing_address             int64       `json:"mailing_address"`
-    contact_for_scheduling      int64       `json:"contact_for_scheduling"`
+    mailing_address             string      `json:"mailing_address"`
+    contact_for_scheduling      string      `json:"contact_for_scheduling"`
     autopsy_contact             bool        `json:"autopsy_contact"`
     first_name                  string      `json:"first_name" validate:"required"`
     middle_name                 string      `json:"middle_name"`
     last_name                   string      `json:"last_name" validate:"required"`
     salutation                  string      `json:"salutation"`
     salutation_2                string      `json:"salutation_2"`
-    include_in_email_blasts     string      `json:"include_in_email_blasts"`
+    include_in_email_blasts     bool        `json:"include_in_email_blasts"`
     address_street1             string      `json:"address_street1"`
     address_street2             string      `json:"address_street2"`
     address_city                string      `json:"address_city"`
