@@ -97,3 +97,10 @@ if [ "$skipTest" = false ] ; then
         $exec -file $file 
     done 
 fi 
+
+if [ "$skipADRC" = false ] ; then
+    file=$sript_dir/../init/99_user_perms.sh
+    exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+    echo -e "\n$exec_cmd"
+    eval $exec_cmd 
+fi
