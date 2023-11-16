@@ -45,7 +45,7 @@ func (msc *psqlClient) DB() *sqlx.DB {
 // Delete entry from table via ID.
 // Return error if deletion is unsuccessful.
 func (msc *psqlClient) DeleteByID(id int64, tableName string) error {
-	query := fmt.Sprintf("DELETE FROM %s WHERE ID = ?", tableName)
+	query := fmt.Sprintf("delete %s where id = $1", tableName)
 	tx := msc.db.MustBegin()
 
 	_, err := tx.Exec(query, id)
