@@ -16,7 +16,7 @@ if (-not $skipADRC) {
 # Re-initialize the transfers dump
 if ($dump) {
     Get-ChildItem "$PSScriptRoot\..\init" `
-    | Where-Object Name -Match "00" `
+    | Where-Object Name -Match "00_db" `
     | ForEach-Object {
         Invoke-Expression "$exec -file $($_.FullName) -asAdmin";
     }
@@ -25,7 +25,7 @@ if ($dump) {
 if (-not $skipADRC) {
     # Iterate through init sql files and execute them all
     Get-ChildItem "$PSScriptRoot\..\init" `
-    | Where-Object Name -NotMatch "00|99" `
+    | Where-Object Name -NotMatch "00_db|99" `
     | ForEach-Object {
         Invoke-Expression "$exec -file $($_.FullName)";
     }
