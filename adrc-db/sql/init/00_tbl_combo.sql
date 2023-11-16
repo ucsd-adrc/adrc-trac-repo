@@ -179,6 +179,26 @@ values  (3, 'Bilingual (English + Spanish)'),
         (1, 'English Only'),
         (2, 'Spanish Only');
 
+-- for tbl_subject_medical
+create table adrc.combo_yes_no_med_hx
+(
+    id   serial
+        constraint combo_yes_no_med_hx_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_no_med_hx_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_med_hx
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_med_hx (id, enum)
+values  ('No'),
+        ('Yes'),
+        ('Yes, within past year'),
+        ('Yes, more than year ago'),
+        ('Unknown');
 
 -- demographic combo tables
 
@@ -204,7 +224,8 @@ values  ('Male'),
 create table adrc.combo_demographic_gender
 (
     id   serial
-        primary key,
+        constraint combo_demographic_gender_pk
+            primary key,
     enum varchar(255)
         constraint combo_demographic_gender_enum
             unique
@@ -266,7 +287,6 @@ insert into adrc.combo_demographic_handedness (enum)
 values  ('Right Handed'),
         ('Left Handed'),
         ('Ambidextrous');
-
 
 create table adrc.combo_yes_no_unknown
 (
