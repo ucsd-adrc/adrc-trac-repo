@@ -34,7 +34,7 @@ func TearDown() {
 }
 
 func Setup() {
-	testMgr.dbClient = db.InitializeMySqlClient(true)
+	testMgr.dbClient = db.InitializePGSqlClient(true)
 	testMgr.v = api.InitializeValidator()
 	testMgr.r = api.InitializeRouter(testMgr.dbClient, testMgr.v)
 }

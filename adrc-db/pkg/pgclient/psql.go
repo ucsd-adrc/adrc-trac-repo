@@ -1,59 +1,52 @@
-package msclient
+package pgclient
 
 import (
 	"fmt"
-	"time"
-
-	"github.com/go-sql-driver/mysql"
+	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
+	"time"
 )
 
-type mySqlClient struct {
+type psqlClient struct {
 	db *sqlx.DB
 }
 
-// Construct a new MySqlClient struct.
-// Return error if unable to connect to database.
-func New(cfg mysql.Config) (*mySqlClient, error) {
-	dsn := cfg.FormatDSN()
-	conn, err := sqlx.Open("mysql", dsn)
+func NewPgDBClient(dsn string) (*psqlClient, error) {
+	conn, err := sqlx.Open("pgx", dsn)
 
 	if err != nil {
 		return nil, err
 	}
-
 	conn.SetConnMaxLifetime(time.Minute * 5)
 	conn.SetMaxIdleConns(15)
 	conn.SetMaxOpenConns(15)
 	conn.Mapper = reflectx.NewMapper("json")
 
-	return &mySqlClient{
+	return &psqlClient{
 		db: conn,
 	}, nil
 }
 
-// Check if database is reachable.
-// Return error if not reachable.
-func (msc *mySqlClient) Ping() error {
-	return msc.db.Ping()
+func (pgc *psqlClient) Ping() error {
+	return pgc.db.Ping()
 }
 
 // Close database connection.
-func (msc *mySqlClient) Close() {
-	msc.db.Close()
+func (pgc *psqlClient) Close() {
+	pgc.db.Close()
 }
 
 // Return pointer to underlying DB instance.
-func (msc *mySqlClient) DB() *sqlx.DB {
-	return msc.db
+func (pgc *psqlClient) DB() *sqlx.DB {
+	return pgc.db
 }
 
 // Delete entry from table via ID.
 // Return error if deletion is unsuccessful.
-func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
-	query := fmt.Sprintf("DELETE FROM %s WHERE ID = ?", tableName)
-	tx := msc.db.MustBegin()
+func (pgc *psqlClient) DeleteByID(id int64, tableName string) error {
+	query := fmt.Sprintf("delete %s where id = $1", tableName)
+	tx := pgc.db.MustBegin()
 
 	_, err := tx.Exec(query, id)
 	if err != nil {
@@ -73,9 +66,9 @@ func (msc *mySqlClient) DeleteByID(id int64, tableName string) error {
 
 // Delete all entries from table
 // Return error if truncate is unsuccessful
-func (msc *mySqlClient) DeleteAll(tableName string) error {
+func (pgc *psqlClient) DeleteAll(tableName string) error {
 	query := fmt.Sprintf("DELETE FROM %s", tableName)
-	tx := msc.db.MustBegin()
+	tx := pgc.db.MustBegin()
 
 	_, err := tx.Exec(query)
 	if err != nil {
@@ -90,10 +83,11 @@ func (msc *mySqlClient) DeleteAll(tableName string) error {
 		return fmt.Errorf("failed to DELETE FROM %s, error: %s", tableName, err)
 	}
 
-	query = fmt.Sprintf("ALTER TABLE %s AUTO_INCREMENT=1", tableName)
-	_, err = msc.db.Exec(query)
+	sequenceName := fmt.Sprintf("%s_id_seq", tableName)
+	query = fmt.Sprintf("ALTER SEQUENCE %s RESTART WITH 1", sequenceName)
+	_, err = pgc.db.Exec(query)
 	if err != nil {
-		return fmt.Errorf("failed to reset AUTO_INCREMENT on %s, error: %s", tableName, err)
+		return fmt.Errorf("failed to reset Sequenece %s, error: %s", tableName, err)
 	}
 
 	return nil

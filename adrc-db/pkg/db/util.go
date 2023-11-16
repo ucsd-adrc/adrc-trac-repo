@@ -9,9 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-sql-driver/mysql"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/msclient"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/pgclient"
 )
 
 // "ORDER BY" clause ensures consistent ordering of retured data
@@ -57,47 +56,12 @@ func CreateUpdateQuery(tableName string, data any, bindVars []string) string {
 	return fmt.Sprintf("UPDATE %s SET %s WHERE ID=:id", tableName, setList)
 }
 
-// Initialize MySqlClient to be used by main executable
+// Initialize PgSqlClient to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
 // Read database connection configurations from env vars
 // Test connection with a ping to verify
-// Return MySqlClient upon successful connection
+// Return PgSqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
-func InitializeMySqlClient(isTest bool) domain.DBAccessor {
-	port, err := strconv.Atoi(os.Getenv("MYSQL_PORT"))
-	if err != nil {
-		log.Fatal("Invalid port supplied, expected a number value")
-	}
-	addr := fmt.Sprintf("%s:%d", os.Getenv("MYSQL_HOST"), port)
-
-	db := os.Getenv("MYSQL_DATABASE")
-	if isTest {
-		db = os.Getenv("MYSQL_TEST_DB")
-	}
-
-	msClient, err := msclient.New(mysql.Config{
-		User:      os.Getenv("MYSQL_USER"),
-		Passwd:    os.Getenv("MYSQL_PASSWORD"),
-		Net:       "tcp",
-		Addr:      addr,
-		DBName:    db,
-		ParseTime: true,
-	})
-
-	if err != nil {
-		log.Fatal("Failed to connect to database")
-	}
-
-	pingErr := msClient.Ping()
-	if pingErr != nil {
-		log.Fatal(pingErr)
-	}
-
-	log.Println("Connected!")
-
-	return msClient
-}
-
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	port, err := strconv.Atoi(os.Getenv("POSTGRES_PORT"))
 	if err != nil {
@@ -113,7 +77,7 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 
 	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
 		os.Getenv("POSTGRES_USER"), os.Getenv("POSTGRES_PASSWORD"), addr, db, schema)
-	pgClient, err := msclient.NewPgDBClient(dsn)
+	pgClient, err := pgclient.NewPgDBClient(dsn)
 
 	if err != nil {
 		fmt.Printf("err: %s", err)
