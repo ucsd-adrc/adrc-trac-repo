@@ -452,3 +452,61 @@ values  ('Almost None'),
         ('Very Good'),
         ('Like Native'),
         ('Unknown');
+
+/* begin subject contact combo tables */
+
+create table adrc.combo_subject_contact_relationship
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_relationship_enum
+            unique
+);
+
+alter table adrc.combo_subject_contact_relationship
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_relationship (enum)
+values  ('Partner'),
+        ('Sibling'),
+        ('Other NON RELATIVE'),
+        ('Child'),
+        ('Other relative'),
+        ('Ex-spouse'),
+        ('Parent'),
+        ('Spouse'),
+        ('In-law');
+
+create table adrc.combo_subject_contact_facility_type
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_contact_facility_type_enum
+            unique
+);
+
+alter table adrc.combo_subject_contact_facility_type
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_contact_facility_type (enum)
+values  ('Independent Living'),
+        ('Assisted Living'),
+        ('SNF');
+
+create table adrc.combo_yes_no
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_yes_no_enum
+            unique
+);
+
+alter table adrc.combo_yes_no
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no (enum)
+values  ('Yes'),
+        ('No');
