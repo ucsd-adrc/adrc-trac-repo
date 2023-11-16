@@ -455,24 +455,6 @@ values  ('Almost None'),
 
 /* begin subject contact combo tables */
 
-create table adrc.combo_subject_contact_type
-(
-    id   serial
-        primary key,
-    enum varchar(255)
-        constraint combo_subject_contact_type_enum
-            unique
-);
-
-alter table adrc.combo_subject_contact_type
-    owner to "adrc-admin";
-
-insert into adrc.combo_subject_contact_type (enum)
-values  ('Subject'),
-        ('Informant'),
-        ('Next of Kin'),
-        ('Facility');
-
 create table adrc.combo_subject_contact_relationship
 (
     id   serial
