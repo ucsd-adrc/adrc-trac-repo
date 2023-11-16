@@ -467,7 +467,7 @@ create table adrc.combo_subject_contact_type
 alter table adrc.combo_subject_contact_type
     owner to "adrc-admin";
 
-insert into adrc.combo_subject_contact_type (id, enum)
+insert into adrc.combo_subject_contact_type (enum)
 values  ('Subject'),
         ('Informant'),
         ('Next of Kin'),
@@ -485,7 +485,7 @@ create table adrc.combo_subject_contact_relationship
 alter table adrc.combo_subject_contact_relationship
     owner to "adrc-admin";
 
-insert into adrc.combo_subject_contact_relationship (id, enum)
+insert into adrc.combo_subject_contact_relationship (enum)
 values  ('Partner'),
         ('Sibling'),
         ('Other NON RELATIVE'),
@@ -508,7 +508,7 @@ create table adrc.combo_subject_contact_facility_type
 alter table adrc.combo_subject_contact_facility_type
     owner to "adrc-admin";
 
-insert into adrc.combo_subject_contact_facility_type (id, enum)
+insert into adrc.combo_subject_contact_facility_type (enum)
 values  ('Independent Living'),
         ('Assisted Living'),
         ('SNF');
@@ -525,6 +525,6 @@ create table adrc.combo_yes_no
 alter table adrc.combo_yes_no
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no (id, enum)
+insert into adrc.combo_yes_no (enum)
 values  ('Yes'),
         ('No');
