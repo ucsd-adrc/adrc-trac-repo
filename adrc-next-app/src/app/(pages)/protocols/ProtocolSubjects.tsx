@@ -1,42 +1,53 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { faker } from "@faker-js/faker";
 import { useEffect, useState } from "react";
-import { LANGUAGES } from "@/app/constants";
 import { ProtocolSubjectData, columns } from "./columns";
-import { STATUSES } from "../subjects/(protocols-assigned)/columns";
+import { ENDPOINTS, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, SubjReferredData } from "@/app/constants";
 
-async function getData(): Promise<ProtocolSubjectData[]> {
-  return new Array(10).fill(null).map(() => ({
-    initContact: faker.date.past({ years: 10 }),
-    subjID: faker.number.int(1000),
-    adrcID: faker.number.int(5000),
-    protocolSubjID: faker.number.int(100),
-    hispanic: faker.datatype.boolean(0.10),
-    language: faker.helpers.arrayElement(LANGUAGES),
-    firstName: faker.person.firstName(),
-    lastName: faker.person.lastName(),
-    link: "./subjects",
-    clinImpression: "",
-    status: faker.helpers.arrayElement(STATUSES),
-    statusDate: faker.date.past({ years: 10 }),
-    statusReason: "",
-    statusComment: "",
-    referralSrc: "",
-    referringPhys: "",
-    del: ""
-  }))
+async function getData(subject_id: number): Promise<SubjReferredData[]> {
+  // async fetch on subject_referred endpoint
+  const subj_ref_res = await fetch(`${ENDPOINTS.subject_referred}/${subject_id}?queryBy=protocol`).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!subj_ref_res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.subject_referred}: ${subj_ref_res?.status}`)
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const subj_ref_json: Promise<{
+    data: SubjReferredData[]
+  }> = await subj_ref_res?.json()
+
+  // retrieve data from response
+  const subjectRefferredList = (await subj_ref_json)?.data
+
+  // return serversideprop (data)
+  return subjectRefferredList
 }
 
-export function ProtocolSubjects() {
+export function ProtocolSubjects({
+  protocol_id
+}: {
+  protocol_id: number
+}) {
   const [data, setData] = useState<ProtocolSubjectData[]>([]);
   useEffect(() => {
     (async () => {
-      const result = await getData()
-      console.log(result)
-      setData(result)
+      const subjReferredList = protocol_id ? await getData(protocol_id) : []
+
+      // convert from JSON results --> table data
+      const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
+        ...subjectReferredEntry,
+        recruitment_referral_source: Object.values(ENUM_REFERRAL_SRC)[subjectReferredEntry.recruitment_referral_source_id],
+        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[subjectReferredEntry.subject_referred_status_id],
+        protocol_subject_id: subjectReferredEntry.id,
+        link: `/subjects/${subjectReferredEntry.subject_id}`,
+        del: ''
+      }))
+
+      setData(table_data)
     })()
-  }, [])
+  }, [protocol_id])
 
   return (
     <section>

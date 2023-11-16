@@ -1,7 +1,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { ProtocolData } from "./page";
+import { ProtocolData } from "./[id]/page";
 
 export function ProtocolInfo({
   protocolData,
@@ -350,7 +350,7 @@ export function ProtocolInfo({
               type="text"
               name="require_other_note"
               id="otherInput"
-              className="flex-1"
+              className={protocolData.require_other ? "flex-1" : "flex-1 hidden"}
               defaultValue={protocolData.require_other_note}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
