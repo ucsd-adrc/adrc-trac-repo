@@ -72,11 +72,11 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	db := os.Getenv("POSTGRES_DB")
 	schema := os.Getenv("POSTGRES_SCHEMA")
 	if isTest {
-		db = os.Getenv("POSTGRES_TEST_SCHEMA")
+		schema = os.Getenv("POSTGRES_TEST_SCHEMA")
 	}
 
 	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
-		os.Getenv("POSTGRES_USER"), os.Getenv("POSTGRES_PASSWORD"), addr, db, schema)
+		os.Getenv("POSTGRES_ADD_USER"), os.Getenv("POSTGRES_ADD_PASSWORD"), addr, db, schema)
 	pgClient, err := pgclient.NewPgDBClient(dsn)
 
 	if err != nil {

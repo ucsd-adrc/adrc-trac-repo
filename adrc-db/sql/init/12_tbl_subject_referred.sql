@@ -12,7 +12,8 @@ create table adrc.tbl_subject_referred (
         references adrc.tbl_protocol
         on update cascade on delete cascade,
     protocol_key varchar(255),
-    subject_referred_status varchar(255),
+    subject_referred_status_id integer,
+    subject_referred_status_date date,
     subject_referred_status_reason  varchar(255),
     subject_referred_status_comment varchar(255)
 );
