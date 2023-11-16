@@ -12,11 +12,15 @@ import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./contacts";
+import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
+import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { createQueryString } from "@/lib/utils";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 function Header({
   currIndex,
@@ -221,13 +225,28 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  initialIndex
 }: {
   subjectlist: SubjectData[];
+  initialIndex: number;
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
+
+  const router = useRouter()
+  const pathname = usePathname()
+  const currParams = useSearchParams()!
+
+  // updates index state as well as query param
+  const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
+    setIndex(value)
+
+    const id = subjectList[value.valueOf() as number].id;
+    const newRoute = `${pathname}?${createQueryString('id', `${id}`, currParams)}`
+    router.replace(newRoute);
+  }
 
   // handle setting data
   const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
@@ -306,15 +325,15 @@ export function Subjects({
 
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
-    Demographics: () => <PlaceholderComponent />,
+    Demographics: () => <Demographics />,
+    "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
-    "Medical Hx": () => <PlaceholderComponent />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
-    "Protocols Assigned": () => <ProtocolsAssigned />,
+    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
@@ -326,7 +345,7 @@ export function Subjects({
         currIndex={currIndex}
         currSubject={currSubject}
         subjectList={subjectList}
-        setIndex={setIndex}
+        setIndex={handleSetIndex}
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}

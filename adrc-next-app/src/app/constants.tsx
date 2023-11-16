@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
 } as const
 
@@ -34,11 +35,35 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   </Link>
 }
 
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
+}
+
+
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
-  Medical: "med_record",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
   Administration: "/administration",
