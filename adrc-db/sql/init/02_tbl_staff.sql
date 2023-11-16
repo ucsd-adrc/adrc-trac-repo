@@ -15,5 +15,3 @@ create table adrc.tbl_staff
 
 alter table adrc.tbl_staff
     owner to "adrc-admin";
-
-
