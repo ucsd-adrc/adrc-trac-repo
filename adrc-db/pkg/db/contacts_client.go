@@ -10,7 +10,6 @@ const contactsTablename = `tbl_subject_contacts`
 const contactsSelectClause = `
 SELECT
 	id,
-	primary key,
 	create_date,
 	create_by,
 	contact_type,
@@ -19,7 +18,7 @@ SELECT
 	mailing_address,
 	contact_for_scheduling,
 	autopsy_contact,
-	first_name ,
+	first_name,
 	middle_name,
 	last_name,
 	salutation,
