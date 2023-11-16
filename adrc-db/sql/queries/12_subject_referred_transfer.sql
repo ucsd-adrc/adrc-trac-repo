@@ -12,7 +12,7 @@ INSERT INTO adrc.tbl_subject_referred
 )
 SELECT 
     COALESCE(A.create_date, CURRENT_DATE)   AS create_date,
-    COALESCE(A.create_by, "")               AS create_by,
+    COALESCE(A.create_by, '')               AS create_by,
     A.subject_rec_id                        AS subject_id,
     A.protocol_rec_id                       AS protocol_id,
     A.protocol_id                           AS protocol_key,
@@ -20,10 +20,10 @@ SELECT
     A.status_date                           AS subject_referred_status_date,
     A.status_reason                         AS subject_referred_status_reason,
     A.status_comment                        AS subject_referred_status_comment
-FROM transfers.tbl_subject_referred AS A
+FROM transfer.tbl_subject_referred AS A
 LEFT JOIN adrc.combo_referred_status AS B ON A.status = B.enum
 WHERE A.subject_rec_id IN (
     SELECT  subject_rec_id
-    FROM    transfers.qry_subject
+    FROM    transfer.tbl_subject
 )
 ;
