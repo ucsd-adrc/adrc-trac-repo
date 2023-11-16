@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS adrc.table_subject_cognitive (
+CREATE TABLE IF NOT EXISTS adrc.tbl_subject_cognitive (
     id                                      INT             PRIMARY KEY,
     create_date                             TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     create_by                               VARCHAR(255)    DEFAULT ''::CHARACTER varying,
