@@ -205,7 +205,8 @@ values  ('No'),
 create table adrc.combo_demographic_sex_at_birth
 (
     id   serial
-        primary key,
+        constraint combo_demographic_sex_at_birth_pk
+            primary key,
     enum varchar(255)
         constraint combo_demographic_sex_at_birth_enum
             unique
@@ -213,7 +214,6 @@ create table adrc.combo_demographic_sex_at_birth
 
 alter table adrc.combo_demographic_sex_at_birth
     owner to "adrc-admin";
-
 
 insert into adrc.combo_demographic_sex_at_birth (enum)
 values  ('Male'),
@@ -241,8 +241,10 @@ values  ('Man'),
         ('Transgender woman'),
         ('Non-binary/genderqueer'),
         ('Two-Spirit (if you are AIAN)'),
+        ('I use a different term'),
         ('Don''t know '),
         ('Prefer not to answer');
+
 
 create table adrc.combo_demographic_marital_status
 (
