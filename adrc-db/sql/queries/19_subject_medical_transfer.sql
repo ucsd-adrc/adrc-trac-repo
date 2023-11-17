@@ -29,7 +29,7 @@ SELECT
     A."ms_HeadTraum_wloss"                                                  AS ms_HeadTraum_wloss,
     A.ms_trauma_comment                                                     AS ms_trauma_comment,
     B.subject_demographic_procedure_agree_lumbar_puncture_con               AS procedure_agree_lumbar_puncture_con,
-    B.subject_demographic_procedure_agree_consent_lumbar_puncture_not      AS procedure_agree_consent_lumbar_puncture_note,
+    B.subject_demographic_procedure_agree_consent_lumbar_puncture_not       AS procedure_agree_consent_lumbar_puncture_note,
     B.subject_demographic_procedure_agree_consent_imaging_con               AS procedure_agree_consent_imaging_con,
     B.subject_demographic_procedure_agree_consent_imaging_note              AS procedure_agree_consent_imaging_note,
     B.subject_demographic_procedure_agree_consent_amyloid_imaging_con       AS procedure_agree_consent_amyloid_imaging_con,
