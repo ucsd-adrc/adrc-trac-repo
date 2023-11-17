@@ -27,6 +27,8 @@ type SubjectMedical struct {
 	LumbarNote   string    `json:"procedure_agree_consent_lumbar_puncture_note"`
 	ImagingCon   string    `json:"procedure_agree_consent_imaging_con"`
 	ImagingNote  string    `json:"procedure_agree_consent_imaging_note"`
+	PetCon		 string    `json:"procedure_agree_consent_amyloid_imaging_con"`
+	PetNote      string    `json:"procedure_agree_consent_pet_note"`
 	AdModify     string    `json:"AD_disease_modifying"`
 	AdModifyMemo string    `json:"AD_disease_modifying_memo"`
 	AdSympt      string    `json:"AD_symptomatic"`
@@ -36,15 +38,15 @@ type SubjectMedical struct {
 }
 
 type SubjectMedicalAccessor interface {
-	ReadByID(id int64) ([]Staff, error)
+	ReadByID(id int64) ([]SubjectMedical, error)
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
 
-func GetSubjectMedicalRenderer(staff []Staff) render.Renderer {
-	return &getRenderer[Staff]{
-		Data:           staff,
+func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {
+	return &getRenderer[SubjectMedical]{
+		Data:           subjectmedical,
 		HTTPStatusCode: 200,
 	}
 }
