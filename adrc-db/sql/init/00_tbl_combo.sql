@@ -178,3 +178,57 @@ insert into adrc.combo_subject_language (id, enum)
 values  (3, 'Bilingual (English + Spanish)'),
         (1, 'English Only'),
         (2, 'Spanish Only');
+
+-- begin longitudinal tab combo tables
+create table adrc.combo_yes_no_na
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_yes_no_na_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_na
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_na (enum)
+values  ('No'),
+        ('Yes'),
+        ('N/A');
+
+create table adrc.combo_feedback_letter_sent
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_feedback_letter_sent_enum
+            unique
+);
+
+alter table adrc.combo_feedback_letter_sent
+    owner to "adrc-admin";
+
+insert into adrc.combo_feedback_letter_sent (enum)
+values  ('No'),
+        ('Yes'),
+        ('Unknown'),
+        ('Ready');
+
+create table adrc.combo_yes_no_maybe
+(
+    id   serial
+        primary key,
+    enum varchar(255)
+        constraint combo_yes_no_maybe_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_maybe
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_maybe (enum)
+values  ('No'),
+        ('Yes'),
+        ('Maybe'),
+        ('Unknown')
