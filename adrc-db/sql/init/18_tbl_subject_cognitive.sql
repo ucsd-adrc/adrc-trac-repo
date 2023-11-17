@@ -55,5 +55,5 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_subject_cognitive (
     ms_day_mmse                             INT
 );
 
-ALTER TABLE adrc.table_subject_cognitive
+ALTER TABLE adrc.tbl_subject_cognitive
     OWNER TO "adrc-admin";
