@@ -73,6 +73,7 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	schema := os.Getenv("POSTGRES_SCHEMA")
 	if isTest {
 		schema = os.Getenv("POSTGRES_TEST_SCHEMA")
+        addr = fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_TEST_HOST"), port)
 	}
 
 	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
