@@ -83,7 +83,7 @@ export default async function Wrapper() {
   const subjectList = await getSubjectData()
 
   return <Subjects
-    subjectlist={subjectList ?? [{
+    subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
       id: 0,
       first_name: "",
       middle_name: "",
@@ -91,19 +91,19 @@ export default async function Wrapper() {
       initials: "",
       regtry_id: 0,
       recruitment_exclude_all_protocols: false,
-      recruitment_exclude_all_date: null,
+      recruitment_exclude_all_date: "",
       recruitment_exclude_all_reason: "",
       recruitment_referral_source_id: 0,
       recruitment_referral_is_nonprof: false,
       recruitment_facilitating_program_id: 0,
-      recruitment_initial_contact_date: null,
+      recruitment_initial_contact_date: "",
       recruitment_referral_comments: "",
       recruitment_comments: "",
-      recruitment_packet_mailed_date_1: null,
-      recruitment_packet_mailed_date_2: null,
-      recruitment_signed_auth_received: null,
-      recruitment_perm_provide_enrollment_status_receive_date: null,
-      recruitment_enrollment_status_send_date: null,
+      recruitment_packet_mailed_date_1: "",
+      recruitment_packet_mailed_date_2: "",
+      recruitment_signed_auth_received: "",
+      recruitment_perm_provide_enrollment_status_receive_date: "",
+      recruitment_enrollment_status_send_date: "",
     }]}
   />
 }

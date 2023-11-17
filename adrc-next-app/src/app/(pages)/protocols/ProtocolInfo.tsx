@@ -350,7 +350,7 @@ export function ProtocolInfo({
               type="text"
               name="require_other_note"
               id="otherInput"
-              className="flex-1"
+              className={protocolData.require_other ? "flex-1" : "flex-1 hidden"}
               defaultValue={protocolData.require_other_note}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
