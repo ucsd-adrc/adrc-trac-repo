@@ -106,44 +106,44 @@ SELECT
     --BBL Form fields
     LstMOCAYR                                     AS LstMOCATr,
     LstMOCAdat                                    AS LstMOCAdat,
-    LstMOCA 
-    LstMMSYr
-    LstMMSdat
-    LSTMMS
-    LstDRSYr
-    LsrDRSdat
-    LstDRS
-    LstCDRYr
-    LstCDRdat 
-    CDRGLOB
-    LstCOGSTATYr
-    LstCOGSTATdat
-    LstCOGSTAT
-    LstCOGMEMYr
-    LstCOGMEMdat
-    LstCOGMEM
-    LstCOGLANYr
-    LstCOGLANdat
-    LstCOGLAN
-    LstCOGATTYr
-    LstCOGATTdat
-    LstCOGATT
-    LstCOGEXYr
-    LstCOGEXdat
-    LstCOGEX
-    LstCOGVISYr
-    LstCOGVISdat
-    LstCOGVIS
-    LstDXNYr
-    LstDXNdat
-    LstDXN
-    LstDxYr
-    LstDXDAT
-    MCIMEM
-    MCILAN
-    MCIATT
-    MCIEX
-    MCIVIS
+    LstMOCA                                       AS LstMOCA,  
+    LstMMSYr                                      AS LstMMSYr,                                  
+    LstMMSdat                                     AS LstMMSdat,
+    LSTMMS                                        AS LSTMMS,
+    LstDRSYr                                      AS LstDRSYr,
+    LsrDRSdat                                     AS LstDRS,
+    LstDRS                                        AS LstDRS,
+    LstCDRYr                                      AS LstCDRYr,
+    LstCDRdat                                     AS LstCDRdat, 
+    CDRGLOB                                       AS CDRGLOB,
+    LstCOGSTATYr                                  AS LstCOGSTATYr,
+    LstCOGSTATdat                                 AS LstCOGSTATdat,
+    LstCOGSTAT                                    AS LstCOGSTAT,
+    LstCOGMEMYr                                   AS LstCOGMEMYr,
+    LstCOGMEMdat                                  AS LstCOGMEMdat,
+    LstCOGMEM                                     AS LstCOGMEM,
+    LstCOGLANYr                                   AS LstCOGLANYr,
+    LstCOGLANdat                                  AS LstCOGLANdat,
+    LstCOGLAN                                     AS LstCOGLAN,
+    LstCOGATTYr                                   AS LstCOGATTYr,
+    LstCOGATTdat                                  AS LstCOGATTdat,
+    LstCOGATT                                     AS LstCOGATT,
+    LstCOGEXYr                                    AS LstCOGEXYr,
+    LstCOGEXdat                                   AS LstCOGEXdat,
+    LstCOGEX                                      AS LstCOGEX,
+    LstCOGVISYr                                   AS LstCOGVISYr,
+    LstCOGVISdat                                  AS LstCOGVISdat,
+    LstCOGVIS                                     AS LstCOGVIS,
+    LstDXNYr                                      AS LstDXNYr,
+    LstDXNdat                                     AS LstDXNdat,
+    LstDXN                                        AS LstDXN,
+    LstDxYr                                       AS LstDxYr,
+    LstDXDAT                                      AS LstDXDAT,
+    MCIMEM                                        AS MCIMEM,
+    MCILAN                                        AS MCILAN,  
+    MCIATT                                        AS MCIATT,
+    MCIEX                                         AS MCIEX,
+    MCIVIS                                        AS MCIVIS
 
 FROM transfer.tbl_subject AS A
 LEFT JOIN transfer.tbl_subject_screen AS B 
