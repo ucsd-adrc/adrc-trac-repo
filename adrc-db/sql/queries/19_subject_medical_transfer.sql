@@ -36,5 +36,7 @@ SELECT
     B.subject_demographic_procedure_agree_consent_pet_note                  AS procedure_agree_consent_pet_note,
     A.ms_famhxad                                                            AS ms_famhxad,
     A."ADhx_comment"                                                        AS ADhx_comment
-FROM transfer.tbl_subject_screen AS A, transfer.tbl_subject AS B
+FROM transfer.tbl_subject_screen AS A
+LEFT JOIN transfer.tbl_subject AS B
+    ON A.subject_rec_id = B.subject_rec_id
 ;
