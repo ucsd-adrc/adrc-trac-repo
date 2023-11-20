@@ -53,7 +53,7 @@ type subjectmedicalClient struct {
 	DBClient domain.DBAccessor
 }
 
-// ReadByID implements domain.StaffAccessor.
+// ReadByID implements domain.SubjectMedicalAccessor.
 // Return Staff entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
