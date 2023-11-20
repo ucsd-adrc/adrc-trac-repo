@@ -30,18 +30,22 @@ export default function SubjectReports() {
         </div>
       </section>
       <section id="reportNav" className="px-5">
-      <h2 className="text-black pl-8">
+          <h2 className="text-black pl-8 inline-block pr-24">
             Subject
-          </h2>
-          <hr className="flex-1 mx-8 border-black border-2 m-2" />
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap p-2">
+        </h2>
+        <h2 className="text-black pl-8 inline-block pl-24">
+            Mailing
+        </h2>
+        <hr className="flex-1 mx-8 border-black border-2 m-2" />
+
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] pl-6 ">
+          <div className="gap-4 whitespace-nowrap p-2 space-y-4">
           {Object.entries(REPORT_BUTTONS_SUBJECTS).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
               (tabName.length > 21
                 ? "whitespace-break-spaces text-center "
                 : " ");
-
             return (
               <div
                 key={tabName}
@@ -57,19 +61,14 @@ export default function SubjectReports() {
               </div>
             );
           })}
-        </div>
-        <h2 className="text-black pl-8">
-            Mailing
-          </h2>
-          <hr className="flex-1 mx-8 border-black border-2 m-2" />
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap p-2">
+          </div>
+          <div className="gap-4 whitespace-nowrap p-2 space-y-4 ">
           {Object.entries(REPORT_BUTTONS_MAILING).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
               (tabName.length > 21
                 ? "whitespace-break-spaces text-center "
                 : " ");
-
             return (
               <div
                 key={tabName}
@@ -85,6 +84,7 @@ export default function SubjectReports() {
               </div>
             );
           })}
+          </div>
         </div>
       </section>
     </main>
