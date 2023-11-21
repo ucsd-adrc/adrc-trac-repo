@@ -22,7 +22,10 @@ type SubjReferredData = {
 export function PopupWindow({ togglePopup, changeHandler, updateData }: { 
     togglePopup: () => void , 
     changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
-    updateData: (newData: SubjReferredData) => void;
+    updateData: (dataArray: { labelName: string; date: string; value: any }[],
+      dateArray: string,
+      source: string,
+      comment: string) => void;
     }) {
 
 
@@ -30,78 +33,66 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
         const [source, setSource] = useState<string>("");
         const [comment, setComment] = useState<string>("");
         
-        const [subjectiveComplaint, setSubjectiveComplaint] = useState<string>("");
-        const [clinicalImpression, setClinicalImpression] = useState<string>("");
-        const [moca, setMoca] = useState<string>("");
-        const [mmse, setMmse] = useState<string>("");
-        const [drs, setDrs] = useState<string>("");
-        const [cdr, setCdr] = useState<string>("");
-        const [logicalMemory, setLogicalMemory] = useState<string>("");
-        const [craftStory, setCraftStory] = useState<string>("");
+        const [rows, setRows] = useState<SubjReferredData[]>([]);
+
+        const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
+
+        const handleFormFieldChange = (labelName: string, date: string, value: string) => {
+          // Check if the labelName already exists in formData
+          const existingIndex = formData.findIndex((item) => item.labelName === labelName);
         
-        const stateVariables: Record<string, [string, React.Dispatch<React.SetStateAction<string>>]> = {
-          'Sujective Complaint': [subjectiveComplaint, setSubjectiveComplaint],
-          'Clinical Impressing': [clinicalImpression, setClinicalImpression],
-          'MOCA': [moca, setMoca],
-          'MMSE': [mmse, setMmse],
-          'DRS': [drs, setDrs],
-          'CDR Global': [cdr, setCdr],
-          'Logical Memory': [logicalMemory, setLogicalMemory],
-          'Craft Story': [craftStory, setCraftStory],
-         
+          if (existingIndex !== -1) {
+            // If the labelName exists, update the value
+            const updatedFormData = [...formData];
+            updatedFormData[existingIndex] = { labelName, date, value };
+            setFormData(updatedFormData);
+          } else {
+            // If the labelName doesn't exist, add a new entry
+            setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
+          }
         };
-      
+
+        const [dates, setDates] = useState<{ [key: string]: string }>({});
+
+  const handleDateChange = (String: string, labelName: string) => {
+    setDates((prevDates) => ({ ...prevDates, [labelName]: String }));
+  };
+
+  const getDateForLabel = (labelName: string): string  => {
+    return dates[labelName];
+  };
+
         const handleSave = () => {
-          // Use the form field values if they exist, otherwise use default values
-          const newData: SubjReferredData = {
-            ardc_visit_number: '',
-            date: visitDate || "",
-            mmse: mmse ? parseInt(mmse, 10) : 0,
-            moca: moca ? parseInt(moca, 10) : 0,
-            drs: drs ? parseInt(drs, 10) : 0,
-            cdr: cdr ? parseInt(cdr, 10) : 0,
-            immed_1: 0,
-            delay_1: 0,
-            immed_2: 0,
-            delay_2: 0,
-            subjective_complaint: subjectiveComplaint || "",
-            clinical_impression: clinicalImpression || "",
-            adrc_diagnosis: "",
-            source_protocol: source || "",
-            comment: comment || "",
-          };
-      
           // Call the updateData function passed down from the parent component
-          updateData(newData);
+          updateData(formData ,visitDate,source,comment  );
       
           // Close the popup or perform other actions
           togglePopup();
         };
-      
         
     const formFields = [
             {
-              labelName: "Sujective Complaint",
+              labelName: "subjective_complaint",
               thirdfield: false,
             },
             {
-              labelName: "Clinical Impressing",
+              labelName: "clinical_impression",
               thirdfield: false,
             },
             {
-              labelName: "MOCA",
+              labelName: "moca",
               thirdfield: false,
             },
             {
-              labelName: "MMSE",
+              labelName: "mmse",
               thirdfield: false,
             },
             {
-              labelName: "DRS",
+              labelName: "drs",
               thirdfield: false,
             },
             {
-              labelName: "CDR Global",
+              labelName: "cdr",
               thirdfield: false,
             },
             {
@@ -171,14 +162,14 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
                         labelName={field.labelName}
                         labelPrompt={field.labelName}
                         labelStyles="w-[10rem]"
-                        onBlur={(event) => stateVariables[field.labelName][1]((event.target as HTMLInputElement).value)}
+                        onBlur={(event) => handleDateChange((event.target as HTMLInputElement).value, field.labelName) }
                       />
                       <FormField
                         inputType="text"
                         labelName=""
                         labelPrompt=""
                         labelStyles="w-[0rem]"
-                        onBlur={(event) => stateVariables[field.labelName][1]((event.target as HTMLInputElement).value)}
+                        onBlur={(event) => handleFormFieldChange(field.labelName, getDateForLabel(field.labelName), (event.target as HTMLInputElement).value)}
                       />
                       {field.thirdfield === true ? (
                         <FormField
@@ -186,7 +177,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
                           labelName=""
                           labelPrompt=""
                           labelStyles="w-[0rem]" 
-                          onBlur={(event) => stateVariables[field.labelName][1]((event.target as HTMLInputElement).value)}
+                          onBlur={(event) => handleFormFieldChange(field.labelName, getDateForLabel(field.labelName), (event.target as HTMLInputElement).value)}
                         />
                       ) : null}
                     </div>
