@@ -6,7 +6,7 @@ import (
 	"github.com/go-chi/render"
 )
 
-type Demographics struct {
+type SubjectDemographics struct {
 	ID                     	int64     	`json:"id" validate:"isdefault"`
 	CreateDate             	time.Time 	`json:"create_date" validate:"omitempty"`
 	CreateBy               	string    	`json:"create_by" validate:"required"`
@@ -35,28 +35,28 @@ type Demographics struct {
 	Language3Degree			string		`json:"demographic_language_3_degree"`
 }
 
-type DemographicsAccessor interface {
-	ReadByID(id int64) ([]Demographics, error)
+type SubjectDemographicsAccessor interface {
+	ReadByID(id int64) ([]SubjectDemographics, error)
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
 
-func GetDemographicsRenderer(demographics []Demographics) render.Renderer {
-	return &getRenderer[Demographics]{
-		Data:           demographics,
+func GetSubjectDemographicsRenderer(subjectDemographics []SubjectDemographics) render.Renderer {
+	return &getRenderer[SubjectDemographics]{
+		Data:           subjectDemographics,
 		HTTPStatusCode: 200,
 	}
 }
 
-func PostDemographicsRenderer(id int64) render.Renderer {
+func PostSubjectDemographicsRenderer(id int64) render.Renderer {
 	return &postRenderer{
 		ID:             id,
 		HTTPStatusCode: 201,
 	}
 }
 
-func DeleteDemographicsRenderer() render.Renderer {
+func DeleteSubjectDemographicsRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
 	}

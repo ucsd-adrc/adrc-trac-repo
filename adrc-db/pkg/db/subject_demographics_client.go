@@ -6,8 +6,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const demographicsTablename = `tbl_subject_demographics`
-const demographicsSelectClause = `
+const subjectDemographicsTablename = `tbl_subject_demographics`
+const subjectDemographicsSelectClause = `
 SELECT
 	id,
 	create_date,
@@ -37,50 +37,50 @@ SELECT
 	COALESCE(demographic_language_3_degree, "")		AS demographic_language_3_degree
 `
 
-var demographicsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", demographicsSelectClause, demographicsTablename, orderClause)
-var demographicsQueryCount = fmt.Sprintf(`
+var subjectDemographicsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectDemographicsSelectClause, subjectDemographicsTablename, orderClause)
+var subjectDemographicsQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
-`, demographicsTablename)
-var demographicsQueryMaxID = fmt.Sprintf(`
+`, subjectDemographicsTablename)
+var subjectDemographicsQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
-`, demographicsTablename)
+`, subjectDemographicsTablename)
 
-type demographicsClient struct {
+type subjectDemographicsClient struct {
 	DBClient domain.DBAccessor
 }
 
-// ReadByID implements domain.DecomgraphicsAccessor.
-// Return Demographics entry from table by ID.
+// ReadByID implements domain.SubjectDecomgraphicsAccessor.
+// Return subjectDemographics entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client demographicsClient) ReadByID(id int64) ([]domain.Demographics, error) {
-	demographics := []domain.Demographics{}
+func (client subjectDemographicsClient) ReadByID(id int64) ([]domain.SubjectDemographics, error) {
+	demographics := []domain.SubjectDemographics{}
 
-	err := client.DBClient.DB().Select(&demographics, demographicsQueryByID, id)
+	err := client.DBClient.DB().Select(&demographics, subjectDemographicsQueryByID, id)
 
 	return demographics, err
 }
 
-func NewDemographicsClient(msc domain.DBAccessor) domain.DemographicsAccessor {
-	return demographicsClient{
+func NewSubjectDemographicsClient(msc domain.DBAccessor) domain.SubjectDemographicsAccessor {
+	return subjectDemographicsClient{
 		DBClient: msc,
 	}
 }
 
-func (client demographicsClient) GetTableCount() (int64, error) {
+func (client subjectDemographicsClient) GetTableCount() (int64, error) {
 	var count int64
 
-	err := client.DBClient.DB().Get(&count, demographicsQueryCount)
+	err := client.DBClient.DB().Get(&count, subjectDemographicsQueryCount)
 
 	return count, err
 }
 
-func (client demographicsClient) GetMaxID() (int64, error) {
+func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 	var id int64
 
-	err := client.DBClient.DB().Get(&id, demographicsQueryMaxID)
+	err := client.DBClient.DB().Get(&id, subjectDemographicsQueryMaxID)
 
 	return id, err
 }
