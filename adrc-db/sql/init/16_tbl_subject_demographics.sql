@@ -33,4 +33,3 @@ create table adrc.tbl_subject_demographics
 
 alter table adrc.tbl_subject_demographics
     owner to "adrc-admin";
-
