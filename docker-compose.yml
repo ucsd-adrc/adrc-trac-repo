@@ -23,9 +23,9 @@ services:
   api:
     container_name: "adrc-api"
     build:
-      context: .
+      context: ./adrc-db
     ports:
-      - "${APP_PORT}:${APP_PORT}"
+      - "${API_PORT}:${API_PORT}"
     depends_on:
       db:
         condition: service_healthy
@@ -34,7 +34,7 @@ services:
       MYSQL_HOST: "adrc-sql"
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PORT: ${MYSQL_PORT}
-      APP_PORT: ${APP_PORT}
+      API_PORT: ${API_PORT}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
     networks:
