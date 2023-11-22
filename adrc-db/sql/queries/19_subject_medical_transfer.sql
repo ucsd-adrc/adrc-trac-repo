@@ -1,5 +1,6 @@
 INSERT INTO adrc.tbl_subject_medical
 (
+    id,
     create_date,
     create_by,
     ms_stroke,
@@ -19,6 +20,7 @@ INSERT INTO adrc.tbl_subject_medical
     ADhx_comment
 )
 SELECT
+    A.subject_rec_id                                                        AS id,
     COALESCE(create_date, CURRENT_DATE)                                     AS create_date,
     COALESCE(create_by, '')                                                 AS create_by,
     A.ms_stroke                                                             AS ms_stroke,
