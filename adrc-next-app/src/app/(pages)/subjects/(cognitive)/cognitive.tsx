@@ -6,8 +6,22 @@ import DataTable from "@/components/ui/DataTable";
 import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { columns } from "./cog-column/columns";
 
-export function AddRowButton({ onClick }: { onClick: () => void }) {
-  return <button className="bg-black text-white btn btn-padding self-end" onClick={onClick}> Add a new row </button>;
+interface AddRowButtonProps {
+  onClick: () => void;
+}
+
+export function AddRowButton({ onClick }: AddRowButtonProps) {
+  const handleClick = () => {
+    // Call the provided onClick handler
+    onClick();
+
+  };
+
+  return (
+    <button className="bg-black text-white btn btn-padding self-end" onClick={handleClick}>
+      Add a new row
+    </button>
+  );
 }
 interface Cognitive_HxProps {
   // Add any props you may need
@@ -17,9 +31,15 @@ interface Cognitive_HxProps {
 export function Cognitive() {
   const [showPopup, setShowPopup] = useState(false);
   const [data, setData] = useState<SubjReferredData[]>([]);
+  const [maxArdcVisitNumber, setMaxArdcVisitNumber] = useState<number>(0);
 
   const togglePopup = () => {
     setShowPopup(!showPopup);
+  };
+
+  const handleAddRow = () => {
+    // Increment the maxArdcVisitNumber by 1
+    setMaxArdcVisitNumber((prev) => prev + 1);
   };
 
   type SubjReferredData = {
@@ -55,13 +75,15 @@ export function Cognitive() {
        console.log(index)
 
         if (index !== -1) {
-          (updatedData[index] as any)[labelName] = value;
+          if ((updatedData[index] as any)[labelName] === "") {
+            (updatedData[index] as any)[labelName] = value;
+          }
           updatedData[index].date = dateArray;
           updatedData[index].source_protocol = source;
           updatedData[index].comment = comment;
         } else {
           const newRow: SubjReferredData = {
-            ardc_visit_number: "",
+            ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
             date,
             mmse: labelName === 'mmse' ? value : "",
             moca: labelName === 'moca' ? value : "",
@@ -77,6 +99,7 @@ export function Cognitive() {
             source_protocol: source,
             comment: comment,
           };
+          setMaxArdcVisitNumber((prev) => prev + 1);
           updatedData.push(newRow);
         }
       });   
