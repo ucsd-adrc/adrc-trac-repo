@@ -26,7 +26,7 @@ function GeneralDemographics() {
           <option value="non_binary_genderqueer">Non-binary/genderqueer</option>
           <option value="two_spirit">Two-Spirit (If you are AIAN)</option>
           <option value="other">I use a different term</option>
-          <option value="dont_know">Don't Know</option>
+          <option value="dont_know">Don&apos;t Know</option>
           <option value="prefer_not_to_answer">Prefer not to answer</option>
         </select>
       </div>

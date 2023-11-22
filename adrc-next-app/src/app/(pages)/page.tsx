@@ -7,7 +7,7 @@ export default function Home() {
       <section id="homeTitle" className="px-5">
         <div className="flex h-32 bg-charcoal border-double border-4 pt-4 md:pt-12 items-center">
           <h1 className="text-white pl-8">
-            Shiley-Marcos Alzheimer's Disease Research Center
+            Shiley-Marcos Alzheimer&apo;s Disease Research Center
           </h1>
           <hr className="flex-1 mx-8 border-white border-2" />
         </div>

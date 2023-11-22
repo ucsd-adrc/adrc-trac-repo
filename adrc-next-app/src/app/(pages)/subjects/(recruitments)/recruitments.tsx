@@ -183,7 +183,7 @@ export function Recruitments({
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
             />
-            <p>(or Recruiter's Name, if not a Physician Referral)</p>
+            <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
