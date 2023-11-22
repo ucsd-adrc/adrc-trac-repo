@@ -12,8 +12,6 @@ services:
       MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
     volumes:
       - ./sql/init:/docker-entrypoint-initdb.d
-    networks:
-      - adrc-net
 
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
@@ -22,8 +20,7 @@ services:
       retries: 10
   api:
     container_name: "adrc-api"
-    build:
-      context: ./adrc-db
+    build: ./adrc-db
     ports:
       - "${API_PORT}:${API_PORT}"
     depends_on:
@@ -37,10 +34,12 @@ services:
       API_PORT: ${API_PORT}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
-    networks:
-      - adrc-net
+  app:
+    container_name: "adrc-reactapp"
+    build: ./adrc-next-app
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
 
 networks:
-  adrc-net:
-    external: true
+  default:
     name: adrc-net
