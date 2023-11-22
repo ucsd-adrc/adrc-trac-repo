@@ -96,4 +96,13 @@ if [ "$skipTest" = false ] ; then
         echo -e "\n$(basename $file)"
         $exec -file $file 
     done 
+<<<<<<< HEAD
 fi 
+=======
+fi 
+
+file=$sript_dir/../init/99_user_perms.sh
+exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+echo -e "\n$exec_cmd"
+eval $exec_cmd 
+>>>>>>> origin/postgres-refactor

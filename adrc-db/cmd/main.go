@@ -17,9 +17,9 @@ import (
 // Read http listener configurations from env vars
 // Start http listener/server to handle API calls
 func main() {
-	msClient := db.InitializeMySqlClient(false)
+	pgClient := db.InitializePGSqlClient(false)
 	validate := api.InitializeValidator()
-	router := api.InitializeRouter(msClient, validate)
+	router := api.InitializeRouter(pgClient, validate)
 
 	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
 	if err != nil {

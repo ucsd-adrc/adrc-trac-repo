@@ -1,5 +1,5 @@
-import { CellContext, ColumnDef } from '@tanstack/react-table';
-import Link from 'next/link';
+import { LinkCell, DateCell } from '@/app/constants';
+import { ColumnDef } from '@tanstack/react-table';
 
 export const STATUSES = [
   "Completed",
@@ -11,42 +11,22 @@ export const STATUSES = [
 
 export type protocolStatus = typeof STATUSES[number];
 
-export interface ProtocolData {
-  protocolID: number
-  protocol: string
+export interface ProtocolAssignedData {
+  protocol_id: number
+  protocol_title: string
   link: string
-  referralSrc: string
-  statusDate: Date
-  status: protocolStatus
-  statusReason: string
-  statusComment: string
-  protocolSubjID: number
+  recruitment_referral_source_id: number
+  subject_referred_status_date: string,
+  subject_referred_status: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  protocol_key: string
   del: string
 }
 
-export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const getDateString = (date?: Date) => {
-    const newDate = date ? new Date(date) : new Date();
-    return new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  };
-
-  return (<input
-    title={info.column.columnDef.header as string}
-    type='date'
-    defaultValue={getDateString(info.getValue() as Date)}
-  />);
-}
-
-export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 justify-center pb-2">
-    👓
-  </Link>
-}
-
-export const columns: ColumnDef<ProtocolData>[] = [
+export const columns: ColumnDef<ProtocolAssignedData>[] = [
   {
-    accessorKey: 'protocol',
+    accessorKey: 'protocol_title',
     header: 'Protocol',
     cell: info => {
       return <input title='Protocol' type='text' defaultValue={info.getValue() as string
@@ -56,43 +36,43 @@ export const columns: ColumnDef<ProtocolData>[] = [
   {
     accessorKey: 'link',
     header: 'Link',
-    cell: LinkCell<ProtocolData>
+    cell: LinkCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'referralSrc',
+    accessorKey: 'recruitment_referral_source',
     header: 'Referral Source',
     cell: info => {
       return <input title='Referral Source' type='text' defaultValue={info.getValue() as string} />
     }
   },
   {
-    accessorKey: 'statusDate',
+    accessorKey: 'subject_referred_status_date',
     header: 'Status Date',
-    cell: DateCell<ProtocolData>
+    cell: DateCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'status',
+    accessorKey: 'subject_referred_status',
     header: 'Status',
     cell: info => {
       return <input title='Status' type='text' defaultValue={info.getValue() as protocolStatus} />
     }
   },
   {
-    accessorKey: 'statusReason',
+    accessorKey: 'subject_referred_status_reason',
     header: 'Status Reason',
     cell: info => {
       return <input title='Status Reason' type='text' defaultValue={info.getValue() as string} />
     }
   },
   {
-    accessorKey: 'statusComment',
+    accessorKey: 'subject_referred_status_comment',
     header: 'Status Comment',
     cell: info => {
       return <input title='Status Comment' type='text' defaultValue={info.getValue() as string} />
     }
   },
   {
-    accessorKey: 'protocolSubjID',
+    accessorKey: 'protocol_key',
     header: 'Protocol Subject ID',
   },
   // {

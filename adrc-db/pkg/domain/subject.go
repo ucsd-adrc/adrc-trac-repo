@@ -24,11 +24,16 @@ type Subject struct {
 	InitialContactDate     NullDate  `json:"recruitment_initial_contact_date" validate:"omitempty"`
 	ReferralComments       string    `json:"recruitment_referral_comments"`
 	RecruitmentComments    string    `json:"recruitment_comments"`
-	PacketMailedDate1      NullDate  `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
-	PacketMailedDate2      NullDate  `json:"recruitment_packet_mailed_date_2" validate:"omitempty"`
-	SignedAuthRcvdDate     NullDate  `json:"recruitment_signed_auth_received" validate:"omitempty"`
-	PermissionStatusDate   NullDate  `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
-	EnrollmentStatusDate   NullDate  `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
+	PacketMailedDate1      NullDate  `json:"med_record_packet_mailed_date_1" validate:"omitempty"`
+	PacketMailedDate2      NullDate  `json:"med_record_poacket_mailed_date_2" validate:"omitempty"`
+	SignedAuthRcvdDate     NullDate  `json:"med_record_signed_auth_receive_date" validate:"omitempty"`
+	PermissionStatusDate   NullDate  `json:"med_record_permission_receive_date" validate:"omitempty"`
+	EnrollmentStatusDate   NullDate  `json:"med_record_enrollment_status_send_date" validate:"omitempty"`
+	// ReferringPhysicianName string    `json:"recruitment_referring_physician_name"`
+	// HispanicStatus         string    `json:"demographic_hispanic"`
+	// PrimaryLanguage        string    `json:"demographic_primary_language"`
+	// LastDiagnosis          string    `json:"last_dx"`
+	// ContactDiagnosis       string    `json:"contact_dx"`
 }
 
 type SubjectAccessor interface {
