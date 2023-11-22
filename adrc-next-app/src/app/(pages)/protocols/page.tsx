@@ -1,5 +1,7 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import Protocols from "./Protocols";
+import { redirect } from "next/navigation";
+import { resolveParam } from "@/lib/utils";
 
 export type ProtocolData = {
   id: number,
@@ -123,33 +125,42 @@ async function getPIData() {
   return staffList
 }
 
-export default async function Wrapper() {
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined }
+}) {
   const protocolList = await getProtocolData()
   const staffList = await getPIData()
 
-
+  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = protocolList.findIndex(protocol => protocol.id === id)
+  if (index == -1 && id != -1 ) {
+    redirect(`${MAIN_PAGES.Protocols}?id=1`)
+  }
 
   return <Protocols
-    protocollist={protocolList ?? [{
+  initialIndex={index}
+    protocollist={(protocolList && protocolList.length && Object.keys(protocolList[0]).length) ? protocolList : [{
       id: 0,
       status_id: 0,
-      start_date: null,
-      end_date: null,
+      start_date: "",
+      end_date: "",
       title: "",
       abbreviation: "",
       description: "",
       primary_investigator_id: 0,
       secondary_investigator_id: 0,
       funding_src_id: 0,
-      funding_start_date: null,
-      funding_end_date: null,
+      funding_start_date: "",
+      funding_end_date: "",
       grant_key: "",
       ucsd_IRB_key: "",
-      ucsd_IRB_initial_approval_date: null,
-      ucsd_IRB_current_approval_date: null,
-      ucsd_IRB_expire_date: null,
-      enrollment_start_date: null,
-      enrollment_end_date: null,
+      ucsd_IRB_initial_approval_date: "",
+      ucsd_IRB_current_approval_date: "",
+      ucsd_IRB_expire_date: "",
+      enrollment_start_date: "",
+      enrollment_end_date: "",
       assigned_subjects_count: 0,
       adrc_enroll_is_necessary: false,
       subject_dx_normal: false,
@@ -171,7 +182,7 @@ export default async function Wrapper() {
       subject_lang_spanish: false,
       subject_lang_bilingual: false,
       scanner_type_id: 0,
-      scanner_location: false,
+      scanner_location: "",
       require_blood_work: false,
       require_mri: false,
       require_neuropsych_testing: false,
