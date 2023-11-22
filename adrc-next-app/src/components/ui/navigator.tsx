@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, HTMLProps, useEffect } from "react";
+import { useState, HTMLProps, useEffect, useCallback } from "react";
 import { ReadonlyURLSearchParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -41,15 +41,15 @@ export default function Navigator<ALLOWED_TABS extends string, T>({
   currTabClass = cn(currTabClass, "bg-pearl border-b-pearl")
 
   // Typecheck "tab" queryParam to set currTab to valid queried tab
-  const getQueriedTab = (searchParams: ReadonlyURLSearchParams): ALLOWED_TABS => {
+  const getQueriedTab = useCallback((searchParams: ReadonlyURLSearchParams): ALLOWED_TABS => {
     let queriedTab = searchParams.get("tab") as ALLOWED_TABS
     return allowedTabs.includes(queriedTab) ? queriedTab : defaultTab
-  }
+  }, [allowedTabs, defaultTab])
   const [currTab, setCurrTab] = useState<ALLOWED_TABS>(getQueriedTab(searchParams))
 
   useEffect(() => {
     setCurrTab(getQueriedTab(searchParams))
-  }, [searchParams])
+  }, [searchParams, getQueriedTab])
 
   return (
     <section>

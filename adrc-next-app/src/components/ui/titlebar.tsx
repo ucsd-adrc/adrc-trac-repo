@@ -12,17 +12,15 @@ export default function Titlebar() {
         {Object.entries(MAIN_PAGES).map(([page, href]) => {
           const isActive = pathname == href;
           return <li key={page} className="">
-            {href == "#" ? undefined : (
-              <Link
-                href={href}
-                className={
-                  "p-2 rounded text-white text-lg hover:bg-charcoal " +
-                  (isActive ? "bg-charcoal font-bold" : "")
-                }
-              >
-                {page}
-              </Link>
-            )}
+            <Link
+              href={href}
+              className={
+                "p-2 rounded text-white text-lg hover:bg-charcoal " +
+                (isActive ? "bg-charcoal font-bold" : "")
+              }
+            >
+              {page}
+            </Link>
           </li>
         })}
       </ol>
