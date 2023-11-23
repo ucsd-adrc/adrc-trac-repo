@@ -7,6 +7,7 @@ import (
 )
 
 const subjectTablename = `tbl_subject`
+
 const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
@@ -81,6 +82,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 
 	return id, nil
 }
+
 // Need to test
 // DeleteByID implements domain.SubjectAccessor.
 // DeleteByID entry from subject table by ID.
@@ -148,6 +150,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 
 	return subjects, count, nil
 }
+
 // TODO
 // Update implements domain.SubjectAccessor.
 // Return modified entry for Subject entry updated in table.
