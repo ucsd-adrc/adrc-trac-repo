@@ -53,11 +53,9 @@ if (-not $skipTest) {
     }
 }
 
-if (-not $skipADRC) {
-    # Grant permissions to standard user afterwards
-    # -- need to each time the ADRC schema gets recreated
-    $file = Get-ChildItem "$PSScriptRoot\..\init\99_user_perms.sh"
-    $exec_cmd = "docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$($file.Name)"
-    Write-Output "`n$($file.Name)"
-    Invoke-Expression "$exec_cmd -file $($_.FullName)"
-}
+# Grant permissions to standard user afterwards
+# -- need to each time the ADRC schema gets recreated
+$file = Get-ChildItem "$PSScriptRoot\..\init\99_user_perms.sh"
+$exec_cmd = "docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$($file.Name)"
+Write-Output "`n$($file.Name)"
+Invoke-Expression "$exec_cmd -file $($_.FullName)"
