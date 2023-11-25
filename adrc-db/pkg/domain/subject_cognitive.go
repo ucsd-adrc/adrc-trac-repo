@@ -2,6 +2,8 @@ package domain
 
 import (
 	"time"
+
+	"github.com/go-chi/render"
 )
 
 type SubjectCognitive struct {
@@ -12,7 +14,7 @@ type SubjectCognitive struct {
 	ContactDX                 string    `json:"contact_dx"`
 	ContactDiagnosisDate      string    `json:"contact_diagnosis_date"`
 	ContactDXSource           string    `json:"contact_dx_source"`
-	MSBrainScan               string    `json:"ms_brainscan`
+	MSBrainScan               string    `json:"ms_brainscan"`
 	ContMemProbDesc           string    `json:"cont_MemProb_desc"`
 	MMSE                      string    `json:"mmse"`
 	MMSEDate                  NullDate  `json:"mmse_date"`
@@ -22,7 +24,7 @@ type SubjectCognitive struct {
 	MoCAComment               string    `json:"moca_comment"`
 	DRS                       int64     `json:"drs"`
 	DRSDate                   NullDate  `json:"drs_date"`
-	DRSComment                string    `json:"drs_comment`
+	DRSComment                string    `json:"drs_comment"`
 	MSDayDate                 string    `json:"ms_day_date"`
 	MSDayCategory             string    `json:"ms_day_category"`
 	MSDayWMSRImmediateRecallA string    `json:"ms_day_wms_r_immediate_recall_A"`
@@ -42,7 +44,7 @@ type SubjectCognitive struct {
 	MSDaySelfAssessQ1B        string    `json:"ms_day_self_assess_q1b"`
 	MSDaySelfAssessQ2B        string    `json:"ms_day_self_assess_q2b"`
 	MSDaySelfAssessQ3B        string    `json:"ms_day_self_assess_q3b"`
-	MSDaySelfAssessQ4B        string    `json:"ms_day_self_assess_q5b"`
+	MSDaySelfAssessQ4B        string    `json:"ms_day_self_assess_q4b"`
 	MSDaySelfAssessQ5B        string    `json:"ms_day_self_assess_q5b"`
 	MSDaySelfAssessQ6B        string    `json:"ms_day_self_assess_q6b"`
 	MSDaySelfAssessQ7B        string    `json:"ms_day_self_assess_q7b"`
@@ -98,5 +100,48 @@ type SubjectCognitive struct {
 	MCIVIS        string   `json:"MCIVIS"`
 }
 
-type SubjectCogAccessor interface {
+type SubjectCognitiveAccessor interface {
+	ReadByID(id int64) (SubjectCognitive, error)
+	ReadAll() ([]SubjectCognitive, error)
+	ReadRange(int64, int64) ([]SubjectCognitive, int64, error)
+	Create(subjectCog SubjectCognitive) (int64, error)
+	Update(id int64, subjectCog SubjectCognitive, fields []string) (SubjectCognitive, error)
+	DeleteByID(id int64) error
+	DeleteAll() error
+}
+
+func GetSubjectCognitiveRenderer(subjectCogs []SubjectCognitive) render.Renderer {
+	return &getRenderer[SubjectCognitive]{
+		Data:           subjectCogs,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetSubjectCognitiveRangeRenderer(subjectCogs []SubjectCognitive, total int64, offset int64) render.Renderer {
+	return &getRangeRenderer[SubjectCognitive]{
+		Data:           subjectCogs,
+		Offset:         offset,
+		Total:          total,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PostSubjectCognitiveRenderer(id int64) render.Renderer {
+	return &postRenderer{
+		ID:             id,
+		HTTPStatusCode: 201,
+	}
+}
+
+func PatchSubjectCognitiveRenderer(subjectCog SubjectCognitive) render.Renderer {
+	return &patchRenderer[SubjectCognitive]{
+		HTTPStatusCode: 200,
+		Data:           subjectCog,
+	}
+}
+
+func DeleteSubjectCognitiveRenderer() render.Renderer {
+	return &deleteRenderer{
+		HTTPStatusCode: 204,
+	}
 }
