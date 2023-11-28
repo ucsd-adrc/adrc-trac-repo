@@ -25,6 +25,35 @@ export type SubjectData = {
   recruitment_enrollment_status_send_date: string,
 };
 
+export type SubjectDemographics = {
+  id: number,
+  create_date?: string,
+  create_by: string,
+  dob?: string, 
+  demographic_sex_at_birth: string,
+  demographic_gender: string,
+  demographic_marital_status: string,
+  demographic_handedness: string,
+  subject_occupation: string,
+  veteran: string,
+  demographic_race: string,
+  demographic_race_additional: string,
+  hispanic: string,
+  demographic_country_origin: string,
+  education_level: number,
+  education_comment: string,
+  education_potential: string,
+  demographic_language_1: string,
+  demographic_language_2: string,
+  demographic_language_3: string,
+  demographic_language_testing: string,
+  demographic_language_caregiver: string,
+  subject_contact_type: string,
+  demographic_language_1_degree: string,
+  demographic_language_2_degree: string,
+  demographic_language_3_degree: string
+};
+
 type JsonResponse = {
   data: SubjectData[]
   total: number
@@ -38,6 +67,25 @@ export async function getSubjectData() {
   // log unsuccessful requests
   if (!res?.ok) {
     console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`)
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const resp: Promise<JsonResponse> = await res?.json()
+
+  // retrieve data from response
+  const subjectList = (await resp)?.data
+
+  // return serversideprop (data)
+  return subjectList
+}
+
+export async function getSubjectDemographicData() {
+  // async fetch on subjects endpoint
+  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
+
+  // log unsuccessful requests
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`) // TODO: change endpoints request
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
