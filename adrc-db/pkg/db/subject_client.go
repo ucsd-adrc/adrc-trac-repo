@@ -35,7 +35,7 @@ select
 	B.med_record_enrollment_status_send_date AS med_record_enrollment_status_send_date`
 const subjectOrderByClause = `order by A.id`
 
-var subjectJoinClause = fmt.Sprintf("join %s as B on A.id = B.subject_id", recruitmentTableName)
+var subjectJoinClause = fmt.Sprintf("left join %s as B on A.id = B.subject_id", recruitmentTableName)
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s as A\n%s\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
 var subjectQueryByID = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id = $1\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
 var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
@@ -81,6 +81,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 
 	return id, nil
 }
+
 // Need to test
 // DeleteByID implements domain.SubjectAccessor.
 // DeleteByID entry from subject table by ID.
@@ -148,6 +149,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 
 	return subjects, count, nil
 }
+
 // TODO
 // Update implements domain.SubjectAccessor.
 // Return modified entry for Subject entry updated in table.
