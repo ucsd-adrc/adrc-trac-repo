@@ -108,15 +108,31 @@ export function Cognitive() {
     });
   };
 
+  const generateEditButtons = () => {
+    return data.map((row, index) => (
+      <button key={index} className="bg-black text-white px-2 py-1 mb-1 text-sm">
+        Edit
+      </button>
+    ));
+  };
+
   return (
     <div className="p-20 space-y-5">
-      <div className="flex justify-center"><h1>Cognitive Scores Summary</h1></div>
-      <DataTable<SubjReferredData>
-        data={data}
-        columns={columns}
-        editable={true}
-        setData={setData}
-      />
+      <div className="flex justify-center">
+        <h1>Cognitive Scores Summary</h1>
+      </div>
+      <div className="flex flex-col md:flex-row ">
+        <DataTable<SubjReferredData>
+          data={data}
+          columns={columns}
+          editable={true}
+          setData={setData}
+        />
+
+        <div className="flex flex-col items-end mt-16 ml-2">
+          {generateEditButtons()}
+        </div>
+      </div>
       <div className="flex justify-center">
         <div className="flex space-x-4">
           <button className="bg-black text-white btn btn-padding self-end ">
