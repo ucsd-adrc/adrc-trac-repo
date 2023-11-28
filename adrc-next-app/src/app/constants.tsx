@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
 } as const
 
@@ -34,13 +35,38 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   </Link>
 }
 
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
+}
+
+
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
-  "Subject Reports": "#",
-  Administration: "#",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
@@ -316,3 +342,19 @@ export const ENUM_STATES_ABBREV = {
   49: 'WI',
   50: 'WY',
 }
+
+export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'Yes, within past year',
+  4: 'Yes, more than year ago',
+  9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_YES_NO_UNKNOWN = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  9: 'Unknown',
+} as const
