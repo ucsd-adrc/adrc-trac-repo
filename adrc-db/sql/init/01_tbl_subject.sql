@@ -191,7 +191,6 @@ CREATE TABLE IF NOT EXISTS adrc.tbl_staff (
     department          VARCHAR(255),
     medical_group       VARCHAR(255),
     outreach_speciality  VARCHAR(255),
-    outreach_speciality  VARCHAR(255),
     ucsd_mail_code      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
