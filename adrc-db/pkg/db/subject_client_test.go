@@ -45,6 +45,10 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
+			if tc.id != 0 && got.ID != tc.id {
+				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
+			}
+
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
@@ -62,6 +66,10 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 	_, err = json.MarshalIndent(subjects, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
+	}
+
+	if len(subjects) == 0 {
+		t.Fatalf("received no results from query")
 	}
 	// t.Logf("query sucessful, received: %s", jsonResult)
 
