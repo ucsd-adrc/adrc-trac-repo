@@ -101,13 +101,10 @@ type SubjectCognitive struct {
 }
 
 type SubjectCognitiveAccessor interface {
-	ReadByID(id int64) (SubjectCognitive, error)
+	ReadByID(id int64) ([]SubjectCognitive, error)
 	ReadAll() ([]SubjectCognitive, error)
 	ReadRange(int64, int64) ([]SubjectCognitive, int64, error)
 	Create(subjectCog SubjectCognitive) (int64, error)
-	Update(id int64, subjectCog SubjectCognitive, fields []string) (SubjectCognitive, error)
-	DeleteByID(id int64) error
-	DeleteAll() error
 }
 
 func GetSubjectCognitiveRenderer(subjectCogs []SubjectCognitive) render.Renderer {

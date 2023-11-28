@@ -103,6 +103,7 @@ MCIATT,
 MCIEX,
 MCIVIS
 `
+
 const subjectCogOrderByClause = `order by A.id`
 
 var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTablename, subjectCogOrderByClause)
@@ -116,12 +117,6 @@ var subjectCognitiveQueryCount = fmt.Sprintf(`
 
 type subjectCognitiveClient struct {
 	DBClient domain.DBAccessor
-}
-
-func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectAccessor {
-	return subjectCognitiveClient{
-		DBClient: msc,
-	}
 }
 
 func (s subjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
@@ -146,4 +141,64 @@ func (s subjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 	}
 
 	return id, nil
+}
+
+// ReadBySubjectID implements domain.SubjectCognitiveAccessor.
+// Return SubjectCognitive entry from table by ID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
+func (s subjectCognitiveClient) ReadByID(subjectCogId int64) ([]domain.SubjectCognitive, error) {
+	records := []domain.SubjectCognitive{}
+
+	err := s.DBClient.DB().Select(&records, subjectCognitiveQueryByID, subjectCogId)
+
+	return records, err
+}
+
+// ReadAll implements domain.SubjectCognitiveAccessor.
+// Return list of all SubjectCognitives currently in table.
+// Return empty list with error upon encountering any failure in query or parsing results.
+func (s subjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
+	subjectCogs := []domain.SubjectCognitive{}
+
+	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryAll); err != nil {
+		return make([]domain.SubjectCognitive, 0), err
+	}
+
+	return subjectCogs, nil
+}
+
+// ReadRange implements domain.SubjectCognitiveAccessor.
+// Return a range of SubjectCognitives entries from table by offset and limit.
+// Return the total number of entries from table for pagination purposes.
+// Client should use the id of last returned SubjectCognitive as offset for pagination purposes.
+// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
+func (s subjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.SubjectCognitive, int64, error) {
+	subjctCogs := []domain.SubjectCognitive{}
+	var count int64
+
+	if err := s.DBClient.DB().Get(&count, subjectCognitiveQueryCount); err != nil {
+		return subjctCogs, count, err
+	}
+
+	if limit == 0 {
+		protocols, err := s.ReadAll()
+		if err != nil {
+			return protocols, count, err
+		}
+
+		return subjctCogs, count, nil
+	}
+
+	if err := s.DBClient.DB().Select(&subjctCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
+		return make([]domain.SubjectCognitive, 0), count, err
+	}
+
+	return subjctCogs, count, nil
+}
+
+func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
+	return subjectCognitiveClient{
+		DBClient: msc,
+	}
 }
