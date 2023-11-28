@@ -1,22 +1,26 @@
 import React from 'react';
+import ReactTooltip from 'react-tooltip';
 
 function GeneralDemographics() {
   return (
     <div className="w-1/3 p-4">
       <h2 className="font-bold text-sm mb-2">General Demographics</h2>
 
-      <div className="mb-2 flex flex-row items-center">
+      <div className="mb-2 flex flex-row items-center justify-start">
         <label className="w-1/3 text-sm pr-2">DOB:</label>
         <div className="w-1/3">
           <input type="date" className="border rounded p-1 w-full text-sm" />
         </div>
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
+      <div className="mb-2 flex flex-row items-center justify-start">
         <label className="w-1/3 text-sm pr-2">Age:</label>
         <input type="number" className="border rounded p-1 w-2/5 text-sm" />
-        &nbsp;&nbsp; 
+      </div>
+
+      <div className="mb-2 flex flex-row items-center justify-start">
         <label className="w-1/5 text-sm pr-2">Gender:</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <select className="w-2/5 border rounded p-1 text-sm">
           <option value="">Select Gender</option>
           <option value="man">Man</option>
@@ -30,8 +34,10 @@ function GeneralDemographics() {
           <option value="prefer_not_to_answer">Prefer not to answer</option>
         </select>
       </div>
+     
 
-      <div className="mb-2 flex flex-row items-center">
+
+      <div className="mb-2 flex flex-row items-center justify-start">
         <label className="w-1/3 text-sm pr-2">Marital Status:</label>
         <select className="w-2/3 border rounded p-1 text-sm">
           <option value="">Select Marital Status</option>
@@ -49,13 +55,15 @@ function GeneralDemographics() {
       <div className="mb-2 flex flex-row items-center">
         <label className="w-1/3 text-sm pr-2">Occupation:</label>
         <input type="text" className="border rounded p-1 w-1/2 text-sm"  />
-        &nbsp;&nbsp; 
-        <label className="w-1/4 text-sm pr-2">Veteran:</label>
-        <select className="w-1/4 border rounded p-1 text-sm">
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
+      <label className="w-1/4 text-sm pr-2">Veteran:</label>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <select className="border rounded p-1 w-2/3 text-sm">
           <option value="">Select Veteran Status</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
-          {/* Add other options if necessary */}
         </select>
       </div>
 
@@ -97,13 +105,16 @@ function GeneralDemographics() {
       <div className="mb-2 flex flex-row items-center">
         <label className="w-1/3  text-sm pr-2">Education Level (year):</label>
         <input type="number" className="border rounded p-1 w-2/3 text-sm" />
+        
       </div>
-
+      <div className="mb-2 flex flex-row items-center text-xs">
+      To Note For Education Level:<br></br>
+      0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
+          </div>
       <div className="mb-2 flex flex-row items-center">
         <label className="w-1/3 text-sm pr-2">Education comment:</label>
         <input type="text" className="border rounded p-1 w-2/3 text-sm" />
       </div>
-
 
       <div className="mb-2 flex flex-row items-center">
         <label className="w-1/3 text-sm pr-2">Study Partner:</label>
@@ -113,8 +124,13 @@ function GeneralDemographics() {
           <option value="no">No</option>
           {/* Add other options if necessary */}
         </select>
-        &nbsp;&nbsp; 
+        
+
+      </div>
+
+      <div className="mb-2 flex flex-row items-center">
         <label className="w-1/6 text-sm pr-2">VIP:</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <select className="w-5/12 border rounded p-1 text-sm">
           <option value="">Select</option>
           <option value="yes">Yes</option>
@@ -122,7 +138,6 @@ function GeneralDemographics() {
           {/* Add other options if necessary */}
         </select>
       </div>
-
      
     </div>
   );
