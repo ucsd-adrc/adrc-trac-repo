@@ -24,6 +24,7 @@ export function Congitive() {
   const togglePopup = (state: string) => {
       setShowPopup(!showPopup);
       setState(state);
+      //testing
       
     };
 
