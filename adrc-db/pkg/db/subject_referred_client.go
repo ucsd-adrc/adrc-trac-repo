@@ -56,11 +56,29 @@ WHERE       protocol_id = ?
 ORDER BY    B.regtry_id
 `, subjectReferredTablename, subjectTablename)
 
+var subjectReferredQueryBySubjectID = fmt.Sprintf(`
+SELECT
+    A.id,
+    A.subject_id                                    AS subject_id,
+    COALESCE(A.protocol_id, 0)                      AS protocol_id,
+    A.subject_referred_status_date                  AS subject_referred_status_date,
+    COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
+    COALESCE(A.subject_referred_status_reason, "")  AS subject_referred_status_reason,
+    COALESCE(A.subject_referred_status_comment, "") AS subject_referred_status_comment,
+    COALESCE(B.recruitment_referral_source_id, 0)   AS recruitment_referral_source_id,
+    COALESCE(C.title, "")                           AS protocol_title
+FROM        %s as A
+LEFT JOIN   %s as B ON A.subject_id = B.id
+LEFT JOIN   %s as C ON A.protocol_id = C.id
+WHERE       subject_id = ?
+ORDER BY    C.title
+`, subjectReferredTablename, subjectTablename, protocolTablename)
+
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor
 }
 
-// ReadByID implements domain.SubjectReferredAccessor.
+// ReadByProtocolID implements domain.SubjectReferredAccessor.
 // Return range of SubjectReferred entry from table associated with given protocol ID.
 // Return result as either as an array (empty if no associated SubjectReferred entries).
 // Return error if query is unsuccessful.
@@ -68,6 +86,18 @@ func (client subjectReferredClient) ReadByProtocolID(protocolId int) ([]domain.S
 	subjectReferreds := []domain.SubjectReferred{}
 
 	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryByProtocolID, protocolId)
+
+	return subjectReferreds, err
+}
+
+// ReadBySubjectID implements domain.SubjectReferredAccessor.
+// Return range of SubjectReferred entry from table associated with given subject ID.
+// Return result as either as an array (empty if no associated SubjectReferred entries).
+// Return error if query is unsuccessful.
+func (client subjectReferredClient) ReadBySubjectID(subjectId int) ([]domain.SubjectReferred, error) {
+	subjectReferreds := []domain.SubjectReferred{}
+
+	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryBySubjectID, subjectId)
 
 	return subjectReferreds, err
 }
