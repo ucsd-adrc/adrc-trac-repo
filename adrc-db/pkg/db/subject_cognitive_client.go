@@ -174,11 +174,11 @@ func (s subjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 // Client should use the id of last returned SubjectCognitive as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s subjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.SubjectCognitive, int64, error) {
-	subjctCogs := []domain.SubjectCognitive{}
+	subjectCogs := []domain.SubjectCognitive{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectCognitiveQueryCount); err != nil {
-		return subjctCogs, count, err
+		return subjectCogs, count, err
 	}
 
 	if limit == 0 {
@@ -187,14 +187,14 @@ func (s subjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 			return protocols, count, err
 		}
 
-		return subjctCogs, count, nil
+		return subjectCogs, count, nil
 	}
 
-	if err := s.DBClient.DB().Select(&subjctCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
+	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
 		return make([]domain.SubjectCognitive, 0), count, err
 	}
 
-	return subjctCogs, count, nil
+	return subjectCogs, count, nil
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
