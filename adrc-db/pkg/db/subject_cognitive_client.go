@@ -6,7 +6,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectCogTablename = `tbl_subject_screen`
+const subjectCogTablename = `tbl_subject_cognitive`
 
 const subjectCogSelectClause = `
 select 
@@ -104,7 +104,7 @@ MCIEX,
 MCIVIS
 `
 
-const subjectCogOrderByClause = `order by A.id`
+const subjectCogOrderByClause = `order by id`
 
 var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTablename, subjectCogOrderByClause)
 var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectCogSelectClause, subjectCogTablename, subjectCogOrderByClause)
