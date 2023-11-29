@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/jmoiron/sqlx"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/pgclient"
 )
@@ -41,6 +42,44 @@ func CreateInsertQuery(tableName string, data any) string {
 	fieldList := strings.Join(fields, ",")
 	bindVarList := strings.Join(bindVars, ",")
 	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
+}
+
+// Return a series of delimited INSERT statements for each table name in data
+// each INSERT query will have bindVars for each field in the corresponding table
+func GenerateInsertStatements(tx sqlx.Tx, data any) ([]*sqlx.NamedStmt, error) {
+	structTypes := reflect.TypeOf(data)
+	structValues := reflect.ValueOf(data)
+
+	var (
+		tableFields = make(map[string][]string)
+		statements  []*sqlx.NamedStmt
+	)
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		tags := structTypes.Field(index).Tag
+		dbTag := tags.Get("json")
+		tblTag := tags.Get("tbl")
+		valTag := tags.Get("validate")
+		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
+			continue
+		}
+		if tblTag != "" {
+			tableFields[tblTag] = append(tableFields[tblTag], dbTag)
+		}
+	}
+
+	for tableName, fields := range tableFields {
+		fieldList := strings.Join(fields, ",")
+		bindVarList := ":" + strings.Join(fields, ",:")
+		query := fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
+		stmt, err := tx.PrepareNamed(query)
+		if err != nil {
+			return nil, err
+		}
+		statements = append(statements, stmt)
+	}
+
+	return statements, nil
 }
 
 // Return an UPDATE query into tableName using passed in bindVars
