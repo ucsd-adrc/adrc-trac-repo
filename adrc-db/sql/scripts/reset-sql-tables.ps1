@@ -28,7 +28,7 @@ if ($dump) {
 if (-not $skipADRC) {
     # Iterate through init sql files and execute them all
     Get-ChildItem "$PSScriptRoot\..\init" `
-    | Where-Object Name -NotMatch "00_db|99_db|\.sh$" `
+    | Where-Object Name -NotMatch "db|\.sh$" `
     | ForEach-Object {
         Write-Output "`n$($_.Name)"
         Invoke-Expression "$exec -file $($_.FullName)"
@@ -44,18 +44,16 @@ if (-not $skipTransfer) {
 }
 
 if (-not $skipTest) {
-    # Populate the test schema afterwards
-    Get-ChildItem "$PSScriptRoot\..\init" `
-    | Where-Object Name -Match "99_db" `
-    | ForEach-Object {
-        Write-Output "`n$($_.Name)"
-        Invoke-Expression "$exec -file $($_.FullName)"
-    }
+    # Reset test schema afterwards using script
+    $file = Get-ChildItem "$PSScriptRoot\..\init\99_db_test.sh"
+    $exec_cmd = "docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$($file.Name)"
+    Write-Output "`n$($file.Name)"
+    Invoke-Expression "$exec_cmd -file $($_.FullName)"
 }
 
 # Grant permissions to standard user afterwards
 # -- need to each time the ADRC schema gets recreated
-$file = Get-ChildItem "$PSScriptRoot\..\init\99_user_perms.sh"
+$file = Get-ChildItem "$PSScriptRoot\..\init\90_user_perms.sh"
 $exec_cmd = "docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$($file.Name)"
 Write-Output "`n$($file.Name)"
 Invoke-Expression "$exec_cmd -file $($_.FullName)"
