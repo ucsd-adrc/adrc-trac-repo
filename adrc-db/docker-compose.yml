@@ -57,6 +57,20 @@ services:
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
     networks:
       - adrc-net
+  dashboard:
+    container_name: "adrc_pgadmin"
+    image: dpage/pgadmin4:7.8
+    ports:
+      - ${PGADMIN_PORT}:${PGADMIN_PORT}
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      - ./pgadmin4/servers.json:/pgadmin4/servers.json
+      - ./pgadmin4/pgpassfile:/pgadmin4/pgpassfile
+    networks:
+      - adrc-net
+
 
 networks:
   adrc-net:
