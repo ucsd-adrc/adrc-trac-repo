@@ -6,7 +6,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectCogTablename = `adrc.tbl_subject_cognitive`
+const subjectCogTablename = `tbl_subject_cognitive`
 
 const subjectCogSelectClause = `
 SELECT 
