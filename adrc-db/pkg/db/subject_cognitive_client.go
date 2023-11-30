@@ -96,19 +96,19 @@ select
 	COALESCE(lstdxnyr, '') AS lstdxnyr ,
 	COALESCE(lstdxndat, '') AS lstdxndat,
 	COALESCE(lstdxn, '') AS lstdxn,
-	COALESCE(lstdxyr, 0) AS lstdxyr ,
+	COALESCE(lstdxyr, 0) AS lstdxyr,
 	lstdxdat,
 	COALESCE(mcimem, '') AS mcimem,
-	COALESCE(mcilan, '') AS mcilan ,  
+	COALESCE(mcilan, '') AS mcilan,  
 	COALESCE(mciatt, '') AS mciatt, 
 	COALESCE(mciex, '') AS mciex,
 	COALESCE(mcivis, '') AS mcivis`
 
 const subjectCogOrderByClause = `order by id`
 
-var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTableName, ` order by id`)
-var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectCogSelectClause, subjectCogTableName, ` order by id`)
-var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectCogSelectClause, subjectCogTableName, ` order by id`)
+var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTableName, orderClause)
+var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectCogSelectClause, subjectCogTableName, orderClause)
+var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectCogSelectClause, subjectCogTableName, orderClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
 	SELECT count(id)
