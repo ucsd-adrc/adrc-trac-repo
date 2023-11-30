@@ -34,7 +34,7 @@ services:
           "sh -c 'pg_isready'"
         ]
       interval: 5s
-      timeout: 10s
+      timeout: 5s
       retries: 5
   api:
     container_name: "adrc-api"
@@ -58,7 +58,7 @@ services:
     networks:
       - adrc-net
   dashboard:
-    container_name: "adrc_pgadmin"
+    container_name: "adrc-pgadmin"
     image: dpage/pgadmin4:7.8
     ports:
       - ${PGADMIN_PORT}:${PGADMIN_PORT}
@@ -83,8 +83,8 @@ services:
           "http://localhost:80/misc/ping"
         ]
       interval: 5s
-      timeout: 10s
-      retries: 5
+      timeout: 5s
+      retries: 10
 
 
 networks:
