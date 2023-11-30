@@ -16693,6 +16693,27 @@ COPY transfer.tbl_subject (subject_rec_id, create_date, create_by, map_id, regis
 --
 
 COPY transfer.tbl_subject_contacts (newcontactinfo_rec_id, contact_for_scheduling, subject_rec_id, subject_contact_mailing_address, subject_contact_type, "Name", subject_contact_lname, subject_contact_fname, subject_contact_mname, subject_title_salutation, subject_contact_organization_company, subject_contact_address1_type, subject_contact_address1_street1, subject_contact_address1_street2, subject_contact_address1_city, subject_contact_address1_state, subject_contact_address1_zip, subject_contact_tel_home, subject_contact_tel_work, subject_contact_tel_mobile, subject_contact_tel_fax, subject_contact_email_primary, subject_contact_email_secondary, subject_contact_comment, subject_contact_live_with_subject, subject_contact_relationship_duration, subject_contact_facility_patient_rm, "City_Stat_ Zip", subject_contact_facility_type, subject_contact_lives_with_relationship, subject_contact_live_alone, subject_contact_preferred_phone, subject_contact_same_as_informant, subject_title_salutation_2, "Autopsy_contact", subject_contact_mail_merge_issue, include_in_email_blasts) FROM stdin;
+33	No	1	Yes	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	CA	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	Assisted Living	\N	f	\N	f	\N	f	f	t
+34	Unknown	1	No	Other NON RELATIVE	\N	Doe	John	E	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+35	Unknown	1	\N	Child	\N	Doe	Jane	\N	\N	\N	Next of Kin	\N	\N	\N	CA	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	t	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+36	Unknown	4	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+37	Unknown	4	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+38	Unknown	4	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+39	Unknown	3	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+40	Unknown	6	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+41	Unknown	27	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+42	Unknown	50	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+43	Unknown	13556	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+44	Unknown	13555	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+45	Unknown	13554	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+46	Unknown	13554	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+47	Unknown	13553	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+48	Unknown	13553	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+49	Unknown	13552	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+50	Unknown	13552	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
+51	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+52	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
+53	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
 \.
 
 
