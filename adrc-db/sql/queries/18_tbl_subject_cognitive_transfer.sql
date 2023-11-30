@@ -107,7 +107,7 @@ SELECT
     B.ms_brainscan                                 AS ms_brainscan,
     B.ms_brainscan_type                            AS ms_brainscan_type,
     B.ms_brainscan_date                            AS ms_brainscan_date,
-    B."cont_MemProb_desc"                            AS cont_MemProb_desc,
+    B."cont_MemProb_desc"                          AS cont_MemProb_desc,
     mmse                                           AS mmse,   
     mmse_date                                      AS mmse_date,
     mmse_comment                                   AS mmse_comment,
