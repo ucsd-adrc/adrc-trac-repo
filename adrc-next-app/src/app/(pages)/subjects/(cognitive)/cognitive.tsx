@@ -5,6 +5,7 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { columns } from "./cog-column/columns";
+import Popup from './Popup';
 
 interface AddRowButtonProps {
   onClick: () => void;
@@ -30,17 +31,23 @@ interface Cognitive_HxProps {
 
 export function Cognitive() {
   const [showPopup, setShowPopup] = useState(false);
+  const [showPopup_display, setShowPopup_display] = useState(false);
   const [data, setData] = useState<SubjReferredData[]>([]);
   const [maxArdcVisitNumber, setMaxArdcVisitNumber] = useState<number>(0);
+  const [PopupIndex, setPopupIndex] = useState<number>(0);
+
+  const togglePopup_display = () => {
+    setShowPopup_display(!showPopup_display);
+  };
+
+  const toggle_Index = (index: number) => {
+    setPopupIndex(index);
+  };
 
   const togglePopup = () => {
     setShowPopup(!showPopup);
   };
 
-  const handleAddRow = () => {
-    // Increment the maxArdcVisitNumber by 1
-    setMaxArdcVisitNumber((prev) => prev + 1);
-  };
 
   type SubjReferredData = {
     ardc_visit_number: string;
@@ -107,10 +114,18 @@ export function Cognitive() {
       return updatedData;
     });
   };
-
+  const handleClick = (index: number) => {
+    togglePopup_display();
+    toggle_Index(index);
+  };
   const generateEditButtons = () => {
     return data.map((row, index) => (
-      <button key={index} className="bg-black text-white px-2 py-1 mb-1 text-sm">
+      <button 
+      key={index} 
+      className="bg-black text-white px-2 py-1 mb-1 text-sm"
+      onClick={() => handleClick(index)}      
+
+      >
         Edit
       </button>
     ));
@@ -140,6 +155,7 @@ export function Cognitive() {
           </button>
           <AddRowButton onClick={togglePopup} />
           {showPopup && <PopupWindow togglePopup={togglePopup} updateData={updateData} />}
+          {showPopup_display && <Popup  rowData={data[PopupIndex]} togglePopup_display={togglePopup_display} />}
         </div>
       </div>
     </div>
