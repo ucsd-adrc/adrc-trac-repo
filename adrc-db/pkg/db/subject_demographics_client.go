@@ -13,31 +13,31 @@ SELECT
 	create_date,
 	create_by,
 	dob,
-	COALESCE(demographic_sex_at_birth, "")			AS demographic_sex_at_birth,
-	COALESCE(demographic_gender, "")				AS demographic_gender,
-	COALESCE(demographic_marital_status, "")		AS demographic_marital_status,
-	COALESCE(demographic_handedness, "")			AS demographic_handedness,
-	COALESCE(subject_occupation, "")				AS subject_occupation,
-	COALESCE(veteran, "")							AS veteran,
-	COALESCE(demographic_race, "")					AS demographic_race,
-	COALESCE(demographic_race_additional, "") 		AS demographic_race_additional,
-	COALESCE(hispanic, "") 							AS hispanic,
-	COALESCE(demographic_country_origin, "") 		AS demographic_country_origin,
+	COALESCE(demographic_sex_at_birth, '')			AS demographic_sex_at_birth,
+	COALESCE(demographic_gender, '')				AS demographic_gender,
+	COALESCE(demographic_marital_status, '')		AS demographic_marital_status,
+	COALESCE(demographic_handedness, '')			AS demographic_handedness,
+	COALESCE(subject_occupation, '')				AS subject_occupation,
+	COALESCE(veteran, '')							AS veteran,
+	COALESCE(demographic_race, '')					AS demographic_race,
+	COALESCE(demographic_race_additional, '') 		AS demographic_race_additional,
+	COALESCE(hispanic, '') 							AS hispanic,
+	COALESCE(demographic_country_origin, '') 		AS demographic_country_origin,
 	COALESCE(education_level, 0) 					AS education_level,
-	COALESCE(education_comment, "") 				AS education_comment,
-	COALESCE(education_potential, "") 				AS education_potential,
-	COALESCE(demographic_language_1, "") 			AS demographic_language_1,
-	COALESCE(demographic_language_2, "") 			AS demographic_language_2,
-	COALESCE(demographic_language_3, "") 			AS demographic_language_3,
-	COALESCE(demographic_language_testing, "") 		AS demographic_language_testing,
-	COALESCE(demographic_language_caregiver, "") 	AS demographic_language_caregiver,
-	COALESCE(subject_contact_type, "") 				AS subject_contact_type,
-	COALESCE(demographic_language_1_degree, "") 	AS demographic_language_1_degree,
-	COALESCE(demographic_language_2_degree, "") 	AS demographic_language_2_degree,
-	COALESCE(demographic_language_3_degree, "")		AS demographic_language_3_degree
+	COALESCE(education_comment, '') 				AS education_comment,
+	COALESCE(education_potential, '') 				AS education_potential,
+	COALESCE(demographic_language_1, '') 			AS demographic_language_1,
+	COALESCE(demographic_language_2, '') 			AS demographic_language_2,
+	COALESCE(demographic_language_3, '') 			AS demographic_language_3,
+	COALESCE(demographic_language_testing, '') 		AS demographic_language_testing,
+	COALESCE(demographic_language_caregiver, '') 	AS demographic_language_caregiver,
+	COALESCE(subject_contact_type, '') 				AS subject_contact_type,
+	COALESCE(demographic_language_1_degree, '') 	AS demographic_language_1_degree,
+	COALESCE(demographic_language_2_degree, '') 	AS demographic_language_2_degree,
+	COALESCE(demographic_language_3_degree, '')		AS demographic_language_3_degree
 `
 
-var subjectDemographicsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectDemographicsSelectClause, subjectDemographicsTablename, orderClause)
+var subjectDemographicsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectDemographicsSelectClause, subjectDemographicsTablename, orderClause)
 var subjectDemographicsQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
