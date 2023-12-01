@@ -108,6 +108,7 @@ type SubjectCognitiveAccessor interface {
 	ReadAll() ([]SubjectCognitive, error)
 	ReadRange(int64, int64) ([]SubjectCognitive, int64, error)
 	Create(subjectCog SubjectCognitive) (int64, error)
+	DeleteAll() error
 }
 
 func GetSubjectCognitiveRenderer(subjectCogs []SubjectCognitive) render.Renderer {

@@ -12,18 +12,18 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const SubjectCognitiveRoute = "/subject/cognitive"
+const SubjectCognitiveRoute = "/subject_cognitive"
 const subjectCognitiveIdUrlParam = "id"
 
 type SubjectCognitiveHandler struct {
-	subjectCognitiveClient domain.SubjectCognitiveAccessor
+	SubjectCognitiveClient domain.SubjectCognitiveAccessor
 	validate               *validator.Validate
 }
 
 // Constructs SubjectCognitiveHandler, passing in client for db interaction.
-func NewSubjectCognitiveHandler(subjectCognitiveClient domain.SubjectCognitiveAccessor, v *validator.Validate) *SubjectCognitiveHandler {
+func NewSubjectCognitiveHandler(SubjectCognitiveClient domain.SubjectCognitiveAccessor, v *validator.Validate) *SubjectCognitiveHandler {
 	return &SubjectCognitiveHandler{
-		subjectCognitiveClient: subjectCognitiveClient,
+		SubjectCognitiveClient: SubjectCognitiveClient,
 		validate:               v,
 	}
 }
@@ -60,7 +60,7 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitives(w http.ResponseWriter, r 
 		}
 	}
 
-	subjectCognitives, total, err := s.subjectCognitiveClient.ReadRange(offset, limit)
+	subjectCognitives, total, err := s.SubjectCognitiveClient.ReadRange(offset, limit)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
@@ -85,7 +85,7 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitive(w http.ResponseWriter, r *
 		return
 	}
 
-	subjectCognitive, err := s.subjectCognitiveClient.ReadByID(int64(subjectCogID))
+	subjectCognitive, err := s.SubjectCognitiveClient.ReadByID(int64(subjectCogID))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectCognitiveRenderer([]domain.SubjectCognitive{}))

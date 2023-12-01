@@ -97,7 +97,7 @@ INSERT INTO adrc.tbl_subject_cognitive (
 SELECT 
 
     -- subject screen memory dx subform fields
-    A.subject_rec_id                                 AS id,
+    A.subject_rec_id                               AS id,
     CURRENT_TIMESTAMP                              AS create_date,
     COALESCE(A.create_by, '')                      AS create_by,
     B.contact_memory_prob_onset_yr                 AS contact_memory_prob_onset_yr,

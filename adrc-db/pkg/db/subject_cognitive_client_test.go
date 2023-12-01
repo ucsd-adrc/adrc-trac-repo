@@ -42,6 +42,10 @@ func TestSubjectCognitiveClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
+			if tc.id != 0 && got.ID != tc.id {
+				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
+			}
+
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
@@ -51,12 +55,12 @@ func TestSubjectCognitiveClient_ReadAll(t *testing.T) {
 	t.Parallel()
 	subjectCognitiveClient := db.NewSubjectCognitiveClient(testMgr.dbClient)
 
-	subjects, err := subjectCognitiveClient.ReadAll()
+	subjectCogs, err := subjectCognitiveClient.ReadAll()
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	_, err = json.MarshalIndent(subjects, "\n", "  ")
+	_, err = json.MarshalIndent(subjectCogs, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
