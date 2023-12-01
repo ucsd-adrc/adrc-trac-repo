@@ -16,7 +16,6 @@ const createBySubjectCognitive = "test_SubjectCognitiveHandler"
 
 var initSubjectCognitives = []domain.SubjectCognitive{
 	{
-		ID:                       0,
 		CreateDate:               time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
 		CreateBy:                 createBySubjectCognitive,
 		ContactMemoryProbOnsetYr: "2022",
@@ -24,7 +23,6 @@ var initSubjectCognitives = []domain.SubjectCognitive{
 		MSBrainScan:              "Yes",
 	},
 	{
-		ID:                       1,
 		CreateDate:               time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
 		CreateBy:                 createBySubjectCognitive,
 		ContactMemoryProbOnsetYr: "2021",
@@ -32,7 +30,33 @@ var initSubjectCognitives = []domain.SubjectCognitive{
 		MSBrainScan:              "No",
 	},
 	{
+		CreateDate:               time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
+		CreateBy:                 createBySubjectCognitive,
+		ContactMemoryProbOnsetYr: "2020",
+		MoCA:                     25,
+		MSBrainScan:              "Yes",
+	},
+}
+
+var expectedSubjectCognitives = []domain.SubjectCognitive{
+	{
+		ID:                       1,
+		CreateDate:               time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateBy:                 createBySubjectCognitive,
+		ContactMemoryProbOnsetYr: "2022",
+		MoCA:                     22,
+		MSBrainScan:              "Yes",
+	},
+	{
 		ID:                       2,
+		CreateDate:               time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateBy:                 createBySubjectCognitive,
+		ContactMemoryProbOnsetYr: "2021",
+		MoCA:                     21,
+		MSBrainScan:              "No",
+	},
+	{
+		ID:                       3,
 		CreateDate:               time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
 		CreateBy:                 createBySubjectCognitive,
 		ContactMemoryProbOnsetYr: "2020",
@@ -138,7 +162,7 @@ func TestSubjectHandler_GetSubjectCognitives(t *testing.T) {
 				name:           "OK_reset",
 				rec:            httptest.NewRecorder(),
 				req:            httptest.NewRequest("GET", "/subject_cognitive/", nil),
-				expectedBody:   GenerateRangeResponse(expectedSubjects, 2, 2, t),
+				expectedBody:   GenerateRangeResponse(expectedSubjectCognitives, 2, 2, t),
 				expectedHeader: jsonHeader,
 			},
 			setup: func() {
