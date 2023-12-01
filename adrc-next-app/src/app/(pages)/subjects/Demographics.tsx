@@ -3,26 +3,25 @@ import ReactTooltip from 'react-tooltip';
 
 function GeneralDemographics() {
   return (
-    <div className="w-1/3 p-4">
-      <h2 className="font-bold text-sm mb-2">General Demographics</h2>
+    <div className="p-4 w-2/3">
+      <h2 className="font-bold text-lg mb-4">General Demographics</h2>
 
-      <div className="mb-2 flex flex-row items-center justify-start">
-        <label className="w-1/3 text-sm pr-2">DOB:</label>
-        <div className="w-1/3">
-          <input type="date" className="border rounded p-1 w-full text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">DOB:</label>
+        <div className="w-full md:w-2/3 lg:w-1/4">
+          <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" />
         </div>
       </div>
 
-      <div className="mb-2 flex flex-row items-center justify-start">
-        <label className="w-1/3 text-sm pr-2">Age:</label>
-        <input type="number" className="border rounded p-1 w-2/5 text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Age:</label>
+        <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center justify-start">
-        <label className="w-1/5 text-sm pr-2">Gender:</label>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <select className="w-2/5 border rounded p-1 text-sm">
-          <option value="">Select Gender</option>
+      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Gender:</label>
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1">          
+        <option value="">Select Gender</option>
           <option value="man">Man</option>
           <option value="woman">Woman</option>
           <option value="transgender_man">Transgender Man</option>
@@ -37,39 +36,37 @@ function GeneralDemographics() {
      
 
 
-      <div className="mb-2 flex flex-row items-center justify-start">
-        <label className="w-1/3 text-sm pr-2">Marital Status:</label>
-        <select className="w-2/3 border rounded p-1 text-sm">
+      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Marital Status:</label>
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select Marital Status</option>
           <option value="single">Single</option>
           <option value="married">Married</option>
-          {/* Add other options if necessary */}
         </select>
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Handedness:</label>
-        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Occupation:</label>
-        <input type="text" className="border rounded p-1 w-1/2 text-sm"  />
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Occupation:</label>
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-      <label className="w-1/4 text-sm pr-2">Veteran:</label>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <select className="border rounded p-1 w-2/3 text-sm">
+        <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Veteran:</label>
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select Veteran Status</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
         </select>
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Race:</label>
-        <select className="w-2/3 border rounded p-1 text-sm">
+        <div className="mb-4 flex flex-row flex-wrap items-center">
+          <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race:</label>
+          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select Race</option>
           <option value="caucasian">Caucasian</option>
           <option value="african-american">African American</option>
@@ -78,64 +75,60 @@ function GeneralDemographics() {
           <option value="native-american">Native American</option>
           <option value="middle-eastern">Middle Eastern</option>
           <option value="pacific-islander">Pacific Islander</option>
-          {/* Add other race options if necessary */}
         </select>
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Race (other):</label>
-        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race (other):</label>
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Hispanic?</label>
-        <select className="w-2/3 border rounded p-1 text-sm">
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+          <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Hispanic?</label>
+          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
-          {/* Add other options if necessary */}
         </select>
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">If yes, origin:</label>
-        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3  text-sm pr-2">Education Level (year):</label>
-        <input type="number" className="border rounded p-1 w-2/3 text-sm" />
-        
-      </div>
-      <div className="mb-2 flex flex-row items-center text-xs">
-      To Note For Education Level:<br></br>
-      0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
-          </div>
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Education comment:</label>
-        <input type="text" className="border rounded p-1 w-2/3 text-sm" />
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
+        <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/3 text-sm pr-2">Study Partner:</label>
-        <select className="w-2/3 border rounded p-1 text-sm">
+      <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
+        To Note For Education Level:<br />
+        0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
+      </div>
+
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+      </div>
+
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Study Partner:</label>
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
-          {/* Add other options if necessary */}
         </select>
         
 
       </div>
 
-      <div className="mb-2 flex flex-row items-center">
-        <label className="w-1/6 text-sm pr-2">VIP:</label>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <select className="w-5/12 border rounded p-1 text-sm">
+      <div className="mb-4 flex flex-row flex-wrap items-center">
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">VIP:</label>
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
           <option value="">Select</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
-          {/* Add other options if necessary */}
         </select>
       </div>
      
