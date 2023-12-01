@@ -1,6 +1,7 @@
 package db_test
 
 import (
+	"fmt"
 	"os"
 	"testing"
 
@@ -34,4 +35,14 @@ func min[T int64 | uint | int](a, b T) T {
 		return a
 	}
 	return b
+}
+
+func getNextID(dest interface{}, tableName string) error {
+	query := `
+		SELECT last_value + increment_by
+		FROM pg_sequences
+		WHERE sequencename = $1 AND schemaname = 'test';
+	`
+	sequenceName := fmt.Sprintf(`%s_id_seq`, tableName)
+	return testMgr.dbClient.DB().Get(dest, query, sequenceName)
 }
