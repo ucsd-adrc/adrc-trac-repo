@@ -3,7 +3,6 @@ package db_test
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
 	"testing"
 	"time"
 
@@ -12,7 +11,6 @@ import (
 )
 
 func TestSubjectClient_ReadByID(t *testing.T) {
-	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
@@ -55,7 +53,6 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 }
 
 func TestSubjectClient_ReadAll(t *testing.T) {
-	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	subjects, err := subjectClient.ReadAll()
@@ -77,21 +74,6 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 
 func TestSubjectClient_ReadRange(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	createBy := "test_SubjectClientCreate"
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
-
-	for i := 0; i < 20; i++ {
-		_, err := subjectClient.Create(domain.Subject{
-			CreateBy:  createBy,
-			FirstName: fmt.Sprintf("%d", i),
-			LastName:  "",
-		})
-		if err != nil {
-			t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
-		}
-	}
 
 	var wantTotal int64
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject;"); err != nil {
@@ -201,8 +183,10 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 func TestSubjectClient_Create(t *testing.T) {
 	createBy := "test_SubjectClientCreate"
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
+
+	finalKey := 0
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject ORDER BY id DESC limit 1;"); err != nil {
+		t.Fatalf("encountered error while checking id for final entry")
 	}
 
 	tests := []struct {
@@ -220,7 +204,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName:  "Jane",
 				LastName:   "Doe",
 			},
-			wantId:  1,
+			wantId:  int64(finalKey + 1),
 			wantErr: false,
 		},
 		{
@@ -230,7 +214,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "John",
 				LastName:  "Doe",
 			},
-			wantId:  2,
+			wantId:  int64(finalKey + 2),
 			wantErr: false,
 		},
 		{
@@ -241,7 +225,7 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},
-			wantId:  3,
+			wantId:  int64(finalKey + 3),
 			wantErr: false,
 		},
 		// {
@@ -324,11 +308,16 @@ func TestSubjectClient_DeleteByID(t *testing.T) {
 	}
 }
 
-func TestSubjectClient_DeleteAll(t *testing.T) {
-	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+// func TestSubjectClient_DeleteAll(t *testing.T) {
+// 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
-	err := subjectClient.DeleteAll()
-	if err != nil {
-		t.Fatalf("query failed, error: %s", err)
-	}
-}
+// 	err := subjectClient.DeleteAll()
+// 	if err != nil {
+// 		t.Fatalf("query failed, error: %s", err)
+// 	}
+
+// 	// repopulate w/ info from ADRC afterwards
+// 	if _, err := testMgr.dbClient.DB().Exec("SELECT * INTO test.tbl_subject FROM adrc.tbl_subject"); err != nil {
+// 		t.Fatalf("encountered error while checking id for final entry")
+// 	}
+// }

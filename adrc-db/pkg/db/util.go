@@ -41,7 +41,7 @@ func CreateInsertQuery(tableName string, data any) string {
 
 	fieldList := strings.Join(fields, ",")
 	bindVarList := strings.Join(bindVars, ",")
-	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
+	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
 }
 
 // Return a series of delimited INSERT statements for each table name in data
@@ -112,7 +112,7 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	schema := os.Getenv("POSTGRES_SCHEMA")
 	if isTest {
 		schema = os.Getenv("POSTGRES_TEST_SCHEMA")
-        addr = fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_TEST_HOST"), port)
+		addr = fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_TEST_HOST"), port)
 	}
 
 	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
