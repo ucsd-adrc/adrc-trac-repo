@@ -5,7 +5,8 @@ create table adrc.tbl_recruitment
     subject_id              integer
         constraint tbl_recruitment_referral_subject_id_fk
             references adrc.tbl_subject
-            on update cascade,
+            on update cascade
+            on delete cascade,
     exclude_all_protocols   boolean,
     exclude_all_date        timestamp with time zone,
     exclude_all_reason      text,
