@@ -187,7 +187,6 @@ func TestSubjectClient_Create(t *testing.T) {
 	tests := []struct {
 		name    string
 		subject domain.Subject
-		wantId  int64
 		wantErr bool
 	}{
 		{
@@ -270,7 +269,7 @@ func TestSubjectClient_Create(t *testing.T) {
 			}
 
 			if got != expectedId {
-				t.Errorf("expected: %v, got: %v", tc.wantId, got)
+				t.Errorf("expected: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
