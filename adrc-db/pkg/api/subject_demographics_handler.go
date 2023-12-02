@@ -12,7 +12,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const SubjectDemographicsRoute = "/subjectdemographics"
+const SubjectDemographicsRoute = "/subject_demographics"
 const subjectDemographicsIdUrlParam = "id"
 
 type SubjectDemographicsHandler struct {
@@ -28,20 +28,20 @@ func NewSubjectDemographicsHandler(subjectDemographicsClient domain.SubjectDemog
 	}
 }
 
-// Handle HTTP GET request for subjectDemographics by subjectID.
+// Handle HTTP GET request for subjectDemographics by ID.
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.
 func (handler *SubjectDemographicsHandler) GetSubjectDemographics(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, subjectDemographicsIdUrlParam)
 
-	subjId, err := strconv.Atoi(idParam)
+	id, err := strconv.Atoi(idParam)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectDemographicsIdUrlParam, idParam)))
 		return
 	}
 
-	demographics, err := handler.subjectDemographicsClient.ReadByID(int64(subjId))
+	demographics, err := handler.subjectDemographicsClient.ReadByID(int64(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectDemographicsRenderer([]domain.SubjectDemographics{}))

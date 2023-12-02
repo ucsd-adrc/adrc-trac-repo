@@ -10,8 +10,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedSubjectDemographicsBody(client domain.SubjectDemographicsAccessor, subjectID int64, t *testing.T) string {
-	demographics, err := client.ReadByID(subjectID)
+func generateExpectedSubjectDemographicsBody(client domain.SubjectDemographicsAccessor, id int64, t *testing.T) string {
+	demographics, err := client.ReadByID(id)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
@@ -32,28 +32,28 @@ func TestSubjectDemographicsHandler_GetSubjectDemographics(t *testing.T) {
 		{
 			name:           "OK_1",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subjectdemographics/1", nil), map[string]string{"id": "1"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_demographics/1", nil), map[string]string{"id": "1"}),
 			expectedBody:   generateExpectedSubjectDemographicsBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_2",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subjectdemographics/2", nil), map[string]string{"id": "2"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_demographics/2", nil), map[string]string{"id": "2"}),
 			expectedBody:   generateExpectedSubjectDemographicsBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_3",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subjectdemographics/3", nil), map[string]string{"id": "3"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_demographics/3", nil), map[string]string{"id": "3"}),
 			expectedBody:   generateExpectedSubjectDemographicsBody(client, 3, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_EMPTY_0",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subjectdemographics/0", nil), map[string]string{"id": "0"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_demographics/0", nil), map[string]string{"id": "0"}),
 			expectedBody:   generateExpectedSubjectDemographicsBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
