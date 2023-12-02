@@ -199,6 +199,26 @@ export function Medical({
                                         onKeyDown={changeHandler}
                                     />
                                 </div>
+                                <div className="flex flex-wrap gap-5">
+                                    <Dropdown
+                                        labelName="petcontraindications"
+                                        labelPrompt="PET Contraindications"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
+                                    />
+                                    <FormField
+                                        inputType="text"
+                                        labelName="petcontraindications-memo"
+                                        labelPrompt=""
+                                        labelStyles="w-[1rem]"
+                                        defaultValue={"petcontraindications_memo"}
+                                        onBlur={changeHandler}
+                                        onKeyDown={changeHandler}
+                                    />
+                                </div>
                             </div>
                         </div>
 
