@@ -4,7 +4,7 @@ create table adrc.tbl_subject
         primary key,
     create_date timestamp with time zone default CURRENT_TIMESTAMP,
     create_by   varchar(255)             default ''::character varying,
-    regtry_id   integer,
+    regtry_id   integer unique check (regtry_id > 0),
     first_name  varchar(255)                                                                  not null,
     middle_name varchar(255)             default ''::character varying,
     last_name   varchar(255)                                                                  not null,

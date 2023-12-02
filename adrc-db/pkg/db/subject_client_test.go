@@ -219,17 +219,16 @@ func TestSubjectClient_Create(t *testing.T) {
 			},
 			wantErr: false,
 		},
-		// {
-		// 	name: "invalid RegtryId value (0)",
-		// 	subject: domain.Subject{
-		// 		CreateBy:  createBy,
-		// 		RegtryId:  0,
-		// 		FirstName: "Jeremy",
-		// 		LastName:  "Doe",
-		// 	},
-		// 	wantId:  -1,
-		// 	wantErr: true,
-		// },
+		{
+			name: "invalid RegtryId value (-1)",
+			subject: domain.Subject{
+				CreateBy:  createBy,
+				RegtryId:  -1,
+				FirstName: "Jeremy",
+				LastName:  "Doe",
+			},
+			wantErr: true,
+		},
 		{
 			name: "duplicate unique RegtryId",
 			subject: domain.Subject{
