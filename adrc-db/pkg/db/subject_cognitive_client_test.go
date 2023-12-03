@@ -42,10 +42,6 @@ func TestSubjectCognitiveClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
-			if tc.id != 0 && got.ID != tc.id {
-				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
-			}
-
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}

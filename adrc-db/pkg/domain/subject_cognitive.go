@@ -104,7 +104,7 @@ type SubjectCognitive struct {
 }
 
 type SubjectCognitiveAccessor interface {
-	ReadByID(id int64) (SubjectCognitive, error)
+	ReadByID(id int64) ([]SubjectCognitive, error)
 	ReadAll() ([]SubjectCognitive, error)
 	ReadRange(int64, int64) ([]SubjectCognitive, int64, error)
 	Create(subjectCog SubjectCognitive) (int64, error)

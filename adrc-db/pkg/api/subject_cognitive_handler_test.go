@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -85,50 +86,63 @@ func resetTableSubjectCognitive(s domain.SubjectCognitiveAccessor, t *testing.T)
 	}
 }
 
-func TestSubjectCognitiveHandler_GetSubjectCognitive(t *testing.T) {
-	s := db.NewSubjectCognitiveClient(testMgr.dbClient)
-	h := api.NewSubjectCognitiveHandler(s, testMgr.v)
+func generateExpectedSubjectCognitiveBody(client domain.SubjectCognitiveAccessor, subjectID int64, t *testing.T) string {
+	subjectCognitive, err := client.ReadByID(subjectID)
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
 
-	resetTableSubjectCognitive(s, t)
+	response, err := json.Marshal(domain.GetSubjectCognitiveRenderer(subjectCognitive))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
+}
+
+func TestSubjectCognitiveHandler_GetSubjectCognitive(t *testing.T) {
+	client := db.NewSubjectCognitiveClient(testMgr.dbClient)
+	handler := api.NewSubjectCognitiveHandler(client, testMgr.v)
 
 	tests := []handlerTestCase{
 		{
-			name: "OK_1",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/1", nil), map[string]string{
-				"id": "1",
-			}),
-			expectedBody:   GenerateExpectedGetBody[domain.SubjectCognitive](s, 1, t),
+			name:           "OK_1",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/1", nil), map[string]string{"id": "1"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
-			name: "EMPTY_0",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/0", nil), map[string]string{
-				"id": "0",
-			}),
-			expectedBody:   GenerateExpectedGetBody[domain.SubjectCognitive](s, 0, t),
+			name:           "OK_2",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/2", nil), map[string]string{"id": "2"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
-			name: "OK_2",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/2", nil), map[string]string{
-				"id": "2",
-			}),
-			expectedBody:   GenerateExpectedGetBody[domain.SubjectCognitive](s, 2, t),
+			name:           "OK_3",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/3", nil), map[string]string{"id": "3"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 3, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_EMPTY_0",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/0", nil), map[string]string{"id": "0"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			h.GetSubjectCognitive(tc.rec, tc.req)
+			handler.GetSubjectCognitive(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
 		})
 	}
 }
 
-func TestSubjectHandler_GetSubjectCognitives(t *testing.T) {
+func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 	s := db.NewSubjectCognitiveClient(testMgr.dbClient)
 	h := api.NewSubjectCognitiveHandler(s, testMgr.v)
 
@@ -190,18 +204,6 @@ func TestSubjectHandler_GetSubjectCognitives(t *testing.T) {
 				req:            GenerateGetRequest(0, 0, t),
 				expectedBody:   GenerateRangeResponse(bulkInsertedSubjectCognitives, 20, 20, t),
 				expectedHeader: jsonHeader,
-			},
-			setup: func() {
-				if err := s.DeleteAll(); err != nil {
-					t.Fatalf("encountered error while clearing table first, err: %s", err)
-				}
-
-				for i, subjectCognitive := range bulkInsertSubjectCognitives {
-					_, err := s.Create(subjectCognitive)
-					if err != nil {
-						t.Fatalf("encountered error while initializing table with subjects (%02d/20)", i)
-					}
-				}
 			},
 		},
 		{

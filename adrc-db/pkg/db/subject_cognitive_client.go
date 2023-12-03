@@ -147,8 +147,8 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 // Return SubjectCognitive entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (s SubjectCognitiveClient) ReadByID(id int64) (domain.SubjectCognitive, error) {
-	subjectCognitive := domain.SubjectCognitive{}
+func (s SubjectCognitiveClient) ReadByID(id int64) ([]domain.SubjectCognitive, error) {
+	subjectCognitive := []domain.SubjectCognitive{}
 
 	err := s.DBClient.DB().Select(&subjectCognitive, subjectCognitiveQueryByID, id)
 

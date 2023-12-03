@@ -95,5 +95,5 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitive(w http.ResponseWriter, r *
 		return
 	}
 
-	render.Render(w, r, domain.GetSubjectCognitiveRenderer([]domain.SubjectCognitive{subjectCognitive}))
+	render.Render(w, r, domain.GetSubjectCognitiveRenderer(subjectCognitive))
 }
