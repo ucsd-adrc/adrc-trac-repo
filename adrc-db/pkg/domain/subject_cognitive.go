@@ -19,13 +19,13 @@ type SubjectCognitive struct {
 	MSBrainScanDate           string    `json:"ms_brainscan_date"`
 	ContMemProbDesc           string    `json:"cont_memprob_desc"`
 	MMSE                      int64     `json:"mmse"`
-	MMSEDate                  NullDate  `json:"mmse_date"`
+	MMSEDate                  NullDate  `json:"mmse_date" validate:"omitempty"`
 	MMSEComment               string    `json:"mmse_comment"`
 	MoCA                      int64     `json:"moca"`
-	MoCADate                  NullDate  `json:"mocadate"`
+	MoCADate                  NullDate  `json:"mocadate" validate:"omitempty"`
 	MoCAComment               string    `json:"moca_comment"`
 	DRS                       int64     `json:"drs"`
-	DRSDate                   NullDate  `json:"drs_date"`
+	DRSDate                   NullDate  `json:"drs_date" validate:"omitempty"`
 	DRSComment                string    `json:"drs_comment"`
 	MSDayDate                 string    `json:"ms_day_date"`
 	MSDayCategory             string    `json:"ms_day_category"`
@@ -66,36 +66,36 @@ type SubjectCognitive struct {
 	LstMOCAdat    string   `json:"lstmocadat"`
 	LstMOCA       string   `json:"lstmoca"`
 	LstMMSYr      int      `json:"lstmmsyr"`
-	LstMMSdat     NullDate `json:"lstmmsdat"`
+	LstMMSdat     NullDate `json:"lstmmsdat" validate:"omitempty"`
 	LstMMS        int64    `json:"lstmms"`
 	LstDRSYr      int64    `json:"lstdrsyr"`
 	LstDRS        int64    `json:"lstdrs"`
 	LstCDRYr      int64    `json:"lstcdryr"`
-	LstCDRdat     NullDate `json:"lstcdrdat"`
+	LstCDRdat     NullDate `json:"lstcdrdat" validate:"omitempty"`
 	CDRGLOB       int64    `json:"cdrglob"`
 	LstCOGSTATYr  int64    `json:"lstcogstatyr"`
-	LstCOGSTATdat NullDate `json:"lstcogstatdat"`
+	LstCOGSTATdat NullDate `json:"lstcogstatdat" validate:"omitempty"`
 	LstCOGSTAT    int64    `json:"lstcogstat"`
 	LstCOGMEMYr   int64    `json:"lstcogmemyr"`
-	LstCOGMEMdat  NullDate `json:"lstcogmemdat"`
+	LstCOGMEMdat  NullDate `json:"lstcogmemdat" validate:"omitempty"`
 	LstCOGMEM     int64    `json:"lstcogmem"`
 	LstCOGLANYr   int64    `json:"lstcoglanyr"`
-	LstCOGLANdat  NullDate `json:"lstcoglandat"`
+	LstCOGLANdat  NullDate `json:"lstcoglandat" validate:"omitempty"`
 	LstCOGLAN     int64    `json:"lstcoglan"`
 	LstCOGATTYr   int64    `json:"lstcogattyr"`
-	LstCOGATTdat  NullDate `json:"lstcogattdat"`
+	LstCOGATTdat  NullDate `json:"lstcogattdat" validate:"omitempty"`
 	LstCOGATT     int64    `json:"lstcogatt"`
 	LstCOGEXYr    int64    `json:"lstcogexyr"`
-	LstCOGEXdat   NullDate `json:"lstcogexdat"`
+	LstCOGEXdat   NullDate `json:"lstcogexdat" validate:"omitempty"`
 	LstCOGEX      int64    `json:"lstcogex"`
 	LstCOGVISYr   int64    `json:"lstcogvisyr"`
-	LstCOGVISdat  NullDate `json:"lstcogvisdat"`
+	LstCOGVISdat  NullDate `json:"lstcogvisdat" validate:"omitempty"`
 	LstCOGVIS     int64    `json:"lstcogvis"`
 	LstDXNYr      string   `json:"lstdxnyr"`
 	LstDXNdat     string   `json:"lstdxndat"`
 	LstDXN        string   `json:"lstdxn"`
 	LstDxYr       int64    `json:"lstdxyr"`
-	LstDXDAT      NullDate `json:"lstdxdat"`
+	LstDXDAT      NullDate `json:"lstdxdat" validate:"omitempty"`
 	MCIMEM        string   `json:"mcimem"`
 	MCILAN        string   `json:"mcilan"`
 	MCIATT        string   `json:"mciatt"`

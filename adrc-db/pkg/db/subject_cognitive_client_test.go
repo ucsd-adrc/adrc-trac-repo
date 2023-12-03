@@ -63,3 +63,111 @@ func TestSubjectCognitiveClient_ReadAll(t *testing.T) {
 	// t.Logf("query sucessful, received: %s", jsonResult)
 
 }
+
+func TestSubjectCognitiveClient_ReadRange(t *testing.T) {
+	subjectCognitiveClient := db.NewSubjectCognitiveClient(testMgr.dbClient)
+
+	var wantTotal int64
+	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject_cognitive;"); err != nil {
+		t.Fatalf("encountered error while checking total number of entries in table")
+	}
+
+	finalKey := 0
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_cognitive ORDER BY id DESC limit 1;"); err != nil {
+		t.Fatalf("encountered error while checking id for final entry")
+	}
+
+	tests := []struct {
+		name            string
+		offset          int64
+		limit           int64
+		wantLastEvalKey int64
+		wantErr         bool
+	}{
+		{
+			name:            "Get whole table",
+			offset:          0,
+			limit:           0,
+			wantLastEvalKey: int64(finalKey),
+			wantErr:         false,
+		},
+		{
+			name:            "Page 1-10",
+			offset:          0,
+			limit:           10,
+			wantLastEvalKey: 10,
+			wantErr:         false,
+		},
+		{
+			name:            "Page 10-20",
+			offset:          10,
+			limit:           10,
+			wantLastEvalKey: 20,
+			wantErr:         false,
+		},
+		{
+			name:            "Page 10-...",
+			offset:          10,
+			limit:           0,
+			wantLastEvalKey: int64(finalKey),
+			wantErr:         false,
+		},
+		{
+			name:            "Limit > total (whole table)",
+			offset:          0,
+			limit:           wantTotal + 1,
+			wantLastEvalKey: int64(finalKey),
+			wantErr:         false,
+		},
+		{
+			name:            "Offset (-1) treated as (0)",
+			offset:          -1,
+			limit:           10,
+			wantLastEvalKey: 10,
+			wantErr:         false,
+		},
+		{
+			name:            "Invalid limit (-1)",
+			offset:          0,
+			limit:           -1,
+			wantLastEvalKey: 0,
+			wantErr:         true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			subjectCognitives, total, err := subjectCognitiveClient.ReadRange(tc.offset, tc.limit)
+
+			var lastEvalKey int64
+			receivedLen := len(subjectCognitives)
+			if receivedLen != 0 {
+				lastEvalKey = subjectCognitives[len(subjectCognitives)-1].ID
+			}
+			// check if error is expected
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if total != wantTotal {
+				t.Errorf("expected total entries to be %d, got: %d", wantTotal, total)
+			}
+
+			wantLen := total
+			if tc.limit != 0 {
+				wantLen = min(tc.limit, total-tc.offset)
+			}
+			if tc.limit < 0 {
+				wantLen = 0
+			}
+			if int64(receivedLen) != wantLen {
+				t.Errorf("expected to receive %d entries, got: %d", wantLen, receivedLen)
+			}
+
+			if lastEvalKey != tc.wantLastEvalKey {
+				t.Errorf("expected last eval key %d, got: %d", tc.wantLastEvalKey, lastEvalKey)
+			}
+		})
+	}
+}
