@@ -60,6 +60,10 @@ type JsonResponse = {
   offset: number
 }
 
+type DemographicResponse = {
+  data: SubjectDemographics[]
+}
+
 export async function getSubjectData() {
   // async fetch on subjects endpoint
   const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err))
@@ -81,21 +85,21 @@ export async function getSubjectData() {
 
 export async function getSubjectDemographicData() {
   // async fetch on subjects endpoint
-  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
+  const res = await fetch(`${ENDPOINTS.subject_demographic}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`) // TODO: change endpoints request
+    console.log(`Failed to fetch ${ENDPOINTS.subject_demographic}: ${res?.status}`) // TODO: change endpoints request
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res?.json()
+  const resp: Promise<DemographicResponse> = await res?.json()
 
   // retrieve data from response
-  const subjectList = (await resp)?.data
+  const subjectDemList = (await resp)?.data
 
   // return serversideprop (data)
-  return subjectList
+  return subjectDemList
 }
 
 type NamedData = {
@@ -140,6 +144,12 @@ export default async function Wrapper({params} : {
     redirect(MAIN_PAGES.Subjects)
   }
 
+  const subjectDemList = await getSubjectDemographicData()
+  let initialDemIndex = subjectDemList.findIndex(subject => subject.id === initialID)
+  if (initialDemIndex === -1) {
+    redirect(MAIN_PAGES.Subjects)
+  }
+
   return <Subjects
     initialIndex={initialIndex}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{
@@ -163,6 +173,34 @@ export default async function Wrapper({params} : {
       recruitment_signed_auth_received: "",
       recruitment_perm_provide_enrollment_status_receive_date: "",
       recruitment_enrollment_status_send_date: "",
+    }]}
+    subjectDemList={(subjectDemList && subjectDemList.length && Object.keys(subjectDemList[0]).length) ? subjectDemList : [{
+      id: 0,
+      create_date: "",
+      create_by: "",
+      dob: "", 
+      demographic_sex_at_birth: "",
+      demographic_gender: "",
+      demographic_marital_status: "",
+      demographic_handedness: "",
+      subject_occupation: "",
+      veteran: "",
+      demographic_race: "",
+      demographic_race_additional: "",
+      hispanic: "",
+      demographic_country_origin: "",
+      education_level: 0,
+      education_comment: "",
+      education_potential: "",
+      demographic_language_1: "",
+      demographic_language_2: "",
+      demographic_language_3: "",
+      demographic_language_testing: "",
+      demographic_language_caregiver: "",
+      subject_contact_type: "",
+      demographic_language_1_degree: "",
+      demographic_language_2_degree: "",
+      demographic_language_3_degree: ""
     }]}
   />
 }
