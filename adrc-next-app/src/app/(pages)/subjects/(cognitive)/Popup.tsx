@@ -1,46 +1,100 @@
 // Popup.tsx
-import React from 'react';
-type SubjReferredData = {
-    ardc_visit_number: string;
-    date: string;
-    mmse: number;
-    moca: number;
-    drs: number;
-    cdr: number;
-    immed_1: number;
-    delay_1: number;
-    immed_2: number;
-    delay_2: number;
-    subjective_complaint: string;
-    clinical_impression: string;
-    adrc_diagnosis: string;
-    source_protocol: string;
-    comment: string;
-  };
 
-  interface PopupProps {
-    rowData: SubjReferredData | null;
-    togglePopup_display: () => void;
-  }
+import React from "react";
 
-  export function Popup({ togglePopup_display, rowData }: PopupProps) {
-    if (!rowData) {
-      return null;
-    }
+type DuplicateDataItem = {
+  ardc_visit_number: string;
+  date: string;
+  mmse: [number, string];
+  moca: [number, string];
+  drs: [number, string];
+  cdr: [number, string];
+  immed_1: [number, string];
+  delay_1: [number, string];
+  immed_2: [number, string];
+  delay_2: [number, string];
+  subjective_complaint: [string, string];
+  clinical_impression: [string, string];
+  adrc_diagnosis: string;
+  source_protocol: string;
+  comment: string;
+};
+
+interface PopupProps {
+  rowData: DuplicateDataItem;
+  togglePopup_display: () => void;
+}
+
+interface FormField {
+  labelName: string;
+  thirdfield?: boolean;
+}
+
+export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) => {
+  const formFields: FormField[] = [
+    { labelName: "subjective_complaint", thirdfield: false },
+    { labelName: "clinical_impression", thirdfield: false },
+    { labelName: "moca", thirdfield: false },
+    { labelName: "mmse", thirdfield: false },
+    { labelName: "drs", thirdfield: false },
+    { labelName: "cdr", thirdfield: false },
+    { labelName: "immed_1", thirdfield: true },
+    { labelName: "immed_2", thirdfield: true },
+    { labelName: "delay_1", thirdfield: true },
+    { labelName: "delay_2", thirdfield: true },
+    // Add more dropdown fields here
+  ];
 
   return (
     <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
-        <div className="popup-content">
-          <h2>Row Information</h2>
-          <p>ardc_visit_number: {rowData.ardc_visit_number}</p>
-          <p>Date: {rowData.date}</p>
-          
-          <button onClick={togglePopup_display}>Close</button>
+        <h2 className="text-xl font-semibold mb-4">Edit Row</h2>
+
+        <div className="flex flex-row space-x-1 w-full">
+          <div className="flex-grow-3 space-y-1">
+            <p>Date: {rowData.date}</p>
+          </div>
+          <div className="flex-grow-2 space-y-1">
+            <p>Source: {rowData.source_protocol}</p>
+          </div>
+          <div className="flex-grow-3 space-y-1">
+            <p>Comment: {rowData.comment}</p>
+          </div>
         </div>
+
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-row justify-center">
+        <h3 className="w-60">Value</h3>
+        <h3 className="">Date</h3>
+        
+      </div>
+
+          {formFields.map((field) => (
+            <div key={field.labelName} className="flex flex-row gap-5">
+              <p className="w-40 md:w-48 lg:w-56">{field.labelName}</p>
+              <input
+                type="text"
+                value={rowData[field.labelName as keyof DuplicateDataItem]?.[0]}
+                readOnly
+                className="border border-gray-300 px-2 py-1 rounded"
+              />
+              <input
+                type="text"
+                value={rowData[field.labelName as keyof DuplicateDataItem]?.[1]}
+                readOnly
+                className="border border-gray-300 px-2 py-1 rounded"
+              />
+            </div>
+          ))}
+        </div>
+
+        <button
+          className="bg-black text-white rounded-full px-4 py-2 mt-4"
+          onClick={togglePopup_display}
+        >
+          CLOSE
+        </button>
       </div>
     </div>
   );
 };
-
-export default Popup;

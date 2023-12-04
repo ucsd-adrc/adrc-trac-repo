@@ -47,19 +47,19 @@ export const columns: ColumnDef<CognitiveData>[] = [
   },
   {
     accessorKey: 'immed_1',
-    header: 'Immed',
+    header: 'Immed_1',
   },
   {
     accessorKey: 'delay_1',
-    header: 'Delay',
+    header: 'Delay_1',
   },
   {
     accessorKey: 'immed_2',
-    header: 'Immed',
+    header: 'Immed_2',
   },
   {
     accessorKey: 'delay_2',
-    header: 'Delay',
+    header: 'Delay_2',
   },
   {
     accessorKey: 'subjective_complaint',

@@ -1,11 +1,11 @@
 // Cognitive.tsx
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { columns } from "./cog-column/columns";
-import Popup from './Popup';
+import {Popup} from './Popup';
 
 interface AddRowButtonProps {
   onClick: () => void;
@@ -24,10 +24,6 @@ export function AddRowButton({ onClick }: AddRowButtonProps) {
     </button>
   );
 }
-interface Cognitive_HxProps {
-  // Add any props you may need
-}
-
 
 export function Cognitive() {
   const [showPopup, setShowPopup] = useState(false);
@@ -35,6 +31,12 @@ export function Cognitive() {
   const [data, setData] = useState<SubjReferredData[]>([]);
   const [maxArdcVisitNumber, setMaxArdcVisitNumber] = useState<number>(0);
   const [PopupIndex, setPopupIndex] = useState<number>(0);
+
+
+  //a duplicate array to store all rows from DataTable
+  const [duplicateData, setDuplicateData] = useState<DuplicateDataItem[]>([]);
+
+  console.log(duplicateData)
 
   const togglePopup_display = () => {
     setShowPopup_display(!showPopup_display);
@@ -66,32 +68,68 @@ export function Cognitive() {
     source_protocol: string;
     comment: string;
   };
-  
+
+
+  type DuplicateDataItem = {
+    ardc_visit_number: string;
+    date: string;
+    mmse: [number, string];
+    moca: [number, string];
+    drs: [number, string];
+    cdr: [number, string];
+    immed_1: [number, string];
+    delay_1: [number, string];
+    immed_2: [number, string];
+    delay_2: [number, string];
+    subjective_complaint: [string, string];
+    clinical_impression: [string, string];
+    adrc_diagnosis: string;
+    source_protocol: string;
+    comment: string;
+  };
+
   const updateData = (
     dataArray: { labelName: string; date: string; value: any }[],
-    dateArray: string,
+    VisitDate: string,
     source: string,
     comment: string
   ) => {
     setData((prevData) => {
       const updatedData = [...prevData];
+      const updatedDuplicateData = [...duplicateData];
   
       dataArray.forEach(({ labelName, date, value }) => {
-        const index = updatedData.findIndex((item) => item.date === date);
+        console.log(labelName, date, value );
+        const index = updatedData.findIndex((item) => item.date === VisitDate);
         
-       console.log(index)
-
         if (index !== -1) {
           if ((updatedData[index] as any)[labelName] === "") {
             (updatedData[index] as any)[labelName] = value;
           }
-          updatedData[index].date = dateArray;
+          updatedData[index].date = VisitDate;
           updatedData[index].source_protocol = source;
           updatedData[index].comment = comment;
+
+
+          const duplicateIndex = updatedDuplicateData.findIndex(
+            (item) => item.date === VisitDate
+          );
+  
+          if (duplicateIndex !== -1) {
+            // Update the values in duplicateData
+ 
+            (updatedDuplicateData[duplicateIndex] as any)[labelName][0] = value;
+            (updatedDuplicateData[duplicateIndex] as any)[labelName][1] = date;
+            updatedDuplicateData[duplicateIndex].date = VisitDate;
+            updatedDuplicateData[duplicateIndex].source_protocol = source;
+            updatedDuplicateData[duplicateIndex].comment = comment;
+          }
+        
+
         } else {
           const newRow: SubjReferredData = {
             ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
-            date,
+            date: VisitDate,
             mmse: labelName === 'mmse' ? value : "",
             moca: labelName === 'moca' ? value : "",
             drs: labelName === 'drs' ? value : "",
@@ -106,14 +144,38 @@ export function Cognitive() {
             source_protocol: source,
             comment: comment,
           };
+
+
+          const newDuplicateRow: DuplicateDataItem = {
+            ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
+            date: VisitDate,
+            mmse: labelName === 'mmse' ? [value || 0, value ? date : ""] : [0, ""],
+            moca: labelName === 'moca' ? [value || 0, value ? date : ""] : [0, ""],
+            drs: labelName === 'drs' ? [value || 0, value ? date : ""] : [0, ""],
+            cdr: labelName === 'cdr' ? [value || 0, value ? date : ""] : [0, ""],
+            immed_1: labelName === 'immed_1' ? [value || 0, value ? date : ""] : [0, ""],
+            delay_1: labelName === 'delay_1' ? [value || 0, value ? date : ""] : [0, ""],
+            immed_2: labelName === 'immed_2' ? [value || 0, value ? date : ""] : [0, ""],
+            delay_2: labelName === 'delay_2' ? [value || 0, value ? date : ""] : [0, ""],
+            subjective_complaint: labelName === 'subjective_complaint' ? [value || "", ""] : ["", ""],
+            clinical_impression: labelName === 'clinical_impression' ? [value || "", ""] : ["", ""],
+            adrc_diagnosis: "",
+            source_protocol: source,
+            comment: comment,
+          };
+          updatedDuplicateData.push(newDuplicateRow);
+          setDuplicateData(updatedDuplicateData); // Update duplicateData state
+
+
           setMaxArdcVisitNumber((prev) => prev + 1);
           updatedData.push(newRow);
         }
       });   
-      console.log(updatedData);
       return updatedData;
     });
   };
+
+
   const handleClick = (index: number) => {
     togglePopup_display();
     toggle_Index(index);
@@ -155,7 +217,7 @@ export function Cognitive() {
           </button>
           <AddRowButton onClick={togglePopup} />
           {showPopup && <PopupWindow togglePopup={togglePopup} updateData={updateData} />}
-          {showPopup_display && <Popup  rowData={data[PopupIndex]} togglePopup_display={togglePopup_display} />}
+          {showPopup_display && <Popup  rowData={duplicateData[PopupIndex]} togglePopup_display={togglePopup_display} />}
         </div>
       </div>
     </div>

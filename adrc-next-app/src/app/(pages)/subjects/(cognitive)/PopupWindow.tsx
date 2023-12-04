@@ -38,6 +38,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
         const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
 
         const handleFormFieldChange = (labelName: string, date: string, value: string) => {
+          const field = formFields.find((f) => f.labelName === labelName);
           // Check if the labelName already exists in formData
           const existingIndex = formData.findIndex((item) => item.labelName === labelName);
         
@@ -48,17 +49,33 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
             setFormData(updatedFormData);
           } else {
             // If the labelName doesn't exist, add a new entry
-            setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
+            //setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
+            const newValue = field?.thirdfield ? { value, date } : value;
+          setFormData((prevFormData) => [...prevFormData, { labelName, date, value: newValue }]);
           }
         };
 
         const [dates, setDates] = useState<{ [key: string]: string }>({});
 
   const handleDateChange = (String: string, labelName: string) => {
-    setDates((prevDates) => ({ ...prevDates, [labelName]: String }));
+    //setDates((prevDates) => ({ ...prevDates, [labelName]: String }));
+    setDates((prevDates) => {
+      let updatedDates = { ...prevDates };
+      if (labelName === "Logical Memory") {
+        updatedDates.immed_1 = String;
+        updatedDates.delay_1 = String; // Assuming both "immed_1" and "delay_1" should have the same date
+      } else if (labelName === "Craft Story") {
+        updatedDates.immed_2 = String;
+        updatedDates.delay_2 = String; // Assuming both "immed_2" and "delay_2" should have the same date
+      } else {
+        updatedDates[labelName] = String;
+      }
+      return updatedDates;
+    });
   };
 
   const getDateForLabel = (labelName: string): string  => {
+    console.log(labelName);
     return dates[labelName];
   };
 
@@ -162,14 +179,24 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
                         labelName={field.labelName}
                         labelPrompt={field.labelName}
                         labelStyles="w-[10rem]"
-                        onBlur={(event) => handleDateChange((event.target as HTMLInputElement).value, field.labelName) }
+                        onBlur={(event) => {
+                            handleDateChange((event.target as HTMLInputElement).value, field.labelName)
+                          
+                        }}
                       />
                       <FormField
                         inputType="text"
                         labelName=""
                         labelPrompt=""
                         labelStyles="w-[0rem]"
-                        onBlur={(event) => handleFormFieldChange(field.labelName, getDateForLabel(field.labelName), (event.target as HTMLInputElement).value)}
+                        onBlur={(event) => {
+                          let updatedLabelName = field.labelName;
+                            if (field.labelName === "Logical Memory") {
+                              updatedLabelName = "immed_1";
+                            } else if (field.labelName === "Craft Story") {
+                              updatedLabelName = "immed_2";
+                            }
+                          handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)}}
                       />
                       {field.thirdfield === true ? (
                         <FormField
@@ -177,7 +204,15 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
                           labelName=""
                           labelPrompt=""
                           labelStyles="w-[0rem]" 
-                          onBlur={(event) => handleFormFieldChange(field.labelName, getDateForLabel(field.labelName), (event.target as HTMLInputElement).value)}
+                          onBlur={(event) => {
+                            let updatedLabelName = field.labelName;
+                            if (field.labelName === "Logical Memory") {
+                              updatedLabelName = "delay_1";
+                            } else if (field.labelName === "Craft Story") {
+                              updatedLabelName = "delay_2";
+                            }
+                            handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value);
+                          }}
                         />
                       ) : null}
                     </div>
