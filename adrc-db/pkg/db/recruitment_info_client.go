@@ -6,10 +6,11 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const recruitmentInfoTablename = `tbl_recruitmentInfo`
+const recruitmentInfoTablename = `tbl_recruitment`
 
 const recruitmentInfoSelectClause = `
 select
+    subject_id                                      AS subject_id,
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,
     COALESCE(exclude_all_reason, '')                AS exclude_all_reason,
@@ -27,7 +28,7 @@ select
 const recruitmentInfoOrderByClause = `order by id`
 
 var recruitmentInfoQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
-var recruitmentInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
+var recruitmentInfoQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
 var recruitmentInfoQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
 var recruitmentInfoQueryCount = fmt.Sprintf(`
 SELECT count(id)
@@ -52,18 +53,17 @@ func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (i
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, recruitmentInfo)
+	query := CreateInsertQuery(recruitmentInfoTablename, recruitmentInfo)
+	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		return -1, fmt.Errorf("recruitmentInfoClient.Create GenerateInsertStatements error: %s", err)
+		return -1, fmt.Errorf("recruitmentInfoClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, recruitmentInfo); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	if err := namedStmt.Get(&id, recruitmentInfo); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
@@ -88,66 +88,24 @@ func (s recruitmentInfoClient) DeleteAll() error {
 	return s.DBClient.DeleteAll(recruitmentInfoTablename)
 }
 
-// ReadAll implements domain.RecruitmentInfoAccessor.
-// Return list of all RecruitmentInfos currently in table.
-// Return empty list with error upon encountering any failure in query or parsing results.
-func (s recruitmentInfoClient) ReadAll() ([]domain.RecruitmentInfo, error) {
-	recruitmentInfos := []domain.RecruitmentInfo{}
-
-	if err := s.DBClient.DB().Select(&recruitmentInfos, recruitmentInfoQueryAll); err != nil {
-		return make([]domain.RecruitmentInfo, 0), err
-	}
-
-	return recruitmentInfos, nil
-}
-
-// ReadByID implements domain.RecruitmentInfoAccessor.
+// ReadBySubjectID implements domain.RecruitmentInfoAccessor.
 // Return RecruitmentInfo entry from table by ID.
+// Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (s recruitmentInfoClient) ReadByID(id int64) (domain.RecruitmentInfo, error) {
+func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) (domain.RecruitmentInfo, error) {
 	recruitmentInfo := domain.RecruitmentInfo{}
 
-	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryByID, id)
+	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
 
 	return recruitmentInfo, err
 }
 
-// ReadRange implements domain.RecruitmentInfoAccessor.
-// Return a range of RecruitmentInfo entries from table by offset and limit.
-// Return the total number of entries from table for pagination purposes.
-// Client should use the id of last returned recruitmentInfo as offset for pagination purposes.
-// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
-func (s recruitmentInfoClient) ReadRange(offset int64, limit int64) ([]domain.RecruitmentInfo, int64, error) {
-	recruitmentInfos := []domain.RecruitmentInfo{}
-	var count int64
-
-	if err := s.DBClient.DB().Get(&count, recruitmentInfoQueryCount); err != nil {
-		return recruitmentInfos, count, err
-	}
-
-	if limit == 0 {
-		recruitmentInfos, err := s.ReadAll()
-		if err != nil {
-			return recruitmentInfos, count, err
-		}
-
-		return recruitmentInfos, count, nil
-	}
-
-	if err := s.DBClient.DB().Select(&recruitmentInfos, recruitmentInfoQueryLimit, offset, limit); err != nil {
-		return make([]domain.RecruitmentInfo, 0), count, err
-	}
-
-	return recruitmentInfos, count, nil
-}
-
-// TODO
 // Update implements domain.RecruitmentInfoAccessor.
 // Return modified entry for RecruitmentInfo entry updated in table.
 // Return error upon encountering any failure in query.
 func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.RecruitmentInfo, fields []string) (domain.RecruitmentInfo, error) {
 	if len(fields) == 0 {
-		return s.ReadByID(id)
+		return s.ReadBySubjectID(id)
 	}
 
 	query := CreateUpdateQuery(recruitmentInfoTablename, recruitmentInfo, fields)
@@ -167,5 +125,5 @@ func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.Recruitme
 		return emptyRecruitmentInfo, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	return s.ReadByID(recruitmentInfo.ID)
+	return s.ReadBySubjectID(recruitmentInfo.ID)
 }

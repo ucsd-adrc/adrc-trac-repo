@@ -1,9 +1,12 @@
 package domain
 
-import "github.com/go-chi/render"
+import (
+	"github.com/go-chi/render"
+)
 
 type RecruitmentInfo struct {
 	ID                      int64    `json:"id" validate:"isdefault"`
+	SubjectID               int64    `json:"subject_id" validate:"required"`
 	ExcludeAll              Bool     `json:"exclude_all_protocols"`
 	ExcludeProtocolsDate    NullDate `json:"exclude_all_date" validate:"omitempty"`
 	ExcludeProtocolsReason  string   `json:"exclude_all_reason"`
@@ -21,9 +24,7 @@ type RecruitmentInfo struct {
 }
 
 type RecruitmentInfoAccessor interface {
-	ReadByID(id int64) (RecruitmentInfo, error)
-	ReadAll() ([]RecruitmentInfo, error)
-	ReadRange(int64, int64) ([]RecruitmentInfo, int64, error)
+	ReadBySubjectID(subjId int64) (RecruitmentInfo, error)
 	Create(recruitment RecruitmentInfo) (int64, error)
 	Update(id int64, recruitment RecruitmentInfo, fields []string) (RecruitmentInfo, error)
 	DeleteByID(id int64) error
