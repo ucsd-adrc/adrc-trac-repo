@@ -3,6 +3,7 @@ package db_test
 import (
 	"fmt"
 	"os"
+	"reflect"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -45,4 +46,47 @@ func getNextID(dest interface{}, tableName string) error {
 	`
 	sequenceName := fmt.Sprintf(`%s_id_seq`, tableName)
 	return testMgr.dbClient.DB().Get(dest, query, sequenceName)
+}
+
+func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.T) {
+	gotValues := reflect.ValueOf(got)
+	if gotValues.Kind() != reflect.Struct {
+		t.Errorf("expected a struct, got %T", got)
+		return
+	}
+
+	// use a map to track expected fields that got processed
+	processedFields := make(map[string]bool)
+	for fieldName := range exp {
+		processedFields[fieldName] = false
+	}
+
+	gotTypes := gotValues.Type()
+	for i := 0; i < gotValues.NumField(); i++ {
+		field := gotTypes.Field(i)
+		fieldName := field.Tag.Get("json")
+		if fieldName == "" {
+			continue // skip if no json tag
+		}
+
+		expectedValue, ok := exp[fieldName]
+		if !ok {
+			continue // skip if no expected value for this json tag
+		}
+
+		gotValue := gotValues.Field(i).Interface()
+		if !reflect.DeepEqual(gotValue, expectedValue) {
+			t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
+		}
+
+		// update parsed map to indicate that the field got processed
+		processedFields[fieldName] = true
+	}
+
+	// verify all expected fields were processed
+	for fieldName, wasProcessed := range processedFields {
+		if !wasProcessed {
+			t.Errorf("missing expected field: %s", fieldName)
+		}
+	}
 }
