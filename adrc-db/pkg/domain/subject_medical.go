@@ -10,31 +10,31 @@ type SubjectMedical struct {
 	ID           int64     `json:"id" validate:"isdefault"`
 	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy     string    `json:"create_by" validate:"required"`
-	Stroke		 string	   `json:"ms_stroke"`
+	Stroke       string    `json:"ms_stroke"`
 	StrokeMemo   string    `json:"ms_stroke_memo"`
-	Cancer		 string    `json:"ms_cancer"`
-	CancerMemo	 string	   `json:"ms_cancer_memo"`
-	Diabetes	 string	   `json:"ms_diabetes_insulinDep"`
-	HeadTrauma   string	   `json:"ms_HeadTrauma_wloss"`
+	Cancer       string    `json:"ms_cancer"`
+	CancerMemo   string    `json:"ms_cancer_memo"`
+	Diabetes     string    `json:"ms_diabetes_insulindep"`
+	HeadTrauma   string    `json:"ms_headtraum_wloss"`
 	TraumaMemo   string    `json:"ms_trauma_comment"`
-	PsychDx		 string    `json:"ms_psychiatric_dx"`
+	PsychDx      string    `json:"ms_psychiatric_dx"`
 	PsychDxMemo  string    `json:"ms_psychiatric_dx_memo"`
-	DemenDx	     string    `json:"ms_dementia_dx"`
-	DemenDxMemo	 string    `json:"ms_dementia_dx_memo"`
-	MciDx 		 string    `json:"ms_mci_dx"`
+	DemenDx      string    `json:"ms_dementia_dx"`
+	DemenDxMemo  string    `json:"ms_dementia_dx_memo"`
+	MciDx        string    `json:"ms_mci_dx"`
 	MciDxMemo    string    `json:"ms_mci_dx_memo"`
 	LumbarCon    string    `json:"procedure_agree_lumbar_puncture_con"`
 	LumbarNote   string    `json:"procedure_agree_consent_lumbar_puncture_note"`
 	ImagingCon   string    `json:"procedure_agree_consent_imaging_con"`
 	ImagingNote  string    `json:"procedure_agree_consent_imaging_note"`
-	PetCon		 string    `json:"procedure_agree_consent_amyloid_imaging_con"`
+	PetCon       string    `json:"procedure_agree_consent_amyloid_imaging_con"`
 	PetNote      string    `json:"procedure_agree_consent_pet_note"`
-	AdModify     string    `json:"AD_disease_modifying"`
-	AdModifyMemo string    `json:"AD_disease_modifying_memo"`
-	AdSympt      string    `json:"AD_symptomatic"`
-	AdSymptMemo  string    `json:"AD_symptomatic_memo"`
-	FamHxAd      string	   `json:"ms_famhxad"`
-	AdHxMemo     string    `json:"ADhx_comment"`
+	AdModify     string    `json:"ad_disease_modifying"`
+	AdModifyMemo string    `json:"ad_disease_modifying_memo"`
+	AdSympt      string    `json:"ad_symptomatic"`
+	AdSymptMemo  string    `json:"ad_symptomatic_memo"`
+	FamHxAd      string    `json:"ms_famhxad"`
+	AdHxMemo     string    `json:"adhx_comment"`
 }
 
 type SubjectMedicalAccessor interface {
