@@ -14,7 +14,7 @@ import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants"
 import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { SubjectData, getFullName, getInitials } from "./[id]/page";
+import { SubjectData, SubjectDemographics, getFullName, getInitials } from "./[id]/page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
 function Header({
@@ -220,10 +220,12 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  subjectDemList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
   initialIndex: number;
+  subjectDemList: SubjectDemographics[];
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
