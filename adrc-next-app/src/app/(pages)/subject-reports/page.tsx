@@ -30,15 +30,19 @@ export default function SubjectReports() {
         </div>
       </section>
       <section id="reportNav" className="px-5">
-          <h2 className="text-black pl-8 inline-block pr-24">
-            Subject
-        </h2>
-        <h2 className="text-black pl-8 inline-block pl-24">
-            Mailing
-        </h2>
+        <div className="text-black pl-8 inline-block pr-52">
+          <h2>
+              Subject
+          </h2>
+        </div>
+        <div className="text-black pl-52 inline-block pr-24">
+          <h2>
+              Mailing
+          </h2>
+        </div>
         <hr className="flex-1 mx-8 border-black border-2 m-2" />
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] pl-6 ">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] pl-6 gap-32">
           <div className="gap-4 whitespace-nowrap p-2 space-y-4">
           {Object.entries(REPORT_BUTTONS_SUBJECTS).map(([tabName, link]) => {
             const commonClasses =
@@ -62,6 +66,7 @@ export default function SubjectReports() {
             );
           })}
           </div>
+
           <div className="gap-4 whitespace-nowrap p-2 space-y-4 ">
           {Object.entries(REPORT_BUTTONS_MAILING).map(([tabName, link]) => {
             const commonClasses =
