@@ -124,6 +124,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	contactsClient := db.NewContactsClient(msClient)
 	contactsHandler := NewContactsHandler(contactsClient, validate)
 
+	subjectMedicalClient := db.NewSubjectMedicalClient(msClient)
+	subjectMedicalHandler := NewSubjectMedicalHandler(subjectMedicalClient, validate)
+
 	subjectDemographicsClient := db.NewSubjectDemographicsClient(msClient)
 	subjectDemographicsHandler := NewSubjectDemographicsHandler(subjectDemographicsClient, validate)
 
@@ -188,6 +191,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /contacts
 	r.Route(ContactsRoute, func(r chi.Router) {
 		r.Get("/{id}", contactsHandler.GetContacts)
+	})
+
+	// Route for endpoint: /subject_medical
+	r.Route(SubjectMedicalRoute, func(r chi.Router) {
+		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
 	})
 
 	// Route for endpoint: /subject_demographics
