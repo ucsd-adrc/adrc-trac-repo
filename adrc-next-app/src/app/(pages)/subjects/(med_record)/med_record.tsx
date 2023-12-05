@@ -58,7 +58,7 @@ export function Medical({
 
                     {/* <div className="flex flex-col gap-5"> */}
                         <div id="Condition" className="space-y-5 flex-container">
-                            <h2>Grouping #1</h2>
+                            <h2>Conditions</h2>
                             <div className="border border-blue-700 p-5 space-y-5">
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Condition</h3>
