@@ -111,8 +111,9 @@ var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", su
 var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, orderClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
-	SELECT count(id) FROM %s`,
-	subjectCogSelectClause)
+SELECT count(ID) 
+	FROM %s
+`, subjectCogTableName)
 
 type SubjectCognitiveClient struct {
 	DBClient domain.DBAccessor

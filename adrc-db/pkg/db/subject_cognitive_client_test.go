@@ -66,17 +66,7 @@ func TestSubjectCognitiveClient_ReadAll(t *testing.T) {
 
 func TestSubjectCognitiveClient_ReadRange(t *testing.T) {
 	subjectCognitiveClient := db.NewSubjectCognitiveClient(testMgr.dbClient)
-	// createBy := "test_SubjectCognitiveClientCreate"
 
-	// for i := 0; i < 100; i++ {
-	// 	_, err := subjectCognitiveClient.Create(domain.SubjectCognitive{
-	// 		CreateBy: createBy,
-	// 		MoCA:     int64(i + 1),
-	// 	})
-	// 	if err != nil {
-	// 		t.Fatalf("encountered error while initializing table with subject cognitives (%02d/20): %s", i, err)
-	// 	}
-	// }
 	var wantTotal int64
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject_cognitive;"); err != nil {
 		t.Fatalf("encountered error while checking total number of entries in table")
