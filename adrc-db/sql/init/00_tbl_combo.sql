@@ -214,7 +214,6 @@ create table adrc.combo_demographic_sex_at_birth
 alter table adrc.combo_demographic_sex_at_birth
     owner to "adrc-admin";
 
-
 insert into adrc.combo_demographic_sex_at_birth (enum)
 values  ('Male'),
         ('Female'),
@@ -243,6 +242,7 @@ values  ('Man'),
         ('Two-Spirit (if you are AIAN)'),
         ('Don''t know '),
         ('Prefer not to answer');
+
 
 create table adrc.combo_demographic_marital_status
 (
@@ -285,6 +285,7 @@ insert into adrc.combo_demographic_handedness (enum)
 values  ('Right Handed'),
         ('Left Handed'),
         ('Ambidextrous');
+
 
 create table adrc.combo_yes_no_unknown
 (
@@ -451,4 +452,4 @@ values  ('Almost None'),
         ('Good'),
         ('Very Good'),
         ('Like Native'),
-        ('Unknown');
+        ('Unknown');create schema if not exists adrc;
