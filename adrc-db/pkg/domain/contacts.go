@@ -26,7 +26,7 @@ type Contacts struct {
     Address_street2             string      `json:"address_street2"`
     Address_city                string      `json:"address_city"`
     Address_state               string      `json:"address_state"`
-    Address_zip                 string      `json:"adress_zip"`
+    Address_zip                 string      `json:"address_zip"`
     Email_primary               string      `json:"email_primary" validate:"required"`
     Email_secondary             string      `json:"email_secondary"`
     Tel_home                    string      `json:"tel_home"`

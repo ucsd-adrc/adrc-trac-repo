@@ -39,7 +39,7 @@ SELECT
 	comment
 `
 
-var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", contactsSelectClause, contactsTablename, orderClause)
+var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
 var contactsQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
