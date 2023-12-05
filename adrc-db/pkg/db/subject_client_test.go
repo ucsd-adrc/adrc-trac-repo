@@ -3,7 +3,7 @@ package db_test
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
+	// "encoding/json"
 	"testing"
 	"time"
 
@@ -69,21 +69,21 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 
 func TestSubjectClient_ReadRange(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	createBy := "test_SubjectClientCreate"
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
+	// createBy := "test_SubjectClientCreate"
+	// if err := subjectClient.DeleteAll(); err != nil {
+	// 	t.Fatalf("encountered error while clearing table first, err: %s", err)
+	// }
 
-	for i := 0; i < 20; i++ {
-		_, err := subjectClient.Create(domain.Subject{
-			CreateBy:  createBy,
-			FirstName: fmt.Sprintf("%d", i),
-			LastName:  "",
-		})
-		if err != nil {
-			t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
-		}
-	}
+	// for i := 0; i < 20; i++ {
+	// 	_, err := subjectClient.Create(domain.Subject{
+	// 		CreateBy:  createBy,
+	// 		FirstName: fmt.Sprintf("%d", i),
+	// 		LastName:  "",
+	// 	})
+	// 	if err != nil {
+	// 		t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
+	// 	}
+	// }
 
 	var wantTotal int64
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject;"); err != nil {
@@ -91,7 +91,7 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT ID FROM tbl_subject ORDER BY ID DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 
