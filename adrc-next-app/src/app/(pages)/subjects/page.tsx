@@ -146,7 +146,7 @@ export default async function Wrapper({
   }
 
   const subjectDemList = await getSubjectDemographicData()
-  let initialDemIndex = subjectDemList.findIndex(subject => subject.id === initialID)
+  let initialDemIndex = subjectDemList.findIndex(subject => subject.id === id)
   if (initialDemIndex === -1) {
     redirect(MAIN_PAGES.Subjects)
   }
