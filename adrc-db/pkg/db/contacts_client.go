@@ -16,7 +16,7 @@ SELECT
 	COALESCE(relationship_with_subject, '') AS relationship_with_subject,
 	live_with_subject,
 	COALESCE(mailing_address, '') AS mailing_address,
-	contact_for_scheduling,
+	COALESCE(contact_for_scheduling, '') AS contact_for_scheduling,
 	autopsy_contact,
 	COALESCE(first_name, '') AS first_name,
 	COALESCE(middle_name, '') AS middle_name,
