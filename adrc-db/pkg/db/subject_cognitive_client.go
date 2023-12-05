@@ -9,7 +9,7 @@ import (
 const subjectCogTableName = `tbl_subject_cognitive`
 
 const subjectCogSelectClause = `
-select 
+SELECT 
 	id,
 	create_date,
 	create_by,
@@ -111,33 +111,33 @@ var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", su
 var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, orderClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
-	SELECT count(id)
-		FROM %s
-`, subjectCogSelectClause)
+	SELECT count(id) FROM %s`,
+	subjectCogSelectClause)
 
 type SubjectCognitiveClient struct {
 	DBClient domain.DBAccessor
 }
 
 func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
-	query := CreateInsertQuery(subjectTablename, subjectCognitive)
+	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	res, err := tx.NamedExec(query, subjectCognitive)
+	insertStmts, err := GenerateInsertStatements(*tx, subjectCognitive)
 	if err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return -1, fmt.Errorf("INSERT critical error on subject! Unable to rolback, error: %s", rollbackErr)
+		return -1, fmt.Errorf("subjectClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectCognitive); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectCognitiveClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectCognitiveClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
-		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("INSERT failure on subject! Unable to complete transactions, error: %s", commitErr)
-	}
-
-	id, err := res.LastInsertId()
-	if err != nil {
-		return -1, fmt.Errorf("error on %s detected. Failed to retrieve LastInsertID: %s", subjectTablename, err)
+		return -1, fmt.Errorf("subjectCognitiveClient.Create commit transaction error: %s", commitErr)
 	}
 
 	return id, nil
@@ -182,9 +182,9 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 	}
 
 	if limit == 0 {
-		protocols, err := s.ReadAll()
+		subjectCognitives, err := s.ReadAll()
 		if err != nil {
-			return protocols, count, err
+			return subjectCognitives, count, err
 		}
 
 		return subjectCogs, count, nil
