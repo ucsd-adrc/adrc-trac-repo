@@ -17,18 +17,18 @@ const SubjectMedicalIdUrlParam = "id"
 
 type SubjectMedicalHandler struct {
 	subjectmedicalClient domain.SubjectMedicalAccessor
-	validate    *validator.Validate
+	validate             *validator.Validate
 }
 
-// Constructs StaffHandler, passing in client for db interaction.
+// Constructs SubjectMedicalHandler, passing in client for db interaction.
 func NewSubjectMedicalHandler(subjectmedicalClient domain.SubjectMedicalAccessor, v *validator.Validate) *SubjectMedicalHandler {
 	return &SubjectMedicalHandler{
 		subjectmedicalClient: subjectmedicalClient,
-		validate:    v,
+		validate:             v,
 	}
 }
 
-// Handle HTTP GET request for staff by subjectID.
+// Handle HTTP GET request for SubjectMedical by subjectID.
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.

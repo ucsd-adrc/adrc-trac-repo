@@ -52,22 +52,3 @@ func TestSubjectMedicalClient_ReadByID(t *testing.T) {
 		})
 	}
 }
-
-/*
-func TestSubjectMedicalClient_ReadAll(t *testing.T) {
-	t.Parallel()
-	subjectmedicalClient := db.NewSubjectMedicalClient(testMgr.dbClient)
-
-	subjectmedical, err := subjectmedicalClient.ReadAll()
-	if err != nil {
-		t.Fatalf("query failed, error: %s", err)
-	}
-
-	jsonResult, err := json.MarshalIndent(subjectmedical, "\n", "  ")
-	if err != nil {
-		t.Fatalf("json encoding failed, error: %s", err)
-	}
-	t.Logf("query sucessful, received: %s", jsonResult)
-
-}
-*/

@@ -184,8 +184,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_medical
 	r.Route(SubjectMedicalRoute, func(r chi.Router) {
-		r.Get("/", subjectMedicalHandler.GetSubjectMedical)
-
 		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
 	})
 
