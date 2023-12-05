@@ -7,34 +7,38 @@ import (
 )
 
 const subjectTablename = `tbl_subject`
-const subjectSelectClause = `
-SELECT
-    id,
-    create_date,
-    create_by,
-    COALESCE(regtry_id, 0) as regtry_id,
-    first_name,
-    middle_name,
-    last_name,
-    initials,
-    COALESCE((recruitment_exclude_all_protocols = b'1'), 0) AS recruitment_exclude_all_protocols,
-    recruitment_exclude_all_date,
-    COALESCE(recruitment_exclude_all_reason, "")            AS recruitment_exclude_all_reason,
-    COALESCE(recruitment_referral_source_id, 0)             AS recruitment_referral_source_id,
-    COALESCE((recruitment_referral_is_nonprof = b'1'), 0)   AS recruitment_referral_is_nonprof,
-    COALESCE(recruitment_facilitating_program_id, 0)        AS recruitment_facilitating_program_id,
-    recruitment_initial_contact_date,
-    COALESCE(recruitment_referral_comments, "")             AS recruitment_referral_comments,
-    COALESCE(recruitment_comments, "")                      AS recruitment_comments,
-    recruitment_packet_mailed_date_1,
-    recruitment_packet_mailed_date_2,
-    recruitment_perm_provide_enrollment_status_receive_date,
-    recruitment_enrollment_status_send_date
-`
+const recruitmentTableName = `tbl_recruitment`
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, orderClause)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", subjectSelectClause, subjectTablename, orderClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectSelectClause, subjectTablename, orderClause)
+const subjectSelectClause = `
+select
+	A.id as id,
+	A.create_date,
+	A.create_by,
+	COALESCE(A.regtry_id, 0) as regtry_id,
+	A.first_name,
+	A.middle_name,
+	A.last_name,
+	A.initials,
+	COALESCE((B.exclude_all_protocols = true), false) as exclude_all_protocols,
+	B.exclude_all_date                           as exclude_all_date,
+	COALESCE(B.exclude_all_reason, '')            as exclude_all_reason,
+	COALESCE(B.referral_source_id, 0)             as referral_source_id,
+	COALESCE((B.referral_is_nonprof = true), false) as  referral_is_nonprof,
+	COALESCE(B.facilitating_program_id, 0)        as facilitating_program_id,
+    B.initial_contact_date                        as initial_contact_date,
+	COALESCE(B.referral_comments, '')             as referral_comments,
+	COALESCE(B.comments, '')                      as comments,
+	B.med_record_packet_mailed_date_1 AS med_record_packet_mailed_date_1,
+	B.med_record_packet_mailed_date_2 AS med_record_poacket_mailed_date_2,
+    B.med_record_signed_auth_receive_date as med_record_signed_auth_receive_date,
+	B.med_record_permission_receive_date AS med_record_permission_receive_date,
+	B.med_record_enrollment_status_send_date AS med_record_enrollment_status_send_date`
+const subjectOrderByClause = `order by A.id`
+
+var subjectJoinClause = fmt.Sprintf("left join %s as B on A.id = B.subject_id", recruitmentTableName)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s as A\n%s\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id = $1\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s
@@ -50,33 +54,36 @@ func NewSubjectClient(msc domain.DBAccessor) domain.SubjectAccessor {
 	}
 }
 
+// TODO
 // Create implements domain.SubjectAccessor.
 // Return ID of Subject inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s subjectClient) Create(subject domain.Subject) (int64, error) {
-	query := CreateInsertQuery(subjectTablename, subject)
+	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	res, err := tx.NamedExec(query, subject)
+	insertStmts, err := GenerateInsertStatements(*tx, subject)
 	if err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return -1, fmt.Errorf("INSERT critical error on subject! Unable to rolback, error: %s", rollbackErr)
+		return -1, fmt.Errorf("subjectClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subject); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
-		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("INSERT failure on subject! Unable to complete transactions, error: %s", commitErr)
-	}
-
-	id, err := res.LastInsertId()
-	if err != nil {
-		return -1, fmt.Errorf("error on %s detected. Failed to retrieve LastInsertID: %s", subjectTablename, err)
+		return -1, fmt.Errorf("subjectClient.Create commit transaction error: %s", commitErr)
 	}
 
 	return id, nil
 }
 
+// Need to test
 // DeleteByID implements domain.SubjectAccessor.
 // DeleteByID entry from subject table by ID.
 // Return error if deletion is unsuccessful.
@@ -144,6 +151,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	return subjects, count, nil
 }
 
+// TODO
 // Update implements domain.SubjectAccessor.
 // Return modified entry for Subject entry updated in table.
 // Return error upon encountering any failure in query.

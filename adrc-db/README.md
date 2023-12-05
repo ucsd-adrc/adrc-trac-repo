@@ -11,12 +11,12 @@ if you plan to develop and want linting services + be able to test.
 
 - Docker Desktop
 - Go 1.21
-- MySQL 8.0.33
+- PostgreSQL 16.0
 
 For Storage, the Docker images should take up around:
 
 - 814MB for golang:1.21
-- 565MB for mysql:8.0.33
+- 417MB for postgres:16.0
 - 9.78MB for adrc-db-api (project build)
 
 Images should around 1.36GB total.
@@ -139,7 +139,7 @@ A visual overview of
 - clients implementing accesors to provide an interface for DB interactions
 - handlers parsing requests, interacting w/ the client, and rendering responses
 
-### MySQL
+### PostgreSQL
 
 TODO: fill out
 

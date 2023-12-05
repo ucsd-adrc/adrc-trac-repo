@@ -100,9 +100,9 @@ func (b *Bool) Scan(data interface{}) error {
 // Define how sql driver should handle writing to database for the custom struct
 func (b Bool) Value() (driver.Value, error) {
 	if b.bool {
-		return []byte{1}, nil
+		return true, nil
 	} else {
-		return []byte{0}, nil
+		return false, nil
 	}
 }
 
