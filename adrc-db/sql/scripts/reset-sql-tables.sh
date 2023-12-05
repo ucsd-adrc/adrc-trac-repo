@@ -77,7 +77,7 @@ fi
 
 if [ "$skipADRC" = false ] ; then 
     for file in $script_dir/../init/*; do 
-        if [[ ! $(basename $file) =~ 00_db|99_db|\.sh$ ]]; then 
+        if [[ ! $(basename $file) =~ db|\.sh$ ]]; then 
             echo -e "\n$(basename $file)"
             $exec -file $file 
         fi 
@@ -92,8 +92,17 @@ if [ "$skipTransfer" = false ] ; then
 fi 
 
 if [ "$skipTest" = false ] ; then 
-    for file in $script_dir/../init/99_db*; do 
-        echo -e "\n$(basename $file)"
-        $exec -file $file 
-    done 
+    # for file in $script_dir/../init/99_db*; do 
+    #     echo -e "\n$(basename $file)"
+    #     $exec -file $file 
+    # done 
+    file=$sript_dir/../init/99_db_test.sh
+    exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+    echo -e "\n$exec_cmd"
+    eval $exec_cmd 
 fi 
+
+file=$sript_dir/../init/90_user_perms.sh
+exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+echo -e "\n$exec_cmd"
+eval $exec_cmd 

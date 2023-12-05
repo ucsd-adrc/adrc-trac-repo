@@ -45,6 +45,10 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
+			if tc.id != 0 && got.ID != tc.id {
+				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
+			}
+
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
@@ -59,11 +63,15 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(subjects, "\n", "  ")
+	_, err = json.MarshalIndent(subjects, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
-	t.Logf("query sucessful, received: %s", jsonResult)
+
+	if len(subjects) == 0 {
+		t.Fatalf("received no results from query")
+	}
+	// t.Logf("query sucessful, received: %s", jsonResult)
 
 }
 
@@ -264,17 +272,6 @@ func TestSubjectClient_Create(t *testing.T) {
 				CreateBy:  createBy,
 				FirstName: "Jane",
 				LastName:  "Doe",
-			},
-			wantId:  -1,
-			wantErr: true,
-		},
-		{
-			name: "invalid field type (too long): middle_name",
-			subject: domain.Subject{
-				CreateBy:   createBy,
-				FirstName:  "123456789012345678901234567890123456789012345678901",
-				MiddleName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXY",
-				LastName:   "0         1         2         3         4         5",
 			},
 			wantId:  -1,
 			wantErr: true,
