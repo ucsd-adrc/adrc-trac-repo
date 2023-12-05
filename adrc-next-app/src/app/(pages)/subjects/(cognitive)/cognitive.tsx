@@ -31,12 +31,11 @@ export function Cognitive() {
   const [data, setData] = useState<SubjReferredData[]>([]);
   const [maxArdcVisitNumber, setMaxArdcVisitNumber] = useState<number>(0);
   const [PopupIndex, setPopupIndex] = useState<number>(0);
+  const [arraySize, setArraySize] = useState<number>(0);
 
 
   //a duplicate array to store all rows from DataTable
   const [duplicateData, setDuplicateData] = useState<DuplicateDataItem[]>([]);
-
-  console.log(duplicateData)
 
   const togglePopup_display = () => {
     setShowPopup_display(!showPopup_display);
@@ -87,21 +86,43 @@ export function Cognitive() {
     source_protocol: string;
     comment: string;
   };
-
-  const updateData = (
-    dataArray: { labelName: string; date: string; value: any }[],
-    VisitDate: string,
-    source: string,
-    comment: string
-  ) => {
-    setData((prevData) => {
-      const updatedData = [...prevData];
-      const updatedDuplicateData = [...duplicateData];
+const updateData = (
+  dataArray: { labelName: string; date: string; value: any }[],
+  VisitDate: string,
+  source: string,
+  edit: boolean,
+  sizeArray: number,
+  comment: string,
   
-      dataArray.forEach(({ labelName, date, value }) => {
-        console.log(labelName, date, value );
+) => {
+  setData((prevData) => {
+    const updatedData = [...prevData];
+    const updatedDuplicateData = [...duplicateData];
+
+    console.log(updatedData);
+
+    dataArray.forEach(({ labelName, date, value }) => {
+
+      
+      //console.log(VisitDate);
+
+      if(edit){
+
+        (updatedData[sizeArray] as any)[labelName] = value;
+        updatedData[sizeArray].date = VisitDate;
+        updatedData[sizeArray].source_protocol = source;
+        updatedData[sizeArray].comment = comment;
+
+        (updatedDuplicateData[sizeArray] as any)[labelName][0] = value;
+        (updatedDuplicateData[sizeArray] as any)[labelName][1] = date;
+        updatedDuplicateData[sizeArray].date = VisitDate;
+        updatedDuplicateData[sizeArray].source_protocol = source;
+        updatedDuplicateData[sizeArray].comment = comment;
+
+
+      }else{
+
         const index = updatedData.findIndex((item) => item.date === VisitDate);
-        
         if (index !== -1) {
           if ((updatedData[index] as any)[labelName] === "") {
             (updatedData[index] as any)[labelName] = value;
@@ -109,72 +130,73 @@ export function Cognitive() {
           updatedData[index].date = VisitDate;
           updatedData[index].source_protocol = source;
           updatedData[index].comment = comment;
-
-
+          
           const duplicateIndex = updatedDuplicateData.findIndex(
             (item) => item.date === VisitDate
           );
-  
           if (duplicateIndex !== -1) {
             // Update the values in duplicateData
- 
             (updatedDuplicateData[duplicateIndex] as any)[labelName][0] = value;
             (updatedDuplicateData[duplicateIndex] as any)[labelName][1] = date;
             updatedDuplicateData[duplicateIndex].date = VisitDate;
             updatedDuplicateData[duplicateIndex].source_protocol = source;
             updatedDuplicateData[duplicateIndex].comment = comment;
           }
-        
-
-        } else {
-          const newRow: SubjReferredData = {
-            ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
-            date: VisitDate,
-            mmse: labelName === 'mmse' ? value : "",
-            moca: labelName === 'moca' ? value : "",
-            drs: labelName === 'drs' ? value : "",
-            cdr: labelName === 'cdr' ? value : "",
-            immed_1: labelName === 'immed_1' ? value : "",
-            delay_1: labelName === 'delay_1' ? value : "",
-            immed_2: labelName === 'immed_2' ? value : "",
-            delay_2: labelName === 'delay_2' ? value : "",
-            subjective_complaint: labelName === 'subjective_complaint' ? value : "",
-            clinical_impression: labelName === 'clinical_impression' ? value : "",
-            adrc_diagnosis: labelName === 'adrc_diagnosis' ? value : "",
-            source_protocol: source,
-            comment: comment,
-          };
 
 
-          const newDuplicateRow: DuplicateDataItem = {
-            ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
-            date: VisitDate,
-            mmse: labelName === 'mmse' ? [value || 0, value ? date : ""] : [0, ""],
-            moca: labelName === 'moca' ? [value || 0, value ? date : ""] : [0, ""],
-            drs: labelName === 'drs' ? [value || 0, value ? date : ""] : [0, ""],
-            cdr: labelName === 'cdr' ? [value || 0, value ? date : ""] : [0, ""],
-            immed_1: labelName === 'immed_1' ? [value || 0, value ? date : ""] : [0, ""],
-            delay_1: labelName === 'delay_1' ? [value || 0, value ? date : ""] : [0, ""],
-            immed_2: labelName === 'immed_2' ? [value || 0, value ? date : ""] : [0, ""],
-            delay_2: labelName === 'delay_2' ? [value || 0, value ? date : ""] : [0, ""],
-            subjective_complaint: labelName === 'subjective_complaint' ? [value || "", ""] : ["", ""],
-            clinical_impression: labelName === 'clinical_impression' ? [value || "", ""] : ["", ""],
-            adrc_diagnosis: "",
-            source_protocol: source,
-            comment: comment,
-          };
-          updatedDuplicateData.push(newDuplicateRow);
-          setDuplicateData(updatedDuplicateData); // Update duplicateData state
+        }else{
+
+        const newRow: SubjReferredData = {
+          ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
+          date: VisitDate,
+          mmse: labelName === 'mmse' ? value : "",
+          moca: labelName === 'moca' ? value : "",
+          drs: labelName === 'drs' ? value : "",
+          cdr: labelName === 'cdr' ? value : "",
+          immed_1: labelName === 'immed_1' ? value : "",
+          delay_1: labelName === 'delay_1' ? value : "",
+          immed_2: labelName === 'immed_2' ? value : "",
+          delay_2: labelName === 'delay_2' ? value : "",
+          subjective_complaint: labelName === 'subjective_complaint' ? value : "",
+          clinical_impression: labelName === 'clinical_impression' ? value : "",
+          adrc_diagnosis: labelName === 'adrc_diagnosis' ? value : "",
+          source_protocol: source,
+          comment: comment,
+        };
 
 
-          setMaxArdcVisitNumber((prev) => prev + 1);
-          updatedData.push(newRow);
-        }
-      });   
-      return updatedData;
+        const newDuplicateRow: DuplicateDataItem = {
+          ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
+          date: VisitDate,
+          mmse: labelName === 'mmse' ? [value || "", value ? date : ""] : ["", ""],
+          moca: labelName === 'moca' ? [value || "", value ? date : ""] : ["", ""],
+          drs: labelName === 'drs' ? [value || "", value ? date : ""] : ["", ""],
+          cdr: labelName === 'cdr' ? [value || "", value ? date : ""] : ["", ""],
+          immed_1: labelName === 'immed_1' ? [value || "", value ? date : ""] : ["", ""],
+          delay_1: labelName === 'delay_1' ? [value || "", value ? date : ""] : ["", ""],
+          immed_2: labelName === 'immed_2' ? [value || "", value ? date : ""] : ["", ""],
+          delay_2: labelName === 'delay_2' ? [value || "", value ? date : ""] : ["", ""],
+          subjective_complaint: labelName === 'subjective_complaint' ? [value || "", ""] : ["", ""],
+          clinical_impression: labelName === 'clinical_impression' ? [value || "", ""] : ["", ""],
+          adrc_diagnosis: "",
+          source_protocol: source,
+          comment: comment,
+        };
+      
+        updatedDuplicateData.push(newDuplicateRow);
+        setDuplicateData(updatedDuplicateData); // Update duplicateData state
+
+
+        setMaxArdcVisitNumber((prev) => prev + 1);
+        updatedData.push(newRow);
+      }
+      }
     });
-  };
 
+    setArraySize(updatedData.length);
+    return updatedData;
+  });
+  };
 
   const handleClick = (index: number) => {
     togglePopup_display();
@@ -216,8 +238,8 @@ export function Cognitive() {
             Push to hide non-ADRC
           </button>
           <AddRowButton onClick={togglePopup} />
-          {showPopup && <PopupWindow togglePopup={togglePopup} updateData={updateData} />}
-          {showPopup_display && <Popup  rowData={duplicateData[PopupIndex]} togglePopup_display={togglePopup_display} />}
+          {showPopup && <PopupWindow togglePopup={togglePopup} updateData={updateData} Array_size={arraySize+1}/>}
+          {showPopup_display && <Popup  rowData={duplicateData[PopupIndex]} togglePopup_display={togglePopup_display} updateData={updateData} PopupIndex={PopupIndex}/>}
         </div>
       </div>
     </div>

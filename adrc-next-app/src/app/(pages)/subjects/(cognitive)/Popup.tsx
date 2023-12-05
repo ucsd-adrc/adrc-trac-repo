@@ -1,6 +1,6 @@
 // Popup.tsx
 
-import React from "react";
+import React, { useState, ChangeEvent } from "react";
 
 type DuplicateDataItem = {
   ardc_visit_number: string;
@@ -23,6 +23,13 @@ type DuplicateDataItem = {
 interface PopupProps {
   rowData: DuplicateDataItem;
   togglePopup_display: () => void;
+  updateData: (dataArray: { labelName: string; date: string; value: any }[],
+    dateArray: string,
+    source: string,
+    edit: boolean,
+    sizeArray: number,
+    comment: string) => void;
+  PopupIndex: number;
 }
 
 interface FormField {
@@ -30,7 +37,29 @@ interface FormField {
   thirdfield?: boolean;
 }
 
-export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) => {
+const convertRowDataToDataArray = (rowData: DuplicateDataItem): { labelName: string; date: string; value: any }[] => {
+  const dataArray: { labelName: string; date: string; value: any }[] = [];
+
+  Object.keys(rowData).forEach((key) => {
+    const valueAndDate: [number, string] | [string, string] | undefined = (rowData as any)[key];
+    
+    if (valueAndDate) {
+      const [value, date] = valueAndDate;
+
+      if (key === "adrc_visit_number" || key === "date" || key === "adrc_diagnosis" || key === "source_protocol" || key === "comment" ) {
+        return;
+      }
+
+      dataArray.push({ labelName: key, date, value });
+    }
+  });
+
+  const filteredArray = dataArray.filter((entry) => entry.labelName !== "ardc_visit_number");
+  return filteredArray;
+};
+
+
+export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, updateData, PopupIndex }) => {
   const formFields: FormField[] = [
     { labelName: "subjective_complaint", thirdfield: false },
     { labelName: "clinical_impression", thirdfield: false },
@@ -44,7 +73,38 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) =>
     { labelName: "delay_2", thirdfield: true },
     // Add more dropdown fields here
   ];
+  const [editedRowData, setEditedRowData] = useState<DuplicateDataItem>({ ...rowData });
+  const handleInputChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    labelName: string,
+    valueType: "value" | "date"
+  ) => {
+    const newValue = e.target.value;
+  
+    setEditedRowData((prevData) => {
+      const updatedValue =
+        valueType === "value" ? (newValue as string) : (prevData[labelName as keyof DuplicateDataItem][0] as string);
+      const updatedDate =
+        valueType === "date" ? (newValue as string) : (prevData[labelName as keyof DuplicateDataItem][1] as string);
 
+      return {
+        ...prevData,
+        [labelName]: [updatedValue, updatedDate],
+      };
+    });
+  };
+
+  const handleSave = () => {
+    // Call the updateData function passed down from the parent component
+    updateData(convertRowDataToDataArray(editedRowData) ,visitDate,source,true,PopupIndex,comment );
+
+    
+    // Close the popup 
+    togglePopup_display();
+  };
+  const [visitDate, setVisitDate] = useState<string>(rowData.date);
+  const [source, setSource] = useState<string>(rowData.source_protocol);
+  const [comment, setComment] = useState<string>(rowData.comment);
   return (
     <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
@@ -52,13 +112,28 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) =>
 
         <div className="flex flex-row space-x-1 w-full">
           <div className="flex-grow-3 space-y-1">
-            <p>Date: {rowData.date}</p>
+            <p>Visit Date:</p>
+            <input
+              type="date"
+              value={visitDate}
+              onChange={(e) => setVisitDate(e.target.value)}
+            />
           </div>
           <div className="flex-grow-2 space-y-1">
-            <p>Source: {rowData.source_protocol}</p>
+            <p>Source:</p>
+            <input
+              type="text"
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+            />
           </div>
           <div className="flex-grow-3 space-y-1">
-            <p>Comment: {rowData.comment}</p>
+            <p>Comment:</p>
+            <input
+              type="text"
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+            />
           </div>
         </div>
 
@@ -74,14 +149,14 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) =>
               <p className="w-40 md:w-48 lg:w-56">{field.labelName}</p>
               <input
                 type="text"
-                value={rowData[field.labelName as keyof DuplicateDataItem]?.[0]}
-                readOnly
+                value={editedRowData[field.labelName as keyof DuplicateDataItem]?.[0]}
+                onChange={(e) => handleInputChange(e, field.labelName, "value")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />
               <input
-                type="text"
-                value={rowData[field.labelName as keyof DuplicateDataItem]?.[1]}
-                readOnly
+                type="date"
+                value={editedRowData[field.labelName as keyof DuplicateDataItem]?.[1]}
+                onChange={(e) => handleInputChange(e, field.labelName, "date")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />
             </div>
@@ -90,9 +165,9 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display }) =>
 
         <button
           className="bg-black text-white rounded-full px-4 py-2 mt-4"
-          onClick={togglePopup_display}
+          onClick={handleSave}
         >
-          CLOSE
+          Update
         </button>
       </div>
     </div>

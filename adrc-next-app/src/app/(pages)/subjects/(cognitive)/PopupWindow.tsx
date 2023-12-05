@@ -19,13 +19,17 @@ type SubjReferredData = {
     comment: string;
   };
 
-export function PopupWindow({ togglePopup, changeHandler, updateData }: { 
+export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size }: { 
     togglePopup: () => void , 
     changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
     updateData: (dataArray: { labelName: string; date: string; value: any }[],
       dateArray: string,
       source: string,
+      edit: boolean,
+      sizeArray: number,
       comment: string) => void;
+
+    Array_size: number  
     }) {
 
 
@@ -51,7 +55,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
             // If the labelName doesn't exist, add a new entry
             //setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
             const newValue = field?.thirdfield ? { value, date } : value;
-          setFormData((prevFormData) => [...prevFormData, { labelName, date, value: newValue }]);
+            setFormData((prevFormData) => [...prevFormData, { labelName, date, value: newValue }]);
           }
         };
 
@@ -63,10 +67,10 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
       let updatedDates = { ...prevDates };
       if (labelName === "Logical Memory") {
         updatedDates.immed_1 = String;
-        updatedDates.delay_1 = String; // Assuming both "immed_1" and "delay_1" should have the same date
+        updatedDates.delay_1 = String; 
       } else if (labelName === "Craft Story") {
         updatedDates.immed_2 = String;
-        updatedDates.delay_2 = String; // Assuming both "immed_2" and "delay_2" should have the same date
+        updatedDates.delay_2 = String; 
       } else {
         updatedDates[labelName] = String;
       }
@@ -75,15 +79,14 @@ export function PopupWindow({ togglePopup, changeHandler, updateData }: {
   };
 
   const getDateForLabel = (labelName: string): string  => {
-    console.log(labelName);
     return dates[labelName];
   };
 
         const handleSave = () => {
           // Call the updateData function passed down from the parent component
-          updateData(formData ,visitDate,source,comment  );
+          updateData(formData ,visitDate, source, false, Array_size ,comment  );
       
-          // Close the popup or perform other actions
+          // Close the popup 
           togglePopup();
         };
         
