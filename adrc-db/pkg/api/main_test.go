@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"bytes"
+	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -201,4 +202,64 @@ func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *t
 	req.Header.Set("content-type", "application/json")
 
 	return req
+}
+func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, t *testing.T) {
+	if !reflect.DeepEqual(res.Header, jsonHeader) {
+		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
+	}
+
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("expected no errors while reading response body, got: %v", err)
+	}
+
+	var got struct {
+		Data []T
+	}
+
+	if parseErr := json.Unmarshal(data, &got); parseErr != nil {
+		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
+	}
+	if validErr := testMgr.v.Struct(got); validErr != nil {
+		t.Errorf("expected no errors while validating response body, got: %v", validErr)
+	}
+
+	// Below will be the same as db_test package's ValidateQueryResponse
+	gotValues := reflect.ValueOf(got)
+
+	// use a map to track the payload fields that got validated
+	validatedFields := make(map[string]bool)
+	for fieldName := range payloadMap {
+		validatedFields[fieldName] = false
+	}
+
+	gotTypes := gotValues.Type()
+	for i := 0; i < gotValues.NumField(); i++ {
+		field := gotTypes.Field(i)
+		fieldName := field.Tag.Get("json")
+		if fieldName == "" {
+			continue // skip if no json tag
+		}
+
+		expectedValue, ok := payloadMap[fieldName]
+		if !ok {
+			continue // skip if not included in payload
+		}
+
+		gotValue := gotValues.Field(i).Interface()
+		if !reflect.DeepEqual(gotValue, expectedValue) {
+			t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
+		}
+
+		// update map to indiate that the field got validated
+		validatedFields[fieldName] = true
+	}
+
+	// verify entire payload was validated
+	for fieldName, wasValidated := range validatedFields {
+		if !wasValidated {
+			t.Errorf("missing expected field: %s", fieldName)
+		}
+	}
 }

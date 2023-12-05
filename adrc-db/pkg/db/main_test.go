@@ -55,7 +55,7 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 		return
 	}
 
-	// use a map to track expected fields that got processed
+	// use a map to track expected fields that got validated
 	processedFields := make(map[string]bool)
 	for fieldName := range exp {
 		processedFields[fieldName] = false
@@ -71,7 +71,7 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 
 		expectedValue, ok := exp[fieldName]
 		if !ok {
-			continue // skip if no expected value for this json tag
+			continue // skip if not included in expected map
 		}
 
 		gotValue := gotValues.Field(i).Interface()
@@ -79,7 +79,7 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 			t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
 		}
 
-		// update parsed map to indicate that the field got processed
+		// update map to indiate that the field got validated
 		processedFields[fieldName] = true
 	}
 
