@@ -10,14 +10,14 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL, SubjectData } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
-import { SubjectData, getFullName, getInitials } from "./page";
+import { getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
