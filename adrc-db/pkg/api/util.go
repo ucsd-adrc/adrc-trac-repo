@@ -109,6 +109,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectClient := db.NewSubjectClient(msClient)
 	subjectHandler := NewSubjectHandler(subjectClient, validate)
 
+	recruitmentInfoClient := db.NewRecruitmentInfoClient(msClient)
+	recruitmentInfoHandler := NewRecruitmentInfoHandler(recruitmentInfoClient, validate)
+
 	medrecordClient := db.NewMedRecordClient(msClient)
 	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
@@ -149,6 +152,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/", subjectHandler.DeleteAllSubjects)
 
 		r.Delete("/{id}", subjectHandler.DeleteSubject)
+	})
+
+	// Route for endpoint: /subject_recruitment_info
+	r.Route(RecruitmentInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{id}", recruitmentInfoHandler.GetRecruitmentInfo)
+
+		r.Post("/", recruitmentInfoHandler.PostRecruitmentInfo)
+
+		r.Patch("/{id}", recruitmentInfoHandler.PatchRecruitmentInfo)
 	})
 
 	// Route for endpoint: /med_record
