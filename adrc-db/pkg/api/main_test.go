@@ -203,6 +203,24 @@ func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *t
 
 	return req
 }
+
+func GenerateRequest(endpoint string, method string, payloadMap map[string]interface{}, params map[string]string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(payloadMap)
+	if err != nil {
+		t.Fatalf("GeneratePatchRequestV2: issue encountered while generating payload: %s", err)
+	}
+
+	ctx := chi.NewRouteContext()
+	for k, v := range params {
+		ctx.URLParams.Add(k, v)
+	}
+
+	req := httptest.NewRequest(method, endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
+}
+
 func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, t *testing.T) {
 	if !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
@@ -214,52 +232,56 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 		t.Errorf("expected no errors while reading response body, got: %v", err)
 	}
 
-	var got struct {
+	var gotData struct {
 		Data []T
 	}
 
-	if parseErr := json.Unmarshal(data, &got); parseErr != nil {
+	if parseErr := json.Unmarshal(data, &gotData); parseErr != nil {
 		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
 	}
-	if validErr := testMgr.v.Struct(got); validErr != nil {
+	if validErr := testMgr.v.Struct(gotData); validErr != nil {
 		t.Errorf("expected no errors while validating response body, got: %v", validErr)
 	}
 
-	// Below will be the same as db_test package's ValidateQueryResponse
-	gotValues := reflect.ValueOf(got)
+	// Basically db_test package's ValidateQueryResponse for each entry received
+	for _, got := range gotData.Data {
+		gotValues := reflect.ValueOf(got)
 
-	// use a map to track the payload fields that got validated
-	validatedFields := make(map[string]bool)
-	for fieldName := range payloadMap {
-		validatedFields[fieldName] = false
-	}
-
-	gotTypes := gotValues.Type()
-	for i := 0; i < gotValues.NumField(); i++ {
-		field := gotTypes.Field(i)
-		fieldName := field.Tag.Get("json")
-		if fieldName == "" {
-			continue // skip if no json tag
+		// use a map to track the payload fields that got validated
+		validatedFields := make(map[string]bool)
+		for fieldName := range payloadMap {
+			validatedFields[fieldName] = false
 		}
 
-		expectedValue, ok := payloadMap[fieldName]
-		if !ok {
-			continue // skip if not included in payload
+		gotTypes := gotValues.Type()
+		for i := 0; i < gotValues.NumField(); i++ {
+			field := gotTypes.Field(i)
+			fieldName := field.Tag.Get("json")
+			if fieldName == "" {
+				continue // skip if no json tag
+			}
+
+			expectedValue, ok := payloadMap[fieldName]
+			if !ok {
+				continue // skip if not included in payload
+			}
+
+			gotValue := gotValues.Field(i).Interface()
+			if !reflect.DeepEqual(gotValue, expectedValue) {
+				t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
+			}
+
+			// update map to indiate that the field got validated
+			validatedFields[fieldName] = true
 		}
 
-		gotValue := gotValues.Field(i).Interface()
-		if !reflect.DeepEqual(gotValue, expectedValue) {
-			t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
-		}
-
-		// update map to indiate that the field got validated
-		validatedFields[fieldName] = true
-	}
-
-	// verify entire payload was validated
-	for fieldName, wasValidated := range validatedFields {
-		if !wasValidated {
-			t.Errorf("missing expected field: %s", fieldName)
+		// verify entire payload was validated
+		for fieldName, wasValidated := range validatedFields {
+			if !wasValidated {
+				t.Errorf("missing expected field: %s", fieldName)
+			}
 		}
 	}
 }
+
+var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
