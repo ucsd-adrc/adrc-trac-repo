@@ -92,6 +92,29 @@ values  (1, 'Active'),
         (3, 'Pending');
 
 
+--auto-generated definition
+create table adrc.combo_tbl_protocol 
+(
+    id   serial  
+        constraint combo_tbl_protocol_pk
+            primary key,
+
+    enum varchar(255)
+        constraint combo_protocol_status_enum  
+            unique
+);
+
+
+alter table adrc.combo_tbl_protocol 
+    owner to "adrc-admin";
+
+insert into adrc.combo_tbl_protocol (id, enum)
+values  (0, 'protocol_title'),
+        (1, 'protocol_rec_id'),
+        (2, 'protocol_abbreviation');
+
+
+
 -- auto-generated definition
 create table adrc.combo_referral_src
 (
@@ -143,6 +166,24 @@ values  (1, 'Accepted'),
         (9, 'Scheduled'),
         (10, 'ScreenFail'),
         (7, 'Unknown');
+
+
+create table adrc.combo_subject_referred_status
+(
+    id   serial
+        constraint combo_subject_referred_status_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_subject_referred_status_enum
+            unique
+);
+
+alter table adrc.combo_subject_referred_status
+    owner to "adrc-admin";
+
+insert into adrc.combo_subject_referred_status (id, enum)
+values  (0, 'subject_referred_status_rec_id'),
+        (1, 'subject_referred_status');
 
 
 create table adrc.combo_scanner_type
