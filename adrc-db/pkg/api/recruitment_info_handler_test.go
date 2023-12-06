@@ -39,7 +39,7 @@ func TestRecruitmentInfoHandler_GetRecruitmentInfo(t *testing.T) {
 		{
 			name: "OK_1",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/recruitment/1", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_recruitment/1", nil), map[string]string{
 				"subject_id": "1",
 			}),
 			expectedBody:   generateExpectedRecruitmentInfoBody(client, 1, t),
@@ -48,7 +48,7 @@ func TestRecruitmentInfoHandler_GetRecruitmentInfo(t *testing.T) {
 		{
 			name: "OK_EMPTY_2",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/recruitment/2", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_recruitment/2", nil), map[string]string{
 				"subject_id": "2",
 			}),
 			expectedBody:   generateExpectedRecruitmentInfoBody(client, 2, t),
@@ -57,7 +57,7 @@ func TestRecruitmentInfoHandler_GetRecruitmentInfo(t *testing.T) {
 		{
 			name: "OK_EMPTY_0",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/recruitment/0", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject_recruitment/0", nil), map[string]string{
 				"subject_id": "0",
 			}),
 			expectedBody:   generateExpectedRecruitmentInfoBody(client, 0, t),

@@ -12,7 +12,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const RecruitmentInfoRoute = "/recruitment"
+const RecruitmentInfoRoute = "/subject_recruitment"
 const recruitmentInfoIdUrlParam = "subject_id"
 
 type RecruitmentInfoHandler struct {

@@ -158,7 +158,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(RecruitmentInfoRoute, func(r chi.Router) {
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/{id}", recruitmentInfoHandler.GetRecruitmentInfo)
+		r.Get("/{subject_id}", recruitmentInfoHandler.GetRecruitmentInfo)
 
 		r.Post("/", recruitmentInfoHandler.PostRecruitmentInfo)
 
