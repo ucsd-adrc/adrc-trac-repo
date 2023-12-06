@@ -78,15 +78,6 @@ type StaffJsonResponse = {
   data: StaffData[]
 }
 
-export function getProtocolName(data: { id: number, title: string }) {
-  return ([
-    data.id,
-    data.title
-  ] as string[])
-    .filter(a => a)
-    .join(') ')
-}
-
 async function getProtocolData() {
   // async fetch on protocols endpoint
   const res = await fetch(`${ENDPOINTS.protocols}`).catch(err => console.log(err))
