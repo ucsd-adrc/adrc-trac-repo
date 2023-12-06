@@ -43,7 +43,7 @@ type StaffJsonResponse = {
     data: StaffData[]
 }
   
-async function getData(): Promise<ProfessionalContactData[]> {
+async function getData(): Promise<StaffData[]> {
     // async fetch on protocols endpoint
     const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
   
@@ -54,34 +54,44 @@ async function getData(): Promise<ProfessionalContactData[]> {
   
     // retrieve entire JSON resonse
     const resp: Promise<StaffJsonResponse> = await res?.json()
+    console.log(resp)
   
     // retrieve data from response
     const staffList = (await resp)?.data
   
-    // maps staff list to professional contact data
-    const professionalContactData = staffList.map((staffData) => {
-      const fullName = getFullName(staffData)
-      const email = staffData.email_alternate;
-      const phone = staffData.tel_primary
-      const organization = staffData.organization
-  
-      const professionalContact: ProfessionalContactData = {
-        name: fullName,
-        org: organization,
-        phone: phone,
-        email: email,
-      };
-  
-      return professionalContact
-    })
-  
-    // return serversideprop (data)
-    return professionalContactData
+    return staffList
+}
+
+async function staffToProfessionalContactColumn(staffListObj: {
+  staffList: StaffData[]
+}): Promise<ProfessionalContactData[]>{
+  const { staffList } = staffListObj
+  const professionalContactData = staffList.map((staffData) => {
+    const fullName = getFullName(staffData)
+    const email = staffData.email_alternate;
+    const phone = staffData.tel_primary
+    const organization = staffData.organization
+
+    const professionalContact: ProfessionalContactData = {
+      name: fullName,
+      org: organization,
+      phone: phone,
+      email: email,
+    };
+
+    return professionalContact
+  })
+
+  // return serversideprop (data)
+  return professionalContactData
 }
 
 export default async function Wrapper() {
-    const professionalContactList = await getData()
+    const staffList = await getData()
+    const professionalContactList = await staffToProfessionalContactColumn({staffList})
+    console.log(professionalContactList)
     return <Staff
       professionalContactList={professionalContactList}
+      staffData={staffList}
     />
   }

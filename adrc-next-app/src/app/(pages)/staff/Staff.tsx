@@ -9,6 +9,7 @@ import { ProfessionalContactData, columns } from "./columns";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { getFullName } from "../subjects/page";
+import { StaffData } from "./page";
 
 function SearchBar() {
   return (
@@ -56,13 +57,27 @@ const ADRCPhoneListButton = forwardRef<
 ADRCPhoneListButton.displayName = "Button"
 
 const StaffInfo = ({ className, ...props }: {
-  className?: HTMLProps<HTMLElement>["className"],
+  className?: HTMLProps<HTMLElement>["className"],  
+  props?: StaffData
 } | & ComponentProps<'section'>) => {
 
   const sectionStyles = "border border-blue-700 p-5"
   const staffAffilStyles = "w-28"
   const contactInfoStyles = "w-36"
   const primInfoStyles = "w-16 whitespace-nowrap"
+
+  const prop = props && 'props' in props && props.props ? props.props: {}
+  const id = 'id' in prop && typeof(prop.id) === 'number'  ? prop.id: 0
+  const firstName = 'first_name' in prop && typeof(prop.first_name) === 'string' ? prop.first_name: ""
+  const middleName = 'middle_name' in prop && typeof(prop.middle_name) === 'string' ? prop.middle_name: ""
+  const lastName = 'last_name' in prop && typeof(prop.last_name) === 'string' ? prop.last_name: ""
+  const cred = 'cred' in prop && typeof(prop.cred) === 'string' ? prop.cred: ""
+  const org = 'org' in prop && typeof(prop.org)  === 'string' ? prop.org: ""
+  const dept = 'department' in prop && typeof(prop.department) === 'string' ? prop.department: ""
+  const tel = 'tel_primary' in prop && typeof(prop.tel_primary) === 'string' ? prop.tel_primary: ""
+  const email = 'email' in prop && typeof(prop.email) === 'string' ? prop.email: ""
+  const fax = 'fax_primary' in prop && typeof(prop.fax_primary) === 'string' ? prop.fax_primary: ""
+  const createDate = 'create_date' in prop && typeof(prop.create_date) === 'string' ? prop.create_date.split("-"): undefined
 
   return (
     <div className="space-y-5">
@@ -74,24 +89,28 @@ const StaffInfo = ({ className, ...props }: {
             labelName="fName"
             labelPrompt="First"
             className="grid flex-1"
+            defaultValue={firstName}
           />
           <FormField
             inputType="text"
             labelName="mName"
             labelPrompt="Middle"
             className="grid flex-1"
+            defaultValue={middleName || ''}
           />
           <FormField
             inputType="text"
             labelName="lName"
             labelPrompt="Last"
             className="grid flex-1"
+            defaultValue={lastName}
           />
           <FormField
             inputType="text"
             labelName="cred"
             labelPrompt="Credential"
             className="grid"
+            defaultValue={cred}
           />
         </div>
         <div className="flex gap-3 flex-1 justify-end">
@@ -101,6 +120,8 @@ const StaffInfo = ({ className, ...props }: {
             labelPrompt="Staff Rec ID"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
+            defaultValue={id}
+            // onChange={changeHandler}
           />
           <FormField
             inputType="date"
@@ -126,12 +147,14 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="org"
                 labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
+                defaultValue={org}
               />
               <FormField
                 inputType="text"
                 labelName="dept"
                 labelPrompt="Department"
                 labelStyles={staffAffilStyles}
+                defaultValue={dept}
               />
               <FormField
                 inputType="text"
@@ -194,6 +217,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Tel"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between self-end"
+                defaultValue={tel}
               />
               <FormField
                 inputType="number"
@@ -213,6 +237,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Fax"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
+                defaultValue={fax}
               />
               <br />
               <FormField
@@ -241,6 +266,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
+                defaultValue={email}
               />
               <FormField
                 inputType="email"
@@ -325,12 +351,46 @@ const StaffInfo = ({ className, ...props }: {
 }
 
 export default function Staff({
-  professionalContactList
+  professionalContactList,
+  staffData
 } :
 {
   professionalContactList: ProfessionalContactData[]
+  staffData: StaffData[]
 }) {
   const [data, setData] = useState<ProfessionalContactData[]>(professionalContactList);
+  const [staffList, setStaffData] = useState<StaffData[]>(staffData);
+  const [currIndex, setIndex] = useState(0)
+
+  const handleIdChange = (newValue: string) => {
+    const parsedValue = parseInt(newValue, 10);
+    
+    if (!isNaN(parsedValue)) {
+      setIndex(parsedValue);
+    } else {
+      // Handle the case where the input is not a valid number
+    }
+  };
+
+  const goToFirst = () => {
+    setIndex(0);
+  };
+
+  const goToPrev = () => {
+    if (currIndex > 0) {
+      setIndex(currIndex - 1);
+    }
+  };
+
+  const goToNext = () => {
+    if (currIndex < data.length - 1) {
+      setIndex(currIndex + 1);
+    }
+  };
+
+  const goToLast = () => {
+    setIndex(data.length - 1);
+  };
 
   return (
     <main>
@@ -343,19 +403,19 @@ export default function Staff({
           <DataTable columns={columns} data={data} setData={setData} />
         </section>
         <section id="staffInfo">
-          <StaffInfo />
+          <StaffInfo props={staffList[currIndex]}/>
         </section>
         <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
-          <button title="first" type="button" className="col btn btn-gray">
+          <button title="first" type="button" className="col btn btn-gray" onClick={goToFirst}>
             <ChevronDoubleLeftIcon className="h-6 w-6" />
           </button>
-          <button title="prev" type="button" className="col btn btn-gray">
+          <button title="prev" type="button" className="col btn btn-gray" onClick={goToPrev}>
             <ChevronLeftIcon className="h-6 w-6" />
           </button>
-          <button title="next" type="button" className="col btn btn-gray">
+          <button title="next" type="button" className="col btn btn-gray" onClick={goToNext}>
             <ChevronRightIcon className="h-6 w-6" />
           </button>
-          <button title="last" type="button" className="col btn btn-gray">
+          <button title="last" type="button" className="col btn btn-gray" onClick={goToLast}>
             <ChevronDoubleRightIcon className="h-6 w-6" />
           </button>
           <button title="Add New" type="button" className="col btn btn-gray">
