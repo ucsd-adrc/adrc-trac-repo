@@ -49,7 +49,7 @@ export default function Navigator<ALLOWED_TABS extends string, T>({
 
   useEffect(() => {
     setCurrTab(getQueriedTab(searchParams))
-  }, [searchParams])
+  }, [searchParams, getQueriedTab])
 
   return (
     <section>

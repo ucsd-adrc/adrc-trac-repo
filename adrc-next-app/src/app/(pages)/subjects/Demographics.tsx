@@ -1,5 +1,4 @@
 import React from 'react';
-import ReactTooltip from 'react-tooltip';
 
 function GeneralDemographics() {
   return (
@@ -29,7 +28,7 @@ function GeneralDemographics() {
           <option value="non_binary_genderqueer">Non-binary/genderqueer</option>
           <option value="two_spirit">Two-Spirit (If you are AIAN)</option>
           <option value="other">I use a different term</option>
-          <option value="dont_know">Don't Know</option>
+          <option value="dont_know">Don&apos;t Know</option>
           <option value="prefer_not_to_answer">Prefer not to answer</option>
         </select>
       </div>
@@ -104,7 +103,7 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
         To Note For Education Level:<br />
-        0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
+        0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor&apos;s degree, 18 Master&apos;s degree, 20 Doctorate
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">

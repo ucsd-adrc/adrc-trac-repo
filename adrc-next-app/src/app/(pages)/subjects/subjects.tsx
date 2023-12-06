@@ -17,11 +17,11 @@ import { ContactsButton, Recruitments } from "./(cognitive)/(recruitments)/recru
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Cognitive } from "./(cognitive)/cognitive";
-import { SubjectData, getFullName, getInitials } from "./page";
+import { getFullName, getInitials } from "./functions";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-
+import { SubjectData } from "./types";
 function Header({
   currIndex,
   currSubject,
