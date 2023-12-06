@@ -111,7 +111,7 @@ var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", su
 var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, orderClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
-SELECT count(ID) 
+SELECT COUNT(ID)
 	FROM %s
 `, subjectCogTableName)
 
@@ -125,7 +125,7 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectCognitive)
 	if err != nil {
-		return -1, fmt.Errorf("subjectClient.Create GenerateInsertStatements error: %s", err)
+		return -1, fmt.Errorf("subjectCognitiveClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
