@@ -1,5 +1,5 @@
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
-import { Subjects } from "./subjects";
+import { Subjects } from "../subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
 
@@ -86,11 +86,11 @@ export async function getSubjectData() {
 
 export async function getSubjectDemographicData() {
   // async fetch on subjects endpoint
-  const res = await fetch(`${ENDPOINTS.subject_demographic}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
+  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.subject_demographic}: ${res?.status}`) // TODO: change endpoints request
+    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`) // TODO: change endpoints request
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)

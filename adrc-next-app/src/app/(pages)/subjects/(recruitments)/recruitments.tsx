@@ -4,7 +4,7 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { SubjectData } from "../page";
+import { SubjectData } from "../[id]/page";
 import { ENUM_FACILITATING_PROGRAM, ENUM_REFERRAL_SRC, ENUM_YES_NO, ENDPOINTS } from "@/app/constants";
 
 export function ContactsButton() {
