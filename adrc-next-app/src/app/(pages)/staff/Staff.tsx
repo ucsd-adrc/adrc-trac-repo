@@ -121,7 +121,7 @@ const StaffInfo = ({ className, ...props }: {
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
             defaultValue={id}
-            // onChange={changeHandler}
+            disabled={true}
           />
           <FormField
             inputType="date"
@@ -361,16 +361,6 @@ export default function Staff({
   const [data, setData] = useState<ProfessionalContactData[]>(professionalContactList);
   const [staffList, setStaffData] = useState<StaffData[]>(staffData);
   const [currIndex, setIndex] = useState(0)
-
-  const handleIdChange = (newValue: string) => {
-    const parsedValue = parseInt(newValue, 10);
-    
-    if (!isNaN(parsedValue)) {
-      setIndex(parsedValue);
-    } else {
-      // Handle the case where the input is not a valid number
-    }
-  };
 
   const goToFirst = () => {
     setIndex(0);

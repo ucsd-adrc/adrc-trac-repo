@@ -54,7 +54,6 @@ async function getData(): Promise<StaffData[]> {
   
     // retrieve entire JSON resonse
     const resp: Promise<StaffJsonResponse> = await res?.json()
-    console.log(resp)
   
     // retrieve data from response
     const staffList = (await resp)?.data
@@ -89,7 +88,6 @@ async function staffToProfessionalContactColumn(staffListObj: {
 export default async function Wrapper() {
     const staffList = await getData()
     const professionalContactList = await staffToProfessionalContactColumn({staffList})
-    console.log(professionalContactList)
     return <Staff
       professionalContactList={professionalContactList}
       staffData={staffList}
