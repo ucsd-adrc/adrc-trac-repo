@@ -17,11 +17,12 @@ import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
-import { getFullName, getInitials } from "./functions";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { SubjectData } from "./types";
+import { getInitials } from "@/lib/functions";
+import { SubjectData, getFullName } from "@/lib/types";
+
 function Header({
   currIndex,
   currSubject,
@@ -334,7 +335,7 @@ export function Subjects({
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} changeHandler={handleChange} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 

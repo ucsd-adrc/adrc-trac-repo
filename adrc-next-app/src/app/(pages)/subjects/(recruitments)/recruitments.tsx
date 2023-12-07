@@ -4,75 +4,34 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { SubjectData } from "../types";
+import { getDataByID } from "@/lib/functions"
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
   ENUM_YES_NO,
   ENDPOINTS,
 } from "@/app/constants";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, DefaultSubject, RecruitmentInfoData } from "@/lib/types";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
-type MedRecordData = {
-  request_sent: boolean;
-  request_date: string | null;
-  response_date: string | null;
-  request_note: string;
-  first_name: string;
-  middle_name: string;
-  last_name: string;
-  organization: string;
-  department: string;
-  tel_primary: string;
-  fax_primary: string;
-};
-
-type JsonResponse = {
-  data: MedRecordData[];
-};
-
-async function getMedRecordData(subjId: number) {
-  // Set the URL based off subjId
-  const url = `${ENDPOINTS.med_records}/${subjId}`;
-
-  // async fetch on med_records endpoint
-  const res = await fetch(url).catch((err) => console.log(err));
-
-  // log unsuccessful requests
-  if (!res?.ok) {
-    console.log(`Failed to fetch ${url}: ${res?.status}`);
-    return [];
-  }
-
-  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res?.json();
-
-  // retrieve data from response
-  const medRecords = (await resp)?.data;
-
-  // return serversideprop (data)
-  return medRecords;
-}
-
 export function Recruitments({
-  subjectData,
+  subjectID,
   changeHandler,
 }: {
-  subjectData?: SubjectData;
+  subjectID: number;
   changeHandler: (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
   ) => void;
 }) {
-  subjectData = subjectData!;
-  const [data, setData] = useState<PhysicianData[]>([]);
+  const [tableData, setTableData] = useState<PhysicianData[]>([]);
+  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(DefaultRecruitmentInfoData)
   useEffect(() => {
     (async () => {
-      const medRecords = subjectData?.id
-        ? await getMedRecordData(subjectData.id)
-        : [];
+      const medRecords = subjectID ? await getDataByID(subjectID, ENDPOINTS.med_records, DefaultMedRecordData) : [DefaultMedRecordData]
+      const recInfo = subjectID ? await getDataByID(subjectID, ENDPOINTS.subject_recruitment, DefaultRecruitmentInfoData) : [DefaultRecruitmentInfoData]
 
       // convert from JSON results --> table data
       const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
@@ -86,9 +45,9 @@ export function Recruitments({
         respDate: medrecord.response_date,
         note: medrecord.request_note,
       }));
-      setData(table_data);
+      setTableData(table_data);
     })();
-  }, [subjectData.id]);
+  }, [subjectID]);
 
   const contactsBtn = <ContactsButton />;
 
@@ -106,14 +65,14 @@ export function Recruitments({
 
   const physicianTable = (
     <DataTable<PhysicianData>
-      data={data}
+      data={tableData}
       columns={columns}
-      setData={setData} /*paginated={true}*/
+      setData={setTableData} /*paginated={true}*/
     />
   );
 
   return (
-    <div className="space-y-10 my-10" key={subjectData.id}>
+    <div className="space-y-10 my-10" key={recruitmentData.id}>
       <section
         id="recruitInfo"
         className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
@@ -131,25 +90,25 @@ export function Recruitments({
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
               defaultValue={
-                subjectData.recruitment_exclude_all_protocols ? 0 : 1
+                recruitmentData.exclude_all_protocols ? 0 : 1
               }
-              key={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
+              key={recruitmentData.exclude_all_protocols ? 0 : 1}
               onChange={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="recruitment_exclude_all_date"
+              labelName="exclude_all_date"
               labelPrompt="Date Excluded"
-              defaultValue={subjectData.recruitment_exclude_all_date}
+              defaultValue={recruitmentData.exclude_all_date}
               onChange={changeHandler}
             />
           </div>
           <FormField
             inputType="textarea"
-            labelName="recruitment_exclude_all_reason"
+            labelName="exclude_all_reason"
             labelPrompt="Comments regarding Exclusion from ALL Studies"
             className="flex-1 grid gap-1"
-            defaultValue={subjectData.recruitment_exclude_all_reason}
+            defaultValue={recruitmentData.exclude_all_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -158,40 +117,40 @@ export function Recruitments({
         <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
-              labelName="recruitment_referral_source_id"
+              labelName="referral_source_id"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
-              defaultValue={subjectData.recruitment_referral_source_id}
+              defaultValue={recruitmentData.referral_source_id}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="recruitment_referral_is_nonprof"
+              labelName="referral_is_nonprof"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={subjectData.recruitment_referral_is_nonprof ? 1 : 2}
+              defaultValue={recruitmentData.referral_is_nonprof ? 1 : 2}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="recruitment_facilitating_program_id"
+              labelName="facilitating_program_id"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
-              defaultValue={subjectData.recruitment_facilitating_program_id}
+              defaultValue={recruitmentData.facilitating_program_id}
               onChange={changeHandler}
             />
           </div>
           <div className="space-y-3 lg:w-1/3">
             <FormField
               inputType="date"
-              labelName="recruitment_initial_contact_date"
+              labelName="initial_contact_date"
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] lg:w-[8rem]"
-              defaultValue={subjectData.recruitment_initial_contact_date}
+              defaultValue={recruitmentData.initial_contact_date}
               onChange={changeHandler}
             />
             <Dropdown
@@ -206,19 +165,19 @@ export function Recruitments({
           <div id="commentsInfo" className="flex-1 space-y-3">
             <FormField
               inputType="textarea"
-              labelName="recruitment_referral_comments"
+              labelName="referral_comments"
               labelPrompt="Comments about Referral Source or Research Inquiry"
               className="grid gap-1"
-              defaultValue={subjectData.recruitment_referral_comments}
+              defaultValue={recruitmentData.referral_comments}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
             <FormField
               inputType="textarea"
-              labelName="recruitment_comments"
+              labelName="comments"
               labelPrompt="Comments regarding Contact Availability"
               className="grid gap-1"
-              defaultValue={subjectData.recruitment_comments}
+              defaultValue={recruitmentData.comments}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -241,26 +200,26 @@ export function Recruitments({
             <div className="shrink-0 self-end">Authorization / Packet</div>
             <FormField
               inputType="date"
-              labelName="recruitment_packet_mailed_date_1"
+              labelName="med_record_packet_mailed_date_1"
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
-              defaultValue={subjectData.recruitment_packet_mailed_date_1}
+              defaultValue={recruitmentData.med_record_packet_mailed_date_1}
               onChange={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="recruitment_packet_mailed_date_2"
+              labelName="med_record_packet_mailed_date_2"
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
-              defaultValue={subjectData.recruitment_packet_mailed_date_2}
+              defaultValue={recruitmentData.med_record_packet_mailed_date_2}
               onChange={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="recruitment_signed_auth_received"
+              labelName="med_record_signed_auth_receive_date"
               labelPrompt="Received"
               className="flex-1 grid items-end"
-              defaultValue={subjectData.recruitment_signed_auth_received}
+              defaultValue={recruitmentData.med_record_signed_auth_receive_date}
               onChange={changeHandler}
             />
             {faxSheetBtn}
@@ -268,22 +227,22 @@ export function Recruitments({
           <div className="flex gap-3">
             <FormField
               inputType="date"
-              labelName="recruitment_perm_provide_enrollment_status_receive_date"
+              labelName="med_record_permission_receive_date"
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
               defaultValue={
-                subjectData.recruitment_perm_provide_enrollment_status_receive_date
+                recruitmentData.med_record_permission_receive_date
               }
               onChange={changeHandler}
             />
             <FormField
               inputType="date"
-              labelName="recruitment_enrollment_status_send_date"
+              labelName="med_record_enrollment_status_send_date"
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultValue={subjectData.recruitment_enrollment_status_send_date}
+              defaultValue={recruitmentData.med_record_enrollment_status_send_date}
               onChange={changeHandler}
             />
           </div>
