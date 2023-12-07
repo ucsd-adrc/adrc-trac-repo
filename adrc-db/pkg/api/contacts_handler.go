@@ -13,7 +13,7 @@ import (
 )
 
 const ContactsRoute = "/contacts"
-const contactsIdUrlParam = "id"
+const contactsIdUrlParam = "subject_id"
 
 type ContactsHandler struct {
 	contactsClient domain.ContactsAccessor
@@ -41,7 +41,7 @@ func (handler *ContactsHandler) GetContacts(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	contacts, err := handler.contactsClient.ReadByID(int64(subjId))
+	contacts, err := handler.contactsClient.ReadBySubjectID(int64(subjId))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetContactsRenderer([]domain.Contacts{}))

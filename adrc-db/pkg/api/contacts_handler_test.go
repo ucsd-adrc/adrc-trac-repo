@@ -11,7 +11,7 @@ import (
 )
 
 func generateExpectedContactsBody(client domain.ContactsAccessor, subjectID int64, t *testing.T) string {
-	contacts, err := client.ReadByID(subjectID)
+	contacts, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
@@ -32,28 +32,28 @@ func TestContactsHandler_GetContacts(t *testing.T) {
 		{
 			name:           "OK_1",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/1", nil), map[string]string{"id": "1"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/1", nil), map[string]string{"subject_id": "1"}),
 			expectedBody:   generateExpectedContactsBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_2",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/2", nil), map[string]string{"id": "2"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/2", nil), map[string]string{"subject_id": "2"}),
 			expectedBody:   generateExpectedContactsBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_3",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/3", nil), map[string]string{"id": "3"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/3", nil), map[string]string{"subject_id": "3"}),
 			expectedBody:   generateExpectedContactsBody(client, 3, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_EMPTY_0",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/0", nil), map[string]string{"id": "0"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/0", nil), map[string]string{"subject_id": "0"}),
 			expectedBody:   generateExpectedContactsBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},

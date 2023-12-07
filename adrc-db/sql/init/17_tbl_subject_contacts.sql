@@ -4,6 +4,7 @@ create table adrc.tbl_subject_contacts
         primary key,
     create_date  timestamp with time zone default CURRENT_TIMESTAMP,
     create_by    varchar(255)             default ''::character varying,
+    subject_id                          integer,
     contact_type                        varchar(255),
     relationship_with_subject           varchar(255),
     live_with_subject                   boolean,

@@ -38,7 +38,7 @@ func TestContactsClient_ReadByID(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := contactsClient.ReadByID(tc.id)
+			got, err := contactsClient.ReadBySubjectID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}
