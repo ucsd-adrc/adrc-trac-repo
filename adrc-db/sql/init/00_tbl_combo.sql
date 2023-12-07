@@ -205,8 +205,7 @@ values  ('No'),
 create table adrc.combo_demographic_sex_at_birth
 (
     id   serial
-        constraint combo_demographic_sex_at_birth_pk
-            primary key,
+        primary key,
     enum varchar(255)
         constraint combo_demographic_sex_at_birth_enum
             unique
@@ -214,6 +213,7 @@ create table adrc.combo_demographic_sex_at_birth
 
 alter table adrc.combo_demographic_sex_at_birth
     owner to "adrc-admin";
+
 
 insert into adrc.combo_demographic_sex_at_birth (enum)
 values  ('Male'),
@@ -241,10 +241,8 @@ values  ('Man'),
         ('Transgender woman'),
         ('Non-binary/genderqueer'),
         ('Two-Spirit (if you are AIAN)'),
-        ('I use a different term'),
         ('Don''t know '),
         ('Prefer not to answer');
-
 
 create table adrc.combo_demographic_marital_status
 (
@@ -455,60 +453,160 @@ values  ('Almost None'),
         ('Like Native'),
         ('Unknown');
 
-/* begin subject contact combo tables */
 
-create table adrc.combo_subject_contact_relationship
+-- registry tab combo tables
+create table adrc.combo_yes_no_maybe
 (
     id   serial
-        primary key,
+        constraint combo_yes_no_maybe_pk
+            primary key,
     enum varchar(255)
-        constraint combo_subject_contact_relationship_enum
+        constraint combo_yes_no_maybe_enum
             unique
 );
 
-alter table adrc.combo_subject_contact_relationship
+alter table adrc.combo_yes_no_maybe
     owner to "adrc-admin";
 
-insert into adrc.combo_subject_contact_relationship (enum)
-values  ('Partner'),
-        ('Sibling'),
-        ('Other NON RELATIVE'),
-        ('Child'),
-        ('Other relative'),
-        ('Ex-spouse'),
-        ('Parent'),
-        ('Spouse'),
-        ('In-law');
+insert into adrc.combo_yes_no_maybe (enum)
+values  ('No'),
+        ('Yes'),
+        ('Maybe'),
+        ('Unknown');
 
-create table adrc.combo_subject_contact_facility_type
+
+create table adrc.combo_subject_consent_version
 (
     id   serial
-        primary key,
+        constraint combo_subject_consent_version_pk
+            primary key,
     enum varchar(255)
-        constraint combo_subject_contact_facility_type_enum
+        constraint combo_subject_consent_version_enum
             unique
 );
 
-alter table adrc.combo_subject_contact_facility_type
+alter table adrc.combo_subject_consent_version
     owner to "adrc-admin";
 
-insert into adrc.combo_subject_contact_facility_type (enum)
-values  ('Independent Living'),
-        ('Assisted Living'),
-        ('SNF');
+insert into adrc.combo_subject_consent_version (enum)
+values  ('HRPP 080012 Version 0'),
+        ('HRPP 080012 Version 1 (April 2016)'),
+        ('HRPP 080012 Version 2 (September 2016)'),
+        ('HRPP 080012 Version 3 (March 2017)'),
+        ('HRPP 170957 V1 (June 2017)');
 
-create table adrc.combo_yes_no
+
+create table adrc.combo_yes_no_unknown
 (
     id   serial
-        primary key,
+        constraint combo_yes_no_unknown_pk
+            primary key,
     enum varchar(255)
-        constraint combo_yes_no_enum
+        constraint combo_yes_no_unknown_enum
             unique
 );
 
-alter table adrc.combo_yes_no
+alter table adrc.combo_yes_no_unknown
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no (enum)
+insert into adrc.combo_yes_no_unknown (enum)
+values  ('No'),
+        ('Yes'),
+        ('Unknown');
+
+
+create table adrc.combo_yes_no_not_recommended
+(
+    id   serial
+        constraint combo_yes_no_not_recommended_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_no_not_recommended_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_not_recommended
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_not_recommended (enum)
+values  ('No'),
+        ('Yes'),
+        ('Yes (not recommended)');
+
+
+create table adrc.combo_yes_no_unkown_na
+(
+    id   serial
+        constraint combo_yes_no_unkown_na_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_no_unkown_na_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_unkown_na
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_unkown_na (enum)
+values  ('No'),
+        ('Yes'),
+        ('Unknown'),
+        ('N/A');
+
+
+create table adrc.combo_agree_outside_contact
+(
+    id   serial
+        constraint combo_agree_outside_contact_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_agree_outside_contact_enum
+            unique
+);
+
+alter table adrc.combo_agree_outside_contact
+    owner to "adrc-admin";
+
+insert into adrc.combo_agree_outside_contact (enum)
+values  ('No'),
+        ('Yes'),
+        ('Maybe'),
+        ('Unknown'),
+        ('ADRC-like STUDIES ONLY');
+
+
+create table adrc.combo_yes_unknown
+(
+    id   serial
+        constraint combo_yes_unknown_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_unknown_enum
+            unique
+);
+
+alter table adrc.combo_yes_unknown
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_unknown (enum)
 values  ('Yes'),
-        ('No');
+        ('Unknown');
+
+
+create table adrc.combo_yes_no_empty
+(
+    id   serial
+        constraint combo_yes_no_empty_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_yes_no_empty_enum
+            unique
+);
+
+alter table adrc.combo_yes_no_empty
+    owner to "adrc-admin";
+
+insert into adrc.combo_yes_no_empty (enum)
+values  ('No'),
+        ('Yes'),
+        ('');
