@@ -24,6 +24,8 @@ dotenv="$script_dir/.env"
 
 while IFS='=' read -r key value
 do
-    echo "export $key=$value"
-    export $key=$value
+    if [ -n "$line" ]; then
+        echo "export $key=$value"
+        export $key=$value
+    fi
 done < $dotenv
