@@ -28,6 +28,7 @@ interface PopupProps {
     source: string,
     edit: boolean,
     sizeArray: number,
+    setAdrc: boolean,
     comment: string) => void;
   PopupIndex: number;
 }
@@ -74,6 +75,9 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
     // Add more dropdown fields here
   ];
   const [editedRowData, setEditedRowData] = useState<DuplicateDataItem>({ ...rowData });
+  const [adrcVal, setAdrcVal] = useState<boolean>(!(editedRowData.ardc_visit_number == ""));
+
+
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement>,
     labelName: string,
@@ -96,7 +100,7 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    updateData(convertRowDataToDataArray(editedRowData) ,visitDate,source,true,PopupIndex,comment );
+    updateData(convertRowDataToDataArray(editedRowData) ,visitDate,source,true,PopupIndex,adrcVal,comment );
 
     
     // Close the popup 
@@ -135,6 +139,16 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
               onChange={(e) => setComment(e.target.value)}
             />
           </div>
+          <div className="flex-grow-3 space-y-1">
+            <p>Adrc Row:</p>
+            <input
+              type="checkbox"
+              className="w-6 h-6"
+              checked={adrcVal}
+              onChange={(e) => setAdrcVal((e.target as HTMLInputElement).checked)}
+            />
+          </div>
+
         </div>
 
       <div className="flex flex-col gap-5">

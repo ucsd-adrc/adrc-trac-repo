@@ -27,6 +27,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
       source: string,
       edit: boolean,
       sizeArray: number,
+      setAdrc: boolean,
       comment: string) => void;
 
     Array_size: number  
@@ -36,7 +37,9 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         const [visitDate, setVisitDate] = useState<string>("");
         const [source, setSource] = useState<string>("");
         const [comment, setComment] = useState<string>("");
+        const [adrcVal, setAdrcVal] = useState<boolean>(false);
         
+
         const [rows, setRows] = useState<SubjReferredData[]>([]);
 
         const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
@@ -84,7 +87,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
 
         const handleSave = () => {
           // Call the updateData function passed down from the parent component
-          updateData(formData ,visitDate, source, false, Array_size ,comment  );
+          updateData(formData ,visitDate, source, false, Array_size,adrcVal ,comment  );
       
           // Close the popup 
           togglePopup();
@@ -164,6 +167,16 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       onBlur={(event) => setComment((event.target as HTMLInputElement).value)}
                     />
                   </div>
+                  <div className="flex-grow-3 space-y-1">
+                    <p>Adrc Row:</p>
+                    <input
+                      type="checkbox"
+                      className="w-6 h-6"
+                      checked={adrcVal}
+                      onChange={(e) => setAdrcVal((e.target as HTMLInputElement).checked)}
+                    />
+                  </div>
+
                 </div>
           
                 {/* ... your existing code for form fields ... */}

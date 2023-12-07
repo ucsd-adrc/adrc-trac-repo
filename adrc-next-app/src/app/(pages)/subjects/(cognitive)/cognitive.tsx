@@ -29,7 +29,7 @@ export function Cognitive() {
   const [showPopup, setShowPopup] = useState(false);
   const [showPopup_display, setShowPopup_display] = useState(false);
   const [data, setData] = useState<SubjReferredData[]>([]);
-  const [maxArdcVisitNumber, setMaxArdcVisitNumber] = useState<number>(0);
+  const [ardcVisitNumber, setArdcVisitNumber] = useState<number>(0);  
   const [PopupIndex, setPopupIndex] = useState<number>(0);
   const [arraySize, setArraySize] = useState<number>(0);
 
@@ -92,6 +92,7 @@ const updateData = (
   source: string,
   edit: boolean,
   sizeArray: number,
+  setAdrc: boolean,
   comment: string,
   
 ) => {
@@ -103,10 +104,11 @@ const updateData = (
 
     dataArray.forEach(({ labelName, date, value }) => {
 
+      const newArdcVisitNumber = setAdrc ? ardcVisitNumber + 1 : "";
       
-      //console.log(VisitDate);
-
       if(edit){
+
+        const oldArdcVisitNumber = updatedData[sizeArray].ardc_visit_number;
 
         (updatedData[sizeArray] as any)[labelName] = value;
         updatedData[sizeArray].date = VisitDate;
@@ -119,7 +121,20 @@ const updateData = (
         updatedDuplicateData[sizeArray].source_protocol = source;
         updatedDuplicateData[sizeArray].comment = comment;
 
-
+        
+        if (oldArdcVisitNumber !== "" && newArdcVisitNumber === "") {
+          // A row was changed to be empty, so decrease ardc_visit_number for affected rows
+          setArdcVisitNumber((prev) => Math.max(0, prev - 1));
+          for (let index = 0; index < updatedData.length; index++) {
+            const row = updatedData[index];
+            if (index < sizeArray && row.ardc_visit_number !== "" && parseInt(row.ardc_visit_number, 10) > parseInt(oldArdcVisitNumber, 10)) {
+              row.ardc_visit_number = (parseInt(row.ardc_visit_number, 10) - 1).toString();
+              updatedDuplicateData[index].ardc_visit_number = row.ardc_visit_number;
+            }
+          }
+        }
+        updatedData[sizeArray].ardc_visit_number = newArdcVisitNumber.toString();
+        updatedDuplicateData[sizeArray].ardc_visit_number = newArdcVisitNumber.toString();
       }else{
 
         const index = updatedData.findIndex((item) => item.date === VisitDate);
@@ -147,7 +162,7 @@ const updateData = (
         }else{
 
         const newRow: SubjReferredData = {
-          ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
+          ardc_visit_number: newArdcVisitNumber.toString(),
           date: VisitDate,
           mmse: labelName === 'mmse' ? value : "",
           moca: labelName === 'moca' ? value : "",
@@ -166,7 +181,7 @@ const updateData = (
 
 
         const newDuplicateRow: DuplicateDataItem = {
-          ardc_visit_number: (maxArdcVisitNumber + 1).toString(),
+          ardc_visit_number: newArdcVisitNumber.toString(),
           date: VisitDate,
           mmse: labelName === 'mmse' ? [value || "", value ? date : ""] : ["", ""],
           moca: labelName === 'moca' ? [value || "", value ? date : ""] : ["", ""],
@@ -186,8 +201,7 @@ const updateData = (
         updatedDuplicateData.push(newDuplicateRow);
         setDuplicateData(updatedDuplicateData); // Update duplicateData state
 
-
-        setMaxArdcVisitNumber((prev) => prev + 1);
+        setArdcVisitNumber((prev) => prev+1);
         updatedData.push(newRow);
       }
       }
