@@ -106,9 +106,9 @@ SELECT
 
 const subjectCogOrderByClause = `order by id`
 
-var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTableName, orderClause)
-var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectCogSelectClause, subjectCogTableName, orderClause)
-var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, orderClause)
+var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
 SELECT COUNT(ID)

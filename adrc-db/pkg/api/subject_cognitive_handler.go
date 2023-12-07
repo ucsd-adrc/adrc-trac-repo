@@ -60,7 +60,8 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitives(w http.ResponseWriter, r 
 		}
 	}
 
-	subjectCognitives, total, err := s.SubjectCognitiveClient.ReadRange(offset, limit)
+	// Note: Will changed this from Read Range to Read All since we're not using pagination yet
+	subjectCognitives, err := s.SubjectCognitiveClient.ReadAll()
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
@@ -69,7 +70,7 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitives(w http.ResponseWriter, r 
 	if len(subjectCognitives) != 0 {
 		lastEvalKey = subjectCognitives[len(subjectCognitives)-1].ID
 	}
-	render.Render(w, r, domain.GetSubjectCognitiveRangeRenderer(subjectCognitives, total, lastEvalKey))
+	render.Render(w, r, domain.GetSubjectCognitiveRangeRenderer(subjectCognitives, int64(len(subjectCognitives)), lastEvalKey))
 }
 
 // Handle HTTP GET request for a single subject vognitive endpoint.
