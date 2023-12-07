@@ -9,23 +9,23 @@ import (
 const recruitmentInfoTablename = `tbl_recruitment`
 
 const recruitmentInfoSelectClause = `
-select
+SELECT
     subject_id                                      AS subject_id,
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,
     COALESCE(exclude_all_reason, '')                AS exclude_all_reason,
     COALESCE(referral_source_id, 0)                 AS referral_source_id,
-    COALESCE((referral_is_nonprof = true), false)   AS  referral_is_nonprof,
+    COALESCE((referral_is_nonprof = true), false)   AS referral_is_nonprof,
     COALESCE(facilitating_program_id, 0)            AS facilitating_program_id,
     initial_contact_date                            AS initial_contact_date,
     COALESCE(referral_comments, '')                 AS referral_comments,
     COALESCE(comments, '')                          AS comments,
     med_record_packet_mailed_date_1                 AS med_record_packet_mailed_date_1,
-    med_record_packet_mailed_date_2                 AS med_record_poacket_mailed_date_2,
+    med_record_packet_mailed_date_2                 AS med_record_packet_mailed_date_2,
     med_record_signed_auth_receive_date             AS med_record_signed_auth_receive_date,
     med_record_permission_receive_date              AS med_record_permission_receive_date,
     med_record_enrollment_status_send_date          AS med_record_enrollment_status_send_date`
-const recruitmentInfoOrderByClause = `order by id`
+const recruitmentInfoOrderByClause = `ORDER BY id`
 
 var recruitmentInfoQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
 var recruitmentInfoQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)

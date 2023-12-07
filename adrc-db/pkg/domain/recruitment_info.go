@@ -17,7 +17,7 @@ type RecruitmentInfo struct {
 	ReferralComments        string   `json:"referral_comments"`
 	RecruitmentInfoComments string   `json:"comments"`
 	PacketMailedDate1       NullDate `json:"med_record_packet_mailed_date_1" validate:"omitempty"`
-	PacketMailedDate2       NullDate `json:"med_record_poacket_mailed_date_2" validate:"omitempty"`
+	PacketMailedDate2       NullDate `json:"med_record_packet_mailed_date_2" validate:"omitempty"`
 	SignedAuthRcvdDate      NullDate `json:"med_record_signed_auth_receive_date" validate:"omitempty"`
 	PermissionStatusDate    NullDate `json:"med_record_permission_receive_date" validate:"omitempty"`
 	EnrollmentStatusDate    NullDate `json:"med_record_enrollment_status_send_date" validate:"omitempty"`
