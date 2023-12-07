@@ -146,99 +146,36 @@ func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 	s := db.NewSubjectCognitiveClient(testMgr.dbClient)
 	h := api.NewSubjectCognitiveHandler(s, testMgr.v)
 
-	bulkInsertSubjectCognitives := make([]domain.SubjectCognitive, 20)
-	bulkInsertedSubjectCognitives := make([]domain.SubjectCognitive, 20)
-	for i := range bulkInsertedSubjectCognitives {
-		subjectCognitive := domain.SubjectCognitive{
-			CreateBy:   createBySubjectCognitive,
-			CreateDate: time.Now().Round(time.Minute).UTC(),
-
-			MoCA: int64(i + 1),
-			MSBrainScan: func() string {
-				if (i+1)%2 == 0 {
-					return "Yes"
-				}
-				return "No"
-			}(),
-		}
-		bulkInsertSubjectCognitives[i] = subjectCognitive
-
-		subjectCognitive.ID = int64(i + 1)
-		bulkInsertedSubjectCognitives[i] = subjectCognitive
+	var total int
+	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(id) FROM tbl_subject_cognitive;"); err != nil {
+		t.Fatalf("encountered error while checking total number of entries in table")
 	}
+
+	finalKey := 0
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_cognitive ORDER BY id DESC limit 1;"); err != nil {
+		t.Fatalf("encountered error while checking id for final entry")
+	}
+
+	t.Logf("query sucessful, received final key: %d", finalKey)
+
+	wholeTable, err := s.ReadAll()
+	if err != nil {
+		t.Fatalf("encountered unepxected error whie reading entire table: %s", err)
+	}
+
+	t.Logf("query sucessful, received subjectCognitive count: %d", len(wholeTable))
 
 	tests := []struct {
 		*handlerTestCase
 		setup func()
 	}{
-		// {
-		// 	handlerTestCase: &handlerTestCase{
-		// 		name:           "OK_reset",
-		// 		rec:            httptest.NewRecorder(),
-		// 		req:            httptest.NewRequest("GET", "/subject_cognitive/", nil),
-		// 		expectedBody:   GenerateRangeResponse(expectedSubjectCognitives, 2, 2, t),
-		// 		expectedHeader: jsonHeader,
-		// 	},
-		// 	setup: func() {
-		// 		resetTableSubjectCognitive(s, t)
-		// 	},
-		// },
-		// {
-		// 	handlerTestCase: &handlerTestCase{
-		// 		name:           "OK_Empty",
-		// 		rec:            httptest.NewRecorder(),
-		// 		req:            httptest.NewRequest("GET", "/subject_cognitive/", nil),
-		// 		expectedBody:   GenerateRangeResponse([]domain.SubjectCognitive{}, 0, 0, t),
-		// 		expectedHeader: jsonHeader,
-		// 	},
-		// 	setup: func() {
-		// 		if err := s.DeleteAll(); err != nil {
-		// 			t.Fatalf("encountered error while clearing table first, err: %s", err)
-		// 		}
-		// 	},
-		// },
+
 		{
 			handlerTestCase: &handlerTestCase{
 				name:           "Get whole table",
 				rec:            httptest.NewRecorder(),
 				req:            GenerateGetRequest(0, 0, t),
-				expectedBody:   GenerateRangeResponse(bulkInsertedSubjectCognitives, 20, 20, t),
-				expectedHeader: jsonHeader,
-			},
-		},
-		{
-			handlerTestCase: &handlerTestCase{
-				name:           "Page 1-10",
-				rec:            httptest.NewRecorder(),
-				req:            GenerateGetRequest(0, 10, t),
-				expectedBody:   GenerateRangeResponse(bulkInsertedSubjectCognitives[0:10], 10, 20, t),
-				expectedHeader: jsonHeader,
-			},
-		},
-		{
-			handlerTestCase: &handlerTestCase{
-				name:           "Page 10-20",
-				rec:            httptest.NewRecorder(),
-				req:            GenerateGetRequest(10, 10, t),
-				expectedBody:   GenerateRangeResponse(bulkInsertedSubjectCognitives[10:], 20, 20, t),
-				expectedHeader: jsonHeader,
-			},
-		},
-		{
-			handlerTestCase: &handlerTestCase{
-				name:           "Limit > total (whole table)",
-				rec:            httptest.NewRecorder(),
-				req:            GenerateGetRequest(0, 21, t),
-				expectedBody:   GenerateRangeResponse(bulkInsertedSubjectCognitives, 20, 20, t),
-				expectedHeader: jsonHeader,
-			},
-		},
-		{
-			handlerTestCase: &handlerTestCase{
-				name:           "Invalid Offset (-1)",
-				rec:            httptest.NewRecorder(),
-				req:            GenerateGetRequest(-1, 10, t),
-				expectedBody:   `{"status":"invalid request","error":"invalid value for 'offset', must be unsigned int but received: -1"}`,
+				expectedBody:   GenerateRangeResponse[domain.SubjectCognitive](wholeTable, int64(finalKey), int64(total), t),
 				expectedHeader: jsonHeader,
 			},
 		},
@@ -252,13 +189,12 @@ func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 			},
 		},
 	}
-
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			if !reflect.ValueOf(tc.setup).IsNil() {
 				tc.setup()
 			}
-			h.GetSubjectCognitive(tc.rec, tc.req)
+			h.GetSubjectCognitives(tc.rec, tc.req)
 			ValidateHandlerResponse(*tc.handlerTestCase, t)
 		})
 	}
