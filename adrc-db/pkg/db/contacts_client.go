@@ -73,6 +73,7 @@ SELECT
 	COALESCE(preferred_phone, '') AS preferred_phone,
 	COALESCE(comment, '') AS comment
 FROM 		tbl_subject_contacts
+WHERE 		subject_id = $1
 ORDER BY 	id
 `
 var contactsQueryCount = fmt.Sprintf(`

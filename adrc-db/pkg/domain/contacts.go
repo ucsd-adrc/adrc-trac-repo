@@ -10,7 +10,7 @@ type Contacts struct {
 	ID           				int64       `json:"id" validate:"isdefault"`
 	CreateDate   				time.Time   `json:"create_date" validate:"omitempty"`
 	CreateBy     				string      `json:"create_by" validate:"required"`
-    subjectID                   int64       `json:"subject_id"`
+    SubjectID                   int64       `json:"subject_id"`
 	Contact_type        		string      `json:"contact_type"`
     Relationship_with_subject   string      `json:"relationship_with_subject"`
     Live_with_subject           bool        `json:"live_with_subject"`
