@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach by Process ID",
+            "processId": "${command:PickProcess}",
+            "request": "attach",
+            "skipFiles": [
+                "<node_internals>/**",
+                "**/node_modules/**"
+            ],
+            "outFiles": [
+                "${workspaceFolder}/**/*.js",
+                "!**/node_modules/**"
+            ],
+            "type": "node"
+        },
+        {
+            "name": "Next.js: Launch w/ debug listeners ",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "cd adrc-next-app; npx next dev -p 3001",
+            "env": {
+                "NODE_OPTIONS": "--inspect"
+            }
+        },
+    ]
+}
