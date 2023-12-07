@@ -286,6 +286,7 @@ values  ('Right Handed'),
         ('Left Handed'),
         ('Ambidextrous');
 
+
 create table adrc.combo_yes_no_unknown
 (
     id   serial
@@ -496,25 +497,6 @@ values  ('HRPP 080012 Version 0'),
         ('HRPP 170957 V1 (June 2017)');
 
 
-create table adrc.combo_yes_no_unknown
-(
-    id   serial
-        constraint combo_yes_no_unknown_pk
-            primary key,
-    enum varchar(255)
-        constraint combo_yes_no_unknown_enum
-            unique
-);
-
-alter table adrc.combo_yes_no_unknown
-    owner to "adrc-admin";
-
-insert into adrc.combo_yes_no_unknown (enum)
-values  ('No'),
-        ('Yes'),
-        ('Unknown');
-
-
 create table adrc.combo_yes_no_not_recommended
 (
     id   serial
@@ -534,20 +516,20 @@ values  ('No'),
         ('Yes (not recommended)');
 
 
-create table adrc.combo_yes_no_unkown_na
+create table adrc.combo_yes_no_unknown_na
 (
     id   serial
-        constraint combo_yes_no_unkown_na_pk
+        constraint combo_yes_no_unknown_na_pk
             primary key,
     enum varchar(255)
-        constraint combo_yes_no_unkown_na_enum
+        constraint combo_yes_no_unknown_na_enum
             unique
 );
 
-alter table adrc.combo_yes_no_unkown_na
+alter table adrc.combo_yes_no_unknown_na
     owner to "adrc-admin";
 
-insert into adrc.combo_yes_no_unkown_na (enum)
+insert into adrc.combo_yes_no_unknown_na (enum)
 values  ('No'),
         ('Yes'),
         ('Unknown'),
