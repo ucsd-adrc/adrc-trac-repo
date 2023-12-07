@@ -2,24 +2,40 @@ services:
   db:
     container_name: "adrc-sql"
     ports:
-      - "${MYSQL_PORT}:${MYSQL_PORT}"
-    image: mysql:8.0.33
+      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    image: postgres:16.0
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
+      # For initial setup
+      POSTGRES_USER: ${POSTGRES_SUPER_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+
+      # For creating  non super user
+      POSTGRES_ADD_USER: ${POSTGRES_ADD_USER}
+      POSTGRES_ADD_PASSWORD: ${POSTGRES_ADD_PASSWORD}
+
+      # For specifying default user/database
+      PGUSER: ${POSTGRES_SUPER_USER}
+      PGDATABASE: ${POSTGRES_DB}
+
+      # Access to schema envs are useful too
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
+      POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+      POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
     networks:
       - adrc-net
-
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      test:
+        [
+          "CMD-SHELL",
+          "sh -c 'pg_isready'"
+        ]
       interval: 5s
-      timeout: 1s
-      retries: 10
+      timeout: 5s
+      retries: 5
   api:
     container_name: "adrc-api"
     build:
@@ -31,12 +47,14 @@ services:
         condition: service_healthy
     restart: on-failure
     environment:
-      MYSQL_HOST: "adrc-sql"
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PORT: ${MYSQL_PORT}
+      POSTGRES_HOST: "adrc-sql"
+      POSTGRES_ADD_USER: ${POSTGRES_ADD_USER}
+      POSTGRES_PORT: ${POSTGRES_PORT}
       APP_PORT: ${APP_PORT}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      POSTGRES_ADD_PASSWORD: ${POSTGRES_ADD_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
+      POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
     networks:
       - adrc-net
   web:
@@ -49,6 +67,34 @@ services:
      - api
     networks:
       - adrc-net
+  dashboard:
+    container_name: "adrc-pgadmin"
+    image: dpage/pgadmin4:7.8
+    ports:
+      - ${PGADMIN_PORT}:${PGADMIN_PORT}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
+      - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
+    networks:
+      - adrc-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-O",
+          "-",
+          "http://localhost:80/misc/ping"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 networks:
   adrc-net:

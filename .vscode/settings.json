@@ -1,0 +1,24 @@
+{
+  "editor.formatOnSave": false,
+  "sql-formatter.dialect": "n1q1",
+  "sql-formatter.uppercase": true,
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass",
+    ".*Styles",
+    ".*Classes"
+  ],
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.experimental.classRegex": [
+    "cn\\(\"(.*)\"",
+    "cn\\(\\w+, \"(.*)\""
+  ],
+  "go.testEnvFile": "${workspaceFolder}/.env",
+  "[html]": {
+    "editor.detectIndentation": false
+},
+"editor.detectIndentation": false,
+"editor.insertSpaces": true,
+"editor.tabSize": 4
+}
