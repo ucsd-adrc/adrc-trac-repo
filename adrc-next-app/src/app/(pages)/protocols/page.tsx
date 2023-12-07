@@ -1,6 +1,7 @@
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
-import Protocols from "../Protocols";
+import Protocols from "./Protocols";
 import { redirect } from "next/navigation";
+import { resolveParam } from "@/lib/utils";
 
 export type ProtocolData = {
   id: number,
@@ -56,17 +57,25 @@ export type ProtocolData = {
   require_other_note: string,
 }
 
+export type StaffData = {
+  id: number,
+  create_data: Date,
+  create_by: string,
+  first_name: string,
+  middle_name: string,
+  last_name: string,
+  organization: string,
+  department: string,
+  tel_primary: string
+  fax_primary: string,
+}
+
 type JsonResponse = {
   data: ProtocolData[]
 }
 
-export function getProtocolName(data: { id: number, title: string }) {
-  return ([
-    data.id,
-    data.title
-  ] as string[])
-    .filter(a => a)
-    .join(') ')
+type StaffJsonResponse = {
+  data: StaffData[]
 }
 
 async function getProtocolData() {
@@ -88,40 +97,61 @@ async function getProtocolData() {
   return protocolList
 }
 
-export default async function Wrapper({params} : {
-  params: {
-    id: string
+async function getPIData() {
+  // async fetch on protocols endpoint
+  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
   }
+
+  // retrieve entire JSON resonse
+  const resp: Promise<StaffJsonResponse> = await res?.json()
+
+  // retrieve data from response
+  const staffList = (await resp)?.data
+
+  // return serversideprop (data)
+  return staffList
+}
+
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined }
 }) {
   const protocolList = await getProtocolData()
-  const initialID= parseInt(params.id) ?? 0
-  let initialIndex = protocolList.findIndex(protocol => protocol.id === initialID)
-  if (initialIndex === -1) {
-    redirect(MAIN_PAGES.Protocols)
+  const staffList = await getPIData()
+
+  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = protocolList.findIndex(protocol => protocol.id === id)
+  if (index == -1 && id != -1 ) {
+    redirect(`${MAIN_PAGES.Protocols}?id=1`)
   }
 
   return <Protocols
-  initialIndex={initialIndex}
-    protocollist={protocolList ?? [{
+  initialIndex={index}
+    protocollist={(protocolList && protocolList.length && Object.keys(protocolList[0]).length) ? protocolList : [{
       id: 0,
       status_id: 0,
-      start_date: null,
-      end_date: null,
+      start_date: "",
+      end_date: "",
       title: "",
       abbreviation: "",
       description: "",
       primary_investigator_id: 0,
       secondary_investigator_id: 0,
       funding_src_id: 0,
-      funding_start_date: null,
-      funding_end_date: null,
+      funding_start_date: "",
+      funding_end_date: "",
       grant_key: "",
       ucsd_IRB_key: "",
-      ucsd_IRB_initial_approval_date: null,
-      ucsd_IRB_current_approval_date: null,
-      ucsd_IRB_expire_date: null,
-      enrollment_start_date: null,
-      enrollment_end_date: null,
+      ucsd_IRB_initial_approval_date: "",
+      ucsd_IRB_current_approval_date: "",
+      ucsd_IRB_expire_date: "",
+      enrollment_start_date: "",
+      enrollment_end_date: "",
       assigned_subjects_count: 0,
       adrc_enroll_is_necessary: false,
       subject_dx_normal: false,
@@ -143,7 +173,7 @@ export default async function Wrapper({params} : {
       subject_lang_spanish: false,
       subject_lang_bilingual: false,
       scanner_type_id: 0,
-      scanner_location: false,
+      scanner_location: "",
       require_blood_work: false,
       require_mri: false,
       require_neuropsych_testing: false,
@@ -155,6 +185,20 @@ export default async function Wrapper({params} : {
       require_other: false,
       require_other_note: "",
 
-    }]}
+    }]} 
+    staffList = { staffList ?? [
+        {
+          id: 0,
+          create_data: Date,
+          create_by: "",
+          first_name: "",
+          middle_name: "",
+          last_name: "",
+          organization: "",
+          department: "",
+          tel_primary: ""
+        }
+      ] 
+    }
   />
 }

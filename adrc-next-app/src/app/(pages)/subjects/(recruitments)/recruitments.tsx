@@ -1,72 +1,81 @@
-'use client'
+"use client";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { SubjectData } from "../[id]/page";
-import { ENUM_FACILITATING_PROGRAM, ENUM_REFERRAL_SRC, ENUM_YES_NO, ENDPOINTS } from "@/app/constants";
+import { SubjectData } from "../types";
+import {
+  ENUM_FACILITATING_PROGRAM,
+  ENUM_REFERRAL_SRC,
+  ENUM_YES_NO,
+  ENDPOINTS,
+} from "@/app/constants";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
 type MedRecordData = {
-  request_sent: boolean,
-  request_date: string | null,
-  response_date: string | null,
-  request_note: string,
-  first_name: string,
-  middle_name: string,
-  last_name: string,
-  organization: string,
-  department: string,
-  tel_primary: string,
-  fax_primary: string,
-}
+  request_sent: boolean;
+  request_date: string | null;
+  response_date: string | null;
+  request_note: string;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  organization: string;
+  department: string;
+  tel_primary: string;
+  fax_primary: string;
+};
 
 type JsonResponse = {
-  data: MedRecordData[]
-}
+  data: MedRecordData[];
+};
 
 async function getMedRecordData(subjId: number) {
   // Set the URL based off subjId
-  const url = `${ENDPOINTS.med_records}/${subjId}`
+  const url = `${ENDPOINTS.med_records}/${subjId}`;
 
   // async fetch on med_records endpoint
-  const res = await fetch(url).catch(err => console.log(err))
+  const res = await fetch(url).catch((err) => console.log(err));
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${url}: ${res?.status}`)
-    return []
+    console.log(`Failed to fetch ${url}: ${res?.status}`);
+    return [];
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res?.json()
+  const resp: Promise<JsonResponse> = await res?.json();
 
   // retrieve data from response
-  const medRecords = (await resp)?.data
+  const medRecords = (await resp)?.data;
 
   // return serversideprop (data)
-  return medRecords
+  return medRecords;
 }
 
 export function Recruitments({
   subjectData,
-  changeHandler
+  changeHandler,
 }: {
-  subjectData?: SubjectData,
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  subjectData?: SubjectData;
+  changeHandler: (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
+  ) => void;
 }) {
-  subjectData = subjectData!
+  subjectData = subjectData!;
   const [data, setData] = useState<PhysicianData[]>([]);
   useEffect(() => {
     (async () => {
-      const medRecords = subjectData?.id ? await getMedRecordData(subjectData.id) : []
+      const medRecords = subjectData?.id
+        ? await getMedRecordData(subjectData.id)
+        : [];
 
       // convert from JSON results --> table data
-      const table_data: PhysicianData[] = medRecords.map(medrecord => ({
+      const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
         physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
         org: medrecord.organization,
         dept: medrecord.department,
@@ -76,16 +85,17 @@ export function Recruitments({
         reqDate: medrecord.request_date,
         respDate: medrecord.response_date,
         note: medrecord.request_note,
-      }))
-      setData(table_data)
-    })()
-  }, [subjectData.id])
+      }));
+      setData(table_data);
+    })();
+  }, [subjectData.id]);
 
   const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
     <button className="btn btn-padding self-end">
-      Participant<br />
+      Participant
+      <br />
       summary sheet
     </button>
   );
@@ -95,8 +105,12 @@ export function Recruitments({
   );
 
   const physicianTable = (
-    <DataTable<PhysicianData> data={data} columns={columns} setData={setData} /*paginated={true}*/ />
-  )
+    <DataTable<PhysicianData>
+      data={data}
+      columns={columns}
+      setData={setData} /*paginated={true}*/
+    />
+  );
 
   return (
     <div className="space-y-10 my-10" key={subjectData.id}>
@@ -116,7 +130,9 @@ export function Recruitments({
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
-              defaultValue={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
+              defaultValue={
+                subjectData.recruitment_exclude_all_protocols ? 0 : 1
+              }
               key={subjectData.recruitment_exclude_all_protocols ? 0 : 1}
               onChange={changeHandler}
             />
@@ -183,7 +199,7 @@ export function Recruitments({
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
             />
-            <p>(or Recruiter's Name, if not a Physician Referral)</p>
+            <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
@@ -256,7 +272,9 @@ export function Recruitments({
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultValue={subjectData.recruitment_perm_provide_enrollment_status_receive_date}
+              defaultValue={
+                subjectData.recruitment_perm_provide_enrollment_status_receive_date
+              }
               onChange={changeHandler}
             />
             <FormField
