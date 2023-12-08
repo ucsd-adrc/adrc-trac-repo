@@ -87,22 +87,22 @@ export function generateChangeHandler<Data extends { id: number }>(
       return
     }
 
-    setDataList(dataList.map((subject, ind) => {
-      // modifications only apply to current subject
+    setDataList(dataList.map((data, ind) => {
+      // modifications only apply to current data (by index)
       if (ind !== currIndex) {
-        return subject;
+        return data;
       }
 
       // use spread operator to deep copy, modifying the changed field
-      const newSubject = {
-        ...subject,
+      const newData = {
+        ...data,
         [fieldname]: newVal,
       }
 
-      // handle any unique field updates (e.g. subject.initial generatrion)
+      // handle any unique field updates (e.g. subject.initial generation)
       handleUniqueFieldUpdates(currData)
 
-      // push changes to db using subject endpoint's PATCH handler
+      // push changes to db using passed in endpoint's PATCH handler
       fetch(`${endpoint}/${currData.id}`,
         {
           method: "PATCH",
@@ -115,8 +115,8 @@ export function generateChangeHandler<Data extends { id: number }>(
         .catch(err => console.log(err))
         .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`) : {})
 
-      // map to subject w/ changes to field + generated initials
-      return newSubject
+      // map to data w/ changes to field + unique field updates (e.g. generated initials)
+      return newData
     }))
   }
 }
