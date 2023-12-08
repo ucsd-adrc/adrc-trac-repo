@@ -100,7 +100,7 @@ export function generateChangeHandler<Data extends { id: number }>(
       }
 
       // handle any unique field updates (e.g. subject.initial generation)
-      handleUniqueFieldUpdates(currData)
+      handleUniqueFieldUpdates(newData)
 
       // push changes to db using passed in endpoint's PATCH handler
       fetch(`${endpoint}/${currData.id}`,
