@@ -1,6 +1,7 @@
 import { ENDPOINTS } from "@/app/constants";
 import { NamedData } from "./types";
 import { ValueOf } from "next/dist/shared/lib/constants";
+import { Dispatch, SetStateAction } from "react";
 
 export function getFullName(data: NamedData) {
   return ([data.first_name, data.middle_name, data.last_name] as string[])
@@ -31,7 +32,7 @@ export async function getDataByID<Data>(id: number, endpoint: ValueOf<typeof END
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const json: Promise<{data: Data[]}> = await response?.json()
+  const json: Promise<{ data: Data[] }> = await response?.json()
 
   // retrieve data from response
   const data = (await json)?.data
@@ -43,4 +44,79 @@ export async function getDataByID<Data>(id: number, endpoint: ValueOf<typeof END
 
   // return serversideprop (data)
   return data
+}
+
+// Generate a custom change handler for any input fields
+export function generateChangeHandler<Data extends { id: number }>(
+  currData: Data,
+  dataList: Data[],
+  currIndex: number,
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  handleUniqueFieldUpdates: (data: Data) => void,
+  setDataList: Dispatch<SetStateAction<Data[]>>
+): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
+  return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+    // require "Enter" if Keyboard event
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return
+    }
+
+    // require "ctrl+Enter" for textarea elements
+    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
+      return
+    }
+
+    // otherwise, trigger on any Focus (blur) event
+    const { name, value, checked, type } = (event.target as HTMLInputElement)
+    const fieldname = (name as keyof Data)
+    const newVal = (() => {
+      switch (type) {
+        case 'checkbox':
+          return checked
+        case 'select-one':
+        case 'number':
+        case 'radio':
+          return Number(value)
+        default:
+          return value
+      }
+    })()
+
+    // require change to target to trigger update
+    if (currData[fieldname] === newVal) {
+      return
+    }
+
+    setDataList(dataList.map((subject, ind) => {
+      // modifications only apply to current subject
+      if (ind !== currIndex) {
+        return subject;
+      }
+
+      // use spread operator to deep copy, modifying the changed field
+      const newSubject = {
+        ...subject,
+        [fieldname]: newVal,
+      }
+
+      // handle any unique field updates (e.g. subject.initial generatrion)
+      handleUniqueFieldUpdates(currData)
+
+      // push changes to db using subject endpoint's PATCH handler
+      fetch(`${endpoint}/${currData.id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ [fieldname]: newVal })
+        }
+      )
+        .catch(err => console.log(err))
+        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`) : {})
+
+      // map to subject w/ changes to field + generated initials
+      return newSubject
+    }))
+  }
 }
