@@ -74,7 +74,7 @@ const StaffInfo = ({ className, ...props }: {
   const middleName = 'middle_name' in prop && typeof(prop.middle_name) === 'string' ? prop.middle_name: ""
   const lastName = 'last_name' in prop && typeof(prop.last_name) === 'string' ? prop.last_name: ""
   const cred = 'cred' in prop && typeof(prop.cred) === 'string' ? prop.cred: ""
-  const org = 'org' in prop && typeof(prop.org)  === 'string' ? prop.org: ""
+  const org = 'organization' in prop && typeof(prop.organization)  === 'string' ? prop.organization: ""
   const dept = 'department' in prop && typeof(prop.department) === 'string' ? prop.department: ""
   const tel = 'tel_primary' in prop && typeof(prop.tel_primary) === 'string' ? prop.tel_primary: ""
   const email = 'email' in prop && typeof(prop.email) === 'string' ? prop.email: ""
@@ -98,7 +98,7 @@ const StaffInfo = ({ className, ...props }: {
             labelName="mName"
             labelPrompt="Middle"
             className="grid flex-1"
-            defaultValue={middleName || ''}
+            defaultValue={middleName}
           />
           <FormField
             inputType="text"
