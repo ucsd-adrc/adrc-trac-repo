@@ -84,13 +84,13 @@ export async function getSubjectData() {
   return subjectList
 }
 
-export async function getSubjectDemographicData() {
+export async function getSubjectDemographicData(index: number) {
   // async fetch on subjects endpoint
-  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
+  const res = await fetch(`${ENDPOINTS.subject_demographic}/${index}`, {cache: 'no-store'}).catch(err => console.log(err)) // TODO: change endpoints request
 
   // log unsuccessful requests
   if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`) // TODO: change endpoints request
+    console.log(`Failed to fetch ${ENDPOINTS.subject_demographic}/${index}: ${res?.status}`) // TODO: change endpoints request
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
@@ -139,18 +139,14 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined}
 }) {
   const subjectList = await getSubjectData()
+  
   const id = parseInt(resolveParam('id', searchParams) ?? '1')
   let index = subjectList.findIndex(subject => subject.id === id)
   if (index == -1 && id != 1) {
     redirect(`${MAIN_PAGES.Subjects}?id=1`)
   }
-
-  const subjectDemList = await getSubjectDemographicData()
-  let initialDemIndex = subjectDemList.findIndex(subject => subject.id === id)
-  if (initialDemIndex === -1) {
-    redirect(MAIN_PAGES.Subjects)
-  }
-
+  
+  const subjectDemList = await getSubjectDemographicData(index + 1)
   return <Subjects
     initialIndex={index}
     subjectlist={(subjectList && subjectList.length && Object.keys(subjectList[0]).length) ? subjectList : [{

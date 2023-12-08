@@ -13,13 +13,13 @@ SELECT
 	create_date,
 	create_by,
 	first_name,
-	COALESCE(middle_name, "")	AS middle_name,
+	COALESCE(middle_name, '')	AS middle_name,
 	last_name,
-	COALESCE(credentials, "") 	AS credentials,
-	COALESCE(organization, "") 	AS organization,
-	COALESCE(department, "") 	AS department,
-	COALESCE(tel_primary, "") 	AS tel_primary,
-	COALESCE(fax_primary, "")	AS fax_primary
+	COALESCE(credentials, '') 	AS credentials,
+	COALESCE(organization, '') 	AS organization,
+	COALESCE(department, '') 	AS department,
+	COALESCE(tel_primary, '') 	AS tel_primary,
+	COALESCE(fax_primary, '')	AS fax_primary
 `
 
 

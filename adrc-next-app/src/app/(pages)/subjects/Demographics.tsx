@@ -1,6 +1,26 @@
 import React from 'react';
+import { SubjectDemographics } from './[id]/page';
 
-function GeneralDemographics() {
+function GeneralDemographics(subjectDem: {
+  subjectDem: SubjectDemographics[]
+}) {
+  const data = subjectDem.subjectDem[0]
+  const dob = data.dob
+  const gender = data.demographic_gender
+  const marStatus = data.demographic_marital_status
+  const handedness = data.demographic_handedness
+  const occupation = data.subject_occupation
+  const veteran = data.veteran
+  const race = data.demographic_race
+  const raceOther = data.demographic_race_additional
+  const hispanic = data.hispanic
+  const origin = data.demographic_country_origin
+  const education = data.education_level
+  const educationComment = data.education_comment
+  // const studyPartner??
+  
+  
+  console.log(data)
   return (
     <div className="p-4 w-2/3">
       <h2 className="font-bold text-lg mb-4">General Demographics</h2>
@@ -8,7 +28,7 @@ function GeneralDemographics() {
       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">DOB:</label>
         <div className="w-full md:w-2/3 lg:w-1/4">
-          <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" />
+          <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={dob}/>
         </div>
       </div>
 
@@ -19,7 +39,7 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Gender:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1">          
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={gender}>          
         <option value="">Select Gender</option>
           <option value="man">Man</option>
           <option value="woman">Woman</option>
@@ -37,7 +57,7 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Marital Status:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base" defaultValue={marStatus}>
           <option value="">Select Marital Status</option>
           <option value="single">Single</option>
           <option value="married">Married</option>
@@ -46,17 +66,17 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={handedness}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Occupation:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={occupation}/>
       </div>
 
         <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Veteran:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base" defaultValue={veteran}>
           <option value="">Select Veteran Status</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
@@ -65,7 +85,7 @@ function GeneralDemographics() {
 
         <div className="mb-4 flex flex-row flex-wrap items-center">
           <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race:</label>
-          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base" defaultValue={race}>
           <option value="">Select Race</option>
           <option value="caucasian">Caucasian</option>
           <option value="african-american">African American</option>
@@ -79,12 +99,12 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race (other):</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={raceOther}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
           <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Hispanic?</label>
-          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+          <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base" defaultValue={hispanic}>
           <option value="">Select</option>
           <option value="yes">Yes</option>
           <option value="no">No</option>
@@ -93,12 +113,12 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={origin}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
-        <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={education}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
@@ -108,7 +128,7 @@ function GeneralDemographics() {
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={educationComment}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
@@ -136,7 +156,19 @@ function GeneralDemographics() {
 }
 
 
-function LanguageInformation() {
+function LanguageInformation(subjectDem: {
+  subjectDem: SubjectDemographics[]
+}) {
+  const data = subjectDem.subjectDem[0]
+  const langProficiency = data.demographic_language_1
+  const degreeOfLang1 = data.demographic_language_1_degree
+  const lang2 = data.demographic_language_2
+  const degreeOfLang2 = data.demographic_language_2_degree
+  const lang3 = data.demographic_language_3
+  const degreeOfLang3 = data.demographic_language_3_degree
+  const langOfTesting = data.demographic_language_testing
+  const langOfInformant = data.demographic_language_caregiver
+  console.log(langOfTesting)
   return (
     <div className="w-1/2 pr-8">
       <div className="border p-2">
@@ -144,7 +176,7 @@ function LanguageInformation() {
 
         <div className="mb-2 flex flex-row items-center">
           <label className="w-1/3 text-sm pr-2">Language of Proficiency:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={langProficiency}>
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -154,7 +186,7 @@ function LanguageInformation() {
           </select>
           &nbsp;&nbsp; 
           <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={degreeOfLang1}>
             <option value="">Select Proficiency</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -164,7 +196,7 @@ function LanguageInformation() {
 
         <div className="mb-2 flex flex-row items-center">
           <label className="w-1/3 text-sm pr-2">Other Language Known #2:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={lang2}>
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -174,7 +206,7 @@ function LanguageInformation() {
           </select>
           &nbsp;&nbsp; 
           <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm"  defaultValue={degreeOfLang2}>
             <option value="">Select Proficiency</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -184,7 +216,7 @@ function LanguageInformation() {
 
         <div className="mb-2 flex flex-row items-center">
           <label className="w-1/3 text-sm pr-2">Other Language Known #3:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={lang3}>
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -194,7 +226,7 @@ function LanguageInformation() {
           </select>
           &nbsp;&nbsp; 
           <label className="w-1/3 text-sm pr-2">Degree of Proficiency:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={degreeOfLang3}>
             <option value="">Select Proficiency</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -204,19 +236,20 @@ function LanguageInformation() {
 
         <div className="mb-2 flex flex-row items-center">
           <label className="w-1/3 text-sm pr-2">Language of Testing:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={"english"}>
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
             <option value="french">French</option>
             <option value="german">German</option>
             <option value="chinese">Chinese</option>
+            <option value="ENGLISH">ENGLISH</option>
           </select>
         </div>
 
         <div className="mb-2 flex flex-row items-center">
           <label className="w-1/3 text-sm pr-2">Language of Informant:</label>
-          <select className="w-2/3 border rounded p-1 text-sm">
+          <select className="w-2/3 border rounded p-1 text-sm" defaultValue={langOfInformant}>
             <option value="">Select Language</option>
             <option value="english">English</option>
             <option value="spanish">Spanish</option>
@@ -265,16 +298,19 @@ function UCSDInfo() {
 }
 
 
-export function Demographics() {
+export function Demographics({subjectDem}: {
+  subjectDem: SubjectDemographics[]
+}
+) {
     return (
       <div className="p-20 space-y-5">
 
         <div className="flex space-x-5">
-          <GeneralDemographics />
+          <GeneralDemographics subjectDem={subjectDem}/>
           
         </div>
         <div className="flex space-x-5">
-          <LanguageInformation />
+          <LanguageInformation subjectDem={subjectDem}/>
         </div>
 
       </div>

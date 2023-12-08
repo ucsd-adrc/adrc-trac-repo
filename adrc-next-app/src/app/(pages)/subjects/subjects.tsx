@@ -232,7 +232,7 @@ export function Subjects({
   initialIndex: number;
   subjectDemList: SubjectDemographics[];
 }) {
-
+  
   const [subjectList, setSubjectList] = useState(subjectlist)
   const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
@@ -318,7 +318,6 @@ export function Subjects({
 
 
   useEffect(() => {
-    console.log(subjectList[currIndex])
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
@@ -327,7 +326,7 @@ export function Subjects({
 
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
-    Demographics: () => <Demographics />,
+    Demographics: () => <Demographics subjectDem={subjectDemList}/>,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
