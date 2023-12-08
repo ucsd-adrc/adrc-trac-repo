@@ -27,7 +27,7 @@ export function Recruitments({
   ) => void;
 }) {
   const [tableData, setTableData] = useState<PhysicianData[]>([]);
-  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(DefaultRecruitmentInfoData)
+  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(DefaultRecruitmentInfoData);
   useEffect(() => {
     (async () => {
       const medRecords = subjectID ? await getDataByID(subjectID, ENDPOINTS.med_records, DefaultMedRecordData) : [DefaultMedRecordData]
@@ -45,7 +45,9 @@ export function Recruitments({
         respDate: medrecord.response_date,
         note: medrecord.request_note,
       }));
+
       setTableData(table_data);
+      setRecruitmentData(recInfo[0]);
     })();
   }, [subjectID]);
 
