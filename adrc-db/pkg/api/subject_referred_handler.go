@@ -72,20 +72,41 @@ func (s *SubjectReferredHandler) GetSubjectReferredRange(w http.ResponseWriter, 
 	render.Render(w, r, domain.GetSubjectReferredRangeRenderer(SubjectReferreds, total, lastEvalKey))
 }
 
-// Handle HTTP GET request for SubjectReferred entries by protocolID.
+// Handle HTTP GET request for SubjectReferred entries by ID.
+// ?queryBy={protocol | subject}: mandatory, selects which id to query by
 // Send err response if URL params are invalid.
 // Send err response if internal errors arise.
 // Rely on Renderer for JSON response.
 func (s *SubjectReferredHandler) GetSubjectReferred(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, SubjectReferredIdUrlParam)
+	// Parse ?queryBy={protocol | subject}
+	if !r.URL.Query().Has("queryBy") {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("missing required query param: ?queryBy={protocol | subject}")))
+		return
+	}
 
-	protocolId, err := strconv.Atoi(idParam)
+	var readByFunc func(int) ([]domain.SubjectReferred, error)
+	queryBy := r.URL.Query().Get("queryBy")
+
+	switch queryBy {
+	case "protocol":
+		readByFunc = s.SubjectReferredClient.ReadByProtocolID
+	case "subject":
+		readByFunc = s.SubjectReferredClient.ReadBySubjectID
+	default:
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (queryBy). Expected: protocol | subject, Got: %s", queryBy)))
+		return
+	}
+
+	// Parse /{id}
+	idParam := chi.URLParam(r, SubjectReferredIdUrlParam)
+	id, err := strconv.Atoi(idParam)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectReferredIdUrlParam, idParam)))
 		return
 	}
 
-	SubjectReferred, err := s.SubjectReferredClient.ReadByProtocolID(protocolId)
+	// call selected client query function
+	SubjectReferred, err := readByFunc(id)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectReferredRenderer([]domain.SubjectReferred{}))

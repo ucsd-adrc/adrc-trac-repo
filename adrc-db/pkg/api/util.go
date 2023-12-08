@@ -160,6 +160,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(StaffRoute, func(r chi.Router) {
 		r.Get("/", staffHandler.GetStaff)
 		r.Get("/{id}", staffHandler.GetStaffByID)
+		r.Patch("/{id}", staffHandler.PatchStaff)
+
 	})
 
 	// Route for endpoint: /protocol

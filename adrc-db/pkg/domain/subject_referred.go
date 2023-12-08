@@ -12,6 +12,7 @@ type SubjectReferred struct {
 	CreateBy               string    `json:"create_by" validate:"required"`
 	SubjectID              int64     `json:"subject_id" validate:"required"`
 	ProtocolID             int       `json:"protocol_id"`
+	ProtocolTitle          string    `json:"protocol_title"`
 	ProtocolKey            string    `json:"protocol_key"`
 	StatusID               int       `json:"subject_referred_status_id"`
 	StatusDate             NullDate  `json:"subject_referred_status_date" validate:"omitempty"`
@@ -31,6 +32,7 @@ type SubjectReferred struct {
 
 type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
+	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
 	ReadAll() ([]SubjectReferred, error)
 	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
