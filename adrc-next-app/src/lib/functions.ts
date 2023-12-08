@@ -20,9 +20,11 @@ export async function getDataByID<Data>(id: number, endpoint: ValueOf<typeof END
   const url = `${endpoint}/${id}`
 
   // async fetch
+  // log network errs (next conditional handles return on failure)
   const response = await fetch(url).catch(err => console.log(err))
 
   // log unsuccessful requests
+  // return defaultData on failure
   if (!response?.ok) {
     console.log(`Failed to fetch ${url}: ${response?.status}`)
     return [defaultData]
@@ -33,6 +35,11 @@ export async function getDataByID<Data>(id: number, endpoint: ValueOf<typeof END
 
   // retrieve data from response
   const data = (await json)?.data
+
+  // check for empty list (return default otherwise)
+  if (!data.length) {
+    return [defaultData]
+  }
 
   // return serversideprop (data)
   return data
