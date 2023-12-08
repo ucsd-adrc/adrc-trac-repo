@@ -20,7 +20,7 @@ import { Congitive } from "./(congitive)/congitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { getInitials } from "@/lib/functions";
+import { getInitials, generateChangeHandler } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 
 function Header({
@@ -250,71 +250,16 @@ export function Subjects({
   }
 
   // handle setting data
-  const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    // require "Enter" if Keyboard event
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
-    }
-
-    // require "ctrl+Enter" for textarea elements
-    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-      return
-    }
-
-    // otherwise, trigger on any Focus (blur) event
-    const { name, value, checked, type } = (event.target as HTMLInputElement)
-    const fieldname = (name as keyof SubjectData)
-    const newVal = (() => {
-      switch (type) {
-        case 'checkbox':
-          return checked
-        case 'select-one':
-        case 'number':
-        case 'radio':
-          return Number(value)
-        default:
-          return value
-      }
-    })()
-
-    // require change to target to trigger update
-    if (currSubject[fieldname] === newVal) {
-      return
-    }
-
-    setSubjectList(subjectList.map((subject, ind) => {
-      // modifications only apply to current subject
-      if (ind !== currIndex) {
-        return subject;
-      }
-
-      // use spread operator to deep copy, modifying the changed field
-      const newSubject = {
-        ...subject,
-        [fieldname]: newVal,
-      }
-
-      // handle initial generation
-      newSubject.initials = getInitials(newSubject)
-
-      // push changes to db using subject endpoint's PATCH handler
-      fetch(`${ENDPOINTS.subjects}/${currSubject.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ [fieldname]: newVal })
-        }
-      )
-        .catch(err => console.log(err))
-        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
-
-      // map to subject w/ changes to field + generated initials
-      return newSubject
-    }))
-  }
-
+  const handleChange = generateChangeHandler(
+    currSubject, 
+    subjectlist, 
+    currIndex, 
+    ENDPOINTS.subjects, 
+    (data: SubjectData) => {
+      data.initials = getInitials(data)
+    }, 
+    setSubjectList
+  )
 
   useEffect(() => {
     console.log(subjectList[currIndex])
