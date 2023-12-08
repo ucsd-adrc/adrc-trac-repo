@@ -10,7 +10,13 @@
                 "**/node_modules/**"
             ],
             "outFiles": [
-                "${workspaceFolder}/**/*.js",
+                "${workspaceFolder}/adrc-next-app/.next/server/**/*.js",
+                "!**/node_modules/**"
+            ],
+            "sourceMaps": true,
+            "localRoot": "${workspaceFolder}/adrc-next-app",
+            "resolveSourceMapLocations": [
+                "${workspaceFolder}/adrc-next-app/**",
                 "!**/node_modules/**"
             ],
             "type": "node"
