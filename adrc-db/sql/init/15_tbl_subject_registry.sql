@@ -46,7 +46,7 @@ create table adrc.tbl_subject_registry
     demographic_veteran                                         varchar(255),
     demographic_consent_caregiver                               varchar(255),
     release_records_signed                                      varchar(255),
-    release_records_physician                                   int,
+    release_records_physician                                   varchar(255),
     demographic_consent_comment                                 text,
     consents_homebound                                          boolean,
     demographic_access_to_transportation                        boolean,
