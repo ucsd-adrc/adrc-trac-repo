@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Attach by Process ID",
+            "name": "Node: Attach by Process ID",
             "processId": "${command:PickProcess}",
             "request": "attach",
             "skipFiles": [
