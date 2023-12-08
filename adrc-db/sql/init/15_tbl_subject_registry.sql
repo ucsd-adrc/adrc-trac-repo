@@ -39,7 +39,7 @@ create table adrc.tbl_subject_registry
     demographic_procedure_agree_consent_saliva_note             text,
     demographic_agree_outside_contact                           varchar(255),
     demographic_agree_consent_surrogate_signed                  varchar(255),
-    surrogate_date                                              date,
+    surrogate_date                                              varchar(255),
     demographic_procedure_agree_consent_stool                   varchar(255),
     demographic_procedure_agree_consent_skin_punch              varchar(255),
     demographic_procedure_agree_consent_tcd_pwv                 varchar(255),
