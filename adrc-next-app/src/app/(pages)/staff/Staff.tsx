@@ -10,6 +10,7 @@ import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV } from "
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { getFullName } from "../subjects/page";
 import { StaffData } from "./page";
+import { create } from "domain";
 
 function SearchBar() {
   return (
@@ -68,6 +69,7 @@ const StaffInfo = ({ className, ...props }: {
 
   const prop = props && 'props' in props && props.props ? props.props: {}
   const id = 'id' in prop && typeof(prop.id) === 'number'  ? prop.id: 0
+  console.log(prop, id)
   const firstName = 'first_name' in prop && typeof(prop.first_name) === 'string' ? prop.first_name: ""
   const middleName = 'middle_name' in prop && typeof(prop.middle_name) === 'string' ? prop.middle_name: ""
   const lastName = 'last_name' in prop && typeof(prop.last_name) === 'string' ? prop.last_name: ""
@@ -77,8 +79,8 @@ const StaffInfo = ({ className, ...props }: {
   const tel = 'tel_primary' in prop && typeof(prop.tel_primary) === 'string' ? prop.tel_primary: ""
   const email = 'email' in prop && typeof(prop.email) === 'string' ? prop.email: ""
   const fax = 'fax_primary' in prop && typeof(prop.fax_primary) === 'string' ? prop.fax_primary: ""
-  const createDate = 'create_date' in prop && typeof(prop.create_date) === 'string' ? prop.create_date.split("-"): undefined
-
+  const createDate = 'create_date' in prop && typeof(prop.create_date) === 'string' ? prop.create_date.substring(0, 10): ""
+  
   return (
     <div className="space-y-5">
       <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
@@ -129,6 +131,7 @@ const StaffInfo = ({ className, ...props }: {
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
+            defaultValue={createDate}
           />
         </div>
       </div>
