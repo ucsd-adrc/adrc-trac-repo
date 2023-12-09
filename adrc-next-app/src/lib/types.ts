@@ -27,7 +27,7 @@ export const DefaultMedRecordData = {
 export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultRecruitmentInfoData = {
-    id: 1,
+    id: 0,
     subject_id: 1,
     exclude_all_protocols: false,
     exclude_all_date: "",
