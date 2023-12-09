@@ -235,39 +235,29 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 	}
 
 	// Attempt to parse response body as JSON
-	var raw json.RawMessage
-	if err := json.Unmarshal(data, &raw); err != nil {
-		t.Errorf("unexpected error while parsing response body, got: %v", err)
-	}
-
-	var gotData struct {
-		Data []T
-	}
 	var gotEntry struct {
 		Data T
+	}
+	var gotData struct {
+		Data []T
 	}
 	var errMsg struct {
 		Status string
 		Error  string
 	}
 
-	switch {
-	case json.Valid([]byte(fmt.Sprintf(`{"Data": [%s]}`, raw))):
-		if err := json.Unmarshal(raw, &gotData); err != nil {
-			t.Errorf("unexpected error while parsing response body, got: %v", err)
-		}
-	case json.Valid([]byte(fmt.Sprintf(`{"Data": %s}`, raw))):
-		if err := json.Unmarshal(raw, &gotEntry); err != nil {
-			t.Errorf("unexpected error while parsing response body, got: %v", err)
-		} else {
-			gotData.Data = []T{gotEntry.Data}
-		}
-	default:
-		if err := json.Unmarshal(raw, &errMsg); err != nil {
-			t.Errorf("unexpected error while parsing response body, got: %v", err)
-		} else {
-			t.Errorf("server responded with internal error: %v", errMsg)
-		}
+	parseEntryErr := json.Unmarshal(data, &gotEntry)
+	parseDataErr := json.Unmarshal(data, &gotData)
+	parseErrMsgErr := json.Unmarshal(data, &errMsg)
+
+	if parseEntryErr == nil {
+		gotData.Data = []T{gotEntry.Data}
+	} else if parseDataErr == nil {
+		// pass
+	} else if parseErrMsgErr == nil {
+		t.Errorf("server responded with internal error: %v", errMsg)
+	} else {
+		t.Errorf("unknown json response format, got: %v", data)
 	}
 
 	// Attempt to validate struct
