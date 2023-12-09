@@ -10,6 +10,7 @@ import {
   ENUM_REFERRAL_SRC,
   ENUM_YES_NO,
   ENDPOINTS,
+  CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, DefaultSubject, RecruitmentInfoData } from "@/lib/types";
 
@@ -101,9 +102,9 @@ export function Recruitments({
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
-              defaultValue={
-                recruitmentData.exclude_all_protocols ? 0 : 1
-              }
+              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
+                exclude_all_protocols: recruitmentData.exclude_all_protocols,
+              })}
               key={recruitmentData.exclude_all_protocols ? 0 : 1}
               onChange={changeHandler}
             />

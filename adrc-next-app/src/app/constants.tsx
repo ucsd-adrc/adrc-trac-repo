@@ -161,6 +161,14 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({
+  exclude_all_protocols,
+}: {
+  exclude_all_protocols: boolean
+}) => ({
+  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
+})
+
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_normal,
   subject_dx_mci,
