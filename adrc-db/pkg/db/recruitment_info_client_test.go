@@ -88,7 +88,7 @@ func TestRecruitmentInfoClient_Create(t *testing.T) {
 		{
 			name:            "Subject 1 - recruitment entry (valid - default\\blank)",
 			recruitmentInfo: domain.RecruitmentInfo{SubjectID: 1},
-			wantErr:         true,
+			wantErr:         false,
 		},
 	}
 	for _, tc := range tests {
