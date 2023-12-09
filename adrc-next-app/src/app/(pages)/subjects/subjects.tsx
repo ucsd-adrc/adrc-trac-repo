@@ -18,8 +18,6 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { createQueryString } from "@/lib/utils";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { getInitials, generateChangeHandler } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 
@@ -236,17 +234,13 @@ export function Subjects({
   const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
-  const router = useRouter()
-  const pathname = usePathname()
-  const currParams = useSearchParams()!
-
   // updates index state as well as query param
   const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
     setIndex(value)
-
-    const id = subjectList[value.valueOf() as number].id;
-    const newRoute = `${pathname}?${createQueryString('id', `${id}`, currParams)}`
-    router.replace(newRoute);
+    const url = new URL(window.location.href)
+    const id = subjectList[value.valueOf() as number].id
+    url.searchParams.set('id', `${id}`)
+    window.history.replaceState(null, "", url)
   }
 
   // handle setting data

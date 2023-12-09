@@ -14,12 +14,11 @@ import {
   useState,
 } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
-import { cn, createQueryString } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ProtocolData, StaffData } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 function getProtocolName(data: { id: number; title: string }) {
   return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
@@ -204,23 +203,15 @@ export default function Protocols({
     protocolList[currIndex],
   );
 
-  const router = useRouter();
-  const pathname = usePathname();
-  const currParams = useSearchParams()!;
-
   // updates index state as well as query param
   const handleSetIndex: Dispatch<SetStateAction<number>> = (
     value: SetStateAction<number>,
   ) => {
     setIndex(value);
-
-    const id = protocolList[value.valueOf() as number].id;
-    const newRoute = `${pathname}?${createQueryString(
-      "id",
-      `${id}`,
-      currParams,
-    )}`;
-    router.replace(newRoute);
+    const url = new URL(window.location.href)
+    const id = protocolList[value.valueOf() as number].id
+    url.searchParams.set('id', `${id}`)
+    window.history.replaceState(null, "", url)
   };
 
   // handle setting data
