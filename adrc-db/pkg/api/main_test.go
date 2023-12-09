@@ -255,15 +255,35 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 	var gotData struct {
 		Data []T
 	}
+	var postResp struct {
+		ID int64
+	}
 
 	parseEntryErr := json.Unmarshal(data, &gotEntry)
 	parseDataErr := json.Unmarshal(data, &gotData)
-	if parseEntryErr == nil {
+	parsePostErr := json.Unmarshal(data, &postResp)
+
+	if parseEntryErr == nil && isNotDefault(gotEntry.Data) {
 		gotData.Data = []T{gotEntry.Data}
-	} else if parseDataErr == nil {
+	} else if parseDataErr == nil && isNotDefault(gotData.Data) {
 		// pass
+	} else if parsePostErr == nil && isNotDefault(postResp) {
+		// dynamically populate the "ID" field of generic T
+		// -- relies on faith that ID exists in all fields
+		var responseStruct T
+		idFieldName := "ID"
+		idField := reflect.ValueOf(&responseStruct).Elem().FieldByName(idFieldName)
+		if !idField.IsValid() && !idField.CanSet() {
+			t.Errorf("expected field [%s] not found in type [%T]", idFieldName, responseStruct)
+		}
+		idField.SetInt(postResp.ID)
+
+		// place the generated struct using parsed ID from response into
+		// list of entries to get validated
+		gotData.Data = []T{responseStruct}
 	} else {
 		t.Errorf("unknown json response format, got: %v", data)
+
 	}
 
 	// Attempt to validate struct
@@ -322,4 +342,24 @@ func getNextID(dest interface{}, tableName string) error {
 	`
 	sequenceName := fmt.Sprintf(`%s_id_seq`, tableName)
 	return testMgr.dbClient.DB().Get(dest, query, sequenceName)
+}
+
+func isNotDefault(Data interface{}) bool {
+	dataValue := reflect.ValueOf(Data)
+
+	// handle slices: check for any non-default entries
+	if dataValue.Kind() == reflect.Slice {
+		for i := 0; i < dataValue.Len(); i++ {
+			dataEntry := dataValue.Index(i)
+			if dataEntry.IsValid() && !dataEntry.IsZero() {
+				return true
+			}
+		}
+
+		// empty or only contains default values within
+		return false
+	}
+
+	// handle any other types
+	return dataValue.IsValid() && !dataValue.IsZero()
 }
