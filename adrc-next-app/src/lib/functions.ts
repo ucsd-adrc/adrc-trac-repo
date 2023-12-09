@@ -120,3 +120,17 @@ export function generateChangeHandler<Data extends { id: number }>(
     }))
   }
 }
+
+// Generate a custom setState what will update url query params
+export function generateIndexHandler<Data extends { id: number }>(
+  dataList: Data[],
+  setIndex: (value: SetStateAction<number>) => void
+) : Dispatch<SetStateAction<number>> {
+  return (value: SetStateAction<number>) => {
+    setIndex(value)
+    const url = new URL(window.location.href)
+    const id = dataList[value.valueOf() as number].id
+    url.searchParams.set('id', `${id}`)
+    window.history.replaceState(null, "", url)
+  }
+}

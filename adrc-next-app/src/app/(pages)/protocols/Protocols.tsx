@@ -19,6 +19,7 @@ import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ProtocolData, StaffData } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { generateChangeHandler, generateIndexHandler } from "@/lib/functions";
 
 function getProtocolName(data: { id: number; title: string }) {
   return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
@@ -204,15 +205,7 @@ export default function Protocols({
   );
 
   // updates index state as well as query param
-  const handleSetIndex: Dispatch<SetStateAction<number>> = (
-    value: SetStateAction<number>,
-  ) => {
-    setIndex(value);
-    const url = new URL(window.location.href)
-    const id = protocolList[value.valueOf() as number].id
-    url.searchParams.set('id', `${id}`)
-    window.history.replaceState(null, "", url)
-  };
+  const handleSetIndex = generateIndexHandler(protocolList, setIndex)
 
   // handle setting data
   const handleChange = generateChangeHandler<ProtocolData>(

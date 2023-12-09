@@ -18,7 +18,7 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { getInitials, generateChangeHandler, generateIndexHandler } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 
 function Header({
@@ -235,13 +235,7 @@ export function Subjects({
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
   // updates index state as well as query param
-  const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
-    setIndex(value)
-    const url = new URL(window.location.href)
-    const id = subjectList[value.valueOf() as number].id
-    url.searchParams.set('id', `${id}`)
-    window.history.replaceState(null, "", url)
-  }
+  const handleSetIndex = generateIndexHandler(subjectList, setIndex)
 
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
