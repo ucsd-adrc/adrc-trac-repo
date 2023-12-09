@@ -13,7 +13,8 @@ import (
 )
 
 const RecruitmentInfoRoute = "/subject_recruitment"
-const recruitmentInfoIdUrlParam = "subject_id"
+const recruitmentInfoGetIdUrlParam = "subject_id"
+const recruitmentInfoPatchIdUrlParam = "id"
 
 type RecruitmentInfoHandler struct {
 	recruitmentInfoClient domain.RecruitmentInfoAccessor
@@ -33,11 +34,11 @@ func NewRecruitmentInfoHandler(recruitmentInfoClient domain.RecruitmentInfoAcces
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.
 func (handler *RecruitmentInfoHandler) GetRecruitmentInfo(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, recruitmentInfoIdUrlParam)
+	idParam := chi.URLParam(r, recruitmentInfoGetIdUrlParam)
 
 	subjId, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", recruitmentInfoIdUrlParam, idParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", recruitmentInfoGetIdUrlParam, idParam)))
 		return
 	}
 
@@ -82,11 +83,11 @@ func (s *RecruitmentInfoHandler) PostRecruitmentInfo(w http.ResponseWriter, r *h
 func (s *RecruitmentInfoHandler) PatchRecruitmentInfo(w http.ResponseWriter, r *http.Request) {
 	var recruitmentInfo domain.RecruitmentInfo
 
-	idParam := chi.URLParam(r, recruitmentInfoIdUrlParam)
+	idParam := chi.URLParam(r, recruitmentInfoPatchIdUrlParam)
 
-	subjID, err := strconv.Atoi(idParam)
+	id, err := strconv.ParseInt(idParam, 10, 64)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", recruitmentInfoIdUrlParam, idParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", recruitmentInfoPatchIdUrlParam, idParam)))
 		return
 	}
 
@@ -96,7 +97,7 @@ func (s *RecruitmentInfoHandler) PatchRecruitmentInfo(w http.ResponseWriter, r *
 		return
 	}
 
-	resRecruitmentInfo, err := s.recruitmentInfoClient.Update(int64(subjID), recruitmentInfo, fields)
+	resRecruitmentInfo, err := s.recruitmentInfoClient.Update(id, recruitmentInfo, fields)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
