@@ -221,7 +221,7 @@ func GenerateRequest(endpoint string, method string, payloadMap map[string]inter
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
 }
 
-func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, t *testing.T) {
+func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, expectedErr bool, t *testing.T) {
 	// Validate HTTP repsonse headers first
 	if !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
@@ -234,6 +234,20 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 		t.Errorf("unexpected error while reading response body, got: %v", err)
 	}
 
+	// handle errors first
+	if res.StatusCode != 200 {
+		var errMsg struct {
+			Status string
+			Error  string
+		}
+		parseErrMsgErr := json.Unmarshal(data, &errMsg)
+		if (parseErrMsgErr == nil) != expectedErr {
+			t.Errorf("expected error: %t, got: %v", expectedErr, errMsg)
+		}
+
+		return
+	}
+
 	// Attempt to parse response body as JSON
 	var gotEntry struct {
 		Data T
@@ -241,21 +255,13 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 	var gotData struct {
 		Data []T
 	}
-	var errMsg struct {
-		Status string
-		Error  string
-	}
 
 	parseEntryErr := json.Unmarshal(data, &gotEntry)
 	parseDataErr := json.Unmarshal(data, &gotData)
-	parseErrMsgErr := json.Unmarshal(data, &errMsg)
-
 	if parseEntryErr == nil {
 		gotData.Data = []T{gotEntry.Data}
 	} else if parseDataErr == nil {
 		// pass
-	} else if parseErrMsgErr == nil {
-		t.Errorf("server responded with internal error: %v", errMsg)
 	} else {
 		t.Errorf("unknown json response format, got: %v", data)
 	}

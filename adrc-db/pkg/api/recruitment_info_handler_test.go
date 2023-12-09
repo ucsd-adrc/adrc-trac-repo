@@ -133,7 +133,7 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, t)
+			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, tc.wantErr, t)
 		})
 	}
 }
@@ -150,98 +150,98 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "[1. bool update check] id:1 (exclude_all_protocols => True): success",
+			name:            "[1 bool update check] id:1 (exclude_all_protocols => True): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
 			payload:         map[string]interface{}{"exclude_all_protocols": true},
 			wantErr:         false,
 		},
 		{
-			name:            "[1. idempotency check] id:1 (exclude_all_protocols => True): success",
+			name:            "[1 idempotency check] id:1 (exclude_all_protocols => True): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
 			payload:         map[string]interface{}{"exclude_all_protocols": true},
 			wantErr:         false,
 		},
 		{
-			name:            "[1. cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
+			name:            "[1 cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: false},
 			payload:         map[string]interface{}{"exclude_all_protocols": false},
 			wantErr:         false,
 		},
 		{
-			name:            "[2. date update check] id:1 (exclude_all_date => TestDate): success",
+			name:            "[2 date update check] id:1 (exclude_all_date => TestDate): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			payload:         map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[2. idempotency check] id:1 (exclude_all_date => TestDate): success",
+			name:            "[2 idempotency check] id:1 (exclude_all_date => TestDate): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			payload:         map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[2. cleanup \\ reset] id:1 (exclude_all_date => Null): success",
+			name:            "[2 cleanup \\ reset] id:1 (exclude_all_date => Null): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{}},
 			payload:         map[string]interface{}{"exclude_all_date": domain.NullDate{}},
 			wantErr:         false,
 		},
 		{
-			name:            "[3. text update check] id:1 (exclude_all_reason => \"test text change\"): success",
+			name:            "[3 text update check] id:1 (exclude_all_reason => \"test text change\"): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsReason: "test text change"},
 			payload:         map[string]interface{}{"exclude_all_reason": "test text change"},
 			wantErr:         false,
 		},
 		{
-			name:            "[3. idempotency check] id:1 (exclude_all_reason => \"test text change\"): success",
+			name:            "[3 idempotency check] id:1 (exclude_all_reason => \"test text change\"): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsReason: "test text change"},
 			payload:         map[string]interface{}{"exclude_all_reason": "test text change"},
 			wantErr:         false,
 		},
 		{
-			name:            "[3. cleanup \\ reset] id:1 (exclude_all_reason => Null): success",
+			name:            "[3 cleanup \\ reset] id:1 (exclude_all_reason => Null): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsReason: ""},
 			payload:         map[string]interface{}{"exclude_all_reason": ""},
 			wantErr:         false,
 		},
 		{
-			name:            "[4. fkey id update check] id:1 (referral_source_id => 3): success",
+			name:            "[4 fkey id update check] id:1 (referral_source_id => 3): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 3},
 			payload:         map[string]interface{}{"referral_source_id": 3},
 			wantErr:         false,
 		},
 		{
-			name:            "[4. idempotency check] id:1 (referral_source_id => 3): success",
+			name:            "[4 idempotency check] id:1 (referral_source_id => 3): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 3},
 			payload:         map[string]interface{}{"referral_source_id": 3},
 			wantErr:         false,
 		},
 		{
-			name:            "[4. cleanup \\ reset] id:1 (referral_source_id => 1): success",
+			name:            "[4 cleanup \\ reset] id:1 (referral_source_id => 1): success",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 1},
 			payload:         map[string]interface{}{"referral_source_id": 1},
 			wantErr:         false,
 		},
 		{
-			name:            "[5. check invalid id] id:0 (exclude_all_protocols => True): err no rows",
+			name:            "[5 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
 			id:              0,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
 			payload:         map[string]interface{}{"exclude_all_protocols": nil},
 			wantErr:         true,
 		},
 		{
-			name:            "[6. check invalid fkey id] id:1 (referral_source_id => 100): err",
+			name:            "[6 check invalid fkey id] id:1 (referral_source_id => 100): err",
 			id:              1,
 			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 100},
 			payload:         map[string]interface{}{"referral_source_id": 100},
@@ -261,7 +261,7 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, t)
+			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, tc.wantErr, t)
 		})
 	}
 }
