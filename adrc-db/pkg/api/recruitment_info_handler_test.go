@@ -4,7 +4,9 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http/httptest"
+	"reflect"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
@@ -85,55 +87,102 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "[bool upload check] id:1 (exclude_all_protocols => True): success",
-			id:              1,
+			name:            "[bool upload check] id:2 (exclude_all_protocols => True): success",
+			id:              2,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
-			payload:         map[string]interface{}{"exclude_all_protocols": true},
+			payload:         map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
 			wantErr:         false,
 		},
 		{
-			name:            "[date upload check] id:1 (exclude_all_date => TestDate): success",
-			id:              1,
+			name:            "[date upload check] id:2 (exclude_all_date => TestDate): success",
+			id:              2,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			payload:         map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			payload:         map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[text upload check] id:1 (exclude_all_reason => \"test text change\"): success",
-			id:              1,
+			name:            "[text upload check] id:2 (exclude_all_reason => \"test text change\"): success",
+			id:              2,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsReason: "test text change"},
-			payload:         map[string]interface{}{"exclude_all_reason": "test text change"},
+			payload:         map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
 			wantErr:         false,
 		},
 		{
-			name:            "[fkey id upload check] id:1 (referral_source_id => 3): success",
-			id:              1,
+			name:            "[fkey id upload check] id:2 (referral_source_id => 3): success",
+			id:              2,
 			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 3},
-			payload:         map[string]interface{}{"referral_source_id": 3},
+			payload:         map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
 			wantErr:         false,
 		},
 		{
-			name:            "[check invalid fkey id] id:1 (referral_source_id => 100): err",
-			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 100},
-			payload:         map[string]interface{}{"referral_source_id": 100},
+			name:            "[check invalid fkey id] id:2 (referral_source_id => 100): err",
+			id:              2,
+			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 200},
+			payload:         map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
 			wantErr:         true,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
 			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
+				"subject_id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
 			req := GenerateRequest(api.RecruitmentInfoRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_recruitment"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
 			handler.PostRecruitmentInfo(rec, req)
 
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, tc.wantErr, t)
+			// Validate HTTP repsonse headers first
+			if !reflect.DeepEqual(res.Header, jsonHeader) {
+				t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
+			}
+
+			// Attempt to read response body
+			var data []byte
+			data, err := io.ReadAll(res.Body)
+			if err != nil {
+				t.Errorf("unexpected error while reading response body, got: %v", err)
+			}
+
+			// handle errors first
+			if res.StatusCode != 200 && res.StatusCode != 201 {
+				var errMsg struct {
+					Status string
+					Error  string
+				}
+				parseErrMsgErr := json.Unmarshal(data, &errMsg)
+				if (parseErrMsgErr == nil) != tc.wantErr {
+					t.Errorf("expected error: %t, got: %v", tc.wantErr, errMsg)
+				}
+
+				return
+			}
+
+			var postResponse struct {
+				Id int64
+			}
+			if parseErr := json.Unmarshal(data, &postResponse); parseErr != nil {
+				t.Errorf("unexpected error while parsing json body, got: %v", parseErr)
+			}
+
+			if postResponse.Id != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, postResponse.Id)
+			}
+
+			// cleanup afterwards
+			if err := client.DeleteByID(postResponse.Id); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
 		})
 	}
 }

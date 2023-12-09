@@ -110,7 +110,7 @@ func TestRecruitmentInfoClient_Create(t *testing.T) {
 			}
 
 			if got != expectedId {
-				t.Errorf("expected: %v, got: %v", expectedId, got)
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards

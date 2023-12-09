@@ -57,16 +57,16 @@ func (handler *RecruitmentInfoHandler) GetRecruitmentInfo(w http.ResponseWriter,
 
 // Handle HTTP POST request for inserting a single recruitmentInfo into database.
 // Send err response if Payload Parser found any issues with user input.
-// Send generated ID in OK response if subject was successfully created.
+// Send generated ID in OK response if recruitmentInfo was successfully created.
 func (s *RecruitmentInfoHandler) PostRecruitmentInfo(w http.ResponseWriter, r *http.Request) {
-	var subject domain.RecruitmentInfo
+	var recruitmentInfo domain.RecruitmentInfo
 
-	if errRender := ParsePayloadPOST[domain.RecruitmentInfo](s.validate, r, &subject); errRender != nil {
+	if errRender := ParsePayloadPOST[domain.RecruitmentInfo](s.validate, r, &recruitmentInfo); errRender != nil {
 		render.Render(w, r, errRender)
 		return
 	}
 
-	id, err := s.recruitmentInfoClient.Create(subject)
+	id, err := s.recruitmentInfoClient.Create(recruitmentInfo)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
@@ -75,11 +75,11 @@ func (s *RecruitmentInfoHandler) PostRecruitmentInfo(w http.ResponseWriter, r *h
 	render.Render(w, r, domain.PostRecruitmentInfoRenderer(id))
 }
 
-// Handle HTTP PATCH request for inserting a single subject into database.
+// Handle HTTP PATCH request for inserting a single recruitmentInfo into database.
 // Send err response if URL params are invalid.
 // Send err response if Payload Parser found any issues with user input.
 // Send err response if internal errors arise.
-// Send updated data in OK response if subject was successfully updated.
+// Send updated data in OK response if recruitmentInfo was successfully updated.
 func (s *RecruitmentInfoHandler) PatchRecruitmentInfo(w http.ResponseWriter, r *http.Request) {
 	var recruitmentInfo domain.RecruitmentInfo
 

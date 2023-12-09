@@ -235,7 +235,7 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 	}
 
 	// handle errors first
-	if res.StatusCode != 200 {
+	if res.StatusCode != 200 && res.StatusCode != 201 {
 		var errMsg struct {
 			Status string
 			Error  string
@@ -313,3 +313,13 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 }
 
 var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
+
+func getNextID(dest interface{}, tableName string) error {
+	query := `
+		SELECT last_value + increment_by
+		FROM pg_sequences
+		WHERE sequencename = $1 AND schemaname = 'test';
+	`
+	sequenceName := fmt.Sprintf(`%s_id_seq`, tableName)
+	return testMgr.dbClient.DB().Get(dest, query, sequenceName)
+}
