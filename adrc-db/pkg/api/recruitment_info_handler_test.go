@@ -80,40 +80,46 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 	handler := api.NewRecruitmentInfoHandler(client, testMgr.v)
 
 	tests := []struct {
-		name    string
-		id      int64
-		payload map[string]interface{}
-		wantErr bool
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
 	}{
 		{
-			name:    "[bool upload check] id:2 (exclude_all_protocols => True): success",
-			id:      2,
-			payload: map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
-			wantErr: false,
+			name:     "[bool upload check] id:2 (exclude_all_protocols => True): success",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
+			expected: map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
+			wantErr:  false,
 		},
 		{
-			name:    "[date upload check] id:2 (exclude_all_date => TestDate): success",
-			id:      2,
-			payload: map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			wantErr: false,
+			name:     "[date upload check] id:2 (exclude_all_date => TestDate): success",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
 		},
 		{
-			name:    "[text upload check] id:2 (exclude_all_reason => \"test text change\"): success",
-			id:      2,
-			payload: map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
-			wantErr: false,
+			name:     "[text upload check] id:2 (exclude_all_reason => \"test text change\"): success",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
+			expected: map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
+			wantErr:  false,
 		},
 		{
-			name:    "[fkey id upload check] id:2 (referral_source_id => 3): success",
-			id:      2,
-			payload: map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
-			wantErr: false,
+			name:     "[fkey id upload check] id:2 (referral_source_id => 3): success",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
+			expected: map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
+			wantErr:  false,
 		},
 		{
-			name:    "[check invalid fkey id] id:2 (referral_source_id => 100): err",
-			id:      2,
-			payload: map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
-			wantErr: true,
+			name:     "[check invalid fkey id] id:2 (referral_source_id => 100): err",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
+			expected: map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
+			wantErr:  true,
 		},
 	}
 
@@ -186,94 +192,109 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 	handler := api.NewRecruitmentInfoHandler(client, testMgr.v)
 
 	tests := []struct {
-		name    string
-		id      int64
-		payload map[string]interface{}
-		wantErr bool
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
 	}{
 		{
-			name:    "[1 bool update check] id:1 (exclude_all_protocols => True): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_protocols": true},
-			wantErr: false,
+			name:     "[1 bool update check] id:1 (exclude_all_protocols => True): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": true},
+			expected: map[string]interface{}{"exclude_all_protocols": true},
+			wantErr:  false,
 		},
 		{
-			name:    "[1 idempotency check] id:1 (exclude_all_protocols => True): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_protocols": true},
-			wantErr: false,
+			name:     "[1 idempotency check] id:1 (exclude_all_protocols => True): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": true},
+			expected: map[string]interface{}{"exclude_all_protocols": true},
+			wantErr:  false,
 		},
 		{
-			name:    "[1 cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_protocols": false},
-			wantErr: false,
+			name:     "[1 cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": false},
+			expected: map[string]interface{}{"exclude_all_protocols": false},
+			wantErr:  false,
 		},
 		{
-			name:    "[2 date update check] id:1 (exclude_all_date => TestDate): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			wantErr: false,
+			name:     "[2 date update check] id:1 (exclude_all_date => TestDate): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
 		},
 		{
-			name:    "[2 idempotency check] id:1 (exclude_all_date => TestDate): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			wantErr: false,
+			name:     "[2 idempotency check] id:1 (exclude_all_date => TestDate): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
 		},
 		{
-			name:    "[2 cleanup \\ reset] id:1 (exclude_all_date => Null): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_date": domain.NullDate{}},
-			wantErr: false,
+			name:     "[2 cleanup \\ reset] id:1 (exclude_all_date => Null): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_date": domain.NullDate{}},
+			expected: map[string]interface{}{"exclude_all_date": domain.NullDate{}},
+			wantErr:  false,
 		},
 		{
-			name:    "[3 text update check] id:1 (exclude_all_reason => \"test text change\"): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_reason": "test text change"},
-			wantErr: false,
+			name:     "[3 text update check] id:1 (exclude_all_reason => \"test text change\"): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_reason": "test text change"},
+			expected: map[string]interface{}{"exclude_all_reason": "test text change"},
+			wantErr:  false,
 		},
 		{
-			name:    "[3 idempotency check] id:1 (exclude_all_reason => \"test text change\"): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_reason": "test text change"},
-			wantErr: false,
+			name:     "[3 idempotency check] id:1 (exclude_all_reason => \"test text change\"): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_reason": "test text change"},
+			expected: map[string]interface{}{"exclude_all_reason": "test text change"},
+			wantErr:  false,
 		},
 		{
-			name:    "[3 cleanup \\ reset] id:1 (exclude_all_reason => Null): success",
-			id:      1,
-			payload: map[string]interface{}{"exclude_all_reason": ""},
-			wantErr: false,
+			name:     "[3 cleanup \\ reset] id:1 (exclude_all_reason => Null): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_reason": ""},
+			expected: map[string]interface{}{"exclude_all_reason": ""},
+			wantErr:  false,
 		},
 		{
-			name:    "[4 fkey id update check] id:1 (referral_source_id => 3): success",
-			id:      1,
-			payload: map[string]interface{}{"referral_source_id": 3},
-			wantErr: false,
+			name:     "[4 fkey id update check] id:1 (referral_source_id => 3): success",
+			id:       1,
+			payload:  map[string]interface{}{"referral_source_id": 3},
+			expected: map[string]interface{}{"referral_source_id": 3},
+			wantErr:  false,
 		},
 		{
-			name:    "[4 idempotency check] id:1 (referral_source_id => 3): success",
-			id:      1,
-			payload: map[string]interface{}{"referral_source_id": 3},
-			wantErr: false,
+			name:     "[4 idempotency check] id:1 (referral_source_id => 3): success",
+			id:       1,
+			payload:  map[string]interface{}{"referral_source_id": 3},
+			expected: map[string]interface{}{"referral_source_id": 3},
+			wantErr:  false,
 		},
 		{
-			name:    "[4 cleanup \\ reset] id:1 (referral_source_id => 1): success",
-			id:      1,
-			payload: map[string]interface{}{"referral_source_id": 1},
-			wantErr: false,
+			name:     "[4 cleanup \\ reset] id:1 (referral_source_id => 1): success",
+			id:       1,
+			payload:  map[string]interface{}{"referral_source_id": 1},
+			expected: map[string]interface{}{"referral_source_id": 1},
+			wantErr:  false,
 		},
 		{
-			name:    "[5 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
-			id:      0,
-			payload: map[string]interface{}{"exclude_all_protocols": nil},
-			wantErr: true,
+			name:     "[5 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"exclude_all_protocols": nil},
+			expected: map[string]interface{}{"exclude_all_protocols": nil},
+			wantErr:  true,
 		},
 		{
-			name:    "[6 check invalid fkey id] id:1 (referral_source_id => 100): err",
-			id:      1,
-			payload: map[string]interface{}{"referral_source_id": 100},
-			wantErr: true,
+			name:     "[6 check invalid fkey id] id:1 (referral_source_id => 100): err",
+			id:       1,
+			payload:  map[string]interface{}{"referral_source_id": 100},
+			expected: map[string]interface{}{"referral_source_id": 100},
+			wantErr:  true,
 		},
 	}
 
