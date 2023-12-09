@@ -90,35 +90,35 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 			name:     "[bool upload check] id:2 (exclude_all_protocols => True): success",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
-			expected: map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[date upload check] id:2 (exclude_all_date => TestDate): success",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expected: map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[text upload check] id:2 (exclude_all_reason => \"test text change\"): success",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
-			expected: map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[fkey id upload check] id:2 (referral_source_id => 3): success",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
-			expected: map[string]interface{}{"subject_id": 2, "referral_source_id": 3},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[check invalid fkey id] id:2 (referral_source_id => 100): err",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
-			expected: map[string]interface{}{"subject_id": 2, "referral_source_id": 200},
+			expected: map[string]interface{}{},
 			wantErr:  true,
 		},
 	}
@@ -137,50 +137,19 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 			if err := getNextID(&expectedId, "tbl_recruitment"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
-			handler.PostRecruitmentInfo(rec, req)
+			tc.expected["id"] = expectedId
 
+			// Execute the request
+			handler.PostRecruitmentInfo(rec, req)
 			res := rec.Result()
 			defer res.Body.Close()
 
-			// Validate HTTP repsonse headers first
-			if !reflect.DeepEqual(res.Header, jsonHeader) {
-				t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
-			}
-
-			// Attempt to read response body
-			var data []byte
-			data, err := io.ReadAll(res.Body)
-			if err != nil {
-				t.Errorf("unexpected error while reading response body, got: %v", err)
-			}
-
-			// handle errors first
-			if res.StatusCode != 200 && res.StatusCode != 201 {
-				var errMsg struct {
-					Status string
-					Error  string
-				}
-				parseErrMsgErr := json.Unmarshal(data, &errMsg)
-				if (parseErrMsgErr == nil) != tc.wantErr {
-					t.Errorf("expected error: %t, got: %v", tc.wantErr, errMsg)
-				}
-
-				return
-			}
-
-			var postResponse struct {
-				Id int64
-			}
-			if parseErr := json.Unmarshal(data, &postResponse); parseErr != nil {
-				t.Errorf("unexpected error while parsing json body, got: %v", parseErr)
-			}
-
-			if postResponse.Id != expectedId {
-				t.Errorf("expected id: %v, got: %v", expectedId, postResponse.Id)
-			}
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
-			if err := client.DeleteByID(postResponse.Id); err != nil {
+			if err := client.DeleteByID(expectedId); err != nil {
 				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
 			}
 		})
