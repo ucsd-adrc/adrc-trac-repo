@@ -222,36 +222,57 @@ func GenerateRequest(endpoint string, method string, payloadMap map[string]inter
 }
 
 func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, t *testing.T) {
+	// Validate HTTP repsonse headers first
 	if !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
 	}
 
+	// Attempt to read response body
 	var data []byte
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
-		t.Errorf("expected no errors while reading response body, got: %v", err)
+		t.Errorf("unexpected error while reading response body, got: %v", err)
+	}
+
+	// Attempt to parse response body as JSON
+	var raw json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		t.Errorf("unexpected error while parsing response body, got: %v", err)
 	}
 
 	var gotData struct {
 		Data []T
+	}
+	var gotEntry struct {
+		Data T
 	}
 	var errMsg struct {
 		Status string
 		Error  string
 	}
 
-	if parseErr := json.Unmarshal(data, &gotData); parseErr != nil {
-		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
-	}
-	if validErr := testMgr.v.Struct(gotData); validErr != nil {
-		t.Errorf("expected no errors while validating response body, got: %v", validErr)
+	switch {
+	case json.Valid([]byte(fmt.Sprintf(`{"Data": [%s]}`, raw))):
+		if err := json.Unmarshal(raw, &gotData); err != nil {
+			t.Errorf("unexpected error while parsing response body, got: %v", err)
+		}
+	case json.Valid([]byte(fmt.Sprintf(`{"Data": %s}`, raw))):
+		if err := json.Unmarshal(raw, &gotEntry); err != nil {
+			t.Errorf("unexpected error while parsing response body, got: %v", err)
+		} else {
+			gotData.Data = []T{gotEntry.Data}
+		}
+	default:
+		if err := json.Unmarshal(raw, &errMsg); err != nil {
+			t.Errorf("unexpected error while parsing response body, got: %v", err)
+		} else {
+			t.Errorf("server responded with internal error: %v", errMsg)
+		}
 	}
 
-	if parseErr := json.Unmarshal(data, &errMsg); parseErr != nil {
-		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
-	}
-	if errMsg.Error != "" {
-		t.Errorf("request failed: %v", errMsg)
+	// Attempt to validate struct
+	if validErr := testMgr.v.Struct(gotData); validErr != nil {
+		t.Errorf("unexpected errors while validating response body, got: %v", validErr)
 	}
 
 	// Basically db_test package's ValidateQueryResponse for each entry received
