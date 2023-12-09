@@ -51,7 +51,7 @@ func (handler *RecruitmentInfoHandler) GetRecruitmentInfo(w http.ResponseWriter,
 		return
 	}
 
-	render.Render(w, r, domain.GetRecruitmentInfoRenderer([]domain.RecruitmentInfo{recruitmentInfo}))
+	render.Render(w, r, domain.GetRecruitmentInfoRenderer(recruitmentInfo))
 }
 
 // Handle HTTP POST request for inserting a single recruitmentInfo into database.

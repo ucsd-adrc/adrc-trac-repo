@@ -20,7 +20,7 @@ func generateExpectedRecruitmentInfoBody(client domain.RecruitmentInfoAccessor, 
 
 	data := []domain.RecruitmentInfo{}
 	if err != sql.ErrNoRows {
-		data = []domain.RecruitmentInfo{recruitmentInfo}
+		data = recruitmentInfo
 	}
 
 	response, err := json.Marshal(domain.GetRecruitmentInfoRenderer(data))
@@ -252,7 +252,7 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
+				"subject_id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
 			req := GenerateRequest(api.RecruitmentInfoRoute, "PATCH", tc.payload, params, t)

@@ -10,6 +10,7 @@ const recruitmentInfoTablename = `tbl_recruitment`
 
 const recruitmentInfoSelectClause = `
 SELECT
+	id                                              AS id,
     subject_id                                      AS subject_id,
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,
@@ -92,12 +93,12 @@ func (s recruitmentInfoClient) DeleteAll() error {
 // Return RecruitmentInfo entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) (domain.RecruitmentInfo, error) {
+func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.RecruitmentInfo, error) {
 	recruitmentInfo := domain.RecruitmentInfo{}
 
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
 
-	return recruitmentInfo, err
+	return []domain.RecruitmentInfo{recruitmentInfo}, err
 }
 
 // Update implements domain.RecruitmentInfoAccessor.
@@ -105,7 +106,8 @@ func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) (domain.Recruitment
 // Return error upon encountering any failure in query.
 func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.RecruitmentInfo, fields []string) (domain.RecruitmentInfo, error) {
 	if len(fields) == 0 {
-		return s.ReadBySubjectID(id)
+		recInfos, err := s.ReadBySubjectID(id)
+		return recInfos[0], err
 	}
 
 	query := CreateUpdateQuery(recruitmentInfoTablename, recruitmentInfo, fields)
@@ -125,5 +127,6 @@ func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.Recruitme
 		return emptyRecruitmentInfo, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	return s.ReadBySubjectID(recruitmentInfo.ID)
+	recInfos, err := s.ReadBySubjectID(id)
+	return recInfos[0], err
 }

@@ -24,7 +24,7 @@ type RecruitmentInfo struct {
 }
 
 type RecruitmentInfoAccessor interface {
-	ReadBySubjectID(subjId int64) (RecruitmentInfo, error)
+	ReadBySubjectID(subjId int64) ([]RecruitmentInfo, error)
 	Create(recruitment RecruitmentInfo) (int64, error)
 	Update(id int64, recruitment RecruitmentInfo, fields []string) (RecruitmentInfo, error)
 	DeleteByID(id int64) error

@@ -14,48 +14,60 @@ func TestRecruitmentInfoClient_ReadBySubjectID(t *testing.T) {
 	recruitmentInfoClient := db.NewRecruitmentInfoClient(testMgr.dbClient)
 
 	tests := []struct {
-		name       string
-		subject_id int64
+		name           string
+		subject_id     int64
+		expectedFields map[string]interface{}
+		wantErr        bool
 	}{
 		{
-			name:       "GET by subject_id 1",
-			subject_id: 1,
+			name:           "GET by subject_id 1",
+			subject_id:     1,
+			expectedFields: map[string]interface{}{"subject_id": int64(1)},
+			wantErr:        false,
 		},
 		{
-			name:       "GET by subject_id 13",
-			subject_id: 13,
+			name:           "GET by subject_id 13",
+			subject_id:     13,
+			expectedFields: map[string]interface{}{"subject_id": int64(13)},
+			wantErr:        false,
 		},
 		{
-			name:       "GET by subject_id 1345",
-			subject_id: 1345,
+			name:           "GET by subject_id 1345",
+			subject_id:     1345,
+			expectedFields: map[string]interface{}{"subject_id": int64(1345)},
+			wantErr:        false,
 		},
 		{
-			name:       "GET by subject_id 2 (non-exist)",
-			subject_id: 0,
+			name:           "GET by subject_id 2 (non-exist)",
+			subject_id:     0,
+			expectedFields: map[string]interface{}{"subject_id": int64(0)},
+			wantErr:        true,
 		},
 		{
-			name:       "GET by subject_id 0 (non-exist)",
-			subject_id: 0,
+			name:           "GET by subject_id 0 (non-exist)",
+			subject_id:     0,
+			expectedFields: map[string]interface{}{"subject_id": int64(0)},
+			wantErr:        true,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := recruitmentInfoClient.ReadBySubjectID(tc.subject_id)
-			if err != nil && err != sql.ErrNoRows {
-				t.Fatalf("query failed, error: %s", err)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
 			}
 
-			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+			_, err = json.MarshalIndent(got, "\n", "  ")
 			if err != nil {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
 
-			if tc.subject_id != got.SubjectID {
-				t.Fatalf("Expected %d, received: %d", tc.subject_id, got.ID)
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.RecruitmentInfo](got[0], tc.expectedFields, t)
 			}
-
-			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
 }
