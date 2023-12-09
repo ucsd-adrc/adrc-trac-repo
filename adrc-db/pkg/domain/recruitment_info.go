@@ -7,11 +7,11 @@ import (
 type RecruitmentInfo struct {
 	ID                      int64    `json:"id" validate:"isdefault"`
 	SubjectID               int64    `json:"subject_id" validate:"required"`
-	ExcludeAll              bool     `json:"exclude_all_protocols"`
+	ExcludeAll              Bool     `json:"exclude_all_protocols"`
 	ExcludeProtocolsDate    NullDate `json:"exclude_all_date" validate:"omitempty"`
 	ExcludeProtocolsReason  string   `json:"exclude_all_reason"`
 	ReferralSourceID        int      `json:"referral_source_id" validate:"omitempty"`
-	ReferralIsNonProf       bool     `json:"referral_is_nonprof"`
+	ReferralIsNonProf       Bool     `json:"referral_is_nonprof"`
 	FacilitatingProgramID   int      `json:"facilitating_program_id" validate:"omitempty"`
 	InitialContactDate      NullDate `json:"initial_contact_date" validate:"omitempty"`
 	ReferralComments        string   `json:"referral_comments"`

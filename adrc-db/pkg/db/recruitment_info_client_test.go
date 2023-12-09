@@ -137,22 +137,22 @@ func TestRecruitmentInfoClient_Update(t *testing.T) {
 		{
 			name:            "[1 bool update check] id:1 (exclude_all_protocols => True): success",
 			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
-			expectedFields:  map[string]interface{}{"exclude_all_protocols": true},
+			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 idempotency check] id:1 (exclude_all_protocols => True): success",
 			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
-			expectedFields:  map[string]interface{}{"exclude_all_protocols": true},
+			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
 			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: false},
-			expectedFields:  map[string]interface{}{"exclude_all_protocols": false},
+			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: domain.NewBool(false)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(false)},
 			wantErr:         false,
 		},
 		{
@@ -221,7 +221,7 @@ func TestRecruitmentInfoClient_Update(t *testing.T) {
 		{
 			name:            "[5 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
 			id:              0,
-			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: true},
+			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: domain.NewBool(true)},
 			expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
 			wantErr:         true,
 		},

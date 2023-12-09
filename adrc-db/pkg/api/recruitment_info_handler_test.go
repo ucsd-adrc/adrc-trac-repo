@@ -4,9 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http/httptest"
-	"reflect"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
@@ -89,7 +87,7 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 		{
 			name:     "[bool upload check] id:2 (exclude_all_protocols => True): success",
 			id:       2,
-			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_protocols": true},
+			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_protocols": domain.NewBool(true)},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
@@ -170,22 +168,22 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 		{
 			name:     "[1 bool update check] id:1 (exclude_all_protocols => True): success",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": true},
-			expected: map[string]interface{}{"exclude_all_protocols": true},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 idempotency check] id:1 (exclude_all_protocols => True): success",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": true},
-			expected: map[string]interface{}{"exclude_all_protocols": true},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 cleanup \\ reset] id:1 (exclude_all_protocols => False): success",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": false},
-			expected: map[string]interface{}{"exclude_all_protocols": false},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(false)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(false)},
 			wantErr:  false,
 		},
 		{
