@@ -4,7 +4,7 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { getDataByID } from "@/lib/functions"
+import { generateChangeHandler, getDataByID } from "@/lib/functions"
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
@@ -19,15 +19,24 @@ export function ContactsButton() {
 
 export function Recruitments({
   subjectID,
-  changeHandler,
 }: {
   subjectID: number;
-  changeHandler: (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
-  ) => void;
 }) {
   const [tableData, setTableData] = useState<PhysicianData[]>([]);
-  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(DefaultRecruitmentInfoData);
+
+  const [recruitmentList, setRecruitmentList] = useState<RecruitmentInfoData[]>([DefaultRecruitmentInfoData]);
+  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(recruitmentList[0])
+
+  // handle setting data
+  const changeHandler = generateChangeHandler<RecruitmentInfoData>(
+    recruitmentData,
+    recruitmentList,
+    0,
+    ENDPOINTS.subject_recruitment,
+    () => {},
+    setRecruitmentList
+  )
+
   useEffect(() => {
     (async () => {
       const medRecords = subjectID ? await getDataByID(subjectID, ENDPOINTS.med_records, DefaultMedRecordData) : [DefaultMedRecordData]
@@ -47,7 +56,8 @@ export function Recruitments({
       }));
 
       setTableData(table_data);
-      setRecruitmentData(recInfo[0]);
+      setRecruitmentList(recInfo);
+      setRecruitmentData(recInfo[0])
     })();
   }, [subjectID]);
 

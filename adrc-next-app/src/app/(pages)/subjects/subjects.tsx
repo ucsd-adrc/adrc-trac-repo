@@ -250,7 +250,7 @@ export function Subjects({
   }
 
   // handle setting data
-  const handleChange = generateChangeHandler(
+  const handleChange = generateChangeHandler<SubjectData>(
     currSubject, 
     subjectlist, 
     currIndex, 
@@ -280,7 +280,7 @@ export function Subjects({
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id} changeHandler={handleChange} />,
+    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
