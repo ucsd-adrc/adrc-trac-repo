@@ -215,81 +215,14 @@ export default function Protocols({
   };
 
   // handle setting data
-  const handleChange = (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
-  ) => {
-    // require "Enter" if Keyboard event
-    if (
-      event.type === "keydown" &&
-      (event as React.KeyboardEvent).key !== "Enter"
-    ) {
-      return;
-    }
-
-    // require "ctrl+Enter" for textarea elements
-    if (
-      event.type === "keydown" &&
-      (event.target as HTMLInputElement).type === "textarea" &&
-      !(event as React.KeyboardEvent).ctrlKey
-    ) {
-      return;
-    }
-
-    // otherwise, trigger on any Focus (blur) event
-    const { name, value, checked, type } = event.target as HTMLInputElement;
-    const fieldname = name as keyof ProtocolData;
-    const newVal = (() => {
-      switch (type) {
-        case "checkbox":
-          return checked;
-        case "select-one":
-        case "number":
-        case "radio":
-          return Number(value);
-        default:
-          return value;
-      }
-    })();
-
-    // require change to target to trigger update
-    if (currProtocol[fieldname] === newVal) {
-      return;
-    }
-
-    setProtocolList(
-      protocolList.map((protocol, ind) => {
-        // modifications only apply to current subject
-        if (ind !== currIndex) {
-          return protocol;
-        }
-
-        // use spread operator to deep copy, modifying the changed field
-        const newProtocol = {
-          ...protocol,
-          [fieldname]: newVal,
-        };
-
-        // push changes to db using subject endpoint's PATCH handler
-        fetch(`${ENDPOINTS.protocols}/${currProtocol.id}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ [fieldname]: newVal }),
-        })
-          .catch((err) => console.log(err))
-          .then((res) =>
-            res?.ok
-              ? console.log(
-                  `${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`,
-                )
-              : {},
-          );
-        // map to subject w/ changes to field + generated initials
-        return newProtocol;
-      }),
-    );
-  };
+  const handleChange = generateChangeHandler<ProtocolData>(
+    currProtocol,
+    protocolList,
+    currIndex,
+    ENDPOINTS.protocols,
+    () => {},
+    setProtocolList
+  )
 
   useEffect(() => {
     console.log(protocolList[currIndex]);
