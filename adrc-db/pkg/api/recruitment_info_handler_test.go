@@ -263,6 +263,13 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 			expected: map[string]interface{}{"referral_source_id": 100},
 			wantErr:  true,
 		},
+		{
+			name:     "[7 bool int conv check] id:1 (exclude_all_protocols => 1): success",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": 1},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
+			wantErr:  false,
+		},
 	}
 
 	for _, tc := range tests {
@@ -277,7 +284,7 @@ func TestRecruitmentInfoHandler_PatchRecruitmentInfo(t *testing.T) {
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.payload, tc.wantErr, t)
+			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }
