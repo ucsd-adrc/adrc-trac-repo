@@ -40,8 +40,27 @@ export function Recruitments({
 
   useEffect(() => {
     (async () => {
-      const medRecords = subjectID ? await getDataByID(subjectID, ENDPOINTS.med_records, DefaultMedRecordData) : [DefaultMedRecordData]
-      const recInfo = subjectID ? await getDataByID(subjectID, ENDPOINTS.subject_recruitment, DefaultRecruitmentInfoData) : [DefaultRecruitmentInfoData]
+      const medRecords = subjectID ? await getDataByID(
+        subjectID, 
+        ENDPOINTS.med_records, 
+        {
+          ...DefaultMedRecordData, 
+          subject_id: subjectID
+        }) : [{
+          ...DefaultMedRecordData,
+          subject_id: subjectID 
+        }]
+
+      const recInfo = subjectID ? await getDataByID(
+        subjectID, 
+        ENDPOINTS.subject_recruitment, 
+        {
+          ...DefaultRecruitmentInfoData,
+          subject_id: subjectID
+        }) : [{
+          ...DefaultRecruitmentInfoData,
+          subject_id: subjectID
+        }]
 
       // convert from JSON results --> table data
       const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
