@@ -235,12 +235,23 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 	var gotData struct {
 		Data []T
 	}
+	var errMsg struct {
+		Status string
+		Error  string
+	}
 
 	if parseErr := json.Unmarshal(data, &gotData); parseErr != nil {
 		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
 	}
 	if validErr := testMgr.v.Struct(gotData); validErr != nil {
 		t.Errorf("expected no errors while validating response body, got: %v", validErr)
+	}
+
+	if parseErr := json.Unmarshal(data, &errMsg); parseErr != nil {
+		t.Errorf("expected no errors while parsing response body, got: %v", parseErr)
+	}
+	if errMsg.Error != "" {
+		t.Errorf("request failed: %v", errMsg)
 	}
 
 	// Basically db_test package's ValidateQueryResponse for each entry received
