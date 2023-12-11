@@ -1,6 +1,6 @@
 INSERT INTO adrc.tbl_subject_demographics
 (
-    id,
+    subject_id,
     create_date,
     create_by,
     dob,
@@ -27,7 +27,7 @@ INSERT INTO adrc.tbl_subject_demographics
     demographic_language_3_degree
 )
 SELECT
-    subject_rec_id                              AS id,
+    subject_rec_id                              AS subject_id,
     COALESCE(create_date, CURRENT_DATE)         AS create_date,
     COALESCE(create_by, '')                     AS create_by,
     subject_demographic_dob                     AS dob,
