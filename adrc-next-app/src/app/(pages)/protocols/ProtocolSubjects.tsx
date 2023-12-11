@@ -21,6 +21,11 @@ export function ProtocolSubjects({
         { queryBy: 'protocol' }
       )
 
+      if (JSON.stringify(subjReferredList) === JSON.stringify([DefaultSubjReferredData])) {
+        setData([])
+        return
+      }
+
       // convert from JSON results --> table data
       const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
         ...subjectReferredEntry,
