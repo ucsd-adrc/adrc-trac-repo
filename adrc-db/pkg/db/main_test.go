@@ -76,7 +76,7 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 
 		gotValue := gotValues.Field(i).Interface()
 		if !reflect.DeepEqual(gotValue, expectedValue) {
-			t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
+			t.Errorf("field %s: expected %T(%v), got %T(%v)", fieldName, expectedValue, expectedValue, gotValue, gotValue)
 		}
 
 		// update map to indiate that the field got validated
