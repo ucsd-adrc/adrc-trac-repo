@@ -2,7 +2,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { NamedData } from "./types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export function getFullName(data: NamedData) {
   return ([data.first_name, data.middle_name, data.last_name] as string[])
@@ -137,11 +137,13 @@ export function useIndexState<Data extends { id: number }>(
   Dispatch<SetStateAction<number>>
 ] {
   const router = useRouter()
+  const searchParams = new URLSearchParams(useSearchParams().toString())
   const [index, setIndex] = useState(initIndex)
 
   const setIndexState : Dispatch<SetStateAction<number>> = (value : SetStateAction<number>) => {
     const id = dataList[value.valueOf() as number].id
-    router.push(`?id=${id}`, undefined)
+    searchParams.set('id', String(id))
+    router.push(`?${searchParams.toString()}`)
     setIndex(value)
   }
 
