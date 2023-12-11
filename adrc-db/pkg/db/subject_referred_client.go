@@ -14,15 +14,15 @@ SELECT
     create_by,
     subject_id,
     COALESCE(protocol_id, 0)                        AS protocol_id,
-    COALESCE(protocol_key, "")                      AS protocol_key,
+    COALESCE(protocol_key, '')                      AS protocol_key,
     COALESCE(subject_referred_status_id, 0)         AS subject_referred_status_id,
     subject_referred_status_date                    AS subject_referred_status_date,
-    COALESCE(subject_referred_status_reason, "")    AS subject_referred_status_reason,
-    COALESCE(subject_referred_status_comment, "")   AS subject_referred_status_comment
+    COALESCE(subject_referred_status_reason, '')    AS subject_referred_status_reason,
+    COALESCE(subject_referred_status_comment, '')   AS subject_referred_status_comment
 `
 
 var subjectReferredQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
-var subjectReferredQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", subjectReferredSelectClause, subjectReferredTablename, orderClause)
+var subjectReferredQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectReferredSelectClause, subjectReferredTablename, orderClause)
 var subjectReferredQueryCount = fmt.Sprintf(`
 SELECT count(id)
 FROM %s
@@ -35,26 +35,27 @@ SELECT
     A.create_by,
     A.subject_id,
     COALESCE(A.protocol_id, 0)                      AS protocol_id,
-    COALESCE(A.protocol_key, "")                    AS protocol_key,
+    COALESCE(A.protocol_key, '')                    AS protocol_key,
     COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
     A.subject_referred_status_date                  AS subject_referred_status_date,
-    COALESCE(A.subject_referred_status_reason, "")  AS subject_referred_status_reason,
-    COALESCE(A.subject_referred_status_comment, "") AS subject_referred_status_comment,
-    COALESCE(B.first_name, "")                              AS first_name,
-    COALESCE(B.last_name, "")                               AS last_name,
+    COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
+    COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
+    COALESCE(B.first_name, '')                              AS first_name,
+    COALESCE(B.last_name, '')                               AS last_name,
     COALESCE(B.regtry_id, 0)                                AS regtry_id,
-    B.recruitment_initial_contact_date                      AS initial_contact_date,
-    COALESCE(B.recruitment_referral_source_id, 0)           AS recruitment_referral_source_id,
-    COALESCE(B.recruitment_referring_physician_name, "")    AS recruitment_referring_physician_name,
-    COALESCE(B.demographic_hispanic, "")                    AS demographic_hispanic,
-    COALESCE(B.demographic_primary_language, "")            AS demographic_primary_language,
-    COALESCE(B.last_dx, "")                                 AS last_dx,
-    COALESCE(B.contact_dx, "")                              AS contact_dx
+    C.initial_contact_date                                  AS initial_contact_date,
+    COALESCE(C.referral_source_id, 0)                       AS referral_source_id,
+    COALESCE(B.recruitment_referring_physician_name, '')    AS recruitment_referring_physician_name,
+    COALESCE(B.demographic_hispanic, '')                    AS demographic_hispanic,
+    COALESCE(B.demographic_primary_language, '')            AS demographic_primary_language,
+    COALESCE(B.last_dx, '')                                 AS last_dx,
+    COALESCE(B.contact_dx, '')                              AS contact_dx
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
-WHERE       protocol_id = ?
+LEFT JOIN   %s as C ON C.subject_id = B.id
+WHERE       protocol_id = $1
 ORDER BY    B.regtry_id
-`, subjectReferredTablename, subjectTablename)
+`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
 SELECT
@@ -63,16 +64,16 @@ SELECT
     COALESCE(A.protocol_id, 0)                      AS protocol_id,
     A.subject_referred_status_date                  AS subject_referred_status_date,
     COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
-    COALESCE(A.subject_referred_status_reason, "")  AS subject_referred_status_reason,
-    COALESCE(A.subject_referred_status_comment, "") AS subject_referred_status_comment,
-    COALESCE(B.recruitment_referral_source_id, 0)   AS recruitment_referral_source_id,
-    COALESCE(C.title, "")                           AS protocol_title
+    COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
+    COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
+    COALESCE(B.referral_source_id, 0)               AS referral_source_id,
+    COALESCE(C.title, '')                           AS protocol_title
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON A.protocol_id = C.id
-WHERE       subject_id = ?
+WHERE       B.subject_id = $1
 ORDER BY    C.title
-`, subjectReferredTablename, subjectTablename, protocolTablename)
+`, subjectReferredTablename, recruitmentInfoTablename, protocolTablename)
 
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor
