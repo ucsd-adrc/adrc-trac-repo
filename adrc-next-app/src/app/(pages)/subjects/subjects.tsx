@@ -11,12 +11,13 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
-import { Contacts } from "./Contacts";
+import { Contacts } from "./contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { SubjectData, getFullName, getInitials } from "./page";
+import { MedicalData } from "./(med_record)/page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
@@ -224,15 +225,20 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  subjectmedicalList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
+  subjectmedicalList: MedicalData[];
   initialIndex: number;
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
   const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
+
+  const [subjectMedicalList, setSubjectMedicalList] = useState(subjectmedicalList)
+  const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectmedicalList[currIndex])
 
   const router = useRouter()
   const pathname = usePathname()
@@ -316,8 +322,10 @@ export function Subjects({
 
   useEffect(() => {
     console.log(subjectList[currIndex])
+    console.log(subjectMedicalList[currIndex])
     setSubject(subjectList[currIndex])
-  }, [currIndex, subjectList])
+    //setSubjectMedical(subjectMedicalList[currIndex])
+  }, [currIndex, subjectList, subjectMedicalList])
 
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
@@ -325,7 +333,7 @@ export function Subjects({
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <PlaceholderComponent />,
-    "Medical Hx": () => <Medical />,
+    "Medical Hx": () => <Medical subjectMedical={currSubjectMedical}/>,
     "Congitive Hx": () => <Congitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,

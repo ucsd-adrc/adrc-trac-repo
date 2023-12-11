@@ -2,13 +2,79 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
-
+import { MedicalData } from "./page";
+import { ENDPOINTS } from "@/app/constants";
+import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
 export function Medical({
-    changeHandler
+    subjectMedical,
+    //changeHandler
   }: {
-    changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+    subjectMedical?: MedicalData,
+    //changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   }){
+    
+    subjectMedical = subjectMedical!;
+
+    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedical)
+
+    const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+        // require "Enter" if Keyboard event
+        if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+            return
+        }
+
+        // require "ctrl+Enter" for textarea elements
+        if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
+            return
+        }
+
+        // otherwise, trigger on any Focus (blur) event
+        const { name, value, checked, type } = (event.target as HTMLInputElement)
+        const fieldname = (name as keyof MedicalData)
+        const newVal = (() => {
+            switch (type) {
+            case 'checkbox':
+                return checked
+            case 'select-one':
+            case 'number':
+            case 'radio':
+                return Number(value)
+            default:
+                return value
+            }
+        })()
+        
+        setSubjectMedical(((subject: MedicalData) => {
+            // modifications only apply to current subject
+            /*
+            if (ind !== currIndex) {
+            return subject;
+            }*/
+    
+            // use spread operator to deep copy, modifying the changed field
+            const newSubjectMedical = {
+            ...subject,
+            [fieldname]: newVal,
+            }
+    
+            // push changes to db using subject endpoint's PATCH handler
+            fetch(`${ENDPOINTS.subject_medical}/${currSubjectMedical.id}`,
+            {
+                method: "PATCH",
+                headers: {
+                "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ [fieldname]: newVal })
+            }
+            )
+            .catch(err => console.log(err))
+            .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
+    
+            // map to subject w/ changes to field + generated initials
+            return newSubjectMedical
+        })(currSubjectMedical)) 
+    }
 
     const dropdownFields = [
         {

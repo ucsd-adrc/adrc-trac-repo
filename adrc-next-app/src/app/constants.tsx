@@ -8,6 +8,7 @@ export const ENDPOINTS = {
   protocols: `${BASE_URL}/protocol`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_medical: `${BASE_URL}/subject_medical`,
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
