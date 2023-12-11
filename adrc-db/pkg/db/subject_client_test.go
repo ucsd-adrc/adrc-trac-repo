@@ -81,7 +81,7 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT ID FROM tbl_subject ORDER BY ID DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 

@@ -7,6 +7,7 @@ import (
 )
 
 const subjectTablename = `tbl_subject`
+const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
 select

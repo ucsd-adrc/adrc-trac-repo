@@ -124,6 +124,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectReferredClient := db.NewSubjectReferredClient(msClient)
 	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
 
+	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
+	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
+
 	contactsClient := db.NewContactsClient(msClient)
 	contactsHandler := NewContactsHandler(contactsClient, validate)
 
@@ -203,6 +206,14 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", subjectReferredHandler.GetSubjectReferredRange)
 
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
+	})
+
+	// Route for endpoint: /subject_referred
+	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+
+		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
+
+		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
 	})
 
 	// Route for endpoint: /contacts
