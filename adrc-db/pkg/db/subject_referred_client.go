@@ -45,18 +45,19 @@ SELECT
     COALESCE(B.regtry_id, 0)                                AS regtry_id,
     C.initial_contact_date                                  AS initial_contact_date,
     COALESCE(C.referral_source_id, 0)                       AS referral_source_id,
-    COALESCE(B.recruitment_referring_physician_name, '')    AS recruitment_referring_physician_name,
+    COALESCE(C.referring_physician_name, '')                AS referring_physician_name,
     COALESCE(D.hispanic, '')                                AS demographic_hispanic,
     COALESCE(D.demographic_language_1, '')                  AS demographic_language_1,
-    COALESCE(B.last_dx, '')                                 AS last_dx,
-    COALESCE(B.contact_dx, '')                              AS contact_dx
+    COALESCE(E.last_dx, '')                                 AS last_dx,
+    COALESCE(E.contact_dx, '')                              AS contact_dx
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
 LEFT JOIN   %s as D ON D.subject_id = B.id
+LEFT JOIN   %s as E ON E.subject_id = B.id
 WHERE       protocol_id = $1
 ORDER BY    B.regtry_id
-`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectDemographicsTablename)
+`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectDemographicsTablename, subjectmedicalTablename)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
 SELECT

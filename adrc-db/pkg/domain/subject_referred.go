@@ -23,7 +23,7 @@ type SubjectReferred struct {
 	RegtryId               int64     `json:"regtry_id" validate:"omitempty"`
 	InitialContactDate     NullDate  `json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceID       int       `json:"referral_source_id"`
-	ReferringPhysicianName string    `json:"recruitment_referring_physician_name"`
+	ReferringPhysicianName string    `json:"referring_physician_name"`
 	HispanicStatus         string    `json:"demographic_hispanic"`
 	PrimaryLanguage        string    `json:"demographic_language_1"`
 	LastDiagnosis          string    `json:"last_dx"`
