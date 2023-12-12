@@ -1,17 +1,8 @@
 "use client";
 
-import { useState, HTMLProps, useEffect } from "react";
+import { useState, HTMLProps, useEffect, useCallback } from "react";
 import { ReadonlyURLSearchParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-
-interface NavbarEventTarget<ALLOWED_TABS> extends EventTarget {
-  innerText: ALLOWED_TABS;
-}
-
-interface NavbarMouseEvent<ALLOWED_TABS>
-  extends React.MouseEvent<HTMLButtonElement> {
-  target: NavbarEventTarget<ALLOWED_TABS>;
-}
 
 export default function Navigator<ALLOWED_TABS extends string, T>({
   defaultTab,
@@ -40,13 +31,16 @@ export default function Navigator<ALLOWED_TABS extends string, T>({
   className = cn("flex bg-charcoal", className)
   currTabClass = cn(currTabClass, "bg-pearl border-b-pearl")
 
-  // Typecheck "tab" queryParam to set currTab to valid queried tab
-  const getQueriedTab = (searchParams: ReadonlyURLSearchParams): ALLOWED_TABS => {
+  // type check "tab" queryParam before setting currTab (defaultTab if not valid)
+  const getQueriedTab = useCallback((searchParams: ReadonlyURLSearchParams): ALLOWED_TABS => {
     let queriedTab = searchParams.get("tab") as ALLOWED_TABS
     return allowedTabs.includes(queriedTab) ? queriedTab : defaultTab
-  }
+  }, [allowedTabs, defaultTab])
+
+  // initialize currTab on initialize load
   const [currTab, setCurrTab] = useState<ALLOWED_TABS>(getQueriedTab(searchParams))
 
+  // set currTab on queryParam change
   useEffect(() => {
     setCurrTab(getQueriedTab(searchParams))
   }, [searchParams, getQueriedTab])
@@ -63,9 +57,8 @@ export default function Navigator<ALLOWED_TABS extends string, T>({
               title={tab}
               type="button"
               className="w-full truncate"
-              onClick={(event: NavbarMouseEvent<ALLOWED_TABS>) => {
+              onClick={() => {
                 router.push(`${pathname}?tab=${tab}`)
-                setCurrTab(event.target.innerText);
               }}
             >
               {tab}
