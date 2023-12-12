@@ -152,18 +152,21 @@ export function useIndexState<Data extends { id: number }>(
 
 // similar custom hook for navigator component, 
 // handles stateful search param change for tab selection
-export function useTabState<ALLOWED_TABS extends string>(
-  defaultTab: ALLOWED_TABS,
-  tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode },
+export function useTabState(
+  defaultTab: string,
+  allowedTabs: string[],
 ) : [
-  ALLOWED_TABS,
-  Dispatch<SetStateAction<ALLOWED_TABS>>
+  string,
+  Dispatch<SetStateAction<string>>
 ] {
   const router = useRouter()
   const searchParams = new URLSearchParams(useSearchParams().toString())
-  const [tab, setTab] = useState(defaultTab)
 
-  const setTabState : Dispatch<SetStateAction<ALLOWED_TABS>> = (value : SetStateAction<ALLOWED_TABS>) => {
+  const urlTab = searchParams.get('tab')
+  const initialTab = (urlTab && allowedTabs.includes(urlTab)) ? urlTab : defaultTab
+  const [tab, setTab] = useState(initialTab)
+
+  const setTabState : Dispatch<SetStateAction<string>> = (value : SetStateAction<string>) => {
     searchParams.set('tab', String(value))
     router.push(`?${searchParams.toString()}`)
     setTab(value)

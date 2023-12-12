@@ -19,8 +19,10 @@ export default function Navigator<ALLOWED_TABS extends string>({
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
 }) {
-  const [currTab, setCurrTab] = useTabState<ALLOWED_TABS>(defaultTab, tabMappings)
-
+  // state management of selected tabs w/ custom hook
+  const allowedTabs = Object.keys(tabMappings);
+  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs); 
+  
   // extend classes w/ passed in params using tailwind merge
   tabClasses = cn("flex-1 p-1 px-2 border border-l-0 border-black bg-white hover:bg-light-cyan min-w-0 max-w-min", tabClasses)
   className = cn("flex bg-charcoal", className)
@@ -38,7 +40,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
               title={tab}
               type="button"
               className="w-full truncate"
-              onClick={() => { setCurrTab(tab as ALLOWED_TABS) }}
+              onClick={() => { setCurrTab(tab) }}
             >
               {tab}
             </button>
@@ -46,7 +48,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
         ))}
       </ul>
       <div className={selectionClass}>
-        {tabMappings[currTab](data)}
+        {tabMappings[currTab as ALLOWED_TABS]()}
       </div>
     </section>
   );
