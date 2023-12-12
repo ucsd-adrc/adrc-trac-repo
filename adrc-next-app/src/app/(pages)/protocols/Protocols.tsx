@@ -19,7 +19,7 @@ import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ProtocolData, StaffData } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { generateChangeHandler, generateIndexHandler } from "@/lib/functions";
+import { generateChangeHandler, useIndexState } from "@/lib/functions";
 
 function getProtocolName(data: { id: number; title: string }) {
   return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
@@ -199,13 +199,10 @@ export default function Protocols({
   staffList: StaffData[];
 }) {
   const [protocolList, setProtocolList] = useState(protocollist);
-  const [currIndex, setIndex] = useState(initialIndex);
+  const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList)
   const [currProtocol, setProtocol] = useState<ProtocolData>(
     protocolList[currIndex],
   );
-
-  // updates index state as well as query param
-  const handleSetIndex = generateIndexHandler(protocolList, setIndex)
 
   // handle setting data
   const handleChange = generateChangeHandler<ProtocolData>(
@@ -244,7 +241,7 @@ export default function Protocols({
         currIndex={currIndex}
         currProtocol={currProtocol}
         protocolList={protocolList}
-        setIndex={handleSetIndex}
+        setIndex={setIndexState}
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS, any>

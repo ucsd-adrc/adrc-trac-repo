@@ -18,7 +18,7 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler, generateIndexHandler } from "@/lib/functions";
+import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 
 function Header({
@@ -231,11 +231,8 @@ export function Subjects({
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState(initialIndex)
+  const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
-
-  // updates index state as well as query param
-  const handleSetIndex = generateIndexHandler(subjectList, setIndex)
 
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
@@ -279,7 +276,7 @@ export function Subjects({
         currIndex={currIndex}
         currSubject={currSubject}
         subjectList={subjectList}
-        setIndex={handleSetIndex}
+        setIndex={setIndexState}
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}

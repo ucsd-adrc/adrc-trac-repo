@@ -1,7 +1,8 @@
 import { ENDPOINTS } from "@/app/constants";
 import { NamedData } from "./types";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export function getFullName(data: NamedData) {
   return ([data.first_name, data.middle_name, data.last_name] as string[])
@@ -121,16 +122,22 @@ export function generateChangeHandler<Data extends { id: number }>(
   }
 }
 
-// Generate a custom setState what will update url query params
-export function generateIndexHandler<Data extends { id: number }>(
+// custom hook for handling state alongside search param change
+export function useIndexState<Data extends { id: number }>(
+  initIndex: number,
   dataList: Data[],
-  setIndex: (value: SetStateAction<number>) => void
-) : Dispatch<SetStateAction<number>> {
-  return (value: SetStateAction<number>) => {
-    setIndex(value)
-    const url = new URL(window.location.href)
+) : [
+  number,
+  Dispatch<SetStateAction<number>>
+] {
+  const router = useRouter()
+  const [index, setIndex] = useState(initIndex)
+
+  const setIndexState : Dispatch<SetStateAction<number>> = (value : SetStateAction<number>) => {
     const id = dataList[value.valueOf() as number].id
-    url.searchParams.set('id', `${id}`)
-    window.history.replaceState(null, "", url)
+    router.push(`?id=${id}`, undefined)
+    setIndex(value)
   }
+
+  return [index, setIndexState]
 }
