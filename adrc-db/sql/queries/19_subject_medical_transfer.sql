@@ -1,6 +1,6 @@
 INSERT INTO adrc.tbl_subject_medical
 (
-    id,
+    subject_id,
     create_date,
     create_by,
     ms_stroke,
