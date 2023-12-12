@@ -128,7 +128,7 @@ export function generateChangeHandler<Data extends { id: number }>(
   }
 }
 
-// custom hook for handling state alongside search param change
+// custom hook for handling stateful search param change for index selection
 export function useIndexState<Data extends { id: number }>(
   initIndex: number,
   dataList: Data[],
@@ -148,4 +148,26 @@ export function useIndexState<Data extends { id: number }>(
   }
 
   return [index, setIndexState]
+}
+
+// similar custom hook for navigator component, 
+// handles stateful search param change for tab selection
+export function useTabState<ALLOWED_TABS extends string>(
+  defaultTab: ALLOWED_TABS,
+  tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode },
+) : [
+  ALLOWED_TABS,
+  Dispatch<SetStateAction<ALLOWED_TABS>>
+] {
+  const router = useRouter()
+  const searchParams = new URLSearchParams(useSearchParams().toString())
+  const [tab, setTab] = useState(defaultTab)
+
+  const setTabState : Dispatch<SetStateAction<ALLOWED_TABS>> = (value : SetStateAction<ALLOWED_TABS>) => {
+    searchParams.set('tab', String(value))
+    router.push(`?${searchParams.toString()}`)
+    setTab(value)
+  }
+
+  return [tab, setTabState]
 }
