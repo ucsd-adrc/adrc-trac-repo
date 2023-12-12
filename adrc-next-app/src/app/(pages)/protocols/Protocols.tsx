@@ -244,7 +244,7 @@ export default function Protocols({
         setIndex={setIndexState}
         changeHandler={handleChange}
       />
-      <Navigator<ALLOWED_PROTOCOL_TABS, any>
+      <Navigator<ALLOWED_PROTOCOL_TABS>
         defaultTab="Protocol Info"
         tabMappings={PROTOCOL_TABS}
         className="px-5"

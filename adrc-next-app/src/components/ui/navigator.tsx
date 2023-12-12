@@ -4,22 +4,20 @@ import { HTMLProps } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/functions";
 
-export default function Navigator<ALLOWED_TABS extends string, T>({
+export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
   tabMappings,
   className,
   tabClasses,
   currTabClass,
   selectionClass,
-  data,
 }: {
   defaultTab: ALLOWED_TABS;
-  tabMappings: { [key in ALLOWED_TABS]: (data?: T) => React.ReactNode };
+  tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
   className?: HTMLProps<HTMLElement>["className"];
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
-  data?: T
 }) {
   const [currTab, setCurrTab] = useTabState<ALLOWED_TABS>(defaultTab, tabMappings)
 

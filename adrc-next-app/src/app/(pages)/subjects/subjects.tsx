@@ -280,12 +280,11 @@ export function Subjects({
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
+      <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
-        data={currSubject}
       />
     </main>
   );
