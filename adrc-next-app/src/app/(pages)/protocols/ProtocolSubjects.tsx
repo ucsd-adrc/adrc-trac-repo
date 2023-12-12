@@ -17,7 +17,8 @@ export function ProtocolSubjects({
       const subjReferredList = await getDataByID<SubjReferredData>(
         protocol_id, 
         ENDPOINTS.subject_referred, 
-        DefaultSubjReferredData
+        DefaultSubjReferredData,
+        { queryBy: 'protocol' }
       )
 
       // convert from JSON results --> table data

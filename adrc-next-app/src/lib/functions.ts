@@ -17,9 +17,15 @@ export function getInitials(data: NamedData) {
     .join("");
 }
 
-export async function getDataByID<Data>(id: number, endpoint: ValueOf<typeof ENDPOINTS>, defaultData: Data) {
+export async function getDataByID<Data>(
+  id: number, 
+  endpoint: ValueOf<typeof ENDPOINTS>, 
+  defaultData: Data,
+  params?: Record<string, string>,
+) {
   // Prepare ID targetting URL
-  const url = `${endpoint}/${id}`
+  const paramStr = params ? `?${new URLSearchParams(params)}` : ''
+  const url = `${endpoint}/${id}${paramStr}`
 
   // async fetch
   // log network errs (next conditional handles return on failure)
