@@ -27,7 +27,8 @@ create table adrc.tbl_recruitment
     med_record_packet_mailed_date_2         timestamp with time zone,
     med_record_signed_auth_receive_date     timestamp with time zone,
     med_record_permission_receive_date      timestamp with time zone,
-    med_record_enrollment_status_send_date  timestamp with time zone
+    med_record_enrollment_status_send_date  timestamp with time zone,
+    referring_physician_name                varchar(255)
 );
 
 alter table adrc.tbl_recruitment

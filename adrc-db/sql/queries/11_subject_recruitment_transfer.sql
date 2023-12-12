@@ -14,7 +14,8 @@ INSERT INTO adrc.tbl_recruitment
     med_record_packet_mailed_date_2,
     med_record_signed_auth_receive_date,
     med_record_permission_receive_date,
-    med_record_enrollment_status_send_date
+    med_record_enrollment_status_send_date,
+    referring_physician_name
 )
 SELECT
     subject_rec_id                              AS subject_id,
@@ -35,7 +36,8 @@ SELECT
     record_packetmailed_2                                 AS med_record_packet_mailed_date_2,
     record_signedauthrcvd                                 AS med_record_signed_auth_receive_date,
     date_permission_provide_enrollment_status_received    AS med_record_permission_receive_date,
-    date_enrollment_status_sent                           AS med_record_enrollment_status_send_date
+    date_enrollment_status_sent                           AS med_record_enrollment_status_send_date,
+    "RefPhysician"                                        AS referring_physician_name
 FROM transfer.tbl_recruitment AS A
 LEFT JOIN adrc.combo_referral_src AS B 
     ON A.recruitment_referral_source = B.enum

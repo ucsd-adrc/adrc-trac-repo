@@ -34,7 +34,9 @@ create table adrc.tbl_subject_medical
     AD_symptomatic                                              varchar(255),
     AD_symptomatic_memo                                         varchar(255),
     ms_famhxad                                                  varchar(255),
-    ADhx_comment                                                varchar(255)
+    ADhx_comment                                                varchar(255),
+    last_dx                                                     varchar(255),
+    contact_dx                                                  varchar(255)
 );
 
 alter table adrc.tbl_subject_medical
