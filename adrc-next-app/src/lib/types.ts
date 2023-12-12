@@ -46,29 +46,30 @@ export const DefaultRecruitmentInfoData = {
 }
 export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData
 
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
+export const DefaultSubjReferredData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  protocol_title: "",
+  protocol_key: "",
+  subject_referred_status_id: 0,
+  subject_referred_status_date: "",
+  subject_referred_status_reason: "",
+  subject_referred_status_comment: "",
+  first_name: "",
+  last_name: "",
+  regtry_id: 0,
+  initial_contact_date: "",
+  recruitment_referral_source_id: 0,
+  recruitment_referring_physician_name: "",
+  demographic_hispanic: "",
+  demographic_primary_language: "",
+  last_dx: "",
+  contact_dx: "",
 }
+export type SubjReferredData = typeof DefaultSubjReferredData
 
 export type NamedData = {
     first_name: string;
