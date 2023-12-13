@@ -1,6 +1,7 @@
 create table adrc.tbl_subject_lab
 (
     id                                  serial primary key,
+    subject_lab_id                      integer,
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
     lp_protocol_rec_id                  integer,
