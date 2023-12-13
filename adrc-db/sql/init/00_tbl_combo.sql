@@ -203,6 +203,60 @@ values  (1, '1.5'),
         (2, '3T');
 
 
+create table adrc.combo_subject_scanner_location 
+(
+    id  serial
+       constraint combo_subject_scanner_location_pk
+        primary key,
+    enum varchar(255)
+        constraint combo_subject_scanner_location_enum
+            unique
+)
+
+alter table adrc.combo_subject_scanner_location
+    owner to "adrc-admin";
+
+insert into adrc.combo_scanner_location (id, enum)
+values  (0, "Keck Prisma"),
+        (1, "Keck Prisma 3T"),
+        (2, "Keck prisma"),
+        (3, "Keck Ctr"),
+        (4, "LJ Radiology"),
+        (5, "Thru Dr Galasko"),
+        (6, "ACTRI"),
+        (7, "Keck Bldg.for FMRI"),
+        (8, "Keck Bldg for FMRI"),
+        (9, "UCSD Radiology"), 
+        (10, "UCSD La Jolla"), 
+        (11, "UCSD Radiology at La Jolla"), 
+        (12, "by Liz Murphy"), 
+        (13, "LJR"), 
+        (14, "Keck"), 
+        (15, "La Jolla Radiology"), 
+        (16, "a Jolla Radiology"), 
+        (17, "Keck bldg for FMRI");
+
+
+
+create table adrc.combo_pet_yes_no
+(
+     id   serial
+        constraint combo_pet_yes_no_pk
+            primary key,
+    enum varchar(255)
+        constraint combo_pet_yes_no_enum
+            unique
+    
+);
+
+alter table adrc.combo_pet_yes_no
+    owner to "adrc-admin";
+
+insert into adrc.combo_pet_yes_no (id, enum)
+values  (0, 'Yes'),
+        (1, 'No');
+
+
 create table adrc.combo_subject_language
 (
     id   serial
