@@ -1,6 +1,6 @@
 INSERT INTO adrc.tbl_subject_registry
 (
-    id,
+    subject_id,
     create_date,
     create_by,
     guid,
@@ -61,7 +61,7 @@ INSERT INTO adrc.tbl_subject_registry
     death_autopsy_notes
 )
 SELECT
-    subject_rec_id                                                      AS id,
+    subject_rec_id                                                      AS subject_id,
     COALESCE(create_date, CURRENT_DATE)                                 AS create_date,
     COALESCE(create_by, '')                                             AS create_by,
     "GUID"                                                              AS guid,
