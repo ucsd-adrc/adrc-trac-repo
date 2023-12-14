@@ -4,7 +4,7 @@ import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
 import { MedicalData } from "./page";
 import { ENDPOINTS } from "@/app/constants";
-import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
 export function Medical({
     subjectMedical,

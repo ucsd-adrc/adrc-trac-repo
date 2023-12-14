@@ -229,7 +229,7 @@ export function Subjects({
   initialIndex
 }: {
   subjectlist: SubjectData[];
-  subjectmedicalList: MedicalData[];
+  subjectmedicalList?: MedicalData[];
   initialIndex: number;
 }) {
 

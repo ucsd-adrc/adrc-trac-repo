@@ -1,30 +1,8 @@
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "../subjects";
+import { getSubjectData } from "../page"
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-
-export type SubjectData = {
-  first_name: string;
-  middle_name: string;
-  last_name: string;
-  initials: string;
-  id: number;
-  regtry_id: number;
-  recruitment_exclude_all_protocols: boolean,
-  recruitment_exclude_all_date: string,
-  recruitment_exclude_all_reason: string,
-  recruitment_referral_source_id: number,
-  recruitment_referral_is_nonprof: boolean,
-  recruitment_facilitating_program_id: number,
-  recruitment_initial_contact_date: string,
-  recruitment_referral_comments: string,
-  recruitment_comments: string,
-  recruitment_packet_mailed_date_1: string,
-  recruitment_packet_mailed_date_2: string,
-  recruitment_signed_auth_received: string,
-  recruitment_perm_provide_enrollment_status_receive_date: string,
-  recruitment_enrollment_status_send_date: string,
-};
 
 export type MedicalData = {
   id: number;
@@ -55,33 +33,8 @@ export type MedicalData = {
   adhx_comment: string;
 };
 
-type JsonResponse = {
-    data: SubjectData[]
-    total: number
-    offset: number
-};
-
 type MedicalResponse = {
     data: MedicalData[]
-};
-
-export async function getSubjectData() {
-  // async fetch on subjects endpoint
-  const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err))
-
-  // log unsuccessful requests
-  if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`)
-  }
-
-  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res?.json()
-
-  // retrieve data from response
-  const subjectList = (await resp)?.data
-
-  // return serversideprop (data)
-  return subjectList
 };
 
 export async function getSubjectMedicalData(index: number) {
@@ -130,12 +83,6 @@ export async function getSubjectMedicalData(index: number) {
 
     // return serversideprop (data)
     return subjectmedicalList
-};
-
-type NamedData = {
-  first_name: string;
-  middle_name: string;
-  last_name: string;
 };
 
 export default async function Wrapper({
