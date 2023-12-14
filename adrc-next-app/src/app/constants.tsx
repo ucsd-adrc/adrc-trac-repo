@@ -35,6 +35,32 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   </Link>
 }
 
+export type datestr = string | null;
+export const DefaultSubject = {
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  initials: "",
+  id: 1,
+  regtry_id: 0,
+  recruitment_exclude_all_protocols: false,
+  recruitment_exclude_all_date: "" as datestr,
+  recruitment_exclude_all_reason: "",
+  recruitment_referral_source_id: 0,
+  recruitment_referral_is_nonprof: false,
+  recruitment_facilitating_program_id: 0,
+  recruitment_initial_contact_date: "" as datestr,
+  recruitment_referral_comments: "",
+  recruitment_comments: "",
+  recruitment_packet_mailed_date_1: "" as datestr,
+  recruitment_packet_mailed_date_2: "" as datestr,
+  recruitment_signed_auth_received: "",
+  recruitment_perm_provide_enrollment_status_receive_date: "" as datestr,
+  recruitment_enrollment_status_send_date: "" as datestr,
+};
+export type SubjectData = typeof DefaultSubject
+
+
 export type SubjReferredData = {
   id: number,
   create_date: string,

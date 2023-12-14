@@ -1,12 +1,42 @@
 import React from 'react';
+import { useState, useEffect } from "react";
+import { columns } from "./long-col/columns"
+import DataTable from "@/components/ui/DataTable";
 
 interface LongitudinalProps {
 }
 
+
+
+type VisitData = {
+  adrcYear: string,
+  udsYear: string,
+  nurseExamDate: string,
+  nurse: string,
+  neuroDate: string,
+  mdName: string,
+  psychometryDate: string,
+  psychometrist: string,
+  biometricsDate: string,
+  biometrist: string,
+  ncradCollected: string,
+  mcradSent: string,
+  localLabSent: string,
+  note: string,
+  diagnosisCallMade: string,
+  diagnosisCallNote: string,
+  diagnosisLetterSent: string,
+  feedbackLetterSent: string,
+  appointmentLetterSent: string,
+  transportationProvided: string,
+  voucherOffered: string,
+  voucherNote: string,
+};
+
+
 const LeftSection: React.FC = () => {
   return (
     <div className="w-1/3 p-4">
-      <h3 className="font-bold text-lg mb-4">Left Section</h3>
       <div className="mb-4">
         <label>Subject wants to know Dx:</label>
         <select className="border rounded p-1 w-full">
@@ -53,8 +83,6 @@ const LeftSection: React.FC = () => {
 const MiddleSection: React.FC = () => {
   return (
     <div className="w-1/3 p-4">
-      <h3 className="font-bold text-lg mb-4">Middle Section</h3>
-
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -112,8 +140,6 @@ const MiddleSection: React.FC = () => {
 const RightSection: React.FC = () => {
   return (
     <div className="w-1/3 p-4">
-      <h3 className="font-bold text-lg mb-4">Right Section</h3>
-
       <div className="mb-4">
         <label>ADRC Year:</label>
         <input type="text" className="border rounded p-1 w-full" />
@@ -166,6 +192,34 @@ const RightSection: React.FC = () => {
 };
 
 export function Longitudinal(props: LongitudinalProps) {
+  const [data, setData] = useState<VisitData[]>([]);
+
+  const newRow: VisitData = {
+    adrcYear: '',
+    udsYear: '',
+    nurseExamDate: '',
+    nurse: "",
+    neuroDate: '',
+    mdName: '',
+    psychometryDate: '',
+    psychometrist: '',
+    biometricsDate: '',
+    biometrist: '',
+    ncradCollected: '',
+    mcradSent: '',
+    localLabSent: '',
+    note: '',
+    diagnosisCallMade: '',
+    diagnosisCallNote: '',
+    diagnosisLetterSent: '',
+    feedbackLetterSent: '',
+    appointmentLetterSent: '',
+    transportationProvided: '',
+    voucherOffered: '',
+    voucherNote: '',
+  };
+
+
   return (
     
     <div className="p-4">
@@ -220,7 +274,15 @@ export function Longitudinal(props: LongitudinalProps) {
         <MiddleSection />
         <RightSection />
       </div>
-      
+     
+      <div className='flex'>
+        <DataTable<VisitData>
+          data={data}
+          columns={columns}
+          editable={true}
+          setData={setData}
+        />
+      </div>
 
 
     </div>
