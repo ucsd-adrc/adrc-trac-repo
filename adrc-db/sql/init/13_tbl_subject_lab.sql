@@ -21,7 +21,6 @@ create table adrc.tbl_subject_lab
     mri_scanner_locatio                 varchar(255),
     VMRI_analyzed                       integer,
     mri_notes                           varchar(255),
-    pwv_notes                           varchar(255),
     pwv_protocol_rec_id                 integer,
     datepwv                             timestamp with time zone,
     pwv_ADRCvis                         varchar(255),
@@ -32,7 +31,7 @@ create table adrc.tbl_subject_lab
     pet_scan_available                  varchar(255),
     pet_analyzed                        varchar(255),
     pet_notes                           varchar(255),
-    pet_tracer_type                     varchar(255),
+    pet_tracer_type                     varchar(255)
 
 );
 
