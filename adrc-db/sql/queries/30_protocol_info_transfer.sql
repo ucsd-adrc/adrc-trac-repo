@@ -1,5 +1,5 @@
-INSERT INTO adrc.tbl_protocol_info
-(
+UPDATE adrc.tbl_protocol AS dest
+SET (
     -- general_info section
     primary_investigator_id,
     secondary_investigator_id,
@@ -56,7 +56,7 @@ INSERT INTO adrc.tbl_protocol_info
 
     require_other,
     require_other_note
-)
+) = (
 SELECT
     primary_investigator_rec_id         AS primary_investigator_id,
     secondary_investigator_rec_id       AS secondary_investigator_id,
@@ -91,9 +91,9 @@ SELECT
 
     -- attempt to transcribe existing multiple switches for language into a combo table:
     -- CASE 
-    --     WHEN A.english_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'English Only')
-    --     WHEN A.spanish_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Spanish Only')
-    --     WHEN A.english_and_spanish = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Bilingual (English + Spanish)')
+    --     WHEN src.english_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'English Only')
+    --     WHEN src.spanish_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Spanish Only')
+    --     WHEN src.english_and_spanish = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Bilingual (English + Spanish)')
     -- END AS subject_language_id,
     english_only        AS subject_lang_english,
     spanish_only        AS subject_lang_spanish,
@@ -105,10 +105,12 @@ SELECT
     protocol_requires_mri   AS require_mri,
     require_neuropsych      AS require_neuropsych_testing,
     protocol_requires_lp    AS require_lumbar_puncture,
-    require_other,
-    require_other_note
-FROM transfer.tbl_protocol AS A
+    src.require_other,
+    src.require_other_note
+)
+FROM transfer.tbl_protocol AS src
 LEFT JOIN adrc.combo_funding_src AS B
-    ON A.funding_source = B.enum
+    ON src.funding_source = B.enum
 LEFT JOIN adrc.combo_scanner_type AS C
-    ON A."scannerType" = C.enum
+    ON src."scannerType" = C.enum
+WHERE dest.id = protocol_rec_id
