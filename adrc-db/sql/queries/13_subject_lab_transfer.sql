@@ -1,7 +1,7 @@
 INSERT INTO adrc.tbl_subject_lab
 (
-    id,
-    subject_id, 
+    -- id  ( this is auto generated so idk if i have to include this),
+    subject_rec_id, 
     create_by,
     create_date,
     lp_protocol_rec_id,
@@ -33,3 +33,23 @@ INSERT INTO adrc.tbl_subject_lab
     pet_notes, 
     pet_tracer_type
 )
+
+SELECT 
+    A.subject_rec_id            AS subject_rec_id, 
+    B.protocol_rec_id           AS lp_protocol_rec_id,
+    B.dateScheduled             AS lp_date_scheduled 
+    
+
+
+
+
+FROM transfer.tbl_subject AS A 
+LEFT JOIN transfer.tbl_subject_lab_lp AS B 
+    ON A.subject_rec_id = B.subject_rec_id 
+LEFT JOIN transfer.tbl_subject_lab_mri AS C 
+    ON A.subject_rec_id = C.subject_rec_id 
+LEFT JOIN transfer.tbl_subject_lab_pwv AS D
+    ON A.subject_rec_id = D.subject_rec_id 
+LEFT JOIN transfer.tbl_subject_lab_amyloid AS E 
+    ON A.subject_rec_id = E.subject_rec_id 
+    
