@@ -1,5 +1,4 @@
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
-import { Medical } from "./med_record";
 import { Subjects } from "../subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
@@ -98,8 +97,37 @@ export async function getSubjectMedicalData(index: number) {
     const resp: Promise<MedicalResponse> = await res?.json()
   
     // retrieve data from response
-    const subjectmedicalList = (await resp)?.data
+    let subjectmedicalList = (await resp)?.data
   
+    subjectmedicalList = (subjectmedicalList && subjectmedicalList.length && Object.keys(subjectmedicalList[0]).length) ? subjectmedicalList : [{
+      id: 0,
+      ms_stroke: "",
+      ms_stroke_memo: "",
+      ms_cancer: "",
+      ms_cancer_memo: "",
+      ms_diabetes_insulindep: "",
+      ms_headtraum_wloss: "",
+      ms_trauma_comment: "",
+      ms_psychiatric_dx: "",
+      ms_psychiatric_dx_memo: "",
+      ms_dementia_dx: "",
+      ms_dementia_dx_memo: "",
+      ms_mci_dx: "",
+      ms_mci_dx_memo: "",
+      procedure_agree_lumbar_puncture_con: "",
+      procedure_agree_consent_lumbar_puncture_note: "",
+      procedure_agree_consent_imaging_con: "",
+      procedure_agree_consent_imaging_note: "",
+      procedure_agree_consent_amyloid_imaging_con: "",
+      procedure_agree_consent_pet_note: "",
+      ad_disease_modifying: "",
+      ad_disease_modifying_memo: "",
+      ad_symptomatic: "",
+      ad_symptomatic_memo: "",
+      ms_famhxad: "",
+      adhx_comment: "",
+    }]
+
     // return serversideprop (data)
     return subjectmedicalList
 };
@@ -108,27 +136,6 @@ type NamedData = {
   first_name: string;
   middle_name: string;
   last_name: string;
-};
-
-export function getFullName(data: NamedData) {
-  return ([
-    data.first_name,
-    data.middle_name,
-    data.last_name
-  ] as string[])
-    .filter(a => a)
-    .join(' ')
-};
-
-export function getInitials(data: NamedData) {
-  return ([
-    data.first_name,
-    data.middle_name,
-    data.last_name
-  ] as string[])
-    .filter(a => a)
-    .map(a => a.toUpperCase()[0])
-    .join('')
 };
 
 export default async function Wrapper({
@@ -142,8 +149,8 @@ export default async function Wrapper({
     if (index == -1 && id != 1) {
       redirect(`${MAIN_PAGES.Subjects}?id=1`)
     }
-
-    const subjectmedicalList = await getSubjectMedicalData(13555);
+    
+    const subjectmedicalList = await getSubjectMedicalData(index);
 
     return <Subjects
       initialIndex={index}
@@ -170,34 +177,7 @@ export default async function Wrapper({
         recruitment_enrollment_status_send_date: "",
       }]}
 
-      subjectmedicalList={(subjectmedicalList && subjectmedicalList.length && Object.keys(subjectmedicalList[0]).length) ? subjectmedicalList : [{
-        id: 0,
-        ms_stroke: "",
-        ms_stroke_memo: "",
-        ms_cancer: "",
-        ms_cancer_memo: "",
-        ms_diabetes_insulindep: "",
-        ms_headtraum_wloss: "",
-        ms_trauma_comment: "",
-        ms_psychiatric_dx: "",
-        ms_psychiatric_dx_memo: "",
-        ms_dementia_dx: "",
-        ms_dementia_dx_memo: "",
-        ms_mci_dx: "",
-        ms_mci_dx_memo: "",
-        procedure_agree_lumbar_puncture_con: "",
-        procedure_agree_consent_lumbar_puncture_note: "",
-        procedure_agree_consent_imaging_con: "",
-        procedure_agree_consent_imaging_note: "",
-        procedure_agree_consent_amyloid_imaging_con: "",
-        procedure_agree_consent_pet_note: "",
-        ad_disease_modifying: "",
-        ad_disease_modifying_memo: "",
-        ad_symptomatic: "",
-        ad_symptomatic_memo: "",
-        ms_famhxad: "",
-        adhx_comment: "",
-      }]}
+      subjectmedicalList={subjectmedicalList}
     />
 
   }

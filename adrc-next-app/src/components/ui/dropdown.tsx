@@ -43,7 +43,7 @@ export default function Dropdown({
         value={selectedValue}
         onChange={handleChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
       </select>
     </div>
   );

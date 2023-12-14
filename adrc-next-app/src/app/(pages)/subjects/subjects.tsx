@@ -17,7 +17,7 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
 import { SubjectData, getFullName, getInitials } from "./page";
-import { MedicalData } from "./(med_record)/page";
+import { MedicalData, getSubjectMedicalData } from "./(med_record)/page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
@@ -237,8 +237,7 @@ export function Subjects({
   const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
-  const [subjectMedicalList, setSubjectMedicalList] = useState(subjectmedicalList)
-  const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectmedicalList[currIndex])
+  //const [subjectMedicalList, setSubjectMedicalList] = useState(subjectmedicalList)
 
   const router = useRouter()
   const pathname = usePathname()
@@ -322,10 +321,9 @@ export function Subjects({
 
   useEffect(() => {
     console.log(subjectList[currIndex])
-    console.log(subjectMedicalList[currIndex])
     setSubject(subjectList[currIndex])
-    //setSubjectMedical(subjectMedicalList[currIndex])
-  }, [currIndex, subjectList, subjectMedicalList])
+    //setSubjectMedicalList(getSubjectMedicalData(currIndex))
+  }, [currIndex, subjectList])
 
   // TODO: conditionally render Book Icon rather than keeping emoji in tabname
   // -- will need additional data structure determining which tabs need book icon
@@ -333,7 +331,7 @@ export function Subjects({
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <PlaceholderComponent />,
-    "Medical Hx": () => <Medical subjectMedical={currSubjectMedical}/>,
+    "Medical Hx": () => <Medical subjectMedical={subjectmedicalList}/>,
     "Congitive Hx": () => <Congitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,

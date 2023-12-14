@@ -10,13 +10,13 @@ export function Medical({
     subjectMedical,
     //changeHandler
   }: {
-    subjectMedical?: MedicalData,
+    subjectMedical?: MedicalData[],
     //changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   }){
     
     subjectMedical = subjectMedical!;
 
-    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedical)
+    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedical[0])
 
     const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
         // require "Enter" if Keyboard event
@@ -37,6 +37,7 @@ export function Medical({
             case 'checkbox':
                 return checked
             case 'select-one':
+                return String(value)
             case 'number':
             case 'radio':
                 return Number(value)
@@ -44,6 +45,7 @@ export function Medical({
                 return value
             }
         })()
+        console.log(type);
         
         setSubjectMedical(((subject: MedicalData) => {
             // modifications only apply to current subject
@@ -57,6 +59,9 @@ export function Medical({
             ...subject,
             [fieldname]: newVal,
             }
+            console.log(fieldname);
+            console.log(newVal);
+            console.log(currSubjectMedical.id)
     
             // push changes to db using subject endpoint's PATCH handler
             fetch(`${ENDPOINTS.subject_medical}/${currSubjectMedical.id}`,
@@ -78,37 +83,37 @@ export function Medical({
 
     const dropdownFields = [
         {
-          labelName: "stroke",
+          labelName: "ms_stroke",
           labelPrompt: "Stroke",
           defaultValue: "ms_stroke_memo"
         },
         {
-          labelName: "cancer",
+          labelName: "ms_cancer",
           labelPrompt: "Cancer",
           defaultValue: "ms_cancer_memo"
         },
         {
-          labelName: "diabetes",
+          labelName: "ms_diabetes_insulindep",
           labelPrompt: "Diabetes Insulin Dep",
           defaultValue: ""
         },
         {
-          labelName: "head-injury",
+          labelName: "ms_headtraum_wloss",
           labelPrompt: "Head Injury",
           defaultValue: "ms_head-injury_memo"
         },
         {
-          labelName: "psychiatric",
+          labelName: "ms_psychiatric_dx",
           labelPrompt: "Psychiatric Diagnosis",
           defaultValue: "ms_psychiatric_memo"
         },
         {
-          labelName: "dementia",
+          labelName: "ms_dementia_dx",
           labelPrompt: "Dementia Diagnosis",
           defaultValue: "ms_dementia_memo"
         },
         {
-          labelName: "mci",
+          labelName: "ms_mci_dx",
           labelPrompt: "MCI Diagnosis",
           defaultValue: "ms_mci_memo"
         },
@@ -139,7 +144,7 @@ export function Medical({
                                             labelPrompt={field.labelPrompt}
                                             labelStyles="w-[12rem]"
                                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN_MED_HX)}
-                                            defaultValue={"Unknown"}
+                                            defaultValue={(currSubjectMedical as any)[field.labelName]}
                                             onChange={changeHandler}
                                             inputStyles="w-12 text-clip overflow-hidden"
                                         />
@@ -149,7 +154,7 @@ export function Medical({
                                             labelName={`${field.labelName}-memo`}
                                             labelPrompt=""
                                             labelStyles="w-[1rem]"
-                                            defaultValue={field.defaultValue}
+                                            defaultValue={(currSubjectMedical as any)[field.defaultValue]}
                                             onBlur={changeHandler}
                                             onKeyDown={changeHandler}
                                             />
@@ -172,20 +177,20 @@ export function Medical({
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
-                                        labelName="disease-modify"
+                                        labelName="ad_disease_modifying"
                                         labelPrompt="Disease Modifying"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["ad_disease_modifying"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
-                                        labelName="disease-modify-memo"
+                                        labelName="ad_disease_modifying_memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"ms_disease-modify_memo"}
+                                        defaultValue={currSubjectMedical["ad_disease_modifying_memo"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -193,20 +198,20 @@ export function Medical({
                                 <h4>(i.e. Lecanemab, Donanemab) </h4>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
-                                        labelName="symptomatic"
+                                        labelName="ad_symptomatic"
                                         labelPrompt="Symptomatic"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["ad_symptomatic"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
-                                        labelName="symptomatic-memo"
+                                        labelName="ad_symptomatic_memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"ms_symptomatic_memo"}
+                                        defaultValue={currSubjectMedical["ad_symptomatic_memo"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -227,60 +232,60 @@ export function Medical({
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
-                                        labelName="lpcontraindications"
+                                        labelName="procedure_agree_lumbar_puncture_con"
                                         labelPrompt="LP Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["procedure_agree_lumbar_puncture_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
-                                        labelName="lpcontraindications-memo"
+                                        labelName="procedure_agree_consent_lumbar_puncture_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"lpcontraindications_memo"}
+                                        defaultValue={currSubjectMedical["procedure_agree_consent_lumbar_puncture_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
-                                        labelName="mricontraindications"
+                                        labelName="procedure_agree_consent_imaging_con"
                                         labelPrompt="MRI Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["procedure_agree_consent_imaging_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
-                                        labelName="mricontraindications-memo"
+                                        labelName="procedure_agree_consent_imaging_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"mricontraindications_memo"}
+                                        defaultValue={currSubjectMedical["procedure_agree_consent_imaging_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
-                                        labelName="petcontraindications"
+                                        labelName="procedure_agree_consent_amyloid_imaging_con"
                                         labelPrompt="PET Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["procedure_agree_consent_amyloid_imaging_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                     <FormField
                                         inputType="text"
-                                        labelName="petcontraindications-memo"
+                                        labelName="procedure_agree_consent_pet_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"petcontraindications_memo"}
+                                        defaultValue={currSubjectMedical["procedure_agree_consent_pet_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -294,21 +299,21 @@ export function Medical({
 
                             <div className="border border-blue-700 p-5 space-y-5 h-4/5">
                                 <Dropdown
-                                        labelName="familypdmeds"
+                                        labelName="ms_famhxad"
                                         labelPrompt="Family Hx of AD or Dementia?"
                                         labelStyles="w-[15rem]"
                                         className="flex gap-3 w-3/5"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={"Unknown"}
+                                        defaultValue={currSubjectMedical["ms_famhxad"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
                                 <FormField
                                     inputType="text"
-                                    labelName="familyhx-notes"
+                                    labelName="adhx_comment"
                                     labelPrompt="Family Hx Details:"
                                     labelStyles="w-[12rem]"
-                                    defaultValue={""}
+                                    defaultValue={currSubjectMedical["adhx_comment"]}
                                     onBlur={changeHandler}
                                     onKeyDown={changeHandler}
                                 />
