@@ -11,10 +11,10 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
-import { Contacts } from "./contacts";
+import { Contacts } from "./Contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { SubjectData, getFullName, getInitials } from "./page";
+import { SubjectData, getFullName, getInitials } from "./[id]/page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 
 function Header({
@@ -220,12 +220,14 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  initialIndex
 }: {
   subjectlist: SubjectData[];
+  initialIndex: number;
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
   // handle setting data
@@ -313,7 +315,7 @@ export function Subjects({
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
-    "Protocols Assigned": () => <ProtocolsAssigned />,
+    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;

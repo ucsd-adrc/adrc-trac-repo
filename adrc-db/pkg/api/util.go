@@ -118,6 +118,21 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	protocolClient := db.NewProtocolClient(msClient)
 	protocolHandler := NewProtocolHandler(protocolClient, validate)
 
+	subjectReferredClient := db.NewSubjectReferredClient(msClient)
+	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
+
+	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
+	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
+
+	contactsClient := db.NewContactsClient(msClient)
+	contactsHandler := NewContactsHandler(contactsClient, validate)
+
+	subjectMedicalClient := db.NewSubjectMedicalClient(msClient)
+	subjectMedicalHandler := NewSubjectMedicalHandler(subjectMedicalClient, validate)
+
+	subjectDemographicsClient := db.NewSubjectDemographicsClient(msClient)
+	subjectDemographicsHandler := NewSubjectDemographicsHandler(subjectDemographicsClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -167,6 +182,38 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
+	})
+
+	// Route for endpoint: /subject_referred
+	r.Route(SubjectReferredRoute, func(r chi.Router) {
+		r.Get("/", subjectReferredHandler.GetSubjectReferredRange)
+
+		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
+	})
+
+	// Route for endpoint: /subject_referred
+	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+
+		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
+
+		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
+	})
+
+	// Route for endpoint: /contacts
+	r.Route(ContactsRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", contactsHandler.GetContacts)
+	})
+
+	// Route for endpoint: /subject_medical
+	r.Route(SubjectMedicalRoute, func(r chi.Router) {
+		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
+	})
+
+	// Route for endpoint: /subject_demographics
+	r.Route(SubjectDemographicsRoute, func(r chi.Router) {
+		r.Get("/", subjectDemographicsHandler.GetSubjectDemographics)
+
+		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
 	})
 
 	return r
