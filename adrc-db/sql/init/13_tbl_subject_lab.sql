@@ -18,7 +18,7 @@ create table adrc.tbl_subject_lab
     mri_protocol_rec_id                 integer, 
     mri_date_scanned                    timestamp with time zone,
     mri_scanner_type                    varchar(255),
-    mri_scanner_locatio                 varchar(255),
+    mri_scanner_location                varchar(255),
     VMRI_analyzed                       integer,
     mri_notes                           varchar(255),
     pwv_protocol_rec_id                 integer,
