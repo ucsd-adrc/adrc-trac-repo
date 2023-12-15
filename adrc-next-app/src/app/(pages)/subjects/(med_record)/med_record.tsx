@@ -2,21 +2,33 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
-import { MedicalData } from "./page";
+import { MedicalData, getSubjectMedicalData } from "./page";
+import { SubjectData } from "../page";
 import { ENDPOINTS } from "@/app/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function Medical({
-    subjectMedical,
+    subjectData,
+    subjectMedicalList
     //changeHandler
   }: {
-    subjectMedical?: MedicalData[],
+    subjectData?: SubjectData,
+    subjectMedicalList?: MedicalData[]
     //changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   }){
-    
-    subjectMedical = subjectMedical!;
+    subjectData = subjectData!;
+    subjectMedicalList = subjectMedicalList!
 
-    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedical[0])
+    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedicalList[0])
+
+    useEffect(() => {
+        (async () => {
+          const subjectmedicals = subjectData?.id ? await getSubjectMedicalData(subjectData.id) : await getSubjectMedicalData(0)
+    
+          // convert from JSON results --> table data
+          setSubjectMedical(subjectmedicals[0])
+        })()
+      }, [subjectData.id])
 
     const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
         // require "Enter" if Keyboard event
@@ -45,15 +57,8 @@ export function Medical({
                 return value
             }
         })()
-        console.log(type);
         
         setSubjectMedical(((subject: MedicalData) => {
-            // modifications only apply to current subject
-            /*
-            if (ind !== currIndex) {
-            return subject;
-            }*/
-    
             // use spread operator to deep copy, modifying the changed field
             const newSubjectMedical = {
             ...subject,
