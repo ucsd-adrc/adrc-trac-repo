@@ -44,7 +44,6 @@ func (client protocolClient) Delete(id int) error {
 
 // ReadByID implements domain.ProtocolAccessor.
 // Return Protocol entry from table by ID.
-// Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	protocol := domain.Protocol{}

@@ -55,10 +55,10 @@ type ProtocolInfo struct {
 type ProtocolInfoAccessor interface {
 	Create(ProtocolInfo) (int, error)
 	ReadByID(id int) (ProtocolInfo, error)
-	ReadRange(int, int) ([]ProtocolInfo, int, error)
+	ReadRange(offset int, limit int) ([]ProtocolInfo, int, error)
 	ReadAll() ([]ProtocolInfo, error)
 	Update(int, ProtocolInfo, []string) (ProtocolInfo, error)
-	Delete(id int) error
+	DeleteByID(id int) error
 }
 
 func GetProtocolInfoRenderer(protocol []ProtocolInfo) render.Renderer {

@@ -13,8 +13,8 @@ SELECT
 	COALESCE(funding_src_id, 0)             AS funding_src_id,
 	funding_start_date,
 	funding_end_date,
-	COALESCE(grant_key, "")                 AS grant_key,
-	COALESCE(ucsd_IRB_key, "")              AS ucsd_IRB_key,
+	COALESCE(grant_key, '')                 AS grant_key,
+	COALESCE(ucsd_IRB_key, '')              AS ucsd_IRB_key,
 	ucsd_IRB_initial_approval_date,
 	ucsd_IRB_current_approval_date,
 	ucsd_IRB_expire_date,
@@ -41,7 +41,7 @@ SELECT
 	subject_lang_spanish,
 	subject_lang_bilingual,
 	COALESCE(scanner_type_id, 0)            AS scanner_type_id,
-	COALESCE(scanner_location, "")          AS scanner_location,
+	COALESCE(scanner_location, '')          AS scanner_location,
 	require_blood_work,
 	require_mri,
 	require_neuropsych_testing,
@@ -51,9 +51,10 @@ SELECT
 	require_skin_biopsy,
 	require_brain_autopsy,
 	require_other,
-	COALESCE(require_other_note, "")        AS require_other_note
+	COALESCE(require_other_note, '')        AS require_other_note
 `
 
+var protocolInfoQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolInfoSelectClause, protocolTablename, orderClause)
 var protocolInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", protocolInfoSelectClause, protocolTablename, orderClause)
 var protocolInfoQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", protocolInfoSelectClause, protocolTablename, orderClause)
 var protocolInfoQueryCount = fmt.Sprintf(`
@@ -63,4 +64,102 @@ SELECT count(id)
 
 type protocolInfoClient struct {
 	DBClient domain.DBAccessor
+}
+
+// Create implements domain.ProtocolInfoAccessor.
+func (client protocolInfoClient) Create(domain.ProtocolInfo) (int, error) {
+	panic("unimplemented")
+}
+
+// Delete implements domain.ProtocolInfoAccessor.
+func (client protocolInfoClient) DeleteByID(id int) error {
+	panic("unimplemented")
+}
+
+// ReadByID implements domain.ProtocolInfoAccessor.
+// Return ProtocolInfo entry from table by ID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
+func (client protocolInfoClient) ReadByID(id int) (domain.ProtocolInfo, error) {
+	protocolInfo := domain.ProtocolInfo{}
+
+	err := client.DBClient.DB().Get(&protocolInfo, protocolInfoQueryByID, id)
+
+	return protocolInfo, err
+}
+
+// ReadRange implements domain.ProtocolInfoAccessor.
+// Return a range of ProtocolInfo entries from table by offset and limit.
+// Return the total number of entries from table for pagination purposes.
+// Client should use the id of last returned protocolInfo as offset for pagination purposes.
+// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
+func (client protocolInfoClient) ReadRange(offset int, limit int) ([]domain.ProtocolInfo, int, error) {
+	protocolInfo := []domain.ProtocolInfo{}
+	var count int
+
+	if err := client.DBClient.DB().Get(&count, protocolInfoQueryCount); err != nil {
+		return protocolInfo, count, err
+	}
+
+	if limit == 0 {
+		protocolInfos, err := client.ReadAll()
+		if err != nil {
+			return protocolInfos, count, err
+		}
+
+		return protocolInfos, count, nil
+	}
+
+	if err := client.DBClient.DB().Select(&protocolInfo, protocolQueryLimit, offset, limit); err != nil {
+		return make([]domain.ProtocolInfo, 0), count, err
+	}
+
+	return protocolInfo, count, nil
+}
+
+// ReadAll implements domain.ProtocolInfoAccessor.
+// Return list of all ProtocolInfo currently in table.
+// Return empty list with error upon encountering any failure in query or parsing results.
+func (client protocolInfoClient) ReadAll() ([]domain.ProtocolInfo, error) {
+	protocolInfo := []domain.ProtocolInfo{}
+
+	if err := client.DBClient.DB().Select(&protocolInfo, protocolInfoQueryAll); err != nil {
+		return make([]domain.ProtocolInfo, 0), err
+	}
+
+	return protocolInfo, nil
+}
+
+// Update implements domain.ProtocolInfoAccessor.
+// Return modified entry for ProtocolInfo entry updated in table.
+// Return error upon encountering any failure in the query.
+func (client protocolInfoClient) Update(id int, protocolInfo domain.ProtocolInfo, fields []string) (domain.ProtocolInfo, error) {
+	if len(fields) == 0 {
+		return client.ReadByID(id)
+	}
+
+	query := CreateUpdateQuery(protocolTablename, protocolInfo, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyProtocolInfo := domain.ProtocolInfo{}
+
+	protocolInfo.ID = id
+	if _, err := tx.NamedExec(query, protocolInfo); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyProtocolInfo, fmt.Errorf("UPDATE critical error on protocolInfo! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyProtocolInfo, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyProtocolInfo, fmt.Errorf("UPDATE failure on protocolInfo! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.ReadByID(protocolInfo.ID)
+}
+
+func NewProtocolInfoClient(dbClient domain.DBAccessor) domain.ProtocolInfoAccessor {
+	return protocolInfoClient{
+		DBClient: dbClient,
+	}
 }
