@@ -8,16 +8,17 @@ import (
 
 const protocolInfoSelectClause = `
 SELECT
+	id,
 	COALESCE(primary_investigator_id, 0)    AS primary_investigator_id,
 	COALESCE(secondary_investigator_id, 0)  AS secondary_investigator_id,
 	COALESCE(funding_src_id, 0)             AS funding_src_id,
 	funding_start_date,
 	funding_end_date,
 	COALESCE(grant_key, '')                 AS grant_key,
-	COALESCE(ucsd_IRB_key, '')              AS ucsd_IRB_key,
-	ucsd_IRB_initial_approval_date,
-	ucsd_IRB_current_approval_date,
-	ucsd_IRB_expire_date,
+	COALESCE("ucsd_IRB_key", '')            AS "ucsd_IRB_key",
+	"ucsd_IRB_initial_approval_date",
+	"ucsd_IRB_current_approval_date",
+	"ucsd_IRB_expire_date",
 	enrollment_start_date,
 	enrollment_end_date,
 	COALESCE(assigned_subjects_count, 0)    AS assigned_subjects_count,

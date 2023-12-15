@@ -1,59 +1,59 @@
 -- general_info section
-alter table adrc.tbl_protocol add column primary_investigator_id        integer
-    references adrc.tbl_staff
-        on update cascade;
-alter table adrc.tbl_protocol add column secondary_investigator_id      integer
-    references adrc.tbl_staff
-        on update cascade;
-alter table adrc.tbl_protocol add column funding_src_id                 integer
-    references adrc.combo_funding_src
-        on update cascade;
-alter table adrc.tbl_protocol add column funding_start_date             date;
-alter table adrc.tbl_protocol add column funding_end_date               date;
-alter table adrc.tbl_protocol add column grant_key                      varchar(255);
-alter table adrc.tbl_protocol add column ucsd_irb_key                   varchar(255);
-alter table adrc.tbl_protocol add column ucsd_irb_initial_approval_date date;
-alter table adrc.tbl_protocol add column ucsd_irb_current_approval_date date;
-alter table adrc.tbl_protocol add column ucsd_irb_expire_date           date;
-alter table adrc.tbl_protocol add column enrollment_start_date          date;
-alter table adrc.tbl_protocol add column enrollment_end_date            date;
-alter table adrc.tbl_protocol add column assigned_subjects_count        integer;
+ALTER TABLE adrc.tbl_protocol ADD column primary_investigator_id        INTEGER
+    REFERENCES adrc.tbl_staff
+        ON UPDATE cascade;
+ALTER TABLE adrc.tbl_protocol ADD column secondary_investigator_id      INTEGER
+    REFERENCES adrc.tbl_staff
+        ON UPDATE cascade;
+ALTER TABLE adrc.tbl_protocol ADD column funding_src_id                 INTEGER
+    REFERENCES adrc.combo_funding_src
+        ON UPDATE cascade;
+ALTER TABLE adrc.tbl_protocol ADD column funding_start_date                 DATE;
+ALTER TABLE adrc.tbl_protocol ADD column funding_end_date                   DATE;
+ALTER TABLE adrc.tbl_protocol ADD column grant_key                          VARCHAR(255);
+ALTER TABLE adrc.tbl_protocol ADD column "ucsd_IRB_key"                     VARCHAR(255);
+ALTER TABLE adrc.tbl_protocol ADD column "ucsd_IRB_initial_approval_date"   DATE;
+ALTER TABLE adrc.tbl_protocol ADD column "ucsd_IRB_current_approval_date"   DATE;
+ALTER TABLE adrc.tbl_protocol ADD column "ucsd_IRB_expire_date"             DATE;
+ALTER TABLE adrc.tbl_protocol ADD column enrollment_start_date              DATE;
+ALTER TABLE adrc.tbl_protocol ADD column enrollment_end_date                DATE;
+ALTER TABLE adrc.tbl_protocol ADD column assigned_subjects_count            INTEGER;
 
 -- subject_type section
-alter table adrc.tbl_protocol add column adrc_enroll_is_necessary    boolean;
-alter table adrc.tbl_protocol add column subject_dx_normal           boolean;
-alter table adrc.tbl_protocol add column subject_dx_mci              boolean;
-alter table adrc.tbl_protocol add column subject_dx_ad               boolean;
-alter table adrc.tbl_protocol add column subject_dx_dlb              boolean;
-alter table adrc.tbl_protocol add column subject_dx_pdd              boolean;
-alter table adrc.tbl_protocol add column subject_dx_ftd              boolean;
-alter table adrc.tbl_protocol add column subject_dx_pdmci            boolean;
-alter table adrc.tbl_protocol add column subject_dx_psp              boolean;
-alter table adrc.tbl_protocol add column subject_dx_cbd              boolean;
+ALTER TABLE adrc.tbl_protocol ADD column adrc_enroll_is_necessary    BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_normal           BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_mci              BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_ad               BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_dlb              BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_pdd              BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_ftd              BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_pdmci            BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_psp              BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_dx_cbd              BOOLEAN;
 
-alter table adrc.tbl_protocol add column subject_age_min             integer;
-alter table adrc.tbl_protocol add column subject_age_max             integer;
-alter table adrc.tbl_protocol add column subject_moca_min            integer;
-alter table adrc.tbl_protocol add column subject_moca_max            integer;
-alter table adrc.tbl_protocol add column subject_mmse_min            integer;
-alter table adrc.tbl_protocol add column subject_mmse_max            integer;
+ALTER TABLE adrc.tbl_protocol ADD column subject_age_min             INTEGER;
+ALTER TABLE adrc.tbl_protocol ADD column subject_age_max             INTEGER;
+ALTER TABLE adrc.tbl_protocol ADD column subject_moca_min            INTEGER;
+ALTER TABLE adrc.tbl_protocol ADD column subject_moca_max            INTEGER;
+ALTER TABLE adrc.tbl_protocol ADD column subject_mmse_min            INTEGER;
+ALTER TABLE adrc.tbl_protocol ADD column subject_mmse_max            INTEGER;
 
-alter table adrc.tbl_protocol add column subject_lang_english        boolean;
-alter table adrc.tbl_protocol add column subject_lang_spanish        boolean;
-alter table adrc.tbl_protocol add column subject_lang_bilingual      boolean;
+ALTER TABLE adrc.tbl_protocol ADD column subject_lang_english        BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_lang_spanish        BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column subject_lang_bilingual      BOOLEAN;
 
 -- study_procedure section
-alter table adrc.tbl_protocol add column scanner_type_id             integer
-    references adrc.combo_scanner_type
-        on update cascade;
-alter table adrc.tbl_protocol add column scanner_location            varchar(255);
-alter table adrc.tbl_protocol add column require_blood_work          boolean;
-alter table adrc.tbl_protocol add column require_mri                 boolean;
-alter table adrc.tbl_protocol add column require_neuropsych_testing  boolean;
-alter table adrc.tbl_protocol add column require_lumbar_puncture     boolean;
-alter table adrc.tbl_protocol add column require_pet_tau             boolean;
-alter table adrc.tbl_protocol add column require_pet_amyloid         boolean;
-alter table adrc.tbl_protocol add column require_skin_biopsy         boolean;
-alter table adrc.tbl_protocol add column require_brain_autopsy       boolean;
-alter table adrc.tbl_protocol add column require_other               boolean;
-alter table adrc.tbl_protocol add column require_other_note          varchar(255);
+ALTER TABLE adrc.tbl_protocol ADD column scanner_type_id             INTEGER
+    REFERENCES adrc.combo_scanner_type
+        ON UPDATE cascade;
+ALTER TABLE adrc.tbl_protocol ADD column scanner_location            VARCHAR(255);
+ALTER TABLE adrc.tbl_protocol ADD column require_blood_work          BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_mri                 BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_neuropsych_testing  BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_lumbar_puncture     BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_pet_tau             BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_pet_amyloid         BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_skin_biopsy         BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_brain_autopsy       BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_other               BOOLEAN;
+ALTER TABLE adrc.tbl_protocol ADD column require_other_note          VARCHAR(255);
