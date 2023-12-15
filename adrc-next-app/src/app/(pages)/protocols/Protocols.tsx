@@ -7,7 +7,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ProtocolData, getProtocolName } from "./page";
+import { ProtocolData, getProtocolName } from "./[id]/page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 
 function Header({
@@ -160,13 +160,15 @@ function Header({
 
 export default function Protocols({
   protocollist,
+  initialIndex
 }: {
   protocollist: ProtocolData[];
+  initialIndex: number;
 }
 ) {
 
   const [protocolList, setProtocolList] = useState(protocollist)
-  const [currIndex, setIndex] = useState(0)
+  const [currIndex, setIndex] = useState(initialIndex)
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex])
 
   // handle setting data
@@ -238,7 +240,7 @@ export default function Protocols({
 
   const PROTOCOL_TABS = {
     "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolData={currProtocol} changeHandler={handleChange} />,
-    "Protocol Subjects": () => < ProtocolSubjects />,
+    "Protocol Subjects": () => < ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 

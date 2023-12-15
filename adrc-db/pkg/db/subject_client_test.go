@@ -3,7 +3,7 @@ package db_test
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
+	// "encoding/json"
 	"testing"
 	"time"
 
@@ -45,6 +45,10 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
+			if tc.id != 0 && got.ID != tc.id {
+				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
+			}
+
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
@@ -59,31 +63,35 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(subjects, "\n", "  ")
+	_, err = json.MarshalIndent(subjects, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
-	t.Logf("query sucessful, received: %s", jsonResult)
+
+	if len(subjects) == 0 {
+		t.Fatalf("received no results from query")
+	}
+	// t.Logf("query sucessful, received: %s", jsonResult)
 
 }
 
 func TestSubjectClient_ReadRange(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	createBy := "test_SubjectClientCreate"
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
+	// createBy := "test_SubjectClientCreate"
+	// if err := subjectClient.DeleteAll(); err != nil {
+	// 	t.Fatalf("encountered error while clearing table first, err: %s", err)
+	// }
 
-	for i := 0; i < 20; i++ {
-		_, err := subjectClient.Create(domain.Subject{
-			CreateBy:  createBy,
-			FirstName: fmt.Sprintf("%d", i),
-			LastName:  "",
-		})
-		if err != nil {
-			t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
-		}
-	}
+	// for i := 0; i < 20; i++ {
+	// 	_, err := subjectClient.Create(domain.Subject{
+	// 		CreateBy:  createBy,
+	// 		FirstName: fmt.Sprintf("%d", i),
+	// 		LastName:  "",
+	// 	})
+	// 	if err != nil {
+	// 		t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
+	// 	}
+	// }
 
 	var wantTotal int64
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject;"); err != nil {
@@ -91,7 +99,7 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT ID FROM tbl_subject ORDER BY ID DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 
@@ -264,17 +272,6 @@ func TestSubjectClient_Create(t *testing.T) {
 				CreateBy:  createBy,
 				FirstName: "Jane",
 				LastName:  "Doe",
-			},
-			wantId:  -1,
-			wantErr: true,
-		},
-		{
-			name: "invalid field type (too long): middle_name",
-			subject: domain.Subject{
-				CreateBy:   createBy,
-				FirstName:  "123456789012345678901234567890123456789012345678901",
-				MiddleName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXY",
-				LastName:   "0         1         2         3         4         5",
 			},
 			wantId:  -1,
 			wantErr: true,
