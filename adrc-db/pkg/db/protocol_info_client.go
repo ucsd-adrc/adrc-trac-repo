@@ -94,9 +94,11 @@ func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, 
 	return id, nil
 }
 
-// Delete implements domain.ProtocolInfoAccessor.
+// DeleteByID implements domain.ProtocolInfoAccessor.
+// DeleteByID ProtocolInfo entry from table by ID.
+// Return error if deletion is unsuccessful.
 func (client protocolInfoClient) DeleteByID(id int) error {
-	panic("unimplemented")
+	return client.DBClient.DeleteByID(int64(id), protocolTablename)
 }
 
 // ReadByID implements domain.ProtocolInfoAccessor.

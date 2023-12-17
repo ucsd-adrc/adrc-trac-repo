@@ -24,7 +24,7 @@ type ProtocolAccessor interface {
 	ReadRange(int, int) ([]Protocol, int, error)
 	ReadAll() ([]Protocol, error)
 	Update(int, Protocol, []string) (Protocol, error)
-	Delete(id int) error
+	DeleteByID(id int) error
 }
 
 func GetProtocolRenderer(protocol []Protocol) render.Renderer {
