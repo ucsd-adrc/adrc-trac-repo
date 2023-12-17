@@ -16,7 +16,7 @@ import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
-import { Congitive } from "./(congitive)/congitive";
+import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
@@ -258,7 +258,7 @@ export function Subjects({
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
-    "Congitive Hx": () => <Congitive />,
+    "Cognitive Hx": () => <Cognitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
