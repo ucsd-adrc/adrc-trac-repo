@@ -113,4 +113,6 @@ LEFT JOIN adrc.combo_funding_src AS B
     ON src.funding_source = B.enum
 LEFT JOIN adrc.combo_scanner_type AS C
     ON src."scannerType" = C.enum
-WHERE dest.id = protocol_rec_id
+WHERE dest.id = protocol_rec_id;
+
+SELECT setval('adrc.tbl_protocol_id_seq', (SELECT max(id) FROM adrc.tbl_protocol));

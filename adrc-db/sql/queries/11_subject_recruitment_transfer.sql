@@ -42,4 +42,6 @@ FROM transfer.tbl_recruitment AS A
 LEFT JOIN adrc.combo_referral_src AS B 
     ON A.recruitment_referral_source = B.enum
 LEFT JOIN adrc.combo_facilitating_program AS C 
-    ON A."facilitatingProgram" = C.enum
+    ON A."facilitatingProgram" = C.enum;
+
+SELECT setval('adrc.tbl_recruitment_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment));

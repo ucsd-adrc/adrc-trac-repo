@@ -54,3 +54,5 @@ SELECT
     subject_demographic_language_3_degree       AS demographic_language_3_degree
 FROM transfer.tbl_subject
 ORDER BY subject_rec_id;
+
+SELECT setval('adrc.tbl_subject_demographics_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_demographics));

@@ -44,5 +44,6 @@ SELECT
     A.contact_dx                                                            AS contact_dx
 FROM transfer.tbl_subject_screen AS A
 LEFT JOIN transfer.tbl_subject AS B
-    ON A.subject_rec_id = B.subject_rec_id
-;
+    ON A.subject_rec_id = B.subject_rec_id;
+
+SELECT setval('adrc.tbl_subject_medical_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_medical));
