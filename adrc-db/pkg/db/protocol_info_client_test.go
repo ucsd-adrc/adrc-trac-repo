@@ -88,8 +88,8 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
-			var expectedId int
-			if err := getNextID(&expectedId, "tbl_protocol"); err != nil {
+			var expectedID int
+			if err := getNextID(&expectedID, "tbl_protocol"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := protocolInfoClient.Create(tc.protocolInfo)
@@ -103,8 +103,8 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
-				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			if got != expectedID {
+				t.Errorf("expected id: %v, got: %v", expectedID, got)
 			}
 
 			// cleanup afterwards
@@ -194,21 +194,21 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 		{
 			name:           "[4 fkey id update check] id:1 (funding_src_id => 3): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcId: 3},
+			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 3},
 			expectedFields: map[string]interface{}{"funding_src_id": 3},
 			wantErr:        false,
 		},
 		{
 			name:           "[4 idempotency check] id:1 (funding_src_id => 3): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcId: 3},
+			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 3},
 			expectedFields: map[string]interface{}{"funding_src_id": 3},
 			wantErr:        false,
 		},
 		{
 			name:           "[4 cleanup \\ reset] id:1 (funding_src_id => 1): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcId: 1},
+			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 1},
 			expectedFields: map[string]interface{}{"funding_src_id": 1},
 			wantErr:        false,
 		},
@@ -229,7 +229,7 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 		{
 			name:           "[6 check invalid fkey id] id:1 (funding_src_id => 100): err",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcId: 100},
+			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 100},
 			expectedFields: map[string]interface{}{"funding_src_id": 100},
 			wantErr:        true,
 		},

@@ -6,9 +6,9 @@ import (
 
 type ProtocolInfo struct {
 	ID                         int      `json:"id" validate:"isdefault"`
-	PrimaryInvestigatorID      int      `json:"primary_investigator_id"`
-	SecondaryInvestigatorId    int      `json:"secondary_investigator_id"`
-	FundingSrcId               int      `json:"funding_src_id"`
+	PrimaryInvestigatorID      int      `json:"primary_investigator_id" validate:"omitempty"`
+	SecondaryInvestigatorID    int      `json:"secondary_investigator_id" validate:"omitempty"`
+	FundingSrcID               int      `json:"funding_src_id" validate:"omitempty"`
 	FundingStartDate           NullDate `json:"funding_start_date" validate:"omitempty"`
 	FundingEndDate             NullDate `json:"funding_end_date" validate:"omitempty"`
 	GrantKey                   string   `json:"grant_key"`
@@ -38,7 +38,7 @@ type ProtocolInfo struct {
 	SubjectLangEnglish         Bool     `json:"subject_lang_english"`
 	SubjectLangSpanish         Bool     `json:"subject_lang_spanish"`
 	SubjectLangBilingual       Bool     `json:"subject_lang_bilingual"`
-	ScannerTypeId              int      `json:"scanner_type_id"`
+	ScannerTypeID              int      `json:"scanner_type_id" validate:"omitempty"`
 	ScannerLocation            string   `json:"scanner_location"`
 	RequireBloodWork           Bool     `json:"require_blood_work"`
 	RequireMri                 Bool     `json:"require_mri"`
