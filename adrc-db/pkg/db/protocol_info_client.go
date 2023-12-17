@@ -68,8 +68,30 @@ type protocolInfoClient struct {
 }
 
 // Create implements domain.ProtocolInfoAccessor.
-func (client protocolInfoClient) Create(domain.ProtocolInfo) (int, error) {
-	panic("unimplemented")
+// Return ID of ProtocolInfo inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, error) {
+	var id int
+	tx := client.DBClient.DB().MustBegin()
+
+	query := CreateInsertQuery(protocolTablename, protocolInfo)
+	namedStmt, err := tx.PrepareNamed(query)
+	if err != nil {
+		return -1, fmt.Errorf("protocolInfoClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+	}
+
+	if err := namedStmt.Get(&id, protocolInfo); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("CREATE critical error on protocolInfo! Unable to rolback, error: %s", rollbackErr)
+		}
+		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("CREATE failure on protocolInfo! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return id, nil
 }
 
 // Delete implements domain.ProtocolInfoAccessor.

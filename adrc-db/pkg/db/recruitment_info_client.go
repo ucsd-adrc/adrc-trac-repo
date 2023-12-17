@@ -47,7 +47,6 @@ func NewRecruitmentInfoClient(msc domain.DBAccessor) domain.RecruitmentInfoAcces
 	}
 }
 
-// TODO
 // Create implements domain.RecruitmentInfoAccessor.
 // Return ID of RecruitmentInfo inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
