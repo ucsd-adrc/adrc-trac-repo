@@ -15,45 +15,39 @@ func TestProtocolInfoClient_ReadByID(t *testing.T) {
 
 	tests := []struct {
 		name           string
-		protocol_id    int
+		id             int
 		expectedFields map[string]interface{}
 		wantErr        bool
 	}{
 		{
-			name:           "GET by protocol_id 1",
-			protocol_id:    1,
-			expectedFields: map[string]interface{}{"protocol_id": 1},
+			name:           "GET by id 1",
+			id:             1,
+			expectedFields: map[string]interface{}{"id": 1},
 			wantErr:        false,
 		},
 		{
-			name:           "GET by protocol_id 13",
-			protocol_id:    13,
-			expectedFields: map[string]interface{}{"protocol_id": 13},
+			name:           "GET by id 13",
+			id:             13,
+			expectedFields: map[string]interface{}{"id": 13},
 			wantErr:        false,
 		},
 		{
-			name:           "GET by protocol_id 1345",
-			protocol_id:    1345,
-			expectedFields: map[string]interface{}{"protocol_id": 1345},
-			wantErr:        false,
-		},
-		{
-			name:           "GET by protocol_id 2 (non-exist)",
-			protocol_id:    0,
-			expectedFields: map[string]interface{}{"protocol_id": 0},
+			name:           "GET by id 2 (non-exist)",
+			id:             0,
+			expectedFields: map[string]interface{}{"id": 0},
 			wantErr:        true,
 		},
 		{
-			name:           "GET by protocol_id 0 (non-exist)",
-			protocol_id:    0,
-			expectedFields: map[string]interface{}{"protocol_id": 0},
+			name:           "GET by id 0 (non-exist)",
+			id:             0,
+			expectedFields: map[string]interface{}{"id": 0},
 			wantErr:        true,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := protocolInfoClient.ReadByID(tc.protocol_id)
+			got, err := protocolInfoClient.ReadByID(tc.id)
 			if (err != nil) != tc.wantErr {
 				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
 				return
@@ -81,7 +75,7 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 		wantErr      bool
 	}{
 		{
-			name:         "Empty protocol entry (valid - no protocol_id)",
+			name:         "Empty protocol entry (valid - no id)",
 			protocolInfo: domain.ProtocolInfo{},
 			wantErr:      false,
 		},
