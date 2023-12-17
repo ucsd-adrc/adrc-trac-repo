@@ -71,9 +71,9 @@ SELECT
     COALESCE(B.referral_source_id, 0)               AS referral_source_id,
     COALESCE(C.title, '')                           AS protocol_title
 FROM        %s as A
-LEFT JOIN   %s as B ON A.subject_id = B.id
+LEFT JOIN   %s as B ON A.subject_id = B.subject_id
 LEFT JOIN   %s as C ON A.protocol_id = C.id
-WHERE       B.subject_id = $1
+WHERE       A.subject_id = $1
 ORDER BY    C.title
 `, subjectReferredTablename, recruitmentInfoTablename, protocolTablename)
 
