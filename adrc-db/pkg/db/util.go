@@ -35,7 +35,7 @@ func CreateInsertQuery(tableName string, data any) string {
 		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
 			continue
 		}
-		fields = append(fields, dbTag)
+		fields = append(fields, fmt.Sprintf("\"%s\"", dbTag))
 		bindVars = append(bindVars, ":"+dbTag)
 	}
 
