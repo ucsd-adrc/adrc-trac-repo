@@ -26,25 +26,25 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 		{
 			name:     "GET by id 1",
 			id:       1,
-			expected: map[string]interface{}{"id": int64(1)},
+			expected: map[string]interface{}{"id": 1},
 			wantErr:  false,
 		},
 		{
 			name:     "GET by id 13",
 			id:       13,
-			expected: map[string]interface{}{"id": int64(13)},
+			expected: map[string]interface{}{"id": 13},
 			wantErr:  false,
 		},
 		{
 			name:     "GET by id 2",
 			id:       2,
-			expected: map[string]interface{}{"id": int64(2)},
+			expected: map[string]interface{}{"id": 2},
 			wantErr:  false,
 		},
 		{
 			name:     "GET by id 0 (non-exist --> returns default)",
 			id:       0,
-			expected: map[string]interface{}{"id": int64(0)},
+			expected: map[string]interface{}{"id": 0},
 			wantErr:  false,
 		},
 	}
@@ -64,7 +64,7 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 			defer res.Body.Close()
 
 			// Validate response w/ expected
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.expected, tc.wantErr, t)
+			ValidateHandlerResponseV3[domain.ProtocolInfo](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }
@@ -192,13 +192,13 @@ func TestProtocolInfoHandler_Patch(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.RecruitmentInfoRoute, "PATCH", tc.payload, params, t)
+			req := GenerateRequest(api.ProtocolInfoRoute, "PATCH", tc.payload, params, t)
 			handler.PatchProtocolInfo(rec, req)
 
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.RecruitmentInfo](res, tc.expected, tc.wantErr, t)
+			ValidateHandlerResponseV3[domain.ProtocolInfo](res, tc.expected, tc.wantErr, t)
 		})
 	}
 
