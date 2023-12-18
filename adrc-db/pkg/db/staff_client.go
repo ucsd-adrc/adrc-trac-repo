@@ -46,7 +46,7 @@ SELECT
 
 var staffQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", staffSelectClause, staffTablename, orderClause)
 var staffQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", staffSelectClause, staffTablename, orderClause)
-var staffQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1?\n%s\nLIMIT $2", staffSelectClause, staffTablename, orderClause)
+var staffQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", staffSelectClause, staffTablename, orderClause)
 
 var staffQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
