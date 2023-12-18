@@ -10,6 +10,7 @@ const subjectLabTableName = `tbl_subject_lab`
 
 const subjectLabSelectClause = `
 SELECT
+	id,
 	subject_rec_id, 
 	create_date,
     create_by,

@@ -56,7 +56,7 @@ func GetSubjectLabRenderer(subjectLabs []SubjectLab) render.Renderer {
 	}
 }
 
-func GetSubjectlabRangeRenderer(subjectLabs []SubjectLab, total int64, offset int64) render.Renderer {
+func GetSubjectLabRangeRenderer(subjectLabs []SubjectLab, total int64, offset int64) render.Renderer {
 	return &getRangeRenderer[SubjectLab]{
 		Data:           subjectLabs,
 		Offset:         offset,
