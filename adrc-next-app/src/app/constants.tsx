@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
 } as const
 
@@ -34,6 +35,32 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   </Link>
 }
 
+export type datestr = string | null;
+export const DefaultSubject = {
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  initials: "",
+  id: 1,
+  regtry_id: 0,
+  recruitment_exclude_all_protocols: false,
+  recruitment_exclude_all_date: "" as datestr,
+  recruitment_exclude_all_reason: "",
+  recruitment_referral_source_id: 0,
+  recruitment_referral_is_nonprof: false,
+  recruitment_facilitating_program_id: 0,
+  recruitment_initial_contact_date: "" as datestr,
+  recruitment_referral_comments: "",
+  recruitment_comments: "",
+  recruitment_packet_mailed_date_1: "" as datestr,
+  recruitment_packet_mailed_date_2: "" as datestr,
+  recruitment_signed_auth_received: "",
+  recruitment_perm_provide_enrollment_status_receive_date: "" as datestr,
+  recruitment_enrollment_status_send_date: "" as datestr,
+};
+export type SubjectData = typeof DefaultSubject
+
+
 export type SubjReferredData = {
   id: number,
   create_date: string,
@@ -61,11 +88,11 @@ export type SubjReferredData = {
 
 export const MAIN_PAGES = {
   Home: "/",
-  Protocols: "/protocols/1",
-  Subjects: "/subjects/1",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
   "Professional Contacts": "/staff",
-  "Subject Reports": "#",
-  Administration: "#",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
@@ -341,3 +368,19 @@ export const ENUM_STATES_ABBREV = {
   49: 'WI',
   50: 'WY',
 }
+
+export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'Yes, within past year',
+  4: 'Yes, more than year ago',
+  9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_YES_NO_UNKNOWN = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  9: 'Unknown',
+} as const
