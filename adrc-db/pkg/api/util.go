@@ -121,6 +121,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	protocolClient := db.NewProtocolClient(msClient)
 	protocolHandler := NewProtocolHandler(protocolClient, validate)
 
+	protocolInfoClient := db.NewProtocolInfoClient(msClient)
+	protocolInfoHandler := NewProtocolInfoHandler(protocolInfoClient, validate)
+
 	subjectReferredClient := db.NewSubjectReferredClient(msClient)
 	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
 
@@ -199,6 +202,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
+	})
+
+	// route for endpoint: /protocol_info
+	r.Route(ProtocolInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{id}", protocolInfoHandler.GetProtocolInfo)
+
+		r.Patch("/{id}", protocolInfoHandler.PatchProtocolInfo)
 	})
 
 	// Route for endpoint: /subject_referred
