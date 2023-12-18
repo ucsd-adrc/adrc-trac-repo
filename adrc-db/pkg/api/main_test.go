@@ -316,7 +316,7 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 
 			gotValue := gotValues.Field(i).Interface()
 			if !reflect.DeepEqual(gotValue, expectedValue) {
-				t.Errorf("field %s: expected %v, got %v", fieldName, expectedValue, gotValue)
+				t.Errorf("field %s: expected %T<%v>, got %T<%v>", fieldName, expectedValue, expectedValue, gotValue, gotValue)
 			}
 
 			// update map to indiate that the field got validated
@@ -349,6 +349,11 @@ func isNotDefault(Data interface{}) bool {
 
 	// handle slices: check for any non-default entries
 	if dataValue.Kind() == reflect.Slice {
+		// empty slice if fine
+		if dataValue.Len() == 0 {
+			return true
+		}
+
 		for i := 0; i < dataValue.Len(); i++ {
 			dataEntry := dataValue.Index(i)
 			if dataEntry.IsValid() && !dataEntry.IsZero() {
@@ -356,7 +361,7 @@ func isNotDefault(Data interface{}) bool {
 			}
 		}
 
-		// empty or only contains default values within
+		// only contains default values within
 		return false
 	}
 
