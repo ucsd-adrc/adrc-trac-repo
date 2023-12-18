@@ -30,4 +30,7 @@ create table adrc.tbl_subject_visit
     visit_transportation_provided               boolean,
     compensation_made                           varchar(255),
     compensation_note                           varchar(255),
-)
+);
+
+alter table adrc.tbl_subject_visit
+    owner to "adrc-admin";

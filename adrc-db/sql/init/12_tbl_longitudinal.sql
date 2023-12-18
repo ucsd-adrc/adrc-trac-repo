@@ -36,4 +36,7 @@ create table adrc.tbl_longitudinal
         references adrc.tbl_staff,
     subject_status_adrc_xfer                            boolean,
     subject_status_adrc_xfer_name                       varchar(255)
-)
+);
+
+alter table adrc.tbl_longitudinal
+    owner to "adrc-admin";
