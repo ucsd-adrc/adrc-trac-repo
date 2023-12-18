@@ -1,19 +1,37 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { ProtocolData, StaffData } from "./page";
-import { useMemo } from "react";
-import { getFullName } from "../../../lib/functions";
+import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
+import { StaffData } from "./page";
+import { useEffect, useMemo, useState } from "react";
+import { getDataByID, getFullName } from "../../../lib/functions";
+import { DefaultProtocolData, DefaultProtocolInfoData, ProtocolData, ProtocolInfoData } from "@/lib/types";
 
 export function ProtocolInfo({
   protocolData,
+  protocolId,
   staffList,
   changeHandler
 }: {
   protocolData: ProtocolData,
+  protocolId: number,
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
   staffList: StaffData[]
 }) {
+
+  const [protocolInfoData, setProtocolInfoData] = useState<ProtocolInfoData>(DefaultProtocolInfoData)
+
+  useEffect(() => {
+    (async () => {
+      const protoInfo = await getDataByID<ProtocolInfoData>(
+        protocolId,
+        ENDPOINTS.protocol_info,
+        {
+          ...DefaultProtocolInfoData,
+          id: protocolId
+        }
+      )
+    })()
+  })
 
   const staffSearchList = useMemo(() => staffList.reduce((
     acc: { [key: number]: string },
@@ -50,7 +68,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={protocolData.primary_investigator_id}
+            defaultValue={protocolInfoData.primary_investigator_id}
             onChange={changeHandler}
           />
           <Dropdown
@@ -59,7 +77,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={protocolData.secondary_investigator_id}
+            defaultValue={protocolInfoData.secondary_investigator_id}
             onChange={changeHandler}
           />
         </div>
@@ -70,7 +88,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
             datalist={Object.values(ENUM_FUNDING_SRC)}
-            defaultValue={protocolData.funding_src_id}
+            defaultValue={protocolInfoData.funding_src_id}
             onChange={changeHandler}
           />
           <div className="flex-1 flex gap-5">
@@ -80,7 +98,7 @@ export function ProtocolInfo({
               labelPrompt="Funding Start Date"
               labelStyles="w-max"
               className="flex-1 grid"
-              defaultValue={protocolData.funding_start_date}
+              defaultValue={protocolInfoData.funding_start_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -91,7 +109,7 @@ export function ProtocolInfo({
               labelPrompt="End Date"
               labelStyles="w-max"
               className="flex-1 grid"
-              defaultValue={protocolData.funding_end_date}
+              defaultValue={protocolInfoData.funding_end_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -103,7 +121,7 @@ export function ProtocolInfo({
                 labelPrompt="Grant No."
                 labelStyles="w-max"
                 className="grid"
-                defaultValue={protocolData.grant_key}
+                defaultValue={protocolInfoData.grant_key}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -120,7 +138,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[14rem]"
-              defaultValue={protocolData.ucsd_IRB_key}
+              defaultValue={protocolInfoData.ucsd_IRB_key}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -129,7 +147,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultValue={protocolData.ucsd_IRB_initial_approval_date}
+              defaultValue={protocolInfoData.ucsd_IRB_initial_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -139,7 +157,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[14rem]"
-              defaultValue={protocolData.ucsd_IRB_current_approval_date}
+              defaultValue={protocolInfoData.ucsd_IRB_current_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -154,7 +172,7 @@ export function ProtocolInfo({
               labelName="ucsd_IRB_expire_date"
               labelPrompt="IRB Expires on"
               labelStyles="w-[10rem]"
-              defaultValue={protocolData.ucsd_IRB_expire_date}
+              defaultValue={protocolInfoData.ucsd_IRB_expire_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -169,7 +187,7 @@ export function ProtocolInfo({
                   labelName="enrollment_start_date"
                   labelPrompt="From"
                   className="flex-1 grid"
-                  defaultValue={protocolData.enrollment_start_date}
+                  defaultValue={protocolInfoData.enrollment_start_date}
                   onBlur={changeHandler}
                   onChange={changeHandler}
                   onKeyDown={changeHandler}
@@ -179,7 +197,7 @@ export function ProtocolInfo({
                   labelName="enrollment_end_date"
                   labelPrompt="To"
                   className="flex-1 grid"
-                  defaultValue={protocolData.enrollment_end_date}
+                  defaultValue={protocolInfoData.enrollment_end_date}
                   onBlur={changeHandler}
                   onChange={changeHandler}
                   onKeyDown={changeHandler}
@@ -191,7 +209,7 @@ export function ProtocolInfo({
               labelName="assigned_subjects_count"
               labelPrompt="Target number of Subjects"
               labelStyles="w-[10rem]"
-              defaultValue={protocolData.assigned_subjects_count}
+              defaultValue={protocolInfoData.assigned_subjects_count}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -206,7 +224,7 @@ export function ProtocolInfo({
             labelName="longEnrollmentReq"
             labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
             radioOptionsMap={RADIO_ADRC_ENROLL_IS_NECESSARY_MAP({
-              adrc_enroll_is_necessary: protocolData.adrc_enroll_is_necessary
+              adrc_enroll_is_necessary: protocolInfoData.adrc_enroll_is_necessary
             })}
             onChange={changeHandler}
           />
@@ -216,15 +234,15 @@ export function ProtocolInfo({
             labelPrompt="Diagnosis (check all that apply)"
             className="flex-wrap"
             checkOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP({
-              subject_dx_normal: protocolData.subject_dx_normal,
-              subject_dx_mci: protocolData.subject_dx_mci,
-              subject_dx_ad: protocolData.subject_dx_ad,
-              subject_dx_dlb: protocolData.subject_dx_dlb,
-              subject_dx_pdd: protocolData.subject_dx_pdd,
-              subject_dx_ftd: protocolData.subject_dx_ftd,
-              subject_dx_pdmci: protocolData.subject_dx_pdmci,
-              subject_dx_psp: protocolData.subject_dx_psp,
-              subject_dx_cbd: protocolData.subject_dx_cbd,
+              subject_dx_normal: protocolInfoData.subject_dx_normal,
+              subject_dx_mci: protocolInfoData.subject_dx_mci,
+              subject_dx_ad: protocolInfoData.subject_dx_ad,
+              subject_dx_dlb: protocolInfoData.subject_dx_dlb,
+              subject_dx_pdd: protocolInfoData.subject_dx_pdd,
+              subject_dx_ftd: protocolInfoData.subject_dx_ftd,
+              subject_dx_pdmci: protocolInfoData.subject_dx_pdmci,
+              subject_dx_psp: protocolInfoData.subject_dx_psp,
+              subject_dx_cbd: protocolInfoData.subject_dx_cbd,
             })}
             onChange={changeHandler}
           />
@@ -237,7 +255,7 @@ export function ProtocolInfo({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_age_min}
+                defaultValue={protocolInfoData.subject_age_min}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -247,7 +265,7 @@ export function ProtocolInfo({
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_age_max}
+                defaultValue={protocolInfoData.subject_age_max}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -260,7 +278,7 @@ export function ProtocolInfo({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_moca_min}
+                defaultValue={protocolInfoData.subject_moca_min}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -270,7 +288,7 @@ export function ProtocolInfo({
                 labelPrompt="To"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_moca_max}
+                defaultValue={protocolInfoData.subject_moca_max}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -283,7 +301,7 @@ export function ProtocolInfo({
                 labelPrompt="From"
                 className="grid flex-1"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_mmse_min}
+                defaultValue={protocolInfoData.subject_mmse_min}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -293,7 +311,7 @@ export function ProtocolInfo({
                 labelPrompt="To"
                 className="grid flex-1 max-w-3xl"
                 inputStyles="min-w-[8rem]"
-                defaultValue={protocolData.subject_mmse_max}
+                defaultValue={protocolInfoData.subject_mmse_max}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
               />
@@ -305,9 +323,9 @@ export function ProtocolInfo({
             labelPrompt="Language"
             labelStyles="w-[6rem]"
             checkOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP({
-              subject_lang_english: protocolData.subject_lang_english,
-              subject_lang_spanish: protocolData.subject_lang_spanish,
-              subject_lang_bilingual: protocolData.subject_lang_bilingual,
+              subject_lang_english: protocolInfoData.subject_lang_english,
+              subject_lang_spanish: protocolInfoData.subject_lang_spanish,
+              subject_lang_bilingual: protocolInfoData.subject_lang_bilingual,
             })}
             onChange={changeHandler}
           />
@@ -322,7 +340,7 @@ export function ProtocolInfo({
               labelPrompt="Scanner Type"
               labelStyles="w-[10rem]"
               datalist={Object.values(ENUM_SCANNER_TYPE)}
-              defaultValue={protocolData.scanner_type_id}
+              defaultValue={protocolInfoData.scanner_type_id}
               onChange={changeHandler}
             />
             <FormField
@@ -330,7 +348,7 @@ export function ProtocolInfo({
               labelName="scanner_location"
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
-              defaultValue={protocolData.scanner_location}
+              defaultValue={protocolInfoData.scanner_location}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -343,14 +361,14 @@ export function ProtocolInfo({
             className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             inputStyles="md:col-span-1"
             checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
-              require_blood_work: protocolData.require_blood_work,
-              require_mri: protocolData.require_mri,
-              require_neuropsych_testing: protocolData.require_neuropsych_testing,
-              require_lumbar_puncture: protocolData.require_lumbar_puncture,
-              require_pet_tau: protocolData.require_pet_tau,
-              require_pet_amyloid: protocolData.require_pet_amyloid,
-              require_skin_biopsy: protocolData.require_skin_biopsy,
-              require_brain_autopsy: protocolData.require_brain_autopsy,
+              require_blood_work: protocolInfoData.require_blood_work,
+              require_mri: protocolInfoData.require_mri,
+              require_neuropsych_testing: protocolInfoData.require_neuropsych_testing,
+              require_lumbar_puncture: protocolInfoData.require_lumbar_puncture,
+              require_pet_tau: protocolInfoData.require_pet_tau,
+              require_pet_amyloid: protocolInfoData.require_pet_amyloid,
+              require_skin_biopsy: protocolInfoData.require_skin_biopsy,
+              require_brain_autopsy: protocolInfoData.require_brain_autopsy,
             })}
             onChange={changeHandler}
           />
@@ -360,7 +378,7 @@ export function ProtocolInfo({
                 type="checkbox"
                 name="require_other"
                 id="otherProcedure"
-                defaultChecked={protocolData.require_other}
+                defaultChecked={protocolInfoData.require_other}
                 onChange={changeHandler}
               />
               <label htmlFor="otherProcedure">Other</label>
@@ -370,8 +388,8 @@ export function ProtocolInfo({
               type="text"
               name="require_other_note"
               id="otherInput"
-              className={protocolData.require_other ? "flex-1" : "flex-1 hidden"}
-              defaultValue={protocolData.require_other_note}
+              className={protocolInfoData.require_other ? "flex-1" : "flex-1 hidden"}
+              defaultValue={protocolInfoData.require_other_note}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />

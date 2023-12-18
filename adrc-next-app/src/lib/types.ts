@@ -71,6 +71,66 @@ export const DefaultSubjReferredData = {
 }
 export type SubjReferredData = typeof DefaultSubjReferredData
 
+export const DefaultProtocolData = {
+  id: 0,
+  status_id: 0,
+  start_date: "",
+  end_date: "",
+  title: "",
+  abbreviation: "",
+  description: "",
+}
+export type ProtocolData = typeof DefaultProtocolData
+
+export const DefaultProtocolInfoData = {
+  id: 0,
+  primary_investigator_id: 0,
+  secondary_investigator_id: 0,
+  funding_src_id: 0,
+  funding_start_date: "",
+  funding_end_date: "",
+  grant_key: "",
+  ucsd_IRB_key: "",
+  ucsd_IRB_initial_approval_date: "",
+  ucsd_IRB_current_approval_date: "",
+  ucsd_IRB_expire_date: "",
+  enrollment_start_date: "",
+  enrollment_end_date: "",
+  assigned_subjects_count: 0,
+  adrc_enroll_is_necessary: false,
+  subject_dx_normal: false,
+  subject_dx_mci: false,
+  subject_dx_ad: false,
+  subject_dx_dlb: false,
+  subject_dx_pdd: false,
+  subject_dx_ftd: false,
+  subject_dx_pdmci: false,
+  subject_dx_psp: false,
+  subject_dx_cbd: false,
+  subject_age_min: 0,
+  subject_age_max: 0,
+  subject_moca_min: 0,
+  subject_moca_max: 0,
+  subject_mmse_min: 0,
+  subject_mmse_max: 0,
+  subject_lang_english: false,
+  subject_lang_spanish: false,
+  subject_lang_bilingual: false,
+  scanner_type_id: 0,
+  scanner_location: "",
+  require_blood_work: false,
+  require_mri: false,
+  require_neuropsych_testing: false,
+  require_lumbar_puncture: false,
+  require_pet_tau: false,
+  require_pet_amyloid: false,
+  require_skin_biopsy: false,
+  require_brain_autopsy: false,
+  require_other: false,
+  require_other_note: "",
+}
+export type ProtocolInfoData = typeof DefaultProtocolInfoData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;

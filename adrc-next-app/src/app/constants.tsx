@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`
