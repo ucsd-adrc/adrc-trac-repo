@@ -328,7 +328,7 @@ export function Subjects({
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
-    "📖 CONSENTS": () => <PlaceholderComponent />,
+    "📖 CONSENTS": () => <Consents />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
