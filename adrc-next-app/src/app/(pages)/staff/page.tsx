@@ -1,43 +1,6 @@
 import { ProfessionalContactData, columns } from "./columns";
-import { ENDPOINTS } from "@/app/constants";
-import { getFullName } from "../subjects/page";
+import { ENDPOINTS, StaffData } from "@/app/constants";
 import Staff from "./Staff";
-
-export type StaffData = {
-    id: number;
-    create_date: Date;
-    create_by: string;
-    is_active: boolean;
-    inactive_date: Date;
-    has_physician: boolean;
-    is_from_ucsd: boolean;
-    is_from_adrc: boolean;
-    is_promatora: boolean;
-    staff_type_id: number;
-    staff_location_id: number;
-    staff_url: string;
-    first_name: string;
-    middle_name: string;
-    last_name: string;
-    credentials: string;
-    organization: string;
-    department: string;
-    medical_group: string;
-    outreach_speciality: string;
-    ucsd_mail_code: string;
-    email_alternate: string;
-    tel_primary: string;
-    tel_primary_ext: string;
-    fax_primary: string;
-    fax_primary_note: string;
-    address1_street1: string;
-    address1_street2: string;
-    address1_city: string;
-    address1_state: string;
-    address1_zip: string;
-    outreach_visit_date: Date;
-    visit_notes: string;
-  };
   
 type StaffJsonResponse = {
     data: StaffData[]
@@ -61,35 +24,9 @@ async function getData(): Promise<StaffData[]> {
     return staffList
 }
 
-async function staffToProfessionalContactColumn(staffListObj: {
-  staffList: StaffData[]
-}): Promise<ProfessionalContactData[]>{
-  const { staffList } = staffListObj
-  const professionalContactData = staffList.map((staffData) => {
-    const fullName = getFullName(staffData)
-    const email = staffData.email_alternate;
-    const phone = staffData.tel_primary
-    const organization = staffData.organization
-
-    const professionalContact: ProfessionalContactData = {
-      name: fullName,
-      org: organization,
-      phone: phone,
-      email: email,
-    };
-
-    return professionalContact
-  })
-
-  // return serversideprop (data)
-  return professionalContactData
-}
-
 export default async function Wrapper() {
     const staffList = await getData()
-    const professionalContactList = await staffToProfessionalContactColumn({staffList})
     return <Staff
-      professionalContactList={professionalContactList}
       staffData={staffList}
     />
   }

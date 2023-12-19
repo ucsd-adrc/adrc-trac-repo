@@ -3,14 +3,12 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
-import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { getFullName } from "../subjects/page";
-import { StaffData } from "./page";
-import { create } from "domain";
+//import { getDataByID } from "@/lib/functions"
 
 function SearchBar() {
   return (
@@ -354,16 +352,28 @@ const StaffInfo = ({ className, ...props }: {
 }
 
 export default function Staff({
-  professionalContactList,
   staffData
 } :
 {
-  professionalContactList: ProfessionalContactData[]
   staffData: StaffData[]
 }) {
-  const [data, setData] = useState<ProfessionalContactData[]>(professionalContactList);
-  const [staffList, setStaffData] = useState<StaffData[]>(staffData);
+  // const [data, setData] = useState<ProfessionalContactData[]>(professionalContactList);
+  const [staffList, setStaffList] = useState<StaffData[]>(staffData);
   const [currIndex, setIndex] = useState(0)
+  const [tableData, setTableData] = useState<ProfessionalContactData[]>([]);
+  const [data, setStaffData] = useState<StaffData>(staffList[0])
+
+  useEffect(() => {
+    const table_data: ProfessionalContactData[] = staffList.map((staff) => ({
+      name: `${getFullName(staff)}`,
+      org: staff.organization,
+      email: staff.email_alternate,
+      phone: staff.tel_primary
+    }));
+
+    setTableData(table_data);
+    setStaffData(staffList[currIndex])
+  })
 
   const goToFirst = () => {
     setIndex(0);
@@ -376,13 +386,13 @@ export default function Staff({
   };
 
   const goToNext = () => {
-    if (currIndex < data.length - 1) {
+    if (currIndex < tableData.length - 1) {
       setIndex(currIndex + 1);
     }
   };
 
   const goToLast = () => {
-    setIndex(data.length - 1);
+    setIndex(tableData.length - 1);
   };
 
   return (
@@ -393,10 +403,10 @@ export default function Staff({
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
-          <DataTable columns={columns} data={data} setData={setData} />
+          <DataTable columns={columns} data={tableData} setData={setTableData} />
         </section>
         <section id="staffInfo">
-          <StaffInfo props={staffList[currIndex]}/>
+          <StaffInfo props={data}/>
         </section>
         <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
           <button title="first" type="button" className="col btn btn-gray" onClick={goToFirst}>
