@@ -8,6 +8,7 @@ export const ENDPOINTS = {
   protocols: `${BASE_URL}/protocol`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  contacts: `${BASE_URL}/contacts`,
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -84,6 +85,37 @@ export type SubjReferredData = {
   last_dx: string,
   contact_dx: string,
 }
+
+export const DefaultContactsData = {
+  id: 0,
+  subject_id: 0,
+  contact_type: "",
+  relationship_with_subject: "",
+  live_with_subject: false,
+  mailing_address: "",
+  contact_for_scheduling: "",
+  autopsy_contact: false,
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  salutation: "",
+  salutation_2: "",
+  include_in_email_blasts: true,
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  email_primary: "",
+  email_secondary: "",
+  tel_home: "",
+  tel_work: "",
+  tel_mobile: "",
+  tel_other: "",
+  preferred_phone: "",
+  comment: ""
+};
+export type ContactsData = typeof DefaultContactsData
 
 
 export const MAIN_PAGES = {
@@ -383,4 +415,32 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   1: 'No',
   2: 'Yes',
   9: 'Unknown',
+} as const
+
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
+
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
 } as const

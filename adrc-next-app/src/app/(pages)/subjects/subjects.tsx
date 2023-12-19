@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL, SubjectData } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL, SubjectData, ContactsData } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -225,9 +225,11 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  contactsList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
+  contactsList?: ContactsData[];
   initialIndex: number;
 }) {
 
@@ -324,7 +326,7 @@ export function Subjects({
   // -- will need additional data structure determining which tabs need book icon
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts />,
+    Contacts: (subjectData?: SubjectData) => <Contacts subjectData={subjectData} contactsList={contactsList}/>,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
