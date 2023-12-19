@@ -20,6 +20,7 @@ import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
+import { Longitudinal } from "./Longitudinal";
 
 function Header({
   currIndex,
@@ -261,7 +262,7 @@ export function Subjects({
     "Cognitive Hx": () => <Cognitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
     "📖 STATUS": () => <PlaceholderComponent />,
-    "📖 VISITS": () => <PlaceholderComponent />,
+    "📖 VISITS": () => <Longitudinal />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
