@@ -15,7 +15,7 @@ insert into adrc.tbl_subject_visit
     visit_biometrist,
     ncrad_date_collected,
     ncrad_date_sent,
-    local_lab_date_sent
+    local_lab_date_sent,
     notes,
     diagnosis_call_made,
     diagnosis_call_note,
