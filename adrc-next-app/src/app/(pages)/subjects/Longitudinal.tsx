@@ -182,7 +182,7 @@ const RightSection: React.FC = () => {
       </div>
 
       <div className="mb-4">
-        <label>DOWN's Module Needed:</label>
+        <label>DOWN&aposs Module Needed:</label>
         <select className="border rounded p-1 w-full">
           {/* Add options for the DOWN's Module dropdown */}
         </select>
