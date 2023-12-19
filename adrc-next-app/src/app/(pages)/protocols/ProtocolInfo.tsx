@@ -1,24 +1,22 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
-import { StaffData } from "./page";
-import { useEffect, useMemo, useState } from "react";
-import { getDataByID, getFullName } from "../../../lib/functions";
-import { DefaultProtocolData, DefaultProtocolInfoData, ProtocolData, ProtocolInfoData } from "@/lib/types";
+import { useEffect, useMemo } from "react";
+import { getDataByID, getFullName, useChangeHandler } from "../../../lib/functions";
+import { DefaultProtocolInfoData, ProtocolData, ProtocolInfoData, StaffData } from "@/lib/types";
 
 export function ProtocolInfo({
-  protocolData,
   protocolId,
   staffList,
-  changeHandler
 }: {
-  protocolData: ProtocolData,
   protocolId: number,
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
   staffList: StaffData[]
 }) {
-
-  const [protocolInfoData, setProtocolInfoData] = useState<ProtocolInfoData>(DefaultProtocolInfoData)
+  const [protocolInfoData, setData, changeHandler] = useChangeHandler<ProtocolInfoData>(
+    DefaultProtocolInfoData,
+    ENDPOINTS.protocol_info,
+    () => {}
+  )
 
   useEffect(() => {
     (async () => {
@@ -30,8 +28,9 @@ export function ProtocolInfo({
           id: protocolId
         }
       )
+      setData(protoInfo[0])
     })()
-  })
+  }, [protocolId, setData])
 
   const staffSearchList = useMemo(() => staffList.reduce((
     acc: { [key: number]: string },
@@ -52,7 +51,7 @@ export function ProtocolInfo({
           labelName="description"
           labelPrompt="Description"
           labelStyles="w-[8rem]"
-          defaultValue={protocolData.description}
+          defaultValue={protocolInfoData.description}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />

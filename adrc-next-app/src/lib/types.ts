@@ -78,12 +78,12 @@ export const DefaultProtocolData = {
   end_date: "",
   title: "",
   abbreviation: "",
-  description: "",
 }
 export type ProtocolData = typeof DefaultProtocolData
 
 export const DefaultProtocolInfoData = {
   id: 0,
+  description: "",
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
   funding_src_id: 0,
@@ -130,6 +130,20 @@ export const DefaultProtocolInfoData = {
   require_other_note: "",
 }
 export type ProtocolInfoData = typeof DefaultProtocolInfoData
+
+export const DefaultStaffData = {
+  id: 0,
+  create_data: "",
+  create_by: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  organization: "",
+  department: "",
+  tel_primary: "",
+  fax_primary: ""
+}
+export type StaffData = typeof DefaultStaffData
 
 export type NamedData = {
     first_name: string;

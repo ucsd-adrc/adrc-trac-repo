@@ -17,10 +17,9 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { StaffData } from "./page";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, useIndexState } from "@/lib/functions";
-import { ProtocolData } from "@/lib/types";
+import { ProtocolData, StaffData } from "@/lib/types";
 
 function getProtocolName(data: { id: number; title: string }) {
   return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
@@ -226,8 +225,6 @@ export default function Protocols({
         staffList={staffList}
         key={currProtocol.id}
         protocolId={currProtocol.id}
-        protocolData={currProtocol}
-        changeHandler={handleChange}
       />
     ),
     "Protocol Subjects": () => (

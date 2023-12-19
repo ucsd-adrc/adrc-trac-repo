@@ -3,6 +3,7 @@ import { NamedData } from "./types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { revalidateTag } from "next/cache";
 
 export function getFullName(data: NamedData) {
   return ([data.first_name, data.middle_name, data.last_name] as string[])
@@ -29,7 +30,10 @@ export async function getDataByID<Data>(
 
   // async fetch
   // log network errs (next conditional handles return on failure)
-  const response = await fetch(url).catch(err => console.log(err))
+  const response = await fetch(
+    url,
+    { cache: "no-cache"}
+  ).catch(err => console.log(err))
 
   // log unsuccessful requests
   // return defaultData on failure
@@ -53,24 +57,18 @@ export async function getDataByID<Data>(
   return data
 }
 
-// Generate a custom change handler for any input fields
-export function generateChangeHandler<Data extends { id: number }>(
+function parseChange<Data extends { id: number }>(
   currData: Data,
-  dataList: Data[],
-  currIndex: number,
-  endpoint: ValueOf<typeof ENDPOINTS>,
-  handleUniqueFieldUpdates: (data: Data) => void,
-  setDataList: Dispatch<SetStateAction<Data[]>>
-): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
-  return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
+) {
     // require "Enter" if Keyboard event
     if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
+      return []
     }
 
     // require "ctrl+Enter" for textarea elements
     if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-      return
+      return []
     }
 
     // otherwise, trigger on any Focus (blur) event
@@ -91,6 +89,25 @@ export function generateChangeHandler<Data extends { id: number }>(
 
     // require change to target to trigger update
     if (currData[fieldname] === newVal) {
+      return []
+    }
+
+    return [fieldname, newVal]
+}
+
+// Generate a custom change handler for any input fields
+export function generateChangeHandler<Data extends { id: number }>(
+  currData: Data,
+  dataList: Data[],
+  currIndex: number,
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  handleUniqueFieldUpdates: (data: Data) => void,
+  setDataList: Dispatch<SetStateAction<Data[]>>,
+  tags?: string[]
+): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
+  return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+    const [fieldname, newVal] = parseChange(currData, event) as [keyof Data, Data[keyof Data]]
+    if (!fieldname) {
       return
     }
 
@@ -120,12 +137,74 @@ export function generateChangeHandler<Data extends { id: number }>(
         }
       )
         .catch(err => console.log(err))
-        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`) : {})
+        .then(res => {
+          if (!res?.ok) {
+            console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`)
+          } else {
+            console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`)
+          }
+          tags?.forEach(tag => revalidateTag(tag))
+        })
 
       // map to data w/ changes to field + unique field updates (e.g. generated initials)
       return newData
     }))
   }
+}
+
+// custom hook for handling 
+export function useChangeHandler<Data extends { id: number }>(
+  defaultData: Data,
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  handleUniqueFieldUpdates: (data: Data) => void,
+) : [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+] {
+  const [data, setData] = useState(defaultData)
+
+  const changeHandler = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
+  ) => {
+    const [fieldname, newVal] = parseChange(data, event) as [keyof Data, Data[keyof Data]]
+    if (!fieldname) {
+      return
+    }
+
+    // use spread operator to deep copy, modifying the changed field
+    const newData = {
+      ...data,
+      [fieldname]: newVal,
+    }
+
+    // handle any unique field updates (e.g. subject.initial generation)
+    handleUniqueFieldUpdates(newData)
+
+    // push changes to db using passed in endpoint's PATCH handler
+    fetch(`${endpoint}/${data.id}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ [fieldname]: newVal })
+      }
+    )
+    .catch(err => console.log(err))
+    .then(res => {
+      if (!res?.ok) {
+        console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`)
+      } else {
+        console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`)
+      }
+    })
+
+    // set state to data w/ changes to field + unique field updates
+    setData(newData)
+  }
+
+  return [data, setData, changeHandler]
 }
 
 // custom hook for handling stateful search param change for index selection

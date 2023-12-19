@@ -2,20 +2,8 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import Protocols from "./Protocols";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import { ProtocolData } from "@/lib/types";
+import { DefaultProtocolData, DefaultStaffData, ProtocolData, StaffData } from "@/lib/types";
 
-export type StaffData = {
-  id: number,
-  create_data: Date,
-  create_by: string,
-  first_name: string,
-  middle_name: string,
-  last_name: string,
-  organization: string,
-  department: string,
-  tel_primary: string
-  fax_primary: string,
-}
 
 type JsonResponse = {
   data: ProtocolData[]
@@ -27,11 +15,15 @@ type StaffJsonResponse = {
 
 async function getProtocolData() {
   // async fetch on protocols endpoint
-  const res = await fetch(`${ENDPOINTS.protocols}`).catch(err => console.log(err))
+  const res = await fetch(
+    `${ENDPOINTS.protocols}`,
+    { cache: "no-cache" }
+  ).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {
     console.log(`Failed to fetch ${ENDPOINTS.protocols}: ${res?.status}`)
+    return [DefaultProtocolData]
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
@@ -46,11 +38,15 @@ async function getProtocolData() {
 
 async function getPIData() {
   // async fetch on protocols endpoint
-  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+  const res = await fetch(
+    `${ENDPOINTS.staff}`,
+    { cache: "no-cache" }
+  ).catch(err => console.log(err))
 
   // log unsuccessful requests
   if (!res?.ok) {
     console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
+    return [DefaultStaffData]
   }
 
   // retrieve entire JSON resonse
@@ -79,73 +75,7 @@ export default async function Wrapper({
 
   return <Protocols
   initialIndex={index}
-    protocollist={(protocolList && protocolList.length && Object.keys(protocolList[0]).length) ? protocolList : [{
-      id: 0,
-      status_id: 0,
-      start_date: "",
-      end_date: "",
-      title: "",
-      abbreviation: "",
-      description: "",
-      primary_investigator_id: 0,
-      secondary_investigator_id: 0,
-      funding_src_id: 0,
-      funding_start_date: "",
-      funding_end_date: "",
-      grant_key: "",
-      ucsd_IRB_key: "",
-      ucsd_IRB_initial_approval_date: "",
-      ucsd_IRB_current_approval_date: "",
-      ucsd_IRB_expire_date: "",
-      enrollment_start_date: "",
-      enrollment_end_date: "",
-      assigned_subjects_count: 0,
-      adrc_enroll_is_necessary: false,
-      subject_dx_normal: false,
-      subject_dx_mci: false,
-      subject_dx_ad: false,
-      subject_dx_dlb: false,
-      subject_dx_pdd: false,
-      subject_dx_ftd: false,
-      subject_dx_pdmci: false,
-      subject_dx_psp: false,
-      subject_dx_cbd: false,
-      subject_age_min: 0,
-      subject_age_max: 0,
-      subject_moca_min: 0,
-      subject_moca_max: 0,
-      subject_mmse_min: 0,
-      subject_mmse_max: 0,
-      subject_lang_english: false,
-      subject_lang_spanish: false,
-      subject_lang_bilingual: false,
-      scanner_type_id: 0,
-      scanner_location: "",
-      require_blood_work: false,
-      require_mri: false,
-      require_neuropsych_testing: false,
-      require_lumbar_puncture: false,
-      require_pet_tau: false,
-      require_pet_amyloid: false,
-      require_skin_biopsy: false,
-      require_brain_autopsy: false,
-      require_other: false,
-      require_other_note: "",
-
-    }]} 
-    staffList = { staffList ?? [
-        {
-          id: 0,
-          create_data: Date,
-          create_by: "",
-          first_name: "",
-          middle_name: "",
-          last_name: "",
-          organization: "",
-          department: "",
-          tel_primary: ""
-        }
-      ] 
-    }
+    protocollist={protocolList} 
+    staffList = { staffList }
   />
 }
