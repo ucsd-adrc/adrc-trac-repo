@@ -163,8 +163,9 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
                 inputType="checkbox"
                 labelName="live_alone"
                 labelPrompt="Live Alone?"
-                onChange={changeHandler}
+                //onChange={changeHandler}
                 inputStyles="w-fit"
+                checkOptionsMap={{"live_alone": {label: "", checked: false}}}
               />
             ) : (
               <div className="flex flex-row space-x-3 w-full">
@@ -180,10 +181,11 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
                   inputType="text"
                   labelName="duration"
                   labelPrompt="Duration"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
+                  //onBlur={changeHandler}
+                  //onKeyDown={changeHandler}
                   inputStyles="w-10"
                   labelStyles="w-[5rem]"
+                  //defaultValue={currContacts["relationship_duration"]}
                 />
               </div>
             )}
@@ -238,9 +240,9 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
             <Dropdown
               labelName={"residence"}
               labelPrompt={"Type of Residence"}
-              defaultValue={""}
+              //defaultValue={currContacts["facility_type"]}
               datalist={ENUM_CONTACT_FACILITY_TYPE}
-              onChange={changeHandler}
+              //onChange={changeHandler}
               inputStyles="w-12 text-clip overflow-hidden"
             />
           </div>
@@ -284,10 +286,11 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
               inputType="text"
               labelName="company"
               labelPrompt="Facility / Company"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              //onBlur={changeHandler}
+              //onKeyDown={changeHandler}
               inputStyles="w-fit"
               labelStyles="w-[7rem]"
+              //defaultValue={currContacts["organization_company"]}
             />            
             <FormField
               inputType="text"
