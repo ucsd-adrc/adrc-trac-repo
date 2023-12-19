@@ -2,7 +2,7 @@
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolAssignedData, STATUSES, columns } from "./columns";
-import { ContactsButton } from "../(recruitments)/recruitments";
+import { ContactsButton } from "../(cognitive)/(recruitments)/recruitments";
 import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES, SubjReferredData } from "@/app/constants";
 
 async function getData(subject_id: number): Promise<SubjReferredData[]> {
