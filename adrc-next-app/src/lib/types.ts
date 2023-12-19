@@ -72,7 +72,7 @@ export const DefaultSubjReferredData = {
 export type SubjReferredData = typeof DefaultSubjReferredData
 
 export const DefaultProtocolData = {
-  id: 0,
+  id: 1,
   status_id: 0,
   start_date: "",
   end_date: "",
@@ -132,7 +132,7 @@ export const DefaultProtocolInfoData = {
 export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
-  id: 0,
+  id: 1,
   create_data: "",
   create_by: "",
   first_name: "",

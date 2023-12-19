@@ -69,12 +69,12 @@ export default async function Wrapper({
 
   const id= parseInt(resolveParam('id', searchParams) ?? '1')
   let index = protocolList.findIndex(protocol => protocol.id === id)
-  if (index == -1 && id != -1 ) {
+  if (index == -1 && id != 1 ) {
     redirect(`${MAIN_PAGES.Protocols}?id=1`)
   }
 
   return <Protocols
-  initialIndex={index}
+    initialIndex={index}
     protocollist={protocolList} 
     staffList = { staffList }
   />
