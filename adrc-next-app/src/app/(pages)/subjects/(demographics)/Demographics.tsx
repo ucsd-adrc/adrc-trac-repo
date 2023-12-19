@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SubjectDemographics } from './page';
+import { SubjectDemographics } from '@/app/constants';
 import { ENDPOINTS } from '@/app/constants';
 // import { generateChangeHandler } from "@/lib/functions"
 // import { DefaultMedRecordData } from "@/lib/types"
