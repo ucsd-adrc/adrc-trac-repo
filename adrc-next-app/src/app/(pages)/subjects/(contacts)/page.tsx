@@ -41,14 +41,10 @@ export default async function Wrapper({
     if (index == -1 && id != 1) {
       redirect(`${MAIN_PAGES.Subjects}?id=1`)
     }
-    
-    const contactsList = await getContactsData(0);
 
     return <Subjects
       initialIndex={index}
       subjectlist={subjectList}
-
-      contactsList={contactsList}
     />
 
   }

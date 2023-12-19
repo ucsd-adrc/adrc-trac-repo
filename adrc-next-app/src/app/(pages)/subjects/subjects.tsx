@@ -225,11 +225,9 @@ function Header({
 
 export function Subjects({
   subjectlist,
-  contactsList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
-  contactsList?: ContactsData[];
   initialIndex: number;
 }) {
 
@@ -326,7 +324,7 @@ export function Subjects({
   // -- will need additional data structure determining which tabs need book icon
 
   const SUBJECT_TABS = {
-    Contacts: (subjectData?: SubjectData) => <Contacts subjectData={subjectData} contactsList={contactsList}/>,
+    Contacts: (subjectData?: SubjectData) => <Contacts subjectData={subjectData} />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,

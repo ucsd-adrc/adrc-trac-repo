@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ENDPOINTS, SubjectData, ContactsData } from "@/app/constants";
+import { ENDPOINTS, SubjectData, ContactsData, DefaultContactsData } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE, 
         ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE} from "@/app/constants";
 import { getContactsData } from "./(contacts)/page";
@@ -31,7 +31,7 @@ export function Contacts({
 
     const [showPopup, setShowPopup] = useState(false);
     const [state, setState] = useState("Subject");
-    const [currContacts, setContacts] = useState<ContactsData>(contactsList[0])
+    const [currContacts, setContacts] = useState<ContactsData>(DefaultContactsData)
 
     useEffect(() => {
       (async () => {
