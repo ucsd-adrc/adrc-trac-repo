@@ -16,8 +16,7 @@ SELECT
 	start_date,
 	end_date,
 	COALESCE(title, '')                     AS title,
-	COALESCE(abbreviation, '')              AS abbreviation,
-	COALESCE(description, '')               AS description
+	COALESCE(abbreviation, '')              AS abbreviation
 `
 
 var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolSelectClause, protocolTablename, orderClause)

@@ -15,7 +15,6 @@ type Protocol struct {
 	EndDate      NullDate  `json:"end_date" validate:"omitempty"`
 	Title        string    `json:"title"`
 	Abbreviation string    `json:"abbreviation"`
-	Description  string    `json:"description"`
 }
 
 type ProtocolAccessor interface {
