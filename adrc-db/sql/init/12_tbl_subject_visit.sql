@@ -6,30 +6,26 @@ create table adrc.tbl_subject_visit
     create_by                                   varchar(255)                default ''::character varying,
     yr_in_study                                 integer,
     uds_yr                                      integer,
-    exam_date                                   datetime,
+    exam_date                                   timestamp with time zone,
     visit_coordinator                           integer,
-    neuro_date                                  datetime,
+    neuro_date                                  timestamp with time zone,
     visit_md                                    integer,
-    psych_date                                  datetime,
+    psych_date                                  timestamp with time zone,
     visit_psychometrist                         integer,
-    biometrics_date                             datetime,
+    biometrics_date                             timestamp with time zone,
     visit_biometrist                            integer,
-    ncrad_date_collected                        datetime,
-    ncrad_date_sent                             datetime,
-    local_lab_date_sent                         datetime,
+    ncrad_date_collected                        timestamp with time zone,
+    ncrad_date_sent                             timestamp with time zone,
+    local_lab_date_sent                         timestamp with time zone,
     notes                                       text,
-    diagnosis_call_made                         datetime
-        references adrc.combo_yes_no_na,
+    diagnosis_call_made                         timestamp with time zone,
     diagnosis_call_note                         varchar(255),
-    diagnosis_letter_sent                       datetime
-        references adrc.combo_yes_no_na,
-    feedback_letter_sent                        datetime(255)
-        references adrc.combo_feedback_letter_sent,
-    apt_letter_sent                             datetime
-        references adrc.combo_yes_no_maybe,
+    diagnosis_letter_sent                       timestamp with time zone,
+    feedback_letter_sent                        timestamp with time zone,
+    apt_letter_sent                             timestamp with time zone,
     visit_transportation_provided               boolean,
     compensation_made                           varchar(255),
-    compensation_note                           varchar(255),
+    compensation_note                           varchar(255)
 );
 
 alter table adrc.tbl_subject_visit

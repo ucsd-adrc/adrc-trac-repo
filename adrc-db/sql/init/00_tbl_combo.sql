@@ -641,22 +641,4 @@ insert into adrc.combo_yes_no_maybe (enum)
 values  ('No'),
         ('Yes'),
         ('Maybe'),
-        ('Unknown')
-
-create table adrc.combo_feedback_letter_sent
-(
-    id   serial
-        primary key,
-    enum varchar(255)
-        constraint combo_feedback_letter_sent_enum
-            unique
-);
-
-alter table adrc.combo_feedback_letter_sent
-    owner to "adrc-admin";
-
-insert into adrc.combo_feedback_letter_sent (enum)
-values  ('No'),
-        ('Yes'),
-        ('Unknown'),
-        ('Ready')
+        ('Unknown');
