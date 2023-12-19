@@ -1,5 +1,8 @@
-import React from 'react';
-import { SubjectDemographics } from './[id]/page';
+import React, { useState, useEffect } from 'react';
+import { SubjectDemographics } from './page';
+import { ENDPOINTS } from '@/app/constants';
+// import { generateChangeHandler } from "@/lib/functions"
+// import { DefaultMedRecordData } from "@/lib/types"
 
 function GeneralDemographics(subjectDem: {
   subjectDem: SubjectDemographics[]
@@ -298,19 +301,73 @@ function UCSDInfo() {
 }
 
 
-export function Demographics({subjectDem}: {
-  subjectDem: SubjectDemographics[]
+export function Demographics({subjectID}: {
+  subjectID: number
 }
 ) {
+  const [subjectDemList, setDemographictList] = useState<SubjectDemographics[]>([]);
+  const [subjectDemData, setDemographicData] = useState<SubjectDemographics>(subjectDemList[0])
+
+  // Functions.ts and types.ts not defined yet 
+  // const changeHandler = generateChangeHandler<SubjectDemographics>(
+  //   subjectDemData,
+  //   subjectDemList,
+  //   0,
+  //   ENDPOINTS.subject_recruitment,
+  //   () => {},
+  //   setRecruitmentList
+  // )
+
+  // temp default Data 
+  const defaultData: SubjectDemographics = {
+    id: 0,
+    create_by: "",
+    demographic_sex_at_birth: "",
+    demographic_gender: "",
+    demographic_marital_status: "",
+    demographic_handedness: "",
+    subject_occupation: "",
+    veteran: "",
+    demographic_race: "",
+    demographic_race_additional: "",
+    hispanic: "",
+    demographic_country_origin: "",
+    education_level: 0,
+    education_comment: "",
+    education_potential: "",
+    demographic_language_1: "",
+    demographic_language_2: "",
+    demographic_language_3: "",
+    demographic_language_testing: "",
+    demographic_language_caregiver: "",
+    subject_contact_type: "",
+    demographic_language_1_degree: "",
+    demographic_language_2_degree: "",
+    demographic_language_3_degree: "",
+  };
+
+  useEffect(() => {
+    (async () => {
+      const subjectDem = await getDataByID(
+        subjectID, 
+        ENDPOINTS.subject_demographic, 
+        defaultData
+      )
+
+        setDemographictList(subjectDem);
+        setDemographictList(subjectDem[0])
+    })();
+  }, [subjectID]);
+
     return (
       <div className="p-20 space-y-5">
 
         <div className="flex space-x-5">
-          <GeneralDemographics subjectDem={subjectDem}/>
+          <GeneralDemographics subjectDem={subjectDemList}/>
           
         </div>
         <div className="flex space-x-5">
-          <LanguageInformation subjectDem={subjectDem}/>
+          <LanguageInformation subjectDem={subjectDemList}/>
         </div>
 
       </div>

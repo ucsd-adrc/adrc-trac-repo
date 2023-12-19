@@ -12,12 +12,12 @@ import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./contacts";
-import { Demographics } from "./Demographics";
+import { Demographics } from "./(demographics)/Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Congitive } from "./(congitive)/congitive";
-import { SubjectData, SubjectDemographics, getFullName, getInitials } from "./[id]/page";
+import { SubjectData, SubjectDemographics, getFullName, getInitials } from "./(demographics)/page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
@@ -225,12 +225,10 @@ function Header({
 
 export function Subjects({
   subjectlist,
-  subjectDemList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
   initialIndex: number;
-  subjectDemList: SubjectDemographics[];
 }) {
   
   const [subjectList, setSubjectList] = useState(subjectlist)
@@ -326,7 +324,7 @@ export function Subjects({
 
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
-    Demographics: () => <Demographics subjectDem={subjectDemList}/>,
+    Demographics: () => <Demographics subjectID={currSubject.id}/>,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Congitive />,
     "📖 CONSENTS": () => <PlaceholderComponent />,
