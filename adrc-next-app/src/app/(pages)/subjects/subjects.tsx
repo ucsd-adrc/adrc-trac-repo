@@ -13,7 +13,7 @@ import FormField from "@/components/ui/formfield";
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./contacts";
 import { Demographics } from "./Demographics";
-import { ContactsButton, Recruitments } from "./(cognitive)/(recruitments)/recruitments";
+import { ContactsButton, Recruitments } from "@/app/(pages)/subjects/(cognitive)/(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 import { Cognitive } from "./(cognitive)/cognitive";
@@ -21,14 +21,15 @@ import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import Consents from "@/app/(pages)/subjects/(consents)/consents";
 
 function Header({
-  currIndex,
-  currSubject,
-  subjectList,
-  setIndex,
-  changeHandler,
-}: {
+                  currIndex,
+                  currSubject,
+                  subjectList,
+                  setIndex,
+                  changeHandler,
+                }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
@@ -37,15 +38,15 @@ function Header({
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectSearchList = useMemo(() => (
-    <datalist id="subjectSearchList" className="w-full absolute">
-      {
-        subjectList.map(subject => {
-          const subjectName = getFullName(subject)
-          return <option key={subjectName} value={subjectName} />
-        })
-      }
-    </datalist>),
-    [subjectList]
+          <datalist id="subjectSearchList" className="w-full absolute">
+            {
+              subjectList.map(subject => {
+                const subjectName = getFullName(subject)
+                return <option key={subjectName} value={subjectName} />
+              })
+            }
+          </datalist>),
+      [subjectList]
   )
 
   // handle search for SubjectName
@@ -103,130 +104,130 @@ function Header({
   }
 
   return (
-    <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
-      <div className="lg:col-span-3 space-y-3">
-        <div id="subjectName" className="flex gap-1">
-          <div id="rowLabels" className="grid grid-rows-2 gap-1">
-            <p className="row row-start-2 text-right w-16 pr-2 text-white">Name</p>
+      <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
+        <div className="lg:col-span-3 space-y-3">
+          <div id="subjectName" className="flex gap-1">
+            <div id="rowLabels" className="grid grid-rows-2 gap-1">
+              <p className="row row-start-2 text-right w-16 pr-2 text-white">Name</p>
+            </div>
+            <div id="fnameCol" className="flex-grow-3 space-y-1">
+              <FormField
+                  inputType="text"
+                  labelName="first_name"
+                  labelPrompt="First"
+                  className="grid gap-1"
+                  defaultValue={currSubject && currSubject.first_name}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+              />
+            </div>
+            <div id="mnameCol" className="flex-grow-2 space-y-1">
+              <FormField
+                  inputType="text"
+                  labelName="middle_name"
+                  labelPrompt="Middle"
+                  className="grid gap-1"
+                  defaultValue={currSubject && currSubject.middle_name}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+              />
+            </div>
+            <div id="lnameCol" className="flex-grow-3 space-y-1">
+              <FormField
+                  inputType="text"
+                  labelName="last_name"
+                  labelPrompt="Last"
+                  className="grid gap-1"
+                  defaultValue={currSubject && currSubject.last_name}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+              />
+            </div>
+            <div id="initsCol" className="flex-1 space-y-1">
+              <FormField
+                  key={currSubject && currSubject.initials}
+                  inputType="text"
+                  labelName="initials"
+                  labelPrompt="Initials"
+                  className="grid gap-1 bg-"
+                  defaultValue={currSubject && currSubject.initials}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+              />
+            </div>
           </div>
-          <div id="fnameCol" className="flex-grow-3 space-y-1">
+          <div id="subjectSearch">
             <FormField
-              inputType="text"
-              labelName="first_name"
-              labelPrompt="First"
-              className="grid gap-1"
-              defaultValue={currSubject.first_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+                inputType="text"
+                labelName="search"
+                labelPrompt="Search"
+                labelStyles="w-16 text-right pr-2"
+                className="flex gap-1"
+                datalistID={subjectSearchList.props.id}
+                onChange={handleSearch as ChangeEventHandler}
+                onKeyDown={handleSearch as KeyboardEventHandler}
             />
-          </div>
-          <div id="mnameCol" className="flex-grow-2 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="middle_name"
-              labelPrompt="Middle"
-              className="grid gap-1"
-              defaultValue={currSubject.middle_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-          <div id="lnameCol" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="last_name"
-              labelPrompt="Last"
-              className="grid gap-1"
-              defaultValue={currSubject.last_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-          <div id="initsCol" className="flex-1 space-y-1">
-            <FormField
-              key={currSubject.initials}
-              inputType="text"
-              labelName="initials"
-              labelPrompt="Initials"
-              className="grid gap-1 bg-"
-              defaultValue={currSubject.initials}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
+            {subjectSearchList}
           </div>
         </div>
-        <div id="subjectSearch">
-          <FormField
-            inputType="text"
-            labelName="search"
-            labelPrompt="Search"
-            labelStyles="w-16 text-right pr-2"
-            className="flex gap-1"
-            datalistID={subjectSearchList.props.id}
-            onChange={handleSearch as ChangeEventHandler}
-            onKeyDown={handleSearch as KeyboardEventHandler}
-          />
-          {subjectSearchList}
-        </div>
-      </div>
-      <div className="lg:col-span-2 flex">
-        <div id="spacer" className="w-16 mr-1 lg:hidden"></div>
-        <div className="flex-1 space-y-3">
-          <div id="subjectId" className="grid grid-cols-2 gap-1">
-            <FormField
-              inputType="number"
-              labelName="subjId"
-              labelPrompt="Subject ID"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.id)}
-              onKeyDown={handleIdLookup}
-            />
-            <FormField
-              inputType="number"
-              labelName="adrcNum"
-              labelPrompt="ADRC #"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.regtry_id)}
-              onKeyDown={handleAdrcLookup}
-            />
+        <div className="lg:col-span-2 flex">
+          <div id="spacer" className="w-16 mr-1 lg:hidden"></div>
+          <div className="flex-1 space-y-3">
+            <div id="subjectId" className="grid grid-cols-2 gap-1">
+              <FormField
+                  inputType="number"
+                  labelName="subjId"
+                  labelPrompt="Subject ID"
+                  labelStyles="whitespace-nowrap rtl:truncate"
+                  className="flex gap-1 lg:grid"
+                  defaultValue={currSubject && String(currSubject.id)}
+                  onKeyDown={handleIdLookup}
+              />
+              <FormField
+                  inputType="number"
+                  labelName="adrcNum"
+                  labelPrompt="ADRC #"
+                  labelStyles="whitespace-nowrap rtl:truncate"
+                  className="flex gap-1 lg:grid"
+                  defaultValue={currSubject && String(currSubject.regtry_id)}
+                  onKeyDown={handleAdrcLookup}
+              />
+            </div>
+            <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
+              <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={currIndex === 0}>
+                <ChevronDoubleLeftIcon className="h-6 w-6" />
+              </button>
+              <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={currIndex === 0}>
+                <ChevronLeftIcon className="h-6 w-6" />
+              </button>
+              <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={currIndex === subjectList.length - 1}>
+                <ChevronRightIcon className="h-6 w-6" />
+              </button>
+              <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={currIndex === subjectList.length - 1}>
+                <ChevronDoubleRightIcon className="h-6 w-6" />
+              </button>
+            </div>
           </div>
-          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={currIndex === 0}>
-              <ChevronDoubleLeftIcon className="h-6 w-6" />
+          <div className="ml-3 space-y-3">
+            <button className="btn btn-padding w-full">
+              <Link
+                  target="_blank"
+                  href={QUALTRICS_URL}
+              >
+                Add Subject
+              </Link>
             </button>
-            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={currIndex === 0}>
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={currIndex === subjectList.length - 1}>
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={currIndex === subjectList.length - 1}>
-              <ChevronDoubleRightIcon className="h-6 w-6" />
-            </button>
+            <ContactsButton />
           </div>
         </div>
-        <div className="ml-3 space-y-3">
-          <button className="btn btn-padding w-full">
-            <Link
-              target="_blank"
-              href={QUALTRICS_URL}
-            >
-              Add Subject
-            </Link>
-          </button>
-          <ContactsButton />
-        </div>
-      </div>
-    </section>
+      </section>
   );
 }
 
 export function Subjects({
-  subjectlist,
-  initialIndex
-}: {
+                           subjectlist,
+                           initialIndex
+                         }: {
   subjectlist: SubjectData[];
   initialIndex: number;
 }) {
@@ -277,7 +278,7 @@ export function Subjects({
     })()
 
     // require change to target to trigger update
-    if (currSubject[fieldname] === newVal) {
+    if (currSubject && currSubject[fieldname] === newVal) {
       return
     }
 
@@ -298,16 +299,16 @@ export function Subjects({
 
       // push changes to db using subject endpoint's PATCH handler
       fetch(`${ENDPOINTS.subjects}/${currSubject.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ [fieldname]: newVal })
-        }
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ [fieldname]: newVal })
+          }
       )
-        .catch(err => console.log(err))
-        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
+          .catch(err => console.log(err))
+          .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
 
       // map to subject w/ changes to field + generated initials
       return newSubject
@@ -327,35 +328,35 @@ export function Subjects({
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
-    "Congitive Hx": () => <Congitive />,
+    "Congitive Hx": () => <Cognitive />,
     "📖 CONSENTS": () => <Consents />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
-    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
+    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject && currSubject.id} />,
     Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
   return (
-    <main className="sm:overflow-auto min-w-[640px]">
-      <Header
-        key={currSubject.first_name + currSubject.last_name}
-        currIndex={currIndex}
-        currSubject={currSubject}
-        subjectList={subjectList}
-        setIndex={handleSetIndex}
-        changeHandler={handleChange}
-      />
-      {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
-        defaultTab={"Recruitment"}
-        tabMappings={SUBJECT_TABS}
-        className="px-5"
-        selectionClass="px-5"
-        data={currSubject}
-      />
-    </main>
+      <main className="sm:overflow-auto min-w-[640px]">
+        <Header
+            key={currSubject && currSubject.first_name + currSubject.last_name}
+            currIndex={currIndex}
+            currSubject={currSubject}
+            subjectList={subjectList}
+            setIndex={handleSetIndex}
+            changeHandler={handleChange}
+        />
+        {/* TODO: make the tabs more intuitive */}
+        <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
+            defaultTab={"Recruitment"}
+            tabMappings={SUBJECT_TABS}
+            className="px-5"
+            selectionClass="px-5"
+            data={currSubject}
+        />
+      </main>
   );
 }
