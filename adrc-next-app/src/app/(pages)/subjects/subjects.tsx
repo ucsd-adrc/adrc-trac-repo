@@ -257,15 +257,15 @@ export function Subjects({
   // -- will need additional data structure determining which tabs need book icon
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts />,
-    Demographics: () => <Demographics />,
+    "Contacts (WIP)": () => <Contacts />,
+    "Demographics": () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,
-    "📖 Registry": () => <Consents />,
-    "📖 Longitudinal": () => <Longitudinal />,
-    "📖 LAB/TESTING": () => <PlaceholderComponent />,
+    "Registry": () => <Consents />,
+    "Longitudinal (WIP)": () => <Longitudinal />,
+    "LAB/TESTING (WIP)": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
+    "Recruitment": () => <Recruitments subjectID={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
