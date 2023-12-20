@@ -55,29 +55,18 @@ const ADRCPhoneListButton = forwardRef<
 ))
 ADRCPhoneListButton.displayName = "Button"
 
-const StaffInfo = ({ className, ...props }: {
-  className?: HTMLProps<HTMLElement>["className"],  
-  props?: StaffData
-} | & ComponentProps<'section'>) => {
+const StaffInfo = ({
+  className, 
+  props 
+}: {
+  props: StaffData, 
+  className?: HTMLProps<HTMLElement>["className"],
+} & ComponentProps<'section'>) => {
 
   const sectionStyles = "border border-blue-700 p-5"
   const staffAffilStyles = "w-28"
   const contactInfoStyles = "w-36"
   const primInfoStyles = "w-16 whitespace-nowrap"
-
-  const prop = props && 'props' in props && props.props ? props.props: {}
-  const id = 'id' in prop && typeof(prop.id) === 'number'  ? prop.id: 0
-  console.log(prop, id)
-  const firstName = 'first_name' in prop && typeof(prop.first_name) === 'string' ? prop.first_name: ""
-  const middleName = 'middle_name' in prop && typeof(prop.middle_name) === 'string' ? prop.middle_name: ""
-  const lastName = 'last_name' in prop && typeof(prop.last_name) === 'string' ? prop.last_name: ""
-  const cred = 'cred' in prop && typeof(prop.cred) === 'string' ? prop.cred: ""
-  const org = 'organization' in prop && typeof(prop.organization)  === 'string' ? prop.organization: ""
-  const dept = 'department' in prop && typeof(prop.department) === 'string' ? prop.department: ""
-  const tel = 'tel_primary' in prop && typeof(prop.tel_primary) === 'string' ? prop.tel_primary: ""
-  const email = 'email' in prop && typeof(prop.email) === 'string' ? prop.email: ""
-  const fax = 'fax_primary' in prop && typeof(prop.fax_primary) === 'string' ? prop.fax_primary: ""
-  const createDate = 'create_date' in prop && typeof(prop.create_date) === 'string' ? prop.create_date.substring(0, 10): ""
   
   return (
     <div className="space-y-5">
@@ -89,28 +78,28 @@ const StaffInfo = ({ className, ...props }: {
             labelName="fName"
             labelPrompt="First"
             className="grid flex-1"
-            defaultValue={firstName}
+            defaultValue={props.first_name}
           />
           <FormField
             inputType="text"
             labelName="mName"
             labelPrompt="Middle"
             className="grid flex-1"
-            defaultValue={middleName}
+            defaultValue={props.middle_name}
           />
           <FormField
             inputType="text"
             labelName="lName"
             labelPrompt="Last"
             className="grid flex-1"
-            defaultValue={lastName}
+            defaultValue={props.last_name}
           />
           <FormField
             inputType="text"
             labelName="cred"
             labelPrompt="Credential"
             className="grid"
-            defaultValue={cred}
+            defaultValue={props.credentials}
           />
         </div>
         <div className="flex gap-3 flex-1 justify-end">
@@ -120,7 +109,7 @@ const StaffInfo = ({ className, ...props }: {
             labelPrompt="Staff Rec ID"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
-            defaultValue={id}
+            defaultValue={props.id}
             disabled={true}
           />
           <FormField
@@ -129,7 +118,7 @@ const StaffInfo = ({ className, ...props }: {
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={createDate}
+            defaultValue={props.create_date.toISOString()}
           />
         </div>
       </div>
@@ -148,14 +137,14 @@ const StaffInfo = ({ className, ...props }: {
                 labelName="org"
                 labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
-                defaultValue={org}
+                defaultValue={props.organization}
               />
               <FormField
                 inputType="text"
                 labelName="dept"
                 labelPrompt="Department"
                 labelStyles={staffAffilStyles}
-                defaultValue={dept}
+                defaultValue={props.department}
               />
               <FormField
                 inputType="text"
@@ -218,7 +207,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Tel"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between self-end"
-                defaultValue={tel}
+                defaultValue={props.tel_primary}
               />
               <FormField
                 inputType="number"
@@ -238,7 +227,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Fax"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
-                defaultValue={fax}
+                defaultValue={props.fax_primary}
               />
               <br />
               <FormField
@@ -267,7 +256,7 @@ const StaffInfo = ({ className, ...props }: {
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
-                defaultValue={email}
+                defaultValue={props.email_alternate}
               />
               <FormField
                 inputType="email"
