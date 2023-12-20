@@ -387,3 +387,61 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   2: 'Yes',
   9: 'Unknown',
 } as const
+
+export const ENUM_GENDER_OPTIONS = {
+  0: 'Select Gender',
+  2: "Woman",
+  1: 'Man',
+  3: 'Transgender Man',
+  4: 'Transgender Woman',
+  5: 'Non-binary/genderqueer',
+  6: 'Two-Spirit (If you are AIAN)',
+  7: 'I use a different term',
+  8: 'Don\'t Know',
+  9: 'Prefer not to answer'
+};
+
+export const ENUM_MARITAL_STATUS = {
+  0: 'Select Martial Status',
+  1: 'Single',
+  2: 'Married'
+}
+
+export const ENUM_VETERAN_STATUS = {
+  0: 'Select Veteran Status',
+  1: 'Yes',
+  2: 'No'
+}
+
+export const ENUM_RACE = {
+  0: 'Select Race',
+  1: 'Caucasian',
+  2: 'African American',
+  3: 'Hispanic or Latino',
+  4: 'Asian',
+  5: 'Native American',
+  6: 'Middle Eastern',
+  7: 'Pacific Islander',
+}
+
+export const ENUM_YES_NO_SELECT = {
+  0: 'Select',
+  1: 'Yes',
+  2: 'No'
+}
+
+export const ENUM_LANGUAGE = {
+  0: 'Select Language',
+  1: 'English',
+  2: 'Spanish',
+  3: 'French',
+  4: 'German',
+  5: 'Chinese'
+}
+
+export const ENUM_PROFICIENCY_OF_LANGUAGE = {
+  0: 'Select Proficiency',
+  1: 'Beginner',
+  2: 'Intermediate',
+  3: 'Advanced'
+}
