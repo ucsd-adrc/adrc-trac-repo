@@ -21,6 +21,7 @@ import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetSta
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 import { Longitudinal } from "./Longitudinal";
+import Consents from "./(consents)/consents";
 
 function Header({
   currIndex,
@@ -260,7 +261,7 @@ export function Subjects({
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,
-    "📖 Registry": () => <PlaceholderComponent />,
+    "📖 Registry": () => <Consents />,
     "📖 Longitudinal": () => <Longitudinal />,
     "📖 LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,

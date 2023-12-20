@@ -266,6 +266,20 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   "is_promatora": { label: "Promatora", checked: false },
 })
 
+export const CHECK_STATUS_REGISTRY_MAP = ({
+  is_homebound,
+  is_notransportation,
+  is_agree_to_release_address,
+}: {
+  is_homebound: boolean,
+  is_notransportation: boolean,
+  is_agree_to_release_address: boolean,
+}) => ({
+  "is_homebound": { label: "Homebound", checked: false },
+  "is_notransportation": { label: "No Transportation", checked: false },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+})
+
 export const LANGUAGES = [
   "English",
   "Spanish",
