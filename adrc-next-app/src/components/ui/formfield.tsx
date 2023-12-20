@@ -47,7 +47,7 @@ export default function FormField({
     }: {
       key: string,
       label: string,
-      checked?: boolean,
+      checked: boolean,
       value?: string
     }) => (
       <div key={label} className={cn("h-6 flex gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
@@ -72,7 +72,7 @@ export default function FormField({
           inputType == "radio" ?
             Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
               return valuesList.map(({ label, value, checked }, _) => generate_options_map({
-                key: key+checked,
+                key: key,
                 label: label,
                 checked: checked,
                 value: String(value)
