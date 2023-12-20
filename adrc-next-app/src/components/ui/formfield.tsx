@@ -56,7 +56,7 @@ export default function FormField({
           type={inputType}
           name={key}
           value={value}
-          defaultChecked={checked}
+          checked={checked}
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
@@ -72,7 +72,7 @@ export default function FormField({
           inputType == "radio" ?
             Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
               return valuesList.map(({ label, value, checked }, _) => generate_options_map({
-                key: key,
+                key: key+checked,
                 label: label,
                 checked: checked,
                 value: String(value)
