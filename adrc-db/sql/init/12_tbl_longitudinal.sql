@@ -24,7 +24,7 @@ create table adrc.tbl_longitudinal
     feedback_to                                         varchar(255),
     feedback_by_email                                   varchar(255),
     release_records_signed                              varchar(255),
-    release_records_physician                           timestamp with time zone,
+    release_records_physician                           varchar(255),
     subject_status_adrc_xfer                            boolean,
     subject_status_adrc_xfer_name                       varchar(255)
 );
