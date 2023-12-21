@@ -5,7 +5,7 @@ import Dropdown from "@/components/ui/dropdown";
 import { ENDPOINTS, SubjectData, ContactsData, DefaultContactsData } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE, 
         ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE} from "@/app/constants";
-import { getContactsData } from "./(contacts)/page";
+import { getContactsData } from "@/app/constants";
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
@@ -35,7 +35,7 @@ export function Contacts({
 
     useEffect(() => {
       (async () => {
-        const contacts = subjectData?.id ? await getContactsData(subjectData.id) : await getContactsData(0)
+        const contacts = subjectData?.id ? await getContactsData(subjectData.id) : [DefaultContactsData]
   
         // convert from JSON results --> table data
         setContacts(contacts[0])

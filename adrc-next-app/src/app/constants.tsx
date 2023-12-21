@@ -117,6 +117,32 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+type ContactsResponse = {
+  data: ContactsData[]
+};
+
+export async function getContactsData(index: number) {
+  // async fetch on subjects endpoint
+  const res = await fetch(`${ENDPOINTS.contacts}/${index}`, {cache: 'no-store'}).catch(err => console.log(err))
+
+  // log unsuccessful requests
+  if (!res?.ok) {
+      console.log(`Failed to fetch ${ENDPOINTS.contacts}/${index}: ${res?.status}`)
+      return [DefaultContactsData]
+  }
+
+  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
+  const resp: Promise<ContactsResponse> = await res?.json()
+
+  // retrieve data from response
+  let contactsList = (await resp)?.data
+
+  contactsList = (contactsList && contactsList.length && Object.keys(contactsList[0]).length) ? contactsList : [DefaultContactsData]
+
+  // return serversideprop (data)
+  return contactsList
+};
+
 
 export const MAIN_PAGES = {
   Home: "/",
