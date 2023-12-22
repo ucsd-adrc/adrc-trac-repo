@@ -33,7 +33,7 @@ select
     yrinstudy                                   as yr_in_study,
     "UDSyr"                                     as uds_yr,
     "Exam"                                      as exam_date,
-    visit_coordinator                           as visit_coordinator,
+    visit_nurse                                 as visit_coordinator,
     "Neuro"                                     as neuro_date,
     "visit_MD"                                  as visit_md,
     "PsychDate"                                 as psych_date,
