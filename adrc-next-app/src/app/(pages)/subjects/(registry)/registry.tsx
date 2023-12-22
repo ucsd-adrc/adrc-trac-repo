@@ -3,7 +3,7 @@ import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, ENUM_COMBO_Y
 import FormField from "@/components/ui/formfield";
 import React from "react";
 
-export default function Consents() {
+export default function Registry() {
     return (
         <div className="p-10">
             <div className="flex flex-col items-center justify-center">
@@ -11,13 +11,14 @@ export default function Consents() {
             </div>
             {/*// Registry Information Section*/}
             <div className="border p-4 flex flex-col justify-start items-start max-w-4xl space-y-5">
-                <div className='flex flex-row gap-12'>
+                <div className='flex flex-row gap-10'>
                     <FormField
                         inputType="text"
                         labelName="NAACCR ID"
                         labelPrompt="NAACCR ID"
                         labelStyles="w-[7rem]"
                         defaultValue={"NIHRC933UUFPW"}
+                        inputStyles="w-[16rem]"
                     />
                     <Dropdown
                         labelName="Vip"
@@ -35,6 +36,7 @@ export default function Consents() {
                         labelPrompt="GUID"
                         labelStyles="w-[7rem]"
                         defaultValue={"NIHRC933UUFPW"}
+                        inputStyles="w-[16rem]"
                     />
                     <FormField
                         inputType="text"
@@ -42,24 +44,25 @@ export default function Consents() {
                         labelPrompt="ICSD MRN"
                         labelStyles="w-[7rem]"
                         defaultValue={"NIHRC933UUFPW"}
+                        inputStyles="w-[16rem]"
                     />
                 </div>
             </div>
             {/* Status */}
             <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
-                <div className='flex flex-row items-center justify-start gap-5'>
+                <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='Status of Registry Protocol'
                         labelPrompt='Status of Registry Protocol'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-12 text-clip overflow-hidden"
+                        inputStyles="w-[9rem] text-clip overflow-hidden"
                     />
                     <div className="flex flex-row justify-start items-center">
-                        <label className="ml-[4rem] w-[10rem]">Enrollment Date:</label>
+                        <label className="w-[10rem]">Enrollment Date:</label>
                         <div>
-                            <input type="date" className="border square p-1" />
+                            <input type="date" className="square" />
                         </div>
                     </div>
                 </div>
@@ -76,7 +79,7 @@ export default function Consents() {
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[9rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -86,6 +89,7 @@ export default function Consents() {
                         labelPrompt="Study Partner Registry ID"
                         labelStyles="w-[14rem]"
                         defaultValue={"NIHRC933UUFPW"}
+                        inputStyles="w-[9rem]"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -95,20 +99,20 @@ export default function Consents() {
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[9rem] text-clip overflow-hidden"
                     />
                 </div>
-                <div className='flex flex-row items-center justify-start gap-5'>
+                <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='agrree to surrogate'
                         labelPrompt='Agree to Surrogate (signed)'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[9rem] text-clip overflow-hidden"
                     />
                     <div className="flex flex-row justify-start items-center">
-                        <label className="ml-[2rem] w-[8rem]">Surrogate Date:</label>
+                        <label className="w-[8rem]">Surrogate Date:</label>
                         <div>
                             <input type="date" className="border square p-1" />
                         </div>
@@ -137,7 +141,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -147,7 +151,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -157,7 +161,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -167,7 +171,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -177,17 +181,17 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
-                <div className='flex flex-row justify-between'>
+                <div className='flex flex-row gap-10'>
                     <Dropdown
                         labelName='agreeMRI'
                         labelPrompt='Agree to MRI Scan'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
                         labelName='mriContraindiction'
@@ -205,14 +209,14 @@ export default function Consents() {
                     labelStyles="w-[13rem]"
                 />
 
-                <div className='flex flex-row justify-between'>
+                <div className='flex flex-row gap-10'>
                     <Dropdown
                         labelName='agreeLumbarPuncture'
                         labelPrompt='Agree to Lumbar Puncture'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
                         labelName='lpContraindiction'
@@ -230,14 +234,14 @@ export default function Consents() {
                     labelStyles="w-[13rem]"
                 />
 
-                <div className='flex flex-row justify-between'>
+                <div className='flex flex-row gap-10'>
                     <Dropdown
                         labelName='agreePetScan'
                         labelPrompt='Agree to PET Scan'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
                         labelName='petContraindiction'
@@ -255,14 +259,14 @@ export default function Consents() {
                     labelStyles="w-[13rem]"
                 />
 
-                <div className='flex flex-row justify-between'>
+                <div className='flex flex-row gap-10'>
                     <Dropdown
                         labelName='agreeSaliva'
                         labelPrompt='Agree to Saliva'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
                         labelName='mriContraindiction'
@@ -286,7 +290,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -296,7 +300,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -306,7 +310,7 @@ export default function Consents() {
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
                 <FormField
@@ -319,7 +323,7 @@ export default function Consents() {
             </div>
             <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>DEATH</h1>
-                <div className='flex flex-row justify-between items-start'>
+                <div className='flex flex-row items-start gap-10'>
                     <div className='flex flex-col justify-start items-start space-y-2'>
                         <div className="flex flex-row justify-start items-center">
                             <label className="w-[14rem]">Date of Death (mm/dd/yyyy):</label>
@@ -332,18 +336,22 @@ export default function Consents() {
                             labelName="timeDeath"
                             labelPrompt="Time of Death"
                             labelStyles="w-[14rem]"
+                            inputStyles="w-[9.3rem]"
                         />
                         <FormField
                             inputType="text"
                             labelName="causeDeath"
                             labelPrompt="Cause of Death"
                             labelStyles="w-[14rem]"
+                            inputStyles="w-[9.3rem]"
+
                         />
                         <FormField
                             inputType="text"
                             labelName="whereDeath"
                             labelPrompt="Where Died"
                             labelStyles="w-[14rem]"
+                            inputStyles="w-[9.3rem]"
                         />
                         <Dropdown
                             labelName='autopsyDone'
@@ -351,7 +359,7 @@ export default function Consents() {
                             labelStyles="w-[14rem]"
                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                             defaultValue={"Unknown"}
-                            inputStyles="w-[5rem] text-clip overflow-hidden"
+                            inputStyles="w-[9.3rem] text-clip overflow-hidden"
                         />
                         <div className="flex flex-row justify-start items-center">
                             <label className="w-[14rem]">Autopsy Letter - Date Sent:</label>
@@ -371,13 +379,14 @@ export default function Consents() {
                             labelStyles="w-[14rem]"
                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                             defaultValue={"Unknown"}
-                            inputStyles="w-[5rem] text-clip overflow-hidden"
+                            inputStyles="w-[9.3rem] text-clip overflow-hidden"
                         />
                         <FormField
                             inputType="text"
                             labelName="pathID"
                             labelPrompt="PATH ID"
                             labelStyles="w-[14rem]"
+                            inputStyles="w-[9.3rem]"
                         />
                         <div className='flex flex-row'>
                             <div className="flex items-center">
@@ -387,16 +396,16 @@ export default function Consents() {
                         </div>
                     </div>
 
-                    <div className='flex flex-col space-y-5'>
+                    <div className='flex flex-col items-center space-y-5'>
                         <FormField
                             inputType="textarea"
                             labelName="deathAutopsyComment"
                             labelPrompt="Death/Autopsy Notes"
-                            labelStyles='ml-[4rem] font-bold'
-                            className='flex flex-col justify-center'
-                            inputStyles='min-h-[14.5rem] w-[20rem] mt-[1rem]'
+                            labelStyles='font-bold'
+                            className='flex flex-col items-center justify-center'
+                            inputStyles='min-h-[14.5rem] w-[27rem] mt-[1rem]'
                         />
-                        <button className="bg-white text-black font-semibold py-3 ml-[4rem] w-[12rem] border border-gray-400 rounded shadow">
+                        <button className="bg-white text-black font-semibold py-3 w-[12rem] border border-gray-400 rounded shadow">
                             Print Autopsy Report
                         </button>
                     </div>

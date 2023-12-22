@@ -21,7 +21,7 @@ import { SubjectData, getFullName, getInitials } from "./page";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import Consents from "@/app/(pages)/subjects/(consents)/consents";
+import Registry from "@/app/(pages)/subjects/(registry)/registry";
 
 function Header({
                   currIndex,
@@ -329,7 +329,7 @@ export function Subjects({
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Congitive Hx": () => <Cognitive />,
-    "📖 CONSENTS": () => <Consents />,
+    "📖 REGISTRY": () => <Registry />,
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
