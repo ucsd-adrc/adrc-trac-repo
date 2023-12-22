@@ -52,4 +52,4 @@ select
     visit_transportation_provided               as visit_transportation_provided,
     visit_voucher_status                        as compensation_made,
     visit_voucher_status_comment                as compensation_note
-from transfer.tbl_subject_visit
+from transfer.tbl_visits
