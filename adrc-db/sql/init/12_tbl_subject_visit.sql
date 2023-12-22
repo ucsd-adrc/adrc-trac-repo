@@ -18,11 +18,11 @@ create table adrc.tbl_subject_visit
     ncrad_date_sent                             timestamp with time zone,
     local_lab_date_sent                         timestamp with time zone,
     notes                                       text,
-    diagnosis_call_made                         timestamp with time zone,
+    diagnosis_call_made                         varchar(255), --take a look later, docs want timestamp
     diagnosis_call_note                         varchar(255),
-    diagnosis_letter_sent                       timestamp with time zone,
-    feedback_letter_sent                        timestamp with time zone,
-    apt_letter_sent                             timestamp with time zone,
+    diagnosis_letter_sent                       varchar(255), --take a look later, docs want timestamp
+    feedback_letter_sent                        varchar(255), --take a look later, docs want timestamp
+    apt_letter_sent                             varchar(255), --take a look later, docs want timestamp
     visit_transportation_provided               boolean,
     compensation_made                           varchar(255),
     compensation_note                           varchar(255)
