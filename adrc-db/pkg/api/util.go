@@ -121,11 +121,20 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectReferredClient := db.NewSubjectReferredClient(msClient)
 	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
 
+	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
+	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
+
+	contactsClient := db.NewContactsClient(msClient)
+	contactsHandler := NewContactsHandler(contactsClient, validate)
+
 	subjectMedicalClient := db.NewSubjectMedicalClient(msClient)
 	subjectMedicalHandler := NewSubjectMedicalHandler(subjectMedicalClient, validate)
 
 	subjectDemographicsClient := db.NewSubjectDemographicsClient(msClient)
 	subjectDemographicsHandler := NewSubjectDemographicsHandler(subjectDemographicsClient, validate)
+
+	subjectLabClient := db.NewSubjectLabClient(msClient)
+	subjectLabHandler := NewSubjectLabHandler(subjectLabClient, validate)
 
 	r := chi.NewRouter()
 
@@ -186,6 +195,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
 	})
 
+	// Route for endpoint: /subject_referred
+	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+
+		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
+
+		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
+	})
+
+	// Route for endpoint: /contacts
+	r.Route(ContactsRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", contactsHandler.GetContacts)
+	})
+
 	// Route for endpoint: /subject_medical
 	r.Route(SubjectMedicalRoute, func(r chi.Router) {
 		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
@@ -196,6 +218,13 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", subjectDemographicsHandler.GetSubjectDemographics)
 
 		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
+	})
+
+	// Route for endpoint: /subject_lab
+	r.Route(SubjectLabRoute, func(r chi.Router) {
+		r.Get("/", subjectLabHandler.GetSubjectLabs)
+
+		r.Get("/{id}", subjectLabHandler.GetSubjectLab)
 	})
 
 	return r
