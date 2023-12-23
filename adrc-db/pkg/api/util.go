@@ -136,6 +136,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectRegistryClient := db.NewSubjectRegistryClient(msClient)
 	subjectRegistryHandler := NewSubjectRegistryHandler(subjectRegistryClient, validate)
 
+	subjectLabClient := db.NewSubjectLabClient(msClient)
+	subjectLabHandler := NewSubjectLabHandler(subjectLabClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -224,6 +227,13 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", subjectRegistryHandler.GetSubjectRegistry)
 
 		r.Get("/{id}", subjectRegistryHandler.GetSubjectRegistry)
+	})
+
+	// Route for endpoint: /subject_lab
+	r.Route(SubjectLabRoute, func(r chi.Router) {
+		r.Get("/", subjectLabHandler.GetSubjectLabs)
+
+		r.Get("/{id}", subjectLabHandler.GetSubjectLab)
 	})
 
 	return r
