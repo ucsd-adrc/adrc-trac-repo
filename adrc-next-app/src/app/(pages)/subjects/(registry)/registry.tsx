@@ -349,7 +349,7 @@ export default function Registry() {
                         <FormField
                             inputType="text"
                             labelName="whereDeath"
-                            labelPrompt="Where Died"
+                            labelPrompt="Death Location"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
                         />
