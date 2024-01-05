@@ -36,7 +36,7 @@ type VisitData = {
 
 const LeftSection: React.FC = () => {
   return (
-<div className="w-1/3 p-2 flex flex-row flex-wrap">
+<div className="w-1/3 p-2 flex flex-row flex-wrap border border-black rounded-md shadow-md">
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">Subject wants to know Dx:</label>
     <select className="border rounded p-1 w-1/2">
@@ -82,7 +82,7 @@ const LeftSection: React.FC = () => {
 
 const MiddleSection: React.FC = () => {
   return (
-    <div className="w-1/3 p-2 pt-5">
+    <div className="w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -106,32 +106,33 @@ const MiddleSection: React.FC = () => {
           <button className="bg-blue-500 text-white p-1 mt-2">Calculate Next Appointment</button>
         </div>
       </div>
+      <div className="border border-black rounded-md shadow-md">
+        <div className="w-1/3 p-4 flex flex-row">
+          <div className="flex flex-col mr-8">
+            <label className="text-sm mb-5">NIA STATUS:</label>
+            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
+          </div>
 
-      <div className="w-1/3 p-4 flex flex-row">
-        <div className="flex flex-col mr-8">
-          <label className="text-sm mb-5">NIA STATUS:</label>
-          <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
+          <div className="flex flex-col mr-8">
+            <label className="text-sm">NIA STATUS REASON:</label>
+            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="text-sm">NIA STATUS DATE:</label>
+            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
+          </div>
         </div>
 
-        <div className="flex flex-col mr-8">
-          <label className="text-sm">NIA STATUS REASON:</label>
-          <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
+        <div className="mb-4">
+          <label className="text-sm">Transferred to a different ADRC:</label>
+          <input type="checkbox" />
+          <label className="ml-2">CENTER:</label>
+          <input type="text" className="border rounded p-1 w-28" />
         </div>
 
-        <div className="flex flex-col">
-          <label className="text-sm">NIA STATUS DATE:</label>
-          <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
-        </div>
       </div>
-
-
-      <div className="mb-4">
-        <label className="text-sm">Transferred to a different ADRC:</label>
-        <input type="checkbox" />
-        <label className="ml-2">CENTER:</label>
-        <input type="text" className="border rounded p-1 w-28" />
-      </div>
-
+      
       <div className="mb-4 ">
         <label className='text-center'>Scheduling impacted by other enrollment:</label>
         <textarea className="border rounded p-1 w-full" />
@@ -143,7 +144,7 @@ const MiddleSection: React.FC = () => {
 
 const RightSection: React.FC = () => {
   return (
-    <div className="w-1/3 p-4">
+    <div className="w-1/3 p-4 border border-black rounded-md shadow-md">
       
       <div className="mb-4">
         <div className="flex flex-row items-center mb-2">
@@ -174,28 +175,33 @@ const RightSection: React.FC = () => {
         <input type="checkbox" />
       </div>
 
-      <div className="w-1/3 p-4 flex flex-row">
-        <div className="flex flex-col mr-8">
-          <label className="text-sm mb-5">FTD Module Needed:</label>
-          <select className="border rounded p-1 text-sm mb-2 w-24">
-            {/* Add options for the FTD Module dropdown */}
-          </select>
+      <div className="border border-black rounded-md shadow-md">
+        <div className="w-1/3 p-4 flex flex-row">
+          <div className="flex flex-col mr-8">
+            <label className="text-sm mb-5">FTD Module Needed:</label>
+            <select className="border rounded p-1 text-sm mb-2 w-24">
+              {/* Add options for the FTD Module dropdown */}
+            </select>
+          </div>
+
+          <div className="flex flex-col mr-8">
+            <label className="text-sm mb-5">DLB Module Needed:</label>
+            <select className="border rounded p-1 text-sm mb-2 w-24">
+              {/* Add options for the FTD Module dropdown */}
+            </select>
+          </div>
+
+          <div className="flex flex-col">
+            <label className="text-sm">DOWN's Module Needed:</label>
+            <select className="border rounded p-1 text-sm mb-2 w-24">
+              {/* Add options for the FTD Module dropdown */}
+            </select>
+          </div>
+
         </div>
 
-        <div className="flex flex-col mr-8">
-          <label className="text-sm mb-5">DLB Module Needed:</label>
-          <select className="border rounded p-1 text-sm mb-2 w-24">
-            {/* Add options for the FTD Module dropdown */}
-          </select>
-        </div>
-
-        <div className="flex flex-col">
-          <label className="text-sm">DOWN's Module Needed:</label>
-          <select className="border rounded p-1 text-sm mb-2 w-24">
-            {/* Add options for the FTD Module dropdown */}
-          </select>
-        </div>
       </div>
+
     </div>
   );
 };
@@ -257,10 +263,11 @@ export function Longitudinal(props: LongitudinalProps) {
         {/* Signed Consent, Autopsy, MRI, LP */}
         <div className="flex flex-row flex-wrap">
           {/* Signed Consent */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
-            <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">Signed Consent:</label>
-            {/* Add the textarea for the signed consent */}
+          <div className="w-full md:w-1/6">
+            <label className="w-full md:w-1/3 lg:w-1/3 text-base mb-2 md:mb-0">Signed Consent:</label>
           </div>
+            
+          
 
           {/* Autopsy */}
           <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
@@ -279,7 +286,7 @@ export function Longitudinal(props: LongitudinalProps) {
           </div>
 
           {/* LP */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4">
+          <div className="flex flex-row flex-wrap items-center w-full md:w-1/3 lg:w-1/5">
             <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">LP:</label>
             <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
               {/* Add options for the LP dropdown */}
@@ -292,7 +299,7 @@ export function Longitudinal(props: LongitudinalProps) {
       
        
       
-      <div className='flex'>
+      <div className='flex p-1'>
         <LeftSection />
         <MiddleSection />
         <RightSection />

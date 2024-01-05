@@ -34,9 +34,17 @@ export interface VisitData {
   };
 
 export const columns: ColumnDef<VisitData>[] = [
-    { accessorKey: 'adrcYear', header: 'ADRC Year' },
+    { accessorKey: 'adrcYear', 
+       header: 'ADRC Year',
+       cell: info => {
+        return <input className="w-10" title='adrcYear' type='number' defaultValue={info.getValue() as string} />
+     }   
+    },
     { accessorKey: 'udsYear', header: 'UDS Year' },
-    { accessorKey: 'nurseExamDate', header: 'Nurse Exam Date' },
+    { accessorKey: 'nurseExamDate', 
+    header: 'Nurse Exam Date',
+    cell: DateCell<VisitData>
+  },
     { 
       accessorKey: 'nurse', 
       header: 'Nurse' ,
@@ -44,7 +52,10 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={nurseDatalist} />
       ),
     },
-    { accessorKey: 'neuroDate', header: 'Neuro Date' },
+    { accessorKey: 'neuroDate', 
+    header: 'Neuro Date',
+    cell: DateCell<VisitData>
+   },
     { 
       accessorKey: 'mdName', 
       header: 'MD Name',
@@ -69,10 +80,25 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={biometristDatalist} />
       ), 
     },
-    { accessorKey: 'ncradCollected', header: 'NCRAD Collected' },
-    { accessorKey: 'mcradSent', header: 'MCRAD Sent' },
-    { accessorKey: 'localLabSent', header: 'Local Lab Sent' },
-    { accessorKey: 'note', header: 'Note' },
+    { accessorKey: 'ncradCollected', 
+    header: 'NCRAD Collected',
+    cell: DateCell<VisitData>
+    },
+    { accessorKey: 'mcradSent', 
+      header: 'MCRAD Sent',
+      cell: DateCell<VisitData>
+    },
+    { accessorKey: 'localLabSent', 
+      header: 'Local Lab Sent',
+      cell: DateCell<VisitData>
+    },
+    { accessorKey: 'note', 
+      header: 'Note',
+       cell: info => {
+       return <input title='Note' type='text' defaultValue={info.getValue() as string
+      } />
+    }   
+  },
     { 
       accessorKey: 'diagnosisCallMade', 
       header: 'Diagnosis Call Made',
@@ -80,7 +106,13 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={confirmation} />
       ),
     },
-    { accessorKey: 'diagnosisCallNote', header: 'Diagnosis Call Note' },
+    { accessorKey: 'diagnosisCallNote', 
+    header: 'Diagnosis Call Note',
+    cell: info => {
+      return <input title='Diagnosis Call Note' type='text' defaultValue={info.getValue() as string
+     } />
+   }   
+    },
     { 
       accessorKey: 'diagnosisLetterSent', 
       header: 'Diagnosis Letter Sent', 
@@ -110,5 +142,12 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={confirmation} />
       ), 
     },
-    { accessorKey: 'voucherNote', header: 'Voucher Note' },
+    { accessorKey: 'voucherNote', 
+    header: 'Voucher Note', 
+    cell: info => {
+      return <input title='Diagnosis Call Note' type='text' defaultValue={info.getValue() as string
+     } />
+   }   
+  },
   ];
+  
