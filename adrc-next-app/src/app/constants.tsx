@@ -6,8 +6,22 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  protocol_info: `${BASE_URL}/protocol_info`,
+  staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_recruitment: `${BASE_URL}/subject_recruitment`
 } as const
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
+} as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -33,42 +47,6 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
     👓
   </Link>
 }
-
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
-}
-
-
-export const MAIN_PAGES = {
-  Home: "/",
-  Protocols: "/protocols/1",
-  Subjects: "/subjects/1",
-  "Professional Contacts": "/staff",
-  "Subject Reports": "#",
-  Administration: "#",
-} as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
@@ -182,6 +160,14 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
     { label: "Yes", value: 1, checked: adrc_enroll_is_necessary },
     { label: "No", value: 0, checked: !adrc_enroll_is_necessary },
   ],
+})
+
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({
+  exclude_all_protocols,
+}: {
+  exclude_all_protocols: boolean
+}) => ({
+  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
 })
 
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
@@ -341,3 +327,42 @@ export const ENUM_STATES_ABBREV = {
   49: 'WI',
   50: 'WY',
 }
+
+export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'Yes, within past year',
+  4: 'Yes, more than year ago',
+  9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_YES_NO_UNKNOWN = {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  9: 'Unknown',
+} as const
+
+export const REPORT_BUTTONS_SUBJECTS = {
+  "Beata\'s Scheduling Query": "",
+  "Algorithm": "",
+  "Autopsy Consents": "",
+  "LP List": "",
+  "MRI List": "",
+  "PET List": "",
+  "Neuros not at SDSC": "",
+} as const
+
+export const REPORT_BUTTONS_MAILING = {
+  "Mailing List English Labels": "",
+  "Mailing List Spanish Labels": "",
+  "Mailing List English": "",
+  "Mailing List Spanish": "",
+  "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": "",
+  "Email List \n consent_contact=Yes": "",
+  "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": "",
+  "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": "",
+  "Email List \n Professional Contacts": "",
+  "tbl_subject_contacts_list": "",
+ } as const
