@@ -1,5 +1,3 @@
-export type datestr = string | null;
-
 export const DefaultSubjectData = {
   id: 1,
   regtry_id: 0,
