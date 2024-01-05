@@ -12,7 +12,7 @@ export function ProtocolInfo({
   protocolId: number,
   staffList: StaffData[]
 }) {
-  const [protocolInfoData, setData, changeHandler] = useChangeHandler<ProtocolInfoData>(
+  const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
     DefaultProtocolInfoData,
     ENDPOINTS.protocol_info,
     () => {}
@@ -28,9 +28,9 @@ export function ProtocolInfo({
           id: protocolId
         }
       )
-      setData(protoInfo[0])
+      setProtocolInfoData(protoInfo[0])
     })()
-  }, [protocolId, setData])
+  }, [protocolId, setProtocolInfoData])
 
   const staffSearchList = useMemo(() => staffList.reduce((
     acc: { [key: number]: string },
