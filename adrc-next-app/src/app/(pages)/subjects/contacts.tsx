@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
+import { CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOCOPY_MAP } from "@/app/constants";
+import { ContactsData } from "./page";
+
 
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
@@ -21,9 +24,12 @@ export function Contacts() {
   const [state, setState] = useState("Subject");
 
   const togglePopup = (state: string) => {
-      setShowPopup(!showPopup);
+      if (state === "Close"){
+        setShowPopup(false);
+      } else {
+        setShowPopup(true);
+      }
       setState(state);
-      
     };
 
   return (
@@ -31,27 +37,30 @@ export function Contacts() {
       <div className="flex space-x-5">
         <div>
           <SubjectInfoButton onClick={() => togglePopup("Subject")} />
-          {showPopup && state === "Subject" && <PopupWindow togglePopup={() => togglePopup("Subject")} state={state} />}
         </div>
         <div>
           <InformantInfoButton onClick={() => togglePopup("Informant")} />
-          {showPopup && state === "Informant" && <PopupWindow togglePopup={() => togglePopup("Informant")} state={state} />}
         </div>
         <div>
           <KinInfoButton onClick={() => togglePopup("Kin")} />
-          {showPopup && state === "Kin" && <PopupWindow togglePopup={() => togglePopup("Kin")} state={state} />}
         </div>
       </div>
+      {showPopup && state && <PopupWindow togglePopup={() => togglePopup("Close")} state={state} contactsData={{
+            subject_contact_live_alone: false,
+            subject_contact_email_blast: false,
+            subject_contact_autocopy: false,
+      }} />}
     </div>
   );
 }
 
 
 
-export function PopupWindow({ togglePopup, state, changeHandler }: { 
-  togglePopup: () => void , 
+export function PopupWindow({ contactsData, togglePopup, state, changeHandler }: { 
+  contactsData: ContactsData,
+  togglePopup: (state: string) => void , 
   state: string,
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void, 
   }) {
     let color = "bg-sky-200"
     if (state === "Informant"){
@@ -59,9 +68,9 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
     } else if (state === "Kin"){
       color = "bg-purple-200"
     }
-    console.log(state, color)
+    // fixed top-0 left-0 w-1/2 h-full z-50 overflow-y-auto
     return (
-      <div className= "top-0 left-0 w-full h-full flex justify-center items-center z-50">
+      <div className= "w-full h-full flex">
         <div className= {"w-fit flex flex-col items-center rounded-md p-4 space-y-5 " + color}>
 
           <div id="first_row" className="flex flex-row space-x-3 w-full">
@@ -77,7 +86,10 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
               <FormField
                 inputType="checkbox"
                 labelName="live_alone"
-                labelPrompt="Live Alone?"
+                labelPrompt=""
+                checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
+                  subject_contact_live_alone: contactsData.subject_contact_live_alone,
+                })}
                 onChange={changeHandler}
                 inputStyles="w-fit"
               />
@@ -117,7 +129,10 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
               <FormField
                 inputType="checkbox"
                 labelName="live_with_subject"
-                labelPrompt="Check If Living With Subject"
+                labelPrompt=""
+                checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
+                  subject_contact_live_alone: contactsData.subject_contact_live_alone,
+                })}
                 onChange={changeHandler}
                 inputStyles="w-fit"
               />
@@ -137,7 +152,10 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
               <FormField
                 inputType="checkbox"
                 labelName="auto_copy"
-                labelPrompt="Autocopy Contact"
+                labelPrompt=""
+                checkOptionsMap={CHECK_OPTIONS_CONTACTS_AUTOCOPY_MAP({
+                  subject_contact_autocopy: contactsData.subject_contact_autocopy,
+                })}
                 onChange={changeHandler}
                 inputStyles="w-fit"
               />
@@ -179,7 +197,10 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
             <FormField
               inputType="checkbox"
               labelName="email_blast"
-              labelPrompt="email blast OK?"
+              labelPrompt=""
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
+                subject_contact_email_blast: contactsData.subject_contact_email_blast,
+              })}
               onChange={changeHandler}
               inputStyles="w-full"
             />
@@ -327,7 +348,7 @@ export function PopupWindow({ togglePopup, state, changeHandler }: {
           </div>
 
 
-          <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={togglePopup}> CLOSE </button>
+          <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={() => togglePopup("Close")}> CLOSE </button>
         </div>
       </div>
   );

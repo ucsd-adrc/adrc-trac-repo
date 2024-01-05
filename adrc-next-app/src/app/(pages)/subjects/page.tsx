@@ -9,6 +9,11 @@ type JsonResponse = {
   offset: number
 }
 
+export type ContactsData = {
+  subject_contact_live_alone: boolean,
+  subject_contact_email_blast: boolean,
+  subject_contact_autocopy: boolean,
+}
 export async function getSubjectData() {
   // async fetch on subjects endpoint
   const res = await fetch(`${ENDPOINTS.subjects}`, {cache: 'no-store'}).catch(err => console.log(err))

@@ -211,6 +211,30 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
+  subject_contact_live_alone,
+} : {
+  subject_contact_live_alone: boolean,
+}) => ({
+  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+})
+
+export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
+  subject_contact_email_blast,
+} : {
+  subject_contact_email_blast: boolean,
+}) => ({
+  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+})
+
+export const CHECK_OPTIONS_CONTACTS_AUTOCOPY_MAP = ({
+  subject_contact_autocopy,
+} : {
+  subject_contact_autocopy: boolean,
+}) => ({
+  "subject_contact_autocopy": { label: "Autocopy Contact", checked: subject_contact_autocopy },
+})
+
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_normal,
   subject_dx_mci,
