@@ -152,11 +152,19 @@ export function generateChangeHandler<Data extends { id: number }>(
   }
 }
 
-// custom hook for handling 
+/**
+ * Custom hook that handles change events for a form field.
+ * 
+ * @template Data - The type of data being handled by the hook.
+ * @param defaultData - The data to default to in case API call fails.
+ * @param endpoint - The endpoint for making API requests.
+ * @param callback - callback for any side effects prior to APi call (e.g. unique field updates)
+ * @returns Current state of data, a state change handler, and a change event handler.
+ */
 export function useChangeHandler<Data extends { id: number }>(
   defaultData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-  handleUniqueFieldUpdates: (data: Data) => void,
+  callback: (data: Data) => void,
 ) : [
   Data,
   Dispatch<SetStateAction<Data>>,
@@ -178,8 +186,9 @@ export function useChangeHandler<Data extends { id: number }>(
       [fieldname]: newVal,
     }
 
-    // handle any unique field updates (e.g. subject.initial generation)
-    handleUniqueFieldUpdates(newData)
+    // run any needed callbacks for side effects prior to API call
+    // e.g. handle any unique field updates (e.g. subject.initial generation)
+    callback(newData)
 
     // push changes to db using passed in endpoint's PATCH handler
     fetch(`${endpoint}/${data.id}`,
@@ -207,7 +216,14 @@ export function useChangeHandler<Data extends { id: number }>(
   return [data, setData, changeHandler]
 }
 
-// custom hook for handling stateful search param change for index selection
+/**
+ * Custom hook that manages the state of an index value and updates the URL query parameter.
+ * 
+ * @template Data - The type of the data object (must contains an `id` property).
+ * @param {number} initIndex - The initial index value.
+ * @param {Data[]} dataList - The array of data objects. Used to resolve index to an id.
+ * @returns {[number, Dispatch<SetStateAction<number>>]} - A tuple containing the current index value and a function to update the index value.
+ */
 export function useIndexState<Data extends { id: number }>(
   initIndex: number,
   dataList: Data[],
@@ -229,8 +245,13 @@ export function useIndexState<Data extends { id: number }>(
   return [index, setIndexState]
 }
 
-// similar custom hook for navigator component, 
-// handles stateful search param change for tab selection
+/**
+ * Custom hook for managing tab state, also handling the URL query parameter.
+ * 
+ * @param defaultTab - The default tab value.
+ * @param allowedTabs - An array of allowed tab values.
+ * @returns A tuple containing the current tab value and a function to update the tab value.
+ */
 export function useTabState(
   defaultTab: string,
   allowedTabs: string[],
