@@ -12,7 +12,7 @@ import {
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
-import { DefaultMedRecordData, DefaultRecruitmentInfoData, DefaultSubject, RecruitmentInfoData } from "@/lib/types";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData } from "@/lib/types";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;

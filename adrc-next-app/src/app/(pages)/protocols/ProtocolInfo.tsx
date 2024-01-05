@@ -3,7 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getFullName, useChangeHandler } from "../../../lib/functions";
-import { DefaultProtocolInfoData, ProtocolData, ProtocolInfoData, StaffData } from "@/lib/types";
+import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 
 export function ProtocolInfo({
   protocolId,

@@ -2,7 +2,7 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import { DefaultSubject, SubjectData } from "@/lib/types";
+import { DefaultSubjectData, SubjectData } from "@/lib/types";
 
 async function getSubjectData() {
   // async fetch on subjects endpoint
@@ -13,7 +13,7 @@ async function getSubjectData() {
   // log unsuccessful requests
   if (!res?.ok) {
     console.log(`Failed to fetch ${ENDPOINTS.subjects}: ${res?.status}`);
-    return [DefaultSubject]
+    return [DefaultSubjectData]
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)

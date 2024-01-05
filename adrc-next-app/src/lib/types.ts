@@ -1,6 +1,6 @@
 export type datestr = string | null;
 
-export const DefaultSubject = {
+export const DefaultSubjectData = {
   id: 1,
   regtry_id: 0,
   first_name: "",
@@ -8,7 +8,7 @@ export const DefaultSubject = {
   last_name: "",
   initials: "",
 };
-export type SubjectData = typeof DefaultSubject
+export type SubjectData = typeof DefaultSubjectData
 
 export const DefaultMedRecordData = {
     id: 1,
