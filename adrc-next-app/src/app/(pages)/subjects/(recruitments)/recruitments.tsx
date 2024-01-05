@@ -4,7 +4,7 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { generateChangeHandler, getDataByID } from "@/lib/functions"
+import { getDataByID, useChangeHandler } from "@/lib/functions"
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
@@ -25,17 +25,10 @@ export function Recruitments({
 }) {
   const [tableData, setTableData] = useState<PhysicianData[]>([]);
 
-  const [recruitmentList, setRecruitmentList] = useState<RecruitmentInfoData[]>([DefaultRecruitmentInfoData]);
-  const [recruitmentData, setRecruitmentData] = useState<RecruitmentInfoData>(recruitmentList[0])
-
-  // handle setting data
-  const changeHandler = generateChangeHandler<RecruitmentInfoData>(
-    recruitmentData,
-    recruitmentList,
-    0,
+  const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
+    DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => {},
-    setRecruitmentList
+    () => {}
   )
 
   useEffect(() => {
@@ -68,10 +61,9 @@ export function Recruitments({
       }));
 
       setTableData(table_data);
-      setRecruitmentList(recInfo);
       setRecruitmentData(recInfo[0])
     })();
-  }, [subjectID]);
+  }, [setRecruitmentData, subjectID]);
 
   const contactsBtn = <ContactsButton />;
 
