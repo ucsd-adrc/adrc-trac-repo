@@ -251,9 +251,6 @@ export function Subjects({
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
-  // TODO: conditionally render Book Icon rather than keeping emoji in tabname
-  // -- will need additional data structure determining which tabs need book icon
-
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
