@@ -193,7 +193,7 @@ export function useChangeHandler<Data extends { id: number }>(
     // push changes to db using passed in endpoint's PATCH handler
     fetch(`${endpoint}/${data.id}`,
       {
-        method: "PATCH",
+        method: data.id ? "PATCH" : "POST",
         headers: {
           "Content-Type": "application/json"
         },

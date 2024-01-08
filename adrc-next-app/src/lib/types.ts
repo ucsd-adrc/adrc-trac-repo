@@ -9,7 +9,7 @@ export const DefaultSubjectData = {
 export type SubjectData = typeof DefaultSubjectData
 
 export const DefaultMedRecordData = {
-    id: 1,
+    id: 0,
     first_name: "",
     middle_name: "",
     last_name: "",
