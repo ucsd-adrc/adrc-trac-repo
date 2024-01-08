@@ -12,36 +12,74 @@ SELECT
     id,
     create_date,
     create_by,
-    COALESCE(staff_id, 0)		AS staff_id,
-    subject_id,
-    (request_sent = b'1') 		AS request_sent,
-    request_date,
-    COALESCE(request_note, "")	AS request_note
+    COALESCE(anniversary_mo, '')                                        AS anniversary_mo,
+    COALESCE(anniversary_day, '')                                       AS anniversary_day,
+    COALESCE(anniversary_yr, '')                                        AS anniversary_yr,
+    COALESCE(next_appointment_mo, '')                                   AS next_appointment_mo,
+    COALESCE(next_appointment_yr, '')                                   AS next_appointment_yr,
+    visit_notes,
+    COALESCE(ftd_forms, '')                                             AS ftd_forms,
+    COALESCE(dlb_forms, '')                                             AS dlb_forms,
+    informant,
+    dual_language_testing_required
+    COALESCE(demographic_procedure_agree_consent_autopsy_signed, '')    AS demographic_procedure_agree_consent_autopsy_signed,
+    COALESCE(demographic_procedure_agree_consent_imaging_signed, '')    AS demographic_procedure_agree_consent_imaging_signed,
+    COALESCE(demographic_procedure_agree_lumbar_puncture_signed, '')    AS demographic_procedure_agree_lumbar_puncture_signed,
+    COALESCE(demographic_consent_version, '')                           AS demographic_consent_version,
+    demographic_consent_version_date,
+    COALESCE(wants_diagnosis, '')                                       AS wants_diagnosis,
+    COALESCE(wants_neuropsych, '')                                      AS wants_neuropsych,
+    COALESCE(feedback_to, '')                                           AS feedback_to,
+    COALESCE(feedback_by_email, '')                                     AS feedback_by_email,
+    COALESCE(release_records_signed, '')                                AS release_records_signed,
+    COALESCE(release_records_physician, '')                             AS release_records_physician,
+    subject_status_adrc_xfer,
+    COALESCE(subject_status_adrc_xfer_name, '')                         AS subject_status_adrc_xfer_name
 `
 
-var longitudinalQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = ?\n%s", longitudinalSelectClause, longitudinalTablename, orderClause)
+var longitudinalQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", longitudinalSelectClause, longitudinalTablename, orderClause)
 var longitudinalfullQueryBySubjectID = `
 SELECT
-    A.id,
-    A.create_date,
-    A.create_by,
-    A.subject_id,
-    (A.request_sent = b'1')         AS request_sent,
-    A.request_date,
-    A.response_date,
-    COALESCE(A.request_note, "")    AS request_note,
-    COALESCE(B.first_name, "")      AS first_name,
-    COALESCE(B.middle_name, "")     AS middle_name,
-    COALESCE(B.last_name, "")       AS last_name,
-    COALESCE(B.organization, "")    AS organization,
-    COALESCE(B.department, "")      AS department,
-    COALESCE(B.tel_primary, "")     AS tel_primary,
-    COALESCE(B.fax_primary, "")     AS fax_primary
-FROM 		tbl_longitudinal            AS A
-LEFT JOIN	tbl_staff                   AS B    ON A.staff_id=B.id
-WHERE       subject_id = ?
-ORDER BY    A.id
+    id,
+    create_date,
+    create_by,
+    COALESCE(anniversary_mo, '')                                        AS anniversary_mo,
+    COALESCE(anniversary_day, '')                                       AS anniversary_day,
+    COALESCE(anniversary_yr, '')                                        AS anniversary_yr,
+    COALESCE(next_appointment_mo, '')                                   AS next_appointment_mo,
+    COALESCE(next_appointment_yr, '')                                   AS next_appointment_yr,
+    visit_notes,
+    COALESCE(ftd_forms, '')                                             AS ftd_forms,
+    COALESCE(dlb_forms, '')                                             AS dlb_forms,
+    informant,
+    dual_language_testing_required,
+    COALESCE(demographic_procedure_agree_consent_autopsy_signed, '')    AS demographic_procedure_agree_consent_autopsy_signed,
+    COALESCE(demographic_procedure_agree_consent_imaging_signed, '')    AS demographic_procedure_agree_consent_imaging_signed,
+    COALESCE(demographic_procedure_agree_lumbar_puncture_signed, '')    AS demographic_procedure_agree_lumbar_puncture_signed,
+    COALESCE(demographic_consent_version, '')                           AS demographic_consent_version,
+    demographic_consent_version_date,
+    COALESCE(wants_diagnosis, '')                                       AS wants_diagnosis,
+    COALESCE(wants_neuropsych, '')                                      AS wants_neuropsych,
+    COALESCE(feedback_to, '')                                           AS feedback_to,
+    COALESCE(feedback_by_email, '')                                     AS feedback_by_email,
+    COALESCE(release_records_signed, '')                                AS release_records_signed,
+    COALESCE(release_records_physician, '')                             AS release_records_physician,
+    subject_status_adrc_xfer,
+    COALESCE(subject_status_adrc_xfer_name, '')                         AS subject_status_adrc_xfer_name
+FROM 		tbl_longitudinal
+WHERE       subject_id = $1
+ORDER BY    id
 `
+
+var longitudinalQueryCount = fmt.Sprintf(`
+SELECT COUNT(id)
+FROM %s
+`, longitudinalTablename)
+
+var longitudinalQueryMaxID = fmt.Sprintf(`
+SELECT MAX(id)
+FROM %s
+`, longitudinalTablename)
 
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
@@ -73,4 +111,20 @@ func NewLongitudinalClient(msc domain.DBAccessor) domain.LongitudinalAccessor {
 	return longitudinalClient{
 		DBClient: msc,
 	}
+}
+
+func (client longitudinalClient) GetTableCount() (int64, error) {
+	var count int64
+
+	err := client.DBClient.DB().Get(&count, longitudinalQueryCount)
+
+	return count, err
+}
+
+func (client longitudinalClient) GetMaxID() (int64, error) {
+	var id int64
+
+	err := client.DBClient.DB().Get(&id, longitudinalQueryMaxID)
+
+	return id, err
 }

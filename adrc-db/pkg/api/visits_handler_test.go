@@ -10,7 +10,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedRecordBody(client domain.VisitsAccessor, subjectID int64, t *testing.T) string {
+func generateExpectedVisitsBody(client domain.VisitsAccessor, subjectID int64, t *testing.T) string {
 	records, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
@@ -24,7 +24,7 @@ func generateExpectedRecordBody(client domain.VisitsAccessor, subjectID int64, t
 	return string(response)
 }
 
-func TestVisitsHandler_GetRecords(t *testing.T) {
+func TestVisitsHandler_GetVisits(t *testing.T) {
 	client := db.NewVisitsClient(testMgr.dbClient)
 	handler := api.NewVisitsHandler(client, testMgr.v)
 
@@ -35,7 +35,7 @@ func TestVisitsHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/visits/1", nil), map[string]string{
 				"subject_id": "1",
 			}),
-			expectedBody:   generateExpectedRecordBody(client, 1, t),
+			expectedBody:   generateExpectedVisitsBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -44,7 +44,7 @@ func TestVisitsHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/visits/2", nil), map[string]string{
 				"subject_id": "2",
 			}),
-			expectedBody:   generateExpectedRecordBody(client, 2, t),
+			expectedBody:   generateExpectedVisitsBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -53,14 +53,14 @@ func TestVisitsHandler_GetRecords(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/visits/0", nil), map[string]string{
 				"subject_id": "0",
 			}),
-			expectedBody:   generateExpectedRecordBody(client, 0, t),
+			expectedBody:   generateExpectedVisitsBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			handler.GetRecords(tc.rec, tc.req)
+			handler.GetVisits(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
 		})
 	}

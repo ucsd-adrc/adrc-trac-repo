@@ -12,36 +12,72 @@ SELECT
     id,
     create_date,
     create_by,
-    COALESCE(staff_id, 0)		AS staff_id,
-    subject_id,
-    (request_sent = b'1') 		AS request_sent,
-    request_date,
-    COALESCE(request_note, "")	AS request_note
+    yr_in_study,
+    uds_yr,
+    exam_date,
+    visit_coordinator,
+    neuro_date,
+    visit_md,
+    psych_date,
+    visit_psychometrist,
+    biometrics_date,
+    visit_biometrist,
+    ncrad_date_collected,
+    ncrad_date_sent,
+    local_lab_date_sent,
+    notes,
+    COALESCE(diagnosis_call_made, '')       AS diagnosis_call_made,
+    COALESCE(diagnosis_call_note, '')       AS diagnosis_call_note,
+    COALESCE(diagnosis_letter_sent, '')     AS diagnosis_letter_sent,
+    COALESCE(feedback_letter_sent, '')      AS feedback_letter_sent,
+    COALESCE(apt_letter_sent, '')           AS apt_letter_sent,
+    visit_transportation_provided,
+    COALESCE(compensation_made, '')         AS compensation_made,
+    COALESCE(compensation_note, '')         AS compensation_note
 `
 
-var visitsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = ?\n%s", visitsSelectClause, visitsTablename, orderClause)
+var visitsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
 var visitsfullQueryBySubjectID = `
 SELECT
-    A.id,
-    A.create_date,
-    A.create_by,
-    A.subject_id,
-    (A.request_sent = b'1')         AS request_sent,
-    A.request_date,
-    A.response_date,
-    COALESCE(A.request_note, "")    AS request_note,
-    COALESCE(B.first_name, "")      AS first_name,
-    COALESCE(B.middle_name, "")     AS middle_name,
-    COALESCE(B.last_name, "")       AS last_name,
-    COALESCE(B.organization, "")    AS organization,
-    COALESCE(B.department, "")      AS department,
-    COALESCE(B.tel_primary, "")     AS tel_primary,
-    COALESCE(B.fax_primary, "")     AS fax_primary
-FROM 		tbl_recruitment_med_record  AS A
-LEFT JOIN	tbl_staff                   AS B    ON A.staff_id=B.id
-WHERE       subject_id = ?
-ORDER BY    A.id
+    id,
+    create_date,
+    create_by,
+    yr_in_study,
+    uds_yr,
+    exam_date,
+    visit_coordinator,
+    neuro_date,
+    visit_md,
+    psych_date,
+    visit_psychometrist,
+    biometrics_date,
+    visit_biometrist,
+    ncrad_date_collected,
+    ncrad_date_sent,
+    local_lab_date_sent,
+    notes,
+    COALESCE(diagnosis_call_made, '')       AS diagnosis_call_made,
+    COALESCE(diagnosis_call_note, '')       AS diagnosis_call_note,
+    COALESCE(diagnosis_letter_sent, '')     AS diagnosis_letter_sent,
+    COALESCE(feedback_letter_sent, '')      AS feedback_letter_sent,
+    COALESCE(apt_letter_sent, '')           AS apt_letter_sent,
+    visit_transportation_provided,
+    COALESCE(compensation_made, '')         AS compensation_made,
+    COALESCE(compensation_note, '')         AS compensation_note
+FROM 		tbl_subject_visit
+WHERE       subject_id = $1
+ORDER BY    id
 `
+
+var visitsQueryCount = fmt.Sprintf(`
+SELECT COUNT(id)
+FROM %s
+`, visitsTablename)
+
+var visitsQueryMaxID = fmt.Sprintf(`
+SELECT MAX(id)
+FROM %s
+`, visitsTablename)
 
 type visitsClient struct {
 	DBClient domain.DBAccessor
@@ -70,7 +106,23 @@ func (client visitsClient) ReadBySubjectID(subjId int64) ([]domain.Visits, error
 }
 
 func NewVisitsClient(msc domain.DBAccessor) domain.VisitsAccessor {
-	return VisitsClient{
+	return visitsClient{
 		DBClient: msc,
 	}
+}
+
+func (client visitsClient) GetTableCount() (int64, error) {
+	var count int64
+
+	err := client.DBClient.DB().Get(&count, visitsQueryCount)
+
+	return count, err
+}
+
+func (client visitsClient) GetMaxID() (int64, error) {
+	var id int64
+
+	err := client.DBClient.DB().Get(&id, visitsQueryMaxID)
+
+	return id, err
 }

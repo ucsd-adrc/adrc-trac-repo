@@ -60,7 +60,7 @@ func TestLongitudinalHandler_GetLongitudinals(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			handler.GetLongitudinal(tc.rec, tc.req)
+			handler.GetLongitudinals(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
 		})
 	}

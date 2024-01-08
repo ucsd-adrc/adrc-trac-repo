@@ -35,13 +35,13 @@ type Visits struct {
 }
 
 type VisitsAccessor interface {
-	ReadBySubjectID(id int64) ([]Contacts, error)
+	ReadBySubjectID(id int64) ([]Visits, error)
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 }
 
-func GetVisitsRenderer(contacts []Contacts) render.Renderer {
+func GetVisitsRenderer(visits []Visits) render.Renderer {
 	return &getRenderer[Visits]{
 		Data:           visits,
 		HTTPStatusCode: 200,

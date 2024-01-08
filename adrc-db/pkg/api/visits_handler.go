@@ -32,7 +32,7 @@ func NewVisitsHandler(visitsClient domain.VisitsAccessor, v *validator.Validate)
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.
-func (handler *VisitsHandler) GetRecords(w http.ResponseWriter, r *http.Request) {
+func (handler *VisitsHandler) GetVisits(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, visitsIdUrlParam)
 
 	subjId, err := strconv.Atoi(idParam)
