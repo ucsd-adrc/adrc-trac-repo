@@ -7,7 +7,6 @@ interface LongitudinalProps {
 }
 
 
-
 type VisitData = {
   adrcYear: string,
   udsYear: string,
@@ -40,14 +39,18 @@ const LeftSection: React.FC = () => {
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">Subject wants to know Dx:</label>
     <select className="border rounded p-1 w-1/2">
-      {/* Add options for the first dropdown */}
+      <option value="n/a"></option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
     </select>
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">Subject wants to know Psyc:</label>
     <select className="border rounded p-1 w-1/2">
-      {/* Add options for the second dropdown */}
+      <option value="n/a"></option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
     </select>
   </div>
 
@@ -59,21 +62,27 @@ const LeftSection: React.FC = () => {
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">Subject feedback by e-mail:</label>
     <select className="border rounded p-1 w-1/2">
-      {/* Add options for the third dropdown */}
+      <option value="n/a"></option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
     </select>
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">ADRC records/summary report to physician:</label>
     <select className="border rounded p-1 w-1/2">
-      {/* Add options for the fourth dropdown */}
+      <option value="n/a"></option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
     </select>
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
     <label className="w-1/2 text-base pr-2">Physician authorized to receive records/summary report:</label>
     <select className="border rounded p-1 w-1/2">
-      {/* Add options for the fifth dropdown */}
+      <option value="n/a"></option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
     </select>
   </div>
 </div>
@@ -180,21 +189,27 @@ const RightSection: React.FC = () => {
           <div className="flex flex-col mr-8">
             <label className="text-sm mb-5">FTD Module Needed:</label>
             <select className="border rounded p-1 text-sm mb-2 w-24">
-              {/* Add options for the FTD Module dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
           <div className="flex flex-col mr-8">
             <label className="text-sm mb-5">DLB Module Needed:</label>
             <select className="border rounded p-1 text-sm mb-2 w-24">
-              {/* Add options for the FTD Module dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
           <div className="flex flex-col">
             <label className="text-sm">DOWN's Module Needed:</label>
             <select className="border rounded p-1 text-sm mb-2 w-24">
-              {/* Add options for the FTD Module dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
@@ -273,7 +288,9 @@ export function Longitudinal(props: LongitudinalProps) {
           <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
             <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">Autopsy:</label>
             <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              {/* Add options for the autopsy dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
@@ -281,7 +298,9 @@ export function Longitudinal(props: LongitudinalProps) {
           <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
             <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">MRI:</label>
             <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              {/* Add options for the MRI dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
@@ -289,7 +308,9 @@ export function Longitudinal(props: LongitudinalProps) {
           <div className="flex flex-row flex-wrap items-center w-full md:w-1/3 lg:w-1/5">
             <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">LP:</label>
             <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              {/* Add options for the LP dropdown */}
+              <option value="n/a"></option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
         </div>

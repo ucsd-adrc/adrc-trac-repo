@@ -6,7 +6,7 @@ const nurseDatalist = ['Nurse1', 'Nurse2', 'Nurse3'];
 const mdNameDatalist = ['MD1', 'MD2', 'MD3'];
 const psychometristDatalist = ['Psychometrist1', 'Psychometrist2', 'Psychometrist3'];
 const biometristDatalist = ['Biometrist1', 'Biometrist2', 'Biometrist3'];
-const confirmation = ['Yes', 'No'];
+const confirmation = ['','Yes', 'No'];
 
 export interface VisitData {
     adrcYear: string,
@@ -37,19 +37,25 @@ export const columns: ColumnDef<VisitData>[] = [
     { accessorKey: 'adrcYear', 
        header: 'ADRC Year',
        cell: info => {
-        return <input className="w-10" title='adrcYear' type='number' defaultValue={info.getValue() as string} />
+        return <input className="w-10" title='adrcYear' type='number' readOnly defaultValue={info.getValue() as string} />
      }   
     },
-    { accessorKey: 'udsYear', header: 'UDS Year' },
+    { accessorKey: 'udsYear', 
+    header: 'UDS Year',
+    cell: info => {
+      return <input className="w-10" title='udsYear' type='number' readOnly defaultValue={info.getValue() as string} />
+   }
+  },
+
     { accessorKey: 'nurseExamDate', 
     header: 'Nurse Exam Date',
-    cell: DateCell<VisitData>
+    cell: DateCell<VisitData> 
   },
     { 
       accessorKey: 'nurse', 
       header: 'Nurse' ,
       cell: info => (
-        <Dropdown labelName={''} labelPrompt={''} datalist={nurseDatalist} />
+        <Dropdown className="text-xs" labelName={''} labelPrompt={''} datalist={nurseDatalist} />
       ),
     },
     { accessorKey: 'neuroDate', 
@@ -60,11 +66,14 @@ export const columns: ColumnDef<VisitData>[] = [
       accessorKey: 'mdName', 
       header: 'MD Name',
       cell: info => (
-        <Dropdown labelName={''} labelPrompt={''} datalist={mdNameDatalist} />
+        <Dropdown className="text-xs" labelName={''} labelPrompt={''} datalist={mdNameDatalist} />
       ), 
     
     },
-    { accessorKey: 'psychometryDate', header: 'Psychometry Date' },
+    { accessorKey: 'psychometryDate', 
+    header: 'Psychometry Date', 
+    cell: DateCell<VisitData>
+  },
     { 
       accessorKey: 'psychometrist', 
       header: 'Psychometrist',
@@ -72,7 +81,10 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={psychometristDatalist} />
       ), 
     },
-    { accessorKey: 'biometricsDate', header: 'Biometrics Date' },
+    { accessorKey: 'biometricsDate', 
+    header: 'Biometrics Date', 
+    cell: DateCell<VisitData>
+  },
     { 
       accessorKey: 'biometrist', 
       header: 'Biometrist',
@@ -134,7 +146,12 @@ export const columns: ColumnDef<VisitData>[] = [
         <Dropdown labelName={''} labelPrompt={''} datalist={confirmation} />
       ), 
     },
-    { accessorKey: 'transportationProvided', header: 'Transportation Provided' },
+    { accessorKey: 'transportationProvided', 
+    header: 'Transportation Provided',
+    cell: info => (
+      <Dropdown labelName={''} labelPrompt={''} datalist={confirmation} />
+    ),
+   },
     { 
       accessorKey: 'voucherOffered', 
       header: 'Voucher Offered',
