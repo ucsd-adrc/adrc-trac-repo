@@ -191,7 +191,7 @@ export function useChangeHandler<Data extends { id: number }>(
     callback(newData)
 
     // push changes to db using passed in endpoint's PATCH handler
-    fetch(`${endpoint}/${data.id}`,
+    fetch(`${endpoint}/${data.id !== 0 ? data.id : ''}`,
       {
         method: data.id ? "PATCH" : "POST",
         headers: {
