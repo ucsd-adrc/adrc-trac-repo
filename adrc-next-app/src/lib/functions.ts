@@ -197,7 +197,7 @@ export function useChangeHandler<Data extends { id: number }>(
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ [fieldname]: newVal })
+        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData)
       }
     )
     .catch(err => console.log(err))
