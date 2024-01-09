@@ -58,10 +58,12 @@ export function Recruitments({
         reqDate: medrecord.request_date,
         respDate: medrecord.response_date,
         note: medrecord.request_note,
-      }))
-      setData(table_data)
-    })()
-  }, [subjectData && subjectData.id])
+      }));
+
+      setTableData(table_data);
+      setRecruitmentData(recInfo[0])
+    })();
+  }, [setRecruitmentData, subjectID]);
 
   const contactsBtn = <ContactsButton />;
 
@@ -86,7 +88,7 @@ export function Recruitments({
   );
 
   return (
-    <div className="space-y-10 my-10" key={subjectData && subjectData.id}>
+    <div className="space-y-10 my-10" key={recruitmentData.id}>
       <section
         id="recruitInfo"
         className="space-y-5 m-2 px-5 pb-5 border border-black bg-gray-300"
@@ -103,15 +105,17 @@ export function Recruitments({
               className="flex gap-3"
               labelStyles="bg-red-300 text-red-700 font-bold"
               inputStyles="flex-none"
-              defaultValue={subjectData && subjectData.recruitment_exclude_all_protocols ? 0 : 1}
-              key={subjectData && subjectData.recruitment_exclude_all_protocols ? 0 : 1}
+              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
+                exclude_all_protocols: recruitmentData.exclude_all_protocols,
+              })}
+              key={recruitmentData.exclude_all_protocols ? 0 : 1}
               onChange={changeHandler}
             />
             <FormField
               inputType="date"
               labelName="exclude_all_date"
               labelPrompt="Date Excluded"
-              defaultValue={subjectData && subjectData.recruitment_exclude_all_date}
+              defaultValue={recruitmentData.exclude_all_date}
               onChange={changeHandler}
             />
           </div>
@@ -120,7 +124,7 @@ export function Recruitments({
             labelName="exclude_all_reason"
             labelPrompt="Comments regarding Exclusion from ALL Studies"
             className="flex-1 grid gap-1"
-            defaultValue={subjectData && subjectData.recruitment_exclude_all_reason}
+            defaultValue={recruitmentData.exclude_all_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -134,7 +138,7 @@ export function Recruitments({
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
-              defaultValue={subjectData && subjectData.recruitment_referral_source_id}
+              defaultValue={recruitmentData.referral_source_id}
               onChange={changeHandler}
             />
             <Dropdown
@@ -143,7 +147,7 @@ export function Recruitments({
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={subjectData && subjectData.recruitment_referral_is_nonprof ? 1 : 2}
+              defaultValue={recruitmentData.referral_is_nonprof ? 1 : 2}
               onChange={changeHandler}
             />
             <Dropdown
@@ -152,7 +156,7 @@ export function Recruitments({
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
-              defaultValue={subjectData && subjectData.recruitment_facilitating_program_id}
+              defaultValue={recruitmentData.facilitating_program_id}
               onChange={changeHandler}
             />
           </div>
@@ -162,7 +166,7 @@ export function Recruitments({
               labelName="initial_contact_date"
               labelPrompt="Date Initial Contact"
               labelStyles="w-[16rem] lg:w-[8rem]"
-              defaultValue={subjectData && subjectData.recruitment_initial_contact_date}
+              defaultValue={recruitmentData.initial_contact_date}
               onChange={changeHandler}
             />
             <Dropdown
@@ -180,7 +184,7 @@ export function Recruitments({
               labelName="referral_comments"
               labelPrompt="Comments about Referral Source or Research Inquiry"
               className="grid gap-1"
-              defaultValue={subjectData && subjectData.recruitment_referral_comments}
+              defaultValue={recruitmentData.referral_comments}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -189,7 +193,7 @@ export function Recruitments({
               labelName="comments"
               labelPrompt="Comments regarding Contact Availability"
               className="grid gap-1"
-              defaultValue={subjectData && subjectData.recruitment_comments}
+              defaultValue={recruitmentData.comments}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
@@ -215,7 +219,7 @@ export function Recruitments({
               labelName="med_record_packet_mailed_date_1"
               labelPrompt="Submit 1"
               className="flex-1 grid items-end"
-              defaultValue={subjectData && subjectData.recruitment_packet_mailed_date_1}
+              defaultValue={recruitmentData.med_record_packet_mailed_date_1}
               onChange={changeHandler}
             />
             <FormField
@@ -223,7 +227,7 @@ export function Recruitments({
               labelName="med_record_packet_mailed_date_2"
               labelPrompt="Submit 2"
               className="flex-1 grid items-end"
-              defaultValue={subjectData && subjectData.recruitment_packet_mailed_date_2}
+              defaultValue={recruitmentData.med_record_packet_mailed_date_2}
               onChange={changeHandler}
             />
             <FormField
@@ -231,7 +235,7 @@ export function Recruitments({
               labelName="med_record_signed_auth_receive_date"
               labelPrompt="Received"
               className="flex-1 grid items-end"
-              defaultValue={subjectData && subjectData.recruitment_signed_auth_received}
+              defaultValue={recruitmentData.med_record_signed_auth_receive_date}
               onChange={changeHandler}
             />
             {faxSheetBtn}
@@ -243,7 +247,9 @@ export function Recruitments({
               labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultValue={subjectData && subjectData.recruitment_perm_provide_enrollment_status_receive_date}
+              defaultValue={
+                recruitmentData.med_record_permission_receive_date
+              }
               onChange={changeHandler}
             />
             <FormField
@@ -252,7 +258,7 @@ export function Recruitments({
               labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
               className="flex-1 items-end grid md:flex md:gap-3"
               inputStyles="min-w-min md:self-center"
-              defaultValue={subjectData && subjectData.recruitment_enrollment_status_send_date}
+              defaultValue={recruitmentData.med_record_enrollment_status_send_date}
               onChange={changeHandler}
             />
           </div>
