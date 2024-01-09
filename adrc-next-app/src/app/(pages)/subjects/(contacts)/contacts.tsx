@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ENDPOINTS, SubjectData, ContactsData, DefaultContactsData } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE, 
         ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE} from "@/app/constants";
-import { getContactsData } from "@/app/constants";
+import { DefaultContactsData, ContactsData } from "@/lib/types";
+import { getDataByID, useChangeHandler } from "@/lib/functions"
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
@@ -20,27 +21,33 @@ export function KinInfoButton({ onClick }: { onClick: () => void }) {
 }
 
 export function Contacts({
-    subjectData,
-    contactsList
+    subject_id,
   }: {
-    subjectData?: SubjectData,
-    contactsList?: ContactsData[]
+    subject_id: number,
   }) {
-    subjectData = subjectData!
-    contactsList = contactsList!
 
     const [showPopup, setShowPopup] = useState(false);
     const [state, setState] = useState("Subject");
-    const [currContacts, setContacts] = useState<ContactsData>(DefaultContactsData)
+
+    const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
+      DefaultContactsData,
+      ENDPOINTS.contacts,
+      () => {}
+    )
 
     useEffect(() => {
       (async () => {
-        const contacts = subjectData?.id ? await getContactsData(subjectData.id) : [DefaultContactsData]
-  
-        // convert from JSON results --> table data
-        setContacts(contacts[0])
-      })()
-    }, [subjectData.id])
+        const contactsInfo = await getDataByID(
+          subject_id, 
+          ENDPOINTS.contacts, 
+          {
+            ...DefaultContactsData,
+            subject_id: subject_id
+          })
+
+        setContactsData(contactsInfo[0])
+      })();
+    }, [setContactsData, subject_id]);
             
     const togglePopup = (state: string) => {
         setShowPopup(!showPopup);
@@ -48,76 +55,20 @@ export function Contacts({
         
       };
 
-    const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-      // require "Enter" if Keyboard event
-      if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-          return
-      }
-
-      // require "ctrl+Enter" for textarea elements
-      if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-          return
-      }
-
-      // otherwise, trigger on any Focus (blur) event
-      const { name, value, checked, type } = (event.target as HTMLInputElement)
-      const fieldname = (name as keyof ContactsData)
-      const newVal = (() => {
-        switch (type) {
-        case 'checkbox':
-            return checked
-        case 'select-one':
-            return String(value)
-        case 'number':
-        case 'radio':
-            return Number(value)
-        default:
-            return value
-        }
-      })()
-      
-      setContacts(((subject: ContactsData) => {
-        // use spread operator to deep copy, modifying the changed field
-        const newContacts = {
-        ...subject,
-        [fieldname]: newVal,
-        }
-        console.log(fieldname);
-        console.log(newVal);
-        console.log(currContacts.subject_id)
-
-        // push changes to db using subject endpoint's PATCH handler
-        fetch(`${ENDPOINTS.contacts}/${currContacts.subject_id}`,
-        {
-            method: "PATCH",
-            headers: {
-            "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ [fieldname]: newVal })
-        }
-        )
-        .catch(err => console.log(err))
-        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
-
-        // map to subject w/ changes to field + generated initials
-        return newContacts
-      })(currContacts)) 
-    }
-
   return (
     <div className="p-20 space-y-5">
       <div className="flex space-x-5">
         <div>
           <SubjectInfoButton onClick={() => togglePopup("Subject")} />
-          {showPopup && state === "Subject" && <PopupWindow togglePopup={() => togglePopup("Subject")} state={state} changeHandler={changeHandler} currContacts={currContacts}/>}
+          {showPopup && state === "Subject" && <PopupWindow togglePopup={() => togglePopup("Subject")} state={state} changeHandler={changeHandler} currContacts={contactsData}/>}
         </div>
         <div>
           <InformantInfoButton onClick={() => togglePopup("Informant")} />
-          {showPopup && state === "Informant" && <PopupWindow togglePopup={() => togglePopup("Informant")} state={state} changeHandler={changeHandler} currContacts={currContacts}/>}
+          {showPopup && state === "Informant" && <PopupWindow togglePopup={() => togglePopup("Informant")} state={state} changeHandler={changeHandler} currContacts={contactsData}/>}
         </div>
         <div>
           <KinInfoButton onClick={() => togglePopup("Next of Kin")} />
-          {showPopup && state === "Next of Kin" && <PopupWindow togglePopup={() => togglePopup("Next of Kin")} state={state} changeHandler={changeHandler} currContacts={currContacts}/>}
+          {showPopup && state === "Next of Kin" && <PopupWindow togglePopup={() => togglePopup("Next of Kin")} state={state} changeHandler={changeHandler} currContacts={contactsData}/>}
         </div>
       </div>
     </div>
@@ -240,7 +191,7 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
             <Dropdown
               labelName={"residence"}
               labelPrompt={"Type of Residence"}
-              //defaultValue={currContacts["facility_type"]}
+              //defaultValue={contactsData["facility_type"]}
               datalist={ENUM_CONTACT_FACILITY_TYPE}
               //onChange={changeHandler}
               inputStyles="w-12 text-clip overflow-hidden"
@@ -290,7 +241,7 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
               //onKeyDown={changeHandler}
               inputStyles="w-fit"
               labelStyles="w-[7rem]"
-              //defaultValue={currContacts["organization_company"]}
+              //defaultValue={contactsData["organization_company"]}
             />            
             <FormField
               inputType="text"

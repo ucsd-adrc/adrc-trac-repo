@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL, SubjectData, ContactsData } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -252,7 +252,7 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: (subjectData?: SubjectData) => <Contacts subjectData={subjectData} />,
+    Contacts: () => <Contacts subject_id={currSubject.id} />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,

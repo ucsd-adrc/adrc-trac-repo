@@ -1,4 +1,4 @@
-import { DefaultSubject, ENDPOINTS, MAIN_PAGES, SubjectData } from "@/app/constants";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
