@@ -6,10 +6,23 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_recruitment: `${BASE_URL}/subject_recruitment`
+} as const
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
   contacts: `${BASE_URL}/contacts`,
 } as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -269,6 +282,14 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({
+  exclude_all_protocols,
+}: {
+  exclude_all_protocols: boolean
+}) => ({
+  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
+})
+
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_normal,
   subject_dx_mci,
@@ -442,6 +463,29 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   2: 'Yes',
   9: 'Unknown',
 } as const
+
+export const REPORT_BUTTONS_SUBJECTS = {
+  "Beata\'s Scheduling Query": "",
+  "Algorithm": "",
+  "Autopsy Consents": "",
+  "LP List": "",
+  "MRI List": "",
+  "PET List": "",
+  "Neuros not at SDSC": "",
+} as const
+
+export const REPORT_BUTTONS_MAILING = {
+  "Mailing List English Labels": "",
+  "Mailing List Spanish Labels": "",
+  "Mailing List English": "",
+  "Mailing List Spanish": "",
+  "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": "",
+  "Email List \n consent_contact=Yes": "",
+  "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": "",
+  "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": "",
+  "Email List \n Professional Contacts": "",
+  "tbl_subject_contacts_list": "",
+ } as const
 
 export const ENUM_CONTACT_PREF_PHONE = {
   0: '',
