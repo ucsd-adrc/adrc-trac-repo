@@ -10,8 +10,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedLongitudinalBody(client domain.LongitudinalAccessor, subjectID int64, t *testing.T) string {
-	longitudinals, err := client.ReadBySubjectID(subjectID)
+func generateExpectedLongitudinalBody(client domain.LongitudinalAccessor, ID int64, t *testing.T) string {
+	longitudinals, err := client.ReadByID(ID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
@@ -33,7 +33,7 @@ func TestLongitudinalHandler_GetLongitudinals(t *testing.T) {
 			name: "OK_1",
 			rec:  httptest.NewRecorder(),
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/longitudinal/1", nil), map[string]string{
-				"subject_id": "1",
+				"id": "1",
 			}),
 			expectedBody:   generateExpectedLongitudinalBody(client, 1, t),
 			expectedHeader: jsonHeader,
@@ -42,7 +42,7 @@ func TestLongitudinalHandler_GetLongitudinals(t *testing.T) {
 			name: "OK_EMPTY_2",
 			rec:  httptest.NewRecorder(),
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/longitudinal/2", nil), map[string]string{
-				"subject_id": "2",
+				"id": "2",
 			}),
 			expectedBody:   generateExpectedLongitudinalBody(client, 2, t),
 			expectedHeader: jsonHeader,
@@ -51,7 +51,7 @@ func TestLongitudinalHandler_GetLongitudinals(t *testing.T) {
 			name: "OK_EMPTY_0",
 			rec:  httptest.NewRecorder(),
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/longitudinal/0", nil), map[string]string{
-				"subject_id": "0",
+				"id": "0",
 			}),
 			expectedBody:   generateExpectedLongitudinalBody(client, 0, t),
 			expectedHeader: jsonHeader,

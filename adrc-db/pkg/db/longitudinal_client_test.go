@@ -31,7 +31,7 @@ func TestLongitudinalClient_ReadByID(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := recordClient.ReadBySubjectID(tc.id)
+			got, err := recordClient.ReadByID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}

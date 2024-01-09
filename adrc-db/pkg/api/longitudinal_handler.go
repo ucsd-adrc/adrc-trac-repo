@@ -13,7 +13,7 @@ import (
 )
 
 const LongitudinalRoute = "/longitudinal"
-const longitudinalIdUrlParam = "subject_id"
+const longitudinalIdUrlParam = "id"
 
 type LongitudinalHandler struct {
 	longitudinalClient domain.LongitudinalAccessor
@@ -28,20 +28,20 @@ func NewLongitudinalHandler(longitudinalClient domain.LongitudinalAccessor, v *v
 	}
 }
 
-// Handle HTTP GET request for longitudinals by subjectID.
+// Handle HTTP GET request for longitudinals by ID.
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.
 func (handler *LongitudinalHandler) GetLongitudinals(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, longitudinalIdUrlParam)
 
-	subjId, err := strconv.Atoi(idParam)
+	id, err := strconv.Atoi(idParam)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", longitudinalIdUrlParam, idParam)))
 		return
 	}
 
-	longitudinals, err := handler.longitudinalClient.ReadBySubjectID(int64(subjId))
+	longitudinals, err := handler.longitudinalClient.ReadByID(int64(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetLongitudinalRenderer([]domain.Longitudinal{}))
