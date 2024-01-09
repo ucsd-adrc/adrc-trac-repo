@@ -20,6 +20,7 @@ import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
+import Registry from "@/app/(pages)/subjects/(registry)/registry";
 
 function Header({
   currIndex,
@@ -256,7 +257,7 @@ export function Subjects({
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,
-    "Registry": () => <PlaceholderComponent />,
+    "Registry": () => <Registry />,
     "Longitudinal": () => <PlaceholderComponent />,
     "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
