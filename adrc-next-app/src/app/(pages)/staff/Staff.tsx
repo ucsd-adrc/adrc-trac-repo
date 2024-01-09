@@ -57,9 +57,9 @@ ADRCPhoneListButton.displayName = "Button"
 
 const StaffInfo = ({
   className, 
-  props 
+  staffData 
 }: {
-  props: StaffData, 
+  staffData: StaffData, 
   className?: HTMLProps<HTMLElement>["className"],
 } & ComponentProps<'section'>) => {
 
@@ -75,50 +75,50 @@ const StaffInfo = ({
           <div className="self-end w-10">Name</div>
           <FormField
             inputType="text"
-            labelName="fName"
+            labelName="first_name"
             labelPrompt="First"
             className="grid flex-1"
-            defaultValue={props.first_name}
+            defaultValue={staffData.first_name}
           />
           <FormField
             inputType="text"
-            labelName="mName"
+            labelName="middle_name"
             labelPrompt="Middle"
             className="grid flex-1"
-            defaultValue={props.middle_name}
+            defaultValue={staffData.middle_name}
           />
           <FormField
             inputType="text"
-            labelName="lName"
+            labelName="last_name"
             labelPrompt="Last"
             className="grid flex-1"
-            defaultValue={props.last_name}
+            defaultValue={staffData.last_name}
           />
           <FormField
             inputType="text"
-            labelName="cred"
+            labelName="credentials"
             labelPrompt="Credential"
             className="grid"
-            defaultValue={props.credentials}
+            defaultValue={staffData.credentials}
           />
         </div>
         <div className="flex gap-3 flex-1 justify-end">
           <FormField
             inputType="number"
-            labelName="recID"
+            labelName="id"
             labelPrompt="Staff Rec ID"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
-            defaultValue={props.id}
+            defaultValue={staffData.id}
             disabled={true}
           />
           <FormField
             inputType="date"
-            labelName="recDate"
+            labelName="create_date"
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={props.create_date.toISOString()}
+            defaultValue={staffData.create_date}
           />
         </div>
       </div>
@@ -134,17 +134,17 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="text"
-                labelName="org"
+                labelName="organization"
                 labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
-                defaultValue={props.organization}
+                defaultValue={staffData.organization}
               />
               <FormField
                 inputType="text"
-                labelName="dept"
+                labelName="department"
                 labelPrompt="Department"
                 labelStyles={staffAffilStyles}
-                defaultValue={props.department}
+                defaultValue={staffData.department}
               />
               <FormField
                 inputType="text"
@@ -203,11 +203,11 @@ const StaffInfo = ({
             <div className="grid grid-cols-7 gap-3">
               <FormField
                 inputType="tel"
-                labelName="primTel"
+                labelName="tel_primary"
                 labelPrompt="Primary Tel"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between self-end"
-                defaultValue={props.tel_primary}
+                defaultValue={staffData.tel_primary}
               />
               <FormField
                 inputType="number"
@@ -223,11 +223,11 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="tel"
-                labelName="primFax"
+                labelName="fax_primary"
                 labelPrompt="Primary Fax"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
-                defaultValue={props.fax_primary}
+                defaultValue={staffData.fax_primary}
               />
               <br />
               <FormField
@@ -252,11 +252,11 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="email"
-                labelName="primEmail"
+                labelName="email_alternate"
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
-                defaultValue={props.email_alternate}
+                defaultValue={staffData.email_alternate}
               />
               <FormField
                 inputType="email"
@@ -395,7 +395,7 @@ export default function Staff({
           <DataTable columns={columns} data={tableData} setData={setTableData} />
         </section>
         <section id="staffInfo">
-          <StaffInfo props={data}/>
+          <StaffInfo staffData={data}/>
         </section>
         <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
           <button title="first" type="button" className="col btn btn-gray" onClick={goToFirst}>

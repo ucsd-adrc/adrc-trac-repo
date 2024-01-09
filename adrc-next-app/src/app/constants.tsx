@@ -61,7 +61,7 @@ export type SubjReferredData = {
 
 export type StaffData = {
   id: number;
-  create_date: Date;
+  create_date: string;
   create_by: string;
   is_active: boolean;
   inactive_date: Date;
