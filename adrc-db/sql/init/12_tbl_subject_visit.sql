@@ -4,6 +4,7 @@ create table adrc.tbl_subject_visit
         primary key,
     create_date                                 timestamp with time zone    default CURRENT_TIMESTAMP,
     create_by                                   varchar(255)                default ''::character varying,
+    subject_id                                  integer,
     yr_in_study                                 integer,
     uds_yr                                      integer,
     exam_date                                   timestamp with time zone,
