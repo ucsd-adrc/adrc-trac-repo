@@ -22,5 +22,6 @@ SELECT
     protocol_description                AS description
 FROM transfer.tbl_protocol AS A
 LEFT JOIN adrc.combo_protocol_status AS B 
-    ON A.protocol_status = B.id
-;
+    ON A.protocol_status = B.id;
+
+SELECT setval('adrc.tbl_protocol_id_seq', (SELECT max(id) FROM adrc.tbl_protocol));

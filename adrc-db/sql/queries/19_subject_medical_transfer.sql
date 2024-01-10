@@ -1,6 +1,6 @@
 INSERT INTO adrc.tbl_subject_medical
 (
-    id,
+    subject_id,
     create_date,
     create_by,
     ms_stroke,
@@ -17,7 +17,9 @@ INSERT INTO adrc.tbl_subject_medical
     procedure_agree_consent_amyloid_imaging_con,
     procedure_agree_consent_pet_note,
     ms_famhxad,
-    ADhx_comment
+    ADhx_comment,
+    last_dx,
+    contact_dx
 )
 SELECT
     A.subject_rec_id                                                        AS id,
@@ -37,8 +39,11 @@ SELECT
     B.subject_demographic_procedure_agree_consent_amyloid_imaging_con       AS procedure_agree_consent_amyloid_imaging_con,
     B.subject_demographic_procedure_agree_consent_pet_note                  AS procedure_agree_consent_pet_note,
     A.ms_famhxad                                                            AS ms_famhxad,
-    A."ADhx_comment"                                                        AS ADhx_comment
+    A."ADhx_comment"                                                        AS ADhx_comment,
+    B."LstDX"                                                               AS last_dx,
+    A.contact_dx                                                            AS contact_dx
 FROM transfer.tbl_subject_screen AS A
 LEFT JOIN transfer.tbl_subject AS B
-    ON A.subject_rec_id = B.subject_rec_id
-;
+    ON A.subject_rec_id = B.subject_rec_id;
+
+SELECT setval('adrc.tbl_subject_medical_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_medical));

@@ -35,13 +35,13 @@ func CreateInsertQuery(tableName string, data any) string {
 		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
 			continue
 		}
-		fields = append(fields, dbTag)
+		fields = append(fields, fmt.Sprintf("\"%s\"", dbTag))
 		bindVars = append(bindVars, ":"+dbTag)
 	}
 
 	fieldList := strings.Join(fields, ",")
 	bindVarList := strings.Join(bindVars, ",")
-	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", tableName, fieldList, bindVarList)
+	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
 }
 
 // Return a series of delimited INSERT statements for each table name in data

@@ -1,5 +1,2 @@
-# Ignore local editor configs
-.vscode
-
 # misc system files
 .DS_Store

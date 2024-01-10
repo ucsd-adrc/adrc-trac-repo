@@ -1,7 +1,8 @@
 param(
     [System.IO.FileInfo]$file,
     [Parameter(ValueFromPipeline = $true)][string]$query,
-    [switch]$asAdmin = $false
+    [switch]$asAdmin = $false,
+    [switch]$asJson = $false
 )
 
 $user = if ($asAdmin) { "adrc-admin" } else { "adrc_user" }
@@ -28,5 +29,12 @@ if ($file) {
     Get-Content $file | docker exec -i adrc-sql /bin/bash -c $sql_cmd
 }
 else {
+    if ($asJson) {
+        $query = "
+            SELECT array_to_json(array_agg(row_to_json(t))) 
+            FROM ($query) t;
+        "
+        $sql_cmd += " -t"
+    }
     Write-Output $query | docker exec -i adrc-sql /bin/bash -c $sql_cmd
 }

@@ -30,6 +30,21 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: combo_staff_location; Type: TABLE; Schema: transfer; Owner: adrc-admin
+--
+
+CREATE TABLE transfer.combo_staff_location (
+    location_rec_id integer,
+    locaton_suite character varying(50),
+    location_room character varying(50),
+    location_description character varying(50),
+    sort_order integer
+);
+
+
+ALTER TABLE transfer.combo_staff_location OWNER TO "adrc-admin";
+
+--
 -- Name: tbl_medical_record; Type: TABLE; Schema: transfer; Owner: adrc-admin
 --
 
@@ -954,6 +969,60 @@ CREATE TABLE transfer.tbl_subject_screen (
 ALTER TABLE transfer.tbl_subject_screen OWNER TO "adrc-admin";
 
 --
+-- Data for Name: combo_staff_location; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
+--
+
+COPY transfer.combo_staff_location (location_rec_id, locaton_suite, location_room, location_description, sort_order) FROM stdin;
+1	C129	Reception	Front Desk	0
+2	C129	200	Social Work	0
+3	C129	201	Clinical Trial	0
+4	C129	202	Psychometry	0
+5	C129	203	Psychometry	0
+6	C129	204	Psychometry	0
+7	C129	205	Exam Room	0
+8	C129	206	Exam Room	0
+9	C129	207	IT Server Room	0
+10	C129	208	\N	0
+11	C129	209	\N	0
+12	C129	210	\N	0
+13	C129	211	Exam Room	0
+14	C129	212	File Room #1	0
+15	C129	213	Exam Room	0
+16	C129	214	\N	0
+17	C129	215	File Room #2	0
+18	C129	216	Lab #1	0
+19	C129	217	Exam Room	0
+20	C129	218	Conference Room	0
+21	C129	219	Social Work	0
+22	C129	220	Storage	0
+23	C129	221	\N	0
+24	C129	222	\N	0
+25	C129	300	\N	0
+26	C129	301	\N	0
+27	C129	302	\N	0
+28	C129	303	\N	0
+29	C129	304	\N	0
+30	C129	305	\N	0
+31	C129	P #1	Public - Kitchen	0
+32	C129	P #2	Public - Near 210	0
+33	C129	P #3	Public - Near 300	0
+34	C129	P #4	Public - Near 216	0
+35	C119	101	\N	0
+36	C119	102	\N	0
+37	C119	103	\N	0
+38	C119	104	\N	0
+39	C119	105	\N	0
+40	C119	P #1	Public - Common Area	0
+41	B109	101	Conference Room	0
+42	B109	102	\N	0
+43	B109	103	\N	0
+44	B109	104	\N	0
+45	B109	105	\N	0
+46	B109	106	\N	0
+47	Home	Home	Home	0
+48	C129	L #1	Lobby - Front Entrance	0
+50	C212	HML	HML	0
+\.
 -- Name: tbl_visits; Type: TABLE; Schema: transfer; Owner: adrc-admin
 --
 
@@ -48027,7 +48096,6 @@ COPY transfer.tbl_subject_screen (subject_screen_rec_id, subject_rec_id, ms_adme
 6692	13555	\N	\N	\N	Unknown	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	Unknown	\N	\N	\N	Unknown	Mother	\N	\N	\N	\N	\N	\N	\N	\N	\N	Unknown	\N	\N	No	\N	Yes	\N	Unknown	\N	Unknown	\N	Unknown	\N	\N	\N	Unknown	Unknown	\N	Unknown	\N	No	\N	Unknown	\N	No	No	\N	Unknown	\N	Unknown	\N	Yes	\N	Unknown	\N	Unknown	\N	\N	Unknown	\N	\N	Unknown	\N	\N	Unknown	\N	\N	Unknown	\N	\N	Unknown	\N	\N	Unknown	Unknown	\N	\N	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	Unknown	\N	No	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	Unknown	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	No	Unknown	Unknown	Unknown	\N	\N	10-15YRS AGO	\N	\N	\N	\N	\N	\N	\N	\N	Unknown	\N	\N	Unknown	\N	\N	No	\N	\N	\N	\N	Unknown	\N	\N	Unknown	Unknown	Unknown	Unknown	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	\N
 \.
 
-
 --
 -- Data for Name: tbl_visits; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
 --
@@ -65618,4 +65686,3 @@ COPY transfer.tbl_visits (visit_rec_id, subject_rec_id, yrinstudy, create_date, 
 --
 -- PostgreSQL database dump complete
 --
-
