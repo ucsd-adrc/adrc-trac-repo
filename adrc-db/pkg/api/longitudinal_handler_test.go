@@ -39,7 +39,7 @@ func TestLongitudinalHandler_GetLongitudinals(t *testing.T) {
 			expectedHeader: jsonHeader,
 		},
 		{
-			name: "OK_EMPTY_2",
+			name: "OK_2",
 			rec:  httptest.NewRecorder(),
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/longitudinal/2", nil), map[string]string{
 				"id": "2",
