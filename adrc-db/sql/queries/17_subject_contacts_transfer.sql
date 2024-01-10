@@ -58,4 +58,6 @@ select
     subject_contact_tel_fax                 as tel_other,
     subject_contact_preferred_phone         as preferred_phone,
     subject_contact_comment                 as comment
-from transfer.tbl_subject_contacts
+from transfer.tbl_subject_contacts;
+
+SELECT setval('adrc.tbl_subject_contacts_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_contacts));

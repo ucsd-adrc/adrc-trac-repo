@@ -109,6 +109,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectClient := db.NewSubjectClient(msClient)
 	subjectHandler := NewSubjectHandler(subjectClient, validate)
 
+	recruitmentInfoClient := db.NewRecruitmentInfoClient(msClient)
+	recruitmentInfoHandler := NewRecruitmentInfoHandler(recruitmentInfoClient, validate)
+
 	medrecordClient := db.NewMedRecordClient(msClient)
 	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
@@ -117,6 +120,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	protocolClient := db.NewProtocolClient(msClient)
 	protocolHandler := NewProtocolHandler(protocolClient, validate)
+
+	protocolInfoClient := db.NewProtocolInfoClient(msClient)
+	protocolInfoHandler := NewProtocolInfoHandler(protocolInfoClient, validate)
 
 	subjectReferredClient := db.NewSubjectReferredClient(msClient)
 	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
@@ -172,6 +178,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/{id}", subjectHandler.DeleteSubject)
 	})
 
+	// Route for endpoint: /subject_recruitment_info
+	r.Route(RecruitmentInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{subject_id}", recruitmentInfoHandler.GetRecruitmentInfo)
+
+		r.Post("/", recruitmentInfoHandler.PostRecruitmentInfo)
+
+		r.Patch("/{id}", recruitmentInfoHandler.PatchRecruitmentInfo)
+	})
+
 	// Route for endpoint: /med_record
 	r.Route(MedRecordRoute, func(r chi.Router) {
 		r.Get("/{subject_id}", medrecordHandler.GetRecords)
@@ -179,7 +196,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /staff
 	r.Route(StaffRoute, func(r chi.Router) {
-		r.Get("/{id}", staffHandler.GetStaff)
+		r.Get("/", staffHandler.GetStaff)
+		r.Get("/{id}", staffHandler.GetStaffByID)
+		r.Patch("/{id}", staffHandler.PatchStaff)
+
 	})
 
 	// Route for endpoint: /protocol
@@ -191,6 +211,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
+	})
+
+	// route for endpoint: /protocol_info
+	r.Route(ProtocolInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{id}", protocolInfoHandler.GetProtocolInfo)
+
+		r.Patch("/{id}", protocolInfoHandler.PatchProtocolInfo)
 	})
 
 	// Route for endpoint: /subject_referred
