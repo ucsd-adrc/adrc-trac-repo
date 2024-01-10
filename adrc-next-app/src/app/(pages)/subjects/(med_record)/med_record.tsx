@@ -2,89 +2,35 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
-import { MedicalData, getSubjectMedicalData } from "./page";
-import { SubjectData } from "../page";
+import { MedicalData, DefaultMedicalData } from "@/lib/types";
+import { getDataByID, useChangeHandler } from "@/lib/functions";
 import { ENDPOINTS } from "@/app/constants";
 import { useEffect, useState } from "react";
 
 export function Medical({
-    subjectData,
-    subjectMedicalList
-    //changeHandler
+    subject_id
   }: {
-    subjectData?: SubjectData,
-    subjectMedicalList?: MedicalData[]
-    //changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+    subject_id: number
   }){
-    subjectData = subjectData!;
-    subjectMedicalList = subjectMedicalList!
-
-    const [currSubjectMedical, setSubjectMedical] = useState<MedicalData>(subjectMedicalList[0])
+    const [SubjectMedicalData, setSubjectMedicalData, changeHandler] = useChangeHandler<MedicalData>(
+        DefaultMedicalData,
+        ENDPOINTS.subject_medical,
+        () => {}
+      )
 
     useEffect(() => {
         (async () => {
-          const subjectmedicals = subjectData?.id ? await getSubjectMedicalData(subjectData.id) : await getSubjectMedicalData(0)
-    
-          // convert from JSON results --> table data
-          setSubjectMedical(subjectmedicals[0])
-        })()
-      }, [subjectData.id])
-
-    const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-        // require "Enter" if Keyboard event
-        if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-            return
-        }
-
-        // require "ctrl+Enter" for textarea elements
-        if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-            return
-        }
-
-        // otherwise, trigger on any Focus (blur) event
-        const { name, value, checked, type } = (event.target as HTMLInputElement)
-        const fieldname = (name as keyof MedicalData)
-        const newVal = (() => {
-            switch (type) {
-            case 'checkbox':
-                return checked
-            case 'select-one':
-                return String(value)
-            case 'number':
-            case 'radio':
-                return Number(value)
-            default:
-                return value
-            }
-        })()
-        
-        setSubjectMedical(((subject: MedicalData) => {
-            // use spread operator to deep copy, modifying the changed field
-            const newSubjectMedical = {
-            ...subject,
-            [fieldname]: newVal,
-            }
-            console.log(fieldname);
-            console.log(newVal);
-            console.log(currSubjectMedical.id)
-    
-            // push changes to db using subject endpoint's PATCH handler
-            fetch(`${ENDPOINTS.subject_medical}/${currSubjectMedical.id}`,
+            const medicalInfo = await getDataByID(
+            subject_id, 
+            ENDPOINTS.subject_medical, 
             {
-                method: "PATCH",
-                headers: {
-                "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ [fieldname]: newVal })
-            }
-            )
-            .catch(err => console.log(err))
-            .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
-    
-            // map to subject w/ changes to field + generated initials
-            return newSubjectMedical
-        })(currSubjectMedical)) 
-    }
+                ...DefaultMedicalData,
+                subject_id: subject_id
+            })
+
+            setSubjectMedicalData(medicalInfo[0])
+        })();
+        }, [setSubjectMedicalData, subject_id]);
 
     const dropdownFields = [
         {
@@ -149,7 +95,7 @@ export function Medical({
                                             labelPrompt={field.labelPrompt}
                                             labelStyles="w-[12rem]"
                                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN_MED_HX)}
-                                            defaultValue={(currSubjectMedical as any)[field.labelName]}
+                                            defaultValue={(SubjectMedicalData as any)[field.labelName]}
                                             onChange={changeHandler}
                                             inputStyles="w-12 text-clip overflow-hidden"
                                         />
@@ -159,7 +105,7 @@ export function Medical({
                                             labelName={`${field.labelName}-memo`}
                                             labelPrompt=""
                                             labelStyles="w-[1rem]"
-                                            defaultValue={(currSubjectMedical as any)[field.defaultValue]}
+                                            defaultValue={(SubjectMedicalData as any)[field.defaultValue]}
                                             onBlur={changeHandler}
                                             onKeyDown={changeHandler}
                                             />
@@ -186,7 +132,7 @@ export function Medical({
                                         labelPrompt="Disease Modifying"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["ad_disease_modifying"]}
+                                        defaultValue={SubjectMedicalData["ad_disease_modifying"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -195,7 +141,7 @@ export function Medical({
                                         labelName="ad_disease_modifying_memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={currSubjectMedical["ad_disease_modifying_memo"]}
+                                        defaultValue={SubjectMedicalData["ad_disease_modifying_memo"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -207,7 +153,7 @@ export function Medical({
                                         labelPrompt="Symptomatic"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["ad_symptomatic"]}
+                                        defaultValue={SubjectMedicalData["ad_symptomatic"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -216,7 +162,7 @@ export function Medical({
                                         labelName="ad_symptomatic_memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={currSubjectMedical["ad_symptomatic_memo"]}
+                                        defaultValue={SubjectMedicalData["ad_symptomatic_memo"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -241,7 +187,7 @@ export function Medical({
                                         labelPrompt="LP Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["procedure_agree_lumbar_puncture_con"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_lumbar_puncture_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -250,7 +196,7 @@ export function Medical({
                                         labelName="procedure_agree_consent_lumbar_puncture_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={currSubjectMedical["procedure_agree_consent_lumbar_puncture_note"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_consent_lumbar_puncture_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -261,7 +207,7 @@ export function Medical({
                                         labelPrompt="MRI Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["procedure_agree_consent_imaging_con"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -270,7 +216,7 @@ export function Medical({
                                         labelName="procedure_agree_consent_imaging_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={currSubjectMedical["procedure_agree_consent_imaging_note"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -281,7 +227,7 @@ export function Medical({
                                         labelPrompt="PET Contraindications"
                                         labelStyles="w-[12rem]"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["procedure_agree_consent_amyloid_imaging_con"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_consent_amyloid_imaging_con"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -290,7 +236,7 @@ export function Medical({
                                         labelName="procedure_agree_consent_pet_note"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={currSubjectMedical["procedure_agree_consent_pet_note"]}
+                                        defaultValue={SubjectMedicalData["procedure_agree_consent_pet_note"]}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -309,7 +255,7 @@ export function Medical({
                                         labelStyles="w-[15rem]"
                                         className="flex gap-3 w-3/5"
                                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                                        defaultValue={currSubjectMedical["ms_famhxad"]}
+                                        defaultValue={SubjectMedicalData["ms_famhxad"]}
                                         onChange={changeHandler}
                                         inputStyles="w-12 text-clip overflow-hidden"
                                     />
@@ -318,7 +264,7 @@ export function Medical({
                                     labelName="adhx_comment"
                                     labelPrompt="Family Hx Details:"
                                     labelStyles="w-[12rem]"
-                                    defaultValue={currSubjectMedical["adhx_comment"]}
+                                    defaultValue={SubjectMedicalData["adhx_comment"]}
                                     onBlur={changeHandler}
                                     onKeyDown={changeHandler}
                                 />

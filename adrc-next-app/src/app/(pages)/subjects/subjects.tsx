@@ -224,11 +224,9 @@ function Header({
 
 export function Subjects({
   subjectlist,
-  subjectmedicalList,
   initialIndex
 }: {
   subjectlist: SubjectData[];
-  subjectmedicalList?: MedicalData[];
   initialIndex: number;
 }) {
 
@@ -256,13 +254,13 @@ export function Subjects({
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
-    "Medical Hx": () => <Medical />,
+    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "Cognitive Profile": () => <Cognitive />,
     "Registry": () => <PlaceholderComponent />,
     "Longitudinal": () => <PlaceholderComponent />,
     "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
