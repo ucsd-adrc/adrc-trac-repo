@@ -236,7 +236,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(VisitsRoute, func(r chi.Router) {
 		r.Get("/", visitsHandler.GetVisits)
 
-		r.Get("/{id}", visitsHandler.GetVisits)
+		r.Get("/{subject_id}", visitsHandler.GetVisits)
 	})
 
 	// Route for endpoint: /longitudinal

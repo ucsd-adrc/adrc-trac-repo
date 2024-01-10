@@ -41,7 +41,7 @@ func (handler *VisitsHandler) GetVisits(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	records, err := handler.visitsClient.ReadBySubjectID(int64(subjId))
+	visits, err := handler.visitsClient.ReadBySubjectID(int64(subjId))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetVisitsRenderer([]domain.Visits{}))
@@ -51,5 +51,5 @@ func (handler *VisitsHandler) GetVisits(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	render.Render(w, r, domain.GetVisitsRenderer(records))
+	render.Render(w, r, domain.GetVisitsRenderer(visits))
 }

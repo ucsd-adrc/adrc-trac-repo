@@ -12,7 +12,7 @@ SELECT
     id,
     create_date,
     create_by,
-    COALESCE(subject_id, 0)                 AS subject_id,
+    subject_id,
     COALESCE(yr_in_study, 0)                AS yr_in_study,
     COALESCE(uds_yr, 0)                     AS uds_yr,
     exam_date,
@@ -100,11 +100,11 @@ func (client visitsClient) Delete(id int64) error {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client visitsClient) ReadBySubjectID(subjId int64) ([]domain.Visits, error) {
-	records := []domain.Visits{}
+	visits := []domain.Visits{}
 
-	err := client.DBClient.DB().Select(&records, visitsfullQueryBySubjectID, subjId)
+	err := client.DBClient.DB().Select(&visits, visitsfullQueryBySubjectID, subjId)
 
-	return records, err
+	return visits, err
 }
 
 func NewVisitsClient(msc domain.DBAccessor) domain.VisitsAccessor {
@@ -128,3 +128,5 @@ func (client visitsClient) GetMaxID() (int64, error) {
 
 	return id, err
 }
+
+// hello
