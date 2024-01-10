@@ -109,6 +109,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectClient := db.NewSubjectClient(msClient)
 	subjectHandler := NewSubjectHandler(subjectClient, validate)
 
+	recruitmentInfoClient := db.NewRecruitmentInfoClient(msClient)
+	recruitmentInfoHandler := NewRecruitmentInfoHandler(recruitmentInfoClient, validate)
+
 	medrecordClient := db.NewMedRecordClient(msClient)
 	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
@@ -118,8 +121,26 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	protocolClient := db.NewProtocolClient(msClient)
 	protocolHandler := NewProtocolHandler(protocolClient, validate)
 
+	protocolInfoClient := db.NewProtocolInfoClient(msClient)
+	protocolInfoHandler := NewProtocolInfoHandler(protocolInfoClient, validate)
+
 	subjectReferredClient := db.NewSubjectReferredClient(msClient)
 	subjectReferredHandler := NewSubjectReferredHandler(subjectReferredClient, validate)
+
+	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
+	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
+
+	contactsClient := db.NewContactsClient(msClient)
+	contactsHandler := NewContactsHandler(contactsClient, validate)
+
+	subjectMedicalClient := db.NewSubjectMedicalClient(msClient)
+	subjectMedicalHandler := NewSubjectMedicalHandler(subjectMedicalClient, validate)
+
+	subjectDemographicsClient := db.NewSubjectDemographicsClient(msClient)
+	subjectDemographicsHandler := NewSubjectDemographicsHandler(subjectDemographicsClient, validate)
+
+	subjectLabClient := db.NewSubjectLabClient(msClient)
+	subjectLabHandler := NewSubjectLabHandler(subjectLabClient, validate)
 
 	r := chi.NewRouter()
 
@@ -151,6 +172,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/{id}", subjectHandler.DeleteSubject)
 	})
 
+	// Route for endpoint: /subject_recruitment_info
+	r.Route(RecruitmentInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{subject_id}", recruitmentInfoHandler.GetRecruitmentInfo)
+
+		r.Post("/", recruitmentInfoHandler.PostRecruitmentInfo)
+
+		r.Patch("/{id}", recruitmentInfoHandler.PatchRecruitmentInfo)
+	})
+
 	// Route for endpoint: /med_record
 	r.Route(MedRecordRoute, func(r chi.Router) {
 		r.Get("/{subject_id}", medrecordHandler.GetRecords)
@@ -175,11 +207,52 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
 	})
 
+	// route for endpoint: /protocol_info
+	r.Route(ProtocolInfoRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{id}", protocolInfoHandler.GetProtocolInfo)
+
+		r.Patch("/{id}", protocolInfoHandler.PatchProtocolInfo)
+	})
+
 	// Route for endpoint: /subject_referred
 	r.Route(SubjectReferredRoute, func(r chi.Router) {
 		r.Get("/", subjectReferredHandler.GetSubjectReferredRange)
 
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
+	})
+
+	// Route for endpoint: /subject_referred
+	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+
+		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
+
+		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
+	})
+
+	// Route for endpoint: /contacts
+	r.Route(ContactsRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", contactsHandler.GetContacts)
+	})
+
+	// Route for endpoint: /subject_medical
+	r.Route(SubjectMedicalRoute, func(r chi.Router) {
+		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
+	})
+
+	// Route for endpoint: /subject_demographics
+	r.Route(SubjectDemographicsRoute, func(r chi.Router) {
+		r.Get("/", subjectDemographicsHandler.GetSubjectDemographics)
+
+		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
+	})
+
+	// Route for endpoint: /subject_lab
+	r.Route(SubjectLabRoute, func(r chi.Router) {
+		r.Get("/", subjectLabHandler.GetSubjectLabs)
+
+		r.Get("/{id}", subjectLabHandler.GetSubjectLab)
 	})
 
 	return r

@@ -47,7 +47,7 @@ export default function FormField({
     }: {
       key: string,
       label: string,
-      checked?: boolean,
+      checked: boolean,
       value?: string
     }) => (
       <div key={label} className={cn("h-6 flex gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
@@ -56,7 +56,7 @@ export default function FormField({
           type={inputType}
           name={key}
           value={value}
-          defaultChecked={checked}
+          checked={checked}
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}

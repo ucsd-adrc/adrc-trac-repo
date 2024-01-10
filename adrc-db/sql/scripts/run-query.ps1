@@ -2,23 +2,20 @@ param(
     [System.IO.FileInfo]$file,
     [Parameter(ValueFromPipeline = $true)][string]$query,
     [switch]$asAdmin = $false,
-    [ValidateSet("adrc", "test")]$database = "adrc"
+    [switch]$asJson = $false
 )
 
-$user = if ($asAdmin) { "root" } else { "adrc-user" }
-$pass = if ($asAdmin) { "admin-secret" } else { "adrc-pw" }
+$user = if ($asAdmin) { "adrc-admin" } else { "adrc_user" }
 
 # Pipes the contents of the sql query into command (interprets sql query)
 # 
 # Command:
-#   mysql                   mysql shell for interacting w/ mysql server
+#   psql                    shell for interacting w/ postgres server
 # 
 # Command args:
-#   -hadrc-sql              (h)ostname: adrc-sql
-#   -uadrc-user             (u)ser:     adrc-user
-#   -padrc-pw               (p)assword: adrc-pw
-#   -D$db                   (D)atabase: $db (adrc | test)
-$sql_cmd = "cat | mysql -hadrc-sql -u$user -p$pass -D$database"
+#   -Uadrc-user             (u)ser:     adrc_user   | adrc-admin
+#   -dadrc                  (d)atabase: adrc
+$sql_cmd = "cat | psql -U$user -dadrc"
 
 # Execute the command on the MySQL container
 # 
@@ -27,10 +24,17 @@ $sql_cmd = "cat | mysql -hadrc-sql -u$user -p$pass -D$database"
 # 
 # Docker command args:
 #   -(i)nteractive:         specify an executable to run (/bin/bash to interpret command)
-#   -(c)ommand:             see above. pipes query into mysql shell
+#   -(c)ommand:             see above. pipes query into psql shell
 if ($file) {
     Get-Content $file | docker exec -i adrc-sql /bin/bash -c $sql_cmd
 }
 else {
+    if ($asJson) {
+        $query = "
+            SELECT array_to_json(array_agg(row_to_json(t))) 
+            FROM ($query) t;
+        "
+        $sql_cmd += " -t"
+    }
     Write-Output $query | docker exec -i adrc-sql /bin/bash -c $sql_cmd
 }
