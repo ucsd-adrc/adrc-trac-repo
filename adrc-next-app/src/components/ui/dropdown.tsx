@@ -40,10 +40,10 @@ export default function Dropdown({
         id={labelName}
         className={"flex-1 h-6 min-w-0 truncate " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
-        value={defaultValue}
+        value={selectedValue}
         onChange={handleChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
       </select>
     </div>
   );

@@ -252,7 +252,7 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts subject_id={currSubject.id} />,
+    Contacts: () => <Contacts subjectID={currSubject.id} />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,

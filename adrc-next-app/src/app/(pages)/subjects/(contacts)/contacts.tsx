@@ -21,9 +21,9 @@ export function KinInfoButton({ onClick }: { onClick: () => void }) {
 }
 
 export function Contacts({
-    subject_id,
+    subjectID,
   }: {
-    subject_id: number,
+    subjectID: number,
   }) {
 
     const [showPopup, setShowPopup] = useState(false);
@@ -38,16 +38,16 @@ export function Contacts({
     useEffect(() => {
       (async () => {
         const contactsInfo = await getDataByID(
-          subject_id, 
+          subjectID, 
           ENDPOINTS.contacts, 
           {
             ...DefaultContactsData,
-            subject_id: subject_id
+            subject_id: subjectID
           })
 
         setContactsData(contactsInfo[0])
       })();
-    }, [setContactsData, subject_id]);
+    }, [setContactsData, subjectID]);
             
     const togglePopup = (state: string) => {
         setShowPopup(!showPopup);
