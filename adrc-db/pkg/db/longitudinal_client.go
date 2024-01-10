@@ -26,7 +26,7 @@ SELECT
     COALESCE(demographic_procedure_agree_consent_imaging_signed, '')    AS demographic_procedure_agree_consent_imaging_signed,
     COALESCE(demographic_procedure_agree_lumbar_puncture_signed, '')    AS demographic_procedure_agree_lumbar_puncture_signed,
     COALESCE(demographic_consent_version, '')                           AS demographic_consent_version,
-    COALESCE(demographic_consent_version_date, CURRENT_TIMESTAMP)       AS demographic_consent_version_date,
+    demographic_consent_version_date,
     COALESCE(wants_diagnosis, '')                                       AS wants_diagnosis,
     COALESCE(wants_neuropsych, '')                                      AS wants_neuropsych,
     COALESCE(feedback_to, '')                                           AS feedback_to,

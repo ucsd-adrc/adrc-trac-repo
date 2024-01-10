@@ -13,17 +13,17 @@ type Visits struct {
     SubjectID                               int64       `json:"subject_id"`
 	Yr_in_study                            	int64       `json:"yr_in_study"`
     Uds_yr                                  int64       `json:"uds_yr"`
-    Exam_date                               time.Time   `json:"exam_date"`
+    Exam_date                               NullDate    `json:"exam_date" validate:"omitempty"`
     Visit_coordinator                       int64       `json:"visit_coordinator"`
-    Neuro_date                              time.Time   `json:"neuro_date"`
+    Neuro_date                              NullDate    `json:"neuro_date" validate:"omitempty"`
     Visit_md                            	int64       `json:"visit_md"`
-    Psych_date                           	time.Time   `json:"psych_date"`
+    Psych_date                           	NullDate    `json:"psych_date" validate:"omitempty"`
     Visit_psychometrist                     int64       `json:"visit_psychometrist"`
-    Biometrics_date                         time.Time   `json:"biometrics_date"`
+    Biometrics_date                         NullDate    `json:"biometrics_date" validate:"omitempty"`
     Visit_biometrist                        int64       `json:"visit_biometrist"`
-    Ncrad_date_collected                    time.Time   `json:"ncrad_date_collected"`
-    Ncrad_date_sent                         time.Time   `json:"ncrad_date_sent"`
-    Local_lab_date_sent                     time.Time   `json:"local_lab_date_sent"`
+    Ncrad_date_collected                    NullDate    `json:"ncrad_date_collected" validate:"omitempty"`
+    Ncrad_date_sent                         NullDate    `json:"ncrad_date_sent" validate:"omitempty"`
+    Local_lab_date_sent                     NullDate    `json:"local_lab_date_sent" validate:"omitempty"`
     Notes                                   string      `json:"notes"`
     Diagnosis_call_made                     string      `json:"diagnosis_call_made"` // take a look later, docs want timestamp
     Diagnosis_call_note                     string      `json:"diagnosis_call_note"`

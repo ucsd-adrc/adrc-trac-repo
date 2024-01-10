@@ -24,7 +24,7 @@ type Longitudinal struct {
     Demographic_procedure_agree_consent_imaging_signed  string		`json:"demographic_procedure_agree_consent_imaging_signed"`
     Demographic_procedure_agree_lumbar_puncture_signed  string		`json:"demographic_procedure_agree_lumbar_puncture_signed"`
     Demographic_consent_version                         string		`json:"demographic_consent_version"`
-    Demographic_consent_version_date                    time.Time	`json:"demographic_consent_version_date"`
+    Demographic_consent_version_date                    NullDate	`json:"demographic_consent_version_date" validate:"omitempty"`
     Wants_diagnosis                                     string		`json:"wants_diagnosis"`
     Wants_neuropsych                                    string		`json:"wants_neuropsych"`
     Feedback_to                                         string		`json:"feedback_to"`
