@@ -10,7 +10,7 @@ type Visits struct {
 	ID           							int64       `json:"id" validate:"isdefault"`
 	CreateDate   							time.Time   `json:"create_date" validate:"omitempty"`
 	CreateBy     							string      `json:"create_by" validate:"required"`
-    SubjectID                               int64       `json:"subject_id"`
+    SubjectID                               int64       `json:"subject_id" validate:"required"`
 	Yr_in_study                            	int64       `json:"yr_in_study"`
     Uds_yr                                  int64       `json:"uds_yr"`
     Exam_date                               NullDate    `json:"exam_date" validate:"omitempty"`

@@ -43,7 +43,7 @@ SELECT
     id,
     create_date,
     create_by,
-    COALESCE(subject_id, 0)                 AS subject_id,
+    subject_id,
     COALESCE(yr_in_study, 0)                AS yr_in_study,
     COALESCE(uds_yr, 0)                     AS uds_yr,
     exam_date,
