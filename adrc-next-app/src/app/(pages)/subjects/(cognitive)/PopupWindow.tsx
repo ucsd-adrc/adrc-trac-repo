@@ -188,8 +188,8 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
           
                 <div className="flex flex-col gap-5">
                   <div className="flex flex-row justify-center gap-20">
-                    <h3 className="pr-15">Date</h3>
-                    <h3 className="pr-15 pl-10">Value</h3>
+                    <h3 className="pr-10">Date</h3>
+                    <h3 className="pl-5">Value</h3>
                     <h3 className="px-20"></h3>
                   </div>
           
