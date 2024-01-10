@@ -261,7 +261,7 @@ export function Subjects({
     "Longitudinal": () => <PlaceholderComponent />,
     "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
