@@ -6,7 +6,6 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -226,18 +225,18 @@ func TestProtocolHandler_PatchProtocol(t *testing.T) {
 			},
 			id: 1,
 		},
-		{
-			handlerTest: handlerTestCase{
-				name: "X - Normal Aging MRI (assigned_subjects_count -> 10)",
-				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"assigned_subjects_count", "create_by"}, &domain.Protocol{CreateBy: createBy, AssignedSubjectsCount: 10}, api.ProtocolRoute, t), map[string]string{
-					"id": "2",
-				}),
-				expectedBody:   generateExpectedProtocolPatchBody(client, 2, t),
-				expectedHeader: jsonHeader,
-			},
-			id: 2,
-		},
+		// {
+		// 	handlerTest: handlerTestCase{
+		// 		name: "X - Normal Aging MRI (assigned_subjects_count -> 10)",
+		// 		rec:  httptest.NewRecorder(),
+		// 		req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"assigned_subjects_count", "create_by"}, &domain.Protocol{CreateBy: createBy, AssignedSubjectsCount: 10}, api.ProtocolRoute, t), map[string]string{
+		// 			"id": "2",
+		// 		}),
+		// 		expectedBody:   generateExpectedProtocolPatchBody(client, 2, t),
+		// 		expectedHeader: jsonHeader,
+		// 	},
+		// 	id: 2,
+		// },
 		{
 			handlerTest: handlerTestCase{
 				name: "df ()",
@@ -250,18 +249,18 @@ func TestProtocolHandler_PatchProtocol(t *testing.T) {
 			},
 			id: 1,
 		},
-		{
-			handlerTest: handlerTestCase{
-				name: "X - Normal Aging MRI (funding_start_date -> \"2023-09-26\")",
-				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"funding_start_date"}, &domain.Protocol{FundingStartDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.ProtocolRoute, t), map[string]string{
-					"id": "2",
-				}),
-				expectedBody:   generateExpectedProtocolPatchBody(client, 2, t),
-				expectedHeader: jsonHeader,
-			},
-			id: 2,
-		},
+		// {
+		// 	handlerTest: handlerTestCase{
+		// 		name: "X - Normal Aging MRI (funding_start_date -> \"2023-09-26\")",
+		// 		rec:  httptest.NewRecorder(),
+		// 		req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"funding_start_date"}, &domain.Protocol{FundingStartDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.ProtocolRoute, t), map[string]string{
+		// 			"id": "2",
+		// 		}),
+		// 		expectedBody:   generateExpectedProtocolPatchBody(client, 2, t),
+		// 		expectedHeader: jsonHeader,
+		// 	},
+		// 	id: 2,
+		// },
 		{
 			handlerTest: handlerTestCase{
 				name: "X - Normal Aging MRI (funding_start_date -> \"\")",

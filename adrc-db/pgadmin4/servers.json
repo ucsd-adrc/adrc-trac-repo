@@ -1,0 +1,14 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "ADRC",
+            "Group": "Servers",
+            "Host": "adrc-sql",
+            "Port": 5432,
+            "Username": "adrc_user",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "adrc",
+            "Passfile": "/pgadmin4/passfile"
+        }
+    }
+}
