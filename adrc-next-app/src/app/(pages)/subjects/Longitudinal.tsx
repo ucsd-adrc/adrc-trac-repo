@@ -205,7 +205,7 @@ const RightSection: React.FC = () => {
           </div>
 
           <div className="flex flex-col">
-            <label className="text-sm">DOWN's Module Needed:</label>
+            <label className="text-sm">DOWN&apos;s Module Needed:</label>
             <select className="border rounded p-1 text-sm mb-2 w-24">
               <option value="n/a"></option>
               <option value="yes">Yes</option>
