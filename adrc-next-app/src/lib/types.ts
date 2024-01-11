@@ -145,6 +145,7 @@ export type StaffData = typeof DefaultStaffData
 
 export const DefaultMedicalData = {
   id: 0,
+  subject_id: 0,
   ms_stroke: "",
   ms_stroke_memo: "",
   ms_cancer: "",
