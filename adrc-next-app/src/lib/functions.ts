@@ -79,6 +79,7 @@ function parseChange<Data extends { id: number }>(
         case 'checkbox':
           return checked
         case 'select-one':
+          return String(value)
         case 'number':
         case 'radio':
           return Number(value)

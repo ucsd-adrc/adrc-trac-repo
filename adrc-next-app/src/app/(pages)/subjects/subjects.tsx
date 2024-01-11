@@ -252,14 +252,14 @@ export function Subjects({
   )
 
   useEffect(() => {
-    console.log(subjectList[currIndex])
-    setSubject(subjectList[currIndex])
+    console.log(subjectList[currIndex]);
+    setSubject(subjectList[currIndex]);
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
-    "Medical Hx": () => <Medical />,
+    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "Cognitive Profile": () => <Cognitive />,
     "Registry": () => <Registry />,
     "Longitudinal": () => <Longitudinal />,
