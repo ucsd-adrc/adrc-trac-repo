@@ -292,6 +292,7 @@ async function getDataByID(
     return [defaultData]
   }
 
+  console.log(response)
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
   const json: Promise<{ data: SubjectDemographics[] }> = await response?.json()
 
@@ -305,28 +306,12 @@ async function getDataByID(
 
   // return serversideprop (data)
   return data
-
-
 }
 
 export function Demographics({subjectID}: {
   subjectID: number
 }
 ) {
-  const [subjectDemList, setDemographicList] = useState<SubjectDemographics[]>([]);
-  const [subjectDemData, setDemographicData] = useState<SubjectDemographics>(subjectDemList[0])
-
-  // Functions.ts and types.ts not defined yet 
-  // const changeHandler = generateChangeHandler<SubjectDemographics>(
-  //   subjectDemData,
-  //   subjectDemList,
-  //   0,
-  //   ENDPOINTS.subject_recruitment,
-  //   () => {},
-  //   setRecruitmentList
-  // )
-
-  // temp default Data 
   const defaultData: SubjectDemographics = {
     id: 0,
     create_by: "",
@@ -354,6 +339,22 @@ export function Demographics({subjectID}: {
     demographic_language_3_degree: "",
   };
 
+  const [subjectDemList, setDemographicList] = useState<SubjectDemographics[]>([]);
+  const [subjectDemData, setDemographicData] = useState<SubjectDemographics>(defaultData)
+
+  // Functions.ts and types.ts not defined yet 
+  // const changeHandler = generateChangeHandler<SubjectDemographics>(
+  //   subjectDemData,
+  //   subjectDemList,
+  //   0,
+  //   ENDPOINTS.subject_recruitment,
+  //   () => {},
+  //   setRecruitmentList
+  // )
+
+  // temp default Data 
+  
+
   useEffect(() => {
     (async () => {
       const subjectDem = await getDataByID(
@@ -361,12 +362,14 @@ export function Demographics({subjectID}: {
         ENDPOINTS.subject_demographic, 
         defaultData
       )
-
-        setDemographicList(subjectDem);
-        setDemographicData(subjectDem[0])
+      
+      console.log(subjectDem)
+      setDemographicList(subjectDem);
+      setDemographicData(subjectDem[0])
     })();
   }, [subjectID]);
 
+  console.log(subjectDemData)
     return (
       <div className="p-20 space-y-5">
 
