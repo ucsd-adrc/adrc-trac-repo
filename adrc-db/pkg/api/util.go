@@ -145,6 +145,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectLabClient := db.NewSubjectLabClient(msClient)
 	subjectLabHandler := NewSubjectLabHandler(subjectLabClient, validate)
 
+	visitsClient := db.NewVisitsClient(msClient)
+	visitsHandler := NewVisitsHandler(visitsClient, validate)
+
+	longitudinalClient := db.NewLongitudinalClient(msClient)
+	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -265,6 +271,20 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", subjectLabHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabHandler.GetSubjectLab)
+	})
+
+	// Route for endpoint: /visits
+	r.Route(VisitsRoute, func(r chi.Router) {
+		r.Get("/", visitsHandler.GetVisits)
+
+		r.Get("/{subject_id}", visitsHandler.GetVisits)
+	})
+
+	// Route for endpoint: /longitudinal
+	r.Route(LongitudinalRoute, func(r chi.Router) {
+		r.Get("/", longitudinalHandler.GetLongitudinals)
+
+		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
 	})
 
 	return r
