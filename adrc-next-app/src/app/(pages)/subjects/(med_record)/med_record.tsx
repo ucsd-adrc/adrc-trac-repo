@@ -7,6 +7,7 @@ import { getDataByID, useChangeHandler } from "@/lib/functions";
 import { ENDPOINTS } from "@/app/constants";
 import { useEffect, useState } from "react";
 
+
 export function Medical({
     subject_id
   }: {
@@ -36,37 +37,37 @@ export function Medical({
         {
           labelName: "ms_stroke",
           labelPrompt: "Stroke",
-          defaultValue: "ms_stroke_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "ms_cancer",
           labelPrompt: "Cancer",
-          defaultValue: "ms_cancer_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "ms_diabetes_insulindep",
           labelPrompt: "Diabetes Insulin Dep",
-          defaultValue: ""
+          defaultValue: "\ "
         },
         {
           labelName: "ms_headtraum_wloss",
           labelPrompt: "Head Injury",
-          defaultValue: "ms_head-injury_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "ms_psychiatric_dx",
           labelPrompt: "Psychiatric Diagnosis",
-          defaultValue: "ms_psychiatric_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "ms_dementia_dx",
           labelPrompt: "Dementia Diagnosis",
-          defaultValue: "ms_dementia_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "ms_mci_dx",
           labelPrompt: "MCI Diagnosis",
-          defaultValue: "ms_mci_memo"
+          defaultValue: "\ "
         },
         // Add more dropdown fields here
       ];
@@ -85,6 +86,7 @@ export function Medical({
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Condition</h3>
                                     <h3>Yes/No</h3>
+                                    <h3>Details</h3>
                                 </div>
 
                                 <div className="flex flex-col gap-5">
