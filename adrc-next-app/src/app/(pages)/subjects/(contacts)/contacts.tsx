@@ -89,7 +89,6 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
     } else if (state === "Kin"){
       color = "bg-purple-200"
     }
-    //console.log(state, color)
 
     useEffect(() => {
       console.log(currContacts)
