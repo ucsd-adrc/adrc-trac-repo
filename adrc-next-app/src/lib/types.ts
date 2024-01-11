@@ -174,6 +174,37 @@ export const DefaultMedicalData = {
 }
 export type MedicalData = typeof DefaultMedicalData
 
+export const DefaultContactsData = {
+  id: 0,
+  subject_id: 0,
+  contact_type: "",
+  relationship_with_subject: "",
+  live_with_subject: false,
+  mailing_address: "",
+  contact_for_scheduling: "",
+  autopsy_contact: false,
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  salutation: "",
+  salutation_2: "",
+  include_in_email_blasts: true,
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  email_primary: "",
+  email_secondary: "",
+  tel_home: "",
+  tel_work: "",
+  tel_mobile: "",
+  tel_other: "",
+  preferred_phone: "",
+  comment: ""
+};
+export type ContactsData = typeof DefaultContactsData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;

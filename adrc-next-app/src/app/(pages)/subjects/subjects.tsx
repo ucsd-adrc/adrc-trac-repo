@@ -12,7 +12,7 @@ import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
-import { Contacts } from "./contacts";
+import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
@@ -257,7 +257,7 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts />,
+    Contacts: () => <Contacts subjectID={currSubject.id} />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "Cognitive Profile": () => <Cognitive />,
