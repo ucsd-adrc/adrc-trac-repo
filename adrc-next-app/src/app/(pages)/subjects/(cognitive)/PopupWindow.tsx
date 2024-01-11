@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
+import { XMarkIcon } from "@heroicons/react/24/solid";
 
 type SubjReferredData = {
     ardc_visit_number: string;
@@ -92,30 +93,34 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
           // Close the popup 
           togglePopup();
         };
+        const cancel = () => {
+          // Close the popup 
+          togglePopup();
+        };
         
     const formFields = [
             {
-              labelName: "subjective_complaint",
+              labelName: "Subjective Complaint",
               thirdfield: false,
             },
             {
-              labelName: "clinical_impression",
+              labelName: "Clinical Impression",
               thirdfield: false,
             },
             {
-              labelName: "moca",
+              labelName: "MOCA",
               thirdfield: false,
             },
             {
-              labelName: "mmse",
+              labelName: "MMSE",
               thirdfield: false,
             },
             {
-              labelName: "drs",
+              labelName: "DRS",
               thirdfield: false,
             },
             {
-              labelName: "cdr",
+              labelName: "CDR Global",
               thirdfield: false,
             },
             {
@@ -133,8 +138,8 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
           return (
             <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
               <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
-                <h2>Enter data for visit and push SUBMIT</h2>
-          
+                <button className="text-black rounded-3xl self-end" onClick={cancel}> <XMarkIcon className="h-8" /> </button>
+                <h2>Enter data for visit and push SUBMIT </h2>
                 {/* ... your existing code for form fields ... */}
           
                 <div id="frameRow" className="flex flex-row space-x-1 w-full">
@@ -158,7 +163,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       onBlur={(event) => setSource((event.target as HTMLInputElement).value)}
                     />
                   </div>
-                  <div id="comnent" className="flex-grow-3 space-y-1">
+                  <div id="comment" className="flex-grow-3 space-y-1">
                     <FormField
                       inputType="text"
                       labelName="comment"
@@ -183,8 +188,8 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
           
                 <div className="flex flex-col gap-5">
                   <div className="flex flex-row justify-center gap-20">
-                    <h3 className="pr-15">Date</h3>
-                    <h3 className="pr-15 pl-10">Value</h3>
+                    <h3 className="pr-10">Date</h3>
+                    <h3 className="pl-5">Value</h3>
                     <h3 className="px-20"></h3>
                   </div>
           
@@ -194,7 +199,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                         inputType="date"
                         labelName={field.labelName}
                         labelPrompt={field.labelName}
-                        labelStyles="w-[10rem]"
+                        labelStyles="w-[12rem]"
                         onBlur={(event) => {
                             handleDateChange((event.target as HTMLInputElement).value, field.labelName)
                           
@@ -235,7 +240,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                   ))}
                 </div>
           
-                <h3 className="left-0">NOTE: will automatically be added into row by date</h3>
+                <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
                 <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={handleSave}> SUBMIT </button>
 
               </div>

@@ -4,6 +4,7 @@ import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
 
 
+
 export function Medical({
     changeHandler
   }: {
@@ -14,37 +15,37 @@ export function Medical({
         {
           labelName: "stroke",
           labelPrompt: "Stroke",
-          defaultValue: "ms_stroke_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "cancer",
           labelPrompt: "Cancer",
-          defaultValue: "ms_cancer_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "diabetes",
           labelPrompt: "Diabetes Insulin Dep",
-          defaultValue: ""
+          defaultValue: "\ "
         },
         {
           labelName: "head-injury",
           labelPrompt: "Head Injury",
-          defaultValue: "ms_head-injury_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "psychiatric",
           labelPrompt: "Psychiatric Diagnosis",
-          defaultValue: "ms_psychiatric_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "dementia",
           labelPrompt: "Dementia Diagnosis",
-          defaultValue: "ms_dementia_memo"
+          defaultValue: "\ "
         },
         {
           labelName: "mci",
           labelPrompt: "MCI Diagnosis",
-          defaultValue: "ms_mci_memo"
+          defaultValue: "\ "
         },
         // Add more dropdown fields here
       ];
@@ -63,6 +64,7 @@ export function Medical({
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Condition</h3>
                                     <h3>Yes/No</h3>
+                                    <h3>Details</h3>
                                 </div>
 
                                 <div className="flex flex-col gap-5">
@@ -119,7 +121,7 @@ export function Medical({
                                         labelName="disease-modify-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"ms_disease-modify_memo"}
+                                        defaultValue={"\ "}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -140,7 +142,7 @@ export function Medical({
                                         labelName="symptomatic-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"ms_symptomatic_memo"}
+                                        defaultValue={"\ "}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -174,7 +176,7 @@ export function Medical({
                                         labelName="lpcontraindications-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"lpcontraindications_memo"}
+                                        defaultValue={"\ "}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -194,7 +196,7 @@ export function Medical({
                                         labelName="mricontraindications-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"mricontraindications_memo"}
+                                        defaultValue={"\ "}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />
@@ -214,7 +216,7 @@ export function Medical({
                                         labelName="petcontraindications-memo"
                                         labelPrompt=""
                                         labelStyles="w-[1rem]"
-                                        defaultValue={"petcontraindications_memo"}
+                                        defaultValue={"\ "}
                                         onBlur={changeHandler}
                                         onKeyDown={changeHandler}
                                     />

@@ -10,16 +10,21 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
+
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
+
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
+import Registry from "@/app/(pages)/subjects/(registry)/registry";
+import { Longitudinal } from "./Longitudinal";
+
 
 function Header({
   currIndex,
@@ -256,11 +261,11 @@ export function Subjects({
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
     "Cognitive Profile": () => <Cognitive />,
-    "Registry": () => <PlaceholderComponent />,
-    "Longitudinal": () => <PlaceholderComponent />,
+    "Registry": () => <Registry />,
+    "Longitudinal": () => <Longitudinal />,
     "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
