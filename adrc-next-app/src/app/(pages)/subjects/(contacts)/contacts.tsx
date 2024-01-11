@@ -90,10 +90,6 @@ export function PopupWindow({ togglePopup, state, changeHandler, currContacts }:
       color = "bg-purple-200"
     }
 
-    useEffect(() => {
-      console.log(currContacts)
-    }, [currContacts.subject_id])
-
     return (
       <div className= "top-0 left-0 w-full h-full flex justify-center items-center z-50">
         <div className= {"w-fit flex flex-col items-center rounded-md p-4 space-y-5 " + color}>
