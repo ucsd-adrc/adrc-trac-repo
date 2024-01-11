@@ -54,7 +54,7 @@ export interface mri_Data {
         header: 'Protocol',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={protocolDatalist}
@@ -66,7 +66,7 @@ export interface mri_Data {
         header: 'Scanned',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={confirmation}
@@ -83,7 +83,7 @@ export interface mri_Data {
         header: 'Scan Type',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={scanTypeDatalist}
@@ -94,7 +94,7 @@ export interface mri_Data {
         accessorKey: 'Scanner_location',
         header: 'Scanner Location',
         cell: info => (
-          <input title='Scanner Location' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='Scanner Location' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
@@ -102,7 +102,7 @@ export interface mri_Data {
         header: 'In Osirix',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={confirmation}
@@ -113,7 +113,7 @@ export interface mri_Data {
         accessorKey: 'VMRIanalyzed',
         header: 'VMRI Analyzed',
         cell: info => (
-          <input title='VMRI Analyzed' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='VMRI Analyzed' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
@@ -133,7 +133,7 @@ export interface mri_Data {
         header: 'Protocol',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={protocolDatalist}
@@ -154,49 +154,49 @@ export interface mri_Data {
         accessorKey: 'ADRC_Visit',
         header: 'ADRC Visit',
         cell: info => (
-          <input title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />
+          <input className="w-10" title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'CC_Extracted',
         header: 'CC Extracted',
         cell: info => (
-          <input title='CC Extracted' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='CC Extracted' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'CSF_ID',
         header: 'CSF ID',
         cell: info => (
-          <input title='CSF ID' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='CSF ID' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'Analyzed',
         header: 'Analyzed',
         cell: info => (
-          <input title='Analyzed' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='Analyzed' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'BioStac_Collected',
         header: 'BioStac Collected',
         cell: info => (
-          <input title='BioStac Collected' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='BioStac Collected' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'BioStac_Sent',
         header: 'BioStac Sent',
         cell: info => (
-          <input title='BioStac Sent' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='BioStac Sent' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
         accessorKey: 'Local_Lab_sent',
         header: 'Local Lab Sent',
         cell: info => (
-          <input title='Local Lab Sent' type='text' defaultValue={info.getValue() as string} />
+          <input className="w-20" title='Local Lab Sent' type='text' defaultValue={info.getValue() as string} />
         )
       },
       {
@@ -214,7 +214,7 @@ export interface mri_Data {
         header: 'Protocol',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={protocolDatalist}
@@ -231,7 +231,7 @@ export interface mri_Data {
         header: 'Scan Type',
         cell: info => (
             <Dropdown
-              className="text-xs"
+              className="text-sm"
               labelName={''}
               labelPrompt={''}
               datalist={scanTypeDatalist}
@@ -243,7 +243,7 @@ export interface mri_Data {
         header: 'Image Available',
         cell: info => (
             <Dropdown
-              className="text-xs"
+              className="text-sm"
               labelName={''}
               labelPrompt={''}
               datalist={confirmation}
@@ -258,7 +258,7 @@ export interface mri_Data {
         header: 'Protocol',
         cell: info => (
           <Dropdown
-            className="text-xs"
+            className="text-sm"
             labelName={''}
             labelPrompt={''}
             datalist={protocolDatalist}
@@ -274,7 +274,7 @@ export interface mri_Data {
         accessorKey: 'ADRC_Visit',
         header: 'ADRC Visit',
         cell: info => (
-          <input title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />
+          <input className="w-10" title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />
         )
       },
       {
@@ -282,7 +282,7 @@ export interface mri_Data {
         header: 'Status',
         cell: info => (
             <Dropdown
-              className="text-xs"
+              className="text-sm"
               labelName={''}
               labelPrompt={''}
               datalist={statusDatalist}

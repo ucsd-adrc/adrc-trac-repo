@@ -22,6 +22,8 @@ import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetSta
 import { createQueryString } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
+import { Lab_Testing } from "./(lab-testing)/lab_testing";
+
 
 function Header({
                   currIndex,
@@ -333,7 +335,7 @@ export function Subjects({
     "📖 STATUS": () => <PlaceholderComponent />,
     "📖 VISITS": () => <PlaceholderComponent />,
     "📖 SCORES-BBL": () => <PlaceholderComponent />,
-    "📖 LAB/TESTING": () => <PlaceholderComponent />,
+    "📖 LAB/TESTING": () => <Lab_Testing />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject && currSubject.id} />,
     Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
   } as const;

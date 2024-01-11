@@ -62,22 +62,24 @@ export function Lab_Testing(props: Lab_TestingProps) {
     return (
 
     <div className="p-4">
+   
     
-        <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
+      <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
 
-        <div className='flex'>
-            <DataTable<mri_Data>
-            data={mri_data}
-            columns={columns_mri}
-            editable={true}
-            setData={mri_setData}
-            />
-        </div>
+      <div className='flex border border-black rounded-md shadow-md'>
+          <DataTable<mri_Data>
+          data={mri_data}
+          columns={columns_mri}
+          editable={true}
+          setData={mri_setData}
+          />
+      </div>
+
 
 
         <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
 
-        <div className='flex'>
+        <div className='flex border border-black rounded-md shadow-md'>
             <DataTable<lp_Data>
             data={lp_data}
             columns={columns_lp}
@@ -88,7 +90,7 @@ export function Lab_Testing(props: Lab_TestingProps) {
 
         <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
 
-        <div className='flex'>
+        <div className='flex border border-black rounded-md shadow-md'>
             <DataTable<pet_Data>
             data={pet_data}
             columns={columns_pet}
@@ -99,7 +101,7 @@ export function Lab_Testing(props: Lab_TestingProps) {
 
         <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
 
-        <div className='flex'>
+        <div className='flex border border-black rounded-md shadow-md'>
             <DataTable<pulse_Data>
             data={pulse_data}
             columns={columns_pulse}
