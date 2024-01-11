@@ -18,36 +18,35 @@ SELECT
 	is_from_ucsd,
 	is_from_adrc,
 	is_promatora,
-	COALESCE(staff_type_id, 0) 		AS staff_type_id,
-	COALESCE(staff_location_id,0) 	AS staff_location_id,
-	COALESCE(staff_url, "") 		AS staff_url,
+	COALESCE(staff_type_id, 0)          AS staff_type_id,
+	COALESCE(staff_location_id,0)       AS staff_location_id,
+	COALESCE(staff_url, '')             AS staff_url,
 	first_name,
-	COALESCE(middle_name, "")		AS middle_name,
-	COALESCE(middle_name, "")		AS middle_name,
+	COALESCE(middle_name, '')           AS middle_name,
 	last_name,
-	COALESCE(credentials, "") 		AS credentials,
-	COALESCE(organization, "") 		AS organization,
-	COALESCE(department, "") 		AS department,
-	COALESCE(medical_group, "")  	AS medical_group,
-	COALESCE(outreach_speciality, "")  	AS outreach_speciality,
-	COALESCE(ucsd_mail_code, "") 	AS ucsd_mail_code,
-	COALESCE(email_alternate, "")	AS email_alternate,
-	COALESCE(tel_primary, "") 		AS tel_primary,
-	COALESCE(tel_primary_ext, "")	AS tel_primary_ext,
-	COALESCE(fax_primary, "")		AS fax_primary,
-	COALESCE(fax_primary_note, "")  AS fax_primary_note,
-	COALESCE(address1_street1, "")	AS address1_street1,
-	COALESCE(address1_street2, "")	AS address1_street2,
-	COALESCE(address1_city, "")     AS address1_city,
-	COALESCE(address1_state, "") 	AS address1_state,
-	COALESCE(address1_zip, "")		AS address1_zip,
+	COALESCE(credentials, '')           AS credentials,
+	COALESCE(organization, '')          AS organization,
+	COALESCE(department, '')            AS department,
+	COALESCE(medical_group, '')         AS medical_group,
+	COALESCE(outreach_speciality, '')   AS outreach_speciality,
+	COALESCE(ucsd_mail_code, '')        AS ucsd_mail_code,
+	COALESCE(email_alternate, '')       AS email_alternate,
+	COALESCE(tel_primary, '')           AS tel_primary,
+	COALESCE(tel_primary_ext, '')       AS tel_primary_ext,
+	COALESCE(fax_primary, '')           AS fax_primary,
+	COALESCE(fax_primary_note, '')      AS fax_primary_note,
+	COALESCE(address1_street1, '')      AS address1_street1,
+	COALESCE(address1_street2, '')      AS address1_street2,
+	COALESCE(address1_city, '')         AS address1_city,
+	COALESCE(address1_state, '')        AS address1_state,
+	COALESCE(address1_zip, '')          AS address1_zip,
 	outreach_visit_date,
-	COALESCE(visit_notes, "")		AS visit_notes
+	COALESCE(visit_notes, '')           AS visit_notes
 `
 
 var staffQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", staffSelectClause, staffTablename, orderClause)
-var staffQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = ?\n%s", staffSelectClause, staffTablename, orderClause)
-var staffQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > ?\n%s\nLIMIT ?", staffSelectClause, staffTablename, orderClause)
+var staffQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", staffSelectClause, staffTablename, orderClause)
+var staffQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", staffSelectClause, staffTablename, orderClause)
 
 var staffQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)

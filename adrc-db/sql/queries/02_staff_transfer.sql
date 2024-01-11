@@ -9,7 +9,31 @@ INSERT INTO adrc.tbl_staff
     organization,
     department,
     tel_primary,
-    fax_primary
+    fax_primary,
+    is_active,
+    inactive_date,
+    has_physician,
+    is_from_ucsd,
+    is_from_adrc,
+    is_promatora,
+    staff_type_id,
+    staff_location_id,
+    staff_url,
+    credentials,
+    medical_group,
+    outreach_speciality,
+    ucsd_mail_code,
+    email_primary,
+    email_alternate,
+    tel_primary_ext,
+    fax_primary_note,
+    address1_street1,
+    address1_street2,
+    address1_city,
+    address1_state,
+    address1_zip,
+    outreach_visit_date,
+    visit_notes
 )
 SELECT
     staff_rec_id                AS id,
@@ -21,6 +45,37 @@ SELECT
     staff_organization          AS organization,
     staff_department            AS department,
     REGEXP_REPLACE(staff_tel_primary, '[^0-9]', '', 'g')        AS tel_primary,
-    REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '', 'g')    AS fax_primary
-FROM transfer.tbl_staff
-ORDER BY staff_rec_id
+    REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '', 'g')    AS fax_primary,
+    staff_active_ck             AS is_active, 
+    inactive_date               AS inactive_date,
+    staff_physician_ck          AS has_physician,
+    staff_ucsd_ck               AS is_from_ucsd,
+    staff_adrc_ck               AS is_from_adrc,
+    staff_prom_ck               AS is_promatora,
+    staff_type_rec_id           AS staff_type_id, 
+    C.id                        AS staff_location_id,
+    staff_url                   AS staff_url,  
+    staff_credential            AS credentials,
+    staff_medical_group         AS medical_group, 
+    outreach_speciality         AS outreach_speciality, 
+    staff_ucsd_mail_code        AS ucsd_mail_code, 
+    staff_email_primary         AS email_primary, 
+    staff_email_alternate       AS email_alternate, 
+    staff_tel_primary_ext       AS tel_primary_ext, 
+    staff_tel_fax_primary_note  AS fax_primary_note,
+    staff_address1_street1      AS address1_street1,
+    staff_address1_street2      AS address1_street2,
+    staff_address1_city         AS address1_city, 
+    LTRIM(staff_address1_state) AS address1_state,
+    staff_address1_zip          AS address1_zip, 
+    outreach_visit_made         AS outreach_visit_date, 
+    staff_visit_notes           AS visit_notes
+FROM transfer.tbl_staff AS a
+LEFT JOIN transfer.combo_staff_location AS B 
+    ON A.location_rec_id = B.location_rec_id
+LEFT JOIN adrc.combo_staff_location AS C 
+    ON  B.locaton_suite = C.suite
+    AND B.location_room = C.room
+ORDER BY staff_rec_id;
+
+SELECT setval('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));

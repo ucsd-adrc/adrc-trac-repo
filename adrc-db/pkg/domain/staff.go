@@ -16,8 +16,8 @@ type Staff struct {
 	IsFromUCSD         bool      `json:"is_from_ucsd"`
 	IsFromADRC         bool      `json:"is_from_adrc"`
 	IsPromatora        bool      `json:"is_promatora"`
-	StaffTypeID        int64     `json:"staff_type_id"`
-	StaffLocationID    int64     `json:"staff_location_id"`
+	StaffTypeID        int64     `json:"staff_type_id" validate:"omitempty"`
+	StaffLocationID    int64     `json:"staff_location_id" validate:"omitempty"`
 	StaffURL           string    `json:"staff_url"`
 	FirstName          string    `json:"first_name" validate:"required"`
 	MiddleName         string    `json:"middle_name"`
