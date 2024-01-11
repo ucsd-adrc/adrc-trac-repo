@@ -191,22 +191,23 @@ export function useChangeHandler<Data extends { id: number }>(
     // e.g. handle any unique field updates (e.g. subject.initial generation)
     callback(newData)
 
+    // conditionally generate a POST/PATCH request
+    const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ''}`, {
+      method: data.id ? "PATCH" : "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData)
+    })
+
     // push changes to db using passed in endpoint's PATCH handler
-    fetch(`${endpoint}/${data.id}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ [fieldname]: newVal })
-      }
-    )
-    .catch(err => console.log(err))
+    fetch(request)
+    .catch(err => console.error(err))
     .then(res => {
       if (!res?.ok) {
-        console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`)
+        console.error(`${res?.status??'NO STATUS'} ${res?.statusText??'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`)
       } else {
-        console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`)
+        console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
       }
     })
 
