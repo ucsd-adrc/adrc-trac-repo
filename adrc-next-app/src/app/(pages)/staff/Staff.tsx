@@ -362,7 +362,7 @@ export default function Staff({
 
     setTableData(table_data);
     setStaffData(staffList[currIndex])
-  })
+  }, [tableData, data])
 
   const goToFirst = () => {
     setIndex(0);
@@ -391,9 +391,9 @@ export default function Staff({
           <SearchBar />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
-        <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
+        {/* <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
           <DataTable columns={columns} data={tableData} setData={setTableData} />
-        </section>
+        </section> */}
         <section id="staffInfo">
           <StaffInfo staffData={data}/>
         </section>
