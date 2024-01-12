@@ -37,7 +37,7 @@ export function Contacts({
     }
     setContactType(state);
   };
-  const [showPopup, setShowPopup] = useState(false);
+  const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
