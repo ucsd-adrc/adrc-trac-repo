@@ -6,9 +6,24 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_recruitment: `${BASE_URL}/subject_recruitment`,
+  subject_medical: `${BASE_URL}/subject_medical`,
+  contacts: `${BASE_URL}/contacts`,
 } as const
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
+} as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -34,68 +49,6 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
     👓
   </Link>
 }
-
-export type datestr = string | null;
-export const DefaultSubject = {
-  first_name: "",
-  middle_name: "",
-  last_name: "",
-  initials: "",
-  id: 1,
-  regtry_id: 0,
-  recruitment_exclude_all_protocols: false,
-  recruitment_exclude_all_date: "" as datestr,
-  recruitment_exclude_all_reason: "",
-  recruitment_referral_source_id: 0,
-  recruitment_referral_is_nonprof: false,
-  recruitment_facilitating_program_id: 0,
-  recruitment_initial_contact_date: "" as datestr,
-  recruitment_referral_comments: "",
-  recruitment_comments: "",
-  recruitment_packet_mailed_date_1: "" as datestr,
-  recruitment_packet_mailed_date_2: "" as datestr,
-  recruitment_signed_auth_received: "",
-  recruitment_perm_provide_enrollment_status_receive_date: "" as datestr,
-  recruitment_enrollment_status_send_date: "" as datestr,
-};
-export type SubjectData = typeof DefaultSubject
-
-
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
-}
-
-
-export const MAIN_PAGES = {
-  Home: "/",
-  Protocols: "/protocols",
-  Subjects: "/subjects",
-  "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
-  Administration: "/administration",
-} as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
@@ -227,12 +180,20 @@ export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
 })
 
-export const CHECK_OPTIONS_CONTACTS_AUTOCOPY_MAP = ({
-  subject_contact_autocopy,
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
+  autopsy_contact,
 } : {
-  subject_contact_autocopy: boolean,
+  autopsy_contact: boolean,
 }) => ({
-  "subject_contact_autocopy": { label: "Autocopy Contact", checked: subject_contact_autocopy },
+  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+})
+
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({
+  exclude_all_protocols,
+}: {
+  exclude_all_protocols: boolean
+}) => ({
+  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
 })
 
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
@@ -445,3 +406,31 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List \n Professional Contacts": "",
   "tbl_subject_contacts_list": "",
  } as const
+
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
+
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
+} as const
