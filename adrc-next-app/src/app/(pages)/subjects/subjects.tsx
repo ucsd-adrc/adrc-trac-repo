@@ -11,7 +11,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
