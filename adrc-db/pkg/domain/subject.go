@@ -7,28 +7,19 @@ import (
 )
 
 type Subject struct {
-	ID                     int64     `json:"id" validate:"isdefault"`
-	CreateDate             time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy               string    `json:"create_by" validate:"required"`
-	RegtryId               int64     `json:"regtry_id" validate:"omitempty"`
-	FirstName              string    `json:"first_name" validate:"required"`
-	MiddleName             string    `json:"middle_name"`
-	LastName               string    `json:"last_name" validate:"required"`
-	Initials               string    `json:"initials" validate:"isdefault"`
-	ExcludeAll             Bool      `json:"recruitment_exclude_all_protocols"`
-	ExcludeProtocolsDate   NullDate  `json:"recruitment_exclude_all_date" validate:"omitempty"`
-	ExcludeProtocolsReason string    `json:"recruitment_exclude_all_reason"`
-	ReferralSourceID       int       `json:"recruitment_referral_source_id"`
-	ReferralIsNonProf      Bool      `json:"recruitment_referral_is_nonprof"`
-	FacilitatingProgramID  int       `json:"recruitment_facilitating_program_id"`
-	InitialContactDate     NullDate  `json:"recruitment_initial_contact_date" validate:"omitempty"`
-	ReferralComments       string    `json:"recruitment_referral_comments"`
-	RecruitmentComments    string    `json:"recruitment_comments"`
-	PacketMailedDate1      NullDate  `json:"recruitment_packet_mailed_date_1" validate:"omitempty"`
-	PacketMailedDate2      NullDate  `json:"recruitment_packet_mailed_date_2" validate:"omitempty"`
-	SignedAuthRcvdDate     NullDate  `json:"recruitment_signed_auth_received" validate:"omitempty"`
-	PermissionStatusDate   NullDate  `json:"recruitment_perm_provide_enrollment_status_receive_date" validate:"omitempty"`
-	EnrollmentStatusDate   NullDate  `json:"recruitment_enrollment_status_send_date" validate:"omitempty"`
+	ID         int64     `json:"id" validate:"isdefault"`
+	CreateDate time.Time `json:"create_date" validate:"omitempty"`
+	CreateBy   string    `json:"create_by" validate:"required"`
+	RegtryId   int64     `json:"regtry_id" validate:"omitempty"`
+	FirstName  string    `json:"first_name" validate:"required"`
+	MiddleName string    `json:"middle_name"`
+	LastName   string    `json:"last_name" validate:"required"`
+	Initials   string    `json:"initials" validate:"isdefault"`
+	// ReferringPhysicianName string    `json:"recruitment_referring_physician_name"`
+	// HispanicStatus         string    `json:"demographic_hispanic"`
+	// PrimaryLanguage        string    `json:"demographic_primary_language"`
+	// LastDiagnosis          string    `json:"last_dx"`
+	// ContactDiagnosis       string    `json:"contact_dx"`
 }
 
 type SubjectAccessor interface {

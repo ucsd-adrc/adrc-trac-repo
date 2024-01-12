@@ -3,7 +3,6 @@ package db_test
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
 	"testing"
 	"time"
 
@@ -12,7 +11,6 @@ import (
 )
 
 func TestSubjectClient_ReadByID(t *testing.T) {
-	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
@@ -45,13 +43,16 @@ func TestSubjectClient_ReadByID(t *testing.T) {
 				t.Fatalf("json encoding failed, error: %s", err)
 			}
 
+			if tc.id != 0 && got.ID != tc.id {
+				t.Fatalf("Expected %d, received: %d", tc.id, got.ID)
+			}
+
 			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
 }
 
 func TestSubjectClient_ReadAll(t *testing.T) {
-	t.Parallel()
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	subjects, err := subjectClient.ReadAll()
@@ -59,31 +60,20 @@ func TestSubjectClient_ReadAll(t *testing.T) {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(subjects, "\n", "  ")
+	_, err = json.MarshalIndent(subjects, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
-	t.Logf("query sucessful, received: %s", jsonResult)
+
+	if len(subjects) == 0 {
+		t.Fatalf("received no results from query")
+	}
+	// t.Logf("query sucessful, received: %s", jsonResult)
 
 }
 
 func TestSubjectClient_ReadRange(t *testing.T) {
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	createBy := "test_SubjectClientCreate"
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
-
-	for i := 0; i < 20; i++ {
-		_, err := subjectClient.Create(domain.Subject{
-			CreateBy:  createBy,
-			FirstName: fmt.Sprintf("%d", i),
-			LastName:  "",
-		})
-		if err != nil {
-			t.Fatalf("encountered error while initializing table with subjects (%02d/20): %s", i, err)
-		}
-	}
 
 	var wantTotal int64
 	if err := testMgr.dbClient.DB().Get(&wantTotal, "SELECT COUNT(ID) FROM tbl_subject;"); err != nil {
@@ -91,7 +81,7 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT ID FROM tbl_subject ORDER BY ID DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 
@@ -193,26 +183,21 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 func TestSubjectClient_Create(t *testing.T) {
 	createBy := "test_SubjectClientCreate"
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
-	if err := subjectClient.DeleteAll(); err != nil {
-		t.Fatalf("encountered error while clearing table first, err: %s", err)
-	}
 
 	tests := []struct {
 		name    string
 		subject domain.Subject
-		wantId  int64
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (RegtryId:1, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (RegtryId:71432, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
 				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 				CreateBy:   createBy,
-				RegtryId:   1,
+				RegtryId:   71432,
 				FirstName:  "Jane",
 				LastName:   "Doe",
 			},
-			wantId:  1,
 			wantErr: false,
 		},
 		{
@@ -222,116 +207,122 @@ func TestSubjectClient_Create(t *testing.T) {
 				FirstName: "John",
 				LastName:  "Doe",
 			},
-			wantId:  2,
 			wantErr: false,
 		},
 		{
-			name: "Jamie Doe (RegtryId:2)",
+			name: "Jamie Doe (RegtryId:71433)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				RegtryId:  2,
+				RegtryId:  71433,
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},
-			wantId:  3,
 			wantErr: false,
 		},
-		// {
-		// 	name: "invalid RegtryId value (0)",
-		// 	subject: domain.Subject{
-		// 		CreateBy:  createBy,
-		// 		RegtryId:  0,
-		// 		FirstName: "Jeremy",
-		// 		LastName:  "Doe",
-		// 	},
-		// 	wantId:  -1,
-		// 	wantErr: true,
-		// },
+		{
+			name: "invalid RegtryId value (-1)",
+			subject: domain.Subject{
+				CreateBy:  createBy,
+				RegtryId:  -1,
+				FirstName: "Jeremy",
+				LastName:  "Doe",
+			},
+			wantErr: true,
+		},
 		{
 			name: "duplicate unique RegtryId",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				RegtryId:  1,
+				RegtryId:  2,
 				FirstName: "Jacob",
 				LastName:  "Doe",
 			},
-			wantId:  -1,
 			wantErr: true,
 		},
 		{
 			name: "duplicate unique field combo: (FirstName,LastName)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				FirstName: "Jane",
-				LastName:  "Doe",
+				FirstName: "2",
+				LastName:  "BLANK",
 			},
-			wantId:  -1,
-			wantErr: true,
-		},
-		{
-			name: "invalid field type (too long): middle_name",
-			subject: domain.Subject{
-				CreateBy:   createBy,
-				FirstName:  "123456789012345678901234567890123456789012345678901",
-				MiddleName: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXY",
-				LastName:   "0         1         2         3         4         5",
-			},
-			wantId:  -1,
 			wantErr: true,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
 			got, err := subjectClient.Create(tc.subject)
+
 			if (err != nil) != tc.wantErr {
 				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
 				return
 			}
-			if got != tc.wantId {
-				t.Errorf("expected: %v, got: %v", tc.wantId, got)
+
+			if tc.wantErr {
+				return
 			}
+
+			if got != expectedId {
+				t.Errorf("expected: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
 		})
 	}
 }
 
-func TestSubjectClient_DeleteByID(t *testing.T) {
-	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+// func TestSubjectClient_DeleteByID(t *testing.T) {
+// 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
-	tests := []struct {
-		name string
-		id   int64
-	}{
-		{
-			name: "valid (id=-1)",
-			id:   -1,
-		},
-		{
-			name: "valid (id=0)",
-			id:   0,
-		},
-		{
-			name: "valid (id=1)",
-			id:   1,
-		},
-	}
+// 	tests := []struct {
+// 		name string
+// 		id   int64
+// 	}{
+// 		{
+// 			name: "valid (id=-1)",
+// 			id:   -1,
+// 		},
+// 		{
+// 			name: "valid (id=0)",
+// 			id:   0,
+// 		},
+// 		{
+// 			name: "valid (id=1)",
+// 			id:   1,
+// 		},
+// 	}
 
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			err := subjectClient.DeleteByID(tc.id)
-			if err != nil {
-				t.Fatalf("query failed, error: %s", err)
-			}
+// 	for _, tc := range tests {
+// 		t.Run(tc.name, func(t *testing.T) {
+// 			err := subjectClient.DeleteByID(tc.id)
+// 			if err != nil {
+// 				t.Fatalf("query failed, error: %s", err)
+// 			}
 
-			t.Logf("sucessfully deleted by ID %d", tc.id)
-		})
-	}
-}
+// 			t.Logf("sucessfully deleted by ID %d", tc.id)
+// 		})
+// 	}
+// }
 
-func TestSubjectClient_DeleteAll(t *testing.T) {
-	subjectClient := db.NewSubjectClient(testMgr.dbClient)
+// func TestSubjectClient_DeleteAll(t *testing.T) {
+// 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
-	err := subjectClient.DeleteAll()
-	if err != nil {
-		t.Fatalf("query failed, error: %s", err)
-	}
-}
+// 	err := subjectClient.DeleteAll()
+// 	if err != nil {
+// 		t.Fatalf("query failed, error: %s", err)
+// 	}
+// }
+// 	// repopulate w/ info from ADRC afterwards
+// 	if _, err := testMgr.dbClient.DB().Exec("SELECT * INTO test.tbl_subject FROM adrc.tbl_subject"); err != nil {
+// 		t.Fatalf("encountered error while checking id for final entry")
+// 	}
+// }

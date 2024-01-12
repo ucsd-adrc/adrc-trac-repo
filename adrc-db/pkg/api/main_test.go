@@ -2,6 +2,8 @@ package api_test
 
 import (
 	"bytes"
+	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -33,7 +35,7 @@ func TearDown() {
 }
 
 func Setup() {
-	testMgr.dbClient = db.InitializeMySqlClient(true)
+	testMgr.dbClient = db.InitializePGSqlClient(true)
 	testMgr.v = api.InitializeValidator()
 	testMgr.r = api.InitializeRouter(testMgr.dbClient, testMgr.v)
 }
@@ -43,6 +45,23 @@ func TestMain(m *testing.M) {
 	exit := m.Run()
 	TearDown()
 	os.Exit(exit)
+}
+
+func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t *testing.T) string {
+	data, err := client.ReadByID(id)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return string(`{"data":[]}`)
+		}
+		t.Fatalf("generateExpectedGetBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.GetRenderer([]T{data}))
+	if err != nil {
+		t.Fatalf("generateExpectedGetBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
 }
 
 func ValidateHandlerResponse(tc handlerTestCase, t *testing.T) {
@@ -93,14 +112,21 @@ func ValidateHandlerResponseV2[T any](tc handlerTestCase, t *testing.T) {
 		t.Errorf("expected no errors while validating response body, got: %v", validErr)
 	}
 
-	gotValues := reflect.ValueOf(got)
-	expValues := reflect.ValueOf(exp)
-	for i := 0; i < gotValues.NumField(); i++ {
-		gotField := gotValues.Field(i)
-		expField := expValues.Field(i)
+	if len(got.Data) != len(exp.Data) {
+		t.Errorf("expected %d entries, got: %d", len(exp.Data), len(got.Data))
+	}
 
-		if !gotField.Equal(expField) {
-			t.Errorf("expected body: %s\ngot: %s", gotField, expField)
+	for i := 0; i < len(got.Data); i++ {
+		gotValues := reflect.ValueOf(got.Data[i])
+		expValues := reflect.ValueOf(exp.Data[i])
+		for j := 0; j < gotValues.NumField(); j++ {
+			fieldName := gotValues.Type().Field(j).Name
+			gotField := gotValues.Field(j)
+			expField := expValues.Field(j)
+
+			if !gotField.Equal(expField) {
+				t.Errorf("\nData[%d].%s\n%-10s: %v\n%-10s: %v", i, fieldName, "expected", expField, "got", gotField)
+			}
 		}
 	}
 }
@@ -176,4 +202,169 @@ func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *t
 	req.Header.Set("content-type", "application/json")
 
 	return req
+}
+
+func GenerateRequest(endpoint string, method string, payloadMap map[string]interface{}, params map[string]string, t *testing.T) *http.Request {
+	payload, err := json.Marshal(payloadMap)
+	if err != nil {
+		t.Fatalf("GeneratePatchRequestV2: issue encountered while generating payload: %s", err)
+	}
+
+	ctx := chi.NewRouteContext()
+	for k, v := range params {
+		ctx.URLParams.Add(k, v)
+	}
+
+	req := httptest.NewRequest(method, endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
+}
+
+func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, expectedErr bool, t *testing.T) {
+	// Validate HTTP repsonse headers first
+	if !reflect.DeepEqual(res.Header, jsonHeader) {
+		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
+	}
+
+	// Attempt to read response body
+	var data []byte
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("unexpected error while reading response body, got: %v", err)
+	}
+
+	// handle errors first
+	if res.StatusCode != 200 && res.StatusCode != 201 {
+		var errMsg struct {
+			Status string
+			Error  string
+		}
+		parseErrMsgErr := json.Unmarshal(data, &errMsg)
+		if (parseErrMsgErr == nil) != expectedErr {
+			t.Errorf("expected error: %t, got: %v", expectedErr, errMsg)
+		}
+
+		return
+	}
+
+	// Attempt to parse response body as JSON
+	var gotEntry struct {
+		Data T
+	}
+	var gotData struct {
+		Data []T
+	}
+	var postResp struct {
+		ID int64
+	}
+
+	parseEntryErr := json.Unmarshal(data, &gotEntry)
+	parseDataErr := json.Unmarshal(data, &gotData)
+	parsePostErr := json.Unmarshal(data, &postResp)
+
+	if parseEntryErr == nil && isNotDefault(gotEntry.Data) {
+		gotData.Data = []T{gotEntry.Data}
+	} else if parseDataErr == nil && isNotDefault(gotData.Data) {
+		// pass
+	} else if parsePostErr == nil && isNotDefault(postResp) {
+		// dynamically populate the "ID" field of generic T
+		// -- relies on faith that ID exists in all fields
+		var responseStruct T
+		idFieldName := "ID"
+		idField := reflect.ValueOf(&responseStruct).Elem().FieldByName(idFieldName)
+		if !idField.IsValid() && !idField.CanSet() {
+			t.Errorf("expected field [%s] not found in type [%T]", idFieldName, responseStruct)
+		}
+		idField.SetInt(postResp.ID)
+
+		// place the generated struct using parsed ID from response into
+		// list of entries to get validated
+		gotData.Data = []T{responseStruct}
+	} else {
+		t.Errorf("unknown json response format, got: %v", data)
+
+	}
+
+	// Attempt to validate struct
+	if validErr := testMgr.v.Struct(gotData); validErr != nil {
+		t.Errorf("unexpected errors while validating response body, got: %v", validErr)
+	}
+
+	// Basically db_test package's ValidateQueryResponse for each entry received
+	for _, got := range gotData.Data {
+		gotValues := reflect.ValueOf(got)
+
+		// use a map to track the payload fields that got validated
+		validatedFields := make(map[string]bool)
+		for fieldName := range payloadMap {
+			validatedFields[fieldName] = false
+		}
+
+		gotTypes := gotValues.Type()
+		for i := 0; i < gotValues.NumField(); i++ {
+			field := gotTypes.Field(i)
+			fieldName := field.Tag.Get("json")
+			if fieldName == "" {
+				continue // skip if no json tag
+			}
+
+			expectedValue, ok := payloadMap[fieldName]
+			if !ok {
+				continue // skip if not included in payload
+			}
+
+			gotValue := gotValues.Field(i).Interface()
+			if !reflect.DeepEqual(gotValue, expectedValue) {
+				t.Errorf("field %s: expected %T<%v>, got %T<%v>", fieldName, expectedValue, expectedValue, gotValue, gotValue)
+			}
+
+			// update map to indiate that the field got validated
+			validatedFields[fieldName] = true
+		}
+
+		// verify entire payload was validated
+		for fieldName, wasValidated := range validatedFields {
+			if !wasValidated {
+				t.Errorf("missing expected field: %s", fieldName)
+			}
+		}
+	}
+}
+
+var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
+
+func getNextID(dest interface{}, tableName string) error {
+	query := `
+		SELECT last_value + increment_by
+		FROM pg_sequences
+		WHERE sequencename = $1 AND schemaname = 'test';
+	`
+	sequenceName := fmt.Sprintf(`%s_id_seq`, tableName)
+	return testMgr.dbClient.DB().Get(dest, query, sequenceName)
+}
+
+func isNotDefault(Data interface{}) bool {
+	dataValue := reflect.ValueOf(Data)
+
+	// handle slices: check for any non-default entries
+	if dataValue.Kind() == reflect.Slice {
+		// empty slice if fine
+		if dataValue.Len() == 0 {
+			return true
+		}
+
+		for i := 0; i < dataValue.Len(); i++ {
+			dataEntry := dataValue.Index(i)
+			if dataEntry.IsValid() && !dataEntry.IsZero() {
+				return true
+			}
+		}
+
+		// only contains default values within
+		return false
+	}
+
+	// handle any other types
+	return dataValue.IsValid() && !dataValue.IsZero()
 }

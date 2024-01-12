@@ -149,12 +149,13 @@ const StaffInfo = ({ className, ...props }: {
                   labelName="suiterm"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
+                  inputStyles="w-48"
                 />
                 <FormField
                   inputType="number"
                   labelName="mailCode"
                   labelPrompt="Mail Code"
-                  labelStyles={staffAffilStyles}
+                  labelStyles="w-20"
                 />
               </div>
             </div>
@@ -168,7 +169,7 @@ const StaffInfo = ({ className, ...props }: {
                 inputType="checkbox"
                 labelName="staffCharacteristics"
                 labelPrompt=""
-                inputStyles="justify-between"
+                inputStyles=""
                 checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
                   is_active: false,
                   is_physician: false,
@@ -177,7 +178,6 @@ const StaffInfo = ({ className, ...props }: {
                   is_promatora: false,
                 })}
                 className="grid gap-3 w-min -mt-3"
-                flipped
               />
             </div>
           </div>

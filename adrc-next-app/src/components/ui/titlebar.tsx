@@ -12,7 +12,6 @@ export default function Titlebar() {
         {Object.entries(MAIN_PAGES).map(([page, href]) => {
           const isActive = pathname == href;
           return <li key={page} className="">
-            {href == "#" ? undefined : (
               <Link
                 href={href}
                 className={
@@ -22,7 +21,6 @@ export default function Titlebar() {
               >
                 {page}
               </Link>
-            )}
           </li>
         })}
       </ol>
