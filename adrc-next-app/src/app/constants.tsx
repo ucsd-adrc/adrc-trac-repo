@@ -77,7 +77,7 @@ export type StaffData = {
   create_date: string;
   create_by: string;
   is_active: boolean;
-  inactive_date: Date;
+  inactive_date: string;
   has_physician: boolean;
   is_from_ucsd: boolean;
   is_from_adrc: boolean;
@@ -104,7 +104,7 @@ export type StaffData = {
   address1_city: string;
   address1_state: string;
   address1_zip: string;
-  outreach_visit_date: Date;
+  outreach_visit_date: string;
   visit_notes: string;
 };
 
