@@ -27,16 +27,16 @@ export function Contacts({
     subjectID: number,
   }) {
 
-  const togglePopup = (state: string) => {
+    const togglePopup = (state: string) => {
       if (state === "Close"){
         setShowPopup(false);
       } else {
         setShowPopup(true);
       }
-      setState(state);
+      setContactType(state);
     };
     const [showPopup, setShowPopup] = useState(false);
-    const [state, setState] = useState("Subject");
+    const [contactType, setContactType] = useState("Subject");
 
     const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
       DefaultContactsData,
@@ -71,7 +71,7 @@ export function Contacts({
           <KinInfoButton onClick={() => togglePopup("Kin")} />
         </div>
       </div>
-      {showPopup && state && <PopupWindow togglePopup={togglePopup} state={state} currContacts={contactsData} changeHandler={changeHandler} />}
+      {showPopup && contactType && <PopupWindow togglePopup={togglePopup} state={contactType} currContacts={contactsData} changeHandler={changeHandler} />}
     </div>
   );
 }
