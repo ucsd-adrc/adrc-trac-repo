@@ -71,7 +71,7 @@ export function Contacts({
           <KinInfoButton onClick={() => togglePopup("Kin")} />
         </div>
       </div>
-      {showPopup && state && <PopupWindow togglePopup={() => togglePopup("Close")} state={state} currContacts={contactsData} changeHandler={changeHandler} />}
+      {showPopup && state && <PopupWindow togglePopup={togglePopup} state={state} currContacts={contactsData} changeHandler={changeHandler} />}
     </div>
   );
 }
@@ -166,7 +166,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
 
           </div>
 
-          <div id="third _row" className="flex flex-row space-x-3 w-full">
+          <div id="third_row" className="flex flex-row space-x-3 w-full">
             <Dropdown
               labelName={"contact_for_scheduling"}
               labelPrompt={"Contact This Person For Scheduling?"}
@@ -305,7 +305,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             />
           </div>
 
-          <div id="nineth_row" className="flex flex-row space-x-3 w-full">
+          <div id="ninth_row" className="flex flex-row space-x-3 w-full">
             <FormField
               inputType="text"
               labelName="address_city"
