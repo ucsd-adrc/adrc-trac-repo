@@ -99,7 +99,7 @@ function GeneralDemographics() {
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level <br />(year):<InformationCircleIcon className="my-anchor-element h-5"/></label>
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):<InformationCircleIcon className="my-anchor-element h-5"/></label>
         <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
         
         <Tooltip anchorSelect=".my-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
