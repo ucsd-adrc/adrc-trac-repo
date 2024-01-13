@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 
@@ -11,7 +12,7 @@ import (
 )
 
 func generateExpectedSubjectMedicalBody(client domain.SubjectMedicalAccessor, subjectID int64, t *testing.T) string {
-	subjectmedical, err := client.ReadByID(subjectID)
+	subjectmedical, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
@@ -63,6 +64,85 @@ func TestSubjectMedicalHandler_GetSubjectMedical(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			handler.GetSubjectMedical(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
+func TestSubjectMedicalHandler_PatchSubjectMedical(t *testing.T) {
+	client := db.NewSubjectMedicalClient(testMgr.dbClient)
+	handler := api.NewSubjectMedicalHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 select-one update check] id:1 (ms_stroke => No): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke": "No"},
+			expected: map[string]interface{}{"ms_stroke": "No"},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:1 (ms_stroke => No): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke": "No"},
+			expected: map[string]interface{}{"ms_stroke": "No"},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:1 (ms_stroke => Unknown): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke": "Unknown"},
+			expected: map[string]interface{}{"ms_stroke": "Unknown"},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 text update check] id:1 (ms_stroke_note => something something): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke_memo": "something something"},
+			expected: map[string]interface{}{"ms_stroke_memo": "something something"},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:1 (ms_stroke_note => something something): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke_memo": "something something"},
+			expected: map[string]interface{}{"ms_stroke_memo": "something something"},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:1 (ms_stroke_note => ''): success",
+			id:       1,
+			payload:  map[string]interface{}{"ms_stroke_memo": ""},
+			expected: map[string]interface{}{"ms_stroke_memo": ""},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 check invalid id] id:0 (ms_stroke => No): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"ms_stroke": "No"},
+			expected: map[string]interface{}{"ms_stroke": nil},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectMedicalRoute, "PATCH", tc.payload, params, t)
+			handler.PatchSubjectMedical(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.SubjectMedical](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }

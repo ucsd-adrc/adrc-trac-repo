@@ -6,9 +6,10 @@ import (
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestSubjectMedicalClient_ReadByID(t *testing.T) {
+func TestSubjectMedicalClient_ReadBySubjectID(t *testing.T) {
 	subjectmedicalClient := db.NewSubjectMedicalClient(testMgr.dbClient)
 	maxID, err := subjectmedicalClient.GetMaxID()
 	if err != nil {
@@ -38,7 +39,7 @@ func TestSubjectMedicalClient_ReadByID(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := subjectmedicalClient.ReadByID(tc.id)
+			got, err := subjectmedicalClient.ReadBySubjectID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}
@@ -49,6 +50,100 @@ func TestSubjectMedicalClient_ReadByID(t *testing.T) {
 			}
 
 			t.Logf("query sucessful, received: %s", jsonResult)
+		})
+	}
+}
+
+func TestSubjectMedicalClient_Update(t *testing.T) {
+	subjectmedicalClient := db.NewSubjectMedicalClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		subjectMedical domain.SubjectMedical
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "[1 select-one update check] id:1 (ms_stroke => No): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{Stroke: "No"},
+			expectedFields: map[string]interface{}{"ms_stroke": "No"},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:1 (ms_stroke => No): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{Stroke: "No"},
+			expectedFields: map[string]interface{}{"ms_stroke": "No"},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:1 (ms_stroke => Unknown): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{Stroke: "Unknown"},
+			expectedFields: map[string]interface{}{"ms_stroke": "Unknown"},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 text update check] id:1 (ms_stroke_note => something something): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{StrokeMemo: "something something"},
+			expectedFields: map[string]interface{}{"ms_stroke_note": "something something"},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:1 (ms_stroke_note => something something): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{StrokeMemo: "something something"},
+			expectedFields: map[string]interface{}{"ms_stroke_note": "something something"},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:1 (ms_stroke_note => ''): success",
+			id:             1,
+			subjectMedical: domain.SubjectMedical{StrokeMemo: ""},
+			expectedFields: map[string]interface{}{"ms_stroke_note": ""},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 check invalid id] id:0 (ms_stroke => No): err no rows",
+			id:             0,
+			subjectMedical: domain.SubjectMedical{Stroke: "No"},
+			expectedFields: map[string]interface{}{"ms_stroke": nil},
+			wantErr:        true,
+		},
+		// {
+		// 	name:            "[6 check invalid date] id:1 (exclude_all_date => Unix Epoch): err",
+		// 	id:              1,
+		// 	recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: invalidDate, Valid: true}}},
+		// 	expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
+		// 	wantErr:         true,
+		// },
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := subjectmedicalClient.Update(tc.id, tc.subjectMedical, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.SubjectMedical](got, tc.expectedFields, t)
+			}
 		})
 	}
 }

@@ -40,6 +40,7 @@ SELECT
 `
 
 var subjectmedicalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectmedicalSelectClause, subjectmedicalTablename, orderClause)
+var subjectmedicalQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", subjectmedicalSelectClause, subjectmedicalTablename, orderClause)
 var subjectmedicalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
@@ -57,7 +58,7 @@ type subjectmedicalClient struct {
 // Return Staff entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client subjectmedicalClient) ReadByID(id int64) ([]domain.SubjectMedical, error) {
+func (client subjectmedicalClient) ReadBySubjectID(id int64) ([]domain.SubjectMedical, error) {
 	subjectmedical := []domain.SubjectMedical{}
 
 	err := client.DBClient.DB().Select(&subjectmedical, subjectmedicalQueryByID, id)
@@ -85,4 +86,37 @@ func (client subjectmedicalClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, subjectmedicalQueryMaxID)
 
 	return id, err
+}
+
+func (client subjectmedicalClient) readByID(id int64) (domain.SubjectMedical, error) {
+	subjectmedical := domain.SubjectMedical{}
+
+	err := client.DBClient.DB().Get(&subjectmedical, subjectmedicalQueryByID, id)
+
+	return subjectmedical, err
+}
+
+func (client subjectmedicalClient) Update(id int64, subjectmedical domain.SubjectMedical, fields []string) (domain.SubjectMedical, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(subjectmedicalTablename, subjectmedical, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptySubjectMedical := domain.SubjectMedical{}
+
+	subjectmedical.ID = id
+	if _, err := tx.NamedExec(query, subjectmedical); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectMedical, fmt.Errorf("UPDATE critical error on subjectmedical! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptySubjectMedical, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectmedicalTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectmedical! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }

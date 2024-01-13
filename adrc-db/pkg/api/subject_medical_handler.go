@@ -13,7 +13,8 @@ import (
 )
 
 const SubjectMedicalRoute = "/subject_medical"
-const SubjectMedicalIdUrlParam = "id"
+const SubjectMedicalIdUrlParam = "subject_id"
+const SubjectMedicalPatchIdUrlParam = "id"
 
 type SubjectMedicalHandler struct {
 	subjectmedicalClient domain.SubjectMedicalAccessor
@@ -41,7 +42,7 @@ func (handler *SubjectMedicalHandler) GetSubjectMedical(w http.ResponseWriter, r
 		return
 	}
 
-	subjectmedical, err := handler.subjectmedicalClient.ReadByID(int64(subjId))
+	subjectmedical, err := handler.subjectmedicalClient.ReadBySubjectID(int64(subjId))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectMedicalRenderer([]domain.SubjectMedical{}))
@@ -52,4 +53,35 @@ func (handler *SubjectMedicalHandler) GetSubjectMedical(w http.ResponseWriter, r
 	}
 
 	render.Render(w, r, domain.GetSubjectMedicalRenderer(subjectmedical))
+}
+
+// Handle HTTP PATCH request for inserting a single subjectmedical into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if recruitmentInfo was successfully updated.
+func (handler *SubjectMedicalHandler) PatchSubjectMedical(w http.ResponseWriter, r *http.Request) {
+	var subjectmedical domain.SubjectMedical
+
+	idParam := chi.URLParam(r, SubjectMedicalPatchIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectMedicalPatchIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.SubjectMedical](handler.validate, r, &subjectmedical)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectmedical, err := handler.subjectmedicalClient.Update(id, subjectmedical, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectMedicalRenderer(resSubjectmedical))
 }
