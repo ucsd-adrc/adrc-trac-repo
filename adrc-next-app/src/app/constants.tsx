@@ -9,7 +9,8 @@ export const ENDPOINTS = {
   protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
-  subject_recruitment: `${BASE_URL}/subject_recruitment`
+  subject_recruitment: `${BASE_URL}/subject_recruitment`,
+  subject_registry: `${BASE_URL}/subject_registry`,
 } as const
 
 export const MAIN_PAGES = {

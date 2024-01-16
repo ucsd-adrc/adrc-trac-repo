@@ -1,11 +1,37 @@
 import Dropdown from "@/components/ui/dropdown";
-import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, ENUM_COMBO_YES_NO_UNKNOWN} from "@/app/constants";
+import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
 import FormField from "@/components/ui/formfield";
+import { useEffect, useState } from "react";
+import { getDataByID, useChangeHandler } from "@/lib/functions"
 import React from "react";
+import { DefaultRegistryInfoData, RegistryInfoData } from "@/lib/types";
 
-export default function Registry() {
+export default function Registry({
+    subjectID,
+  }: {
+    subjectID: number;
+  }) {
+    const [registryData, setRegistryData, changeHandler] = useChangeHandler<RegistryInfoData>(
+        DefaultRegistryInfoData,
+        ENDPOINTS.subject_registry,
+        () => {}
+    )
+
+    useEffect(() => {
+        (async () => {
+          const regInfo = await getDataByID(
+            subjectID, 
+            ENDPOINTS.subject_registry, 
+            {
+              ...DefaultRegistryInfoData,
+              subject_id: subjectID
+            })
+          setRegistryData(regInfo[0])
+        })();
+      }, [setRegistryData, subjectID]);
+
     return (
-        <div className="p-10">
+        <div className="p-10" key={registryData.id}>
             <div className="flex flex-col items-center justify-center">
                 <h1 className="text-3xl font-bold mb-6">REGISTRY PROFILE</h1>
             </div>
@@ -17,16 +43,18 @@ export default function Registry() {
                         labelName="NAACCR ID"
                         labelPrompt="NAACCR ID"
                         labelStyles="w-[7rem]"
-                        defaultValue={"NIHRC933UUFPW"}
+                        defaultValue={registryData.naaccr_id}
                         inputStyles="w-[16rem]"
+                        onChange={changeHandler}
                     />
                     <Dropdown
                         labelName="Vip"
                         labelPrompt="Vip"
                         labelStyles="w-[2rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.vip}
                         inputStyles="w-12 text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='space-y-5'>
@@ -35,16 +63,18 @@ export default function Registry() {
                         labelName="guid"
                         labelPrompt="GUID"
                         labelStyles="w-[7rem]"
-                        defaultValue={"NIHRC933UUFPW"}
+                        defaultValue={registryData.guid}
                         inputStyles="w-[16rem]"
+                        onChange={changeHandler}
                     />
                     <FormField
                         inputType="text"
                         labelName="ucsdmrn"
                         labelPrompt="ICSD MRN"
                         labelStyles="w-[7rem]"
-                        defaultValue={"NIHRC933UUFPW"}
+                        defaultValue={registryData.ucsdmrn}
                         inputStyles="w-[16rem]"
+                        onChange={changeHandler}
                     />
                 </div>
             </div>
@@ -56,8 +86,9 @@ export default function Registry() {
                         labelPrompt='Status of Registry Protocol'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.status_registry_protocol}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <div className="flex flex-row justify-start items-center">
                         <label className="w-[10rem]">Enrollment Date:</label>
@@ -78,8 +109,9 @@ export default function Registry() {
                         labelPrompt='Study Partner'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.study_partner}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -88,8 +120,9 @@ export default function Registry() {
                         labelName="studyParterRegistryId"
                         labelPrompt="Study Partner Registry ID"
                         labelStyles="w-[14rem]"
-                        defaultValue={"NIHRC933UUFPW"}
+                        defaultValue={registryData.study_partner_registry_id}
                         inputStyles="w-[9rem]"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -98,18 +131,20 @@ export default function Registry() {
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.study_partner}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
-                        labelName='agrree to surrogate'
+                        labelName='agree to surrogate'
                         labelPrompt='Agree to Surrogate (signed)'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_surrogate}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <div className="flex flex-row justify-start items-center">
                         <label className="w-[8rem]">Surrogate Date:</label>
@@ -129,6 +164,7 @@ export default function Registry() {
                         is_agree_to_release_address: false,
                     })}
                     className="grid gap-5 w-max -mt-3"
+                    onChange={changeHandler}
                 />
             </div>
             {/* Agreement */}
@@ -140,8 +176,9 @@ export default function Registry() {
                         labelPrompt='Agree to Outside Studies'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_outside_studies}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -150,8 +187,9 @@ export default function Registry() {
                         labelPrompt='Agree to Exper Meds'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_exper_meds}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -160,8 +198,9 @@ export default function Registry() {
                         labelPrompt='Agree to Autopsy'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_autopsy}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -170,8 +209,9 @@ export default function Registry() {
                         labelPrompt='Agree to Eye Donation'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_eye_donation}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -180,8 +220,9 @@ export default function Registry() {
                         labelPrompt='Agree to Cord Donation'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_cord_donation}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row gap-10'>
@@ -190,16 +231,18 @@ export default function Registry() {
                         labelPrompt='Agree to MRI Scan'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_mri_scan}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <Dropdown
                         labelName='mriContraindiction'
                         labelPrompt='MRI contraindiction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.mri_contraindiction}
                         inputStyles="w-[5rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <FormField
@@ -207,6 +250,7 @@ export default function Registry() {
                     labelName="mriNote"
                     labelPrompt="MRI NOTE:"
                     labelStyles="w-[13rem]"
+                    onChange={changeHandler}
                 />
 
                 <div className='flex flex-row gap-10'>
@@ -215,16 +259,18 @@ export default function Registry() {
                         labelPrompt='Agree to Lumbar Puncture'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_lumbar_punture}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <Dropdown
                         labelName='lpContraindiction'
                         labelPrompt='LP contraindiction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.lp_contraindiction}
                         inputStyles="w-[5rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <FormField
@@ -232,6 +278,7 @@ export default function Registry() {
                     labelName="lpNote"
                     labelPrompt="LP NOTE:"
                     labelStyles="w-[13rem]"
+                    onChange={changeHandler}
                 />
 
                 <div className='flex flex-row gap-10'>
@@ -240,16 +287,18 @@ export default function Registry() {
                         labelPrompt='Agree to PET Scan'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_pet_scan}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <Dropdown
                         labelName='petContraindiction'
                         labelPrompt='PET contraindiction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.pet_contraindiction}
                         inputStyles="w-[5rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <FormField
@@ -257,6 +306,7 @@ export default function Registry() {
                     labelName="petNote"
                     labelPrompt="PET NOTE:"
                     labelStyles="w-[13rem]"
+                    onChange={changeHandler}
                 />
 
                 <div className='flex flex-row gap-10'>
@@ -265,16 +315,18 @@ export default function Registry() {
                         labelPrompt='Agree to Saliva'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_saliva}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                     <Dropdown
-                        labelName='mriContraindiction'
+                        labelName='salvContraindiction'
                         labelPrompt='SALV contraindiction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.salv_contraindiction}
                         inputStyles="w-[5rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <FormField
@@ -282,6 +334,7 @@ export default function Registry() {
                     labelName="salNote"
                     labelPrompt="SAL NOTE:"
                     labelStyles="w-[13rem]"
+                    onChange={changeHandler}
                 />
                 <div className='flex flex-row'>
                     <Dropdown
@@ -289,7 +342,7 @@ export default function Registry() {
                         labelPrompt='Agree to Stool'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_stool}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
@@ -299,8 +352,9 @@ export default function Registry() {
                         labelPrompt='Agree to SkinPunch'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_skinpunch}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
@@ -309,8 +363,9 @@ export default function Registry() {
                         labelPrompt='Agree to PWV'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
+                        defaultValue={registryData.agree_to_pwv}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <FormField
@@ -319,6 +374,7 @@ export default function Registry() {
                     labelPrompt="Consent Comment:"
                     className='flex flex-col'
                     inputStyles='h-full'
+                    onChange={changeHandler}
                 />
             </div>
             <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
@@ -337,6 +393,7 @@ export default function Registry() {
                             labelPrompt="Time of Death"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            onChange={changeHandler}
                         />
                         <FormField
                             inputType="text"
@@ -344,7 +401,7 @@ export default function Registry() {
                             labelPrompt="Cause of Death"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
-
+                            onChange={changeHandler}
                         />
                         <FormField
                             inputType="text"
@@ -352,14 +409,16 @@ export default function Registry() {
                             labelPrompt="Death Location"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            onChange={changeHandler}
                         />
                         <Dropdown
                             labelName='autopsyDone'
                             labelPrompt='Autopsy Done'
                             labelStyles="w-[14rem]"
                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                            defaultValue={"Unknown"}
+                            defaultValue={registryData.autopsy_done}
                             inputStyles="w-[9.3rem] text-clip overflow-hidden"
+                            onChange={changeHandler}
                         />
                         <div className="flex flex-row justify-start items-center">
                             <label className="w-[14rem]">Autopsy Letter - Date Sent:</label>
@@ -378,8 +437,9 @@ export default function Registry() {
                             labelPrompt='Body Donation Interest'
                             labelStyles="w-[14rem]"
                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                            defaultValue={"Unknown"}
+                            defaultValue={registryData.body_donation_interest}
                             inputStyles="w-[9.3rem] text-clip overflow-hidden"
+                            onChange={changeHandler}
                         />
                         <FormField
                             inputType="text"
@@ -387,6 +447,7 @@ export default function Registry() {
                             labelPrompt="PATH ID"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            onChange={changeHandler}
                         />
                         <div className='flex flex-row'>
                             <div className="flex items-center">
@@ -404,6 +465,7 @@ export default function Registry() {
                             labelStyles='font-bold'
                             className='flex flex-col items-center justify-center'
                             inputStyles='min-h-[14.5rem] w-[27rem] mt-[1rem]'
+                            onChange={changeHandler}
                         />
                         <button className="bg-white text-black font-semibold py-3 w-[12rem] border border-gray-400 rounded shadow">
                             Print Autopsy Report

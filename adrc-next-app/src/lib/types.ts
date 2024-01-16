@@ -143,6 +143,38 @@ export const DefaultStaffData = {
 }
 export type StaffData = typeof DefaultStaffData
 
+export const DefaultRegistryInfoData = {
+  id: 0,
+  naaccr_id: "NIHRC933UUFPW",
+  vip: "Unknown",
+  guid: "NIHRC933UUFPW",
+  ucsdmrn: "NIHRC933UUFPW",
+  status_registry_protocol: "Unknown",
+  study_partner: "Unknown",
+  study_partner_registry_id: "NIHRC933UUFPW",
+  agree_to_surrogate: "Unknown",
+  agree_to_outside_studies: "Unknown",
+  agree_to_exper_meds: "Unknown",
+  agree_to_autopsy: "Unknown",
+  agree_to_eye_donation: "Unknown",
+  agree_to_cord_donation: "Unknown",
+  agree_to_mri_scan: "Unknown",
+  mri_contraindiction: "Unknown",
+  agree_to_lumbar_punture: "Unknown",
+  lp_contraindiction: "Unknown",
+  agree_to_pet_scan: "Unknown",
+  pet_contraindiction: "Unknown",
+  agree_to_saliva: "Unknown",
+  salv_contraindiction: "Unknown",
+  agree_to_stool: "Unknown",
+  agree_to_skinpunch: "Unknown",
+  agree_to_pwv: "Unknown",
+  autopsy_done: "Unknown",
+  body_donation_interest: "Unknown",
+
+}
+export type RegistryInfoData = typeof DefaultRegistryInfoData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
@@ -157,3 +189,4 @@ export function getFullName(data: NamedData) {
     .filter(a => a)
     .join(' ')
 }
+
