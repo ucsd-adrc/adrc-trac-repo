@@ -12,8 +12,23 @@ import (
 	"github.com/go-chi/render"
 )
 
+type ClientAccessor[T any] interface {
+	ReadByID(id int64) (T, error)
+}
+
+func GetRenderer[T any](data []T) render.Renderer {
+	return &getRenderer[T]{
+		Data:           data,
+		HTTPStatusCode: 200,
+	}
+}
+
 type Bool struct {
 	bool
+}
+
+func NewBool(b bool) Bool {
+	return Bool{b}
 }
 
 func (b Bool) MarshalJSON() ([]byte, error) {
@@ -89,9 +104,9 @@ func (b *Bool) Scan(data interface{}) error {
 // Define how sql driver should handle writing to database for the custom struct
 func (b Bool) Value() (driver.Value, error) {
 	if b.bool {
-		return []byte{1}, nil
+		return true, nil
 	} else {
-		return []byte{0}, nil
+		return false, nil
 	}
 }
 
@@ -99,7 +114,7 @@ type NullDate struct {
 	sql.NullTime
 }
 
-func (nt *NullDate) MarshalJSON() ([]byte, error) {
+func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
 		return json.Marshal(nt.Time.Format(time.DateOnly))
 	}

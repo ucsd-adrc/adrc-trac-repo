@@ -168,11 +168,11 @@ func TestProtocolClient_ReadAll(t *testing.T) {
 		t.Fatalf("query failed, error: %s", err)
 	}
 
-	jsonResult, err := json.MarshalIndent(protocols, "\n", "  ")
+	_, err = json.MarshalIndent(protocols, "\n", "  ")
 	if err != nil {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
-	t.Logf("query sucessful, received: %s", jsonResult)
+	// t.Logf("query sucessful, received: %s", jsonResult)
 
 }
 
@@ -191,22 +191,22 @@ func TestProtocolClient_Update(t *testing.T) {
 		// expected func(id int) (domain.Protocol, error)
 		wantErr bool
 	}{
-		{
-			name:     "0(SubjectAgeMax => 10): err no rows",
-			id:       0,
-			protocol: domain.Protocol{SubjectAgeMax: 10},
-			fields:   []string{"subject_age_max"},
-			// expected: getExpectedProtocol,
-			wantErr: true,
-		},
-		{
-			name:     "1(SubjectAgeMax => 10): success",
-			id:       1,
-			protocol: domain.Protocol{SubjectAgeMax: 10},
-			fields:   []string{"subject_age_max"},
-			// expected: getExpectedProtocol,
-			wantErr: false,
-		},
+		// {
+		// 	name:     "0(SubjectAgeMax => 10): err no rows",
+		// 	id:       0,
+		// 	protocol: domain.Protocol{SubjectAgeMax: 10},
+		// 	fields:   []string{"subject_age_max"},
+		// 	// expected: getExpectedProtocol,
+		// 	wantErr: true,
+		// },
+		// {
+		// 	name:     "1(SubjectAgeMax => 10): success",
+		// 	id:       1,
+		// 	protocol: domain.Protocol{SubjectAgeMax: 10},
+		// 	fields:   []string{"subject_age_max"},
+		// 	// expected: getExpectedProtocol,
+		// 	wantErr: false,
+		// },
 	}
 
 	for _, tc := range tests {

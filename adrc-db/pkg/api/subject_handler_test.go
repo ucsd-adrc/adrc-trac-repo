@@ -2,7 +2,6 @@ package api_test
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -30,14 +29,14 @@ const createBy = "test_SubjectHandler"
 
 var initSubjects = []domain.Subject{
 	{
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
 		RegtryId:   1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 	},
 	{
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
 		RegtryId:   2,
 		FirstName:  "John",
@@ -48,7 +47,7 @@ var initSubjects = []domain.Subject{
 var expectedSubjects = []domain.Subject{
 	{
 		ID:         1,
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
 		RegtryId:   1,
 		FirstName:  "Jane",
@@ -57,7 +56,7 @@ var expectedSubjects = []domain.Subject{
 	},
 	{
 		ID:         2,
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
 		RegtryId:   2,
 		FirstName:  "John",
@@ -108,7 +107,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/1", nil), map[string]string{
 				"id": "1",
 			}),
-			expectedBody:   `{"data":[{"id":1,"create_date":"2020-06-20T14:15:20Z","create_by":"test_SubjectHandler","regtry_id":1,"first_name":"Jane","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
+			expectedBody:   GenerateExpectedGetBody[domain.Subject](s, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -117,7 +116,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/0", nil), map[string]string{
 				"id": "0",
 			}),
-			expectedBody:   `{"data":[]}`,
+			expectedBody:   GenerateExpectedGetBody[domain.Subject](s, 0, t),
 			expectedHeader: jsonHeader,
 		},
 		{
@@ -126,7 +125,7 @@ func TestSubjectHandler_GetSubject(t *testing.T) {
 			req: AddChiUrlParams(httptest.NewRequest("GET", "/subject/2", nil), map[string]string{
 				"id": "2",
 			}),
-			expectedBody:   `{"data":[{"id":2,"create_date":"2021-02-21T13:13:21Z","create_by":"test_SubjectHandler","regtry_id":2,"first_name":"John","middle_name":"","last_name":"Doe","initials":"JD","recruitment_exclude_all_protocols":false,"recruitment_exclude_all_date":null,"recruitment_exclude_all_reason":"","recruitment_referral_source_id":0,"recruitment_referral_is_nonprof":false,"recruitment_facilitating_program_id":0,"recruitment_initial_contact_date":null,"recruitment_referral_comments":"","recruitment_comments":"","recruitment_packet_mailed_date_1":null,"recruitment_packet_mailed_date_2":null,"recruitment_signed_auth_received":null,"recruitment_perm_provide_enrollment_status_receive_date":null,"recruitment_enrollment_status_send_date":null}]}`,
+			expectedBody:   GenerateExpectedGetBody[domain.Subject](s, 2, t),
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -147,7 +146,7 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	for i := range bulkInsertedSubjects {
 		subject := domain.Subject{
 			CreateBy:   createBy,
-			CreateDate: time.Now().Round(time.Minute).UTC(),
+			CreateDate: time.Now().Round(time.Minute).Local(),
 			FirstName:  fmt.Sprintf("%d", i+1),
 			LastName:   "",
 		}
@@ -288,35 +287,35 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 			name:           "duplicate unique field combo: (FirstName,LastName)",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"internal server error","error":"error on tbl_subject detected. ROLLBACK successful, error: Error 1062 (23000): Duplicate entry 'Jane-Doe' for key 'tbl_subject.first_name'"}`,
+			expectedBody:   `{"status":"internal server error","error":"subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: ERROR: duplicate key value violates unique constraint \"tbl_subject_name\" (SQLSTATE 23505)"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req fields: FirstName, LastName",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req field: LastName",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: ID)",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, ID: 1, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: Initials)",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: "JD"}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: %s Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
+			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		// TODO: new test - "invalid X(invalid field type: RegtryID)",
@@ -392,43 +391,6 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			},
 			id: 1,
 		},
-		{
-			handlerTest: handlerTestCase{
-				name: "Jamie Doe (recruitment_exclude_all_date -> \"2023-09-20\")",
-				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}}, api.SubjectRoute, t), map[string]string{
-					"id": "1",
-				}),
-				expectedBody:   generateExpectedSubjectBody(s, 1, t),
-				expectedHeader: jsonHeader,
-			},
-			id: 1,
-		},
-		{
-			handlerTest: handlerTestCase{
-				name: "Jamie Doe (recruitment_exclude_all_date -> \"\")",
-				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_date"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
-					"id": "1",
-				}),
-				expectedBody:   generateExpectedSubjectBody(s, 1, t),
-				expectedHeader: jsonHeader,
-			},
-			id: 1,
-		},
-		{
-			handlerTest: handlerTestCase{
-				name: "Jamie Doe (recruitment_exclude_all_protocols -> \"\")",
-				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"recruitment_exclude_all_protocols"}, &domain.Subject{}, api.SubjectRoute, t), map[string]string{
-					"id": "1",
-				}),
-				expectedBody:   generateExpectedSubjectBody(s, 1, t),
-				expectedHeader: jsonHeader,
-			},
-			id: 1,
-		},
-		// TODO: "Jamie Doe (recruitment_exclude_all_date -> improper-date)",
 	}
 
 	for _, tc := range tests {

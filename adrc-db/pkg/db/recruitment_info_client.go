@@ -1,0 +1,140 @@
+package db
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const recruitmentInfoTablename = `tbl_recruitment`
+
+const recruitmentInfoSelectClause = `
+SELECT
+    id                                              AS id,
+    subject_id                                      AS subject_id,
+    COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
+    exclude_all_date                                AS exclude_all_date,
+    COALESCE(exclude_all_reason, '')                AS exclude_all_reason,
+    COALESCE(referral_source_id, 0)                 AS referral_source_id,
+    COALESCE((referral_is_nonprof = true), false)   AS referral_is_nonprof,
+    COALESCE(facilitating_program_id, 0)            AS facilitating_program_id,
+    initial_contact_date                            AS initial_contact_date,
+    COALESCE(referral_comments, '')                 AS referral_comments,
+    COALESCE(comments, '')                          AS comments,
+    med_record_packet_mailed_date_1                 AS med_record_packet_mailed_date_1,
+    med_record_packet_mailed_date_2                 AS med_record_packet_mailed_date_2,
+    med_record_signed_auth_receive_date             AS med_record_signed_auth_receive_date,
+    med_record_permission_receive_date              AS med_record_permission_receive_date,
+    med_record_enrollment_status_send_date          AS med_record_enrollment_status_send_date`
+const recruitmentInfoOrderByClause = `ORDER BY id`
+
+var recruitmentInfoQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
+var recruitmentInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
+var recruitmentInfoQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
+var recruitmentInfoQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", recruitmentInfoSelectClause, recruitmentInfoTablename, recruitmentInfoOrderByClause)
+var recruitmentInfoQueryCount = fmt.Sprintf(`
+SELECT count(id)
+  FROM %s
+`, recruitmentInfoTablename)
+
+type recruitmentInfoClient struct {
+	DBClient domain.DBAccessor
+}
+
+func NewRecruitmentInfoClient(msc domain.DBAccessor) domain.RecruitmentInfoAccessor {
+	return recruitmentInfoClient{
+		DBClient: msc,
+	}
+}
+
+// Create implements domain.RecruitmentInfoAccessor.
+// Return ID of RecruitmentInfo inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (int64, error) {
+	var id int64
+	tx := s.DBClient.DB().MustBegin()
+
+	query := CreateInsertQuery(recruitmentInfoTablename, recruitmentInfo)
+	namedStmt, err := tx.PrepareNamed(query)
+	if err != nil {
+		return -1, fmt.Errorf("recruitmentInfoClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+	}
+
+	if err := namedStmt.Get(&id, recruitmentInfo); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("recruitmentInfoClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.RecruitmentInfoAccessor.
+// DeleteByID entry from recruitmentInfo table by ID.
+// Return error if deletion is unsuccessful.
+func (s recruitmentInfoClient) DeleteByID(id int64) error {
+	return s.DBClient.DeleteByID(id, recruitmentInfoTablename)
+}
+
+// DeleteAll implements domain.RecruitmentInfoAccessor.
+// Delete all rows from recruitmentInfo table
+// Return error if TRUNCATE operation is unsuccessful.
+func (s recruitmentInfoClient) DeleteAll() error {
+	return s.DBClient.DeleteAll(recruitmentInfoTablename)
+}
+
+// ReadBySubjectID implements domain.RecruitmentInfoAccessor.
+// Return RecruitmentInfo entry from table by SubjectID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
+func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.RecruitmentInfo, error) {
+	recruitmentInfo := domain.RecruitmentInfo{}
+
+	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
+
+	return []domain.RecruitmentInfo{recruitmentInfo}, err
+}
+
+// readByID utility function for Update function.
+// Return RecruitmentInfo entry from table by ID.
+func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error) {
+	recruitmentInfo := domain.RecruitmentInfo{}
+
+	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryByID, id)
+
+	return recruitmentInfo, err
+}
+
+// Update implements domain.RecruitmentInfoAccessor.
+// Return modified entry for RecruitmentInfo entry updated in table.
+// Return error upon encountering any failure in query.
+func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.RecruitmentInfo, fields []string) (domain.RecruitmentInfo, error) {
+	if len(fields) == 0 {
+		return s.readByID(id)
+	}
+
+	query := CreateUpdateQuery(recruitmentInfoTablename, recruitmentInfo, fields)
+	tx := s.DBClient.DB().MustBegin()
+
+	emptyRecruitmentInfo := domain.RecruitmentInfo{}
+
+	recruitmentInfo.ID = id
+	if _, err := tx.NamedExec(query, recruitmentInfo); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyRecruitmentInfo, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyRecruitmentInfo, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", recruitmentInfoTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyRecruitmentInfo, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return s.readByID(id)
+}

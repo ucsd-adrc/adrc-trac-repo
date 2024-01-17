@@ -10,7 +10,7 @@ type MedRecord struct {
 	ID             int64     `json:"id" validate:"isdefault"`
 	CreateDate     time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy       string    `json:"create_by" validate:"required"`
-	SubjID         int64     `json:"subject_id" validate:"required"`
+	SubjectID      int64     `json:"subject_id" validate:"required"`
 	RequestHasSent Bool      `json:"request_sent" validate:"omitempty"`
 	RequestDate    NullDate  `json:"request_date" validate:"omitempty"`
 	ResponseDate   NullDate  `json:"response_date" validate:"omitempty"`
