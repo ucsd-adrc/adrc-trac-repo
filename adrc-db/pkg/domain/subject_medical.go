@@ -43,6 +43,7 @@ type SubjectMedicalAccessor interface {
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 	Update(id int64, subjectmedical SubjectMedical, fields []string) (SubjectMedical, error)
+	Create(subjectmedical SubjectMedical) (int64, error)
 }
 
 func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {

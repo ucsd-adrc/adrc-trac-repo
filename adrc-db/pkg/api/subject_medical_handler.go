@@ -59,7 +59,7 @@ func (handler *SubjectMedicalHandler) GetSubjectMedical(w http.ResponseWriter, r
 // Send err response if URL params are invalid.
 // Send err response if Payload Parser found any issues with user input.
 // Send err response if internal errors arise.
-// Send updated data in OK response if recruitmentInfo was successfully updated.
+// Send updated data in OK response if subjectmedical was successfully updated.
 func (handler *SubjectMedicalHandler) PatchSubjectMedical(w http.ResponseWriter, r *http.Request) {
 	var subjectmedical domain.SubjectMedical
 
@@ -84,4 +84,24 @@ func (handler *SubjectMedicalHandler) PatchSubjectMedical(w http.ResponseWriter,
 	}
 
 	render.Render(w, r, domain.PatchSubjectMedicalRenderer(resSubjectmedical))
+}
+
+// Handle HTTP POST request for inserting a single subjectmedical into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjectmedical was successfully created.
+func (handler *SubjectMedicalHandler) PostSubjectMedical(w http.ResponseWriter, r *http.Request) {
+	var subjectmedical domain.SubjectMedical
+
+	if errRender := ParsePayloadPOST[domain.SubjectMedical](handler.validate, r, &subjectmedical); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.subjectmedicalClient.Create(subjectmedical)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectMedicalRenderer(id))
 }
