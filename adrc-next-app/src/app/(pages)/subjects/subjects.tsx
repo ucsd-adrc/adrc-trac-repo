@@ -10,17 +10,21 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
+
 import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
-import { Contacts } from "./contacts";
+import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
+
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
+import { Longitudinal } from "./Longitudinal";
+
 
 function Header({
   currIndex,
@@ -248,17 +252,17 @@ export function Subjects({
   )
 
   useEffect(() => {
-    console.log(subjectList[currIndex])
-    setSubject(subjectList[currIndex])
+    console.log(subjectList[currIndex]);
+    setSubject(subjectList[currIndex]);
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts />,
+    Contacts: () => <Contacts subjectID={currSubject.id} />,
     Demographics: () => <Demographics />,
-    "Medical Hx": () => <Medical />,
+    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "Cognitive Profile": () => <Cognitive />,
     "Registry": () => <Registry />,
-    "Longitudinal": () => <PlaceholderComponent />,
+    "Longitudinal": () => <Longitudinal />,
     "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,

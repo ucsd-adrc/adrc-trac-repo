@@ -9,7 +9,9 @@ export const ENDPOINTS = {
   protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
-  subject_recruitment: `${BASE_URL}/subject_recruitment`
+  subject_recruitment: `${BASE_URL}/subject_recruitment`,
+  subject_medical: `${BASE_URL}/subject_medical`,
+  contacts: `${BASE_URL}/contacts`,
 } as const
 
 export const MAIN_PAGES = {
@@ -380,3 +382,31 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List \n Professional Contacts": "",
   "tbl_subject_contacts_list": "",
  } as const
+
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
+
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
+} as const
