@@ -9,9 +9,11 @@ export const ENDPOINTS = {
   protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_demographic: `${BASE_URL}/subject_demographics`,
+  subject_recruitment: `${BASE_URL}/subject_recruitment`,
+  subject_medical: `${BASE_URL}/subject_medical`,
+  contacts: `${BASE_URL}/contacts`,
 } as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -62,6 +64,34 @@ export type SubjReferredData = {
   contact_dx: string,
 }
 
+export type SubjectDemographics = {
+  id: number,
+  create_date?: string,
+  create_by: string,
+  dob?: string, 
+  demographic_sex_at_birth: string,
+  demographic_gender: string,
+  demographic_marital_status: string,
+  demographic_handedness: string,
+  subject_occupation: string,
+  veteran: string,
+  demographic_race: string,
+  demographic_race_additional: string,
+  hispanic: string,
+  demographic_country_origin: string,
+  education_level: number,
+  education_comment: string,
+  education_potential: string,
+  demographic_language_1: string,
+  demographic_language_2: string,
+  demographic_language_3: string,
+  demographic_language_testing: string,
+  demographic_language_caregiver: string,
+  subject_contact_type: string,
+  demographic_language_1_degree: string,
+  demographic_language_2_degree: string,
+  demographic_language_3_degree: string
+};
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -487,3 +517,31 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List \n Professional Contacts": "",
   "tbl_subject_contacts_list": "",
  } as const
+
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
+
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
+} as const
