@@ -1,0 +1,100 @@
+package api
+
+import (
+	"database/sql"
+	"fmt"
+	"net/http"
+	"strconv"
+
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/render"
+	"github.com/go-playground/validator/v10"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const SubjectLabRoute = "/subject_lab"
+const subjectLabIdUrlParam = "id"
+
+type SubjectLabHandler struct {
+	SubjectLabClient domain.SubjectLabAccessor
+	validate         *validator.Validate
+}
+
+// Constructs SubjectCognitiveHandler, passing in client for db interaction.
+func NewSubjectLabHandler(SubjectLabClient domain.SubjectLabAccessor, v *validator.Validate) *SubjectLabHandler {
+	return &SubjectLabHandler{
+		SubjectLabClient: SubjectLabClient,
+		validate:         v,
+	}
+}
+
+// Handle HTTP GET request for range/all subjectLabs endpoint.
+// Send err response if query params are invalid
+// Send appropriate error response if needed.
+// Rely on Renderer for JSON response.
+func (s *SubjectLabHandler) GetSubjectLabs(w http.ResponseWriter, r *http.Request) {
+	var offset, limit, lastEvalKey int64
+	var err error
+
+	if r.URL.Query().Has(offsetQueryParam) {
+		offset, err = strconv.ParseInt(r.URL.Query().Get(offsetQueryParam), 10, 64)
+		if offset < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidOffsetParam, offset)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	if r.URL.Query().Has(limitQueryParam) {
+		limit, err = strconv.ParseInt(r.URL.Query().Get(limitQueryParam), 10, 64)
+		if limit < 0 {
+			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidLimitParam, limit)))
+			return
+		}
+		if err != nil {
+			render.Render(w, r, ErrInvalidRequest(err))
+			return
+		}
+	}
+
+	// Note: Will changed this from Read Range to Read All since we're not using pagination yet
+	subjectLabs, err := s.SubjectLabClient.ReadAll()
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	if len(subjectLabs) != 0 {
+		lastEvalKey = subjectLabs[len(subjectLabs)-1].ID
+	}
+	render.Render(w, r, domain.GetSubjectLabRangeRenderer(subjectLabs, int64(len(subjectLabs)), lastEvalKey))
+}
+
+// Handle HTTP GET request for a single subject lab endpoint.
+// Send err response if URL params are invalid.
+// Send err response if internal errors arise.
+// Rely on Renderer for JSON response.
+func (s *SubjectLabHandler) GetSubjectLab(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, subjectLabIdUrlParam)
+
+	subjectLabID, err := strconv.Atoi(idParam)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectCognitiveIdUrlParam, idParam)))
+		return
+	}
+
+	subjectLab, err := s.SubjectLabClient.ReadByID(int64(subjectLabID))
+	if err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetSubjectLabRenderer([]domain.SubjectLab{}))
+			return
+		}
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetSubjectLabRenderer(subjectLab))
+}

@@ -98,7 +98,7 @@ func (s *ProtocolHandler) GetProtocol(w http.ResponseWriter, r *http.Request) {
 	render.Render(w, r, domain.GetProtocolRenderer([]domain.Protocol{protocol}))
 }
 
-// Handle HTTP PATCH request for inserting a single protocol into database.
+// Handle HTTP PATCH request for modifying a single protocol into database.
 // Send err response if URL params are invalid.
 // Send err response if Payload Parser found any issues with user input.
 // Send err response if internal errors arise.

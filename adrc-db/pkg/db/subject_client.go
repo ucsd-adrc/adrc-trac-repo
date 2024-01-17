@@ -11,34 +11,19 @@ const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
 select
-	A.id as id,
-	A.create_date,
-	A.create_by,
-	COALESCE(A.regtry_id, 0) as regtry_id,
-	A.first_name,
-	A.middle_name,
-	A.last_name,
-	A.initials,
-	COALESCE((B.exclude_all_protocols = true), false) as exclude_all_protocols,
-	B.exclude_all_date                           as exclude_all_date,
-	COALESCE(B.exclude_all_reason, '')            as exclude_all_reason,
-	COALESCE(B.referral_source_id, 0)             as referral_source_id,
-	COALESCE((B.referral_is_nonprof = true), false) as  referral_is_nonprof,
-	COALESCE(B.facilitating_program_id, 0)        as facilitating_program_id,
-    B.initial_contact_date                        as initial_contact_date,
-	COALESCE(B.referral_comments, '')             as referral_comments,
-	COALESCE(B.comments, '')                      as comments,
-	B.med_record_packet_mailed_date_1 AS med_record_packet_mailed_date_1,
-	B.med_record_packet_mailed_date_2 AS med_record_poacket_mailed_date_2,
-    B.med_record_signed_auth_receive_date as med_record_signed_auth_receive_date,
-	B.med_record_permission_receive_date AS med_record_permission_receive_date,
-	B.med_record_enrollment_status_send_date AS med_record_enrollment_status_send_date`
-const subjectOrderByClause = `order by A.id`
+	id as id,
+	create_date,
+	create_by,
+	COALESCE(regtry_id, 0) as regtry_id,
+	first_name,
+	middle_name,
+	last_name,
+	initials`
+const subjectOrderByClause = `order by id`
 
-var subjectJoinClause = fmt.Sprintf("left join %s as B on A.id = B.subject_id", recruitmentTableName)
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s as A\n%s\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id = $1\n%s", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s as A\n%s\nWHERE A.id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectJoinClause, subjectOrderByClause)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s
@@ -62,18 +47,17 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subject)
+	query := CreateInsertQuery(subjectTablename, subject)
+	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		return -1, fmt.Errorf("subjectClient.Create GenerateInsertStatements error: %s", err)
+		return -1, fmt.Errorf("subjectClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subject); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	if err := namedStmt.Get(&id, subject); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("subjectClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		return -1, fmt.Errorf("subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {

@@ -2,10 +2,11 @@ package pgclient
 
 import (
 	"fmt"
+	"time"
+
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
-	"time"
 )
 
 type psqlClient struct {
@@ -45,7 +46,7 @@ func (pgc *psqlClient) DB() *sqlx.DB {
 // Delete entry from table via ID.
 // Return error if deletion is unsuccessful.
 func (pgc *psqlClient) DeleteByID(id int64, tableName string) error {
-	query := fmt.Sprintf("delete %s where id = $1", tableName)
+	query := fmt.Sprintf("DELETE FROM %s WHERE id = $1", tableName)
 	tx := pgc.db.MustBegin()
 
 	_, err := tx.Exec(query, id)

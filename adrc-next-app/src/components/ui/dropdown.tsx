@@ -22,14 +22,6 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
-
-  const [selectedValue, setSelectedValue] = React.useState(defaultValue);
-
-  const handleChange = (event: ChangeEvent) => {
-    setSelectedValue((event.target as HTMLInputElement).value)
-    onChange ? onChange(event) : {}
-  };
-
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -40,10 +32,10 @@ export default function Dropdown({
         id={labelName}
         className={"flex-1 h-6 min-w-0 truncate " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
-        value={selectedValue}
-        onChange={handleChange}
+        value={defaultValue}
+        onChange={onChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={id}>{val}</option>)}
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
       </select>
     </div>
   );

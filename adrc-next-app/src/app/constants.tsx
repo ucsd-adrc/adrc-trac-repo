@@ -6,10 +6,12 @@ export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
   protocols: `${BASE_URL}/protocol`,
+  protocol_info: `${BASE_URL}/protocol_info`,
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
-  subject_demographic: `${BASE_URL}/subject_demographics`
 } as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -60,34 +62,6 @@ export type SubjReferredData = {
   contact_dx: string,
 }
 
-export type SubjectDemographics = {
-  id: number,
-  create_date?: string,
-  create_by: string,
-  dob?: string, 
-  demographic_sex_at_birth: string,
-  demographic_gender: string,
-  demographic_marital_status: string,
-  demographic_handedness: string,
-  subject_occupation: string,
-  veteran: string,
-  demographic_race: string,
-  demographic_race_additional: string,
-  hispanic: string,
-  demographic_country_origin: string,
-  education_level: number,
-  education_comment: string,
-  education_potential: string,
-  demographic_language_1: string,
-  demographic_language_2: string,
-  demographic_language_3: string,
-  demographic_language_testing: string,
-  demographic_language_caregiver: string,
-  subject_contact_type: string,
-  demographic_language_1_degree: string,
-  demographic_language_2_degree: string,
-  demographic_language_3_degree: string
-};
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -212,6 +186,38 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
     { label: "Yes", value: 1, checked: adrc_enroll_is_necessary },
     { label: "No", value: 0, checked: !adrc_enroll_is_necessary },
   ],
+})
+
+export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
+  subject_contact_live_alone,
+} : {
+  subject_contact_live_alone: boolean,
+}) => ({
+  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+})
+
+export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
+  subject_contact_email_blast,
+} : {
+  subject_contact_email_blast: boolean,
+}) => ({
+  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+})
+
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
+  autopsy_contact,
+} : {
+  autopsy_contact: boolean,
+}) => ({
+  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+})
+
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({
+  exclude_all_protocols,
+}: {
+  exclude_all_protocols: boolean
+}) => ({
+  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
 })
 
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
