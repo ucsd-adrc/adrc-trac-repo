@@ -147,3 +147,53 @@ func TestSubjectMedicalClient_Update(t *testing.T) {
 		})
 	}
 }
+
+func TestSubjectMedicalClient_Create(t *testing.T) {
+	subjectmedicalClient := db.NewSubjectMedicalClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		subjectmedical domain.SubjectMedical
+		wantErr        bool
+	}{
+		{
+			name:           "Empty subjectmedical entry (invalid - no subject_id)",
+			subjectmedical: domain.SubjectMedical{},
+			wantErr:        true,
+		},
+		{
+			name:           "Subject 1 - subjectmedical entry (valid - default\\blank)",
+			subjectmedical: domain.SubjectMedical{SubjectID: 1},
+			wantErr:        false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject_medical"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectmedicalClient.Create(tc.subjectmedical)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			//if err := subjectmedicalClient.DeleteByID(got); err != nil {
+			//	t.Errorf("TestRecruitmentInfoClient_Create cleanup step error on DeleteByID: %s", err)
+			//}
+
+		})
+	}
+}
