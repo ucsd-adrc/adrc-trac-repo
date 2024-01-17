@@ -10,6 +10,7 @@ const subjectmedicalTablename = `tbl_subject_medical`
 const subjectmedicalSelectClause = `
 SELECT
 	id,
+	subject_id,
 	create_date,
 	create_by,
 	ms_stroke,
