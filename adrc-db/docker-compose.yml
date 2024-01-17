@@ -60,5 +60,5 @@ services:
 
 networks:
   adrc-net:
-    external: true
+    external: false
     name: adrc-net

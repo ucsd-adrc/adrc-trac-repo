@@ -310,6 +310,20 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   "is_promatora": { label: "Promatora", checked: false },
 })
 
+export const CHECK_STATUS_REGISTRY_MAP = ({
+  is_homebound,
+  is_notransportation,
+  is_agree_to_release_address,
+}: {
+  is_homebound: boolean,
+  is_notransportation: boolean,
+  is_agree_to_release_address: boolean,
+}) => ({
+  "is_homebound": { label: "Homebound", checked: false },
+  "is_notransportation": { label: "No Transportation", checked: false },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+})
+
 export const LANGUAGES = [
   "English",
   "Spanish",
@@ -445,3 +459,25 @@ export const ENUM_PROFICIENCY_OF_LANGUAGE = {
   2: 'Intermediate',
   3: 'Advanced'
 }
+export const REPORT_BUTTONS_SUBJECTS = {
+  "Beata\'s Scheduling Query": "",
+  "Algorithm": "",
+  "Autopsy Consents": "",
+  "LP List": "",
+  "MRI List": "",
+  "PET List": "",
+  "Neuros not at SDSC": "",
+} as const
+
+export const REPORT_BUTTONS_MAILING = {
+  "Mailing List English Labels": "",
+  "Mailing List Spanish Labels": "",
+  "Mailing List English": "",
+  "Mailing List Spanish": "",
+  "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": "",
+  "Email List \n consent_contact=Yes": "",
+  "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": "",
+  "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": "",
+  "Email List \n Professional Contacts": "",
+  "tbl_subject_contacts_list": "",
+ } as const
