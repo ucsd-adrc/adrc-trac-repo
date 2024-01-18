@@ -29,7 +29,6 @@ export function Medical({
                 subject_id: subject_id
             })
 
-            console.log(medicalInfo[0])
             setSubjectMedicalData(medicalInfo[0])
         })();
         }, [setSubjectMedicalData, subject_id]);
