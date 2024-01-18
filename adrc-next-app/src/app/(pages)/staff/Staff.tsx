@@ -281,6 +281,7 @@ const StaffInfo = ({
                 labelPrompt="Web Site"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
+                defaultValue={staffData.staff_url}
               />
             </div>
           </div>
