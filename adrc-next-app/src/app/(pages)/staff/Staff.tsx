@@ -5,10 +5,9 @@ import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { getFullName } from "../subjects/page";
-//import { getDataByID } from "@/lib/functions"
 
 function SearchBar() {
   return (
@@ -131,6 +130,8 @@ const StaffInfo = ({
                 labelName="staffType"
                 labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
+                datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
+                defaultValue={staffData.staff_type_id}
               />
               <FormField
                 inputType="text"
@@ -151,12 +152,14 @@ const StaffInfo = ({
                 labelName="medGrp"
                 labelPrompt="Medical Group"
                 labelStyles={staffAffilStyles}
+                defaultValue={staffData.medical_group}
               />
               <FormField
                 inputType="text"
                 labelName="spec"
                 labelPrompt="Specialty"
                 labelStyles={staffAffilStyles}
+                defaultValue={staffData.outreach_speciality}
               />
               <div className="flex gap-5">
                 <Dropdown
@@ -169,6 +172,7 @@ const StaffInfo = ({
                   labelName="mailCode"
                   labelPrompt="Mail Code"
                   labelStyles={staffAffilStyles}
+                  defaultValue={staffData.ucsd_mail_code}
                 />
               </div>
             </div>
@@ -177,6 +181,7 @@ const StaffInfo = ({
                 inputType="date"
                 labelName="inactiveDate"
                 labelPrompt="Inactive"
+                defaultValue={staffData.inactive_date}
               />
               <FormField
                 inputType="checkbox"
@@ -214,6 +219,7 @@ const StaffInfo = ({
                 labelName="primExt"
                 labelPrompt="Ext"
                 className="col-span-1 grid gap-1"
+                defaultValue={staffData.tel_primary_ext}
               />
               <FormField
                 inputType="text"
@@ -235,6 +241,7 @@ const StaffInfo = ({
                 labelName="primFaxNote"
                 labelPrompt=""
                 className="flex col-span-2"
+                defaultValue={staffData.fax_primary_note}
               />
               <FormField
                 inputType="tel"
@@ -256,7 +263,7 @@ const StaffInfo = ({
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
-                defaultValue={staffData.email_alternate}
+                defaultValue={staffData.email_primary}
               />
               <FormField
                 inputType="email"
@@ -264,6 +271,7 @@ const StaffInfo = ({
                 labelPrompt="Alternate Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
+                defaultValue={staffData.email_alternate}
               />
               <FormField
                 inputType="url"

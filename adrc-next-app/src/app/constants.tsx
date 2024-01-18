@@ -64,7 +64,7 @@ export type StaffData = {
   create_date: string;
   create_by: string;
   is_active: boolean;
-  inactive_date: Date;
+  inactive_date: string;
   has_physician: boolean;
   is_from_ucsd: boolean;
   is_from_adrc: boolean;
@@ -81,6 +81,7 @@ export type StaffData = {
   medical_group: string;
   outreach_speciality: string;
   ucsd_mail_code: string;
+  email_primary: string;
   email_alternate: string;
   tel_primary: string;
   tel_primary_ext: string;
@@ -91,7 +92,7 @@ export type StaffData = {
   address1_city: string;
   address1_state: string;
   address1_zip: string;
-  outreach_visit_date: Date;
+  outreach_visit_date: string;
   visit_notes: string;
 };
 
@@ -392,4 +393,16 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   1: 'No',
   2: 'Yes',
   9: 'Unknown',
+} as const
+
+export const ENUM_COMBO_STAFF_TYPE = {
+  1: "Unknown",
+  2: "ADRC-Staff",
+  3: "ADRC-Student",
+  4: "Non-ADRC",
+  5: "Diener",
+  6: "Consultant",
+  7: "Promotora",
+  8: "Community Partner",
+  9: "ADRC-related P.I"
 } as const
