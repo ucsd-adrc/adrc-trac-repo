@@ -5,7 +5,7 @@ import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { getFullName } from "@/lib/types";
 
@@ -166,6 +166,8 @@ const StaffInfo = ({
                   labelName="suiterm"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
+                  datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  defaultValue={staffData.staff_location_id}
                 />
                 <FormField
                   inputType="number"
