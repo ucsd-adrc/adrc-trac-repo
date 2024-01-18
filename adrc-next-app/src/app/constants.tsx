@@ -12,17 +12,6 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`
 } as const
 
-export const MAIN_PAGES = {
-  Home: "/",
-  Protocols: "/protocols",
-  Subjects: "/subjects",
-  "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
-  Administration: "/administration",
-} as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
-
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
 export function PlaceholderComponent({ }: {}): React.JSX.Element {

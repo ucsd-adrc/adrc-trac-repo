@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
-import { getFullName } from "../subjects/page";
+import { getFullName } from "@/lib/types";
 
 function SearchBar() {
   return (
