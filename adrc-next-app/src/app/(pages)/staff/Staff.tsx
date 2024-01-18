@@ -296,12 +296,14 @@ const StaffInfo = ({
                   labelName="street1"
                   labelPrompt="Street 1"
                   labelStyles={primInfoStyles}
+                  defaultValue={staffData.address1_street1}
                 />
                 <FormField
                   inputType="text"
                   labelName="street2"
                   labelPrompt="Street 2"
                   labelStyles={primInfoStyles}
+                  defaultValue={staffData.address1_street2}
                 />
               </div>
               <PrefillAdressButton />
@@ -313,18 +315,21 @@ const StaffInfo = ({
                 labelPrompt="City"
                 labelStyles={primInfoStyles}
                 className="flex-1 flex gap-3 justify-between"
+                defaultValue={staffData.address1_city}
               />
               <Dropdown
                 labelName="state"
                 labelPrompt="State"
                 inputStyles="w-16"
                 datalist={ENUM_STATES_ABBREV}
+                defaultValue={staffData.address1_state}
               />
               <FormField
                 inputType="number"
                 labelName="zip"
                 labelPrompt="Zip"
                 inputStyles="w-24"
+                defaultValue={staffData.address1_zip}
               />
             </div>
           </div>
@@ -337,12 +342,14 @@ const StaffInfo = ({
               inputType="date"
               labelName="visitDate"
               labelPrompt="Date outreach visit made"
+              defaultValue={staffData.outreach_visit_date}
             />
             <FormField
               inputType="textarea"
               labelName="visitNotes"
               labelPrompt="Visit notes"
               className="grid gap-1"
+              defaultValue={staffData.visit_notes}
             />
           </div>
         </div>
