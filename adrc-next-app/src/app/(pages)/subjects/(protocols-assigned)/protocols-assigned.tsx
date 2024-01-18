@@ -1,30 +1,11 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
-import { ProtocolAssignedData, STATUSES, columns } from "./columns";
+import { ProtocolAssignedData, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
-import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES, SubjReferredData } from "@/app/constants";
-
-async function getData(subject_id: number): Promise<SubjReferredData[]> {
-  // async fetch on subject_referred endpoint
-  const subj_ref_res = await fetch(`${ENDPOINTS.subject_referred}/${subject_id}?queryBy=subject`).catch(err => console.log(err))
-
-  // log unsuccessful requests
-  if (!subj_ref_res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.subject_referred}: ${subj_ref_res?.status}`)
-  }
-
-  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const subj_ref_json: Promise<{
-    data: SubjReferredData[]
-  }> = await subj_ref_res?.json()
-
-  // retrieve data from response
-  const subjectRefferredList = (await subj_ref_json)?.data
-
-  // return serversideprop (data)
-  return subjectRefferredList
-}
+import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
+import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { getDataByID } from "@/lib/functions";
 
 export function ADRCButton() {
   return <button className="btn btn-padding self-end">ADRC #</button>;
@@ -38,7 +19,17 @@ export function ProtocolsAssigned({
   const [data, setData] = useState<ProtocolAssignedData[]>([]);
   useEffect(() => {
     (async () => {
-      const protocolAssignedList = subject_id ? await getData(subject_id) : []
+      const protocolAssignedList = await getDataByID<SubjReferredData>(
+        subject_id,
+        ENDPOINTS.subject_referred,
+        DefaultSubjReferredData,
+        { queryBy: 'subject'}
+      )
+
+      if (JSON.stringify(protocolAssignedList) === JSON.stringify([DefaultSubjReferredData])) {
+        setData([])
+        return
+      }
 
       // convert from JSON results --> table data
       const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({

@@ -16,11 +16,11 @@ import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
-import { Congitive } from "./(congitive)/congitive";
-import { SubjectData, getFullName, getInitials } from "./page";
+import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { createQueryString } from "@/lib/utils";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
+import { SubjectData, getFullName } from "@/lib/types";
+import Registry from "@/app/(pages)/subjects/(registry)/registry";
 
 function Header({
   currIndex,
@@ -232,109 +232,36 @@ export function Subjects({
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndex] = useState(initialIndex)
+  const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
 
-  const router = useRouter()
-  const pathname = usePathname()
-  const currParams = useSearchParams()!
-
-  // updates index state as well as query param
-  const handleSetIndex : Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
-    setIndex(value)
-
-    const id = subjectList[value.valueOf() as number].id;
-    const newRoute = `${pathname}?${createQueryString('id', `${id}`, currParams)}`
-    router.replace(newRoute);
-  }
-
   // handle setting data
-  const handleChange = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    // require "Enter" if Keyboard event
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
-    }
-
-    // require "ctrl+Enter" for textarea elements
-    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-      return
-    }
-
-    // otherwise, trigger on any Focus (blur) event
-    const { name, value, checked, type } = (event.target as HTMLInputElement)
-    const fieldname = (name as keyof SubjectData)
-    const newVal = (() => {
-      switch (type) {
-        case 'checkbox':
-          return checked
-        case 'select-one':
-        case 'number':
-        case 'radio':
-          return Number(value)
-        default:
-          return value
-      }
-    })()
-
-    // require change to target to trigger update
-    if (currSubject[fieldname] === newVal) {
-      return
-    }
-
-    setSubjectList(subjectList.map((subject, ind) => {
-      // modifications only apply to current subject
-      if (ind !== currIndex) {
-        return subject;
-      }
-
-      // use spread operator to deep copy, modifying the changed field
-      const newSubject = {
-        ...subject,
-        [fieldname]: newVal,
-      }
-
-      // handle initial generation
-      newSubject.initials = getInitials(newSubject)
-
-      // push changes to db using subject endpoint's PATCH handler
-      fetch(`${ENDPOINTS.subjects}/${currSubject.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ [fieldname]: newVal })
-        }
-      )
-        .catch(err => console.log(err))
-        .then(res => res?.ok ? console.log(`${res?.status} ${res?.statusText} - patched [${fieldname}]: ${newVal}`) : {})
-
-      // map to subject w/ changes to field + generated initials
-      return newSubject
-    }))
-  }
-
+  const handleChange = generateChangeHandler<SubjectData>(
+    currSubject, 
+    subjectlist, 
+    currIndex, 
+    ENDPOINTS.subjects, 
+    (data: SubjectData) => {
+      data.initials = getInitials(data)
+    }, 
+    setSubjectList
+  )
 
   useEffect(() => {
     console.log(subjectList[currIndex])
     setSubject(subjectList[currIndex])
   }, [currIndex, subjectList])
 
-  // TODO: conditionally render Book Icon rather than keeping emoji in tabname
-  // -- will need additional data structure determining which tabs need book icon
-
   const SUBJECT_TABS = {
     Contacts: () => <Contacts />,
     Demographics: () => <Demographics />,
     "Medical Hx": () => <Medical />,
-    "Congitive Hx": () => <Congitive />,
-    "📖 CONSENTS": () => <PlaceholderComponent />,
-    "📖 STATUS": () => <PlaceholderComponent />,
-    "📖 VISITS": () => <PlaceholderComponent />,
-    "📖 SCORES-BBL": () => <PlaceholderComponent />,
-    "📖 LAB/TESTING": () => <PlaceholderComponent />,
+    "Cognitive Profile": () => <Cognitive />,
+    "Registry": () => <Registry />,
+    "Longitudinal": () => <PlaceholderComponent />,
+    "LAB/TESTING": () => <PlaceholderComponent />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: (subjectData?: SubjectData) => <Recruitments subjectData={subjectData} changeHandler={handleChange} />,
+    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
@@ -345,16 +272,15 @@ export function Subjects({
         currIndex={currIndex}
         currSubject={currSubject}
         subjectList={subjectList}
-        setIndex={handleSetIndex}
+        setIndex={setIndexState}
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS, SubjectData>
+      <Navigator<ALLOWED_SUBJECT_TABS>
         defaultTab={"Recruitment"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
-        data={currSubject}
       />
     </main>
   );

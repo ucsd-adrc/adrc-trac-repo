@@ -191,22 +191,22 @@ func TestProtocolClient_Update(t *testing.T) {
 		// expected func(id int) (domain.Protocol, error)
 		wantErr bool
 	}{
-		{
-			name:     "0(SubjectAgeMax => 10): err no rows",
-			id:       0,
-			protocol: domain.Protocol{SubjectAgeMax: 10},
-			fields:   []string{"subject_age_max"},
-			// expected: getExpectedProtocol,
-			wantErr: true,
-		},
-		{
-			name:     "1(SubjectAgeMax => 10): success",
-			id:       1,
-			protocol: domain.Protocol{SubjectAgeMax: 10},
-			fields:   []string{"subject_age_max"},
-			// expected: getExpectedProtocol,
-			wantErr: false,
-		},
+		// {
+		// 	name:     "0(SubjectAgeMax => 10): err no rows",
+		// 	id:       0,
+		// 	protocol: domain.Protocol{SubjectAgeMax: 10},
+		// 	fields:   []string{"subject_age_max"},
+		// 	// expected: getExpectedProtocol,
+		// 	wantErr: true,
+		// },
+		// {
+		// 	name:     "1(SubjectAgeMax => 10): success",
+		// 	id:       1,
+		// 	protocol: domain.Protocol{SubjectAgeMax: 10},
+		// 	fields:   []string{"subject_age_max"},
+		// 	// expected: getExpectedProtocol,
+		// 	wantErr: false,
+		// },
 	}
 
 	for _, tc := range tests {

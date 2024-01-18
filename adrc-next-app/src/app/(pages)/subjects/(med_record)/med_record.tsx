@@ -58,7 +58,7 @@ export function Medical({
 
                     {/* <div className="flex flex-col gap-5"> */}
                         <div id="Condition" className="space-y-5 flex-container">
-                            <h2>Grouping #1</h2>
+                            <h2>Conditions</h2>
                             <div className="border border-blue-700 p-5 space-y-5">
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Condition</h3>
@@ -102,7 +102,7 @@ export function Medical({
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Treatment</h3>
                                     <h3>Yes/No</h3>
-                                    <h3>Memo</h3>
+                                    <h3>Details</h3>
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
@@ -157,7 +157,7 @@ export function Medical({
                                 <div className="flex flex-row gap-8">
                                     <h3 className="pr-20">Treatment</h3>
                                     <h3>Yes/No</h3>
-                                    <h3>Memo</h3>
+                                    <h3>Details</h3>
                                 </div>
                                 <div className="flex flex-wrap gap-5">
                                     <Dropdown
@@ -199,6 +199,26 @@ export function Medical({
                                         onKeyDown={changeHandler}
                                     />
                                 </div>
+                                <div className="flex flex-wrap gap-5">
+                                    <Dropdown
+                                        labelName="petcontraindications"
+                                        labelPrompt="PET Contraindications"
+                                        labelStyles="w-[12rem]"
+                                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                                        defaultValue={"Unknown"}
+                                        onChange={changeHandler}
+                                        inputStyles="w-12 text-clip overflow-hidden"
+                                    />
+                                    <FormField
+                                        inputType="text"
+                                        labelName="petcontraindications-memo"
+                                        labelPrompt=""
+                                        labelStyles="w-[1rem]"
+                                        defaultValue={"petcontraindications_memo"}
+                                        onBlur={changeHandler}
+                                        onKeyDown={changeHandler}
+                                    />
+                                </div>
                             </div>
                         </div>
 
@@ -220,7 +240,7 @@ export function Medical({
                                 <FormField
                                     inputType="text"
                                     labelName="familyhx-notes"
-                                    labelPrompt="Family Hx Notes:"
+                                    labelPrompt="Family Hx Details:"
                                     labelStyles="w-[12rem]"
                                     defaultValue={""}
                                     onBlur={changeHandler}
