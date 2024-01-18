@@ -190,9 +190,9 @@ func TestSubjectMedicalClient_Create(t *testing.T) {
 			}
 
 			// cleanup afterwards
-			//if err := subjectmedicalClient.DeleteByID(got); err != nil {
-			//	t.Errorf("TestRecruitmentInfoClient_Create cleanup step error on DeleteByID: %s", err)
-			//}
+			if err := subjectmedicalClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectMedicalClient_Create cleanup step error on DeleteByID: %s", err)
+			}
 
 		})
 	}

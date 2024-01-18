@@ -44,6 +44,7 @@ type SubjectMedicalAccessor interface {
 	GetMaxID() (int64, error)
 	Update(id int64, subjectmedical SubjectMedical, fields []string) (SubjectMedical, error)
 	Create(subjectmedical SubjectMedical) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {

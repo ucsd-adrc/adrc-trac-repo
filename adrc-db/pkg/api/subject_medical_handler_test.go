@@ -200,9 +200,9 @@ func TestSubjectMedicalHandler_PostSubjectMedical(t *testing.T) {
 			ValidateHandlerResponseV3[domain.SubjectMedical](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
-			//if err := client.DeleteByID(expectedId); err != nil {
-			//	t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
-			//}
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
 		})
 	}
 }

@@ -148,3 +148,11 @@ func (client subjectmedicalClient) Create(subjectmedical domain.SubjectMedical) 
 
 	return id, nil
 }
+
+// Need to test
+// DeleteByID implements domain.SubjectMedicalAccessor.
+// DeleteByID entry from SubjectMedical table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectmedicalClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectmedicalTablename)
+}
