@@ -1,7 +1,7 @@
 import { CellContext } from "@tanstack/react-table"
 import Link from 'next/link'
 
-const BASE_URL = "http://localhost:8080"
+const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
