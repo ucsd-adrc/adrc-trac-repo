@@ -78,12 +78,6 @@ function Header({
     setIndex(ind)
   }
 
-  // handle navigational arrow buttons
-  const handleFirst = () => setIndex(0)
-  const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
-  const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
-  const handleLast = () => setIndex(subjectList.length - 1)
-
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
@@ -198,20 +192,6 @@ function Header({
               onKeyDown={handleAdrcLookup}
             />
           </div>
-          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={currIndex === 0}>
-              <ChevronDoubleLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={currIndex === 0}>
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={currIndex === subjectList.length - 1}>
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={currIndex === subjectList.length - 1}>
-              <ChevronDoubleRightIcon className="h-6 w-6" />
-            </button>
-          </div>
         </div>
         <div className="ml-3 space-y-3">
           <button className="btn btn-padding w-full">
@@ -283,7 +263,7 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"Recruitment"}
+        defaultTab={"⚠ Contacts"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
