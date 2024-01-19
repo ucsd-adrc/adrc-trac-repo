@@ -41,7 +41,7 @@ export default function Registry() {
                     <FormField
                         inputType="text"
                         labelName="ucsdmrn"
-                        labelPrompt="ICSD MRN"
+                        labelPrompt="UCSD MRN"
                         labelStyles="w-[7rem]"
                         defaultValue={"NIHRC933UUFPW"}
                         inputStyles="w-[16rem]"

@@ -175,7 +175,7 @@ const StaffInfo = ({ className, ...props }: {
                   is_physician: false,
                   is_ucsd: false,
                   is_adrc: false,
-                  is_promatora: false,
+                  is_promotora: false,
                 })}
                 className="grid gap-3 w-min -mt-3"
               />
