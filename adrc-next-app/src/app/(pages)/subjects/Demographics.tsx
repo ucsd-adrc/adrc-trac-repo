@@ -112,17 +112,6 @@ function GeneralDemographics() {
         <div className="justify-self-center">20</div> <div>Doctorate</div>
         </Tooltip>
       </div>
-      
-
-      {/*<div className="mb-4 flex flex-row flex-wrap items-center text-sm">
-        To Note For Education Level:<br />
-        0-11 Less than HS <br />
-        12 HS or GED <br />
-        13-15 Some college <br />
-        16 Bachelor&apos;s degree <br />
-        18 Master&apos;s degree <br />
-        20 Doctorate
-      </div>*/}
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>

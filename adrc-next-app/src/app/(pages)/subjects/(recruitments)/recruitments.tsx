@@ -115,7 +115,7 @@ export function Recruitments({
               inputType="date"
               labelName="exclude_all_date"
               labelPrompt="Date Excluded"
-              defaultValue={recruitmentData.exclude_all_date}
+              defaultValue={recruitmentData.exclude_all_protocols ? "2024-01-18" : recruitmentData.exclude_all_date}
               onChange={changeHandler}
             />
           </div>
