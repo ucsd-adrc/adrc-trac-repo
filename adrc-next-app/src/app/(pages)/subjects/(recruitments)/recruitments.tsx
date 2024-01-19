@@ -28,8 +28,11 @@ export function Recruitments({
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => {}
+    (data: RecruitmentInfoData) => {
+      data.exclude_all_date = data.exclude_all_protocols ? (new Date()).toISOString().split('T')[0] : ""
+    }
   )
+
 
   useEffect(() => {
     (async () => {
