@@ -8,8 +8,9 @@ import (
 
 type SubjectMedical struct {
 	ID           int64     `json:"id" validate:"isdefault"`
+	SubjectID    int64     `json:"subject_id" validate:"required"`
 	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy     string    `json:"create_by" validate:"required"`
+	CreateBy     string    `json:"create_by" validate:"omitempty"`
 	Stroke       string    `json:"ms_stroke"`
 	StrokeMemo   string    `json:"ms_stroke_memo"`
 	Cancer       string    `json:"ms_cancer"`
@@ -38,10 +39,12 @@ type SubjectMedical struct {
 }
 
 type SubjectMedicalAccessor interface {
-	ReadByID(id int64) ([]SubjectMedical, error)
-
+	ReadBySubjectID(id int64) ([]SubjectMedical, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+	Update(id int64, subjectmedical SubjectMedical, fields []string) (SubjectMedical, error)
+	Create(subjectmedical SubjectMedical) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {
@@ -61,5 +64,12 @@ func PostSubjectMedicalRenderer(id int64) render.Renderer {
 func DeleteSubjectMedicalRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchSubjectMedicalRenderer(subjectmedical SubjectMedical) render.Renderer {
+	return &patchRenderer[SubjectMedical]{
+		Data:           subjectmedical,
+		HTTPStatusCode: 200,
 	}
 }

@@ -10,6 +10,7 @@ const subjectmedicalTablename = `tbl_subject_medical`
 const subjectmedicalSelectClause = `
 SELECT
 	id,
+	subject_id,
 	create_date,
 	create_by,
 	ms_stroke,
@@ -40,6 +41,7 @@ SELECT
 `
 
 var subjectmedicalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectmedicalSelectClause, subjectmedicalTablename, orderClause)
+var subjectmedicalQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", subjectmedicalSelectClause, subjectmedicalTablename, orderClause)
 var subjectmedicalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
@@ -57,10 +59,10 @@ type subjectmedicalClient struct {
 // Return Staff entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client subjectmedicalClient) ReadByID(id int64) ([]domain.SubjectMedical, error) {
+func (client subjectmedicalClient) ReadBySubjectID(subjId int64) ([]domain.SubjectMedical, error) {
 	subjectmedical := []domain.SubjectMedical{}
 
-	err := client.DBClient.DB().Select(&subjectmedical, subjectmedicalQueryByID, id)
+	err := client.DBClient.DB().Select(&subjectmedical, subjectmedicalQueryBySubjectID, subjId)
 
 	return subjectmedical, err
 }
@@ -85,4 +87,72 @@ func (client subjectmedicalClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, subjectmedicalQueryMaxID)
 
 	return id, err
+}
+
+func (client subjectmedicalClient) readByID(id int64) (domain.SubjectMedical, error) {
+	subjectmedical := domain.SubjectMedical{}
+
+	err := client.DBClient.DB().Get(&subjectmedical, subjectmedicalQueryByID, id)
+
+	return subjectmedical, err
+}
+
+func (client subjectmedicalClient) Update(id int64, subjectmedical domain.SubjectMedical, fields []string) (domain.SubjectMedical, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(subjectmedicalTablename, subjectmedical, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptySubjectMedical := domain.SubjectMedical{}
+
+	subjectmedical.ID = id
+	if _, err := tx.NamedExec(query, subjectmedical); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectMedical, fmt.Errorf("UPDATE critical error on subjectmedical! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptySubjectMedical, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectmedicalTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectmedical! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
+// Create implements domain.subjectmedicalAccessor.
+// Return ID of subjectmedical inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectmedicalClient) Create(subjectmedical domain.SubjectMedical) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	query := CreateInsertQuery(subjectmedicalTablename, subjectmedical)
+	namedStmt, err := tx.PrepareNamed(query)
+	if err != nil {
+		return -1, fmt.Errorf("subjectmedicalClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+	}
+
+	if err := namedStmt.Get(&id, subjectmedical); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("subjectmedicalClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return -1, fmt.Errorf("subjectmedicalClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectmedicalClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectMedicalAccessor.
+// DeleteByID entry from SubjectMedical table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectmedicalClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectmedicalTablename)
 }
