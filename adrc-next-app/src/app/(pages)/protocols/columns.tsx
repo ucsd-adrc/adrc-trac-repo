@@ -58,7 +58,7 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
   },
   {
     accessorKey: 'link',
-    header: 'Link',
+    header: 'Link to Subject',
     cell: LinkCell<ProtocolSubjectData>
   },
   {
