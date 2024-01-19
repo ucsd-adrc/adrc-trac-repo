@@ -2,7 +2,6 @@ insert into adrc.tbl_score_bbl
 (
     id,
     create_date,
-    create_by,
     lst_moca_yr,
     lst_moca_dat,
     lst_moca,
@@ -60,7 +59,7 @@ insert into adrc.tbl_score_bbl
 
 select 
     A.subject_rec_id                  as id,
-    CURRENT_DATE                    as create_date,
+    CURRENT_DATE                      as create_date,
     A."LstMOCAYr"                     as lst_moca_yr,
     A."LstMOCAdat"                    as lst_moca_dat,
     A."LstMOCA"                       as lst_moca,
