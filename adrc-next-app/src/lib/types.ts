@@ -206,6 +206,35 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultSubjectDemographicData = {
+  id: 0,
+  age: 0,
+  create_by: "",
+  demographic_sex_at_birth: "",
+  demographic_gender: "",
+  demographic_marital_status: "",
+  demographic_handedness: "",
+  subject_occupation: "",
+  veteran: "",
+  demographic_race: "",
+  demographic_race_additional: "",
+  hispanic: "",
+  demographic_country_origin: "",
+  education_level: 0,
+  education_comment: "",
+  education_potential: "",
+  demographic_language_1: "",
+  demographic_language_2: "",
+  demographic_language_3: "",
+  demographic_language_testing: "",
+  demographic_language_caregiver: "",
+  subject_contact_type: "",
+  demographic_language_1_degree: "",
+  demographic_language_2_degree: "",
+  demographic_language_3_degree: "",
+};
+export type SubjectDemographics = typeof DefaultContactsData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;

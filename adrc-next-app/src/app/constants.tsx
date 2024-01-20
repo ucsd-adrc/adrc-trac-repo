@@ -68,7 +68,8 @@ export type SubjectDemographics = {
   id: number,
   create_date?: string,
   create_by: string,
-  dob?: string, 
+  dob?: string,
+  age: number 
   demographic_sex_at_birth: string,
   demographic_gender: string,
   demographic_marital_status: string,

@@ -1,12 +1,19 @@
+'use client'
 import React, { useState, useEffect } from 'react';
 import { ENUM_GENDER_OPTIONS, ENUM_YES_NO_SELECT, ENUM_MARITAL_STATUS, ENUM_RACE, ENUM_VETERAN_STATUS, SubjectDemographics, ENUM_LANGUAGE, ENUM_PROFICIENCY_OF_LANGUAGE } from '@/app/constants';
 import { ENDPOINTS } from '@/app/constants';
 import Dropdown from '@/components/ui/dropdown';
-// import { generateChangeHandler } from "@/lib/functions"
-// import { DefaultMedRecordData } from "@/lib/types"
+import { useChangeHandler } from "@/lib/functions"
+import { DefaultSubjectDemographicData } from '@/lib/types';
 
 function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
 ){
+  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographics>(
+    DefaultSubjectDemographicData,
+    ENDPOINTS.subject_demographic,
+    () => {}
+  )
+
   return (
     <div className="p-4 w-2/3">
       <h2 className="font-bold text-lg mb-4">General Demographics</h2>
@@ -20,7 +27,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
 
       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Age:</label>
-        <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" />
+        <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={subjectDem.age}/>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
@@ -30,6 +37,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_GENDER_OPTIONS)}
           defaultValue={subjectDem.demographic_gender}
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -41,6 +49,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_MARITAL_STATUS)}
           defaultValue={subjectDem.demographic_marital_status}
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -62,6 +71,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_VETERAN_STATUS)}
           defaultValue={subjectDem.veteran}
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -73,6 +83,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_RACE)}
           defaultValue={subjectDem.demographic_race}
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -89,6 +100,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_YES_NO_SELECT)}
           defaultValue={subjectDem.hispanic}
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -125,6 +137,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_YES_NO_SELECT)}
           defaultValue={subjectDem.hispanic} // study partner? 
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
         </select>
@@ -139,6 +152,7 @@ function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
           labelStyles="w-[12rem]"
           datalist={Object.values(ENUM_YES_NO_SELECT)}
           defaultValue={subjectDem.hispanic} //vip? 
+          onChange={changeHandler}
           inputStyles="w-12 text-clip overflow-hidden"
         />
       </div>
@@ -314,6 +328,7 @@ export function Demographics({subjectID}: {
 ) {
   const defaultData: SubjectDemographics = {
     id: 0,
+    age: 0,
     create_by: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",

@@ -53,6 +53,8 @@ function Header({
     [subjectList]
   )
 
+  console.log(subjectList)
+  
   // handle search for SubjectName
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
