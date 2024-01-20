@@ -1,69 +1,91 @@
-INSERT INTO adrc.tbl_subject_lab
+INSERT INTO adrc.tbl_subject_lab_mri
 (
-    -- id  ( this is auto generated so idk if i have to include this),
-    subject_rec_id, 
-    create_date,
-    create_by,
-    lp_protocol_rec_id,
+    id,
+    subject_id,
+    protocol_id,
+    -- + mri_scan_available,
+    mri_date_scanned,
+    mri_scanner_type,
+    mri_scanner_location,
+    VMRI_analyzed,
+    mri_notes
+)
+SELECT 
+    src.id              AS id,
+    src.subject_rec_id      AS subject_id,
+    src.protocol_rec_id     AS protocol_id,
+    -- + src.scanned             AS mri_scan_available,
+    src."dateScanned"       AS mri_date_scanned,
+    src."scannerType"       AS mri_scanner_type,
+    src."scannerLocation"   AS mri_scanner_location,
+    src."VMRIanalyzed"      AS VMRI_analyzed,
+    src."Notes"             AS mri_notes
+FROM transfer.tbl_subject_lab_mri AS src;
+SELECT setval('adrc.tbl_subject_lab_mri_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_mri));
+
+INSERT INTO adrc.tbl_subject_lab_lp
+(
+    id,
+    subject_id,
+    protocol_id,
     lp_date_scheduled,
     lp_date_extracted,
-    lp_ADRC_vis, 
+    lp_ADRC_vis,
     lp_ccs_extracted,
     lp_CSFID,
     lp_analyzed,
     lp_date_NCRAD_collected,
     lp_date_local_lab_sent,
-    lp_notes,
-    mri_protocol_rec_id,
-    mri_date_scanned,
-    mri_scanner_type,
-    mri_scanner_location,
-    VMRI_analyzed,
-    mri_notes,
-    pwv_protocol_rec_id,
+    lp_notes
+)
+SELECT 
+    src.id                      AS id,
+    src.subject_rec_id          AS subject_id,
+    src.protocol_rec_id         AS protocol_id,
+    src."dateScheduled"         AS lp_date_scheduled,
+    src."dateExtracted"         AS lp_date_extracted,
+    src."ADRCvis"               AS lp_ADRC_vis,
+    src."ccsExtracted"          AS lp_ccs_extracted,
+    src."CSFID"                 AS lp_CSFID,
+    src."Analyzed"              AS lp_analyzed,
+    src."dateBioStacCollected"  AS lp_date_NCRAD_collected,
+    src."dateLocalLabSent"      AS lp_date_local_lab_sent,
+    src."Notes"                 AS lp_notes
+FROM transfer.tbl_subject_lab_lp as src;
+SELECT setval('adrc.tbl_subject_lab_lp_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_lp));
+
+INSERT INTO adrc.tbl_subject_lab_pwv
+(
+    id,
+    subject_id,
+    protocol_id,
     pwv_date,
     pwv_ADRCvis,
-    pwv_notes,
-    pet_protocol_rec_id,
-    pet_image_type, 
+    pwv_notes
+)
+SELECT
+    src.id              AS id,
+    src.subject_rec_id  AS subject_id,
+    src.protocol_rec_id AS protocol_id,
+    src.datepwv         AS pwv_date,
+    src."ADRCvis"       AS pwv_ADRCvis,
+    src."Notes"         AS pwv_notes
+FROM transfer.tbl_subject_lab_pwv as src;
+SELECT setval('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
+
+INSERT INTO adrc.tbl_subject_lab_amyloid
+(
+    subject_id,
+    protocol_id,
+    pet_date_scanned,
+    pet_image_type,
     pet_scan_available
 )
-
-SELECT 
-    A.subject_rec_id                            AS subject_rec_id, 
-    COALESCE(A.create_date, CURRENT_DATE)       AS create_date,
-    COALESCE(A.create_by, '')                   AS create_by,
-    B.protocol_rec_id           AS lp_protocol_rec_id,
-    B."dateScheduled"           AS lp_date_scheduled,
-    B."dateExtracted"           AS lp_date_extracted,
-    B."ADRCvis"                 AS ADRC_vis,
-    B."ccsExtracted"            AS lp_ccs_extracted,
-    B."CSFID"                   AS lp_CSFID,
-    B."Analyzed"                AS lp_analyzed,
-    B."dateBioStacCollected"    AS lp_date_NCRAD_collected,
-    B."dateLocalLabSent"        AS lp_date_local_lab_sent,
-    B."Notes"                   AS lp_notes,
-    C.protocol_rec_id           AS mri_protocol_rec_id,
-    C."dateScanned"             AS mri_date_scanned, 
-    C."scannerType"             AS mri_scanner_type, 
-    C."scannerLocation"         AS mri_scanner_location,
-    C."VMRIanalyzed"            AS VMRI_analyzed,
-    C."Notes"                   AS mri_notes,
-    D.protocol_rec_id           AS pwv_protocol_rec_id,
-    D.datepwv                   AS pwv_date,
-    D."ADRCvis"                 AS pwv_ADRC_vis,
-    D."Notes"                   AS pwv_notes,
-    E.protocol_rec_id           AS pet_protocol_rec_id,
-    E.image_type                AS pet_image_type,
-    E.image_available           AS pet_scan_available
-
-FROM transfer.tbl_subject AS A 
-LEFT JOIN transfer.tbl_subject_lab_lp AS B 
-    ON A.subject_rec_id = B.subject_rec_id 
-LEFT JOIN transfer.tbl_subject_lab_mri AS C 
-    ON A.subject_rec_id = C.subject_rec_id 
-LEFT JOIN transfer.tbl_subject_lab_pwv AS D
-    ON A.subject_rec_id = D.subject_rec_id 
-LEFT JOIN transfer.tbl_subject_lab_amyloid AS E 
-    ON A.subject_rec_id = E.subject_rec_id 
-    
+SELECT
+    src.subject_rec_id  AS subject_id,
+    src.protocol_rec_id AS protocol_id,
+    src."dateScanned"   AS pet_date_scanned,
+    src.image_type      AS pet_image_type,
+    src.image_available AS pet_scan_available
+FROM transfer.tbl_subject_lab_amyloid as src;
+SELECT setval('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
