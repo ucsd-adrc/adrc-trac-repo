@@ -54,4 +54,6 @@ select
     visit_transportation_provided               as visit_transportation_provided,
     visit_voucher_status                        as compensation_made,
     visit_voucher_status_comment                as compensation_note
-from transfer.tbl_visits
+from transfer.tbl_visits;
+
+SELECT setval('adrc.tbl_subject_visit_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_visit));
