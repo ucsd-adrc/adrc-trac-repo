@@ -1,5 +1,5 @@
-import { ProfessionalContactData, columns } from "./columns";
-import { ENDPOINTS, StaffData } from "@/app/constants";
+import { StaffData } from "@/lib/types";
+import { ENDPOINTS } from "@/app/constants";
 import Staff from "./Staff";
   
 type StaffJsonResponse = {

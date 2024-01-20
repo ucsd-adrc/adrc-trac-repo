@@ -63,43 +63,6 @@ export type SubjReferredData = {
   contact_dx: string,
 }
 
-export type StaffData = {
-  id: number;
-  create_date: string;
-  create_by: string;
-  is_active: boolean;
-  inactive_date: string;
-  has_physician: boolean;
-  is_from_ucsd: boolean;
-  is_from_adrc: boolean;
-  is_promatora: boolean;
-  staff_type_id: number;
-  staff_location_id: number;
-  staff_url: string;
-  first_name: string;
-  middle_name: string;
-  last_name: string;
-  credentials: string;
-  organization: string;
-  department: string;
-  medical_group: string;
-  outreach_speciality: string;
-  ucsd_mail_code: string;
-  email_primary: string;
-  email_alternate: string;
-  tel_primary: string;
-  tel_primary_ext: string;
-  fax_primary: string;
-  fax_primary_note: string;
-  address1_street1: string;
-  address1_street2: string;
-  address1_city: string;
-  address1_state: string;
-  address1_zip: string;
-  outreach_visit_date: string;
-  visit_notes: string;
-};
-
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",

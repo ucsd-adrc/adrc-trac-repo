@@ -5,9 +5,9 @@ import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, StaffData, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
-import { getFullName } from "@/lib/types";
+import { DefaultStaffData, getFullName, StaffData } from "@/lib/types";
 
 function SearchBar() {
   return (
@@ -368,7 +368,7 @@ export default function Staff({
   const [staffList, setStaffList] = useState<StaffData[]>(staffData);
   const [currIndex, setIndex] = useState(0)
   const [tableData, setTableData] = useState<ProfessionalContactData[]>([]);
-  const [data, setStaffData] = useState<StaffData>(staffList[0])
+  const [data, setStaffData] = useState<StaffData>(DefaultStaffData)
 
   useEffect(() => {
     const table_data: ProfessionalContactData[] = staffList.map((staff) => ({
