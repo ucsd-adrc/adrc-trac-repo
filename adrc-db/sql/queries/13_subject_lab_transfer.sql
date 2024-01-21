@@ -20,7 +20,8 @@ SELECT
     src."scannerLocation"   AS mri_scanner_location,
     src."VMRIanalyzed"      AS VMRI_analyzed,
     src."Notes"             AS mri_notes
-FROM transfer.tbl_subject_lab_mri AS src;
+FROM transfer.tbl_subject_lab_mri AS src
+INNER JOIN transfer.tbl_subject AS chk ON src.subject_rec_id = chk.subject_rec_id;
 SELECT setval('adrc.tbl_subject_lab_mri_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_mri));
 
 INSERT INTO adrc.tbl_subject_lab_lp
