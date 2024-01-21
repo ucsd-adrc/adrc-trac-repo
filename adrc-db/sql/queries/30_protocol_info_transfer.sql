@@ -1,7 +1,6 @@
 UPDATE adrc.tbl_protocol AS dest
 SET
-    primary_investigator_id             = primary_investigator_rec_id,
-    secondary_investigator_id           = secondary_investigator_rec_id,
+    description                         = protocol_description,
     funding_src_id                      = B.id,
     funding_start_date                  = funding_period_begin,
     funding_end_date                    = funding_period_end,

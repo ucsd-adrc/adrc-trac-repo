@@ -1,10 +1,5 @@
 -- general_info section
-ALTER TABLE adrc.tbl_protocol ADD column primary_investigator_id        INTEGER
-    REFERENCES adrc.tbl_staff
-        ON UPDATE cascade;
-ALTER TABLE adrc.tbl_protocol ADD column secondary_investigator_id      INTEGER
-    REFERENCES adrc.tbl_staff
-        ON UPDATE cascade;
+ALTER TABLE adrc.tbl_protocol ADD column description                    TEXT;
 ALTER TABLE adrc.tbl_protocol ADD column funding_src_id                 INTEGER
     REFERENCES adrc.combo_funding_src
         ON UPDATE cascade;
