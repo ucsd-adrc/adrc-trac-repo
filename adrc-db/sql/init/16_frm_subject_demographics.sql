@@ -21,4 +21,5 @@ ALTER TABLE adrc.tbl_subject ADD column demographic_language_testing            
 ALTER TABLE adrc.tbl_subject ADD column demographic_language_caregiver                              varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column subject_contact_type                                        varchar(255);
 
+-- removal requested after initial table definition
 -- ALTER TABLE adrc.tbl_subject ADD column education_potential                                         varchar(255);

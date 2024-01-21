@@ -46,7 +46,7 @@ ALTER TABLE adrc.tbl_subject ADD column path_id                                 
 ALTER TABLE adrc.tbl_subject ADD column non_adc_autopsy                                             boolean;
 ALTER TABLE adrc.tbl_subject ADD column death_autopsy_notes                                         text;
 
--- removal requested after table definition finished:
+-- removal requested after initial table definition
 -- ALTER TABLE adrc.tbl_subject ADD column consent_registry_on_file                                    varchar(255);
 -- ALTER TABLE adrc.tbl_subject ADD column demographic_consent_version                                 varchar(255);
 -- ALTER TABLE adrc.tbl_subject ADD column demographic_consent_version_date                            date;
