@@ -1,4 +1,4 @@
-insert into adrc.tbl_subject_visit
+insert into adrc.tbl_visit
 (
     id,
     create_date,
@@ -56,4 +56,4 @@ select
     visit_voucher_status_comment                as compensation_note
 from transfer.tbl_visits;
 
-SELECT setval('adrc.tbl_subject_visit_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_visit));
+SELECT setval('adrc.tbl_visit_id_seq', (SELECT MAX(id) FROM adrc.tbl_visit));
