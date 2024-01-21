@@ -4,13 +4,17 @@ create table adrc.tbl_subject_referred (
     create_date timestamp with time zone default CURRENT_TIMESTAMP,
     create_by   varchar(255)             default ''::character varying,
     subject_id  integer 
-        constraint tbl_subject_referred_id_subject_id 
-        references adrc.tbl_subject
-        on update cascade on delete cascade,
+        not null
+        constraint tbl_subject_referred_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade 
+            on delete cascade,
     protocol_id integer 
-        constraint tbl_subject_referred_id_protocol_id 
-        references adrc.tbl_protocol
-        on update cascade on delete cascade,
+        not null
+        constraint tbl_subject_referred_protocol_id_fk
+            references adrc.tbl_protocol
+            on update cascade 
+            on delete cascade,
     subject_referred_status_date date,
     subject_referred_status_id integer,
     subject_referred_status_reason  varchar(255),

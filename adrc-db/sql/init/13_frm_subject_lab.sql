@@ -4,8 +4,18 @@ create table adrc.tbl_subject_lab_mri
                                             primary key,
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
-    subject_id                          integer,
-    protocol_id                         integer, 
+    subject_id                          integer
+        not null
+        constraint tbl_subject_lab_mri_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade 
+            on delete cascade,
+    protocol_id                         integer
+        not null
+        constraint tbl_subject_lab_mri_protocol_id_fk
+            references adrc.tbl_protocol
+            on update cascade 
+            on delete cascade,
     -- + mri_scan_available
     mri_date_scanned                    timestamp with time zone,
     mri_scanner_type                    varchar(255),
@@ -19,8 +29,18 @@ create table adrc.tbl_subject_lab_lp (
                                             primary key,
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
-    subject_id                          integer,
-    protocol_id                         integer, 
+    subject_id                          integer
+        not null
+        constraint tbl_subject_lab_lp_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade
+            on delete cascade,
+    protocol_id                         integer
+        not null
+        constraint tbl_subject_lab_lp_protocol_id_fk
+            references adrc.tbl_protocol
+            on update cascade 
+            on delete cascade, 
     lp_date_scheduled                   varchar(255)             default ''::character varying,
     lp_date_extracted                   timestamp with time zone,
     lp_ADRC_vis                         integer, 
@@ -38,8 +58,18 @@ create table adrc.tbl_subject_lab_pwv (
                                             primary key,
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
-    subject_id                          integer,
-    protocol_id                         integer, 
+    subject_id                          integer
+        not null
+        constraint tbl_subject_lab_pwv_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade
+            on delete cascade,
+    protocol_id                         integer
+        not null
+        constraint tbl_subject_lab_pmv_protocol_id_fk
+            references adrc.tbl_protocol
+            on update cascade 
+            on delete cascade, 
     pwv_date                            timestamp with time zone,
     pwv_ADRCvis                         varchar(255),
     pwv_notes                           varchar(255)
@@ -49,8 +79,18 @@ create table adrc.tbl_subject_lab_amyloid (
                                             primary key,
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
-    subject_id                          integer,
-    protocol_id                         integer, 
+    subject_id                          integer
+        not null
+        constraint tbl_subject_lab_amyloid_subject_id_fk
+            references adrc.tbl_subject
+            on update cascade
+            on delete cascade,
+    protocol_id                         integer
+        not null
+        constraint tbl_subject_lab_amyloid_protocol_id_fk
+            references adrc.tbl_protocol
+            on update cascade 
+            on delete cascade, 
     pet_date_scanned                    timestamp with time zone,
     pet_image_type                      varchar(255),
     pet_scan_available                  varchar(255),
