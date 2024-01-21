@@ -5,13 +5,11 @@ create table adrc.tbl_subject_lab_mri
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
     subject_id                          integer
-        not null
         constraint tbl_subject_lab_mri_subject_id_fk
             references adrc.tbl_subject
             on update cascade 
             on delete cascade,
     protocol_id                         integer
-        not null
         constraint tbl_subject_lab_mri_protocol_id_fk
             references adrc.tbl_protocol
             on update cascade 
@@ -30,13 +28,11 @@ create table adrc.tbl_subject_lab_lp (
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
     subject_id                          integer
-        not null
         constraint tbl_subject_lab_lp_subject_id_fk
             references adrc.tbl_subject
             on update cascade
             on delete cascade,
     protocol_id                         integer
-        not null
         constraint tbl_subject_lab_lp_protocol_id_fk
             references adrc.tbl_protocol
             on update cascade 
@@ -59,13 +55,11 @@ create table adrc.tbl_subject_lab_pwv (
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
     subject_id                          integer
-        not null
         constraint tbl_subject_lab_pwv_subject_id_fk
             references adrc.tbl_subject
             on update cascade
             on delete cascade,
     protocol_id                         integer
-        not null
         constraint tbl_subject_lab_pmv_protocol_id_fk
             references adrc.tbl_protocol
             on update cascade 
@@ -80,13 +74,11 @@ create table adrc.tbl_subject_lab_amyloid (
     create_date                         timestamp with time zone default CURRENT_TIMESTAMP,
     create_by                           varchar(255)             default ''::character varying,
     subject_id                          integer
-        not null
         constraint tbl_subject_lab_amyloid_subject_id_fk
             references adrc.tbl_subject
             on update cascade
             on delete cascade,
     protocol_id                         integer
-        not null
         constraint tbl_subject_lab_amyloid_protocol_id_fk
             references adrc.tbl_protocol
             on update cascade 
