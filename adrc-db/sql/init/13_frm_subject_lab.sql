@@ -44,6 +44,7 @@ create table adrc.tbl_subject_lab_lp (
     lp_CSFID                            varchar(255),
     lp_analyzed                         varchar(255),
     lp_date_NCRAD_collected             varchar(255)             default ''::character varying,
+    -- + lp_date_NCRAD_sent
     lp_date_local_lab_sent              varchar(255)             default ''::character varying,
     lp_notes                            varchar(255),
     lp_clinician                        varchar(255)
@@ -66,6 +67,7 @@ create table adrc.tbl_subject_lab_pwv (
             on delete cascade, 
     pwv_date                            timestamp with time zone,
     pwv_ADRCvis                         varchar(255),
+    -- + pwv_status
     pwv_notes                           varchar(255)
 );
 create table adrc.tbl_subject_lab_amyloid (

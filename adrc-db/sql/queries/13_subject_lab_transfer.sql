@@ -36,6 +36,7 @@ INSERT INTO adrc.tbl_subject_lab_lp
     lp_CSFID,
     lp_analyzed,
     lp_date_NCRAD_collected,
+    -- + lp_date_NCRAD_sent
     lp_date_local_lab_sent,
     lp_notes
 )
@@ -50,6 +51,7 @@ SELECT
     src."CSFID"                 AS lp_CSFID,
     src."Analyzed"              AS lp_analyzed,
     src."dateBioStacCollected"  AS lp_date_NCRAD_collected,
+    -- + dateBioStacSent  AS lp_date_NCRAD_sent
     src."dateLocalLabSent"      AS lp_date_local_lab_sent,
     src."Notes"                 AS lp_notes
 FROM transfer.tbl_subject_lab_lp as src;
@@ -62,6 +64,7 @@ INSERT INTO adrc.tbl_subject_lab_pwv
     protocol_id,
     pwv_date,
     pwv_ADRCvis,
+    -- + pwv_status
     pwv_notes
 )
 SELECT
@@ -70,6 +73,7 @@ SELECT
     src.protocol_rec_id AS protocol_id,
     src.datepwv         AS pwv_date,
     src."ADRCvis"       AS pwv_ADRCvis,
+    -- + status pwv_status
     src."Notes"         AS pwv_notes
 FROM transfer.tbl_subject_lab_pwv as src;
 SELECT setval('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
