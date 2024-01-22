@@ -75,6 +75,67 @@ export const DefaultSubjReferredData = {
 }
 export type SubjReferredData = typeof DefaultSubjReferredData
 
+export const DefaultLabMriData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  mri_scan_available: "",
+  mri_date_scanned: "",
+  mri_scanner_type: "",
+  mri_scanner_location: "",
+  vmri_analyzed: 0,
+  mri_notes: "",
+}
+export type LabMriData = typeof DefaultLabMriData;
+
+export const DefaultLabLpData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  lp_date_scheduled: "",
+  lp_date_extracted: "",
+  lp_adrc_vis: 0,
+  lp_ccs_extracted: 0,
+  lp_csfid: "",
+  lp_analyzed: "",
+  lp_date_ncrad_collected: "",
+  lp_date_local_lab_sent: "",
+  lp_notes: "",
+  lp_clinician: "",
+}
+export type LabLpData = typeof DefaultLabMriData;
+
+export const DefaultLabPetData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  pet_date_scanned: "",
+  pet_image_type: "",
+  pet_scan_available: "",
+  pet_analyzed: "",
+  pet_notes: "",
+  pet_tracer_type: "",
+}
+export type LabPetData = typeof DefaultLabMriData;
+
+export const DefaultLabPwvData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  pwv_date: "",
+  pwv_ADRCvis: "",
+  pwv_notes: "",
+}
+export type LabPwvData = typeof DefaultLabMriData;
+
 export const DefaultProtocolData = {
   id: 1,
   status_id: 0,
