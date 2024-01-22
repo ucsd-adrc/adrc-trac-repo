@@ -6,20 +6,17 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-// const comboTablename = `$1`
+var comboTablename string
+
 const comboTblSelectClause = `
 SELECT
 	id,
 	enum
 `
 
-var comboTblQueryAll = fmt.Sprintf("%s\nFROM $1\n%s\n", comboTblSelectClause, orderClause)
+var comboTblQueryAll string
 
-// var comboQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $2\n%s", comboSelectClause, comboTablename, orderClause)
-var comboTblQueryCount = fmt.Sprintf(`
-SELECT COUNT(id)
-FROM $1
-`)
+var comboTblQueryCount string
 
 /*var comboQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
@@ -34,7 +31,11 @@ type comboTblClient struct {
 func (client comboTblClient) ReadAll(tblname string) ([]domain.ComboTbl, error) {
 	combotbl := []domain.ComboTbl{}
 
-	err := client.DBClient.DB().Select(&combotbl, comboTblQueryAll, tblname)
+	comboTablename = tblname
+
+	comboTblQueryAll = fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblSelectClause, comboTablename, orderClause)
+
+	err := client.DBClient.DB().Select(&combotbl, comboTblQueryAll)
 
 	return combotbl, err
 }
@@ -47,6 +48,8 @@ func NewComboTblClient(msc domain.DBAccessor) domain.ComboTblAccessor {
 
 func (client comboTblClient) GetTableCount(tblname string) (int64, error) {
 	var count int64
+
+	comboTblQueryCount = fmt.Sprintf("SELECT COUNT(id)\n FROM %s\n", comboTablename)
 
 	err := client.DBClient.DB().Get(&count, comboTblQueryCount, tblname)
 
