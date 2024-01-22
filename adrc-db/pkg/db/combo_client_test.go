@@ -1,0 +1,47 @@
+package db_test
+
+import (
+	"database/sql"
+	"encoding/json"
+	"testing"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+)
+
+func TestComboTblClient_ReadAll(t *testing.T) {
+	comboTblClient := db.NewComboTblClient(testMgr.dbClient)
+	//maxID, err := comboTblClient.GetMaxID()
+	/*if err != nil {
+		t.Fatalf("GetMaxID failure: %s", err)
+	}
+	*/
+
+	tests := []struct {
+		name    string
+		tblname string
+	}{
+		{
+			name:    "GET combo_facilitating_program",
+			tblname: "combo_facilitating_program",
+		},
+		{
+			name:    "GET combo_referral_src",
+			tblname: "combo_referral_src",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := comboTblClient.ReadAll(tc.tblname)
+			if err != nil && err != sql.ErrNoRows {
+				t.Fatalf("query failed, error: %s", err)
+			}
+
+			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+
+			t.Logf("query sucessful, received: %s", jsonResult)
+		})
+	}
+}
