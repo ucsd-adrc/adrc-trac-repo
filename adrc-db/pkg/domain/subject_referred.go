@@ -9,7 +9,7 @@ import (
 type SubjectReferred struct {
 	ID                     int       `json:"id" validate:"isdefault"`
 	CreateDate             time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy               string    `json:"create_by" validate:"required"`
+	CreateBy               string    `json:"create_by" validate:"omitempty"`
 	SubjectID              int64     `json:"subject_id" validate:"required"`
 	ProtocolID             int       `json:"protocol_id"`
 	ProtocolTitle          string    `json:"protocol_title"`

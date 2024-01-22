@@ -10,7 +10,7 @@ type SubjectLab struct {
 	ID                   int64     `json:"id" validate:"isdefault"`
 	SubjectRecID         int64     `json:"subject_rec_id"`
 	CreateDate           time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy             string    `json:"create_by" validate:"required"`
+	CreateBy             string    `json:"create_by" validate:"omitempty"`
 	LPProtocolRecID      int64     `json:"lp_protocol_rec_id"`
 	LpDateScheduled      string    `json:"lp_date_scheduled"`
 	LpDateExtracted      NullDate  `json:"lp_date_extracted"  validate:"omitempty"`

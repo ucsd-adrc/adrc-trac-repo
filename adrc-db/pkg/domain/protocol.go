@@ -9,7 +9,7 @@ import (
 type Protocol struct {
 	ID           int       `json:"id" validate:"isdefault"`
 	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy     string    `json:"create_by" validate:"required"`
+	CreateBy     string    `json:"create_by" validate:"omitempty"`
 	StatusID     int       `json:"status_id"`
 	StartDate    NullDate  `json:"start_date" validate:"omitempty"`
 	EndDate      NullDate  `json:"end_date" validate:"omitempty"`

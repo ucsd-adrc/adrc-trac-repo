@@ -9,7 +9,7 @@ import (
 type Staff struct {
 	ID                 int64     `json:"id" validate:"isdefault"`
 	CreateDate         time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy           string    `json:"create_by" validate:"required"`
+	CreateBy           string    `json:"create_by" validate:"omitempty"`
 	IsActive           bool      `json:"is_active"`
 	InactiveDate       NullDate  `json:"inactive_date"`
 	HasPhysician       bool      `json:"has_physician"`

@@ -9,7 +9,7 @@ import (
 type SubjectRegistry struct {
 	ID                                          int64     `json:"id" validate:"isdefault"`
 	CreateDate                                  time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy                                    string    `json:"create_by" validate:"required"`
+	CreateBy                                    string    `json:"create_by" validate:"omitempty"`
 	SubjectID                                   int64     `json:"subject_id" validate:"required"`
 	NACCID                                      string    `json:"naccid"`
 	GUID                                        string    `json:"guid"`
