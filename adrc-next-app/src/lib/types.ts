@@ -1,31 +1,19 @@
 export const DefaultSubjectData = {
   id: 1,
-  regtry_id: 0,
+  create_date: "",
+  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
+  regtry_id: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
 
-export const DefaultMedRecordData = {
-    id: 0,
-    first_name: "",
-    middle_name: "",
-    last_name: "",
-    organization: "",
-    department: "",
-    tel_primary: "",
-    fax_primary: "",
-    request_sent: false,
-    request_date: "",
-    response_date: "",
-    request_note: "",
-}
-export type MedRecordData = typeof DefaultMedRecordData
-
 export const DefaultRecruitmentInfoData = {
     id: 0,
+    create_date: "",
+    create_by: "",
     subject_id: 1,
     exclude_all_protocols: false,
     exclude_all_date: "",
@@ -43,6 +31,24 @@ export const DefaultRecruitmentInfoData = {
     med_record_enrollment_status_send_date: "",
 }
 export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData
+
+export const DefaultMedRecordData = {
+    id: 0,
+    create_date: "",
+    create_by: "",
+    first_name: "",
+    middle_name: "",
+    last_name: "",
+    organization: "",
+    department: "",
+    tel_primary: "",
+    fax_primary: "",
+    request_sent: false,
+    request_date: "",
+    response_date: "",
+    request_note: "",
+}
+export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,

@@ -9,12 +9,8 @@ import (
 type MedRecord struct {
 	ID             int64     `json:"id" validate:"isdefault"`
 	CreateDate     time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy       string    `json:"create_by" validate:"required"`
+	CreateBy       string    `json:"create_by" validate:"omitempty"`
 	SubjectID      int64     `json:"subject_id" validate:"required"`
-	RequestHasSent Bool      `json:"request_sent" validate:"omitempty"`
-	RequestDate    NullDate  `json:"request_date" validate:"omitempty"`
-	ResponseDate   NullDate  `json:"response_date" validate:"omitempty"`
-	RequestNote    string    `json:"request_note"`
 	FirstName      string    `json:"first_name" validate:"required"`
 	MiddleName     string    `json:"middle_name"`
 	LastName       string    `json:"last_name" validate:"required"`
@@ -22,6 +18,10 @@ type MedRecord struct {
 	Department     string    `json:"department"`
 	TelPrimary     string    `json:"tel_primary"`
 	FaxPrimary     string    `json:"fax_primary"`
+	RequestHasSent Bool      `json:"request_sent" validate:"omitempty"`
+	RequestDate    NullDate  `json:"request_date" validate:"omitempty"`
+	ResponseDate   NullDate  `json:"response_date" validate:"omitempty"`
+	RequestNote    string    `json:"request_note"`
 }
 
 type MedRecordAccessor interface {
