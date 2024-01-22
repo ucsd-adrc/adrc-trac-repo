@@ -62,6 +62,8 @@ ORDER BY    B.regtry_id
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
 SELECT
     A.id,
+    A.create_date,
+    A.create_by,
     A.subject_id                                    AS subject_id,
     COALESCE(A.protocol_id, 0)                      AS protocol_id,
     A.subject_referred_status_date                  AS subject_referred_status_date,
