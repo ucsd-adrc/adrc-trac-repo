@@ -2,14 +2,79 @@
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
-import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, ComponentProps, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { DefaultStaffData, getFullName, StaffData } from "@/lib/types";
 
-function SearchBar() {
+function getStaff(data: StaffData) {
+  return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
+}
+
+function SearchBar({
+  currIndex,
+  currStaff,
+  staffList,
+  setIndex,
+  className,
+}: {
+  currIndex: number;
+  currStaff: StaffData;
+  staffList: StaffData[];
+  setIndex: Dispatch<SetStateAction<number>>;
+  className?: HTMLProps<HTMLElement>["className"];
+}
+) {
+  const staffSearchList = useMemo(
+    () => (
+      <datalist id="subjectSearchList" className="w-full absolute">
+        {staffList.map((staff) => (
+          <option key={staff.id} value={getStaff(staff)} />
+        ))}
+      </datalist>
+    ),
+    [staffList],
+  );
+
+  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
+    // index of first match using a case-insensitive substring search
+    const ind = staffList.findIndex((staff) =>
+      getStaff(staff)
+        .toLowerCase()
+        .includes((event.target as HTMLInputElement).value.toLowerCase()),
+    );
+
+    // require at least one match
+    if (ind == -1) {
+      return;
+    }
+
+    // require "Enter" if KeyboardEvent
+    if (
+      event.type === "keydown" &&
+      (event as React.KeyboardEvent).key !== "Enter"
+    ) {
+      return;
+    }
+
+    // require exact match if ChangeEvent
+    if (
+      event.type === "change" &&
+      (event.target as HTMLInputElement).value !==
+        getStaff(staffList.at(ind) ?? DefaultStaffData)
+    ) {
+      return;
+    }
+
+    console.log(ind)
+    // perform search if passed all requirements
+    setIndex(ind);
+
+    (event.target as HTMLInputElement).value = "";
+  };
+
   return (
     <search className="flex-1">
       <FormField
@@ -17,7 +82,11 @@ function SearchBar() {
         labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
+        datalistID={staffSearchList.props.id}
+        onChange={handleSearch as ChangeEventHandler}
+        onKeyDown={handleSearch as KeyboardEventHandler}
       />
+      {staffSearchList}
     </search>
   );
 }
@@ -390,11 +459,21 @@ export default function Staff({
     setIndex(tableData.length - 1);
   };
 
+  useEffect(() => {
+    setStaffData(staffList[currIndex])
+  },  [currIndex, staffList])
+
   return (
     <main>
       <div className="mx-5 py-5 space-y-5">
         <section id="staffHeader" className="flex gap-5 items-center justify-between">
-          <SearchBar />
+          <SearchBar 
+            key={data.id} 
+            currIndex={currIndex} 
+            currStaff={data} 
+            staffList={staffList}
+            setIndex={setIndex}
+          />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffInfo">
