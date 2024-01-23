@@ -397,9 +397,6 @@ export default function Staff({
           <SearchBar />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
-        {/* <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
-          <DataTable columns={columns} data={tableData} setData={setTableData} />
-        </section> */}
         <section id="staffInfo">
           <StaffInfo staffData={data}/>
         </section>
