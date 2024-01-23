@@ -9,16 +9,16 @@ import (
 const subjectReferredTablename = `tbl_subject_referred`
 const subjectReferredSelectClause = `
 SELECT
-    id,
-    create_date,
-    create_by,
-    subject_id,
-    COALESCE(protocol_id, 0)                        AS protocol_id,
-    COALESCE(protocol_key, '')                      AS protocol_key,
-    COALESCE(subject_referred_status_id, 0)         AS subject_referred_status_id,
-    subject_referred_status_date                    AS subject_referred_status_date,
-    COALESCE(subject_referred_status_reason, '')    AS subject_referred_status_reason,
-    COALESCE(subject_referred_status_comment, '')   AS subject_referred_status_comment
+	id,
+	create_date,
+	create_by,
+	subject_id,
+	COALESCE(protocol_id, 0)                        AS protocol_id,
+	COALESCE(protocol_key, '')                      AS protocol_key,
+	COALESCE(subject_referred_status_id, 0)         AS subject_referred_status_id,
+	subject_referred_status_date                    AS subject_referred_status_date,
+	COALESCE(subject_referred_status_reason, '')    AS subject_referred_status_reason,
+	COALESCE(subject_referred_status_comment, '')   AS subject_referred_status_comment
 `
 
 var subjectReferredQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectReferredSelectClause, subjectReferredTablename, orderClause)
@@ -31,47 +31,46 @@ FROM %s
 var subjectReferredQueryByProtocolID = fmt.Sprintf(`
 SELECT
 	A.id,
-    A.create_date,
-    A.create_by,
-    A.subject_id,
-    COALESCE(A.protocol_id, 0)                      AS protocol_id,
-    COALESCE(A.protocol_key, '')                    AS protocol_key,
-    COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
-    A.subject_referred_status_date                  AS subject_referred_status_date,
-    COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
-    COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
-    COALESCE(B.first_name, '')                              AS first_name,
-    COALESCE(B.last_name, '')                               AS last_name,
-    COALESCE(B.regtry_id, 0)                                AS regtry_id,
-    C.initial_contact_date                                  AS initial_contact_date,
-    COALESCE(C.referral_source_id, 0)                       AS referral_source_id,
-    COALESCE(C.referring_physician_name, '')                AS referring_physician_name,
-    COALESCE(D.hispanic, '')                                AS demographic_hispanic,
-    COALESCE(D.demographic_language_1, '')                  AS demographic_language_1,
-    COALESCE(E.last_dx, '')                                 AS last_dx,
-    COALESCE(E.contact_dx, '')                              AS contact_dx
+	A.create_date,
+	A.create_by,
+	C.initial_contact_date              AS initial_contact_date,
+	A.subject_id                        AS subject_id,
+    A.protocol_id                       AS protocol_id,
+	B.regtry_id                         AS regtry_id,
+	A.protocol_key                      AS protocol_key,
+	B.hispanic                          AS demographic_hispanic,
+	B.demographic_language_1            AS demographic_language_1,
+	B.first_name                        AS first_name,
+	B.last_name                         AS last_name,
+	B.last_dx                           AS last_dx,
+	D.contact_dx                        AS contact_dx,
+	A.subject_referred_status_id        AS subject_referred_status_id,
+	A.subject_referred_status_date      AS subject_referred_status_date,
+	A.subject_referred_status_reason    AS subject_referred_status_reason,
+	A.subject_referred_status_comment   AS subject_referred_status_comment,
+	C.referral_source_id                AS referral_source_id,
+	C.referring_physician_name          AS referring_physician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
 LEFT JOIN   %s as D ON D.subject_id = B.id
-LEFT JOIN   %s as E ON E.subject_id = B.id
 WHERE       protocol_id = $1
 ORDER BY    B.regtry_id
-`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectDemographicsTablename, subjectmedicalTablename)
+`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
 SELECT
-    A.id,
-    A.create_date,
-    A.create_by,
-    A.subject_id                                    AS subject_id,
-    COALESCE(A.protocol_id, 0)                      AS protocol_id,
-    A.subject_referred_status_date                  AS subject_referred_status_date,
-    COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
-    COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
-    COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
-    COALESCE(B.referral_source_id, 0)               AS referral_source_id,
-    COALESCE(C.title, '')                           AS protocol_title
+	A.id,
+	A.create_date,
+	A.create_by,
+	A.subject_id                                    AS subject_id,
+	COALESCE(A.protocol_id, 0)                      AS protocol_id,
+	A.subject_referred_status_date                  AS subject_referred_status_date,
+	COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
+	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
+	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
+	COALESCE(B.referral_source_id, 0)               AS referral_source_id,
+	COALESCE(C.title, '')                           AS protocol_title
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.subject_id
 LEFT JOIN   %s as C ON A.protocol_id = C.id
@@ -125,7 +124,6 @@ func (client subjectReferredClient) ReadRange(offset int, limit int) ([]domain.S
 		if err != nil {
 			return subjectReferreds, count, err
 		}
-
 		return subjectReferreds, count, nil
 	}
 

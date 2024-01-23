@@ -6,7 +6,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectmedicalTablename = `tbl_subject_medical`
+const subjectScreenTableName = `tbl_subject_screen`
 const subjectmedicalSelectClause = `
 SELECT
 	id,
@@ -39,15 +39,15 @@ SELECT
 	COALESCE(ADhx_comment, '')										AS adhx_comment
 `
 
-var subjectmedicalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectmedicalSelectClause, subjectmedicalTablename, orderClause)
+var subjectmedicalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectmedicalSelectClause, subjectScreenTableName, orderClause)
 var subjectmedicalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
-`, subjectmedicalTablename)
+`, subjectScreenTableName)
 var subjectmedicalQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
-`, subjectmedicalTablename)
+`, subjectScreenTableName)
 
 type subjectmedicalClient struct {
 	DBClient domain.DBAccessor
