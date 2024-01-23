@@ -34,8 +34,6 @@ type SubjectReferred struct {
 type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
-	ReadAll() ([]SubjectReferred, error)
-	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
 
 func GetSubjectReferredRenderer(subjects []SubjectReferred) render.Renderer {

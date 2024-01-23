@@ -235,8 +235,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_referred
 	r.Route(SubjectReferredRoute, func(r chi.Router) {
-		r.Get("/", subjectReferredHandler.GetSubjectReferredRange)
-
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
 	})
 
