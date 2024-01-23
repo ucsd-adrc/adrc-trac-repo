@@ -265,8 +265,11 @@ func ValidateHandlerResponseV3[T any](res *http.Response, expectedMap map[string
 
 	if parseEntryErr == nil && isNotDefault(gotEntry.Data) {
 		gotData.Data = []T{gotEntry.Data}
-	} else if parseDataErr == nil && isNotDefault(gotData.Data) {
+	} else if parseDataErr == nil && isNotDefault(gotData.Data) && res.StatusCode != 201 {
 		// pass
+		// only if attempts to parse as []T did not fail
+		// AND if not default data []{...}
+		// AND if not detected as POST response ([]{} counts as non-default)
 	} else if parsePostErr == nil && isNotDefault(postResp) {
 		// dynamically populate the "ID" field of generic T
 		// -- relies on faith that ID exists in all fields
