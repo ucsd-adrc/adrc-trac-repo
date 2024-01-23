@@ -22,8 +22,7 @@ SELECT
 	protocol_id, 
 `
 
-var labMriSelectClause = fmt.Sprintf(`
-	%s
+var labMriSelectClause = fmt.Sprintf(`%s
 	mri_date_scanned,
 	mri_scanner_type        AS mri_scanner_type,
 	mri_scanner_location    AS mri_scanner_location,
@@ -31,8 +30,7 @@ var labMriSelectClause = fmt.Sprintf(`
 	mri_notes               AS mri_notes
 `, subjectLabSelectClause)
 
-var labLpSelectClause = fmt.Sprintf(`
-	%s
+var labLpSelectClause = fmt.Sprintf(`%s
 	lp_date_scheduled       AS lp_date_scheduled,
 	lp_date_extracted,
 	lp_adrc_vis             AS lp_adrc_vis, 
@@ -45,15 +43,13 @@ var labLpSelectClause = fmt.Sprintf(`
 	lp_clinician            AS lp_clinician
 `, subjectLabSelectClause)
 
-var labPwvSelectClause = fmt.Sprintf(`
-	%s
+var labPwvSelectClause = fmt.Sprintf(`%s
 	pwv_date,
 	pwv_adrcvis AS pwv_adrcvis,
 	pwv_notes   AS pwv_notes
 `, subjectLabSelectClause)
 
-var labPetSelectClause = fmt.Sprintf(`
-	%s
+var labPetSelectClause = fmt.Sprintf(`%s
 	pet_date_scanned,
 	pet_image_type          AS pet_image_type,
 	pet_scan_available      AS pet_scan_available,
