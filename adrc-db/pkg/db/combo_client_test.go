@@ -28,6 +28,14 @@ func TestComboTblClient_ReadAll(t *testing.T) {
 			name:    "GET combo_referral_src",
 			tblname: "combo_referral_src",
 		},
+		{
+			name:    "GET combo_scanner_location",
+			tblname: "combo_scanner_location",
+		},
+		{
+			name:    "GET combo_demographic_gender",
+			tblname: "combo_demographic_gender",
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
