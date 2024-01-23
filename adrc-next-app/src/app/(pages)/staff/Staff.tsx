@@ -10,7 +10,7 @@ import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, Chevron
 import { getFullName } from "../subjects/page";
 
 function getStaff(data: StaffData) {
-  return ([data.last_name, data.first_name, data.middle_name, data.credentials] as string[]).join()
+  return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
 }
 
 function SearchBar({
