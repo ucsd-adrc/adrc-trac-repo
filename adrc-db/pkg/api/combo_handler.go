@@ -35,13 +35,13 @@ func NewComboTblHandler(comboTblClient domain.ComboTblAccessor, v *validator.Val
 func (handler *ComboTblHandler) GetComboTbl(w http.ResponseWriter, r *http.Request) {
 	tblnameParam := chi.URLParam(r, comboTblnameUrlParam)
 
-	validate_name := strings.HasPrefix(tblnameParam, "combo")
+	validate_name := strings.HasPrefix(tblnameParam, "combo_")
 	if !validate_name {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", comboTblnameUrlParam, tblnameParam)))
 		return
 	}
 
-	combotbl, err := handler.comboTblClient.ReadAll(tblnameParam)
+	comboTbl, err := handler.comboTblClient.ReadAll(tblnameParam)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetComboTblRenderer([]domain.ComboTbl{}))
@@ -51,5 +51,5 @@ func (handler *ComboTblHandler) GetComboTbl(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	render.Render(w, r, domain.GetComboTblRenderer(combotbl))
+	render.Render(w, r, domain.GetComboTblRenderer(comboTbl))
 }
