@@ -45,8 +45,8 @@ func getNextID(dest interface{}, tableName string) error {
 }
 
 func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.T) {
-	gotValues := reflect.ValueOf(got)
-	if gotValues.Kind() != reflect.Struct {
+	responseValue := reflect.ValueOf(got)
+	if responseValue.Kind() != reflect.Struct {
 		t.Errorf("expected a struct, got %T", got)
 		return
 	}
@@ -57,20 +57,14 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 		processedFields[fieldName] = false
 	}
 
-	gotTypes := gotValues.Type()
-	for i := 0; i < gotValues.NumField(); i++ {
-		field := gotTypes.Field(i)
-		fieldName := field.Tag.Get("json")
-		if fieldName == "" {
-			continue // skip if no json tag
-		}
-
+	gotFields := make(map[string]interface{})
+	flattenStruct(responseValue, gotFields)
+	for fieldName, gotValue := range gotFields {
 		expectedValue, ok := exp[fieldName]
 		if !ok {
 			continue // skip if not included in expected map
 		}
 
-		gotValue := gotValues.Field(i).Interface()
 		if !reflect.DeepEqual(gotValue, expectedValue) {
 			t.Errorf("field %s: expected %T(%v), got %T(%v)", fieldName, expectedValue, expectedValue, gotValue, gotValue)
 		}
@@ -83,6 +77,26 @@ func ValidateQueryResponse[T any](got T, exp map[string]interface{}, t *testing.
 	for fieldName, wasProcessed := range processedFields {
 		if !wasProcessed {
 			t.Errorf("missing expected field: %s", fieldName)
+		}
+	}
+}
+
+func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
+	t := v.Type()
+
+	for i := 0; i < v.NumField(); i++ {
+		fieldValue := v.Field(i)
+		fieldType := t.Field(i)
+
+		// flatten by recursively calling on struct fields
+		if fieldValue.Kind() == reflect.Struct {
+			flattenStruct(fieldValue, flattened)
+		}
+
+		// otherwise, retrieve json tag to build the flattened map {json: value}
+		jsonTag := fieldType.Tag.Get("json")
+		if jsonTag != "" {
+			flattened[jsonTag] = fieldValue.Interface()
 		}
 	}
 }
