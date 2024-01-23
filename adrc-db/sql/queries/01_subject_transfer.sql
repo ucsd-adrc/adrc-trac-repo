@@ -17,7 +17,6 @@ SELECT
     subject_lname                               AS last_name,
     "Regtryid"                                  AS regtry_id
 FROM transfer.tbl_subject
-ORDER BY subject_rec_id
-;
+ORDER BY subject_rec_id;
 
 SELECT setval('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
