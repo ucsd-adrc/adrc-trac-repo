@@ -1,6 +1,7 @@
 package db_test
 
 import (
+	"database/sql"
 	"encoding/json"
 	"testing"
 
@@ -20,27 +21,27 @@ func TestSubjectReferredClient_ReadByProtocolID(t *testing.T) {
 		{
 			name:           "GET by protocol_id 1",
 			id:             1,
-			expectedFields: map[string]interface{}{"protocol_id": 1},
+			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 1, Valid: true}},
 		},
 		{
 			name:           "GET by protocol_id 2",
 			id:             2,
-			expectedFields: map[string]interface{}{"protocol_id": 2},
+			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 2, Valid: true}},
 		},
 		{
 			name:           "GET by protocol_id 0",
 			id:             0,
-			expectedFields: map[string]interface{}{"protocol_id": 0},
+			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 0, Valid: true}},
 		},
 		{
 			name:           "GET by protocol_id 7",
 			id:             7,
-			expectedFields: map[string]interface{}{"protocol_id": 7},
+			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 7, Valid: true}},
 		},
 		{
 			name:           "GET by protocol_id 237",
 			id:             237,
-			expectedFields: map[string]interface{}{"protocol_id": 237},
+			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 237, Valid: true}},
 		},
 	}
 
