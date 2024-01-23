@@ -1,7 +1,7 @@
 import { CellContext } from "@tanstack/react-table"
 import Link from 'next/link'
 
-const BASE_URL = "http://localhost:8080"
+const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
@@ -10,6 +10,8 @@ export const ENDPOINTS = {
   staff: `${BASE_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
+  subject_medical: `${BASE_URL}/subject_medical`,
+  contacts: `${BASE_URL}/contacts`,,
   subject_registry: `${BASE_URL}/subject_registry`,
 } as const
 
@@ -163,6 +165,30 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
+  subject_contact_live_alone,
+} : {
+  subject_contact_live_alone: boolean,
+}) => ({
+  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+})
+
+export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
+  subject_contact_email_blast,
+} : {
+  subject_contact_email_blast: boolean,
+}) => ({
+  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+})
+
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
+  autopsy_contact,
+} : {
+  autopsy_contact: boolean,
+}) => ({
+  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+})
+
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
   exclude_all_protocols,
 }: {
@@ -252,19 +278,19 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_physician,
   is_ucsd,
   is_adrc,
-  is_promatora,
+  is_promotora,
 }: {
   is_active: boolean,
   is_physician: boolean,
   is_ucsd: boolean,
   is_adrc: boolean,
-  is_promatora: boolean,
+  is_promotora: boolean,
 }) => ({
   "is_active": { label: "Active", checked: false },
   "is_physician": { label: "Physician", checked: false },
   "is_ucsd": { label: "UCSD", checked: false },
   "is_adrc": { label: "ADRC", checked: false },
-  "is_promatora": { label: "Promatora", checked: false },
+  "is_promotora": { label: "Promotora", checked: false },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
@@ -381,3 +407,31 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List \n Professional Contacts": "",
   "tbl_subject_contacts_list": "",
  } as const
+
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
+
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
+} as const

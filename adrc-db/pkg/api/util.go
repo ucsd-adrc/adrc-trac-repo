@@ -139,8 +139,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectDemographicsClient := db.NewSubjectDemographicsClient(msClient)
 	subjectDemographicsHandler := NewSubjectDemographicsHandler(subjectDemographicsClient, validate)
 
+	subjectRegistryClient := db.NewSubjectRegistryClient(msClient)
+	subjectRegistryHandler := NewSubjectRegistryHandler(subjectRegistryClient, validate)
+
 	subjectLabClient := db.NewSubjectLabClient(msClient)
 	subjectLabHandler := NewSubjectLabHandler(subjectLabClient, validate)
+
+	visitsClient := db.NewVisitsClient(msClient)
+	visitsHandler := NewVisitsHandler(visitsClient, validate)
+
+	longitudinalClient := db.NewLongitudinalClient(msClient)
+	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
 
 	r := chi.NewRouter()
 
@@ -174,6 +183,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_recruitment_info
 	r.Route(RecruitmentInfoRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/{subject_id}", recruitmentInfoHandler.GetRecruitmentInfo)
@@ -238,7 +249,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_medical
 	r.Route(SubjectMedicalRoute, func(r chi.Router) {
-		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{subject_id}", subjectMedicalHandler.GetSubjectMedical)
+
+		r.Patch("/{id}", subjectMedicalHandler.PatchSubjectMedical)
+
+		r.Post("/", subjectMedicalHandler.PostSubjectMedical)
 	})
 
 	// Route for endpoint: /subject_demographics
@@ -248,11 +267,32 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
 	})
 
+	// Route for endpoint: /subject_registry
+	r.Route(SubjectRegistryRoute, func(r chi.Router) {
+		r.Get("/", subjectRegistryHandler.GetSubjectRegistry)
+
+		r.Get("/{id}", subjectRegistryHandler.GetSubjectRegistry)
+	})
+
 	// Route for endpoint: /subject_lab
 	r.Route(SubjectLabRoute, func(r chi.Router) {
 		r.Get("/", subjectLabHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabHandler.GetSubjectLab)
+	})
+
+	// Route for endpoint: /visits
+	r.Route(VisitsRoute, func(r chi.Router) {
+		r.Get("/", visitsHandler.GetVisits)
+
+		r.Get("/{subject_id}", visitsHandler.GetVisits)
+	})
+
+	// Route for endpoint: /longitudinal
+	r.Route(LongitudinalRoute, func(r chi.Router) {
+		r.Get("/", longitudinalHandler.GetLongitudinals)
+
+		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
 	})
 
 	return r

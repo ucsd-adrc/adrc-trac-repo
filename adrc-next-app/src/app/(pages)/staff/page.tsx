@@ -22,22 +22,7 @@ function SearchBar() {
   );
 }
 
-const PrefillAdressButton = forwardRef<
-  HTMLButtonElement,
-  HTMLAttributes<HTMLButtonElement>
->(({ className, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className={cn("btn btn-padding", className)}
-    {...props}
-  >
-    UCSD
-    <br />
-    Default
-  </button>
-))
-PrefillAdressButton.displayName = "Button"
+
 
 const ADRCPhoneListButton = forwardRef<
   HTMLButtonElement,
@@ -175,7 +160,7 @@ const StaffInfo = ({ className, ...props }: {
                   is_physician: false,
                   is_ucsd: false,
                   is_adrc: false,
-                  is_promatora: false,
+                  is_promotora: false,
                 })}
                 className="grid gap-3 w-min -mt-3"
               />
@@ -277,7 +262,6 @@ const StaffInfo = ({ className, ...props }: {
                   labelStyles={primInfoStyles}
                 />
               </div>
-              <PrefillAdressButton />
             </div>
             <div className="flex gap-3">
               <FormField

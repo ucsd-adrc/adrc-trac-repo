@@ -10,17 +10,23 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
-import { Contacts } from "./contacts";
+
+import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
+
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
+import { Lab_Testing } from "./(lab-testing)/lab_testing";
+import { Longitudinal } from "./Longitudinal";
+
+
 
 function Header({
   currIndex,
@@ -71,12 +77,6 @@ function Header({
     // perform search if passed all requirements
     setIndex(ind)
   }
-
-  // handle navigational arrow buttons
-  const handleFirst = () => setIndex(0)
-  const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
-  const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
-  const handleLast = () => setIndex(subjectList.length - 1)
 
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
@@ -192,20 +192,6 @@ function Header({
               onKeyDown={handleAdrcLookup}
             />
           </div>
-          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={currIndex === 0}>
-              <ChevronDoubleLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={currIndex === 0}>
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={currIndex === subjectList.length - 1}>
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={currIndex === subjectList.length - 1}>
-              <ChevronDoubleRightIcon className="h-6 w-6" />
-            </button>
-          </div>
         </div>
         <div className="ml-3 space-y-3">
           <button className="btn btn-padding w-full">
@@ -248,20 +234,20 @@ export function Subjects({
   )
 
   useEffect(() => {
-    console.log(subjectList[currIndex])
-    setSubject(subjectList[currIndex])
+    console.log(subjectList[currIndex]);
+    setSubject(subjectList[currIndex]);
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts />,
-    Demographics: () => <Demographics />,
-    "Medical Hx": () => <Medical />,
-    "Cognitive Profile": () => <Cognitive />,
-    "Registry": () => <Registry subjectID={currSubject.id}/>,
-    "Longitudinal": () => <PlaceholderComponent />,
-    "LAB/TESTING": () => <PlaceholderComponent />,
+    "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
+    "⚠ Demographics": () => <Demographics />,
+    "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
+    "⚠ Cognitive Profile": () => <Cognitive />,
+    "⚠ Registry": () => <Registry />,
+    "⚠ Longitudinal": () => <Longitudinal />,
+    "⚠ Procedure": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
@@ -277,7 +263,7 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"Recruitment"}
+        defaultTab={"⚠ Contacts"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"

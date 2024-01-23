@@ -22,7 +22,7 @@ INSERT INTO adrc.tbl_subject_medical
     contact_dx
 )
 SELECT
-    A.subject_rec_id                                                        AS id,
+    A.subject_rec_id                                                        AS subject_id,
     COALESCE(create_date, CURRENT_DATE)                                     AS create_date,
     COALESCE(create_by, '')                                                 AS create_by,
     A.ms_stroke                                                             AS ms_stroke,
