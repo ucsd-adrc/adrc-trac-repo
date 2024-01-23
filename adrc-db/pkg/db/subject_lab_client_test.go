@@ -109,7 +109,7 @@ func TestSubjectLabLpClient_ReadBySubjectID(t *testing.T) {
 			wantErr:        false,
 		},
 		{
-			name:           "GET by subject_id 825 (non-exist)",
+			name:           "GET by subject_id 825",
 			subject_id:     825,
 			expectedFields: map[string]interface{}{"subject_id": int64(825)},
 			wantErr:        false,
