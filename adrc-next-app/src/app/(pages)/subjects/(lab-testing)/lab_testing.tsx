@@ -8,11 +8,10 @@ interface Lab_TestingProps {
 
 type mri_Data = {
     protocol: string,
-    scanned: string,
     scan_date:string,
     scan_type: string,
     Scanner_location:string,
-    In_Osirix:string,
+    scan_available: string,
     VMRIanalyzed:string, 
     Notes:string,
   };
@@ -25,8 +24,9 @@ type mri_Data = {
     CC_Extracted:string,
     CSF_ID:string, 
     Analyzed:string,
-    BioStac_Collected:string,
-    BioStac_Sent:string,
+    Clinician:string,
+    NCRAD_Collected:string,
+    NCRAD_Sent:string,
     Local_Lab_sent:string,
     Notes:string,
   }; 
@@ -35,14 +35,15 @@ type mri_Data = {
     protocol: string,
     scan_date:string,
     scan_type: string,
-    image_Avaiable:string,
+    scan_Avaiable:string,
+    Analyzed:string,
+    Notes:string,
   }; 
 
   type pulse_Data = {
     protocol: string,
     Date:string,
     ADRC_Visit:string,
-    Status:string,
     Notes:string,
   }; 
 
