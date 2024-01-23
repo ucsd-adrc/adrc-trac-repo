@@ -221,7 +221,7 @@ func GenerateRequest(endpoint string, method string, payloadMap map[string]inter
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
 }
 
-func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]interface{}, expectedErr bool, t *testing.T) {
+func ValidateHandlerResponseV3[T any](res *http.Response, expectedMap map[string]interface{}, expectedErr bool, t *testing.T) {
 	// Validate HTTP repsonse headers first
 	if !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
@@ -291,30 +291,29 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 		t.Errorf("unexpected errors while validating response body, got: %v", validErr)
 	}
 
+	// Validate that empty response was not expected
+	if len(expectedMap) > 0 && len(gotData.Data) == 0 {
+		t.Errorf("unexpected empty response received: %s", data)
+	}
+
 	// Basically db_test package's ValidateQueryResponse for each entry received
 	for _, got := range gotData.Data {
-		gotValues := reflect.ValueOf(got)
+		responseValue := reflect.ValueOf(got)
 
 		// use a map to track the payload fields that got validated
 		validatedFields := make(map[string]bool)
-		for fieldName := range payloadMap {
+		for fieldName := range expectedMap {
 			validatedFields[fieldName] = false
 		}
 
-		gotTypes := gotValues.Type()
-		for i := 0; i < gotValues.NumField(); i++ {
-			field := gotTypes.Field(i)
-			fieldName := field.Tag.Get("json")
-			if fieldName == "" {
-				continue // skip if no json tag
-			}
-
-			expectedValue, ok := payloadMap[fieldName]
+		gotFields := make(map[string]interface{})
+		flattenStruct(responseValue, gotFields)
+		for fieldName, gotValue := range gotFields {
+			expectedValue, ok := expectedMap[fieldName]
 			if !ok {
 				continue // skip if not included in payload
 			}
 
-			gotValue := gotValues.Field(i).Interface()
 			if !reflect.DeepEqual(gotValue, expectedValue) {
 				t.Errorf("field %s: expected %T<%v>, got %T<%v>", fieldName, expectedValue, expectedValue, gotValue, gotValue)
 			}
@@ -328,6 +327,26 @@ func ValidateHandlerResponseV3[T any](res *http.Response, payloadMap map[string]
 			if !wasValidated {
 				t.Errorf("missing expected field: %s", fieldName)
 			}
+		}
+	}
+}
+
+func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
+	t := v.Type()
+
+	for i := 0; i < v.NumField(); i++ {
+		fieldValue := v.Field(i)
+		fieldType := t.Field(i)
+
+		// flatten by recursively calling on struct fields
+		if fieldValue.Kind() == reflect.Struct {
+			flattenStruct(fieldValue, flattened)
+		}
+
+		// otherwise, retrieve json tag to build the flattened map {json: value}
+		jsonTag := fieldType.Tag.Get("json")
+		if jsonTag != "" {
+			flattened[jsonTag] = fieldValue.Interface()
 		}
 	}
 }
