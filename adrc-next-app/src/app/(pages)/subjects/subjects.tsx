@@ -243,7 +243,7 @@ export function Subjects({
     "⚠ Demographics": () => <Demographics />,
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive />,
-    "⚠ Registry": () => <Registry />,
+    "⚠ Registry": () => <Registry subjectID={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal />,
     "⚠ Procedure": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
