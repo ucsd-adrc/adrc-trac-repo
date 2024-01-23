@@ -1,55 +1,56 @@
 package domain
 
 import (
+	"database/sql"
 	"time"
 
 	"github.com/go-chi/render"
 )
 
 type SubjectLab struct {
-	ID         int64     `json:"id" validate:"isdefault"`
-	CreateDate time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy   string    `json:"create_by" validate:"omitempty"`
-	SubjectID  int64     `json:"subject_id"`
-	ProtocolID int64     `json:"protocol_id"`
+	ID         int64          `json:"id" validate:"isdefault"`
+	CreateDate time.Time      `json:"create_date" validate:"omitempty"`
+	CreateBy   sql.NullString `json:"create_by" validate:"omitempty"`
+	SubjectID  int64          `json:"subject_id"`
+	ProtocolID sql.NullInt64  `json:"protocol_id"`
 }
 
 type SubjectLabMri struct {
 	SubjectLab
-	MriScanAvailable   string   `json:"mri_scan_available"`
-	MriDateScanned     NullDate `json:"mri_date_scanned"  validate:"omitempty"`
-	MriScannerType     string   `json:"mri_scanner_type"`
-	MriScannerLocation string   `json:"mri_scanner_location"`
-	VMRIAnalayzed      int64    `json:"vmri_analyzed"`
-	MriNotes           string   `json:"mri_notes"`
+	MriScanAvailable   sql.NullString `json:"mri_scan_available"`
+	MriDateScanned     NullDate       `json:"mri_date_scanned"  validate:"omitempty"`
+	MriScannerType     sql.NullString `json:"mri_scanner_type"`
+	MriScannerLocation sql.NullString `json:"mri_scanner_location"`
+	VMRIAnalayzed      sql.NullInt64  `json:"vmri_analyzed"`
+	MriNotes           sql.NullString `json:"mri_notes"`
 }
 type SubjectLabLp struct {
 	SubjectLab
-	LpDateScheduled      string   `json:"lp_date_scheduled" validate:"omitempty"`
-	LpDateExtracted      NullDate `json:"lp_date_extracted"  validate:"omitempty"`
-	LpADRCVis            int64    `json:"lp_adrc_vis"`
-	LpCCSExtracted       int64    `json:"lp_ccs_extracted"`
-	LpCSFID              string   `json:"lp_csfid"`
-	LpAnalyzed           string   `json:"lp_analyzed"`
-	LpDateNCRADCollected string   `json:"lp_date_ncrad_collected" validate:"omitempty"`
-	LpDateLocalLabSent   string   `json:"lp_date_local_lab_sent" validate:"omitempty"`
-	LpNotes              string   `json:"lp_notes"`
-	LpClinician          string   `json:"lp_clinician"`
+	LpDateScheduled      sql.NullString `json:"lp_date_scheduled" validate:"omitempty"`
+	LpDateExtracted      NullDate       `json:"lp_date_extracted"  validate:"omitempty"`
+	LpADRCVis            sql.NullInt64  `json:"lp_adrc_vis"`
+	LpCCSExtracted       sql.NullInt64  `json:"lp_ccs_extracted"`
+	LpCSFID              sql.NullString `json:"lp_csfid"`
+	LpAnalyzed           sql.NullString `json:"lp_analyzed"`
+	LpDateNCRADCollected sql.NullString `json:"lp_date_ncrad_collected" validate:"omitempty"`
+	LpDateLocalLabSent   sql.NullString `json:"lp_date_local_lab_sent" validate:"omitempty"`
+	LpNotes              sql.NullString `json:"lp_notes"`
+	LpClinician          sql.NullString `json:"lp_clinician"`
 }
 type SubjectLabPet struct {
 	SubjectLab
-	PetDateScanned   NullDate `json:"pet_date_scanned"  validate:"omitempty"`
-	PetImageType     string   `json:"pet_image_type"`
-	PetScanAvailable string   `json:"pet_scan_available"`
-	PetAnalyzed      string   `json:"pet_analyzed"`
-	PetNotes         string   `json:"pet_notes"`
-	PetTracerType    string   `json:"pet_tracer_type"`
+	PetDateScanned   NullDate       `json:"pet_date_scanned"  validate:"omitempty"`
+	PetImageType     sql.NullString `json:"pet_image_type"`
+	PetScanAvailable sql.NullString `json:"pet_scan_available"`
+	PetAnalyzed      sql.NullString `json:"pet_analyzed"`
+	PetNotes         sql.NullString `json:"pet_notes"`
+	PetTracerType    sql.NullString `json:"pet_tracer_type"`
 }
 type SubjectLabPwv struct {
 	SubjectLab
-	PwvDate    NullDate `json:"pwv_date"  validate:"omitempty"`
-	PwvADRCVis string   `json:"pwv_adrcvis"`
-	PwvNotes   string   `json:"pwv_notes"`
+	PwvDate    NullDate       `json:"pwv_date"  validate:"omitempty"`
+	PwvADRCVis sql.NullString `json:"pwv_adrcvis"`
+	PwvNotes   sql.NullString `json:"pwv_notes"`
 }
 
 type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {

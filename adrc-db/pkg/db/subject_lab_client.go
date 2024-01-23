@@ -25,41 +25,41 @@ SELECT
 var labMriSelectClause = fmt.Sprintf(`
 	%s
 	mri_date_scanned,
-	COALESCE(mri_scanner_type, '')      AS mri_scanner_type,
-	COALESCE(mri_scanner_location, '')  AS mri_scanner_location,
-	COALESCE(vmri_analyzed, 0)          AS vmri_analyzed,
-	COALESCE(mri_notes, '')             AS mri_notes
+	mri_scanner_type        AS mri_scanner_type,
+	mri_scanner_location    AS mri_scanner_location,
+	vmri_analyzed           AS vmri_analyzed,
+	mri_notes               AS mri_notes
 `, subjectLabSelectClause)
 
 var labLpSelectClause = fmt.Sprintf(`
 	%s
-	COALESCE(lp_date_scheduled, '')         AS lp_date_scheduled,
+	lp_date_scheduled       AS lp_date_scheduled,
 	lp_date_extracted,
-	COALESCE(lp_adrc_vis, 0)                AS lp_adrc_vis, 
-	COALESCE(lp_ccs_extracted, 0)           AS lp_ccs_extracted,
-	COALESCE(lp_csfid, '')                  AS lp_csfid,
-	COALESCE(lp_analyzed, '')               AS lp_analyzed,
-	COALESCE(lp_date_ncrad_collected, '')   AS lp_date_ncrad_collected,
-	COALESCE(lp_date_local_lab_sent, '')    AS lp_date_local_lab_sent,
-	COALESCE(lp_notes, '')                  AS lp_notes,
-	COALESCE(lp_clinician, '')              AS lp_clinician
+	lp_adrc_vis             AS lp_adrc_vis, 
+	lp_ccs_extracted        AS lp_ccs_extracted,
+	lp_csfid                AS lp_csfid,
+	lp_analyzed             AS lp_analyzed,
+	lp_date_ncrad_collected AS lp_date_ncrad_collected,
+	lp_date_local_lab_sent  AS lp_date_local_lab_sent,
+	lp_notes                AS lp_notes,
+	lp_clinician            AS lp_clinician
 `, subjectLabSelectClause)
 
 var labPwvSelectClause = fmt.Sprintf(`
 	%s
 	pwv_date,
-	COALESCE(pwv_adrcvis, '') AS pwv_adrcvis,
-	COALESCE(pwv_notes, '')   AS pwv_notes
+	pwv_adrcvis AS pwv_adrcvis,
+	pwv_notes   AS pwv_notes
 `, subjectLabSelectClause)
 
 var labPetSelectClause = fmt.Sprintf(`
 	%s
 	pet_date_scanned,
-	COALESCE(pet_image_type, '')        AS pet_image_type,
-	COALESCE(pet_scan_available, '')    AS pet_scan_available,
-	COALESCE(pet_analyzed)              AS pet_analyzed,
-	COALESCE(pet_notes)                 AS pet_notes,
-	COALESCE(pet_tracer_type)           AS pet_tracer_type
+	pet_image_type          AS pet_image_type,
+	pet_scan_available      AS pet_scan_available,
+	pet_analyzed            AS pet_analyzed,
+	pet_notes               AS pet_notes,
+	pet_tracer_type         AS pet_tracer_type
 `, subjectLabSelectClause)
 
 const subjectLabOrderByClause = `order by subject_id`
