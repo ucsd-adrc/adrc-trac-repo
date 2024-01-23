@@ -370,18 +370,6 @@ export default function Staff({
   const [tableData, setTableData] = useState<ProfessionalContactData[]>([]);
   const [data, setStaffData] = useState<StaffData>(DefaultStaffData)
 
-  useEffect(() => {
-    const table_data: ProfessionalContactData[] = staffList.map((staff) => ({
-      name: `${getFullName(staff)}`,
-      org: staff.organization,
-      email: staff.email_alternate,
-      phone: staff.tel_primary
-    }));
-
-    setTableData(table_data);
-    setStaffData(staffList[currIndex])
-  })
-
   const goToFirst = () => {
     setIndex(0);
   };
@@ -409,9 +397,9 @@ export default function Staff({
           <SearchBar />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
-        <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
+        {/* <section id="staffTable" style={{ maxHeight: '500px', overflowY: 'auto' }}>
           <DataTable columns={columns} data={tableData} setData={setTableData} />
-        </section>
+        </section> */}
         <section id="staffInfo">
           <StaffInfo staffData={data}/>
         </section>
