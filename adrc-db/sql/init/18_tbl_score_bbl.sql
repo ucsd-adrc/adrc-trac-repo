@@ -4,6 +4,7 @@ create table adrc.tbl_score_bbl
         primary key,
     create_date                                 timestamp with time zone    default CURRENT_TIMESTAMP,
     create_by                                   varchar(255)                default ''::character varying,
+    subject_id                                  integer,
     yrinstudy                                   integer,
     mmseDate                                    timestamp with time zone,
     mmse                                        integer,
