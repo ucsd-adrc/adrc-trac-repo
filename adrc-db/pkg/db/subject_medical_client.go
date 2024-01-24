@@ -49,8 +49,8 @@ var subjectmedicalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
 `, subjectScreenTableName)
-var subjectmedicalQueryMaxID = fmt.Sprintf(`
-SELECT MAX(id)
+var subjectmedicalQueryMaxSubjectID = fmt.Sprintf(`
+SELECT MAX(subject_id)
 FROM %s
 `, subjectScreenTableName)
 
@@ -84,10 +84,10 @@ func (client subjectmedicalClient) GetTableCount() (int64, error) {
 	return count, err
 }
 
-func (client subjectmedicalClient) GetMaxID() (int64, error) {
+func (client subjectmedicalClient) GetMaxSubjectID() (int64, error) {
 	var id int64
 
-	err := client.DBClient.DB().Get(&id, subjectmedicalQueryMaxID)
+	err := client.DBClient.DB().Get(&id, subjectmedicalQueryMaxSubjectID)
 
 	return id, err
 }

@@ -43,7 +43,7 @@ type SubjectMedicalAccessor interface {
 	ReadBySubjectID(id int64) ([]SubjectMedical, error)
 
 	GetTableCount() (int64, error)
-	GetMaxID() (int64, error)
+	GetMaxSubjectID() (int64, error)
 }
 
 func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {
