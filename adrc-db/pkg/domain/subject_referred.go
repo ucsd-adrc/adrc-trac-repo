@@ -12,10 +12,10 @@ type SubjectReferred struct {
 	CreateDate             time.Time      `json:"create_date" validate:"omitempty"`
 	CreateBy               string         `json:"create_by" validate:"omitempty"`
 	SubjectID              int64          `json:"subject_id" validate:"required"`
-	ProtocolID             sql.NullInt64  `json:"protocol_id"`
+	ProtocolID             sql.NullInt64  `json:"protocol_id" validate:"omitempty"`
 	ProtocolTitle          string         `json:"protocol_title"`
 	ProtocolKey            sql.NullString `json:"protocol_key"`
-	StatusID               sql.NullInt64  `json:"subject_referred_status_id"`
+	StatusID               sql.NullInt64  `json:"subject_referred_status_id" validate:"omitempty"`
 	StatusDate             NullDate       `json:"subject_referred_status_date" validate:"omitempty"`
 	StatusReason           sql.NullString `json:"subject_referred_status_reason"`
 	StatusComment          sql.NullString `json:"subject_referred_status_comment"`
@@ -23,7 +23,7 @@ type SubjectReferred struct {
 	LastName               string         `json:"last_name" validate:"required"`
 	RegtryId               sql.NullInt64  `json:"regtry_id" validate:"omitempty"`
 	InitialContactDate     NullDate       `json:"initial_contact_date" validate:"omitempty"`
-	ReferralSourceID       sql.NullInt64  `json:"referral_source_id"`
+	ReferralSourceID       sql.NullInt64  `json:"referral_source_id" validate:"omitempty"`
 	ReferringPhysicianName sql.NullString `json:"referring_physician_name"`
 	HispanicStatus         sql.NullString `json:"demographic_hispanic"`
 	PrimaryLanguage        sql.NullString `json:"demographic_language_1"`

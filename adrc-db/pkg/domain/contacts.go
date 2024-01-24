@@ -11,7 +11,7 @@ type Contacts struct {
 	ID                        int64          `json:"id" validate:"isdefault"`
 	CreateDate                time.Time      `json:"create_date" validate:"omitempty"`
 	CreateBy                  sql.NullString `json:"create_by" validate:"omitempty"`
-	SubjectID                 int64          `json:"subject_id"`
+	SubjectID                 int64          `json:"subject_id" validate:"required"`
 	Contact_type              sql.NullString `json:"contact_type"`
 	Relationship_with_subject sql.NullString `json:"relationship_with_subject"`
 	// relationship_duration

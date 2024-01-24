@@ -16,7 +16,7 @@ type SubjectRegistry struct {
 	EnrollmentDate                              NullDate       `json:"enrollment_date"`
 	StatusDate                                  NullDate       `json:"status_date"`
 	StudyPartner                                sql.NullString `json:"demographic_study_partner"`
-	StudyPartnerRegistryID                      sql.NullInt64  `json:"demographic_study_partner_registry_id"`
+	StudyPartnerRegistryID                      sql.NullInt64  `json:"demographic_study_partner_registry_id" validate:"omitempty"`
 	ConsentCaregiver                            sql.NullString `json:"demographic_consent_caregiver"`
 	AgreeConsentSurrogateSigned                 sql.NullString `json:"demographic_agree_consent_surrogate_signed"`
 	SurrogateDate                               sql.NullString `json:"surrogate_date"`

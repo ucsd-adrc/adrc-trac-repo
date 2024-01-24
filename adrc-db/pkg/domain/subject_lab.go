@@ -11,8 +11,8 @@ type SubjectLab struct {
 	ID         int64          `json:"id" validate:"isdefault"`
 	CreateDate time.Time      `json:"create_date" validate:"omitempty"`
 	CreateBy   sql.NullString `json:"create_by" validate:"omitempty"`
-	SubjectID  int64          `json:"subject_id"`
-	ProtocolID sql.NullInt64  `json:"protocol_id"`
+	SubjectID  int64          `json:"subject_id" validate:"required"`
+	ProtocolID sql.NullInt64  `json:"protocol_id" validate:"omitempty"`
 }
 
 type SubjectLabMri struct {

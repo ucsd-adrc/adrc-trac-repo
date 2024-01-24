@@ -10,6 +10,7 @@ type SubjectMedical struct {
 	ID           int64     `json:"id" validate:"isdefault"`
 	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
 	CreateBy     string    `json:"create_by" validate:"omitempty"`
+	SubjectID    int64     `json:"subject_id" validate:"required"`
 	Stroke       string    `json:"ms_stroke"`
 	StrokeMemo   string    `json:"ms_stroke_memo"`
 	Cancer       string    `json:"ms_cancer"`
