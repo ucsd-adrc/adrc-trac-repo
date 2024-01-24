@@ -13,7 +13,7 @@ import (
 )
 
 const SubjectMedicalRoute = "/subject_medical"
-const SubjectMedicalIdUrlParam = "id"
+const SubjectMedicalIdUrlParam = "subject_id"
 
 type SubjectMedicalHandler struct {
 	subjectmedicalClient domain.SubjectMedicalAccessor
