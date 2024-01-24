@@ -10,6 +10,7 @@ const protocolInfoSelectClause = `
 SELECT
 	id,
 	COALESCE(description, '')               AS description,
+	COALESCE(primary_contact_staff_id, 0)   AS primary_contact_staff_id,
 	COALESCE(primary_investigator_id, 0)    AS primary_investigator_id,
 	COALESCE(secondary_investigator_id, 0)  AS secondary_investigator_id,
 	COALESCE(funding_src_id, 0)             AS funding_src_id,

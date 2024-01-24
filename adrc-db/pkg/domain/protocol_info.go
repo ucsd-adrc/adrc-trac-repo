@@ -7,6 +7,7 @@ import (
 type ProtocolInfo struct {
 	ID                         int      `json:"id" validate:"isdefault"`
 	Description                string   `json:"description"`
+	PrimaryContact             int      `json:"primary_contact_staff_id" validate:"omitempty"`
 	PrimaryInvestigatorID      int      `json:"primary_investigator_id" validate:"omitempty"`
 	SecondaryInvestigatorID    int      `json:"secondary_investigator_id" validate:"omitempty"`
 	FundingSrcID               int      `json:"funding_src_id" validate:"omitempty"`
