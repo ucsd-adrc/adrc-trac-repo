@@ -12,14 +12,14 @@ SELECT
 	id,
 	create_date,
 	create_by,
-	COALESCE(primary_contact_staff_id, 0)   AS primary_contact_staff_id,
-	COALESCE(primary_investigator_id, 0)    AS primary_investigator_id,
-	COALESCE(secondary_investigator_id, 0)  AS secondary_investigator_id,
-	COALESCE(status_id, 0)                  AS status_id,
+	primary_contact_staff_id,
+	primary_investigator_id,
+	secondary_investigator_id,
+	status_id,
 	start_date,
 	end_date,
-	COALESCE(title, '')                     AS title,
-	COALESCE(abbreviation, '')              AS abbreviation
+	title,
+	abbreviation
 `
 
 var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolSelectClause, protocolTablename, orderClause)
