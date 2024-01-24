@@ -5,6 +5,7 @@ import (
 	"os"
 	"reflect"
 	"testing"
+	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -30,6 +31,8 @@ func TestMain(m *testing.M) {
 	TearDown()
 	os.Exit(exit)
 }
+
+var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
 
 func min[T int64 | uint | int](a, b T) T {
 	if a < b {

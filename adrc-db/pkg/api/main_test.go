@@ -47,6 +47,8 @@ func TestMain(m *testing.M) {
 	os.Exit(exit)
 }
 
+var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
+
 func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t *testing.T) string {
 	data, err := client.ReadByID(id)
 	if err != nil {
@@ -353,8 +355,6 @@ func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
 		}
 	}
 }
-
-var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
 
 func getNextID(dest interface{}, tableName string) error {
 	query := `
