@@ -56,13 +56,7 @@ SELECT
 	COALESCE(require_other_note, '')        AS require_other_note
 `
 
-var protocolInfoQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolInfoSelectClause, protocolTablename, orderClause)
 var protocolInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", protocolInfoSelectClause, protocolTablename, orderClause)
-var protocolInfoQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", protocolInfoSelectClause, protocolTablename, orderClause)
-var protocolInfoQueryCount = fmt.Sprintf(`
-SELECT count(id)
-  FROM %s
-`, protocolTablename)
 
 type protocolInfoClient struct {
 	DBClient domain.DBAccessor
@@ -112,48 +106,6 @@ func (client protocolInfoClient) ReadByID(id int) (domain.ProtocolInfo, error) {
 	err := client.DBClient.DB().Get(&protocolInfo, protocolInfoQueryByID, id)
 
 	return protocolInfo, err
-}
-
-// ReadRange implements domain.ProtocolInfoAccessor.
-// Return a range of ProtocolInfo entries from table by offset and limit.
-// Return the total number of entries from table for pagination purposes.
-// Client should use the id of last returned protocolInfo as offset for pagination purposes.
-// Return empty list (total 0) with error upon encountering any failure in query or parsing results.
-func (client protocolInfoClient) ReadRange(offset int, limit int) ([]domain.ProtocolInfo, int, error) {
-	protocolInfo := []domain.ProtocolInfo{}
-	var count int
-
-	if err := client.DBClient.DB().Get(&count, protocolInfoQueryCount); err != nil {
-		return protocolInfo, count, err
-	}
-
-	if limit == 0 {
-		protocolInfos, err := client.ReadAll()
-		if err != nil {
-			return protocolInfos, count, err
-		}
-
-		return protocolInfos, count, nil
-	}
-
-	if err := client.DBClient.DB().Select(&protocolInfo, protocolQueryLimit, offset, limit); err != nil {
-		return make([]domain.ProtocolInfo, 0), count, err
-	}
-
-	return protocolInfo, count, nil
-}
-
-// ReadAll implements domain.ProtocolInfoAccessor.
-// Return list of all ProtocolInfo currently in table.
-// Return empty list with error upon encountering any failure in query or parsing results.
-func (client protocolInfoClient) ReadAll() ([]domain.ProtocolInfo, error) {
-	protocolInfo := []domain.ProtocolInfo{}
-
-	if err := client.DBClient.DB().Select(&protocolInfo, protocolInfoQueryAll); err != nil {
-		return make([]domain.ProtocolInfo, 0), err
-	}
-
-	return protocolInfo, nil
 }
 
 // Update implements domain.ProtocolInfoAccessor.
