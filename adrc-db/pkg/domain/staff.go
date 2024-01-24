@@ -45,10 +45,18 @@ type Staff struct {
 	VisitNotes        sql.NullString `json:"visit_notes"`
 }
 
+type StaffLookup struct {
+	ID          int64          `json:"id" validate:"isdefault"`
+	LastName    sql.NullString `json:"last_name" validate:"required"`
+	MiddleName  sql.NullString `json:"middle_name"`
+	FirstName   sql.NullString `json:"first_name" validate:"required"`
+	Credentials sql.NullString `json:"credentials"`
+}
+
 type StaffAccessor interface {
 	ReadByID(id int64) (Staff, error)
-	ReadAll() ([]Staff, error)
-	ReadRange(int64, int64) ([]Staff, int64, error)
+	ReadAll() ([]StaffLookup, error)
+	ReadRange(int64, int64) ([]StaffLookup, int64, error)
 	Update(id int64, staff Staff, fields []string) (Staff, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
@@ -61,8 +69,8 @@ func GetStaffRenderer(staffs []Staff) render.Renderer {
 	}
 }
 
-func GetStaffRangeRenderer(staff []Staff, total int64, offset int64) render.Renderer {
-	return &getRangeRenderer[Staff]{
+func GetStaffRangeRenderer(staff []StaffLookup, total int64, offset int64) render.Renderer {
+	return &getRangeRenderer[StaffLookup]{
 		Data:           staff,
 		Offset:         offset,
 		Total:          total,

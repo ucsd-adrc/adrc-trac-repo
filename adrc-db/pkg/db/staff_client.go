@@ -7,7 +7,8 @@ import (
 )
 
 const staffTablename = `tbl_staff`
-const staffSelectClause = `
+
+var staffQueryByID = fmt.Sprintf(`
 SELECT
 	id,
 	create_date,
@@ -43,16 +44,34 @@ SELECT
 	address1_zip,
 	outreach_visit_date,
 	visit_notes
+FROM %s
+WHERE id = $1
+%s`, staffTablename, orderClause)
+
+const staffLookupSelectClause = `
+SELECT
+	id,
+	last_name,
+	middle_name,
+	first_name,
+	credentials
 `
 
-var staffQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", staffSelectClause, staffTablename, orderClause)
-var staffQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", staffSelectClause, staffTablename, orderClause)
-var staffQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", staffSelectClause, staffTablename, orderClause)
+var staffQueryAll = fmt.Sprintf(`%s
+FROM %s
+%s`, staffLookupSelectClause, staffTablename, orderClause)
+
+var staffQueryLimit = fmt.Sprintf(`%s
+FROM %s
+WHERE id > $1
+%s
+LIMIT $2`, staffLookupSelectClause, staffTablename, orderClause)
 
 var staffQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
 `, staffTablename)
+
 var staffQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
@@ -79,8 +98,8 @@ func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
 // Return the total number of entries from table for pagination purposes.
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
-func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.Staff, int64, error) {
-	staff := []domain.Staff{}
+func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLookup, int64, error) {
+	staff := []domain.StaffLookup{}
 	var count int64
 
 	if err := client.DBClient.DB().Get(&count, staffQueryCount); err != nil {
@@ -97,20 +116,20 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.Staff, 
 	}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryLimit, offset, limit); err != nil {
-		return make([]domain.Staff, 0), count, err
+		return make([]domain.StaffLookup, 0), count, err
 	}
 
 	return staff, count, nil
 }
 
 // ReadAll implements domain.StaffAccessor.
-// Return list of all Staff currently in table.
+// Return list of all StaffLookup currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
-func (client staffClient) ReadAll() ([]domain.Staff, error) {
-	staff := []domain.Staff{}
+func (client staffClient) ReadAll() ([]domain.StaffLookup, error) {
+	staff := []domain.StaffLookup{}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryAll); err != nil {
-		return make([]domain.Staff, 0), err
+		return make([]domain.StaffLookup, 0), err
 	}
 
 	return staff, nil
