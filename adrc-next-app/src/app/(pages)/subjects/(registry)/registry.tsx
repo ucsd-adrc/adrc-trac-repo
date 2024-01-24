@@ -43,7 +43,7 @@ export default function Registry({
                         labelName="NAACCR ID"
                         labelPrompt="NAACCR ID"
                         labelStyles="w-[7rem]"
-                        defaultValue={registryData.naaccr_id}
+                        defaultValue={registryData.naccid}
                         inputStyles="w-[16rem]"
                         onChange={changeHandler}
                     />
@@ -52,7 +52,7 @@ export default function Registry({
                         labelPrompt="Vip"
                         labelStyles="w-[2rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.vip}
+                        defaultValue={registryData.demographic_vip}
                         inputStyles="w-12 text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -72,7 +72,7 @@ export default function Registry({
                         labelName="ucsdmrn"
                         labelPrompt="UCSD MRN"
                         labelStyles="w-[7rem]"
-                        defaultValue={registryData.ucsdmrn}
+                        defaultValue={registryData.ucsd_mrn}
                         inputStyles="w-[16rem]"
                         onChange={changeHandler}
                     />
@@ -86,7 +86,7 @@ export default function Registry({
                         labelPrompt='Status of Registry Protocol'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.status_registry_protocol}
+                        defaultValue={registryData.status_of_registry_protocol}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -109,7 +109,7 @@ export default function Registry({
                         labelPrompt='Study Partner'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.study_partner}
+                        defaultValue={registryData.demographic_study_partner}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -120,7 +120,7 @@ export default function Registry({
                         labelName="studyParterRegistryId"
                         labelPrompt="ADRCID"
                         labelStyles="w-[14rem]"
-                        defaultValue={registryData.study_partner_registry_id}
+                        defaultValue={registryData.demographic_study_partner_registry_id}
                         inputStyles="w-[9rem]"
                         onChange={changeHandler}
                     />
@@ -131,7 +131,7 @@ export default function Registry({
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.study_partner}
+                        defaultValue={registryData.demographic_study_partner}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -142,7 +142,7 @@ export default function Registry({
                         labelPrompt='Agree to Surrogate (signed)'
                         labelStyles="w-[14rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_surrogate}
+                        defaultValue={registryData.demographic_agree_consent_surrogate_signed}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -176,7 +176,7 @@ export default function Registry({
                         labelPrompt='Agree to Outside Studies'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_outside_studies}
+                        defaultValue={registryData.demographic_agree_outside_contact}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -187,7 +187,7 @@ export default function Registry({
                         labelPrompt='Agree to Exper Meds'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_exper_meds}
+                        defaultValue={registryData.demographic_procedure_agree_experimental_medication}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -198,7 +198,7 @@ export default function Registry({
                         labelPrompt='Agree to Autopsy'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_autopsy}
+                        defaultValue={registryData.demographic_procedure_agree_consent_autopsy_signed}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -209,7 +209,7 @@ export default function Registry({
                         labelPrompt='Agree to Eye Donation'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_eye_donation}
+                        defaultValue={registryData.demographic_procedure_consent_autopsy_eyes}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -220,7 +220,7 @@ export default function Registry({
                         labelPrompt='Agree to Cord Donation'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_cord_donation}
+                        defaultValue={registryData.demographic_procedure_consent_autopsy_chord}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -259,7 +259,7 @@ export default function Registry({
                         labelPrompt='Agree to Lumbar Puncture'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_lumbar_punture}
+                        defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_signed}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -287,7 +287,7 @@ export default function Registry({
                         labelPrompt='Agree to PET Scan'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_pet_scan}
+                        defaultValue={registryData.demographic_procedure_agree_consent_pet_note}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -315,7 +315,7 @@ export default function Registry({
                         labelPrompt='Agree to Saliva'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_saliva}
+                        defaultValue={registryData.demographic_procedure_agree_consent_saliva}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -342,7 +342,7 @@ export default function Registry({
                         labelPrompt='Agree to Stool'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_stool}
+                        defaultValue={registryData.demographic_procedure_agree_consent_stool}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                 </div>
@@ -352,7 +352,7 @@ export default function Registry({
                         labelPrompt='Agree to SkinPunch'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_skinpunch}
+                        defaultValue={registryData.demographic_procedure_agree_consent_skin_punch}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -363,7 +363,7 @@ export default function Registry({
                         labelPrompt='Agree to PWV'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.agree_to_pwv}
+                        defaultValue={registryData.demographic_procedure_agree_consent_tcd_pwv}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -374,6 +374,7 @@ export default function Registry({
                     labelPrompt="General comments about participant's interest and availability in research procedures:"
                     className='flex flex-col'
                     inputStyles='h-full'
+                    defaultValue={registryData.demographic_consent_comment}
                     onChange={changeHandler}
                 />
             </div>
@@ -393,6 +394,7 @@ export default function Registry({
                             labelPrompt="Time of Death"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            defaultValue={registryData.time_died}
                             onChange={changeHandler}
                         />
                         <FormField
@@ -401,6 +403,7 @@ export default function Registry({
                             labelPrompt="Cause of Death"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            defaultValue={registryData.cause_of_death}
                             onChange={changeHandler}
                         />
                         <FormField
@@ -409,6 +412,7 @@ export default function Registry({
                             labelPrompt="Death Location"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            defaultValue={registryData.where_died}
                             onChange={changeHandler}
                         />
                         <Dropdown
@@ -437,7 +441,7 @@ export default function Registry({
                             labelPrompt='Body Donation Interest'
                             labelStyles="w-[14rem]"
                             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                            defaultValue={registryData.body_donation_interest}
+                            defaultValue={registryData.demographic_procedure_agree_body_donation}
                             inputStyles="w-[9.3rem] text-clip overflow-hidden"
                             onChange={changeHandler}
                         />
@@ -447,6 +451,7 @@ export default function Registry({
                             labelPrompt="PATH ID"
                             labelStyles="w-[14rem]"
                             inputStyles="w-[9.3rem]"
+                            defaultValue={registryData.path_id}
                             onChange={changeHandler}
                         />
                         <div className='flex flex-row'>
@@ -465,6 +470,7 @@ export default function Registry({
                             labelStyles='font-bold'
                             className='flex flex-col items-center justify-center'
                             inputStyles='min-h-[14.5rem] w-[27rem] mt-[1rem]'
+                            defaultValue={registryData.death_autopsy_notes}
                             onChange={changeHandler}
                         />
                         <button className="bg-white text-black font-semibold py-3 w-[12rem] border border-gray-400 rounded shadow">
