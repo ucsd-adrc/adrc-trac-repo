@@ -118,7 +118,7 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 
 func TestProtocolInfoClient_Update(t *testing.T) {
 	protocolInfoClient := db.NewProtocolInfoClient(testMgr.dbClient)
-	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
+	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
 	// invalidDate := time.Unix(0, 0)
 
 	tests := []struct {

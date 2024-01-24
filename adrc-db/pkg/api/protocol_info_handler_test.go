@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"strconv"
 	"testing"
+	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -44,7 +45,7 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 		{
 			name:     "GET by id 0 (non-exist --> returns default)",
 			id:       0,
-			expected: map[string]interface{}{"id": 0},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 	}
@@ -72,6 +73,7 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 func TestProtocolInfoHandler_Patch(t *testing.T) {
 	client := db.NewProtocolInfoClient(testMgr.dbClient)
 	handler := api.NewProtocolInfoHandler(client, testMgr.v)
+	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
 
 	tests := []struct {
 		name     string
