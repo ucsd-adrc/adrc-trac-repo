@@ -1,45 +1,48 @@
 package domain
 
 import (
+	"database/sql"
 	"time"
 
 	"github.com/go-chi/render"
 )
 
 type Staff struct {
-	ID                 int64     `json:"id" validate:"isdefault"`
-	CreateDate         time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy           string    `json:"create_by" validate:"omitempty"`
-	IsActive           bool      `json:"is_active"`
-	InactiveDate       NullDate  `json:"inactive_date"`
-	HasPhysician       bool      `json:"has_physician"`
-	IsFromUCSD         bool      `json:"is_from_ucsd"`
-	IsFromADRC         bool      `json:"is_from_adrc"`
-	IsPromatora        bool      `json:"is_promatora"`
-	StaffTypeID        int64     `json:"staff_type_id" validate:"omitempty"`
-	StaffLocationID    int64     `json:"staff_location_id" validate:"omitempty"`
-	StaffURL           string    `json:"staff_url"`
-	FirstName          string    `json:"first_name" validate:"required"`
-	MiddleName         string    `json:"middle_name"`
-	LastName           string    `json:"last_name" validate:"required"`
-	Credentials        string    `json:"credentials"`
-	Organization       string    `json:"organization"`
-	Department         string    `json:"department"`
-	MedicalGroup       string    `json:"medical_group"`
-	OutreachSpeciality string    `json:"outreach_speciality"`
-	UCSDMailCode       string    `json:"ucsd_mail_code"`
-	EmailAlternate     string    `json:"email_alternate"`
-	TelPrimary         string    `json:"tel_primary"`
-	TelPrimaryExt      string    `json:"tel_primary_ext"`
-	FaxPrimary         string    `json:"fax_primary"`
-	FaxPrimaryNote     string    `json:"fax_primary_note"`
-	Address1Street1    string    `json:"address1_street1"`
-	Address1Street2    string    `json:"address1_street2"`
-	Address1City       string    `json:"address1_city"`
-	Address1State      string    `json:"address1_state"`
-	Address1Zip        string    `json:"address1_zip"`
-	OutreachVisitDate  NullDate  `json:"outreach_visit_date"`
-	VisitNotes         string    `json:"visit_notes"`
+	ID                 int64          `json:"id" validate:"isdefault"`
+	CreateDate         time.Time      `json:"create_date" validate:"omitempty"`
+	CreateBy           sql.NullString `json:"create_by" validate:"omitempty"`
+	FirstName          sql.NullString `json:"first_name" validate:"required"`
+	MiddleName         sql.NullString `json:"middle_name"`
+	LastName           sql.NullString `json:"last_name" validate:"required"`
+	Credentials        sql.NullString `json:"credentials"`
+	StaffTypeID        sql.NullInt64  `json:"staff_type_id" validate:"omitempty"`
+	Organization       sql.NullString `json:"organization"`
+	Department         sql.NullString `json:"department"`
+	MedicalGroup       sql.NullString `json:"medical_group"`
+	OutreachSpeciality sql.NullString `json:"outreach_speciality"`
+	StaffLocationID    sql.NullInt64  `json:"staff_location_id" validate:"omitempty"`
+	UCSDMailCode       sql.NullString `json:"ucsd_mail_code"`
+	InactiveDate       NullDate       `json:"inactive_date"`
+	IsActive           bool           `json:"is_active"`
+	HasPhysician       bool           `json:"has_physician"`
+	IsFromUCSD         bool           `json:"is_from_ucsd"`
+	IsFromADRC         bool           `json:"is_from_adrc"`
+	IsPromatora        bool           `json:"is_promatora"`
+	TelPrimary         sql.NullString `json:"tel_primary"`
+	TelPrimaryExt      sql.NullString `json:"tel_primary_ext"`
+	// TelPrimaryNote
+	FaxPrimary        sql.NullString `json:"fax_primary"`
+	FaxPrimaryNote    sql.NullString `json:"fax_primary_note"`
+	EmailPrimary      sql.NullString `json:"email_primary"`
+	EmailAlternate    sql.NullString `json:"email_alternate"`
+	StaffURL          sql.NullString `json:"staff_url"`
+	Address1Street1   sql.NullString `json:"address1_street1"`
+	Address1Street2   sql.NullString `json:"address1_street2"`
+	Address1City      sql.NullString `json:"address1_city"`
+	Address1State     sql.NullString `json:"address1_state"`
+	Address1Zip       sql.NullString `json:"address1_zip"`
+	OutreachVisitDate NullDate       `json:"outreach_visit_date"`
+	VisitNotes        sql.NullString `json:"visit_notes"`
 }
 
 type StaffAccessor interface {
