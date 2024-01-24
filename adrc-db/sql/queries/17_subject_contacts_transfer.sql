@@ -1,6 +1,5 @@
 insert into adrc.tbl_subject_contacts
 (
-    id, 
     create_date,
     relationship_with_subject,
     subject_id,
@@ -30,7 +29,6 @@ insert into adrc.tbl_subject_contacts
     comment
 )
 select
-    newcontactinfo_rec_id                   as id,
     CURRENT_DATE                            as create_date,
     subject_contact_type                    as relationship_with_subject,
     subject_rec_id                          as subject_id,
