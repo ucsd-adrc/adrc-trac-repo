@@ -11,8 +11,8 @@ ALTER TABLE adrc.tbl_subject ADD column hispanic                                
 ALTER TABLE adrc.tbl_subject ADD column demographic_country_origin                                  varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column education_level                                             integer;
 ALTER TABLE adrc.tbl_subject ADD column education_comment                                           text;
-ALTER TABLE adrc.tbl_subject ADD column demographic_language_1_degree                               varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column demographic_language_1                                      varchar(255);
+ALTER TABLE adrc.tbl_subject ADD column demographic_language_1_degree                               varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column demographic_language_2                                      varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column demographic_language_2_degree                               varchar(255);
 ALTER TABLE adrc.tbl_subject ADD column demographic_language_3                                      varchar(255);
