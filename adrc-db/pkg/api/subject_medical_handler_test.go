@@ -11,7 +11,7 @@ import (
 )
 
 func generateExpectedSubjectMedicalBody(client domain.SubjectMedicalAccessor, subjectID int64, t *testing.T) string {
-	subjectmedical, err := client.ReadByID(subjectID)
+	subjectmedical, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
