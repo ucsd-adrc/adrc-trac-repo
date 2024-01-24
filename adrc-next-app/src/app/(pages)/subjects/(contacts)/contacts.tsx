@@ -2,7 +2,10 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP } from "@/app/constants";
+import { 
+  CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP, CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, 
+  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP 
+} from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import {
   ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE,
@@ -112,10 +115,10 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
               inputType="checkbox"
               labelName="live_alone"
               labelPrompt="Live Alone?"
-              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
-                subject_contact_live_alone: currContacts.subject_contact_live_alone,
-              })}
-              onChange={changeHandler}
+              //checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
+              //  subject_contact_live_alone: currContacts.subject_contact_live_alone,
+              //})}
+              //onChange={changeHandler}
               inputStyles="w-fit"
             />
           ) : (
@@ -158,8 +161,8 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
               inputType="checkbox"
               labelName="live_with_subject"
               labelPrompt=""
-              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
-                subject_contact_live_alone: currContacts.subject_contact_live_alone,
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP({
+                subject_contact_live_with_subject: currContacts.live_with_subject,
               })}
               onChange={changeHandler}
               inputStyles="w-fit"

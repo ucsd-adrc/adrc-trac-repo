@@ -164,12 +164,20 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP = ({
+  subject_contact_live_with_subject,
+} : {
+  subject_contact_live_with_subject: boolean,
+}) => ({
+  "live_with_subject": { label: "Check if living with subject", checked: subject_contact_live_with_subject },
+})
+
 export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone,
 } : {
   subject_contact_live_alone: boolean,
 }) => ({
-  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+  "subject_contact_live_alone": { label: "Live Alone?", checked: subject_contact_live_alone },
 })
 
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({

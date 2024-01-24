@@ -202,7 +202,6 @@ export const DefaultContactsData = {
   tel_other: "",
   preferred_phone: "",
   comment: "",
-  subject_contact_live_alone: false,
 };
 export type ContactsData = typeof DefaultContactsData
 

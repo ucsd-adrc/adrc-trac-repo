@@ -17,9 +17,9 @@ type Contacts struct {
 	Mailing_address           string    `json:"mailing_address"`
 	Contact_for_scheduling    string    `json:"contact_for_scheduling"`
 	Autopsy_contact           bool      `json:"autopsy_contact"`
-	First_name                string    `json:"first_name" validate:"required"`
+	First_name                string    `json:"first_name"`
 	Middle_name               string    `json:"middle_name"`
-	Last_name                 string    `json:"last_name" validate:"required"`
+	Last_name                 string    `json:"last_name"`
 	Salutation                string    `json:"salutation"`
 	Salutation_2              string    `json:"salutation_2"`
 	Include_in_email_blasts   bool      `json:"include_in_email_blasts"`
