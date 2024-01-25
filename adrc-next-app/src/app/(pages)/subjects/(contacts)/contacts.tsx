@@ -20,7 +20,7 @@ export function InformantInfoButton({ onClick }: { onClick: () => void }) {
 }
 
 export function KinInfoButton({ onClick }: { onClick: () => void }) {
-  return <button className="btn btn-padding" onClick={onClick}> Next of Kin </button>;
+  return <button className="btn btn-padding" onClick={onClick}> Autopsy Contact </button>;
 }
 
 export function Contacts({

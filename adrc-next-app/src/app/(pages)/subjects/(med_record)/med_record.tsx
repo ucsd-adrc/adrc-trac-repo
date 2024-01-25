@@ -37,37 +37,37 @@ export function Medical({
         {
           labelName: "ms_stroke",
           labelPrompt: "Stroke",
-          defaultValue: "\ "
+          defaultValue: "ms_stroke_memo"
         },
         {
           labelName: "ms_cancer",
           labelPrompt: "Cancer",
-          defaultValue: "\ "
+          defaultValue: "ms_cancer_memo"
         },
         {
           labelName: "ms_diabetes_insulindep",
           labelPrompt: "Diabetes Insulin Dep",
-          defaultValue: "\ "
+          defaultValue: ""
         },
         {
           labelName: "ms_headtraum_wloss",
           labelPrompt: "Head Injury",
-          defaultValue: "\ "
+          defaultValue: "ms_trauma_comment"
         },
         {
           labelName: "ms_psychiatric_dx",
           labelPrompt: "Psychiatric Diagnosis",
-          defaultValue: "\ "
+          defaultValue: "ms_psychiatric_dx_memo"
         },
         {
           labelName: "ms_dementia_dx",
           labelPrompt: "Dementia Diagnosis",
-          defaultValue: "\ "
+          defaultValue: "ms_dementia_dx_memo"
         },
         {
           labelName: "ms_mci_dx",
           labelPrompt: "MCI Diagnosis",
-          defaultValue: "\ "
+          defaultValue: "ms_mci_dx_memo"
         },
         // Add more dropdown fields here
       ];
@@ -104,10 +104,10 @@ export function Medical({
                                         {field.defaultValue !== "" ? (
                                             <FormField
                                             inputType="text"
-                                            labelName={`${field.labelName}-memo`}
+                                            labelName={field.defaultValue}
                                             labelPrompt=""
                                             labelStyles="w-[1rem]"
-                                            defaultValue={(SubjectMedicalData as any)[field.defaultValue]}
+                                            defaultValue={SubjectMedicalData[field.defaultValue as keyof typeof SubjectMedicalData]}
                                             onBlur={changeHandler}
                                             onKeyDown={changeHandler}
                                             />

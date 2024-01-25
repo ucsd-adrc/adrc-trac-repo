@@ -41,7 +41,7 @@ export default function Registry() {
                     <FormField
                         inputType="text"
                         labelName="ucsdmrn"
-                        labelPrompt="ICSD MRN"
+                        labelPrompt="UCSD MRN"
                         labelStyles="w-[7rem]"
                         defaultValue={"NIHRC933UUFPW"}
                         inputStyles="w-[16rem]"
@@ -86,7 +86,7 @@ export default function Registry() {
                     <FormField
                         inputType="text"
                         labelName="studyParterRegistryId"
-                        labelPrompt="Study Partner Registry ID"
+                        labelPrompt="ADRCID"
                         labelStyles="w-[14rem]"
                         defaultValue={"NIHRC933UUFPW"}
                         inputStyles="w-[9rem]"
@@ -316,7 +316,7 @@ export default function Registry() {
                 <FormField
                     inputType="textarea"
                     labelName="consentComment"
-                    labelPrompt="Consent Comment:"
+                    labelPrompt="General comments about participant's interest and availability in research procedures:"
                     className='flex flex-col'
                     inputStyles='h-full'
                 />

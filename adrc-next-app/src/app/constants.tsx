@@ -1,7 +1,7 @@
 import { CellContext } from "@tanstack/react-table"
 import Link from 'next/link'
 
-const BASE_URL = "http://localhost:8080"
+const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
@@ -277,19 +277,19 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_physician,
   is_ucsd,
   is_adrc,
-  is_promatora,
+  is_promotora,
 }: {
   is_active: boolean,
   is_physician: boolean,
   is_ucsd: boolean,
   is_adrc: boolean,
-  is_promatora: boolean,
+  is_promotora: boolean,
 }) => ({
   "is_active": { label: "Active", checked: false },
   "is_physician": { label: "Physician", checked: false },
   "is_ucsd": { label: "UCSD", checked: false },
   "is_adrc": { label: "ADRC", checked: false },
-  "is_promatora": { label: "Promatora", checked: false },
+  "is_promotora": { label: "Promotora", checked: false },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({

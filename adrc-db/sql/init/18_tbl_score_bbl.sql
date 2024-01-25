@@ -4,6 +4,11 @@ create table adrc.tbl_score_bbl
         primary key,
     create_date                                 date default CURRENT_DATE,
     create_by                                   varchar(255)                default ''::character varying,
+    subject_id                                  integer
+        CONSTRAINT tbl_score_bbl_subject_id_fk
+            REFERENCES adrc.tbl_subject
+            ON UPDATE CASCADE
+            ON DELETE CASCADE,
     lst_moca_yr                                 varchar(255),
     lst_moca_dat                                varchar(255),
     lst_moca                                    varchar(255),
