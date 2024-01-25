@@ -10,11 +10,6 @@ import (
 
 func TestComboTblClient_ReadAll(t *testing.T) {
 	comboTblClient := db.NewComboTblClient(testMgr.dbClient)
-	//maxID, err := comboTblClient.GetMaxID()
-	/*if err != nil {
-		t.Fatalf("GetMaxID failure: %s", err)
-	}
-	*/
 
 	tests := []struct {
 		name    string
@@ -36,20 +31,39 @@ func TestComboTblClient_ReadAll(t *testing.T) {
 			name:    "GET combo_demographic_gender",
 			tblname: "combo_demographic_gender",
 		},
+		{
+			name:    "GET combo_staff_location",
+			tblname: "combo_staff_location",
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := comboTblClient.ReadAll(tc.tblname)
-			if err != nil && err != sql.ErrNoRows {
-				t.Fatalf("query failed, error: %s", err)
+			if tc.tblname == "combo_staff_location" {
+				got, err := comboTblClient.ReadStaffLocation(tc.tblname)
+				if err != nil && err != sql.ErrNoRows {
+					t.Fatalf("query failed, error: %s", err)
+				}
+
+				jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+				if err != nil {
+					t.Fatalf("json encoding failed, error: %s", err)
+				}
+
+				t.Logf("query sucessful, received: %s", jsonResult)
+			} else {
+				got, err := comboTblClient.ReadAll(tc.tblname)
+				if err != nil && err != sql.ErrNoRows {
+					t.Fatalf("query failed, error: %s", err)
+				}
+
+				jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+				if err != nil {
+					t.Fatalf("json encoding failed, error: %s", err)
+				}
+
+				t.Logf("query sucessful, received: %s", jsonResult)
 			}
 
-			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
-			if err != nil {
-				t.Fatalf("json encoding failed, error: %s", err)
-			}
-
-			t.Logf("query sucessful, received: %s", jsonResult)
 		})
 	}
 }

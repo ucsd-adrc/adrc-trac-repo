@@ -11,17 +11,33 @@ import (
 )
 
 func generateExpectedComboTblBody(client domain.ComboTblAccessor, tblname string, t *testing.T) string {
-	comboTbl, err := client.ReadAll(tblname)
-	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	if tblname == "combo_staff_location" {
+		comboTbl, err := client.ReadStaffLocation(tblname)
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+		}
+
+		response, err := json.Marshal(domain.GetComboTblStaffLocationRenderer(comboTbl))
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+		}
+
+		return string(response)
+
+	} else {
+		comboTbl, err := client.ReadAll(tblname)
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+		}
+
+		response, err := json.Marshal(domain.GetComboTblRenderer(comboTbl))
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+		}
+
+		return string(response)
 	}
 
-	response, err := json.Marshal(domain.GetComboTblRenderer(comboTbl))
-	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
-	}
-
-	return string(response)
 }
 
 func TestComboTblHandler_GetComboTbl(t *testing.T) {
@@ -55,6 +71,13 @@ func TestComboTblHandler_GetComboTbl(t *testing.T) {
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_demographic_gender", nil), map[string]string{"tbl_name": "combo_demographic_gender"}),
 			expectedBody:   generateExpectedComboTblBody(client, "combo_demographic_gender", t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_combo_staff_location",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_staff_location", nil), map[string]string{"tbl_name": "combo_staff_location"}),
+			expectedBody:   generateExpectedComboTblBody(client, "combo_staff_location", t),
 			expectedHeader: jsonHeader,
 		},
 	}

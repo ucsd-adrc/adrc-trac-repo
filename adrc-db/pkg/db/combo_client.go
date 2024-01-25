@@ -6,23 +6,20 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-//var comboTablename string
-
 const comboTblSelectClause = `
 SELECT
 	id,
 	enum
 `
 
-//var comboTblQueryAll string
-
-//var comboTblQueryCount string
-
-/*var comboQueryMaxID = fmt.Sprintf(`
-SELECT MAX(id)
-FROM %s
-`, comboTablename)
-*/
+const comboTblStaffLocationSelectClause = `
+SELECT
+	id,
+	suite,
+	room,
+	description,
+	sort_order
+`
 
 type comboTblClient struct {
 	DBClient domain.DBAccessor
@@ -31,9 +28,17 @@ type comboTblClient struct {
 func (client comboTblClient) ReadAll(tblname string) ([]domain.ComboTbl, error) {
 	comboTbl := []domain.ComboTbl{}
 
-	//comboTablename = tblname
+	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblSelectClause, tblname, orderClause)
 
-	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblSelectClause, tblname /*comboTablename*/, orderClause)
+	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
+
+	return comboTbl, err
+}
+
+func (client comboTblClient) ReadStaffLocation(tblname string) ([]domain.ComboTblStaffLocation, error) {
+	comboTbl := []domain.ComboTblStaffLocation{}
+
+	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblStaffLocationSelectClause, tblname, orderClause)
 
 	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
 
@@ -49,7 +54,7 @@ func NewComboTblClient(msc domain.DBAccessor) domain.ComboTblAccessor {
 func (client comboTblClient) GetTableCount(tblname string) (int64, error) {
 	var count int64
 
-	comboTblQueryCount := fmt.Sprintf("SELECT COUNT(id)\n FROM %s\n", tblname /*comboTablename*/)
+	comboTblQueryCount := fmt.Sprintf("SELECT COUNT(id)\n FROM %s\n", tblname)
 
 	err := client.DBClient.DB().Get(&count, comboTblQueryCount, tblname)
 

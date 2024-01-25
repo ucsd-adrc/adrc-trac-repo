@@ -85,15 +85,28 @@ func (handler *ComboTblHandler) GetComboTbl(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	comboTbl, err := handler.comboTblClient.ReadAll(tblnameParam)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetComboTblRenderer([]domain.ComboTbl{}))
+	if tblnameParam == "combo_staff_location" {
+		comboTbl, err := handler.comboTblClient.ReadStaffLocation(tblnameParam)
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetComboTblRenderer([]domain.ComboTbl{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
 			return
 		}
-		render.Render(w, r, ErrServerError(err))
-		return
+		render.Render(w, r, domain.GetComboTblStaffLocationRenderer(comboTbl))
+	} else {
+		comboTbl, err := handler.comboTblClient.ReadAll(tblnameParam)
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetComboTblRenderer([]domain.ComboTbl{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+		render.Render(w, r, domain.GetComboTblRenderer(comboTbl))
 	}
 
-	render.Render(w, r, domain.GetComboTblRenderer(comboTbl))
 }
