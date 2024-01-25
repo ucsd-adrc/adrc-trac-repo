@@ -28,13 +28,13 @@ type Contacts struct {
 	Address_city              string    `json:"address_city"`
 	Address_state             string    `json:"address_state"`
 	Address_zip               string    `json:"address_zip"`
-	Email_primary             string    `json:"email_primary" validate:"required"`
+	Email_primary             string    `json:"email_primary"`
 	Email_secondary           string    `json:"email_secondary"`
 	Tel_home                  string    `json:"tel_home"`
 	Tel_work                  string    `json:"tel_work"`
 	Tel_mobile                string    `json:"tel_mobile"`
 	Tel_other                 string    `json:"tel_other"`
-	Preferred_phone           string    `json:"preferred_phone" validate:"required"`
+	Preferred_phone           string    `json:"preferred_phone"`
 	Comment                   string    `json:"comment"`
 }
 
