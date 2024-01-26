@@ -1,7 +1,6 @@
 package db_test
 
 import (
-	"database/sql"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -20,27 +19,27 @@ func TestSubjectReferredClient_ReadByProtocolID(t *testing.T) {
 		{
 			name:           "GET by protocol_id 1",
 			id:             1,
-			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 1, Valid: true}},
+			expectedFields: map[string]interface{}{"protocol_id": domain.NewNullInt64(1)},
 		},
 		{
 			name:           "GET by protocol_id 2",
 			id:             2,
-			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 2, Valid: true}},
+			expectedFields: map[string]interface{}{"protocol_id": domain.NewNullInt64(2)},
 		},
 		{
 			name:           "GET by protocol_id 0",
 			id:             0,
-			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 0, Valid: true}},
+			expectedFields: map[string]interface{}{"protocol_id": domain.NewNullInt64(0)},
 		},
 		{
 			name:           "GET by protocol_id 7",
 			id:             7,
-			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 7, Valid: true}},
+			expectedFields: map[string]interface{}{"protocol_id": domain.NewNullInt64(7)},
 		},
 		{
 			name:           "GET by protocol_id 237",
 			id:             237,
-			expectedFields: map[string]interface{}{"protocol_id": sql.NullInt64{Int64: 237, Valid: true}},
+			expectedFields: map[string]interface{}{"protocol_id": domain.NewNullInt64(237)},
 		},
 	}
 
