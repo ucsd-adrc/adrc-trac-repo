@@ -159,9 +159,9 @@ export default function Registry({
                     labelPrompt=""
                     inputStyles=""
                     checkOptionsMap={CHECK_STATUS_REGISTRY_MAP({
-                        is_homebound: false,
-                        is_notransportation: false,
-                        is_agree_to_release_address: false,
+                        is_homebound: registryData.consents_homebound,
+                        is_notransportation: registryData.demographic_access_to_transportation,
+                        is_agree_to_release_address: registryData.demographic_agree_to_release_address_to_driver,
                     })}
                     className="grid gap-5 w-max -mt-3"
                     onChange={changeHandler}
@@ -344,6 +344,7 @@ export default function Registry({
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_stool}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
                     />
                 </div>
                 <div className='flex flex-row'>
