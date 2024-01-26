@@ -1,7 +1,6 @@
 package api_test
 
 import (
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http/httptest"
@@ -83,49 +82,49 @@ func TestSubjectMedicalHandler_PatchSubjectMedical(t *testing.T) {
 		{
 			name:     "[1 select-one update check] id:1 (ms_stroke => No): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke": domain.NewNullString("No")},
+			expected: map[string]interface{}{"ms_stroke": domain.NewNullString("No")},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 idempotency check] id:1 (ms_stroke => No): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke": domain.NewNullString("No")},
+			expected: map[string]interface{}{"ms_stroke": domain.NewNullString("No")},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 cleanup \\ reset] id:1 (ms_stroke => Unknown): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke": sql.NullString{String: "Unknown", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke": sql.NullString{String: "Unknown", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke": domain.NewNullString("Unknown")},
+			expected: map[string]interface{}{"ms_stroke": domain.NewNullString("Unknown")},
 			wantErr:  false,
 		},
 		{
 			name:     "[2 text update check] id:1 (ms_stroke_memo => something something): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke_memo": domain.NewNullString("something something")},
+			expected: map[string]interface{}{"ms_stroke_memo": domain.NewNullString("something something")},
 			wantErr:  false,
 		},
 		{
 			name:     "[2 idempotency check] id:1 (ms_stroke_memo => something something): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke_memo": domain.NewNullString("something something")},
+			expected: map[string]interface{}{"ms_stroke_memo": domain.NewNullString("something something")},
 			wantErr:  false,
 		},
 		{
 			name:     "[2 cleanup \\ reset] id:1 (ms_stroke_memo => ''): success",
 			id:       1,
-			payload:  map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "", Valid: true}},
-			expected: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke_memo": domain.NewNullString("")},
+			expected: map[string]interface{}{"ms_stroke_memo": domain.NewNullString("")},
 			wantErr:  false,
 		},
 		{
 			name:     "[3 check invalid id] id:0 (ms_stroke => No): err no rows",
 			id:       0,
-			payload:  map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
+			payload:  map[string]interface{}{"ms_stroke": domain.NewNullString("No")},
 			expected: map[string]interface{}{"ms_stroke": nil},
 			wantErr:  true,
 		},
@@ -162,14 +161,14 @@ func TestSubjectMedicalHandler_PostSubjectMedical(t *testing.T) {
 		{
 			name:     "[select-one upload check] id:3 (ms_stroke => No): success",
 			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke": sql.NullString{String: "No", Valid: true}},
+			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke": domain.NewNullString("No")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[text upload check] id:3 (ms_stroke_memo => something something): success",
 			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
+			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke_memo": domain.NewNullString("something something")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
