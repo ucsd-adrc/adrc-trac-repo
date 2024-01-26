@@ -96,6 +96,17 @@ func (handler *ComboTblHandler) GetComboTbl(w http.ResponseWriter, r *http.Reque
 			return
 		}
 		render.Render(w, r, domain.GetComboTblStaffLocationRenderer(comboTbl))
+	} else if tblnameParam == "combo_usps_state_abbrev" {
+		comboTbl, err := handler.comboTblClient.ReadUSPSStateAbbrev(tblnameParam)
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetComboTblUSPSStateAbbrevRenderer([]domain.ComboTblUSPSStateAbbrev{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+		render.Render(w, r, domain.GetComboTblUSPSStateAbbrevRenderer(comboTbl))
 	} else {
 		comboTbl, err := handler.comboTblClient.ReadAll(tblnameParam)
 		if err != nil {

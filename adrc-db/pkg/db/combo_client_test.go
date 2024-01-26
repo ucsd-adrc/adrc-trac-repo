@@ -35,11 +35,27 @@ func TestComboTblClient_ReadAll(t *testing.T) {
 			name:    "GET combo_staff_location",
 			tblname: "combo_staff_location",
 		},
+		{
+			name:    "GET combo_usps_state_abbrev",
+			tblname: "combo_usps_state_abbrev",
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.tblname == "combo_staff_location" {
 				got, err := comboTblClient.ReadStaffLocation(tc.tblname)
+				if err != nil && err != sql.ErrNoRows {
+					t.Fatalf("query failed, error: %s", err)
+				}
+
+				jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+				if err != nil {
+					t.Fatalf("json encoding failed, error: %s", err)
+				}
+
+				t.Logf("query sucessful, received: %s", jsonResult)
+			} else if tc.tblname == "combo_usps_state_abbrev" {
+				got, err := comboTblClient.ReadUSPSStateAbbrev(tc.tblname)
 				if err != nil && err != sql.ErrNoRows {
 					t.Fatalf("query failed, error: %s", err)
 				}

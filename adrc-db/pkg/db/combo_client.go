@@ -21,6 +21,13 @@ SELECT
 	sort_order
 `
 
+const comboTblUSPSStateAbbrevSelectClause = `
+SELECT
+	id,
+	state,
+	abbrev
+`
+
 type comboTblClient struct {
 	DBClient domain.DBAccessor
 }
@@ -39,6 +46,16 @@ func (client comboTblClient) ReadStaffLocation(tblname string) ([]domain.ComboTb
 	comboTbl := []domain.ComboTblStaffLocation{}
 
 	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblStaffLocationSelectClause, tblname, orderClause)
+
+	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
+
+	return comboTbl, err
+}
+
+func (client comboTblClient) ReadUSPSStateAbbrev(tblname string) ([]domain.ComboTblUSPSStateAbbrev, error) {
+	comboTbl := []domain.ComboTblUSPSStateAbbrev{}
+
+	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblUSPSStateAbbrevSelectClause, tblname, orderClause)
 
 	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
 

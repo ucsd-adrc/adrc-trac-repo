@@ -17,9 +17,16 @@ type ComboTblStaffLocation struct {
 	Sort_order  int64  `json:"sort_order"`
 }
 
+type ComboTblUSPSStateAbbrev struct {
+	ID     int64  `json:"id" validate:"isdefault"`
+	State  string `json:"state"`
+	Abbrev string `json:"abbrev"`
+}
+
 type ComboTblAccessor interface {
 	ReadAll(tblname string) ([]ComboTbl, error)
 	ReadStaffLocation(tblname string) ([]ComboTblStaffLocation, error)
+	ReadUSPSStateAbbrev(tblname string) ([]ComboTblUSPSStateAbbrev, error)
 
 	GetTableCount(tblname string) (int64, error)
 }
@@ -33,6 +40,13 @@ func GetComboTblRenderer(combotbl []ComboTbl) render.Renderer {
 
 func GetComboTblStaffLocationRenderer(combotbl []ComboTblStaffLocation) render.Renderer {
 	return &getRenderer[ComboTblStaffLocation]{
+		Data:           combotbl,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetComboTblUSPSStateAbbrevRenderer(combotbl []ComboTblUSPSStateAbbrev) render.Renderer {
+	return &getRenderer[ComboTblUSPSStateAbbrev]{
 		Data:           combotbl,
 		HTTPStatusCode: 200,
 	}

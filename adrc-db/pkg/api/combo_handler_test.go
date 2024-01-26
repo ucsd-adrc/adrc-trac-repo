@@ -24,6 +24,18 @@ func generateExpectedComboTblBody(client domain.ComboTblAccessor, tblname string
 
 		return string(response)
 
+	} else if tblname == "combo_usps_state_abbrev" {
+		comboTbl, err := client.ReadUSPSStateAbbrev(tblname)
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+		}
+
+		response, err := json.Marshal(domain.GetComboTblUSPSStateAbbrevRenderer(comboTbl))
+		if err != nil {
+			t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+		}
+
+		return string(response)
 	} else {
 		comboTbl, err := client.ReadAll(tblname)
 		if err != nil {
@@ -78,6 +90,13 @@ func TestComboTblHandler_GetComboTbl(t *testing.T) {
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_staff_location", nil), map[string]string{"tbl_name": "combo_staff_location"}),
 			expectedBody:   generateExpectedComboTblBody(client, "combo_staff_location", t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_combo_usps_state_abbrev",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_usps_state_abbrev", nil), map[string]string{"tbl_name": "combo_usps_state_abbrev"}),
+			expectedBody:   generateExpectedComboTblBody(client, "combo_usps_state_abbrev", t),
 			expectedHeader: jsonHeader,
 		},
 	}
