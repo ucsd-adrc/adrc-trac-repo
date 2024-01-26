@@ -129,3 +129,29 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 
 	return nil
 }
+
+// Custom NullString that embeds sql.NullString to overload JSON (Un)Marshalling
+type NullString struct {
+	sql.NullString
+}
+
+func (ns NullString) MarshalJSON() ([]byte, error) {
+	if ns.Valid {
+		return json.Marshal(ns.String)
+	}
+	return json.Marshal("")
+}
+
+func (ns *NullString) UnmarshalJSON(data []byte) error {
+	var str string
+	if err := json.Unmarshal(data, &str); err != nil {
+		return err
+	}
+	ns.Valid = true
+	ns.String = str
+	return nil
+}
+
+func NewNullString(s string) NullString {
+	return NullString{sql.NullString{String: s, Valid: true}}
+}
