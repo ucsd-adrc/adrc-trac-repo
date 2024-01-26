@@ -131,6 +131,7 @@ const StaffInfo = ({
   className?: HTMLProps<HTMLElement>["className"],
 } & ComponentProps<'section'>) => {
 
+  console.log(staffData)
   const sectionStyles = "border border-blue-700 p-5"
   const staffAffilStyles = "w-28"
   const contactInfoStyles = "w-36"
@@ -186,7 +187,7 @@ const StaffInfo = ({
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_date}
+            defaultValue={staffData.create_date.substring(0, 10)}
           />
         </div>
       </div>
@@ -252,7 +253,7 @@ const StaffInfo = ({
                 inputType="date"
                 labelName="inactiveDate"
                 labelPrompt="Inactive"
-                defaultValue={staffData.inactive_date}
+                defaultValue={staffData.inactive_date ? staffData.inactive_date.substring(0, 10): ""}
               />
               <FormField
                 inputType="checkbox"
@@ -433,10 +434,9 @@ export default function Staff({
 {
   staffData: StaffData[]
 }) {
-  // const [data, setData] = useState<ProfessionalContactData[]>(professionalContactList);
+  console.log(staffData)
   const [staffList, setStaffList] = useState<StaffData[]>(staffData);
   const [currIndex, setIndex] = useState(0)
-  const [tableData, setTableData] = useState<ProfessionalContactData[]>([]);
   const [data, setStaffData] = useState<StaffData>(DefaultStaffData)
 
   const goToFirst = () => {
@@ -450,13 +450,13 @@ export default function Staff({
   };
 
   const goToNext = () => {
-    if (currIndex < tableData.length - 1) {
+    if (currIndex < staffData.length - 1) {
       setIndex(currIndex + 1);
     }
   };
 
   const goToLast = () => {
-    setIndex(tableData.length - 1);
+    setIndex(staffData.length - 1);
   };
 
   useEffect(() => {
