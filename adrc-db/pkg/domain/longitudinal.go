@@ -32,11 +32,11 @@ type Longitudinal struct {
 	// + SchedlingNotes
 	// + AdrcYear
 	// + VisitLocation
-	Visit_notes                    NullString    `json:"visit_notes"`
-	Informant                      sql.NullInt64 `json:"informant"`
-	Dual_language_testing_required sql.NullBool  `json:"dual_language_testing_required"`
-	Ftd_forms                      NullString    `json:"ftd_forms"`
-	Dlb_forms                      NullString    `json:"dlb_forms"`
+	Visit_notes                    NullString   `json:"visit_notes"`
+	Informant                      NullInt64    `json:"informant"`
+	Dual_language_testing_required sql.NullBool `json:"dual_language_testing_required"`
+	Ftd_forms                      NullString   `json:"ftd_forms"`
+	Dlb_forms                      NullString   `json:"dlb_forms"`
 	// + DownsModuleNeeded
 }
 

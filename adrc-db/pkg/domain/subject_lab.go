@@ -1,41 +1,40 @@
 package domain
 
 import (
-	"database/sql"
 	"time"
 
 	"github.com/go-chi/render"
 )
 
 type SubjectLab struct {
-	ID         int64         `json:"id" validate:"isdefault"`
-	CreateDate time.Time     `json:"create_date" validate:"omitempty"`
-	CreateBy   NullString    `json:"create_by" validate:"omitempty"`
-	SubjectID  int64         `json:"subject_id" validate:"required"`
-	ProtocolID sql.NullInt64 `json:"protocol_id" validate:"omitempty"`
+	ID         int64      `json:"id" validate:"isdefault"`
+	CreateDate time.Time  `json:"create_date" validate:"omitempty"`
+	CreateBy   NullString `json:"create_by" validate:"omitempty"`
+	SubjectID  int64      `json:"subject_id" validate:"required"`
+	ProtocolID NullInt64  `json:"protocol_id" validate:"omitempty"`
 }
 
 type SubjectLabMri struct {
 	SubjectLab
-	MriScanAvailable   NullString    `json:"mri_scan_available"`
-	MriDateScanned     NullDate      `json:"mri_date_scanned"  validate:"omitempty"`
-	MriScannerType     NullString    `json:"mri_scanner_type"`
-	MriScannerLocation NullString    `json:"mri_scanner_location"`
-	VMRIAnalayzed      sql.NullInt64 `json:"vmri_analyzed"`
-	MriNotes           NullString    `json:"mri_notes"`
+	MriScanAvailable   NullString `json:"mri_scan_available"`
+	MriDateScanned     NullDate   `json:"mri_date_scanned"  validate:"omitempty"`
+	MriScannerType     NullString `json:"mri_scanner_type"`
+	MriScannerLocation NullString `json:"mri_scanner_location"`
+	VMRIAnalayzed      NullInt64  `json:"vmri_analyzed"`
+	MriNotes           NullString `json:"mri_notes"`
 }
 type SubjectLabLp struct {
 	SubjectLab
-	LpDateScheduled      NullString    `json:"lp_date_scheduled" validate:"omitempty"`
-	LpDateExtracted      NullDate      `json:"lp_date_extracted"  validate:"omitempty"`
-	LpADRCVis            sql.NullInt64 `json:"lp_adrc_vis"`
-	LpCCSExtracted       sql.NullInt64 `json:"lp_ccs_extracted"`
-	LpCSFID              NullString    `json:"lp_csfid"`
-	LpAnalyzed           NullString    `json:"lp_analyzed"`
-	LpDateNCRADCollected NullString    `json:"lp_date_ncrad_collected" validate:"omitempty"`
-	LpDateLocalLabSent   NullString    `json:"lp_date_local_lab_sent" validate:"omitempty"`
-	LpNotes              NullString    `json:"lp_notes"`
-	LpClinician          NullString    `json:"lp_clinician"`
+	LpDateScheduled      NullString `json:"lp_date_scheduled" validate:"omitempty"`
+	LpDateExtracted      NullDate   `json:"lp_date_extracted"  validate:"omitempty"`
+	LpADRCVis            NullInt64  `json:"lp_adrc_vis"`
+	LpCCSExtracted       NullInt64  `json:"lp_ccs_extracted"`
+	LpCSFID              NullString `json:"lp_csfid"`
+	LpAnalyzed           NullString `json:"lp_analyzed"`
+	LpDateNCRADCollected NullString `json:"lp_date_ncrad_collected" validate:"omitempty"`
+	LpDateLocalLabSent   NullString `json:"lp_date_local_lab_sent" validate:"omitempty"`
+	LpNotes              NullString `json:"lp_notes"`
+	LpClinician          NullString `json:"lp_clinician"`
 }
 type SubjectLabPet struct {
 	SubjectLab

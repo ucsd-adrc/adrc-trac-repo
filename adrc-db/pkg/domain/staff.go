@@ -1,35 +1,34 @@
 package domain
 
 import (
-	"database/sql"
 	"time"
 
 	"github.com/go-chi/render"
 )
 
 type Staff struct {
-	ID                 int64         `json:"id" validate:"isdefault"`
-	CreateDate         time.Time     `json:"create_date" validate:"omitempty"`
-	CreateBy           NullString    `json:"create_by" validate:"omitempty"`
-	FirstName          NullString    `json:"first_name" validate:"required"`
-	MiddleName         NullString    `json:"middle_name"`
-	LastName           NullString    `json:"last_name" validate:"required"`
-	Credentials        NullString    `json:"credentials"`
-	StaffTypeID        sql.NullInt64 `json:"staff_type_id" validate:"omitempty"`
-	Organization       NullString    `json:"organization"`
-	Department         NullString    `json:"department"`
-	MedicalGroup       NullString    `json:"medical_group"`
-	OutreachSpeciality NullString    `json:"outreach_speciality"`
-	StaffLocationID    sql.NullInt64 `json:"staff_location_id" validate:"omitempty"`
-	UCSDMailCode       NullString    `json:"ucsd_mail_code"`
-	InactiveDate       NullDate      `json:"inactive_date"`
-	IsActive           bool          `json:"is_active"`
-	HasPhysician       bool          `json:"has_physician"`
-	IsFromUCSD         bool          `json:"is_from_ucsd"`
-	IsFromADRC         bool          `json:"is_from_adrc"`
-	IsPromatora        bool          `json:"is_promatora"`
-	TelPrimary         NullString    `json:"tel_primary"`
-	TelPrimaryExt      NullString    `json:"tel_primary_ext"`
+	ID                 int64      `json:"id" validate:"isdefault"`
+	CreateDate         time.Time  `json:"create_date" validate:"omitempty"`
+	CreateBy           NullString `json:"create_by" validate:"omitempty"`
+	FirstName          NullString `json:"first_name" validate:"required"`
+	MiddleName         NullString `json:"middle_name"`
+	LastName           NullString `json:"last_name" validate:"required"`
+	Credentials        NullString `json:"credentials"`
+	StaffTypeID        NullInt64  `json:"staff_type_id" validate:"omitempty"`
+	Organization       NullString `json:"organization"`
+	Department         NullString `json:"department"`
+	MedicalGroup       NullString `json:"medical_group"`
+	OutreachSpeciality NullString `json:"outreach_speciality"`
+	StaffLocationID    NullInt64  `json:"staff_location_id" validate:"omitempty"`
+	UCSDMailCode       NullString `json:"ucsd_mail_code"`
+	InactiveDate       NullDate   `json:"inactive_date"`
+	IsActive           bool       `json:"is_active"`
+	HasPhysician       bool       `json:"has_physician"`
+	IsFromUCSD         bool       `json:"is_from_ucsd"`
+	IsFromADRC         bool       `json:"is_from_adrc"`
+	IsPromatora        bool       `json:"is_promatora"`
+	TelPrimary         NullString `json:"tel_primary"`
+	TelPrimaryExt      NullString `json:"tel_primary_ext"`
 	// TelPrimaryNote
 	FaxPrimary        NullString `json:"fax_primary"`
 	FaxPrimaryNote    NullString `json:"fax_primary_note"`
