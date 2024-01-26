@@ -155,3 +155,29 @@ func (ns *NullString) UnmarshalJSON(data []byte) error {
 func NewNullString(s string) NullString {
 	return NullString{sql.NullString{String: s, Valid: true}}
 }
+
+// Custom NullInt64 that embeds sql.NullInt64 to overload JSON (Un)Marshalling
+type NullInt64 struct {
+	sql.NullInt64
+}
+
+func (ns NullInt64) MarshalJSON() ([]byte, error) {
+	if ns.Valid {
+		return json.Marshal(ns.Int64)
+	}
+	return json.Marshal(0)
+}
+
+func (ns *NullInt64) UnmarshalJSON(data []byte) error {
+	var i int64
+	if err := json.Unmarshal(data, &i); err != nil {
+		return err
+	}
+	ns.Valid = true
+	ns.Int64 = i
+	return nil
+}
+
+func NewNullInt64(i int64) NullInt64 {
+	return NullInt64{sql.NullInt64{Int64: i, Valid: true}}
+}
