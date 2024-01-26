@@ -13,7 +13,7 @@ import (
 )
 
 const SubjectMedicalRoute = "/subject_medical"
-const SubjectMedicalIdUrlParam = "id"
+const SubjectMedicalIdUrlParam = "subject_id"
 
 type SubjectMedicalHandler struct {
 	subjectmedicalClient domain.SubjectMedicalAccessor
@@ -41,7 +41,7 @@ func (handler *SubjectMedicalHandler) GetSubjectMedical(w http.ResponseWriter, r
 		return
 	}
 
-	subjectmedical, err := handler.subjectmedicalClient.ReadByID(int64(subjId))
+	subjectmedical, err := handler.subjectmedicalClient.ReadBySubjectID(int64(subjId))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetSubjectMedicalRenderer([]domain.SubjectMedical{}))

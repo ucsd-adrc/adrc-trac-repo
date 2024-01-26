@@ -11,7 +11,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Contacts } from "./(contacts)/contacts";
 import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -23,7 +23,9 @@ import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetSta
 import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
 import { SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
+import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./Longitudinal";
+
 
 
 function Header({
@@ -257,13 +259,13 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    Contacts: () => <Contacts subjectID={currSubject.id} />,
-    Demographics: () => <Demographics />,
-    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
-    "Cognitive Profile": () => <Cognitive />,
-    "Registry": () => <Registry />,
-    "Longitudinal": () => <Longitudinal />,
-    "LAB/TESTING": () => <PlaceholderComponent />,
+    "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
+    "⚠ Demographics": () => <Demographics />,
+    "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
+    "⚠ Cognitive Profile": () => <Cognitive />,
+    "⚠ Registry": () => <Registry />,
+    "⚠ Longitudinal": () => <Longitudinal />,
+    "⚠ LAB/TESTING": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
   } as const;

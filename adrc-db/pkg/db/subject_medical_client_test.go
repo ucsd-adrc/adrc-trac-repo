@@ -8,9 +8,9 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 )
 
-func TestSubjectMedicalClient_ReadByID(t *testing.T) {
+func TestSubjectMedicalClient_ReadBySubjectID(t *testing.T) {
 	subjectmedicalClient := db.NewSubjectMedicalClient(testMgr.dbClient)
-	maxID, err := subjectmedicalClient.GetMaxID()
+	maxSubjectID, err := subjectmedicalClient.GetMaxSubjectID()
 	if err != nil {
 		t.Fatalf("GetMaxID failure: %s", err)
 	}
@@ -28,17 +28,17 @@ func TestSubjectMedicalClient_ReadByID(t *testing.T) {
 			id:   2,
 		},
 		{
-			name: "GET id 0",
-			id:   0,
+			name: "GET id 41",
+			id:   41,
 		},
 		{
-			name: "GET (MAX(id))",
-			id:   maxID,
+			name: "GET (MAX(subject_id))",
+			id:   maxSubjectID,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := subjectmedicalClient.ReadByID(tc.id)
+			got, err := subjectmedicalClient.ReadBySubjectID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}

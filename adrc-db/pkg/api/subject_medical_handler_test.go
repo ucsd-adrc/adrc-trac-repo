@@ -11,7 +11,7 @@ import (
 )
 
 func generateExpectedSubjectMedicalBody(client domain.SubjectMedicalAccessor, subjectID int64, t *testing.T) string {
-	subjectmedical, err := client.ReadByID(subjectID)
+	subjectmedical, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
@@ -32,28 +32,28 @@ func TestSubjectMedicalHandler_GetSubjectMedical(t *testing.T) {
 		{
 			name:           "OK_1",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/1", nil), map[string]string{"id": "1"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/1", nil), map[string]string{"subject_id": "1"}),
 			expectedBody:   generateExpectedSubjectMedicalBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_2",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/2", nil), map[string]string{"id": "2"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/2", nil), map[string]string{"subject_id": "2"}),
 			expectedBody:   generateExpectedSubjectMedicalBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
-			name:           "OK_3",
+			name:           "OK_41",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/3", nil), map[string]string{"id": "3"}),
-			expectedBody:   generateExpectedSubjectMedicalBody(client, 3, t),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/41", nil), map[string]string{"subject_id": "41"}),
+			expectedBody:   generateExpectedSubjectMedicalBody(client, 41, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "OK_EMPTY_0",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/0", nil), map[string]string{"id": "0"}),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_medical/0", nil), map[string]string{"subject_id": "0"}),
 			expectedBody:   generateExpectedSubjectMedicalBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},

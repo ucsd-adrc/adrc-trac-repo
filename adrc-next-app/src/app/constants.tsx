@@ -164,6 +164,30 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
+  subject_contact_live_alone,
+} : {
+  subject_contact_live_alone: boolean,
+}) => ({
+  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+})
+
+export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
+  subject_contact_email_blast,
+} : {
+  subject_contact_email_blast: boolean,
+}) => ({
+  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+})
+
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
+  autopsy_contact,
+} : {
+  autopsy_contact: boolean,
+}) => ({
+  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+})
+
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
   exclude_all_protocols,
 }: {

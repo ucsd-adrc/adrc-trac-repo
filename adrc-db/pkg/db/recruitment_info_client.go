@@ -11,6 +11,8 @@ const recruitmentInfoTablename = `tbl_recruitment`
 const recruitmentInfoSelectClause = `
 SELECT
     id                                              AS id,
+	create_date                                     AS create_date,
+	create_by                                       AS create_by,
     subject_id                                      AS subject_id,
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,

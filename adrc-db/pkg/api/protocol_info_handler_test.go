@@ -44,7 +44,7 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 		{
 			name:     "GET by id 0 (non-exist --> returns default)",
 			id:       0,
-			expected: map[string]interface{}{"id": 0},
+			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 	}

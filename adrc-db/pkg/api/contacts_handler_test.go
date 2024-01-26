@@ -39,8 +39,8 @@ func TestContactsHandler_GetContacts(t *testing.T) {
 		{
 			name:           "OK_2",
 			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/2", nil), map[string]string{"subject_id": "2"}),
-			expectedBody:   generateExpectedContactsBody(client, 2, t),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/contacts/4", nil), map[string]string{"subject_id": "4"}),
+			expectedBody:   generateExpectedContactsBody(client, 4, t),
 			expectedHeader: jsonHeader,
 		},
 		{
