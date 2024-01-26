@@ -67,49 +67,49 @@ func TestSubjectMedicalClient_Update(t *testing.T) {
 		{
 			name:           "[1 select-one update check] id:1 (ms_stroke => No): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{Stroke: "No"},
-			expectedFields: map[string]interface{}{"ms_stroke": "No"},
+			subjectMedical: domain.SubjectMedical{Stroke: sql.NullString{String: "No", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 idempotency check] id:1 (ms_stroke => No): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{Stroke: "No"},
-			expectedFields: map[string]interface{}{"ms_stroke": "No"},
+			subjectMedical: domain.SubjectMedical{Stroke: sql.NullString{String: "No", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke": sql.NullString{String: "No", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 cleanup \\ reset] id:1 (ms_stroke => Unknown): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{Stroke: "Unknown"},
-			expectedFields: map[string]interface{}{"ms_stroke": "Unknown"},
+			subjectMedical: domain.SubjectMedical{Stroke: sql.NullString{String: "Unknown", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke": sql.NullString{String: "Unknown", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[2 text update check] id:1 (ms_stroke_memo => something something): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{StrokeMemo: "something something"},
-			expectedFields: map[string]interface{}{"ms_stroke_memo": "something something"},
+			subjectMedical: domain.SubjectMedical{StrokeMemo: sql.NullString{String: "something something", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[2 idempotency check] id:1 (ms_stroke_memo => something something): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{StrokeMemo: "something something"},
-			expectedFields: map[string]interface{}{"ms_stroke_memo": "something something"},
+			subjectMedical: domain.SubjectMedical{StrokeMemo: sql.NullString{String: "something something", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "something something", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[2 cleanup \\ reset] id:1 (ms_stroke_memo => ''): success",
 			id:             1,
-			subjectMedical: domain.SubjectMedical{StrokeMemo: ""},
-			expectedFields: map[string]interface{}{"ms_stroke_memo": ""},
+			subjectMedical: domain.SubjectMedical{StrokeMemo: sql.NullString{String: "", Valid: true}},
+			expectedFields: map[string]interface{}{"ms_stroke_memo": sql.NullString{String: "", Valid: true}},
 			wantErr:        false,
 		},
 		{
 			name:           "[3 check invalid id] id:0 (ms_stroke => No): err no rows",
 			id:             0,
-			subjectMedical: domain.SubjectMedical{Stroke: "No"},
+			subjectMedical: domain.SubjectMedical{Stroke: sql.NullString{String: "No", Valid: true}},
 			expectedFields: map[string]interface{}{"ms_stroke": nil},
 			wantErr:        true,
 		},
@@ -171,7 +171,7 @@ func TestSubjectMedicalClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject_medical"); err != nil {
+			if err := getNextID(&expectedId, "tbl_subject_screen"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := subjectmedicalClient.Create(tc.subjectmedical)
