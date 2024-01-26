@@ -60,7 +60,6 @@ type SubjectRegistry struct {
 	AgreeToReleaseAddressToDriver               bool      `json:"demographic_agree_to_release_address_to_driver"`
 	StudyPartner                                string    `json:"demographic_study_partner"`
 	StudyPartnerRegistryID                      int       `json:"demographic_study_partner_registry_id"`
-	VIP                                         string    `json:"demographic_vip"`
 	DOD                                         NullDate  `json:"dod"`
 	TimeDied                                    string    `json:"time_died"`
 	CauseOfDeath                                string    `json:"cause_of_death"`

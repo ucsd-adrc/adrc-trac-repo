@@ -59,7 +59,6 @@ create table adrc.tbl_subject_registry
     demographic_agree_to_release_address_to_driver              boolean,
     demographic_study_partner                                   varchar(255),
     demographic_study_partner_registry_id                       int,
-    demographic_vip                                             varchar(255),
     dod                                                         date,
     time_died                                                   varchar(255),
     cause_of_death                                              varchar(255),

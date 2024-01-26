@@ -62,7 +62,6 @@ SELECT
 	demographic_agree_to_release_address_to_driver,
 	COALESCE(demographic_study_partner, '')										AS demographic_study_partner,
 	COALESCE(demographic_study_partner_registry_id, 0)							AS demographic_study_partner_registry_id,
-	COALESCE(demographic_vip, '')												AS demographic_vip,
 	dod,
 	COALESCE(time_died, '')														AS time_died,
 	COALESCE(cause_of_death, '')												AS cause_of_death,
