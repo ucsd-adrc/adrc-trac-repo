@@ -53,3 +53,34 @@ func (handler *SubjectRegistryHandler) GetSubjectRegistry(w http.ResponseWriter,
 
 	render.Render(w, r, domain.GetSubjectRegistryRenderer(registry))
 }
+
+// Handle HTTP PATCH request for inserting a single subjectRegistry into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if subjectRegistry was successfully updated.
+func (handler *SubjectRegistryHandler) PatchSubjectRegistry(w http.ResponseWriter, r *http.Request) {
+	var subjectRegistry domain.SubjectRegistry
+
+	idParam := chi.URLParam(r, subjectRegistryIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectRegistryIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.SubjectRegistry](handler.validate, r, &subjectRegistry)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectRegistry, err := handler.subjectRegistryClient.Update(id, subjectRegistry, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectRegistryRenderer(resSubjectRegistry))
+}

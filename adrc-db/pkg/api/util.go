@@ -273,9 +273,13 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_registry
 	r.Route(SubjectRegistryRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectRegistryHandler.GetSubjectRegistry)
 
 		r.Get("/{id}", subjectRegistryHandler.GetSubjectRegistry)
+
+		r.Patch("/{id}", subjectRegistryHandler.PatchSubjectRegistry)
 	})
 
 	// Route for endpoint: /subject_lab_mri

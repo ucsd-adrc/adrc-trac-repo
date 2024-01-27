@@ -59,6 +59,8 @@ type SubjectRegistry struct {
 
 type SubjectRegistryAccessor interface {
 	ReadBySubjectID(subject_id int64) ([]SubjectRegistry, error)
+
+	Update(id int64, subjectRegistry SubjectRegistry, fields []string) (SubjectRegistry, error)
 }
 
 func GetSubjectRegistryRenderer(subjectRegistry []SubjectRegistry) render.Renderer {
@@ -78,5 +80,12 @@ func PostSubjectRegistryRenderer(id int64) render.Renderer {
 func DeleteSubjectRegistryRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchSubjectRegistryRenderer(subjectRegistry SubjectRegistry) render.Renderer {
+	return &patchRenderer[SubjectRegistry]{
+		Data:           subjectRegistry,
+		HTTPStatusCode: 200,
 	}
 }
