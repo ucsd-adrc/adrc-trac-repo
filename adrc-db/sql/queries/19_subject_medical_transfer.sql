@@ -13,7 +13,7 @@ SET
 FROM transfer.tbl_subject_screen AS src
 WHERE dest.subject_id = src.subject_rec_id;
 
-SELECT setval('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));
+SELECT SETVAL('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));
 
 UPDATE adrc.tbl_subject AS dest
 SET
@@ -26,4 +26,4 @@ SET
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
-SELECT setval('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));

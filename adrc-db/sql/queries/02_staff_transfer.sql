@@ -80,4 +80,4 @@ LEFT JOIN adrc.combo_staff_location AS C
     AND B.location_room = C.room
 ORDER BY staff_rec_id;
 
-SELECT setval('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
+SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));

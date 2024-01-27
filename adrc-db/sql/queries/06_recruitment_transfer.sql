@@ -11,4 +11,4 @@ SELECT
 FROM transfer.tbl_recruitment AS src
 ORDER BY src.subject_rec_id;
 
-SELECT setval('adrc.tbl_recruitment_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment));
+SELECT SETVAL('adrc.tbl_recruitment_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment));

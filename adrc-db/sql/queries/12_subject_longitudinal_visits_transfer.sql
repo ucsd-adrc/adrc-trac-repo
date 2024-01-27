@@ -1,4 +1,4 @@
-UPDATE adrc.tbl_visits as dest
+UPDATE adrc.tbl_visits AS dest
 SET
     yr_in_study                   = src.yrinstudy,
     uds_yr                        = src."UDSyr",
@@ -25,4 +25,4 @@ SET
 FROM transfer.tbl_visits AS src
 WHERE dest.id = src.visit_rec_id;
 
-SELECT setval('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
+SELECT SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));

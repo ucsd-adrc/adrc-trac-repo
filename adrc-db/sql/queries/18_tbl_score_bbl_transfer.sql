@@ -1,4 +1,4 @@
-insert into adrc.tbl_score_bbl
+INSERT INTO adrc.tbl_score_bbl
 (
     id,
     create_date,
@@ -19,24 +19,24 @@ insert into adrc.tbl_score_bbl
     neuro_dx
 )
 
-select 
-    visit_rec_id                        as id,
-    CURRENT_DATE                        as create_date,
-    COALESCE(create_by, '')             as create_by,
-    subject_rec_id                          as subject_id,
-    yrinstudy                           as yrinstudy,
-    "MMSEDate"                          as mmse_date,
-    "MMSE"                              as mmse,
-    "MOCADate"                          as moca_date,
-    "MOCA"                              as moca,
-    "DRSdate"                           as drs_date,
-    "DRS"                               as drs,
-    "DXdate"                            as dx_date,
-    "DX"                                as dx,
-    "CDRDate"                           as cdr_date,
-    "CDRGLOB"                           as cdr_glob,
-    "NEUROdate"                         as neuro_date,
-    "NEURODX"                           as neuro_dx
-from transfer.tbl_visits;
+SELECT 
+    visit_rec_id                        AS id,
+    CURRENT_DATE                        AS create_date,
+    COALESCE(create_by, '')             AS create_by,
+    subject_rec_id                          AS subject_id,
+    yrinstudy                           AS yrinstudy,
+    "MMSEDate"                          AS mmse_date,
+    "MMSE"                              AS mmse,
+    "MOCADate"                          AS moca_date,
+    "MOCA"                              AS moca,
+    "DRSdate"                           AS drs_date,
+    "DRS"                               AS drs,
+    "DXdate"                            AS dx_date,
+    "DX"                                AS dx,
+    "CDRDate"                           AS cdr_date,
+    "CDRGLOB"                           AS cdr_glob,
+    "NEUROdate"                         AS neuro_date,
+    "NEURODX"                           AS neuro_dx
+FROM transfer.tbl_visits;
 
-SELECT setval('adrc.tbl_score_bbl_id_seq', (SELECT MAX(id) FROM adrc.tbl_score_bbl));
+SELECT SETVAL('adrc.tbl_score_bbl_id_seq', (SELECT MAX(id) FROM adrc.tbl_score_bbl));
