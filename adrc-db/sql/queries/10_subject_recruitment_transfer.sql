@@ -3,7 +3,7 @@ SET
     exclude_all_protocols                   = "ExcludeAll",
     exclude_all_date                        = recruitment_excluded_all_protocols_date,
     exclude_all_reason                      = recruitment_excluded_all_protocols_reason,
-    referral_source_id                      = B.id,
+    referral_source_combo                   = recruitment_referral_source,
     referral_is_nonprof                     = CASE
                                                 WHEN recruitment_referral_nonprof = 'Yes' THEN TRUE
                                                 WHEN recruitment_referral_nonprof = 'No'  THEN FALSE
@@ -19,8 +19,6 @@ SET
     med_record_enrollment_status_send_date  = date_enrollment_status_sent,
     referring_physician_name                = "RefPhysician"
 FROM transfer.tbl_recruitment AS A
-LEFT JOIN adrc.combo_referral_src AS B 
-    ON A.recruitment_referral_source = B.enum
 LEFT JOIN adrc.combo_facilitating_program AS C 
     ON A."facilitatingProgram" = C.enum
 WHERE src.subject_id = A.subject_rec_id;

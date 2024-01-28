@@ -133,12 +133,12 @@ export function Recruitments({
         <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
-              labelName="referral_source_id"
+              labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
-              defaultValue={recruitmentData.referral_source_id}
+              defaultValue={recruitmentData.referral_source_combo}
               onChange={changeHandler}
             />
             <Dropdown

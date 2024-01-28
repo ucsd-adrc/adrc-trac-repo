@@ -17,7 +17,7 @@ SELECT
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,
     COALESCE(exclude_all_reason, '')                AS exclude_all_reason,
-    COALESCE(referral_source_id, 0)                 AS referral_source_id,
+    COALESCE(referral_source_combo, '')             AS referral_source_combo,
     COALESCE((referral_is_nonprof = true), false)   AS referral_is_nonprof,
     COALESCE(facilitating_program_id, 0)            AS facilitating_program_id,
     initial_contact_date                            AS initial_contact_date,

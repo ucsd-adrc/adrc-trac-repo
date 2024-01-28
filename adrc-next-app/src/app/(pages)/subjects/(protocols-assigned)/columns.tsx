@@ -15,11 +15,11 @@ export interface ProtocolAssignedData {
   protocol_id: number
   protocol_title: string
   link: string
-  recruitment_referral_source_id: number
-  subject_referred_status_date: string,
-  subject_referred_status: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
+  referral_source_combo: string
+  subject_referred_status_date: string
+  subject_referred_status: string
+  subject_referred_status_reason: string
+  subject_referred_status_comment: string
   protocol_key: string
   del: string
 }
@@ -39,7 +39,7 @@ export const columns: ColumnDef<ProtocolAssignedData>[] = [
     cell: LinkCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'recruitment_referral_source',
+    accessorKey: 'referral_source_combo',
     header: 'Referral Source',
     cell: info => {
       return <input title='Referral Source' type='text' defaultValue={info.getValue() as string} />

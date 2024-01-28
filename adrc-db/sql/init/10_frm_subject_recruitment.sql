@@ -2,10 +2,7 @@ ALTER TABLE adrc.tbl_recruitment
 ADD COLUMN exclude_all_protocols   BOOLEAN,
 ADD COLUMN exclude_all_date        DATE,
 ADD COLUMN exclude_all_reason      TEXT,
-ADD COLUMN referral_source_id      INTEGER
-    CONSTRAINT tbl_recruitment_referral_source_id_fk
-        REFERENCES adrc.combo_referral_src
-        ON UPDATE CASCADE,
+ADD COLUMN referral_source_combo   VARCHAR(255),
 ADD COLUMN referral_is_nonprof     BOOLEAN,
 ADD COLUMN facilitating_program_id INTEGER
     CONSTRAINT tbl_recruitment_facillitating_program_id_fk

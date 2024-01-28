@@ -14,7 +14,7 @@ type RecruitmentInfo struct {
 	ExcludeAll              Bool       `json:"exclude_all_protocols"`
 	ExcludeProtocolsDate    NullDate   `json:"exclude_all_date" validate:"omitempty"`
 	ExcludeProtocolsReason  string     `json:"exclude_all_reason"`
-	ReferralSourceID        int        `json:"referral_source_id" validate:"omitempty"`
+	ReferralSourceCombo     string     `json:"referral_source_combo" validate:"omitempty"`
 	ReferralIsNonProf       Bool       `json:"referral_is_nonprof"`
 	FacilitatingProgramID   int        `json:"facilitating_program_id" validate:"omitempty"`
 	InitialContactDate      NullDate   `json:"initial_contact_date" validate:"omitempty"`
