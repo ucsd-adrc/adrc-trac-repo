@@ -84,3 +84,23 @@ func (handler *SubjectRegistryHandler) PatchSubjectRegistry(w http.ResponseWrite
 
 	render.Render(w, r, domain.PatchSubjectRegistryRenderer(resSubjectRegistry))
 }
+
+// Handle HTTP POST request for inserting a single subjectRegistry into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjectRegistry was successfully created.
+func (handler *SubjectRegistryHandler) PostSubjectRegistry(w http.ResponseWriter, r *http.Request) {
+	var subjectRegistry domain.SubjectRegistry
+
+	if errRender := ParsePayloadPOST[domain.SubjectRegistry](handler.validate, r, &subjectRegistry); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.subjectRegistryClient.Create(subjectRegistry)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectRegistryRenderer(id))
+}

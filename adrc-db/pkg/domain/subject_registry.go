@@ -61,6 +61,8 @@ type SubjectRegistryAccessor interface {
 	ReadBySubjectID(subject_id int64) ([]SubjectRegistry, error)
 
 	Update(id int64, subjectRegistry SubjectRegistry, fields []string) (SubjectRegistry, error)
+	Create(subjectRegistry SubjectRegistry) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectRegistryRenderer(subjectRegistry []SubjectRegistry) render.Renderer {

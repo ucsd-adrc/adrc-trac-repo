@@ -168,3 +168,70 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 		})
 	}
 }
+
+func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
+	client := db.NewSubjectRegistryClient(testMgr.dbClient)
+	handler := api.NewSubjectRegistryHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[bool upload check] id:13557 (consents_homebound => true): success",
+			id:       13557,
+			payload:  map[string]interface{}{"consents_homebound": true},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:13557 (ucsd_mrn => some id): success",
+			id:       13557,
+			payload:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("some id")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[date upload check] id:13557 (ucsd_mrn => some id): success",
+			id:       13557,
+			payload:  map[string]interface{}{"dod": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostSubjectRegistry(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.SubjectRegistry](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
+		})
+	}
+}

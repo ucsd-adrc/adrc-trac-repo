@@ -165,3 +165,53 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 		})
 	}
 }
+
+func TestSubjectRegistryClient_Create(t *testing.T) {
+	subjectRegistryClient := db.NewSubjectRegistryClient(testMgr.dbClient)
+
+	tests := []struct {
+		name            string
+		subjectRegistry domain.SubjectRegistry
+		wantErr         bool
+	}{
+		{
+			name:            "Empty subjectRegistry entry (invalid - no id)",
+			subjectRegistry: domain.SubjectRegistry{},
+			wantErr:         true,
+		},
+		{
+			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
+			subjectRegistry: domain.SubjectRegistry{ID: 1},
+			wantErr:         false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectRegistryClient.Create(tc.subjectRegistry)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectRegistryClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}

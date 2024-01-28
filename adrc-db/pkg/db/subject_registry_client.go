@@ -117,3 +117,38 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 
 	return client.readByID(id)
 }
+
+// Create implements domain.subjectRegistryAccessor.
+// Return ID of subjectRegistry inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
+	if err != nil {
+		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectRegistryAccessor.
+// DeleteByID entry from SubjectRegistry table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectRegistryClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectTablename)
+}
