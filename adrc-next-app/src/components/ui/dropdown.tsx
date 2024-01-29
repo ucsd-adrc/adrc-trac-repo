@@ -22,6 +22,8 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
+  let values = Object.values(datalist)
+  if (!values.includes(defaultValue as string)) datalist[values.length] = defaultValue as string
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
