@@ -22,8 +22,6 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
-  let values = Object.values(datalist)
-  if (!values.includes(defaultValue as string)) datalist[values.length] = defaultValue as string
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -38,6 +36,7 @@ export default function Dropdown({
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
+        {!Object.values(datalist).includes(defaultValue as string) && <option hidden value={defaultValue as string}>{defaultValue}</option>}
       </select>
     </div>
   );
