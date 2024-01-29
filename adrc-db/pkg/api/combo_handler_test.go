@@ -24,7 +24,9 @@ func generateExpectedComboTblBody(client domain.ComboTblAccessor, tblname string
 
 		return string(response)
 
-	} else if tblname == "combo_usps_state_abbrev" {
+	}
+
+	if tblname == "combo_usps_state_abbrev" {
 		comboTbl, err := client.ReadUSPSStateAbbrev(tblname)
 		if err != nil {
 			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
@@ -36,20 +38,19 @@ func generateExpectedComboTblBody(client domain.ComboTblAccessor, tblname string
 		}
 
 		return string(response)
-	} else {
-		comboTbl, err := client.ReadAll(tblname)
-		if err != nil {
-			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
-		}
-
-		response, err := json.Marshal(domain.GetComboTblRenderer(comboTbl))
-		if err != nil {
-			t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
-		}
-
-		return string(response)
 	}
 
+	comboTbl, err := client.ReadAll(tblname)
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.GetComboTblRenderer(comboTbl))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
 }
 
 func TestComboTblHandler_GetComboTbl(t *testing.T) {
