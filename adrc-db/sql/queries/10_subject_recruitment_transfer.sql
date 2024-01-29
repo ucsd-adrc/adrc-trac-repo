@@ -4,10 +4,7 @@ SET
     exclude_all_date                        = recruitment_excluded_all_protocols_date,
     exclude_all_reason                      = recruitment_excluded_all_protocols_reason,
     referral_source_combo                   = recruitment_referral_source,
-    referral_is_nonprof                     = CASE
-                                                WHEN recruitment_referral_nonprof = 'Yes' THEN TRUE
-                                                WHEN recruitment_referral_nonprof = 'No'  THEN FALSE
-                                              END,
+    referral_is_nonprof_combo               = recruitment_referral_nonprof,
     facilitating_program_id                 = C.id,
     initial_contact_date                    = date_initial_contact,
     referral_comments                       = recruitment_referral_comment,
