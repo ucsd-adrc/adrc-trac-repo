@@ -28,50 +28,6 @@ func NewSubjectReferredHandler(SubjectReferredClient domain.SubjectReferredAcces
 	}
 }
 
-// Handle HTTP GET request for range/all SubjectReferreds endpoint.
-// Send err response if query params are invalid
-// Send appropriate error response if needed.
-// Rely on Renderer for JSON response.
-func (s *SubjectReferredHandler) GetSubjectReferredRange(w http.ResponseWriter, r *http.Request) {
-	var offset, limit, lastEvalKey int
-	var err error
-
-	if r.URL.Query().Has(offsetQueryParam) {
-		offset, err = strconv.Atoi(r.URL.Query().Get(offsetQueryParam))
-		if offset < 0 {
-			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidOffsetParam, offset)))
-			return
-		}
-		if err != nil {
-			render.Render(w, r, ErrInvalidRequest(err))
-			return
-		}
-	}
-
-	if r.URL.Query().Has(limitQueryParam) {
-		limit, err = strconv.Atoi(r.URL.Query().Get(limitQueryParam))
-		if limit < 0 {
-			render.Render(w, r, ErrInvalidRequest(fmt.Errorf(InvalidLimitParam, limit)))
-			return
-		}
-		if err != nil {
-			render.Render(w, r, ErrInvalidRequest(err))
-			return
-		}
-	}
-
-	SubjectReferreds, total, err := s.SubjectReferredClient.ReadRange(offset, limit)
-	if err != nil {
-		render.Render(w, r, ErrServerError(err))
-		return
-	}
-
-	if len(SubjectReferreds) != 0 {
-		lastEvalKey = SubjectReferreds[len(SubjectReferreds)-1].ID
-	}
-	render.Render(w, r, domain.GetSubjectReferredRangeRenderer(SubjectReferreds, total, lastEvalKey))
-}
-
 // Handle HTTP GET request for SubjectReferred entries by ID.
 // ?queryBy={protocol | subject}: mandatory, selects which id to query by
 // Send err response if URL params are invalid.

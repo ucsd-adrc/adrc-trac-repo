@@ -9,7 +9,7 @@ import (
 type SubjectCognitive struct {
 	ID                        int64     `json:"id" validate:"isdefault"`
 	CreateDate                time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy                  string    `json:"create_by" validate:"required"`
+	CreateBy                  string    `json:"create_by" validate:"omitempty"`
 	ContactMemoryProbOnsetYr  string    `json:"contact_memory_prob_onset_yr"`
 	ContactDX                 string    `json:"contact_dx"`
 	ContactDiagnosisDate      string    `json:"contact_diagnosis_date"`

@@ -7,6 +7,7 @@ import (
 type ProtocolInfo struct {
 	ID                         int      `json:"id" validate:"isdefault"`
 	Description                string   `json:"description"`
+	PrimaryContact             int      `json:"primary_contact_staff_id" validate:"omitempty"`
 	PrimaryInvestigatorID      int      `json:"primary_investigator_id" validate:"omitempty"`
 	SecondaryInvestigatorID    int      `json:"secondary_investigator_id" validate:"omitempty"`
 	FundingSrcID               int      `json:"funding_src_id" validate:"omitempty"`
@@ -56,8 +57,6 @@ type ProtocolInfo struct {
 type ProtocolInfoAccessor interface {
 	Create(ProtocolInfo) (int, error)
 	ReadByID(id int) (ProtocolInfo, error)
-	ReadRange(offset int, limit int) ([]ProtocolInfo, int, error)
-	ReadAll() ([]ProtocolInfo, error)
 	Update(int, ProtocolInfo, []string) (ProtocolInfo, error)
 	DeleteByID(id int) error
 }
@@ -65,15 +64,6 @@ type ProtocolInfoAccessor interface {
 func GetProtocolInfoRenderer(protocol []ProtocolInfo) render.Renderer {
 	return &getRenderer[ProtocolInfo]{
 		Data:           protocol,
-		HTTPStatusCode: 200,
-	}
-}
-
-func GetProtocolInfoRangeRenderer(protocols []ProtocolInfo, total int, offset int) render.Renderer {
-	return &getRangeRenderer[ProtocolInfo]{
-		Data:           protocols,
-		Offset:         int64(offset),
-		Total:          int64(total),
 		HTTPStatusCode: 200,
 	}
 }

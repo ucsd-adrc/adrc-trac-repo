@@ -217,7 +217,7 @@ func TestProtocolHandler_PatchProtocol(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "df (abbreviation NULL -> 'd')",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"abbreviation", "create_by"}, &domain.Protocol{CreateBy: createBy, Abbreviation: "D"}, api.ProtocolRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Protocol]([]string{"abbreviation", "create_by"}, &domain.Protocol{CreateBy: domain.NewNullString(createBy), Abbreviation: domain.NewNullString("D")}, api.ProtocolRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedProtocolPatchBody(client, 1, t),
