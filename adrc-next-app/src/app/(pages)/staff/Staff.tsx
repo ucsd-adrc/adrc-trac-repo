@@ -1,13 +1,11 @@
 'use client'
 import FormField from "@/components/ui/formfield";
-import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import { ChangeEvent, ChangeEventHandler, ComponentProps, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { ProfessionalContactData, columns } from "./columns";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
-import { DefaultStaffData, getFullName, StaffData } from "@/lib/types";
+import { DefaultStaffData, StaffData } from "@/lib/types";
 
 function getStaff(data: StaffData) {
   return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
