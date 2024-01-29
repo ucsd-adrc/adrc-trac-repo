@@ -20,7 +20,7 @@ export const DefaultRecruitmentInfoData = {
     exclude_all_reason: "",
     referral_source_combo: "",
     referral_is_nonprof_combo: "",
-    facilitating_program_id: 0,
+    facilitating_program_combo: "",
     initial_contact_date: "",
     referral_comments: "",
     comments: "",

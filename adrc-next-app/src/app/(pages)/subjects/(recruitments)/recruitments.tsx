@@ -151,12 +151,12 @@ export function Recruitments({
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="facilitating_program_id"
+              labelName="facilitating_program_combo"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
-              defaultValue={recruitmentData.facilitating_program_id}
+              defaultValue={recruitmentData.facilitating_program_combo}
               onChange={changeHandler}
             />
           </div>

@@ -5,7 +5,7 @@ SET
     exclude_all_reason                      = recruitment_excluded_all_protocols_reason,
     referral_source_combo                   = recruitment_referral_source,
     referral_is_nonprof_combo               = recruitment_referral_nonprof,
-    facilitating_program_id                 = C.id,
+    facilitating_program_combo              = "facilitatingProgram",
     initial_contact_date                    = date_initial_contact,
     referral_comments                       = recruitment_referral_comment,
     comments                                = recruitment_comments,
@@ -16,6 +16,4 @@ SET
     med_record_enrollment_status_send_date  = date_enrollment_status_sent,
     referring_physician_name                = "RefPhysician"
 FROM transfer.tbl_recruitment AS A
-LEFT JOIN adrc.combo_facilitating_program AS C 
-    ON A."facilitatingProgram" = C.enum
 WHERE src.subject_id = A.subject_rec_id;
