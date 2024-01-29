@@ -80,3 +80,33 @@ func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 
 	return id, err
 }
+
+func (client subjectDemographicsClient) Update(id int64, subjectDemographics domain.SubjectDemographics, fields []string) ([]domain.SubjectDemographics, error) {
+	if len(fields) == 0 {
+		return client.ReadByID(id)
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectDemographics, fields)
+
+	emptySubjectDemographics := []domain.SubjectDemographics{}
+	subjectDemographics.ID = id
+	if err != nil {
+		return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectDemographics); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on subjectDemographics! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.ReadByID(id)
+}

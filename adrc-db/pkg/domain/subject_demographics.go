@@ -35,6 +35,10 @@ type SubjectDemographicsAccessor interface {
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+
+	Update(id int64, subjectdemographics SubjectDemographics, fields []string) ([]SubjectDemographics, error)
+	//Create(subjectdemographics SubjectDemographics) (int64, error)
+	//DeleteByID(id int64) error
 }
 
 func GetSubjectDemographicsRenderer(subjectDemographics []SubjectDemographics) render.Renderer {
@@ -54,5 +58,12 @@ func PostSubjectDemographicsRenderer(id int64) render.Renderer {
 func DeleteSubjectDemographicsRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchSubjectDemographicsRenderer(subjectdemographics SubjectDemographics) render.Renderer {
+	return &patchRenderer[SubjectDemographics]{
+		Data:           subjectdemographics,
+		HTTPStatusCode: 200,
 	}
 }
