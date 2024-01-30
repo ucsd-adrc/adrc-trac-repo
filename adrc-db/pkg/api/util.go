@@ -130,6 +130,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
 	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
 
+	scoreBblClient := db.NewScoreBblClient(msClient)
+	scoreBblHandler := NewScoreBblHandler(scoreBblClient, validate)
+
 	contactsClient := db.NewContactsClient(msClient)
 	contactsHandler := NewContactsHandler(contactsClient, validate)
 
@@ -249,9 +252,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /score_bbl
 	r.Route(ScoreBblRoute, func(r chi.Router) {
 
-		r.Get("/", scoreBblHandler.GetScoreBbls)
+		r.Get("/", scoreBblHandler.GetScoreBbl)
 
-		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbls)
+		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
 	})
 
 	// Route for endpoint: /contacts
