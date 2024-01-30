@@ -6,8 +6,10 @@ import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useSt
 import { faker } from "@faker-js/faker";
 import { cn } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
+import { StaffData, StaffInfoData } from "@/lib/types";
+import Staff from "./Staff";
 
 function SearchBar() {
   return (
@@ -307,56 +309,29 @@ const StaffInfo = ({ className, ...props }: {
     </div >);
 }
 
-async function getData(): Promise<ProfessionalContactData[]> {
-  return new Array(5).fill(null).map(() => ({
-    name: `${faker.person.lastName()}, ${faker.person.firstName()}`,
-    org: faker.company.name(),
-    phone: faker.phone.number("+1-123-###-####"),
-    email: faker.internet.email()
-  }))
+async function getData(): Promise<StaffData[]> {
+  // async fetch on protocols endpoint
+  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+  
+  // log unsuccessful requests
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
+  }
+
+  // retrieve entire JSON resonse
+  const resp: Promise<{
+    data: StaffData[];
+  }> = await res?.json()
+
+  // retrieve data from response
+  const staffList = (await resp)?.data
+
+  return staffList
 }
 
-export default function Staff() {
-  const [data, setData] = useState<ProfessionalContactData[]>([]);
-  useEffect(() => {
-    (async () => {
-      const result = await getData()
-      console.log(result)
-      setData(result)
-    })()
-  }, [])
-
-  return (
-    <main>
-      <div className="mx-5 py-5 space-y-5">
-        <section id="staffHeader" className="flex gap-5 items-center justify-between">
-          <SearchBar />
-          <ADRCPhoneListButton className="flex-initial" />
-        </section>
-        <section id="staffTable">
-          <DataTable columns={columns} data={data} setData={setData} />
-        </section>
-        <section id="staffInfo">
-          <StaffInfo />
-        </section>
-        <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
-          <button title="first" type="button" className="col btn btn-gray">
-            <ChevronDoubleLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="prev" type="button" className="col btn btn-gray">
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="next" type="button" className="col btn btn-gray">
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-          <button title="last" type="button" className="col btn btn-gray">
-            <ChevronDoubleRightIcon className="h-6 w-6" />
-          </button>
-          <button title="Add New" type="button" className="col btn btn-gray">
-            <PlusIcon className="h-6 w-6" />
-          </button>
-        </section>
-      </div>
-    </main>
-  );
+export default async function Wrapper() {
+  const staffList = await getData()
+  return <Staff
+    staffData={staffList}
+  />
 }
