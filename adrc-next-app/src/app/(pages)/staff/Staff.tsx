@@ -12,17 +12,11 @@ function getStaff(data: StaffData) {
 }
 
 function SearchBar({
-  currIndex,
-  currStaff,
   staffList,
   setIndex,
-  className,
 }: {
-  currIndex: number;
-  currStaff: StaffData;
   staffList: StaffData[];
   setIndex: Dispatch<SetStateAction<number>>;
-  className?: HTMLProps<HTMLElement>["className"];
 }
 ) {
   const staffSearchList = useMemo(
@@ -432,7 +426,6 @@ export default function Staff({
 {
   staffData: StaffData[]
 }) {
-  console.log(staffData)
   const [staffList, setStaffList] = useState<StaffData[]>(staffData);
   const [currIndex, setIndex] = useState(0)
   const [data, setStaffData] = useState<StaffData>(DefaultStaffData)
@@ -467,8 +460,6 @@ export default function Staff({
         <section id="staffHeader" className="flex gap-5 items-center justify-between">
           <SearchBar 
             key={data.id} 
-            currIndex={currIndex} 
-            currStaff={data} 
             staffList={staffList}
             setIndex={setIndex}
           />
