@@ -36,7 +36,7 @@ type SubjectDemographicsAccessor interface {
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 
-	Update(id int64, subjectdemographics SubjectDemographics, fields []string) ([]SubjectDemographics, error)
+	Update(id int64, subjectdemographics SubjectDemographics, fields []string) (SubjectDemographics, error)
 	//Create(subjectdemographics SubjectDemographics) (int64, error)
 	//DeleteByID(id int64) error
 }

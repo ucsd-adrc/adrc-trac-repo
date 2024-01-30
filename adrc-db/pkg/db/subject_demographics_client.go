@@ -81,15 +81,25 @@ func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 	return id, err
 }
 
-func (client subjectDemographicsClient) Update(id int64, subjectDemographics domain.SubjectDemographics, fields []string) ([]domain.SubjectDemographics, error) {
+// readByID utility function for Update function.
+// Return SubjectDemographics entry from table by ID.
+func (s subjectDemographicsClient) readByID(id int64) (domain.SubjectDemographics, error) {
+	subjectDemographics := domain.SubjectDemographics{}
+
+	err := s.DBClient.DB().Get(&subjectDemographics, subjectDemographicsQueryByID, id)
+
+	return subjectDemographics, err
+}
+
+func (client subjectDemographicsClient) Update(id int64, subjectDemographics domain.SubjectDemographics, fields []string) (domain.SubjectDemographics, error) {
 	if len(fields) == 0 {
-		return client.ReadByID(id)
+		return client.readByID(id)
 	}
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectDemographics, fields)
 
-	emptySubjectDemographics := []domain.SubjectDemographics{}
+	emptySubjectDemographics := domain.SubjectDemographics{}
 	subjectDemographics.ID = id
 	if err != nil {
 		return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update GenerateInsertStatements error: %s", err)
@@ -108,5 +118,5 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on subjectDemographics! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	return client.ReadByID(id)
+	return client.readByID(id)
 }

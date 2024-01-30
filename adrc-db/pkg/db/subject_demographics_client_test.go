@@ -142,7 +142,7 @@ func TestSubjectDemographicsClient_Update(t *testing.T) {
 			// t.Logf("query sucessful, received: %s", jsonResult)
 
 			if !tc.wantErr {
-				ValidateQueryResponse[[]domain.SubjectDemographics](got, tc.expectedFields, t)
+				ValidateQueryResponse[domain.SubjectDemographics](got, tc.expectedFields, t)
 			}
 		})
 	}
