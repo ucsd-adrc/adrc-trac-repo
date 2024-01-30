@@ -28,10 +28,8 @@ type ScoreBbl struct {
 
 type ScoreBblAccessor interface {
 	ReadBySubjectID(id int64) ([]ScoreBbl, error)
-	ReadAll() ([]ScoreBbl, error)
-	ReadRange(int64, int64) ([]ScoreBbl, int64, error)
-	Create(scoreBbl ScoreBbl) (int64, error)
-	DeleteAll() error
+	GetTableCount() (int64, error)
+	GetMaxID() (int64, error)
 }
 
 func GetScoreBblRenderer(scoreBbl []ScoreBbl) render.Renderer {
