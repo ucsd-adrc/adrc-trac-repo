@@ -8,7 +8,7 @@ type StaffJsonResponse = {
   
 async function getData(): Promise<StaffData[]> {
     // async fetch on protocols endpoint
-    const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+    const res = await fetch(`${ENDPOINTS.staff}`, { cache: "no-store" }).catch(err => console.log(err))
   
     // log unsuccessful requests
     if (!res?.ok) {
