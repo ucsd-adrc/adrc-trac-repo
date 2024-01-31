@@ -12,7 +12,6 @@ SELECT
 	naccid,
 	guid,
 	ucsd_mrn,
-	demographic_vip,
 	status_of_registry_protocol,
 	enrollment_date,
 	status_date,

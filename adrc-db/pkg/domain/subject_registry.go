@@ -9,7 +9,6 @@ type SubjectRegistry struct {
 	NACCID                                      NullString `json:"naccid"`
 	GUID                                        NullString `json:"guid"`
 	UCSDMRN                                     NullString `json:"ucsd_mrn"`
-	VIP                                         NullString `json:"demographic_vip"`
 	StatusOfRegistry                            NullString `json:"status_of_registry_protocol"`
 	EnrollmentDate                              NullDate   `json:"enrollment_date"`
 	StatusDate                                  NullDate   `json:"status_date"`
