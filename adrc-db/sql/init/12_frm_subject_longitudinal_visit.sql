@@ -1,23 +1,23 @@
 ALTER TABLE adrc.tbl_visits
-ADD column yr_in_study                                 integer,
-ADD column uds_yr                                      integer,
-ADD column exam_date                                   date,
-ADD column visit_coordinator                           integer,
-ADD column neuro_date                                  date,
-ADD column visit_md                                    integer,
-ADD column psych_date                                  date,
-ADD column visit_psychometrist                         integer,
-ADD column biometrics_date                             date,
-ADD column visit_biometrist                            integer,
-ADD column ncrad_date_collected                        date,
-ADD column ncrad_date_sent                             date,
-ADD column local_lab_date_sent                         date,
-ADD column notes                                       text,
-ADD column diagnosis_call_made                         varchar(255), --take a look later, docs want timestamp
-ADD column diagnosis_call_note                         varchar(255),
-ADD column diagnosis_letter_sent                       varchar(255), --take a look later, docs want timestamp
-ADD column feedback_letter_sent                        varchar(255), --take a look later, docs want timestamp
-ADD column apt_letter_sent                             varchar(255), --take a look later, docs want timestamp
-ADD column visit_transportation_provided               boolean,
-ADD column compensation_made                           varchar(255),
-ADD column compensation_note                           varchar(255);
+ADD COLUMN yr_in_study                                 INTEGER,
+ADD COLUMN uds_yr                                      INTEGER,
+ADD COLUMN exam_date                                   DATE,
+ADD COLUMN visit_coordinator                           INTEGER,
+ADD COLUMN neuro_date                                  DATE,
+ADD COLUMN visit_md                                    INTEGER,
+ADD COLUMN psych_date                                  DATE,
+ADD COLUMN visit_psychometrist                         INTEGER,
+ADD COLUMN biometrics_date                             DATE,
+ADD COLUMN visit_biometrist                            INTEGER,
+ADD COLUMN ncrad_date_collected                        DATE,
+ADD COLUMN ncrad_date_sent                             DATE,
+ADD COLUMN local_lab_date_sent                         DATE,
+ADD COLUMN notes                                       TEXT,
+ADD COLUMN diagnosis_call_made                         VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN diagnosis_call_note                         VARCHAR(255),
+ADD COLUMN diagnosis_letter_sent                       VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN feedback_letter_sent                        VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN apt_letter_sent                             VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN visit_transportation_provided               BOOLEAN,
+ADD COLUMN compensation_made                           VARCHAR(255),
+ADD COLUMN compensation_note                           VARCHAR(255);

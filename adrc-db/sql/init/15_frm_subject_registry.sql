@@ -1,63 +1,64 @@
-ALTER TABLE adrc.tbl_subject ADD column naccid                                                      varchar(15);
-ALTER TABLE adrc.tbl_subject ADD column guid                                                        varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column ucsd_mrn                                                    varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_vip                                             varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column status_of_registry_protocol                                 varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column enrollment_date                                             date;
-ALTER TABLE adrc.tbl_subject ADD column status_date                                                 date;
-ALTER TABLE adrc.tbl_subject ADD column demographic_study_partner                                   varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_study_partner_registry_id                       int;
-ALTER TABLE adrc.tbl_subject ADD column demographic_consent_caregiver                               varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_agree_consent_surrogate_signed                  varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column surrogate_date                                              varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column consents_homebound                                          boolean;
-ALTER TABLE adrc.tbl_subject ADD column demographic_access_to_transportation                        boolean;
-ALTER TABLE adrc.tbl_subject ADD column demographic_agree_to_release_address_to_driver              boolean;
-ALTER TABLE adrc.tbl_subject ADD column demographic_agree_outside_contact                           varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_experimental_medication         varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_consent_autopsy                       varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_consent_autopsy_eyes                  varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_consent_autopsy_chord                 varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_imaging                 varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_imaging_con             varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_imaging_note            text;
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_lumbar_puncture                 varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_lumbar_puncture_con             varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_lumbar_puncture_note    text;
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_amyloid_imaging         varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_amyloid_imaging_con     varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_pet_note                text;
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_saliva                  varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_saliva_con              varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_saliva_note             text;
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_stool                   varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_skin_punch              varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_tcd_pwv                 varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column demographic_consent_comment                                 text;
-ALTER TABLE adrc.tbl_subject ADD column dod                                                         date;
-ALTER TABLE adrc.tbl_subject ADD column time_died                                                   varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column cause_of_death                                              varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column where_died                                                  varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column autopsy                                                     varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column autopsy_letter_date_sent                                    date;
-ALTER TABLE adrc.tbl_subject ADD column sympathy_letter_date_sent                                   date;
-ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_body_donation                   varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column path_id                                                     varchar(255);
-ALTER TABLE adrc.tbl_subject ADD column non_adc_autopsy                                             boolean;
-ALTER TABLE adrc.tbl_subject ADD column death_autopsy_notes                                         text;
+ALTER TABLE adrc.tbl_subject
+ADD COLUMN naccid                                                      VARCHAR(15),
+ADD COLUMN guid                                                        VARCHAR(255),
+ADD COLUMN ucsd_mrn                                                    VARCHAR(255),
+ADD COLUMN demographic_vip                                             VARCHAR(255),
+ADD COLUMN status_of_registry_protocol                                 VARCHAR(255),
+ADD COLUMN enrollment_date                                             DATE,
+ADD COLUMN status_date                                                 DATE,
+ADD COLUMN demographic_study_partner                                   VARCHAR(255),
+ADD COLUMN demographic_study_partner_registry_id                       int,
+ADD COLUMN demographic_consent_caregiver                               VARCHAR(255),
+ADD COLUMN demographic_agree_consent_surrogate_signed                  VARCHAR(255),
+ADD COLUMN surrogate_date                                              VARCHAR(255),
+ADD COLUMN consents_homebound                                          BOOLEAN,
+ADD COLUMN demographic_access_to_transportation                        BOOLEAN,
+ADD COLUMN demographic_agree_to_release_address_to_driver              BOOLEAN,
+ADD COLUMN demographic_agree_outside_contact                           VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_experimental_medication         VARCHAR(255),
+ADD COLUMN demographic_procedure_consent_autopsy                       VARCHAR(255),
+ADD COLUMN demographic_procedure_consent_autopsy_eyes                  VARCHAR(255),
+ADD COLUMN demographic_procedure_consent_autopsy_chord                 VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_imaging                 VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_imaging_con             VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_imaging_note            TEXT,
+ADD COLUMN demographic_procedure_agree_lumbar_puncture                 VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_lumbar_puncture_con             VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_lumbar_puncture_note    TEXT,
+ADD COLUMN demographic_procedure_agree_consent_amyloid_imaging         VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_amyloid_imaging_con     VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_pet_note                TEXT,
+ADD COLUMN demographic_procedure_agree_consent_saliva                  VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_saliva_con              VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_saliva_note             TEXT,
+ADD COLUMN demographic_procedure_agree_consent_stool                   VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_skin_punch              VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_tcd_pwv                 VARCHAR(255),
+ADD COLUMN demographic_consent_comment                                 TEXT,
+ADD COLUMN dod                                                         DATE,
+ADD COLUMN time_died                                                   VARCHAR(255),
+ADD COLUMN cause_of_death                                              VARCHAR(255),
+ADD COLUMN where_died                                                  VARCHAR(255),
+ADD COLUMN autopsy                                                     VARCHAR(255),
+ADD COLUMN autopsy_letter_date_sent                                    DATE,
+ADD COLUMN sympathy_letter_date_sent                                   DATE,
+ADD COLUMN demographic_procedure_agree_body_donation                   VARCHAR(255),
+ADD COLUMN path_id                                                     VARCHAR(255),
+ADD COLUMN non_adc_autopsy                                             BOOLEAN,
+ADD COLUMN death_autopsy_notes                                         TEXT;
 
--- removal requested after initial table definition
--- ALTER TABLE adrc.tbl_subject ADD column consent_registry_on_file                                    varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_consent_version                                 varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_consent_version_date                            date;
--- ALTER TABLE adrc.tbl_subject ADD column wants_diagnosis                                             varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column wants_neuropsych                                            varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column feedback_to                                                 varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column feedback_by_email                                           varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_autopsy_signed          varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column mortuary_plans                                              varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_consent_imaging_signed          varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_procedure_agree_lumbar_puncture_signed          varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column demographic_veteran                                         varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column release_records_signed                                      varchar(255);
--- ALTER TABLE adrc.tbl_subject ADD column release_records_physician                                   varchar(255);
+-- removal requested after initial TABLE definition
+-- ADD COLUMN consent_registry_on_file                                    VARCHAR(255),
+-- ADD COLUMN demographic_consent_version                                 VARCHAR(255),
+-- ADD COLUMN demographic_consent_version_date                            DATE,
+-- ADD COLUMN wants_diagnosis                                             VARCHAR(255),
+-- ADD COLUMN wants_neuropsych                                            VARCHAR(255),
+-- ADD COLUMN feedback_to                                                 VARCHAR(255),
+-- ADD COLUMN feedback_by_email                                           VARCHAR(255),
+-- ADD COLUMN demographic_procedure_agree_consent_autopsy_signed          VARCHAR(255),
+-- ADD COLUMN mortuary_plans                                              VARCHAR(255),
+-- ADD COLUMN demographic_procedure_agree_consent_imaging_signed          VARCHAR(255),
+-- ADD COLUMN demographic_procedure_agree_lumbar_puncture_signed          VARCHAR(255),
+-- ADD COLUMN demographic_veteran                                         VARCHAR(255),
+-- ADD COLUMN release_records_signed                                      VARCHAR(255),
+-- ADD COLUMN release_records_physician                                   VARCHAR(255);

@@ -29,7 +29,7 @@ SET
     subject_mmse_min                    = mmse_min,
     subject_mmse_max                    = mmse_max,
 
-    -- attempt to transcribe existing multiple switches for language into a combo table:
+    -- attempt TO transcribe existing multiple switches for language INTO a combo TABLE:
     -- CASE 
     --     WHEN src.english_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'English Only')
     --     WHEN src.spanish_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Spanish Only')
@@ -53,4 +53,4 @@ LEFT JOIN adrc.combo_scanner_type AS C
     ON src."scannerType" = C.enum
 WHERE dest.id = protocol_rec_id;
 
-SELECT setval('adrc.tbl_protocol_id_seq', (SELECT max(id) FROM adrc.tbl_protocol));
+SELECT SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));

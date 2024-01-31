@@ -160,6 +160,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	longitudinalClient := db.NewLongitudinalClient(msClient)
 	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
 
+	comboTblClient := db.NewComboTblClient(msClient)
+	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -264,7 +267,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_medical
 	r.Route(SubjectMedicalRoute, func(r chi.Router) {
-		r.Get("/{id}", subjectMedicalHandler.GetSubjectMedical)
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/{subject_id}", subjectMedicalHandler.GetSubjectMedical)
+
+		r.Patch("/{id}", subjectMedicalHandler.PatchSubjectMedical)
+
+		r.Post("/", subjectMedicalHandler.PostSubjectMedical)
 	})
 
 	// Route for endpoint: /subject_demographics
@@ -318,6 +329,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+	})
+
+	// Route for endpoint: /combo
+	r.Route(ComboTblRoute, func(r chi.Router) {
+		r.Get("/", comboTblHandler.GetComboTbl)
+		r.Get("/{tbl_name}", comboTblHandler.GetComboTbl)
 	})
 
 	return r

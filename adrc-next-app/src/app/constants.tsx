@@ -1,7 +1,7 @@
 import { CellContext } from "@tanstack/react-table"
 import Link from 'next/link'
 
-const BASE_URL = "http://localhost:8080"
+const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
@@ -13,17 +13,6 @@ export const ENDPOINTS = {
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
 } as const
-
-export const MAIN_PAGES = {
-  Home: "/",
-  Protocols: "/protocols",
-  Subjects: "/subjects",
-  "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
-  Administration: "/administration",
-} as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -49,6 +38,41 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
     👓
   </Link>
 }
+
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
+}
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
+} as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
@@ -277,19 +301,19 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_physician,
   is_ucsd,
   is_adrc,
-  is_promatora,
+  is_promotora,
 }: {
   is_active: boolean,
   is_physician: boolean,
   is_ucsd: boolean,
   is_adrc: boolean,
-  is_promatora: boolean,
+  is_promotora: boolean,
 }) => ({
   "is_active": { label: "Active", checked: false },
   "is_physician": { label: "Physician", checked: false },
   "is_ucsd": { label: "UCSD", checked: false },
   "is_adrc": { label: "ADRC", checked: false },
-  "is_promatora": { label: "Promatora", checked: false },
+  "is_promotora": { label: "Promotora", checked: false },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
@@ -407,6 +431,78 @@ export const REPORT_BUTTONS_MAILING = {
   "tbl_subject_contacts_list": "",
  } as const
 
+export const ENUM_COMBO_STAFF_TYPE = {
+  1: "Unknown",
+  2: "ADRC-Staff",
+  3: "ADRC-Student",
+  4: "Non-ADRC",
+  5: "Diener",
+  6: "Consultant",
+  7: "Promotora",
+  8: "Community Partner",
+  9: "ADRC-related P.I"
+} as const
+
+const DefaultLocationInfo = {
+  suite: '',
+  room_no: '',
+  description: '',
+  sort_order: 0
+}
+type LocationInfo = typeof DefaultLocationInfo;
+
+export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
+  0: DefaultLocationInfo,
+  1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
+  2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
+  3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
+  4: {suite: 'C129', room_no: '202', description: 'Psychometry', sort_order: 0},
+  5: {suite: 'C129', room_no: '203', description: 'Psychometry', sort_order:0},
+  6: {suite: 'C129', room_no: '204', description: 'Psychometry', sort_order:0},
+  7: {suite: 'C129', room_no: '205', description: 'Exam Room', sort_order:0},
+  8: {suite: 'C129', room_no: '206', description: 'Exam Room', sort_order:0},
+  9: {suite: 'C129', room_no: '207', description: 'IT Server Room', sort_order:0},
+  10: {suite: 'C129', room_no: '208', description: '', sort_order:0},
+  11: {suite: 'C129', room_no: '209', description: '', sort_order:0},
+  12: {suite: 'C129', room_no: '210', description: '', sort_order:0},
+  13: {suite: 'C129', room_no: '211', description: 'Exam Room', sort_order:0},
+  14: {suite: 'C129', room_no: '212', description: 'File Room #1', sort_order:0},
+  15: {suite: 'C129', room_no: '213', description: 'Exam Room', sort_order:0},
+  16: {suite: 'C129', room_no: '214', description: '', sort_order:0},
+  17: {suite: 'C129', room_no: '215', description: 'File Room #2', sort_order:0},
+  18: {suite: 'C129', room_no: '216', description: 'Lab #1', sort_order:0},
+  19: {suite: 'C129', room_no: '217', description: 'Exam Room', sort_order:0},
+  20: {suite: 'C129', room_no: '218', description: 'Conference Room', sort_order:0},
+  21: {suite: 'C129', room_no: '219', description: 'Social Work', sort_order:0},
+  22: {suite: 'C129', room_no: '220', description: 'Storage', sort_order:0},
+  23: {suite: 'C129', room_no: '221', description: '', sort_order:0},
+  24: {suite: 'C129', room_no: '222', description: '', sort_order:0},
+  25: {suite: 'C129', room_no: '300', description: '', sort_order:0},
+  26: {suite: 'C129', room_no: '301', description: '', sort_order:0},
+  27: {suite: 'C129', room_no: '302', description: '', sort_order:0},
+  28: {suite: 'C129', room_no: '303', description: '', sort_order:0},
+  29: {suite: 'C129', room_no: '304', description: '', sort_order:0},
+  30: {suite: 'C129', room_no: '305', description: '', sort_order:0},
+  31: {suite: 'C129', room_no: 'P #1', description: 'Public - Kitchen', sort_order:0},
+  32: {suite: 'C129', room_no: 'P #2', description: 'Public - Near 210', sort_order:0},
+  33: {suite: 'C129', room_no: 'P #3', description: '(closed) Public - Near 300', sort_order:0},
+  34: {suite: 'C129', room_no: 'P #4', description: 'Public - Near 216', sort_order:0},
+  35: {suite: 'C119', room_no: '101', description: '', sort_order:0},
+  36: {suite: 'C119', room_no: '102', description: '', sort_order:0},
+  37: {suite: 'C119', room_no: '103', description: '', sort_order:0},
+  38: {suite: 'C119', room_no: '104', description: '', sort_order:0},
+  39: {suite: 'C119', room_no: '105', description: '', sort_order:0},
+  40: {suite: 'C119', room_no: 'P #1', description: 'Public - Common Area', sort_order:0},
+  41: {suite: 'B109', room_no: '101', description: 'Conference Room', sort_order:0},
+  42: {suite: 'B109', room_no: '102', description: '', sort_order:0},
+  43: {suite: 'B109', room_no: '103', description: '', sort_order:0},
+  44: {suite: 'B109', room_no: '104', description: '', sort_order:0},
+  45: {suite: 'B109', room_no: '105', description: '', sort_order:0},
+  46: {suite: 'B109', room_no: '106', description: '', sort_order:0},
+  47: {suite: 'Home', room_no: 'Home', description: 'Home', sort_order:0},
+  48: {suite: 'C129', room_no: 'L #1', description: 'Lobby - Front Entrance', sort_order:0},
+  50: {suite: 'C212', room_no: 'HML', description: 'HML', sort_order: 0}
+} as const;
 export const ENUM_CONTACT_PREF_PHONE = {
   0: '',
   1: 'Home',

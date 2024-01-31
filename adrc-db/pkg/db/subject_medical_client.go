@@ -8,7 +8,7 @@ import (
 
 const subjectScreenTableName = `tbl_subject_screen`
 
-var subjectmedicalQueryBySubjectID = fmt.Sprintf(`
+var subjectMedicalQuerySelectClause = fmt.Sprintf(`
 SELECT
 	A.id,
 	A.create_date,
@@ -41,20 +41,30 @@ SELECT
 	A.ADhx_comment
 FROM        %s AS A
 LEFT JOIN   %s AS B ON A.subject_id = B.id
-WHERE       subject_id = $1
-ORDER BY    A.id
 `, subjectScreenTableName, subjectTablename)
 
-var subjectmedicalQueryCount = fmt.Sprintf(`
+var subjectMedicalQueryByID = fmt.Sprintf(`
+%s
+WHERE       A.id = $1
+ORDER BY    A.id
+`, subjectMedicalQuerySelectClause)
+
+var subjectMedicalQueryBySubjectID = fmt.Sprintf(`
+%s
+WHERE       subject_id = $1
+ORDER BY    A.id
+`, subjectMedicalQuerySelectClause)
+
+var subjectMedicalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
 `, subjectScreenTableName)
-var subjectmedicalQueryMaxSubjectID = fmt.Sprintf(`
+var subjectMedicalQueryMaxSubjectID = fmt.Sprintf(`
 SELECT MAX(subject_id)
 FROM %s
 `, subjectScreenTableName)
 
-type subjectmedicalClient struct {
+type subjectMedicalClient struct {
 	DBClient domain.DBAccessor
 }
 
@@ -62,32 +72,105 @@ type subjectmedicalClient struct {
 // Return info relevant to Medical tab subject and screening table by subject ID.
 // Return results in array.
 // Return error if query is unsuccessful.
-func (client subjectmedicalClient) ReadBySubjectID(id int64) ([]domain.SubjectMedical, error) {
-	subjectmedical := []domain.SubjectMedical{}
+func (client subjectMedicalClient) ReadBySubjectID(subjId int64) ([]domain.SubjectMedical, error) {
+	subjectMedical := []domain.SubjectMedical{}
 
-	err := client.DBClient.DB().Select(&subjectmedical, subjectmedicalQueryBySubjectID, id)
+	err := client.DBClient.DB().Select(&subjectMedical, subjectMedicalQueryBySubjectID, subjId)
 
-	return subjectmedical, err
+	return subjectMedical, err
 }
 
 func NewSubjectMedicalClient(msc domain.DBAccessor) domain.SubjectMedicalAccessor {
-	return subjectmedicalClient{
+	return subjectMedicalClient{
 		DBClient: msc,
 	}
 }
 
-func (client subjectmedicalClient) GetTableCount() (int64, error) {
+func (client subjectMedicalClient) GetTableCount() (int64, error) {
 	var count int64
 
-	err := client.DBClient.DB().Get(&count, subjectmedicalQueryCount)
+	err := client.DBClient.DB().Get(&count, subjectMedicalQueryCount)
 
 	return count, err
 }
 
-func (client subjectmedicalClient) GetMaxSubjectID() (int64, error) {
+func (client subjectMedicalClient) GetMaxSubjectID() (int64, error) {
 	var id int64
 
-	err := client.DBClient.DB().Get(&id, subjectmedicalQueryMaxSubjectID)
+	err := client.DBClient.DB().Get(&id, subjectMedicalQueryMaxSubjectID)
 
 	return id, err
+}
+
+func (client subjectMedicalClient) readByID(id int64) (domain.SubjectMedical, error) {
+	subjectMedical := domain.SubjectMedical{}
+
+	err := client.DBClient.DB().Get(&subjectMedical, subjectMedicalQueryByID, id)
+
+	return subjectMedical, err
+}
+
+func (client subjectMedicalClient) Update(id int64, subjectMedical domain.SubjectMedical, fields []string) (domain.SubjectMedical, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields)
+
+	emptySubjectMedical := domain.SubjectMedical{}
+	subjectMedical.ID = id
+	if err != nil {
+		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectMedical); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectMedical! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
+// Create implements domain.subjectmedicalAccessor.
+// Return ID of subjectmedical inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectMedical)
+	if err != nil {
+		return -1, fmt.Errorf("subjectMedicalClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectMedical); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectMedicalClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectMedicalClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectMedicalClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectMedicalAccessor.
+// DeleteByID entry from SubjectMedical table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectMedicalClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }

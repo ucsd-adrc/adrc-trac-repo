@@ -1,49 +1,51 @@
 package domain
 
 import (
-	"database/sql"
 	"time"
 
 	"github.com/go-chi/render"
 )
 
 type SubjectMedical struct {
-	ID           int64          `json:"id" validate:"isdefault"`
-	CreateDate   time.Time      `json:"create_date" validate:"omitempty"`
-	CreateBy     sql.NullString `json:"create_by" validate:"omitempty"`
-	SubjectID    int64          `json:"subject_id" validate:"required"`
-	Stroke       sql.NullString `json:"ms_stroke"`
-	StrokeMemo   sql.NullString `json:"ms_stroke_memo"`
-	Cancer       sql.NullString `json:"ms_cancer"`
-	CancerMemo   sql.NullString `json:"ms_cancer_memo"`
-	Diabetes     sql.NullString `json:"ms_diabetes_insulindep"`
-	HeadTrauma   sql.NullString `json:"ms_headtraum_wloss"`
-	TraumaMemo   sql.NullString `json:"ms_trauma_comment"`
-	PsychDx      sql.NullString `json:"ms_psychiatric_dx"`
-	PsychDxMemo  sql.NullString `json:"ms_psychiatric_dx_memo"`
-	DemenDx      sql.NullString `json:"ms_dementia_dx"`
-	DemenDxMemo  sql.NullString `json:"ms_dementia_dx_memo"`
-	MciDx        sql.NullString `json:"ms_mci_dx"`
-	MciDxMemo    sql.NullString `json:"ms_mci_dx_memo"`
-	LumbarCon    sql.NullString `json:"procedure_agree_lumbar_puncture_con"`
-	LumbarNote   sql.NullString `json:"procedure_agree_consent_lumbar_puncture_note"`
-	ImagingCon   sql.NullString `json:"procedure_agree_consent_imaging_con"`
-	ImagingNote  sql.NullString `json:"procedure_agree_consent_imaging_note"`
-	PetCon       sql.NullString `json:"procedure_agree_consent_amyloid_imaging_con"`
-	PetNote      sql.NullString `json:"procedure_agree_consent_pet_note"`
-	AdModify     sql.NullString `json:"ad_disease_modifying"`
-	AdModifyMemo sql.NullString `json:"ad_disease_modifying_memo"`
-	AdSympt      sql.NullString `json:"ad_symptomatic"`
-	AdSymptMemo  sql.NullString `json:"ad_symptomatic_memo"`
-	FamHxAd      sql.NullString `json:"ms_famhxad"`
-	AdHxMemo     sql.NullString `json:"adhx_comment"`
+	ID           int64      `tbl:"tbl_subject_screen" json:"id" validate:"isdefault"`
+	CreateDate   time.Time  `tbl:"tbl_subject_screen" json:"create_date" validate:"omitempty"`
+	CreateBy     NullString `tbl:"tbl_subject_screen" json:"create_by" validate:"omitempty"`
+	SubjectID    int64      `tbl:"tbl_subject_screen" json:"subject_id" validate:"required"`
+	Stroke       NullString `tbl:"tbl_subject_screen" json:"ms_stroke"`
+	StrokeMemo   NullString `tbl:"tbl_subject_screen" json:"ms_stroke_memo"`
+	Cancer       NullString `tbl:"tbl_subject_screen" json:"ms_cancer"`
+	CancerMemo   NullString `tbl:"tbl_subject_screen" json:"ms_cancer_memo"`
+	Diabetes     NullString `tbl:"tbl_subject_screen" json:"ms_diabetes_insulindep"`
+	HeadTrauma   NullString `tbl:"tbl_subject_screen" json:"ms_headtraum_wloss"`
+	TraumaMemo   NullString `tbl:"tbl_subject_screen" json:"ms_trauma_comment"`
+	PsychDx      NullString `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx"`
+	PsychDxMemo  NullString `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx_memo"`
+	DemenDx      NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
+	DemenDxMemo  NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
+	MciDx        NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx"`
+	MciDxMemo    NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx_memo"`
+	LumbarCon    NullString `tbl:"tbl_subject" json:"procedure_agree_lumbar_puncture_con" validate:"omitempty"`
+	LumbarNote   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
+	ImagingCon   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_con" validate:"omitempty"`
+	ImagingNote  NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_note" validate:"omitempty"`
+	PetCon       NullString `tbl:"tbl_subject" json:"procedure_agree_consent_amyloid_imaging_con" validate:"omitempty"`
+	PetNote      NullString `tbl:"tbl_subject" json:"procedure_agree_consent_pet_note" validate:"omitempty"`
+	AdModify     NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying"`
+	AdModifyMemo NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying_memo"`
+	AdSympt      NullString `tbl:"tbl_subject_screen" json:"ad_symptomatic"`
+	AdSymptMemo  NullString `tbl:"tbl_subject_screen" json:"ad_symptomatic_memo"`
+	FamHxAd      NullString `tbl:"tbl_subject_screen" json:"ms_famhxad"`
+	AdHxMemo     NullString `tbl:"tbl_subject_screen" json:"adhx_comment"`
 }
 
 type SubjectMedicalAccessor interface {
 	ReadBySubjectID(id int64) ([]SubjectMedical, error)
 
-	GetTableCount() (int64, error)
 	GetMaxSubjectID() (int64, error)
+	GetTableCount() (int64, error)
+	Update(id int64, subjectmedical SubjectMedical, fields []string) (SubjectMedical, error)
+	Create(subjectmedical SubjectMedical) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectMedicalRenderer(subjectmedical []SubjectMedical) render.Renderer {
@@ -63,5 +65,12 @@ func PostSubjectMedicalRenderer(id int64) render.Renderer {
 func DeleteSubjectMedicalRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchSubjectMedicalRenderer(subjectmedical SubjectMedical) render.Renderer {
+	return &patchRenderer[SubjectMedical]{
+		Data:           subjectmedical,
+		HTTPStatusCode: 200,
 	}
 }
