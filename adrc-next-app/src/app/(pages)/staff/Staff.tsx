@@ -469,18 +469,6 @@ export default function Staff({
           <StaffInfo staffData={data}/>
         </section>
         <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
-          <button title="first" type="button" className="col btn btn-gray" onClick={goToFirst}>
-            <ChevronDoubleLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="prev" type="button" className="col btn btn-gray" onClick={goToPrev}>
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="next" type="button" className="col btn btn-gray" onClick={goToNext}>
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-          <button title="last" type="button" className="col btn btn-gray" onClick={goToLast}>
-            <ChevronDoubleRightIcon className="h-6 w-6" />
-          </button>
           <button title="Add New" type="button" className="col btn btn-gray">
             <PlusIcon className="h-6 w-6" />
           </button>
