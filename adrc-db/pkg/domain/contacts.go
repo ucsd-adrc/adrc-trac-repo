@@ -15,13 +15,13 @@ type Contacts struct {
 	Relationship_with_subject NullString `json:"relationship_with_subject"`
 	// relationship_duration
 	// live_alone
-	Live_with_subject      bool       `json:"live_with_subject"`
-	Mailing_address        NullString `json:"mailing_address"`
-	Contact_for_scheduling NullString `json:"contact_for_scheduling"`
-	Autopsy_contact        bool       `json:"autopsy_contact"`
-	First_name             NullString `json:"first_name" validate:"required"`
-	Middle_name            NullString `json:"middle_name"`
-	Last_name              NullString `json:"last_name" validate:"required"`
+	Live_with_subject              bool       `json:"live_with_subject"`
+	IsMailingAddressCombo          NullString `json:"is_mailing_address_combo"`
+	AgreeContactForSchedulingCombo NullString `json:"agree_contact_for_scheduling_combo"`
+	Autopsy_contact                bool       `json:"autopsy_contact"`
+	First_name                     NullString `json:"first_name" validate:"required"`
+	Middle_name                    NullString `json:"middle_name"`
+	Last_name                      NullString `json:"last_name" validate:"required"`
 	// facility_type
 	Salutation              NullString `json:"salutation"`
 	Salutation_2            NullString `json:"salutation_2"`
