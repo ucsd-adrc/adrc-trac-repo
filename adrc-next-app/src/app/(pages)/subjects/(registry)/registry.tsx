@@ -111,6 +111,12 @@ export default function Registry() {
                     </div>
                 </div>
                 <FormField
+                    inputType="text"
+                    labelName="surrogate name"
+                    labelPrompt="Surrogate Name:"
+                    labelStyles="w-[14rem]"
+                />
+                <FormField
                     inputType="checkbox"
                     labelName="statusCheckRegistry"
                     labelPrompt=""
