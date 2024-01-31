@@ -11,7 +11,7 @@ type ScoreBbl struct {
 	CreateDate                	time.Time 	`json:"create_date" validate:"omitempty"`
 	CreateBy                  	string    	`json:"create_by" validate:"required"`
 	Subject_id                	int64		`json:"subject_id"`
-    Yrinstudy                 	int64		`json:"yrinstudy"`
+    Yr_in_study                 int64		`json:"yr_in_study"`
     Mmse_date                  	time.Time	`json:"mmse_date"`
     Mmse                      	int64		`json:"mmse"`
     Moca_date                 	time.Time	`json:"moca_date"`
