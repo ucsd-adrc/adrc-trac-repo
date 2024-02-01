@@ -151,6 +151,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	longitudinalClient := db.NewLongitudinalClient(msClient)
 	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
 
+	autopsyClient := db.NewAutopsyClient(msClient)
+	autopsyHandler := NewAutopsyHandler(autopsyClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -285,6 +288,23 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+	})
+
+	// Route for endpoint: /autopsy
+	r.Route(AutopsyRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", autopsyHandler.GetAutopsies)
+
+		r.Get("/{id}", autopsyHandler.GetAutopsy)
+
+		r.Post("/", autopsyHandler.PostAutopsy)
+
+		r.Patch("/{id}", autopsyHandler.PatchAutopsy)
+
+		r.Delete("/", autopsyHandler.DeleteAllAutopsies)
+
+		r.Delete("/{id}", autopsyHandler.DeleteAutopsy)
 	})
 
 	return r

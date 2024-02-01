@@ -206,6 +206,19 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultAutopsyData = {
+  id: 1,
+  regtry_id: 0,
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  dod: "",
+  demographic_sex_at_birth: ""
+}
+
+export type AutopsyData = typeof DefaultAutopsyData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;

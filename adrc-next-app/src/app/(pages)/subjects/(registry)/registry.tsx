@@ -2,6 +2,7 @@ import Dropdown from "@/components/ui/dropdown";
 import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, ENUM_COMBO_YES_NO_UNKNOWN} from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import React from "react";
+import PrintButton from "./PrintButton";
 
 export default function Registry() {
     return (
@@ -405,9 +406,7 @@ export default function Registry() {
                             className='flex flex-col items-center justify-center'
                             inputStyles='min-h-[14.5rem] w-[27rem] mt-[1rem]'
                         />
-                        <button className="bg-white text-black font-semibold py-3 w-[12rem] border border-gray-400 rounded shadow">
-                            Print Autopsy Report
-                        </button>
+                       <PrintButton />
                     </div>
                 </div>
             </div>

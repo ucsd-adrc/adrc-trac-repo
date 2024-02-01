@@ -12,6 +12,7 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
+  autopsy: `${BASE_URL}/autopsy`,
 } as const
 
 export const MAIN_PAGES = {
