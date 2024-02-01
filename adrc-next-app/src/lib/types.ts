@@ -138,7 +138,7 @@ export type LabPwvData = typeof DefaultLabMriData;
 
 export const DefaultProtocolData = {
   id: 1,
-  status_id: 0,
+  status_combo: "",
   start_date: "",
   end_date: "",
   title: "",
