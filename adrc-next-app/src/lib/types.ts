@@ -58,7 +58,7 @@ export const DefaultSubjReferredData = {
   protocol_id: 0,
   protocol_title: "",
   protocol_key: "",
-  subject_referred_status_id: 0,
+  subject_referred_status_combo: "",
   subject_referred_status_date: "",
   subject_referred_status_reason: "",
   subject_referred_status_comment: "",

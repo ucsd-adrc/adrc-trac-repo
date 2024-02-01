@@ -29,7 +29,6 @@ export function ProtocolSubjects({
       // convert from JSON results --> table data
       const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
         ...subjectReferredEntry,
-        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[subjectReferredEntry.subject_referred_status_id],
         protocol_subject_id: subjectReferredEntry.id,
         link: `${MAIN_PAGES.Subjects}?id=${subjectReferredEntry.subject_id}`,
         del: ''
