@@ -18,6 +18,7 @@ type SubjectRegistry struct {
 	ConsentCaregiver                            NullString `json:"demographic_consent_caregiver"`
 	AgreeConsentSurrogateSigned                 NullString `json:"demographic_agree_consent_surrogate_signed"`
 	SurrogateDate                               NullString `json:"surrogate_date"`
+	SurrogateName                               NullString `json:"surrogate_name"`
 	ConsentHomebound                            bool       `json:"consents_homebound"`
 	AccessToTransportation                      bool       `json:"demographic_access_to_transportation"`
 	AgreeToReleaseAddressToDriver               bool       `json:"demographic_agree_to_release_address_to_driver"`
