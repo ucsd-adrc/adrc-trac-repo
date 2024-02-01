@@ -82,7 +82,7 @@ export function ProtocolInfo({
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="funding_src_combo"
+            labelName="funding_source_combo"
             labelPrompt="Funding Source"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
