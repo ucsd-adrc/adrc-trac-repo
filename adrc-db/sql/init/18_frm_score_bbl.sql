@@ -1,0 +1,15 @@
+alter table adrc.tbl_visits
+add column subject_id                           integer,
+add column yrinstudy                            integer,
+add column mmse_date                            date,
+add column mmse                                 integer,
+add column moca_date                            date,
+add column moca                                 integer,
+add column drs_date                             date,
+add column drs                                  integer,
+add column dx_date                              date,
+add column dx                                   varchar(255),
+add column cdr_date                             date,
+add column cdr_glob                             integer,
+add column neuro_date                           date,
+add column neuro_dx                             varchar(255)

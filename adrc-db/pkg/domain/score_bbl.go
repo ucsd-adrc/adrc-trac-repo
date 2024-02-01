@@ -7,23 +7,23 @@ import (
 )
 
 type ScoreBbl struct {
-	ID                        	int64     	`json:"id" validate:"isdefault"`
-	CreateDate                	time.Time 	`json:"create_date" validate:"omitempty"`
-	CreateBy                  	string    	`json:"create_by" validate:"required"`
-	Subject_id                	int64		`json:"subject_id"`
-    Yr_in_study                 int64		`json:"yr_in_study"`
-    Mmse_date                  	time.Time	`json:"mmse_date"`
-    Mmse                      	int64		`json:"mmse"`
-    Moca_date                 	time.Time	`json:"moca_date"`
-    Moca                      	int64		`json:"moca"`
-    Drs_date                  	time.Time	`json:"drs_date"`
-    Drs                       	int64		`json:"drs"`
-    Dx_date                   	time.Time	`json:"dx_date"`
-    Dx                      	string		`json:"dx"`
-    Cdr_date                    time.Time	`json:"cdr_date"`
-    Cdr_glob                    int64		`json:"cdr_glob"`
-    Neuro_date                  time.Time	`json:"neuro_date"`
-    Neuro_dx                    string		`json:"neuro_dx"`
+	ID                        	int64     		`json:"id" validate:"isdefault"`
+	CreateDate                	time.Time 		`json:"create_date" validate:"omitempty"`
+	CreateBy                  	NullString   	`json:"create_by" validate:"required"`
+	Subject_id                	NullInt64		`tbl:"tbl_visits" json:"subject_id"`
+    Yr_in_study                 NullInt64		`tbl:"tbl_visits" json:"yr_in_study"`
+    Mmse_date                  	NullDate		`tbl:"tbl_visits" json:"mmse_date"`
+    Mmse                      	NullInt64		`tbl:"tbl_visits" json:"mmse"`
+    Moca_date                 	NullDate		`tbl:"tbl_visits" json:"moca_date"`
+    Moca                      	NullInt64		`tbl:"tbl_visits" json:"moca"`
+    Drs_date                  	NullDate		`tbl:"tbl_visits" json:"drs_date"`
+    Drs                       	NullInt64		`tbl:"tbl_visits" json:"drs"`
+    Dx_date                   	NullDate		`tbl:"tbl_visits" json:"dx_date"`
+    Dx                      	NullString		`tbl:"tbl_visits" json:"dx"`
+    Cdr_date                    NullDate		`tbl:"tbl_visits" json:"cdr_date"`
+    Cdr_glob                    NullInt64		`tbl:"tbl_visits" json:"cdr_glob"`
+    Neuro_date                  NullDate		`tbl:"tbl_visits" json:"neuro_date"`
+    Neuro_dx                    NullString		`tbl:"tbl_visits" json:"neuro_dx"`
 }
 
 type ScoreBblAccessor interface {

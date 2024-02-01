@@ -6,7 +6,7 @@ CREATE TABLE adrc.tbl_score_bbl
     create_by                                   varchar(255)                default ''::character varying,
     subject_id                                  integer,
     yrinstudy                                   integer,
-    mmseDate                                    date,
+    mmse_date                                   date,
     mmse                                        integer,
     moca_date                                   date,
     moca                                        integer,

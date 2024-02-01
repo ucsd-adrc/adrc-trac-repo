@@ -28,7 +28,7 @@ SELECT
 	neuro_dx
 `
 
-var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
+var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
 
 var scoreBblQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
