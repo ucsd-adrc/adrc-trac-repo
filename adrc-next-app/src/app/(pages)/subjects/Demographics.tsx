@@ -1,4 +1,6 @@
+import { InformationCircleIcon } from '@heroicons/react/24/solid';
 import React from 'react';
+import { Tooltip } from 'react-tooltip'
 
 function GeneralDemographics() {
   return (
@@ -97,13 +99,18 @@ function GeneralDemographics() {
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):<InformationCircleIcon className="my-anchor-element h-5"/></label>
         <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
-      </div>
-
-      <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
-        To Note For Education Level:<br />
-        0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor&apos;s degree, 18 Master&apos;s degree, 20 Doctorate
+        
+        <Tooltip anchorSelect=".my-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+        <div className="col-span-2 justify-self-center">To Note For Education Level:</div>
+        <div className="justify-self-center">0-11</div> <div>Less than HS</div> 
+        <div className="justify-self-center">12</div> <div>HS or GED</div>
+        <div className="justify-self-center">13-15</div> <div>Some college</div> 
+        <div className="justify-self-center">16</div> <div>Bachelor&apos;s degree</div> 
+        <div className="justify-self-center">18</div> <div>Master&apos;s degree</div> 
+        <div className="justify-self-center">20</div> <div>Doctorate</div>
+        </Tooltip>
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
@@ -120,15 +127,6 @@ function GeneralDemographics() {
         </select>
         
 
-      </div>
-
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">VIP:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
-          <option value="">Select</option>
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-        </select>
       </div>
      
     </div>

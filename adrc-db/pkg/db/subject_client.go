@@ -11,13 +11,13 @@ const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
 select
-	id as id,
+	id,
 	create_date,
 	create_by,
-	COALESCE(regtry_id, 0) as regtry_id,
 	first_name,
 	middle_name,
 	last_name,
+	COALESCE(regtry_id, 0) as regtry_id,
 	initials`
 const subjectOrderByClause = `order by id`
 
@@ -39,7 +39,6 @@ func NewSubjectClient(msc domain.DBAccessor) domain.SubjectAccessor {
 	}
 }
 
-// TODO
 // Create implements domain.SubjectAccessor.
 // Return ID of Subject inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
@@ -135,7 +134,6 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	return subjects, count, nil
 }
 
-// TODO
 // Update implements domain.SubjectAccessor.
 // Return modified entry for Subject entry updated in table.
 // Return error upon encountering any failure in query.
