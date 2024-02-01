@@ -6,14 +6,14 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const scoreBblTablename = `tbl_score_bbl`
+const scoreBblTablename = `tbl_visits`
 const scoreBblSelectClause = `
 SELECT
 	id,
 	create_date,
 	create_by,
 	subject_id,
-	yrinstudy,
+	yr_in_study,
 	mmse_date,
 	mmse,
 	moca_date,
