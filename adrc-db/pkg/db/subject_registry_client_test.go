@@ -175,13 +175,8 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "Empty subjectRegistry entry (invalid - no id)",
-			subjectRegistry: domain.SubjectRegistry{},
-			wantErr:         true,
-		},
-		{
 			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
-			subjectRegistry: domain.SubjectRegistry{ID: 1},
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something"), FirstName: "John", LastName: "Doe"},
 			wantErr:         false,
 		},
 	}

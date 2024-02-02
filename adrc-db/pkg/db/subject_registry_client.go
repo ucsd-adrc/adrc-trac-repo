@@ -120,19 +120,19 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	query := CreateInsertQuery(subjectTablename, subjectRegistry)
-	namedStmt, err := tx.PrepareNamed(query)
+	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
 	if err != nil {
 		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
 	}
 
-	if err := namedStmt.Get(&id, subjectRegistry); err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
-		return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
-
 	if commitErr := tx.Commit(); commitErr != nil {
 		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
 	}
