@@ -13,7 +13,7 @@ type Protocol struct {
 	PrimaryContact          NullInt64  `json:"primary_contact_staff_id" validate:"omitempty"`
 	PrimaryInvestigatorID   NullInt64  `json:"primary_investigator_id" validate:"omitempty"`
 	SecondaryInvestigatorID NullInt64  `json:"secondary_investigator_id" validate:"omitempty"`
-	StatusID                NullInt64  `json:"status_id" validate:"omitempty"`
+	StatusCombo             NullString `json:"status_combo" validate:"omitempty"`
 	StartDate               NullDate   `json:"start_date" validate:"omitempty"`
 	EndDate                 NullDate   `json:"end_date" validate:"omitempty"`
 	Title                   NullString `json:"title"`

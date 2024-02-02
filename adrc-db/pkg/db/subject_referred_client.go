@@ -24,11 +24,11 @@ SELECT
 	B.last_name                         AS last_name,
 	B.last_dx                           AS last_dx,
 	D.contact_dx                        AS contact_dx,
-	A.subject_referred_status_id        AS subject_referred_status_id,
+	A.subject_referred_status_combo     AS subject_referred_status_combo,
 	A.subject_referred_status_date      AS subject_referred_status_date,
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
-	C.referral_source_id                AS referral_source_id,
+	C.referral_source_combo             AS referral_source_combo,
 	C.referring_physician_name          AS referring_physician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
@@ -46,10 +46,10 @@ SELECT
 	A.subject_id                                    AS subject_id,
 	COALESCE(A.protocol_id, 0)                      AS protocol_id,
 	A.subject_referred_status_date                  AS subject_referred_status_date,
-	COALESCE(A.subject_referred_status_id, 0)       AS subject_referred_status_id,
+	COALESCE(A.subject_referred_status_combo, '')   AS subject_referred_status_combo,
 	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
 	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
-	COALESCE(B.referral_source_id, 0)               AS referral_source_id,
+	COALESCE(B.referral_source_combo, '')           AS referral_source_combo,
 	COALESCE(C.title, '')                           AS protocol_title
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.subject_id

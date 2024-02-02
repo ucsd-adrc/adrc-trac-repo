@@ -9,7 +9,7 @@ type SubjectDemographics struct {
 	DateOfBirth           NullDate   `json:"dob" validate:"omitempty"`
 	SexAtBirth            NullString `json:"demographic_sex_at_birth"`
 	Gender                NullString `json:"demographic_gender"`
-	MaritalStatus         NullString `json:"demographic_marital_status"`
+	MaritalStatusCombo    NullString `json:"demographic_marital_status_combo"`
 	Handedness            NullString `json:"demographic_handedness"`
 	Occupation            NullString `json:"subject_occupation"`
 	Veteran               NullString `json:"veteran"`

@@ -34,7 +34,6 @@ export function ProtocolsAssigned({
       // convert from JSON results --> table data
       const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({
         ...protocolAssignedEntry,
-        subject_referred_status: Object.values(ENUM_REFERRED_STATUS)[protocolAssignedEntry.subject_referred_status_id],
         link: `${MAIN_PAGES.Protocols}?id=${protocolAssignedEntry.protocol_id}`,
         del: ''
       }))

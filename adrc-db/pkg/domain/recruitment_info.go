@@ -7,24 +7,24 @@ import (
 )
 
 type RecruitmentInfo struct {
-	ID                      int64      `json:"id" validate:"isdefault"`
-	CreateDate              time.Time  `json:"create_date" validate:"omitempty"`
-	CreateBy                NullString `json:"create_by" validate:"omitempty"`
-	SubjectID               int64      `json:"subject_id" validate:"required"`
-	ExcludeAll              Bool       `json:"exclude_all_protocols"`
-	ExcludeProtocolsDate    NullDate   `json:"exclude_all_date" validate:"omitempty"`
-	ExcludeProtocolsReason  string     `json:"exclude_all_reason"`
-	ReferralSourceID        int        `json:"referral_source_id" validate:"omitempty"`
-	ReferralIsNonProf       Bool       `json:"referral_is_nonprof"`
-	FacilitatingProgramID   int        `json:"facilitating_program_id" validate:"omitempty"`
-	InitialContactDate      NullDate   `json:"initial_contact_date" validate:"omitempty"`
-	ReferralComments        string     `json:"referral_comments"`
-	RecruitmentInfoComments string     `json:"comments"`
-	PacketMailedDate1       NullDate   `json:"med_record_packet_mailed_date_1" validate:"omitempty"`
-	PacketMailedDate2       NullDate   `json:"med_record_packet_mailed_date_2" validate:"omitempty"`
-	SignedAuthRcvdDate      NullDate   `json:"med_record_signed_auth_receive_date" validate:"omitempty"`
-	PermissionStatusDate    NullDate   `json:"med_record_permission_receive_date" validate:"omitempty"`
-	EnrollmentStatusDate    NullDate   `json:"med_record_enrollment_status_send_date" validate:"omitempty"`
+	ID                         int64      `json:"id" validate:"isdefault"`
+	CreateDate                 time.Time  `json:"create_date" validate:"omitempty"`
+	CreateBy                   NullString `json:"create_by" validate:"omitempty"`
+	SubjectID                  int64      `json:"subject_id" validate:"required"`
+	ExcludeAll                 Bool       `json:"exclude_all_protocols"`
+	ExcludeProtocolsDate       NullDate   `json:"exclude_all_date" validate:"omitempty"`
+	ExcludeProtocolsReason     string     `json:"exclude_all_reason"`
+	ReferralSourceCombo        string     `json:"referral_source_combo" validate:"omitempty"`
+	ReferralIsNonProfCombo     string     `json:"referral_is_nonprof_combo"`
+	FacilitatingProgramIDCombo string     `json:"facilitating_program_combo" validate:"omitempty"`
+	InitialContactDate         NullDate   `json:"initial_contact_date" validate:"omitempty"`
+	ReferralComments           string     `json:"referral_comments"`
+	RecruitmentInfoComments    string     `json:"comments"`
+	PacketMailedDate1          NullDate   `json:"med_record_packet_mailed_date_1" validate:"omitempty"`
+	PacketMailedDate2          NullDate   `json:"med_record_packet_mailed_date_2" validate:"omitempty"`
+	SignedAuthRcvdDate         NullDate   `json:"med_record_signed_auth_receive_date" validate:"omitempty"`
+	PermissionStatusDate       NullDate   `json:"med_record_permission_receive_date" validate:"omitempty"`
+	EnrollmentStatusDate       NullDate   `json:"med_record_enrollment_status_send_date" validate:"omitempty"`
 }
 
 type RecruitmentInfoAccessor interface {
