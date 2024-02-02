@@ -278,6 +278,8 @@ export type NamedData = {
     middle_name: string;
     last_name: string;
 };
+
+// TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
   return ([
     data.first_name,

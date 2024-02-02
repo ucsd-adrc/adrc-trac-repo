@@ -18,6 +18,57 @@ export function getInitials(data: NamedData) {
     .join("");
 }
 
+// TODO: replace all one-off instances of getData 
+// TODO: consolidate similar parts together
+export async function getData<Data>(
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  defaultData: Data,
+  params?: Record<string, string>,
+) {
+  // Prepare URL params
+  const paramStr = params ? `?${new URLSearchParams(params)}` : ''
+  const url = `${endpoint}${paramStr}`
+
+  // async fetch
+  // log network errs (next conditional handles return on failure)
+  const response = await fetch(
+    url,
+    { cache: "no-cache"}
+  ).catch(err => console.log(err))
+
+  // log no response
+  if (!response) {
+    console.log(`Failure: No response from ${url}`)
+    return [defaultData]
+  }
+
+  // log unsuccessful requests
+  if (!response.ok) {
+    console.log(`Failed to fetch ${url} w/ status: ${response.status}`)
+    return [defaultData]
+  }
+
+  // retrieve entire JSON response 
+  // (might elaborate on what to do w/ total+offset info later)
+  const json: Promise<{
+    data: Data[];
+    offset: number;
+    limit: number;
+  }> = await response.json();
+
+  // retrieve data from response
+  const dataList = (await json).data;
+
+  // check for empty list (return default otherwise)
+  if (!dataList.length) {
+    return [defaultData]
+  }
+  
+  // return serverside prop (data)
+  return dataList
+}
+
+// TODO: consolidate similar parts together
 export async function getDataByID<Data>(
   id: number, 
   endpoint: ValueOf<typeof ENDPOINTS>, 
