@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -118,7 +117,6 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 
 func TestProtocolInfoClient_Update(t *testing.T) {
 	protocolInfoClient := db.NewProtocolInfoClient(testMgr.dbClient)
-	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
 	// invalidDate := time.Unix(0, 0)
 
 	tests := []struct {

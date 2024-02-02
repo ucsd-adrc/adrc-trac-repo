@@ -9,7 +9,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestContactsClient_ReadByID(t *testing.T) {
+func TestContactsClient_ReadBySubjectID(t *testing.T) {
 	contactsClient := db.NewContactsClient(testMgr.dbClient)
 	maxID, err := contactsClient.GetMaxID()
 	if err != nil {
@@ -25,12 +25,12 @@ func TestContactsClient_ReadByID(t *testing.T) {
 			id:   1,
 		},
 		{
-			name: "GET id 2",
-			id:   2,
+			name: "GET id 4",
+			id:   4,
 		},
 		{
-			name: "GET id 0",
-			id:   0,
+			name: "GET id 3",
+			id:   3,
 		},
 		{
 			name: "GET (MAX(id))",

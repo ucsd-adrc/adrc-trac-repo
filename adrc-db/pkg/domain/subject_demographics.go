@@ -1,38 +1,33 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type SubjectDemographics struct {
-	ID                     	int64     	`json:"id" validate:"isdefault"`
-	CreateDate             	time.Time 	`json:"create_date" validate:"omitempty"`
-	CreateBy               	string    	`json:"create_by" validate:"required"`
-	DateOfBirth            	NullDate    `json:"dob" validate:"omitempty"`
-	SexAtBirth              string    	`json:"demographic_sex_at_birth"`
-	Gender             		string    	`json:"demographic_gender"`
-	MaritalStatus           string    	`json:"demographic_marital_status"`
-	Handedness             	string    	`json:"demographic_handedness"`
-	Occupation   			string  	`json:"subject_occupation"`
-	Veteran 				string    	`json:"veteran"`
-	Race       				string      `json:"demographic_race"`
-	RaceAdditional      	string      `json:"demographic_race_additional"`
-	Hispanic  				string      `json:"hispanic"`
-	HispanicCountryOrigin   string  	`json:"demographic_country_origin"`
-	EducationLevel       	int    		`json:"education_level"`
-	EducationComment    	string    	`json:"education_comment"`
-	EducationPotential      string  	`json:"education_potential"`
-	Language1      			string  	`json:"demographic_language_1"`
-	Language2     			string  	`json:"demographic_language_2"`
-	Language3   			string  	`json:"demographic_language_3"`
-	LanguageTesting   		string  	`json:"demographic_language_testing"`
-	LanguageCaregiver		string		`json:"demographic_language_caregiver"`
-	SubjectContactType		string		`json:"subject_contact_type"`
-	Language1Degree			string		`json:"demographic_language_1_degree"`
-	Language2Degree			string		`json:"demographic_language_2_degree"`
-	Language3Degree			string		`json:"demographic_language_3_degree"`
+	ID                    int64      `json:"id" validate:"isdefault"`
+	DateOfBirth           NullDate   `json:"dob" validate:"omitempty"`
+	SexAtBirth            NullString `json:"demographic_sex_at_birth"`
+	Gender                NullString `json:"demographic_gender"`
+	MaritalStatus         NullString `json:"demographic_marital_status"`
+	Handedness            NullString `json:"demographic_handedness"`
+	Occupation            NullString `json:"subject_occupation"`
+	Veteran               NullString `json:"veteran"`
+	Race                  NullString `json:"demographic_race"`
+	RaceAdditional        NullString `json:"demographic_race_additional"`
+	Hispanic              NullString `json:"hispanic"`
+	HispanicCountryOrigin NullString `json:"demographic_country_origin"`
+	EducationLevel        NullInt64  `json:"education_level"`
+	EducationComment      NullString `json:"education_comment"`
+	Language1             NullString `json:"demographic_language_1"`
+	Language1Degree       NullString `json:"demographic_language_1_degree"`
+	Language2             NullString `json:"demographic_language_2"`
+	Language2Degree       NullString `json:"demographic_language_2_degree"`
+	Language3             NullString `json:"demographic_language_3"`
+	Language3Degree       NullString `json:"demographic_language_3_degree"`
+	LanguageTesting       NullString `json:"demographic_language_testing"`
+	LanguageCaregiver     NullString `json:"demographic_language_caregiver"`
+	SubjectContactType    NullString `json:"subject_contact_type"`
 }
 
 type SubjectDemographicsAccessor interface {

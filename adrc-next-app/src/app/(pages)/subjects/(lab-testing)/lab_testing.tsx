@@ -1,116 +1,53 @@
 import React from 'react';
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { columns_mri, columns_lp, columns_pet, columns_pulse } from "./columns"
+import { LabMriData, LabLpData, LabPetData, LabPwvData } from '@/lib/types';
 
-interface Lab_TestingProps {
-}
+export function Lab_Testing() {
+    const [mri_data, mri_setData] = useState<LabMriData[]>([]);
+    const [lp_data, lp_setData] = useState<LabLpData[]>([]);
+    const [pet_data, pet_setData] = useState<LabPetData[]>([]);
+    const [pulse_data, pulse_setData] = useState<LabPwvData[]>([]);
 
-type mri_Data = {
-    protocol: string,
-    scanned: string,
-    scan_date:string,
-    scan_type: string,
-    Scanner_location:string,
-    In_Osirix:string,
-    VMRIanalyzed:string, 
-    Notes:string,
-  };
-
-  type lp_Data = {
-    protocol: string,
-    date_Scheduled:string,
-    date_Extracted: string,
-    ADRC_Visit:string,
-    CC_Extracted:string,
-    CSF_ID:string, 
-    Analyzed:string,
-    BioStac_Collected:string,
-    BioStac_Sent:string,
-    Local_Lab_sent:string,
-    Notes:string,
-  }; 
-
-  type pet_Data = {
-    protocol: string,
-    scan_date:string,
-    scan_type: string,
-    image_Avaiable:string,
-  }; 
-
-  type pulse_Data = {
-    protocol: string,
-    Date:string,
-    ADRC_Visit:string,
-    Status:string,
-    Notes:string,
-  }; 
-
-
-
-  
-
-export function Lab_Testing(props: Lab_TestingProps) {
-    const [mri_data, mri_setData] = useState<mri_Data[]>([]);
-    const [lp_data, lp_setData] = useState<lp_Data[]>([]);
-    const [pet_data, pet_setData] = useState<pet_Data[]>([]);
-    const [pulse_data, pulse_setData] = useState<pulse_Data[]>([]);
-
-
-
-
-    return (
-
+  return (
     <div className="p-4">
-   
-    
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
-
       <div className='flex border border-black rounded-md shadow-md'>
-          <DataTable<mri_Data>
+        <DataTable<LabMriData>
           data={mri_data}
           columns={columns_mri}
           editable={true}
           setData={mri_setData}
-          />
+        />
       </div>
-
-
-
-        <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
-
-        <div className='flex border border-black rounded-md shadow-md'>
-            <DataTable<lp_Data>
-            data={lp_data}
-            columns={columns_lp}
-            editable={true}
-            setData={lp_setData}
-            />
-        </div>
-
-        <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
-
-        <div className='flex border border-black rounded-md shadow-md'>
-            <DataTable<pet_Data>
-            data={pet_data}
-            columns={columns_pet}
-            editable={true}
-            setData={pet_setData}
-            />
-        </div>
-
-        <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
-
-        <div className='flex border border-black rounded-md shadow-md'>
-            <DataTable<pulse_Data>
-            data={pulse_data}
-            columns={columns_pulse}
-            editable={true}
-            setData={pulse_setData}
-            />
-        </div>
-
+      <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
+      <div className='flex border border-black rounded-md shadow-md'>
+        <DataTable<LabLpData>
+          data={lp_data}
+          columns={columns_lp}
+          editable={true}
+          setData={lp_setData}
+        />
+      </div>
+      <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
+      <div className='flex border border-black rounded-md shadow-md'>
+        <DataTable<LabPetData>
+          data={pet_data}
+          columns={columns_pet}
+          editable={true}
+          setData={pet_setData}
+        />
+      </div>
+      <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
+      <div className='flex border border-black rounded-md shadow-md'>
+        <DataTable<LabPwvData>
+          data={pulse_data}
+          columns={columns_pulse}
+          editable={true}
+          setData={pulse_setData}
+        />
+      </div>
     </div>
-    );
-  }
-  
+  );
+}

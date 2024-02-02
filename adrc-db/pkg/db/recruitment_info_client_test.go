@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -124,7 +123,6 @@ func TestRecruitmentInfoClient_Create(t *testing.T) {
 
 func TestRecruitmentInfoClient_Update(t *testing.T) {
 	recruitmentInfoClient := db.NewRecruitmentInfoClient(testMgr.dbClient)
-	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
 	// invalidDate := time.Unix(0, 0)
 
 	tests := []struct {

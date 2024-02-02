@@ -11,7 +11,7 @@ import (
 )
 
 func generateExpectedLongitudinalBody(client domain.LongitudinalAccessor, ID int64, t *testing.T) string {
-	longitudinals, err := client.ReadByID(ID)
+	longitudinals, err := client.ReadBySubjectID(ID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
