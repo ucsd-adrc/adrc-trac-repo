@@ -178,7 +178,7 @@ export function Recruitments({
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="initName"
+              labelName="referring_physician_name"
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
               datalist={physicianSearchList}
