@@ -182,6 +182,8 @@ export function Recruitments({
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
               datalist={physicianSearchList}
+              defaultValue={recruitmentData.referring_physician_name}
+              onChange={changeHandler}
             />
             <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>
