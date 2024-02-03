@@ -18,7 +18,8 @@ import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { generateChangeHandler, useIndexState } from "@/lib/functions";
+import { generateChangeHandler } from "@/lib/functions";
+import { useIndexState } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
 
 function getProtocolName(data: { id: number; title: string }) {

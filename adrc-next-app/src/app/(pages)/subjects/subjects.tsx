@@ -20,7 +20,8 @@ import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
+import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { useIndexState } from "@/lib/hooks";
 import { SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";

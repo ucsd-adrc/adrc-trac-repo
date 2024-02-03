@@ -4,7 +4,8 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
 import { useEffect, useState } from "react";
-import { getDataByID, useChangeHandler } from "@/lib/functions"
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
