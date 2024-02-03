@@ -3,9 +3,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
-import { useEffect, useState } from "react";
-import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useEffect, useMemo, useState } from "react";
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
@@ -14,6 +12,8 @@ import {
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
+import { getDataByID, getPhysicianName } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -67,6 +67,11 @@ export function Recruitments({
       setRecruitmentData(recInfo[0])
     })();
   }, [setRecruitmentData, subjectID]);
+
+  const physicianSearchList = useMemo(() => 
+  staffList.filter(staff => staff.is_active).map(getPhysicianName).sort(),
+  [staffList]
+  )
 
   const contactsBtn = <ContactsButton />;
 
@@ -176,6 +181,7 @@ export function Recruitments({
               labelName="initName"
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
+              datalist={physicianSearchList}
             />
             <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>
