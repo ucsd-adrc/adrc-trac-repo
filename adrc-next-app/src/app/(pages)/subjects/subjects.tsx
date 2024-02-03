@@ -22,7 +22,7 @@ import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
-import { SubjectData, getFullName } from "@/lib/types";
+import { StaffData, SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./Longitudinal";
@@ -212,9 +212,11 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  stafflist,
   initialIndex
 }: {
   subjectlist: SubjectData[];
+  stafflist: StaffData[];
   initialIndex: number;
 }) {
 
@@ -248,7 +250,7 @@ export function Subjects({
     "⚠ Longitudinal": () => <Longitudinal />,
     "⚠ Procedure": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 

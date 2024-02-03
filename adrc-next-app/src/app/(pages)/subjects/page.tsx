@@ -2,7 +2,7 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import { DefaultSubjectData, SubjectData } from "@/lib/types";
+import { DefaultStaffData, DefaultSubjectData, StaffData, SubjectData } from "@/lib/types";
 import { getData } from "@/lib/functions";
 
 // server-side component wrapper for the Subject page
@@ -13,6 +13,8 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
   const subjectList = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
+  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
+
   const id = parseInt(resolveParam("id", searchParams) ?? "1");
   let index = subjectList.findIndex((subject) => subject.id === id);
   if (index == -1 && id != 1) {
@@ -23,6 +25,7 @@ export default async function Wrapper({
     <Subjects
       initialIndex={index}
       subjectlist={subjectList}
+      stafflist={staffList}
     />
   );
 }
