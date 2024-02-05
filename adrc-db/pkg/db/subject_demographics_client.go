@@ -96,27 +96,57 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 		return client.readByID(id)
 	}
 
+	query := CreateUpdateQuery(subjectTablename, subjectDemographics, fields)
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectDemographics, fields)
 
 	emptySubjectDemographics := domain.SubjectDemographics{}
-	subjectDemographics.ID = id
-	if err != nil {
-		return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update GenerateInsertStatements error: %s", err)
-	}
 
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(subjectDemographics); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptySubjectDemographics, fmt.Errorf("subjectDemographicsClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+	subjectDemographics.ID = id
+	if _, err := tx.NamedExec(query, subjectDemographics); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectDemographics, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
+		return emptySubjectDemographics, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on subjectDemographics! Unable to complete transactions, error: %s", commitErr)
+		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
 
 	return client.readByID(id)
+}
+
+// Create implements domain.SubjectDemographicsAccessor.
+// Return ID of SubjectDemographics inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectDemographicsClient) Create(subjectDemographics domain.SubjectDemographics) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectDemographics)
+	if err != nil {
+		return -1, fmt.Errorf("subjectDemographicsClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectDemographics); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectDemographicsClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectDemographicsAccessor.
+// DeleteByID entry from SubjectDemographics table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectDemographicsClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectTablename)
 }

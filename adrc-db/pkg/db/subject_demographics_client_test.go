@@ -79,10 +79,10 @@ func TestSubjectDemographicsClient_Update(t *testing.T) {
 			wantErr:             false,
 		},
 		{
-			name:                "[1 cleanup \\ reset] id:1 (hispanic => ''): success",
+			name:                "[1 cleanup \\ reset] id:1 (hispanic => No): success",
 			id:                  1,
-			subjectDemographics: domain.SubjectDemographics{Hispanic: domain.NewNullString("")},
-			expectedFields:      map[string]interface{}{"hispanic": domain.NewNullString("")},
+			subjectDemographics: domain.SubjectDemographics{Hispanic: domain.NewNullString("No")},
+			expectedFields:      map[string]interface{}{"hispanic": domain.NewNullString("No")},
 			wantErr:             false,
 		},
 		{
@@ -107,7 +107,28 @@ func TestSubjectDemographicsClient_Update(t *testing.T) {
 			wantErr:             false,
 		},
 		{
-			name:                "[3 check invalid id] id:0 (hispanic => No): err no rows",
+			name:                "[3 date update check] id:1 (dob => testDate): success",
+			id:                  1,
+			subjectDemographics: domain.SubjectDemographics{DateOfBirth: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:      map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:             false,
+		},
+		{
+			name:                "[3 idempotency check] id:1 (dob => comment on education): success",
+			id:                  1,
+			subjectDemographics: domain.SubjectDemographics{DateOfBirth: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:      map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:             false,
+		},
+		{
+			name:                "[3 cleanup \\ reset] id:1 (dob => ''): success",
+			id:                  1,
+			subjectDemographics: domain.SubjectDemographics{DateOfBirth: domain.NullDate{}},
+			expectedFields:      map[string]interface{}{"dob": domain.NullDate{}},
+			wantErr:             false,
+		},
+		{
+			name:                "[4 check invalid id] id:0 (hispanic => No): err no rows",
 			id:                  0,
 			subjectDemographics: domain.SubjectDemographics{Hispanic: domain.NewNullString("No")},
 			expectedFields:      map[string]interface{}{"hispanic": nil},
@@ -144,6 +165,51 @@ func TestSubjectDemographicsClient_Update(t *testing.T) {
 			if !tc.wantErr {
 				ValidateQueryResponse[domain.SubjectDemographics](got, tc.expectedFields, t)
 			}
+		})
+	}
+}
+
+func TestSubjectDemographicsClient_Create(t *testing.T) {
+	subjectDemographicsClient := db.NewSubjectDemographicsClient(testMgr.dbClient)
+
+	tests := []struct {
+		name                string
+		subjectDemographics domain.SubjectDemographics
+		wantErr             bool
+	}{
+		{
+			name:                "Subject 1 - subjectDemographics entry (valid - default\\blank)",
+			subjectDemographics: domain.SubjectDemographics{Occupation: domain.NewNullString("some occupation"), FirstName: "John", LastName: "Doe"},
+			wantErr:             false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectDemographicsClient.Create(tc.subjectDemographics)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectDemographicsClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectDemographicsClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
 		})
 	}
 }
