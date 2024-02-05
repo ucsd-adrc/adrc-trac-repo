@@ -7,10 +7,10 @@ import (
 type ProtocolInfo struct {
 	ID                         int      `json:"id" validate:"isdefault"`
 	Description                string   `json:"description"`
-	PrimaryContact             int      `json:"primary_contact_staff_id" validate:"omitempty"`
+	PrimaryContactID           int      `json:"primary_contact_staff_id" validate:"omitempty"`
 	PrimaryInvestigatorID      int      `json:"primary_investigator_id" validate:"omitempty"`
 	SecondaryInvestigatorID    int      `json:"secondary_investigator_id" validate:"omitempty"`
-	FundingSrcID               int      `json:"funding_src_id" validate:"omitempty"`
+	FundingSourceCombo         string   `json:"funding_source_combo" validate:"omitempty"`
 	FundingStartDate           NullDate `json:"funding_start_date" validate:"omitempty"`
 	FundingEndDate             NullDate `json:"funding_end_date" validate:"omitempty"`
 	GrantKey                   string   `json:"grant_key"`
@@ -40,7 +40,7 @@ type ProtocolInfo struct {
 	SubjectLangEnglish         Bool     `json:"subject_lang_english"`
 	SubjectLangSpanish         Bool     `json:"subject_lang_spanish"`
 	SubjectLangBilingual       Bool     `json:"subject_lang_bilingual"`
-	ScannerTypeID              int      `json:"scanner_type_id" validate:"omitempty"`
+	ScannerTypeCombo           string   `json:"scanner_type_combo" validate:"omitempty"`
 	ScannerLocation            string   `json:"scanner_location"`
 	RequireBloodWork           Bool     `json:"require_blood_work"`
 	RequireMri                 Bool     `json:"require_mri"`

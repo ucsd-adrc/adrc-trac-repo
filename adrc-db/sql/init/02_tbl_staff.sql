@@ -8,9 +8,7 @@ CREATE TABLE adrc.tbl_staff
     middle_name         VARCHAR(255)             DEFAULT ''::CHARACTER VARYING,
     last_name           VARCHAR(255) NOT NULL,
     credentials         VARCHAR(255),
-    staff_type_id       INT          
-        REFERENCES adrc.combo_staff_type
-            ON UPDATE CASCADE,
+    staff_type_combo    VARCHAR(255),
     organization        VARCHAR(255),
     department          VARCHAR(255),
     medical_group       VARCHAR(255),

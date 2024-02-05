@@ -36,6 +36,7 @@ export default function Dropdown({
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
+        {!Object.values(datalist).includes(defaultValue as string) && <option hidden value={defaultValue as string}>{defaultValue}</option>}
       </select>
     </div>
   );
