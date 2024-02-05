@@ -12,7 +12,6 @@ type SubjectRegistry struct {
 	NACCID                                      NullString `tbl:"tbl_subject" json:"naccid"`
 	GUID                                        NullString `tbl:"tbl_subject" json:"guid"`
 	UCSDMRN                                     NullString `tbl:"tbl_subject" json:"ucsd_mrn"`
-	VIP                                         NullString `tbl:"tbl_subject" json:"demographic_vip"`
 	StatusOfRegistry                            NullString `tbl:"tbl_subject" json:"status_of_registry_protocol"`
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject" json:"enrollment_date"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject" json:"status_date"`
