@@ -6,9 +6,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectCogTableName = `tbl_subject_cognitive`
-
-const subjectCogSelectClause = `
+var subjectCogSelectClause = `
 SELECT 
 	id, 
 	create_date,
@@ -106,16 +104,18 @@ SELECT
 	mcivis
 `
 
-const subjectCogOrderByClause = `order by id`
+var subjectCogOrderByClause = `ORDER BY A.id`
 
-var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
-var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
-var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectCogTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\n%s", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\nWHERE id = $1\n%s", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
-SELECT COUNT(ID)
-	FROM %s
-`, subjectCogTableName)
+SELECT 
+(select count(id) from %s)
++
+(select count(id) from %s)
+`, subjectTablename, subjectScreenTableName)
 
 type SubjectCognitiveClient struct {
 	DBClient domain.DBAccessor
@@ -204,7 +204,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectCognitiveClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectCogTableName)
+	return s.DBClient.DeleteAll(subjectTablename)
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
