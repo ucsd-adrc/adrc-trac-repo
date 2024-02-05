@@ -18,4 +18,4 @@ WHERE A.subject_rec_id IN (
     FROM    transfer.tbl_subject
 );
 
-SELECT setval('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
+SELECT SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));

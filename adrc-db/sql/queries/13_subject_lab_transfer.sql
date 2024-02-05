@@ -22,7 +22,7 @@ SELECT
     src."Notes"             AS mri_notes
 FROM transfer.tbl_subject_lab_mri AS src
 INNER JOIN transfer.tbl_subject AS chk ON src.subject_rec_id = chk.subject_rec_id;
-SELECT setval('adrc.tbl_subject_lab_mri_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_mri));
+SELECT SETVAL('adrc.tbl_subject_lab_mri_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_mri));
 
 INSERT INTO adrc.tbl_subject_lab_lp
 (
@@ -54,8 +54,8 @@ SELECT
     -- + dateBioStacSent  AS lp_date_NCRAD_sent
     src."dateLocalLabSent"      AS lp_date_local_lab_sent,
     src."Notes"                 AS lp_notes
-FROM transfer.tbl_subject_lab_lp as src;
-SELECT setval('adrc.tbl_subject_lab_lp_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_lp));
+FROM transfer.tbl_subject_lab_lp AS src;
+SELECT SETVAL('adrc.tbl_subject_lab_lp_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_lp));
 
 INSERT INTO adrc.tbl_subject_lab_pwv
 (
@@ -75,8 +75,8 @@ SELECT
     src."ADRCvis"       AS pwv_ADRCvis,
     -- + status pwv_status
     src."Notes"         AS pwv_notes
-FROM transfer.tbl_subject_lab_pwv as src;
-SELECT setval('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
+FROM transfer.tbl_subject_lab_pwv AS src;
+SELECT SETVAL('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
 
 INSERT INTO adrc.tbl_subject_lab_amyloid
 (
@@ -92,5 +92,5 @@ SELECT
     src."dateScanned"   AS pet_date_scanned,
     src.image_type      AS pet_image_type,
     src.image_available AS pet_scan_available
-FROM transfer.tbl_subject_lab_amyloid as src;
-SELECT setval('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
+FROM transfer.tbl_subject_lab_amyloid AS src;
+SELECT SETVAL('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));

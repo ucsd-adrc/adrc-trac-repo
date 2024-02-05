@@ -6,4 +6,4 @@ CREATE TABLE adrc.tbl_medical_record
 );
 
 ALTER TABLE adrc.tbl_medical_record
-    owner to "adrc-admin";
+    OWNER TO "adrc-admin";
