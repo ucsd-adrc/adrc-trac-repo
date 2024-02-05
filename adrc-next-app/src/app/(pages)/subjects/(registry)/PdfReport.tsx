@@ -160,4 +160,3 @@ const MyPdfReport: React.FC<MyPdfReportProps> = ({ subject_id }) => {
 };
 
 export default MyPdfReport;
-
