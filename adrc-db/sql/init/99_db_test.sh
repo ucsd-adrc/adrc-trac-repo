@@ -1,14 +1,14 @@
 #!/bin/bash
 set -e
 
-# Drop and recreate the test schema
+# Drop and recreate the test SCHEMA
 psql -v ON_ERROR_STOP=1 <<-EOSQL
 DROP SCHEMA IF EXISTS test CASCADE;
 CREATE SCHEMA test;
 GRANT USAGE ON SCHEMA test TO $POSTGRES_ADD_USER;
 EOSQL
 
-# 1. dump the adrc schema
+# 1. dump the adrc SCHEMA
 # 2. sed replace all 
 #       - "adrc."" w/ "test."
 #       - "adrc-admin" w/ "adrc_user"

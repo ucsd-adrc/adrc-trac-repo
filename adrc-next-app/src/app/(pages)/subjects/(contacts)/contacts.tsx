@@ -145,9 +145,9 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
 
         <div id="second_row" className="flex flex-row space-x-7 w-full">
           <Dropdown
-            labelName={"mailing_address"}
+            labelName={"is_mailing_address_combo"}
             labelPrompt={"Send ADRC Mail Here"}
-            defaultValue={currContacts["mailing_address"]}
+            defaultValue={currContacts.is_mailing_address_combo}
             datalist={ENUM_YES_NO}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
@@ -170,9 +170,9 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
 
         <div id="third_row" className="flex flex-row space-x-3 w-full">
           <Dropdown
-            labelName={"contact_for_scheduling"}
+            labelName={"agree_contact_for_scheduling_combo"}
             labelPrompt={"Contact This Person For Scheduling?"}
-            defaultValue={currContacts["contact_for_scheduling"]}
+            defaultValue={currContacts.agree_contact_for_scheduling_combo}
             datalist={ENUM_COMBO_YES_NO_UNKNOWN}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"

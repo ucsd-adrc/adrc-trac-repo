@@ -23,4 +23,4 @@ SELECT
 FROM transfer.tbl_recruitment_med_record_request
 ORDER BY recruitment_med_record_request_rec_id;
 
-SELECT setval('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));
+SELECT SETVAL('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));

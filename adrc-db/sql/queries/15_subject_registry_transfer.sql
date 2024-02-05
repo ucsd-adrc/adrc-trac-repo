@@ -2,7 +2,6 @@ UPDATE adrc.tbl_subject AS dest
 SET
     guid                                                        = "GUID",
     ucsd_mrn                                                    = "subject_demographic_UCSD_med_rec_number",
-    demographic_vip                                             = subject_demographic_vip,
     status_of_registry_protocol                                 = subject_demographic_consent_contact,
     status_date                                                 = subject_demographic_consent_date,
     demographic_study_partner                                   = subject_demographic_study_partner,
@@ -46,4 +45,4 @@ SET
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
-SELECT setval('adrc.tbl_subject_id_seq', (SELECT max(id) FROM adrc.tbl_subject));
+SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
