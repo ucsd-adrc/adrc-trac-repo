@@ -12,7 +12,7 @@ SELECT
 	dob,
 	demographic_sex_at_birth,
 	demographic_gender,
-	demographic_marital_status,
+	demographic_marital_status_combo,
 	demographic_handedness,
 	subject_occupation,
 	veteran,

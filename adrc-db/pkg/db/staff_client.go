@@ -17,7 +17,7 @@ SELECT
 	middle_name,
 	last_name,
 	credentials,
-	staff_type_id,
+	staff_type_combo,
 	organization,
 	department,
 	medical_group,

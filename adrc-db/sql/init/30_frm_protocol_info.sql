@@ -1,9 +1,7 @@
 ALTER TABLE adrc.tbl_protocol
 -- general_info section
-ADD COLUMN description                    TEXT,
-ADD COLUMN funding_src_id                 INTEGER
-    REFERENCES adrc.combo_funding_src
-        ON UPDATE CASCADE,
+ADD COLUMN description                        TEXT,
+ADD COLUMN funding_source_combo               VARCHAR(255),
 ADD COLUMN funding_start_date                 DATE,
 ADD COLUMN funding_end_date                   DATE,
 ADD COLUMN grant_key                          VARCHAR(255),
@@ -39,9 +37,7 @@ ADD COLUMN subject_lang_spanish        BOOLEAN,
 ADD COLUMN subject_lang_bilingual      BOOLEAN,
 
 -- study_procedure section
-ADD COLUMN scanner_type_id             INTEGER
-    REFERENCES adrc.combo_scanner_type
-        ON UPDATE CASCADE,
+ADD COLUMN scanner_type_combo          VARCHAR(255),
 ADD COLUMN scanner_location            VARCHAR(255),
 ADD COLUMN require_blood_work          BOOLEAN,
 ADD COLUMN require_mri                 BOOLEAN,
