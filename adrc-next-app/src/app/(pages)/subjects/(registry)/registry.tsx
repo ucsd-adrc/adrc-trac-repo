@@ -20,14 +20,6 @@ export default function Registry() {
                         defaultValue={"NIHRC933UUFPW"}
                         inputStyles="w-[16rem]"
                     />
-                    <Dropdown
-                        labelName="Vip"
-                        labelPrompt="Vip"
-                        labelStyles="w-[2rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={"Unknown"}
-                        inputStyles="w-12 text-clip overflow-hidden"
-                    />
                 </div>
                 <div className='space-y-5'>
                     <FormField

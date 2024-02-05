@@ -82,12 +82,12 @@ export function ProtocolInfo({
         </div>
         <div id="fundingInfo" className="flex flex-wrap gap-5">
           <Dropdown
-            labelName="funding_src_id"
+            labelName="funding_source_combo"
             labelPrompt="Funding Source"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
             datalist={Object.values(ENUM_FUNDING_SRC)}
-            defaultValue={protocolInfoData.funding_src_id}
+            defaultValue={protocolInfoData.funding_source_combo}
             onChange={changeHandler}
           />
           <div className="flex-1 flex gap-5">
@@ -335,11 +335,11 @@ export function ProtocolInfo({
         <div className="border border-blue-700 p-5 space-y-5">
           <div className="flex flex-wrap gap-5">
             <Dropdown
-              labelName="scanner_type_id"
+              labelName="scanner_type_combo"
               labelPrompt="Scanner Type"
               labelStyles="w-[10rem]"
               datalist={Object.values(ENUM_SCANNER_TYPE)}
-              defaultValue={protocolInfoData.scanner_type_id}
+              defaultValue={protocolInfoData.scanner_type_combo}
               onChange={changeHandler}
             />
             <FormField

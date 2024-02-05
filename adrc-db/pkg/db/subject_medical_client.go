@@ -8,6 +8,11 @@ import (
 
 const subjectScreenTableName = `tbl_subject_screen`
 
+var idBindings = map[string]string{
+	subjectTablename:       "subject_id",
+	subjectScreenTableName: "id",
+}
+
 var subjectMedicalQuerySelectClause = fmt.Sprintf(`
 SELECT
 	A.id,
@@ -111,15 +116,20 @@ func (client subjectMedicalClient) readByID(id int64) (domain.SubjectMedical, er
 }
 
 func (client subjectMedicalClient) Update(id int64, subjectMedical domain.SubjectMedical, fields []string) (domain.SubjectMedical, error) {
+	emptySubjectMedical := domain.SubjectMedical{}
+	oldSubjectMedical, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
+	}
 	if len(fields) == 0 {
-		return client.readByID(id)
+		return oldSubjectMedical, err
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields)
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields, idBindings)
 
-	emptySubjectMedical := domain.SubjectMedical{}
 	subjectMedical.ID = id
+	subjectMedical.SubjectID = oldSubjectMedical.SubjectID
 	if err != nil {
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update GenerateInsertStatements error: %s", err)
 	}

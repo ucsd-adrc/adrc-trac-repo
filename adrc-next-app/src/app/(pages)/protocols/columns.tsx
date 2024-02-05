@@ -1,4 +1,5 @@
-import { DateCell, LinkCell } from "@/app/constants";
+import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell } from "@/app/constants";
+import Dropdown from "@/components/ui/dropdown";
 import { ColumnDef } from "@tanstack/react-table";
 
 export interface ProtocolSubjectData {
@@ -13,11 +14,11 @@ export interface ProtocolSubjectData {
   link: string,
   last_dx: string,
   contact_dx: string,
-  subject_referred_status: string,
+  subject_referred_status_combo: string,
   subject_referred_status_date: string,
   subject_referred_status_reason: string,
   subject_referred_status_comment: string,
-  recruitment_referral_source: string,
+  referral_source_combo: string,
   recruitment_referring_physician_name: string,
   del: string
 }
@@ -66,8 +67,17 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     header: 'Clinical Impression',
   },
   {
-    accessorKey: 'subject_referred_status',
+    accessorKey: 'subject_referred_status_combo',
     header: 'Status',
+    cell: info => {
+      return <Dropdown 
+        labelName={'subject_referred_status_combo'} 
+        labelPrompt={''} 
+        defaultValue={info.getValue() as string}
+        inputStyles='w-32 overflow-ellipsis'
+        datalist={ENUM_REFERRED_STATUS}
+      />
+    }
   },
   {
     accessorKey: 'subject_referred_status_date',
@@ -83,8 +93,17 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
     header: 'Status Comment',
   },
   {
-    accessorKey: 'recruitment_referral_source',
+    accessorKey: 'referral_source_combo',
     header: 'Referral Source',
+    cell: info => {
+      return <Dropdown 
+        labelName='referral_source_combo' 
+        defaultValue={info.getValue() as string} 
+        labelPrompt=''
+        inputStyles='w-32 overflow-ellipsis'
+        datalist={ENUM_REFERRAL_SRC}
+      />
+    }
   },
   {
     accessorKey: 'recruitment_referring_physician_name',
