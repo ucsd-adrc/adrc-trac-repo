@@ -13,33 +13,33 @@ type Contacts struct {
 	SubjectID                 int64      `json:"subject_id" validate:"required"`
 	Contact_type              NullString `json:"contact_type"`
 	Relationship_with_subject NullString `json:"relationship_with_subject"`
-	// relationship_duration
-	// live_alone
-	Live_with_subject      bool       `json:"live_with_subject"`
-	Mailing_address        NullString `json:"mailing_address"`
-	Contact_for_scheduling NullString `json:"contact_for_scheduling"`
-	Autopsy_contact        bool       `json:"autopsy_contact"`
-	First_name             NullString `json:"first_name" validate:"required"`
-	Middle_name            NullString `json:"middle_name"`
-	Last_name              NullString `json:"last_name" validate:"required"`
-	// facility_type
-	Salutation              NullString `json:"salutation"`
-	Salutation_2            NullString `json:"salutation_2"`
-	Include_in_email_blasts bool       `json:"include_in_email_blasts"`
-	// organization_company
-	Address_street1 NullString `json:"address_street1"`
-	Address_street2 NullString `json:"address_street2"`
-	Address_city    NullString `json:"address_city"`
-	Address_state   NullString `json:"address_state"`
-	Address_zip     NullString `json:"address_zip"`
-	Comment         NullString `json:"comment"`
-	Email_primary   NullString `json:"email_primary" validate:"required"`
-	Email_secondary NullString `json:"email_secondary"`
-	Tel_home        NullString `json:"tel_home"`
-	Tel_work        NullString `json:"tel_work"`
-	Tel_mobile      NullString `json:"tel_mobile"`
-	Tel_other       NullString `json:"tel_other"`
-	Preferred_phone NullString `json:"preferred_phone" validate:"required"`
+	Relationship_duration     NullString `json:"relationship_duration"`
+	Live_alone                bool       `json:"live_alone"`
+	Live_with_subject         bool       `json:"live_with_subject"`
+	Mailing_address           NullString `json:"mailing_address"`
+	Contact_for_scheduling    NullString `json:"contact_for_scheduling"`
+	Autopsy_contact           bool       `json:"autopsy_contact"`
+	First_name                NullString `json:"first_name" validate:"required"`
+	Middle_name               NullString `json:"middle_name"`
+	Last_name                 NullString `json:"last_name" validate:"required"`
+	Facility_type             NullString `json:"facility_type"`
+	Salutation                NullString `json:"salutation"`
+	Salutation_2              NullString `json:"salutation_2"`
+	Include_in_email_blasts   bool       `json:"include_in_email_blasts"`
+	Organization_company      NullString `json:"organization_company"`
+	Address_street1           NullString `json:"address_street1"`
+	Address_street2           NullString `json:"address_street2"`
+	Address_city              NullString `json:"address_city"`
+	Address_state             NullString `json:"address_state"`
+	Address_zip               NullString `json:"address_zip"`
+	Comment                   NullString `json:"comment"`
+	Email_primary             NullString `json:"email_primary" validate:"required"`
+	Email_secondary           NullString `json:"email_secondary"`
+	Tel_home                  NullString `json:"tel_home"`
+	Tel_work                  NullString `json:"tel_work"`
+	Tel_mobile                NullString `json:"tel_mobile"`
+	Tel_other                 NullString `json:"tel_other"`
+	Preferred_phone           NullString `json:"preferred_phone" validate:"required"`
 }
 
 type ContactsAccessor interface {

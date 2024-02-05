@@ -2,7 +2,7 @@ UPDATE adrc.tbl_subject_contacts AS dest
 SET
     contact_type               = src.subject_contact_address1_type,
     relationship_with_subject  = src.subject_contact_type,
-    relationship duration      = src.subject_contact_relationship_duration,
+    relationship_duration      = src.subject_contact_relationship_duration,
     live_alone                 = src.subject_contact_live_alone,
     live_with_subject          = src.subject_contact_live_with_subject,
     mailing_address            = src.subject_contact_mailing_address,

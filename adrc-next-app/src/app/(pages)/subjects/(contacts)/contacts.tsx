@@ -115,10 +115,10 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
               inputType="checkbox"
               labelName="live_alone"
               labelPrompt="Live Alone?"
-              //checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
-              //  subject_contact_live_alone: currContacts.subject_contact_live_alone,
-              //})}
-              //onChange={changeHandler}
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
+                subject_contact_live_alone: currContacts.live_alone,
+              })}
+              onChange={changeHandler}
               inputStyles="w-fit"
             />
           ) : (
@@ -135,11 +135,11 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
                 inputType="text"
                 labelName="duration"
                 labelPrompt="Duration"
-                //onBlur={changeHandler}
-                //onKeyDown={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 inputStyles="w-10"
                 labelStyles="w-[5rem]"
-              //defaultValue={currContacts["relationship_duration"]}
+                defaultValue={currContacts["relationship_duration"]}
               />
             </div>
           )}
@@ -160,7 +160,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             <FormField
               inputType="checkbox"
               labelName="live_with_subject"
-              labelPrompt=""
+              labelPrompt="Check if living with subject"
               checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP({
                 subject_contact_live_with_subject: currContacts.live_with_subject,
               })}
@@ -198,9 +198,9 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
           <Dropdown
             labelName={"residence"}
             labelPrompt={"Type of Residence"}
-            //defaultValue={contactsData["facility_type"]}
+            defaultValue={currContacts["facility_type"]}
             datalist={ENUM_CONTACT_FACILITY_TYPE}
-            //onChange={changeHandler}
+            onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
         </div>
@@ -246,11 +246,11 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             inputType="text"
             labelName="company"
             labelPrompt="Facility / Company"
-            //onBlur={changeHandler}
-            //onKeyDown={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             inputStyles="w-fit"
             labelStyles="w-[7rem]"
-          //defaultValue={contactsData["organization_company"]}
+            defaultValue={currContacts["organization_company"]}
           />
           <FormField
             inputType="text"
