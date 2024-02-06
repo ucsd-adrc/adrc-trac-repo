@@ -147,12 +147,12 @@ func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 	h := api.NewSubjectCognitiveHandler(s, testMgr.v)
 
 	var total int
-	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(id) FROM tbl_subject_cognitive;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(id) FROM tbl_subject_screen;"); err != nil {
 		t.Fatalf("encountered error while checking total number of entries in table")
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_cognitive ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_screen ORDER BY id DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 

@@ -6,116 +6,126 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-var subjectCogSelectClause = `
+var subjectCogSelectClause = fmt.Sprintf(`
 SELECT 
-	id, 
-	create_date,
-	create_by, 
-	contact_memory_prob_onset_yr,
-	contact_dx,
-	contact_diagnosis_date,
-	contact_dx_source,
-	ms_brainscan,
-	ms_brainscan_type,
-	ms_brainscan_date,
-	cont_memprob_desc,
-	mmse,
-	mmse_date,
-	mmse_comment,
-	moca,
-	moca_date,
-	moca_comment,
-	drs,
-	drs_date,
-	drs_comment,
-	ms_day_date,
-	ms_day_category,
-	ms_day_wms_r_immediate_recall_a,
-	ms_day_wms_r_delayed_recall_a,
-	moca_visual,
-	moca_naming,
-	moca_digit,
-	moca_vigilance,
-	moca_subtract,
-	moca_repetition,
-	moca_fluency,
-	moca_abstract,
-	moca_recall,
-	moca_recall_cue_cat,
-	moca_recall_cue_choice,
-	moca_orient,
-	ms_day_self_assess_q1b,
-	ms_day_self_assess_q2b,
-	ms_day_self_assess_q3b,
-	ms_day_self_assess_q4b,
-	ms_day_self_assess_q5b,
-	ms_day_self_assess_q6b,
-	ms_day_self_assess_q7,
-	ms_day_self_assess_q8,
-	ms_day_self_assess_q9,
-	ms_day_self_assess_q10,
-	ms_day_self_assess_q11,
-	contact_memory_prob,
-	cerad_trial1,
-	cerad_trial2,
-	cerad_trial3,
-	cerad_delay,
-	cerad_recog,
-	ms_day_mmse,
-	lst_moca_yr,
-	lst_moca_dat,
-	lst_moca,
-	lst_mms_yr,
-	lst_mms_dat,
-	lst_mms,
-	lst_drs_yr,
-	lst_drs_dat,
-	lst_drs,
-	lst_cdr_yr,
-	lst_cdr_dat,
-	cdrglob,
-	lst_cog_stat_yr,
-	lst_cog_stat_dat,
-	lst_cog_stat,
-	lst_cog_mem_yr,
-	lst_cog_mem_dat,
-	lst_cog_mem,
-	lst_cog_lan_yr,
-	lst_cog_lan_dat,
-	lst_cog_lan,
-	lst_cog_att_yr,
-	lst_cog_att_dat,
-	lst_cog_att,
-	lst_cog_ex_yr,
-	lst_cog_ex_dat,
-	lst_cog_ex,
-	lst_cog_vis_yr,
-	lst_cog_vis_dat,
-	lst_cog_vis,
-	lst_dxn_yr,
-	lst_dxn_dat,
-	lst_dxn,
-	lst_dx_yr,
-	lst_dx_dat,
-	mcimem,
-	mcilan,
-	mciatt,
-	mciex,
-	mcivis
-`
+	A.id, 
+	A.create_date,
+	A.create_by, 
+	A.contact_memory_prob_onset_yr,
+	A.contact_dx,
+	A.contact_diagnosis_date,
+	A.contact_dx_source,
+	A.ms_brainscan,
+	A.ms_brainscan_type,
+	A.ms_brainscan_date,
+	A.cont_memprob_desc,
+	B.mmse,
+	B.mmse_date,
+	B.mmse_comment,
+	A.moca,
+	A.moca_date,
+	A.moca_comment,
+	A.drs,
+	A.drs_date,
+	A.drs_comment,
+	A.ms_day_date,
+	A.ms_day_category,
+	A.ms_day_wms_r_immediate_recall_a,
+	A.ms_day_wms_r_delayed_recall_a,
+	A.moca_visual,
+	A.moca_naming,
+	A.moca_digit,
+	A.moca_vigilance,
+	A.moca_subtract,
+	A.moca_repetition,
+	A.moca_fluency,
+	A.moca_abstract,
+	A.moca_recall,
+	A.moca_recall_cue_cat,
+	A.moca_recall_cue_choice,
+	A.moca_orient,
+	A.ms_day_self_assess_q1b,
+	A.ms_day_self_assess_q2b,
+	A.ms_day_self_assess_q3b,
+	A.ms_day_self_assess_q4b,
+	A.ms_day_self_assess_q5b,
+	A.ms_day_self_assess_q6b,
+	A.ms_day_self_assess_q7,
+	A.ms_day_self_assess_q8,
+	A.ms_day_self_assess_q9,
+	A.ms_day_self_assess_q10,
+	A.ms_day_self_assess_q11,
+	A.contact_memory_prob,
+	A.cerad_trial1,
+	A.cerad_trial2,
+	A.cerad_trial3,
+	A.cerad_delay,
+	A.cerad_recog,
+	A.ms_day_mmse,
+	B.lst_moca_yr,
+	B.lst_moca_dat,
+	B.lst_moca,
+	B.lst_mms_yr,
+	B.lst_mms_dat,
+	B.lst_mms,
+	B.lst_drs_yr,
+	B.lst_drs_dat,
+	B.lst_drs,
+	B.lst_cdr_yr,
+	B.lst_cdr_dat,
+	B.cdrglob,
+	B.lst_cog_stat_yr,
+	B.lst_cog_stat_dat,
+	B.lst_cog_stat,
+	B.lst_cog_mem_yr,
+	B.lst_cog_mem_dat,
+	B.lst_cog_mem,
+	B.lst_cog_lan_yr,
+	B.lst_cog_lan_dat,
+	B.lst_cog_lan,
+	B.lst_cog_att_yr,
+	B.lst_cog_att_dat,
+	B.lst_cog_att,
+	B.lst_cog_ex_yr,
+	B.lst_cog_ex_dat,
+	B.lst_cog_ex,
+	B.lst_cog_vis_yr,
+	B.lst_cog_vis_dat,
+	B.lst_cog_vis,
+	B.lst_dxn_yr,
+	B.lst_dxn_dat,
+	B.lst_dxn,
+	B.lst_dx_yr,
+	B.lst_dx_dat,
+	B.mcimem,
+	B.mcilan,
+	B.mciatt,
+	B.mciex,
+	B.mcivis
+FROM        %s AS A
+LEFT JOIN   %s AS B ON A.subject_id = B.id
+`, subjectScreenTableName, subjectTablename)
 
 var subjectCogOrderByClause = `ORDER BY A.id`
 
-var subjectCognitiveQueryAll = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\n%s", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
-var subjectCognitiveQueryByID = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\nWHERE id = $1\n%s", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
-var subjectCognitiveQueryLimit = fmt.Sprintf("%s\nFROM %s AS A\nLEFT JOIN %s AS B\nWHERE id > $1\n%s\nLIMIT $2", subjectCogSelectClause, subjectTablename, subjectScreenTableName, subjectCogOrderByClause)
+var subjectCognitiveQueryAll = fmt.Sprintf(`
+%s
+%s`, subjectCogSelectClause, subjectCogOrderByClause)
+
+var subjectCognitiveQueryByID = fmt.Sprintf(`
+%s
+WHERE A.id = $1
+%s`, subjectCogSelectClause, subjectCogOrderByClause)
+
+var subjectCognitiveQueryLimit = fmt.Sprintf(`%s
+WHERE A.id > $1
+%s
+LIMIT $2`, subjectCogSelectClause, subjectCogOrderByClause)
 
 var subjectCognitiveQueryCount = fmt.Sprintf(`
-SELECT 
-(select count(id) from %s)
-+
-(select count(id) from %s)
-`, subjectTablename, subjectScreenTableName)
+SELECT COUNT(ID)
+	FROM %s
+`, subjectScreenTableName)
 
 type SubjectCognitiveClient struct {
 	DBClient domain.DBAccessor
@@ -204,7 +214,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectCognitiveClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectTablename)
+	return s.DBClient.DeleteAll(subjectScreenTableName)
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
