@@ -59,9 +59,14 @@ export function Contacts({
           subject_id: subjectID
         })
 
-      setContactsData(contactsInfo[0])
+      contactsInfo.forEach((contact) => {
+        if (contact.contact_type == contactType) {
+          setContactsData(contact)
+          console.log(contact)
+        }
+      })
     })();
-  }, [setContactsData, subjectID]);
+  }, [setContactsData, subjectID, contactType]);
 
   return (
     <div className="p-20 space-y-5">
@@ -73,7 +78,7 @@ export function Contacts({
           <InformantInfoButton onClick={() => togglePopup("Informant")} />
         </div>
         <div>
-          <KinInfoButton onClick={() => togglePopup("Kin")} />
+          <KinInfoButton onClick={() => togglePopup("Next of Kin")} />
         </div>
       </div>
       {showPopup && contactType && <PopupWindow togglePopup={togglePopup} state={contactType} currContacts={contactsData} changeHandler={changeHandler} />}
@@ -92,7 +97,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
   let color = "bg-sky-200"
   if (state === "Informant") {
     color = "bg-orange-200"
-  } else if (state === "Kin") {
+  } else if (state === "Next of Kin") {
     color = "bg-purple-200"
   }
   // fixed top-0 left-0 w-1/2 h-full z-50 overflow-y-auto
@@ -133,7 +138,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
               />
               <FormField
                 inputType="text"
-                labelName="duration"
+                labelName="relationship_duration"
                 labelPrompt="Duration"
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -156,7 +161,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             inputStyles="w-12 text-clip overflow-hidden"
           />
 
-          {(state === "Informant" || state === "Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") ? (
             <FormField
               inputType="checkbox"
               labelName="live_with_subject"
@@ -180,7 +185,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
-          {(state === "Informant" || state === "Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") ? (
             <FormField
               inputType="checkbox"
               labelName="autopsy_contact"
@@ -196,7 +201,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
 
         <div id="forth_row" className="flex flex-row space-x-3 w-full">
           <Dropdown
-            labelName={"residence"}
+            labelName={"facility_type"}
             labelPrompt={"Type of Residence"}
             defaultValue={currContacts["facility_type"]}
             datalist={ENUM_CONTACT_FACILITY_TYPE}
@@ -244,7 +249,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
         <div id="sixth_row" className="flex flex-row space-x-3 w-full">
           <FormField
             inputType="text"
-            labelName="company"
+            labelName="organization_company"
             labelPrompt="Facility / Company"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
