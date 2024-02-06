@@ -11,13 +11,15 @@ const recruitmentInfoTablename = `tbl_recruitment`
 const recruitmentInfoSelectClause = `
 SELECT
     id                                              AS id,
+	create_date                                     AS create_date,
+	create_by                                       AS create_by,
     subject_id                                      AS subject_id,
     COALESCE((exclude_all_protocols = true), false) AS exclude_all_protocols,
     exclude_all_date                                AS exclude_all_date,
     COALESCE(exclude_all_reason, '')                AS exclude_all_reason,
-    COALESCE(referral_source_id, 0)                 AS referral_source_id,
-    COALESCE((referral_is_nonprof = true), false)   AS referral_is_nonprof,
-    COALESCE(facilitating_program_id, 0)            AS facilitating_program_id,
+    COALESCE(referral_source_combo, '')             AS referral_source_combo,
+    COALESCE(referral_is_nonprof_combo, '')         AS referral_is_nonprof_combo,
+    COALESCE(facilitating_program_combo, '')        AS facilitating_program_combo,
     initial_contact_date                            AS initial_contact_date,
     COALESCE(referral_comments, '')                 AS referral_comments,
     COALESCE(comments, '')                          AS comments,

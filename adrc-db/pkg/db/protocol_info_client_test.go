@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -118,7 +117,6 @@ func TestProtocolInfoClient_Create(t *testing.T) {
 
 func TestProtocolInfoClient_Update(t *testing.T) {
 	protocolInfoClient := db.NewProtocolInfoClient(testMgr.dbClient)
-	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
 	// invalidDate := time.Unix(0, 0)
 
 	tests := []struct {
@@ -192,24 +190,24 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 			wantErr:        false,
 		},
 		{
-			name:           "[4 fkey id update check] id:1 (funding_src_id => 3): success",
+			name:           "[4 fkey id update check] id:1 (primary_contact_staff_id => 3): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 3},
-			expectedFields: map[string]interface{}{"funding_src_id": 3},
+			protocolInfo:   domain.ProtocolInfo{PrimaryContactID: 3},
+			expectedFields: map[string]interface{}{"primary_contact_staff_id": 3},
 			wantErr:        false,
 		},
 		{
-			name:           "[4 idempotency check] id:1 (funding_src_id => 3): success",
+			name:           "[4 idempotency check] id:1 (primary_contact_staff_id => 3): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 3},
-			expectedFields: map[string]interface{}{"funding_src_id": 3},
+			protocolInfo:   domain.ProtocolInfo{PrimaryContactID: 3},
+			expectedFields: map[string]interface{}{"primary_contact_staff_id": 3},
 			wantErr:        false,
 		},
 		{
-			name:           "[4 cleanup \\ reset] id:1 (funding_src_id => 1): success",
+			name:           "[4 cleanup \\ reset] id:1 (primary_contact_staff_id => 1): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 1},
-			expectedFields: map[string]interface{}{"funding_src_id": 1},
+			protocolInfo:   domain.ProtocolInfo{PrimaryContactID: 1},
+			expectedFields: map[string]interface{}{"primary_contact_staff_id": 1},
 			wantErr:        false,
 		},
 		{
@@ -227,10 +225,10 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 		// 	wantErr:         true,
 		// },
 		{
-			name:           "[6 check invalid fkey id] id:1 (funding_src_id => 100): err",
+			name:           "[6 check invalid fkey id] id:1 (primary_contact_staff_id => 1000): err",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{FundingSrcID: 100},
-			expectedFields: map[string]interface{}{"funding_src_id": 100},
+			protocolInfo:   domain.ProtocolInfo{PrimaryContactID: 1000},
+			expectedFields: map[string]interface{}{"primary_contact_staff_id": 1000},
 			wantErr:        true,
 		},
 	}

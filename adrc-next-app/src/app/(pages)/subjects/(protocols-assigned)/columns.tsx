@@ -1,25 +1,16 @@
-import { LinkCell, DateCell } from '@/app/constants';
+import { LinkCell, DateCell, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from '@/app/constants';
+import Dropdown from '@/components/ui/dropdown';
 import { ColumnDef } from '@tanstack/react-table';
-
-export const STATUSES = [
-  "Completed",
-  "Pending",
-  "Referred",
-  "Declined",
-  "Excluded"
-] as const;
-
-export type protocolStatus = typeof STATUSES[number];
 
 export interface ProtocolAssignedData {
   protocol_id: number
   protocol_title: string
   link: string
-  recruitment_referral_source_id: number
-  subject_referred_status_date: string,
-  subject_referred_status: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
+  referral_source_combo: string
+  subject_referred_status_date: string
+  subject_referred_status_combo: string
+  subject_referred_status_reason: string
+  subject_referred_status_comment: string
   protocol_key: string
   del: string
 }
@@ -39,10 +30,16 @@ export const columns: ColumnDef<ProtocolAssignedData>[] = [
     cell: LinkCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'recruitment_referral_source',
+    accessorKey: 'referral_source_combo',
     header: 'Referral Source',
     cell: info => {
-      return <input title='Referral Source' type='text' defaultValue={info.getValue() as string} />
+      return <Dropdown 
+        labelName='referral_source_combo' 
+        defaultValue={info.getValue() as string} 
+        labelPrompt=''
+        inputStyles='w-32 overflow-ellipsis'
+        datalist={ENUM_REFERRAL_SRC}
+      />
     }
   },
   {
@@ -51,10 +48,16 @@ export const columns: ColumnDef<ProtocolAssignedData>[] = [
     cell: DateCell<ProtocolAssignedData>
   },
   {
-    accessorKey: 'subject_referred_status',
+    accessorKey: 'subject_referred_status_combo',
     header: 'Status',
     cell: info => {
-      return <input title='Status' type='text' defaultValue={info.getValue() as protocolStatus} />
+      return <Dropdown 
+        labelName={'subject_referred_status_combo'} 
+        labelPrompt={''} 
+        defaultValue={info.getValue() as string}
+        inputStyles='w-32 overflow-ellipsis'
+        datalist={ENUM_REFERRED_STATUS}
+      />
     }
   },
   {
@@ -74,6 +77,9 @@ export const columns: ColumnDef<ProtocolAssignedData>[] = [
   {
     accessorKey: 'protocol_key',
     header: 'Protocol Subject ID',
+    cell: info => {
+      return <div>{info.getValue() as string}</div>
+    }
   },
   // {
   //   accessorKey: 'del',

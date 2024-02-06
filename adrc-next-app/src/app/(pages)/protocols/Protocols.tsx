@@ -155,7 +155,7 @@ function Header({
           className="flex gap-3"
           inputStyles="w-0"
           datalist={Object.values(ENUM_PROTOCOL_STATUS)}
-          defaultValue={currProtocol.status_id}
+          defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
         <div className="flex gap-3">

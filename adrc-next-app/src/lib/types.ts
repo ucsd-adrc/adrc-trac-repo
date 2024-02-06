@@ -1,15 +1,41 @@
 export const DefaultSubjectData = {
   id: 1,
-  regtry_id: 0,
+  create_date: "",
+  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
+  regtry_id: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
 
+export const DefaultRecruitmentInfoData = {
+    id: 0,
+    create_date: "",
+    create_by: "",
+    subject_id: 1,
+    exclude_all_protocols: false,
+    exclude_all_date: "",
+    exclude_all_reason: "",
+    referral_source_combo: "",
+    referral_is_nonprof_combo: "",
+    facilitating_program_combo: "",
+    initial_contact_date: "",
+    referral_comments: "",
+    comments: "",
+    med_record_packet_mailed_date_1: "",
+    med_record_packet_mailed_date_2: "",
+    med_record_signed_auth_receive_date: "",
+    med_record_permission_receive_date: "",
+    med_record_enrollment_status_send_date: "",
+}
+export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData
+
 export const DefaultMedRecordData = {
     id: 0,
+    create_date: "",
+    create_by: "",
     first_name: "",
     middle_name: "",
     last_name: "",
@@ -24,26 +50,6 @@ export const DefaultMedRecordData = {
 }
 export type MedRecordData = typeof DefaultMedRecordData
 
-export const DefaultRecruitmentInfoData = {
-    id: 0,
-    subject_id: 1,
-    exclude_all_protocols: false,
-    exclude_all_date: "",
-    exclude_all_reason: "",
-    referral_source_id: 0,
-    referral_is_nonprof: false,
-    facilitating_program_id: 0,
-    initial_contact_date: "",
-    referral_comments: "",
-    comments: "",
-    med_record_packet_mailed_date_1: "",
-    med_record_packet_mailed_date_2: "",
-    med_record_signed_auth_receive_date: "",
-    med_record_permission_receive_date: "",
-    med_record_enrollment_status_send_date: "",
-}
-export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData
-
 export const DefaultSubjReferredData = {
   id: 0,
   create_date: "",
@@ -52,7 +58,7 @@ export const DefaultSubjReferredData = {
   protocol_id: 0,
   protocol_title: "",
   protocol_key: "",
-  subject_referred_status_id: 0,
+  subject_referred_status_combo: "",
   subject_referred_status_date: "",
   subject_referred_status_reason: "",
   subject_referred_status_comment: "",
@@ -60,7 +66,7 @@ export const DefaultSubjReferredData = {
   last_name: "",
   regtry_id: 0,
   initial_contact_date: "",
-  recruitment_referral_source_id: 0,
+  referral_source_combo: "",
   recruitment_referring_physician_name: "",
   demographic_hispanic: "",
   demographic_primary_language: "",
@@ -69,9 +75,70 @@ export const DefaultSubjReferredData = {
 }
 export type SubjReferredData = typeof DefaultSubjReferredData
 
+export const DefaultLabMriData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  mri_scan_available: "",
+  mri_date_scanned: "",
+  mri_scanner_type: "",
+  mri_scanner_location: "",
+  vmri_analyzed: 0,
+  mri_notes: "",
+}
+export type LabMriData = typeof DefaultLabMriData;
+
+export const DefaultLabLpData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  lp_date_scheduled: "",
+  lp_date_extracted: "",
+  lp_adrc_vis: 0,
+  lp_ccs_extracted: 0,
+  lp_csfid: "",
+  lp_analyzed: "",
+  lp_date_ncrad_collected: "",
+  lp_date_local_lab_sent: "",
+  lp_notes: "",
+  lp_clinician: "",
+}
+export type LabLpData = typeof DefaultLabMriData;
+
+export const DefaultLabPetData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  pet_date_scanned: "",
+  pet_image_type: "",
+  pet_scan_available: "",
+  pet_analyzed: "",
+  pet_notes: "",
+  pet_tracer_type: "",
+}
+export type LabPetData = typeof DefaultLabMriData;
+
+export const DefaultLabPwvData = {
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 0,
+  protocol_id: 0,
+  pwv_date: "",
+  pwv_ADRCvis: "",
+  pwv_notes: "",
+}
+export type LabPwvData = typeof DefaultLabMriData;
+
 export const DefaultProtocolData = {
   id: 1,
-  status_id: 0,
+  status_combo: "",
   start_date: "",
   end_date: "",
   title: "",
@@ -84,7 +151,7 @@ export const DefaultProtocolInfoData = {
   description: "",
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
-  funding_src_id: 0,
+  funding_source_combo: "",
   funding_start_date: "",
   funding_end_date: "",
   grant_key: "",
@@ -114,7 +181,7 @@ export const DefaultProtocolInfoData = {
   subject_lang_english: false,
   subject_lang_spanish: false,
   subject_lang_bilingual: false,
-  scanner_type_id: 0,
+  scanner_type_combo: "",
   scanner_location: "",
   require_blood_work: false,
   require_mri: false,
@@ -130,16 +197,40 @@ export const DefaultProtocolInfoData = {
 export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
-  id: 1,
-  create_data: "",
+  id: 0,
+  create_date: "",
   create_by: "",
+  is_active: false,
+  inactive_date: "",
+  has_physician: false,
+  is_from_ucsd: false,
+  is_from_adrc: false,
+  is_promatora: false,
+  staff_type_id: 0,
+  staff_location_id: 0,
+  staff_url: "",
   first_name: "",
   middle_name: "",
   last_name: "",
+  credentials: "",
   organization: "",
   department: "",
+  medical_group: "",
+  outreach_speciality: "",
+  ucsd_mail_code: "",
+  email_primary: "",
+  email_alternate: "",
   tel_primary: "",
-  fax_primary: ""
+  tel_primary_ext: "",
+  fax_primary: "",
+  fax_primary_note: "",
+  address1_street1: "",
+  address1_street2: "",
+  address1_city: "",
+  address1_state: "",
+  address1_zip: "",
+  outreach_visit_date: "",
+  visit_notes: "",
 }
 export type StaffData = typeof DefaultStaffData
 
@@ -180,8 +271,8 @@ export const DefaultContactsData = {
   contact_type: "",
   relationship_with_subject: "",
   live_with_subject: false,
-  mailing_address: "",
-  contact_for_scheduling: "",
+  is_mailing_address_combo: "",
+  agree_contact_for_scheduling_combo: "",
   autopsy_contact: false,
   first_name: "",
   middle_name: "",

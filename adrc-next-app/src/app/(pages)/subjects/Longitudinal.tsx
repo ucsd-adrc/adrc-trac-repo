@@ -95,19 +95,31 @@ const MiddleSection: React.FC = () => {
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
-          <label>Anniversary Date:</label>
-          <input type="date" className="border rounded p-1 w-full" />
+          <label>Anniversary:</label>
+          <div className="flex">
+          <div className="w-1/4 pr-16">
+              <div className="pt-2">Month:</div>
+              <div className="pt-2">Day:</div>
+              <div className="pt-2">Year:</div>
+            </div>
+
+            <div className="w-1/3 pl-0">
+              <input type="text" className="border rounded p-1 w-full" />
+              <input type="text" className="border rounded p-1 w-full" />
+              <input type="text" className="border rounded p-1 w-full" />
+            </div>
+        </div>
         </div>
 
         <div className="w-1/2 pl-2">
           <label>Next Appointment:</label>
           <div className="flex">
-            <div className="w-1/2 pr-0">
-              <div>Month:</div>
-              <div>Year:</div>
+            <div className="w-1/4 pr-16">
+              <div className="pt-2">Month:</div>
+              <div className="pt-2">Year:</div>
             </div>
 
-            <div className="w-1/2 pl-0">
+            <div className="w-1/3 pl-0">
               <input type="text" className="border rounded p-1 w-full" />
               <input type="text" className="border rounded p-1 w-full" />
             </div>
@@ -143,7 +155,7 @@ const MiddleSection: React.FC = () => {
       </div>
       
       <div className="mb-4 ">
-        <label className='text-center'>Scheduling impacted by other enrollment:</label>
+        <label className='text-center'>Scheduling impacted by co-enrollment in other studies:</label>
         <textarea className="border rounded p-1 w-full" />
       </div>
     </div>

@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -124,7 +123,6 @@ func TestRecruitmentInfoClient_Create(t *testing.T) {
 
 func TestRecruitmentInfoClient_Update(t *testing.T) {
 	recruitmentInfoClient := db.NewRecruitmentInfoClient(testMgr.dbClient)
-	testDate := time.Date(2023, 5, 18, 0, 0, 0, 0, time.Local)
 	// invalidDate := time.Unix(0, 0)
 
 	tests := []struct {
@@ -198,28 +196,7 @@ func TestRecruitmentInfoClient_Update(t *testing.T) {
 			wantErr:         false,
 		},
 		{
-			name:            "[4 fkey id update check] id:1 (referral_source_id => 3): success",
-			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 3},
-			expectedFields:  map[string]interface{}{"referral_source_id": 3},
-			wantErr:         false,
-		},
-		{
-			name:            "[4 idempotency check] id:1 (referral_source_id => 3): success",
-			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 3},
-			expectedFields:  map[string]interface{}{"referral_source_id": 3},
-			wantErr:         false,
-		},
-		{
-			name:            "[4 cleanup \\ reset] id:1 (referral_source_id => 1): success",
-			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 1},
-			expectedFields:  map[string]interface{}{"referral_source_id": 1},
-			wantErr:         false,
-		},
-		{
-			name:            "[5 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
+			name:            "[4 check invalid id] id:0 (exclude_all_protocols => True): err no rows",
 			id:              0,
 			recruitmentInfo: domain.RecruitmentInfo{ExcludeAll: domain.NewBool(true)},
 			expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
@@ -232,13 +209,6 @@ func TestRecruitmentInfoClient_Update(t *testing.T) {
 		// 	expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
 		// 	wantErr:         true,
 		// },
-		{
-			name:            "[6 check invalid fkey id] id:1 (referral_source_id => 100): err",
-			id:              1,
-			recruitmentInfo: domain.RecruitmentInfo{ReferralSourceID: 100},
-			expectedFields:  map[string]interface{}{"referral_source_id": 100},
-			wantErr:         true,
-		},
 	}
 
 	for _, tc := range tests {
