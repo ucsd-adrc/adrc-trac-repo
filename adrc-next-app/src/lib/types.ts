@@ -298,6 +298,12 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultComboData = {
+  id: 0,
+  enum: ""
+}
+export type ComboData = typeof DefaultComboData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
