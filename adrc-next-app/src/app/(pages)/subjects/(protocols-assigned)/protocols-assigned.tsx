@@ -3,8 +3,8 @@ import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolAssignedData, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
-import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { COMBOS, ENDPOINTS, MAIN_PAGES} from "@/app/constants";
+import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 
 export function ADRCButton() {
@@ -41,6 +41,16 @@ export function ProtocolsAssigned({
       setData(table_data)
     })()
   }, [subject_id])
+
+  const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
+  const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
+  useEffect(() => {
+      getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboReferralSrc(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
+  }, [])
 
   return (
     <div className="m-5 space-y-5">
