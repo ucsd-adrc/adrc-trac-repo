@@ -52,6 +52,11 @@ export function ProtocolsAssigned({
       .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
   }, [])
 
+  const tableColumns = columns({
+    combo_referral_src: comboReferralSrc,
+    combo_subject_referred_status: comboSubjectReferredStatus
+  })
+
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex gap-2 justify-end">
@@ -59,7 +64,7 @@ export function ProtocolsAssigned({
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<ProtocolAssignedData> columns={columns} data={data} setData={setData} editable />
+        <DataTable<ProtocolAssignedData> columns={tableColumns} data={data} setData={setData} editable />
       </section>
     </div>
   );
