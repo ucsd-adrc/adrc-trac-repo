@@ -307,6 +307,14 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
 })
 
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: false },
+})
+
 export const LANGUAGES = [
   "English",
   "Spanish",
