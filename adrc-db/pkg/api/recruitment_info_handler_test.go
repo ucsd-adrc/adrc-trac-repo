@@ -99,6 +99,13 @@ func TestRecruitmentInfoHandler_PostRecruitmentInfo(t *testing.T) {
 			wantErr:  false,
 		},
 		{
+			name:     "[date parsing check] id:2 (exclude_all_date => \"\"): success",
+			id:       2,
+			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_date": domain.NullDate{}},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
 			name:     "[text upload check] id:2 (exclude_all_reason => \"test text change\"): success",
 			id:       2,
 			payload:  map[string]interface{}{"subject_id": 2, "exclude_all_reason": "test text change"},
