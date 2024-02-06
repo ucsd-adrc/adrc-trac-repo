@@ -12,7 +12,13 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
+  combo: `${BASE_URL}/combo`
 } as const
+
+export const COMBOS = {
+  referral_src: 'combo_referral_src',
+  subject_referred_status: 'combo_referred_status',
+}
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 

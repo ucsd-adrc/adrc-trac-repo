@@ -73,7 +73,7 @@ export async function getData<Data>(
 
 // TODO: consolidate similar parts together
 export async function getDataByID<Data>(
-  id: number, 
+  id: number | string, 
   endpoint: ValueOf<typeof ENDPOINTS>, 
   defaultData: Data,
   params?: Record<string, string>,
