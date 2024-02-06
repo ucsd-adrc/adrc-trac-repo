@@ -16,16 +16,16 @@ func TestScoreBblClient_ReadBySubjectID(t *testing.T) {
 		id   int64
 	}{
 		{
-			name: "GET subject_id 1",
-			id:   1,
+			name: "GET subject_id 100",
+			id:   100,
 		},
 		{
 			name: "GET subject_id 2",
 			id:   2,
 		},
 		{
-			name: "GET subject_id 0",
-			id:   0,
+			name: "GET subject_id 1000",
+			id:   1000,
 		},
 	}
 
