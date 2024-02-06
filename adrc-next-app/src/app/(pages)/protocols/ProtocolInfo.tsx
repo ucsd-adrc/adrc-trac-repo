@@ -2,7 +2,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { useEffect, useMemo } from "react";
-import { getDataByID, getFullName} from "@/lib/functions";
+import { getDataByID, getFullName, getInvestigatorName} from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 
@@ -38,7 +38,7 @@ export function ProtocolInfo({
     staff,
     ind
   ) => {
-    acc[ind+1] = getFullName(staff)
+    acc[ind+1] = getInvestigatorName(staff)
     return acc
   }, {0: ""}),
     [staffList]
@@ -68,7 +68,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={protocolInfoData.primary_investigator_id}
+            defaultValue={staffSearchList[protocolInfoData.primary_investigator_id]}
             onChange={changeHandler}
           />
           <Dropdown
@@ -77,7 +77,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={protocolInfoData.secondary_investigator_id}
+            defaultValue={staffSearchList[protocolInfoData.secondary_investigator_id]}
             onChange={changeHandler}
           />
         </div>

@@ -4,8 +4,12 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
-export function getPhysicianName(data: StaffData) {
+export function getRefPhysicianName(data: StaffData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
+}
+
+export function getInvestigatorName(data: StaffData) {
+  return `${data.last_name}, ${data.first_name} ${data.credentials}`
 }
 
 export function getFullName(data: NamedData) {
