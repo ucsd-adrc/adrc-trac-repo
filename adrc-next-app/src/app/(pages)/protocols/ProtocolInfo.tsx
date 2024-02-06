@@ -33,7 +33,10 @@ export function ProtocolInfo({
     })()
   }, [protocolId, setProtocolInfoData])
 
-  const staffSearchList = useMemo(() => staffList.reduce((
+  const staffSearchList = useMemo(() => staffList
+  .filter(staff => staff.last_name)
+  .sort((a, b) => getInvestigatorName(a) < getInvestigatorName(b) ? -1 : 1)
+  .reduce((
     acc: { [key: number]: string },
     staff,
     ind
