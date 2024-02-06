@@ -9,7 +9,8 @@ import {
   ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE
 } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
-import { getDataByID, useChangeHandler } from "@/lib/functions"
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
