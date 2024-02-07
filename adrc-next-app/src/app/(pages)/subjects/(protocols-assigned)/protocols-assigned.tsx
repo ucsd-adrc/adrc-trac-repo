@@ -3,8 +3,8 @@ import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
 import { ProtocolAssignedData, columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
-import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { COMBOS, ENDPOINTS, MAIN_PAGES} from "@/app/constants";
+import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 
 export function ADRCButton() {
@@ -42,6 +42,21 @@ export function ProtocolsAssigned({
     })()
   }, [subject_id])
 
+  const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
+  const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
+  useEffect(() => {
+      getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboReferralSrc(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
+  }, [])
+
+  const tableColumns = columns({
+    combo_referral_src: comboReferralSrc,
+    combo_subject_referred_status: comboSubjectReferredStatus
+  })
+
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex gap-2 justify-end">
@@ -49,7 +64,7 @@ export function ProtocolsAssigned({
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<ProtocolAssignedData> columns={columns} data={data} setData={setData} editable />
+        <DataTable<ProtocolAssignedData> columns={tableColumns} data={data} setData={setData} editable />
       </section>
     </div>
   );

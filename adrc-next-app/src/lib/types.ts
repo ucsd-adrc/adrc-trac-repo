@@ -22,6 +22,7 @@ export const DefaultRecruitmentInfoData = {
     referral_is_nonprof_combo: "",
     facilitating_program_combo: "",
     initial_contact_date: "",
+    referring_physician_name: "",
     referral_comments: "",
     comments: "",
     med_record_packet_mailed_date_1: "",
@@ -390,11 +391,19 @@ export const DefaultSubjectRegistry = {
     death_autopsy_notes: "",
 };
 
+export const DefaultComboData = {
+  id: 0,
+  enum: ""
+}
+export type ComboData = typeof DefaultComboData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
 };
+
+// TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
   return ([
     data.first_name,

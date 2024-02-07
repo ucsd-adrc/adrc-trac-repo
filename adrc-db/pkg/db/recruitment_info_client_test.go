@@ -89,6 +89,16 @@ func TestRecruitmentInfoClient_Create(t *testing.T) {
 			recruitmentInfo: domain.RecruitmentInfo{SubjectID: 1},
 			wantErr:         false,
 		},
+		{
+			name:            "New - ExcludeProtocols -> nullDate",
+			recruitmentInfo: domain.RecruitmentInfo{SubjectID: 1, ExcludeProtocolsDate: domain.NullDate{}},
+			wantErr:         false,
+		},
+		{
+			name:            "New - ExcludeProtocols -> testDate",
+			recruitmentInfo: domain.RecruitmentInfo{SubjectID: 1, ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: false}}},
+			wantErr:         false,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
