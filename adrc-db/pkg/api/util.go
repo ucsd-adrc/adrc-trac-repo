@@ -255,8 +255,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /score_bbl
 	r.Route(ScoreBblRoute, func(r chi.Router) {
 
-		r.Get("/", scoreBblHandler.GetScoreBbl)
-
 		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
 	})
 
