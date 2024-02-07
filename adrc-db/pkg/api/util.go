@@ -273,8 +273,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", subjectDemographicsHandler.GetSubjectDemographics)
-
 		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
 
 		r.Post("/", subjectDemographicsHandler.PostSubjectDemographics)
