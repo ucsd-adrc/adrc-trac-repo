@@ -1,14 +1,12 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type RecruitmentInfo struct {
 	ID                         int64      `json:"id" validate:"isdefault"`
-	CreateDate                 time.Time  `json:"create_date" validate:"omitempty"`
+	CreateDate                 NullDate   `json:"create_date" validate:"omitempty"`
 	CreateBy                   NullString `json:"create_by" validate:"omitempty"`
 	SubjectID                  int64      `json:"subject_id" validate:"required"`
 	ExcludeAll                 Bool       `json:"exclude_all_protocols"`
@@ -18,6 +16,7 @@ type RecruitmentInfo struct {
 	ReferralIsNonProfCombo     string     `json:"referral_is_nonprof_combo"`
 	FacilitatingProgramIDCombo string     `json:"facilitating_program_combo" validate:"omitempty"`
 	InitialContactDate         NullDate   `json:"initial_contact_date" validate:"omitempty"`
+	ReferringPhysicianName     NullString `json:"referring_physician_name" validate:"omitempty"`
 	ReferralComments           string     `json:"referral_comments"`
 	RecruitmentInfoComments    string     `json:"comments"`
 	PacketMailedDate1          NullDate   `json:"med_record_packet_mailed_date_1" validate:"omitempty"`

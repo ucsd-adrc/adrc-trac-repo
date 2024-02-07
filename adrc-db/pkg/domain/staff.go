@@ -50,6 +50,7 @@ type StaffLookup struct {
 	MiddleName  NullString `json:"middle_name"`
 	FirstName   NullString `json:"first_name" validate:"required"`
 	Credentials NullString `json:"credentials"`
+	IsActive    bool       `json:"is_active"`
 }
 
 type StaffAccessor interface {
