@@ -80,24 +80,24 @@ func TestContactsHandler_PatchContacts(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 bool update check] id:33 (live_with_subject => true): success",
+			name:     "[1 bool update check] id:33 (live_alone => true): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_with_subject": true},
-			expected: map[string]interface{}{"live_with_subject": true},
+			payload:  map[string]interface{}{"live_alone": true},
+			expected: map[string]interface{}{"live_alone": true},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:33 (live_with_subject => true): success",
+			name:     "[1 idempotency check] id:33 (live_alone => true): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_with_subject": true},
-			expected: map[string]interface{}{"live_with_subject": true},
+			payload:  map[string]interface{}{"live_alone": true},
+			expected: map[string]interface{}{"live_alone": true},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 cleanup \\ reset] id:33 (live_with_subject => false): success",
+			name:     "[1 cleanup \\ reset] id:33 (live_alone => false): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_with_subject": false},
-			expected: map[string]interface{}{"live_with_subject": false},
+			payload:  map[string]interface{}{"live_alone": false},
+			expected: map[string]interface{}{"live_alone": false},
 			wantErr:  false,
 		},
 		{

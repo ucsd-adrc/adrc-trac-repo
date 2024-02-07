@@ -46,7 +46,11 @@ export function Contacts({
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
     ENDPOINTS.contacts,
-    () => { }
+    (contact) => {
+      if (contact.contact_type == "") {
+        contact.contact_type = contactType
+      }
+    }
   )
 
   useEffect(() => {
@@ -59,12 +63,20 @@ export function Contacts({
           subject_id: subjectID
         })
 
+      let changed = false
       contactsInfo.forEach((contact) => {
         if (contact.contact_type == contactType) {
           setContactsData(contact)
-          console.log(contact)
+          changed = true
         }
       })
+
+      if (!changed) {
+        setContactsData({
+          ...DefaultContactsData,
+          subject_id: subjectID,
+        })
+      }
     })();
   }, [setContactsData, subjectID, contactType]);
 
