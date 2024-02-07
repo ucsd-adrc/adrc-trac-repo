@@ -75,6 +75,7 @@ export function Contacts({
         setContactsData({
           ...DefaultContactsData,
           subject_id: subjectID,
+          contact_type: contactType,
         })
       }
     })();
@@ -125,7 +126,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="w-fit"
-            defaultValue={state}
+            defaultValue={currContacts.contact_type}
           />
           {state === "Subject" ? (
             <FormField
