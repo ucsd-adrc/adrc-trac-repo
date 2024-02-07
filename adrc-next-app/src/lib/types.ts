@@ -203,6 +203,7 @@ export const DefaultStaffData = {
   first_name: "",
   middle_name: "",
   last_name: "",
+  credentials: "",
   organization: "",
   department: "",
   tel_primary: "",
@@ -311,6 +312,14 @@ export const DefaultStaffInfoData = {
   visit_notes: "",
 } 
 export type StaffInfoData = typeof DefaultStaffInfoData
+
+export const DefaultLocationInfo = {
+  suite: '',
+  room_no: '',
+  description: '',
+  sort_order: 0
+}
+export type LocationInfo = typeof DefaultLocationInfo;
 
 export type NamedData = {
     first_name: string;

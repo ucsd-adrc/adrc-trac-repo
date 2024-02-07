@@ -4,310 +4,13 @@ import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
 import { faker } from "@faker-js/faker";
-import { cn } from "@/lib/utils";
+import { cn, resolveParam } from "@/lib/utils";
 import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV, MAIN_PAGES } from "@/app/constants";
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { StaffData, StaffInfoData } from "@/lib/types";
 import Staff from "./Staff";
-
-function SearchBar() {
-  return (
-    <search className="flex-1">
-      <FormField
-        labelName="staffQuery"
-        labelPrompt="Search"
-        labelStyles="font-bold"
-        inputType="text"
-      />
-    </search>
-  );
-}
-
-
-
-const ADRCPhoneListButton = forwardRef<
-  HTMLButtonElement,
-  HTMLAttributes<HTMLButtonElement>
->(({ className, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className={cn("btn btn-padding", className)}
-    {...props}
-  >
-    ADRC Phone List
-  </button>
-))
-ADRCPhoneListButton.displayName = "Button"
-
-const StaffInfo = ({ className, ...props }: {
-  className?: HTMLProps<HTMLElement>["className"],
-} | & ComponentProps<'section'>) => {
-
-  const sectionStyles = "border border-blue-700 p-5"
-  const staffAffilStyles = "w-28"
-  const contactInfoStyles = "w-36"
-  const primInfoStyles = "w-16 whitespace-nowrap"
-
-  return (
-    <div className="space-y-5">
-      <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
-        <div className="flex gap-3 grow">
-          <div className="self-end w-10">Name</div>
-          <FormField
-            inputType="text"
-            labelName="fName"
-            labelPrompt="First"
-            className="grid flex-1"
-          />
-          <FormField
-            inputType="text"
-            labelName="mName"
-            labelPrompt="Middle"
-            className="grid flex-1"
-          />
-          <FormField
-            inputType="text"
-            labelName="lName"
-            labelPrompt="Last"
-            className="grid flex-1"
-          />
-          <FormField
-            inputType="text"
-            labelName="cred"
-            labelPrompt="Credential"
-            className="grid"
-          />
-        </div>
-        <div className="flex gap-3 flex-1 justify-end">
-          <FormField
-            inputType="number"
-            labelName="recID"
-            labelPrompt="Staff Rec ID"
-            labelStyles="whitespace-nowrap"
-            className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
-          />
-          <FormField
-            inputType="date"
-            labelName="recDate"
-            labelPrompt="Create Date"
-            labelStyles="whitespace-nowrap"
-            className="flex justify-between gap-3 lg:grid lg:gap-0"
-          />
-        </div>
-      </div>
-      <div className="space-y-5">
-        <div className="space-y-2">
-          <h2> Staff Affiliation/Characteristics </h2>
-          <div className={sectionStyles + " flex gap-3"}>
-            <div className="flex-1 grid gap-3">
-              <Dropdown
-                labelName="staffType"
-                labelPrompt="Staff Type"
-                labelStyles={staffAffilStyles}
-              />
-              <FormField
-                inputType="text"
-                labelName="org"
-                labelPrompt="Organization"
-                labelStyles={staffAffilStyles}
-              />
-              <FormField
-                inputType="text"
-                labelName="dept"
-                labelPrompt="Department"
-                labelStyles={staffAffilStyles}
-              />
-              <FormField
-                inputType="text"
-                labelName="medGrp"
-                labelPrompt="Medical Group"
-                labelStyles={staffAffilStyles}
-              />
-              <FormField
-                inputType="text"
-                labelName="spec"
-                labelPrompt="Specialty"
-                labelStyles={staffAffilStyles}
-              />
-              <div className="flex gap-5">
-                <Dropdown
-                  labelName="suiterm"
-                  labelPrompt="Suite/Rm"
-                  labelStyles={staffAffilStyles}
-                  inputStyles="w-48"
-                />
-                <FormField
-                  inputType="number"
-                  labelName="mailCode"
-                  labelPrompt="Mail Code"
-                  labelStyles="w-20"
-                />
-              </div>
-            </div>
-            <div className="flex-1 grid gap-3">
-              <FormField
-                inputType="date"
-                labelName="inactiveDate"
-                labelPrompt="Inactive"
-              />
-              <FormField
-                inputType="checkbox"
-                labelName="staffCharacteristics"
-                labelPrompt=""
-                inputStyles=""
-                checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
-                  is_active: false,
-                  is_physician: false,
-                  is_ucsd: false,
-                  is_adrc: false,
-                  is_promotora: false,
-                })}
-                className="grid gap-3 w-min -mt-3"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2> Contact Info </h2>
-          <div className={sectionStyles}>
-            <div className="grid grid-cols-7 gap-3">
-              <FormField
-                inputType="tel"
-                labelName="primTel"
-                labelPrompt="Primary Tel"
-                labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between self-end"
-              />
-              <FormField
-                inputType="number"
-                labelName="primExt"
-                labelPrompt="Ext"
-                className="col-span-1 grid gap-1"
-              />
-              <FormField
-                inputType="text"
-                labelName="primTelNote"
-                labelPrompt="Note"
-                className="col-span-2 grid gap-1"
-              />
-              <FormField
-                inputType="tel"
-                labelName="primFax"
-                labelPrompt="Primary Fax"
-                labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
-              />
-              <br />
-              <FormField
-                inputType="text"
-                labelName="primFaxNote"
-                labelPrompt=""
-                className="flex col-span-2"
-              />
-              <FormField
-                inputType="tel"
-                labelName="medRecTel"
-                labelPrompt="Med Records Tel"
-                labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
-              />
-              <FormField
-                inputType="tel"
-                labelName="medRecFax"
-                labelPrompt="Med Records Fax"
-                labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
-              />
-              <FormField
-                inputType="email"
-                labelName="primEmail"
-                labelPrompt="Primary Email"
-                labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
-              />
-              <FormField
-                inputType="email"
-                labelName="altEmail"
-                labelPrompt="Alternate Email"
-                labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
-              />
-              <FormField
-                inputType="url"
-                labelName="webSite"
-                labelPrompt="Web Site"
-                labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2> Primary Info </h2>
-          <div className={sectionStyles + " space-y-3"}>
-            <div className="flex gap-3">
-              <div className="flex-1 space-y-3">
-                <FormField
-                  inputType="text"
-                  labelName="street1"
-                  labelPrompt="Street 1"
-                  labelStyles={primInfoStyles}
-                />
-                <FormField
-                  inputType="text"
-                  labelName="street2"
-                  labelPrompt="Street 2"
-                  labelStyles={primInfoStyles}
-                />
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <FormField
-                inputType="text"
-                labelName="city"
-                labelPrompt="City"
-                labelStyles={primInfoStyles}
-                className="flex-1 flex gap-3 justify-between"
-              />
-              <Dropdown
-                labelName="state"
-                labelPrompt="State"
-                inputStyles="w-16"
-                datalist={ENUM_STATES_ABBREV}
-              />
-              <FormField
-                inputType="number"
-                labelName="zip"
-                labelPrompt="Zip"
-                inputStyles="w-24"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2>Outreach</h2>
-          <div className={sectionStyles + " space-y-3"}>
-            <FormField
-              inputType="date"
-              labelName="visitDate"
-              labelPrompt="Date outreach visit made"
-            />
-            <FormField
-              inputType="textarea"
-              labelName="visitNotes"
-              labelPrompt="Visit notes"
-              className="grid gap-1"
-            />
-          </div>
-        </div>
-      </div>
-    </div >);
-}
+import { redirect } from "next/navigation";
 
 async function getData(): Promise<StaffData[]> {
   // async fetch on protocols endpoint
@@ -323,15 +26,27 @@ async function getData(): Promise<StaffData[]> {
     data: StaffData[];
   }> = await res?.json()
 
-  // retrieve data from response
+  // retrieve data from response 
   const staffList = (await resp)?.data
 
   return staffList
 }
 
-export default async function Wrapper() {
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined }
+}) {
   const staffList = await getData()
+
+  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = staffList.findIndex(staff => staff.id === id)
+  if (index == -1 && id != 1 ) {
+    redirect(`${MAIN_PAGES["Professional Contacts"]}?id=1`)
+  }
+
   return <Staff
-    staffData={staffList}
+    initialIndex={index}
+    stafflist = {staffList}
   />
 }
