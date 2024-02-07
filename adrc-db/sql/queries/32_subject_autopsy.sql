@@ -8,7 +8,7 @@ SET
   demographic_sex_at_birth = 'Male'
 WHERE id = 100;
 
-INSERT INTO adrc.tbl_subject_contacts (id, subject_id, contact_type, relationship_with_subject, live_with_subject, mailing_address, contact_for_scheduling, autopsy_contact, first_name, middle_name, last_name, address_street1, address_street2, address_city, address_state, address_zip, comment, email_primary, email_secondary, tel_home, tel_work, tel_mobile, tel_other, preferred_phone)
+INSERT INTO adrc.tbl_subject_contacts (id, subject_id, contact_type, relationship_with_subject, live_with_subject, is_mailing_address_combo, agree_contact_for_scheduling_combo, autopsy_contact, first_name, middle_name, last_name, address_street1, address_street2, address_city, address_state, address_zip, comment, email_primary, email_secondary, tel_home, tel_work, tel_mobile, tel_other, preferred_phone)
 VALUES (
   100,
   1,

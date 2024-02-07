@@ -310,6 +310,86 @@ export const DefaultAutopsyData = {
 
 export type AutopsyData = typeof DefaultAutopsyData
 
+export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
+
+export const DefaultSubjectDemographics = {
+    id: 0,
+    dob: "",
+    demographic_sex_at_birth: "",
+    demographic_gender: "",
+    demographic_marital_status_combo: "",
+    demographic_handedness: "",
+    subject_occupation: "",
+    veteran: "",
+    demographic_race: "",
+    demographic_race_additional: "",
+    hispanic: "",
+    demographic_country_origin: "",
+    education_level: 0,
+    education_comment: "",
+    demographic_language_1: "",
+    demographic_language_1_degree: "",
+    demographic_language_2: "",
+    demographic_language_2_degree: "",
+    demographic_language_3: "",
+    demographic_language_3_degree: "",
+    demographic_language_testing: "",
+    demographic_language_caregiver: "",
+    subject_contact_type: "",
+};
+
+export type SubjectRegistryData = typeof DefaultSubjectRegistry;
+
+export const DefaultSubjectRegistry = {
+    id: 100,
+    naccid: "",
+    guid: "0",
+    ucsd_mrn: "",
+    status_of_registry_protocol: "",
+    enrollment_date: "",
+    status_date: "",
+    demographic_study_partner: "",
+    demographic_study_partner_registry_id: 0,
+    demographic_consent_caregiver: "",
+    demographic_agree_consent_surrogate_signed: "",
+    surrogate_date: "",
+    consents_homebound: false,
+    demographic_access_to_transportation: true,
+    demographic_agree_to_release_address_to_driver: false,
+    demographic_agree_outside_contact: "",
+    demographic_procedure_agree_experimental_medication: "",
+    demographic_procedure_consent_autopsy: "",
+    demographic_procedure_consent_autopsy_eyes: "",
+    demographic_procedure_consent_autopsy_chord: "",
+    demographic_procedure_agree_consent_imaging: "",
+    demographic_procedure_agree_consent_imaging_con: "",
+    demographic_procedure_agree_consent_imaging_note: "",
+    demographic_procedure_agree_lumbar_puncture: "",
+    demographic_procedure_agree_lumbar_puncture_con: "",
+    demographic_procedure_agree_consent_lumbar_puncture_note: "",
+    demographic_procedure_agree_consent_amyloid_imaging: "",
+    demographic_procedure_agree_consent_amyloid_imaging_con: "",
+    demographic_procedure_agree_consent_pet_note: "",
+    demographic_procedure_agree_consent_saliva: "",
+    demographic_procedure_agree_consent_saliva_con: "",
+    demographic_procedure_agree_consent_saliva_note: "",
+    demographic_procedure_agree_consent_stool: "",
+    demographic_procedure_agree_consent_skin_punch: "",
+    demographic_procedure_agree_consent_tcd_pwv: "",
+    demographic_consent_comment: "",
+    dod: "",
+    time_died: "",
+    cause_of_death: "",
+    where_died: "",
+    autopsy: "",
+    autopsy_letter_date_sent: "",
+    sympathy_letter_date_sent: "",
+    demographic_procedure_agree_body_donation: "",
+    path_id: "",
+    non_adc_autopsy: false,
+    death_autopsy_notes: "",
+};
+
 export type NamedData = {
     first_name: string;
     middle_name: string;

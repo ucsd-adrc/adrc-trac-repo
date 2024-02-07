@@ -21,9 +21,9 @@ select
 	dod`
 const autopsyOrderByClause = `order by id`
 
-var autopsyQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", autopsySelectClause, autopsyTablename, autopsyOrderByClause)
-var autopsyQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", autopsySelectClause, autopsyTablename, autopsyOrderByClause)
-var autopsyQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", autopsySelectClause, autopsyTablename, autopsyOrderByClause)
+var autopsyQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", AutopsySelectClause, autopsyTablename, autopsyOrderByClause)
+var autopsyQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", AutopsySelectClause, autopsyTablename, autopsyOrderByClause)
+var autopsyQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", AutopsySelectClause, autopsyTablename, autopsyOrderByClause)
 var autopsyQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s

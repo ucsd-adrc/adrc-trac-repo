@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.0.18",
-    "@react-pdf/renderer": "^3.1.17",
+    "@react-pdf/pdfkit": "^3.1.5",
+    "@react-pdf/renderer": "^3.3.7",
     "@tanstack/react-table": "^8.9.3",
     "@types/node": "20.4.1",
     "@types/react": "18.2.14",
