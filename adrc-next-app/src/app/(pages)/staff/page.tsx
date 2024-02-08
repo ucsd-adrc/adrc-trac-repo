@@ -1,4 +1,3 @@
-'use client'
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";

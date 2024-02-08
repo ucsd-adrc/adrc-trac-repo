@@ -290,11 +290,11 @@ const StaffInfo = ({
                 labelPrompt=""
                 inputStyles="justify-between"
                 checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
-                  is_active: false,
-                  is_physician: false,
-                  is_ucsd: false,
-                  is_adrc: false,
-                  is_promotora: false,
+                  is_active: staffData.is_active,
+                  is_physician: staffData.has_physician,
+                  is_ucsd: staffData.is_from_ucsd,
+                  is_adrc: staffData.is_from_adrc,
+                  is_promotora: staffData.is_promatora,
                 })}
                 className="grid gap-3 w-min -mt-3"
                 flipped
@@ -502,23 +502,6 @@ export default function Staff({
           <StaffInfo 
             staffId={data.id}
           />
-        </section>
-        <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
-          <button title="first" type="button" className="col btn btn-gray">
-            <ChevronDoubleLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="prev" type="button" className="col btn btn-gray">
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="next" type="button" className="col btn btn-gray">
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-          <button title="last" type="button" className="col btn btn-gray">
-            <ChevronDoubleRightIcon className="h-6 w-6" />
-          </button>
-          <button title="Add New" type="button" className="col btn btn-gray">
-            <PlusIcon className="h-6 w-6" />
-          </button>
         </section>
       </div>
     </main>
