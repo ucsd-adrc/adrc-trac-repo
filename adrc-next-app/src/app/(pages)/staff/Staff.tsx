@@ -4,9 +4,9 @@ import Dropdown from "@/components/ui/dropdown";
 import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { DefaultStaffData, DefaultStaffInfoData, getFullName, StaffData, StaffInfoData } from "@/lib/types";
-import { getDataByID, useChangeHandler, useIndexState } from "@/lib/functions";
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler, useIndexState } from "@/lib/hooks";
 
 function getStaff(data: StaffData) {
   return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
