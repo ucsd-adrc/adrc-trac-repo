@@ -11,6 +11,10 @@ export const ENDPOINTS = {
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
+  subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
+  subject_lab_lp: `${BASE_URL}/subject_lab_lp`,
+  subject_lab_pet: `${BASE_URL}/subject_lab_pet`,
+  subject_lab_pwv: `${BASE_URL}/subject_lab_pwv`,
   contacts: `${BASE_URL}/contacts`,
 } as const
 
