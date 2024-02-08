@@ -213,7 +213,6 @@ export const DefaultStaffData = {
   middle_name: "",
   last_name: "",
   credentials: "",
-  credentials: "",
   organization: "",
   department: "",
   medical_group: "",
