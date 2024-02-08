@@ -17,14 +17,14 @@ const subjectDemographicsIdUrlParam = "id"
 
 type SubjectDemographicsHandler struct {
 	subjectDemographicsClient domain.SubjectDemographicsAccessor
-	validate    *validator.Validate
+	validate                  *validator.Validate
 }
 
 // Constructs SubjectDemographicsHandler, passing in client for db interaction.
 func NewSubjectDemographicsHandler(subjectDemographicsClient domain.SubjectDemographicsAccessor, v *validator.Validate) *SubjectDemographicsHandler {
 	return &SubjectDemographicsHandler{
 		subjectDemographicsClient: subjectDemographicsClient,
-		validate:    v,
+		validate:                  v,
 	}
 }
 
@@ -54,3 +54,53 @@ func (handler *SubjectDemographicsHandler) GetSubjectDemographics(w http.Respons
 	render.Render(w, r, domain.GetSubjectDemographicsRenderer(demographics))
 }
 
+// Handle HTTP PATCH request for inserting a single subjectDemographics into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if subjectmedical was successfully updated.
+func (handler *SubjectDemographicsHandler) PatchSubjectDemographics(w http.ResponseWriter, r *http.Request) {
+	var subjectdemographics domain.SubjectDemographics
+
+	idParam := chi.URLParam(r, subjectDemographicsIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectDemographicsIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.SubjectDemographics](handler.validate, r, &subjectdemographics)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectDemographics, err := handler.subjectDemographicsClient.Update(id, subjectdemographics, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectDemographicsRenderer(resSubjectDemographics))
+}
+
+// Handle HTTP POST request for inserting a single subjectmedical into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjectmedical was successfully created.
+func (handler *SubjectDemographicsHandler) PostSubjectDemographics(w http.ResponseWriter, r *http.Request) {
+	var subjectdemographics domain.SubjectDemographics
+
+	if errRender := ParsePayloadPOST[domain.SubjectDemographics](handler.validate, r, &subjectdemographics); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.subjectDemographicsClient.Create(subjectdemographics)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectDemographicsRenderer(id))
+}

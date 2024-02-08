@@ -7,100 +7,100 @@ import (
 )
 
 type SubjectCognitive struct {
-	ID                        int64     `json:"id" validate:"isdefault"`
-	CreateDate                time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy                  string    `json:"create_by" validate:"omitempty"`
-	ContactMemoryProbOnsetYr  string    `json:"contact_memory_prob_onset_yr"`
-	ContactDX                 string    `json:"contact_dx"`
-	ContactDiagnosisDate      string    `json:"contact_diagnosis_date"`
-	ContactDXSource           string    `json:"contact_dx_source"`
-	MSBrainScan               string    `json:"ms_brainscan"`
-	MSBrainScanType           string    `json:"ms_brainscan_type"`
-	MSBrainScanDate           string    `json:"ms_brainscan_date"`
-	ContMemProbDesc           string    `json:"cont_memprob_desc"`
-	MMSE                      int64     `json:"mmse"`
-	MMSEDate                  NullDate  `json:"mmse_date" validate:"omitempty"`
-	MMSEComment               string    `json:"mmse_comment"`
-	MoCA                      int64     `json:"moca"`
-	MoCADate                  NullDate  `json:"mocadate" validate:"omitempty"`
-	MoCAComment               string    `json:"moca_comment"`
-	DRS                       int64     `json:"drs"`
-	DRSDate                   NullDate  `json:"drs_date" validate:"omitempty"`
-	DRSComment                string    `json:"drs_comment"`
-	MSDayDate                 string    `json:"ms_day_date"`
-	MSDayCategory             string    `json:"ms_day_category"`
-	MSDayWMSRImmediateRecallA string    `json:"ms_day_wms_r_immediate_recall_a"`
-	MSDayWMSRDelayedRecallA   string    `json:"ms_day_wms_r_delayed_recall_a"`
-	MoCAVisual                int64     `json:"moca_visual"`
-	MoCANaming                int64     `json:"moca_naming"`
-	MoCADigit                 int64     `json:"moca_digit"`
-	MoCAVigilance             int64     `json:"moca_vigilance"`
-	MoCASubstract             int64     `json:"moca_subtract"`
-	MoCARepetition            int64     `json:"moca_repetition"`
-	MoCAFluency               int64     `json:"moca_fluency"`
-	MoCAAbstract              int64     `json:"moca_abstract"`
-	MoCARecall                int64     `json:"moca_recall"`
-	MoCARecallCueCat          int64     `json:"moca_recall_cue_cat"`
-	MoCARecallCuechoice       int64     `json:"moca_recall_cue_choice"`
-	MoCAOrient                int64     `json:"moca_orient"`
-	MSDaySelfAssessQ1B        string    `json:"ms_day_self_assess_q1b"`
-	MSDaySelfAssessQ2B        string    `json:"ms_day_self_assess_q2b"`
-	MSDaySelfAssessQ3B        string    `json:"ms_day_self_assess_q3b"`
-	MSDaySelfAssessQ4B        string    `json:"ms_day_self_assess_q4b"`
-	MSDaySelfAssessQ5B        string    `json:"ms_day_self_assess_q5b"`
-	MSDaySelfAssessQ6B        string    `json:"ms_day_self_assess_q6b"`
-	MSDaySelfAssessQ7         string    `json:"ms_day_self_assess_q7"`
-	MSDaySelfAssessQ8         string    `json:"ms_day_self_assess_q8"`
-	MSDaySelfAssessQ9         string    `json:"ms_day_self_assess_q9"`
-	MSDaySelfAssessQ10        int64     `json:"ms_day_self_assess_q10"`
-	MSDaySelfAssessQ11        string    `json:"ms_day_self_assess_q11"`
-	ContactMemoryProb         string    `json:"contact_memory_prob"`
-	CERADTrial1               int       `json:"cerad_trial1"`
-	CERADTrial2               string    `json:"cerad_trial2"`
-	CERADTrial3               int       `json:"cerad_trial3"`
-	CERADDelay                int       `json:"cerad_delay"`
-	CERADRecog                int       `json:"cerad_recog"`
-	MSDayMMSE                 int       `json:"ms_day_mmse"`
-
-	LstMOCAYr     string   `json:"lstmocayr"`
-	LstMOCAdat    string   `json:"lstmocadat"`
-	LstMOCA       string   `json:"lstmoca"`
-	LstMMSYr      int      `json:"lstmmsyr"`
-	LstMMSdat     NullDate `json:"lstmmsdat" validate:"omitempty"`
-	LstMMS        int64    `json:"lstmms"`
-	LstDRSYr      int64    `json:"lstdrsyr"`
-	LstDRS        int64    `json:"lstdrs"`
-	LstCDRYr      int64    `json:"lstcdryr"`
-	LstCDRdat     NullDate `json:"lstcdrdat" validate:"omitempty"`
-	CDRGLOB       int64    `json:"cdrglob"`
-	LstCOGSTATYr  int64    `json:"lstcogstatyr"`
-	LstCOGSTATdat NullDate `json:"lstcogstatdat" validate:"omitempty"`
-	LstCOGSTAT    int64    `json:"lstcogstat"`
-	LstCOGMEMYr   int64    `json:"lstcogmemyr"`
-	LstCOGMEMdat  NullDate `json:"lstcogmemdat" validate:"omitempty"`
-	LstCOGMEM     int64    `json:"lstcogmem"`
-	LstCOGLANYr   int64    `json:"lstcoglanyr"`
-	LstCOGLANdat  NullDate `json:"lstcoglandat" validate:"omitempty"`
-	LstCOGLAN     int64    `json:"lstcoglan"`
-	LstCOGATTYr   int64    `json:"lstcogattyr"`
-	LstCOGATTdat  NullDate `json:"lstcogattdat" validate:"omitempty"`
-	LstCOGATT     int64    `json:"lstcogatt"`
-	LstCOGEXYr    int64    `json:"lstcogexyr"`
-	LstCOGEXdat   NullDate `json:"lstcogexdat" validate:"omitempty"`
-	LstCOGEX      int64    `json:"lstcogex"`
-	LstCOGVISYr   int64    `json:"lstcogvisyr"`
-	LstCOGVISdat  NullDate `json:"lstcogvisdat" validate:"omitempty"`
-	LstCOGVIS     int64    `json:"lstcogvis"`
-	LstDXNYr      string   `json:"lstdxnyr"`
-	LstDXNdat     string   `json:"lstdxndat"`
-	LstDXN        string   `json:"lstdxn"`
-	LstDxYr       int64    `json:"lstdxyr"`
-	LstDXDAT      NullDate `json:"lstdxdat" validate:"omitempty"`
-	MCIMEM        string   `json:"mcimem"`
-	MCILAN        string   `json:"mcilan"`
-	MCIATT        string   `json:"mciatt"`
-	MCIEX         string   `json:"mciex"`
-	MCIVIS        string   `json:"mcivis"`
+	ID                        					int64     	`json:"id" validate:"isdefault"`
+	CreateDate                					time.Time 	`json:"create_date" validate:"omitempty"`
+	CreateBy                  					NullString  `json:"create_by" validate:"required"`
+	Contact_memory_prob_onset_yr                NullString  `tbl:"tbl_subject_screen" json:"contact_memory_prob_onset_yr"`
+    Contact_dx                                  NullString	`tbl:"tbl_subject_screen" json:"contact_dx"`
+    Contact_diagnosis_date                      NullString	`tbl:"tbl_subject_screen" json:"contact_diagnosis_date"`
+    Contact_dx_source                           NullString	`tbl:"tbl_subject_screen" json:"contact_dx_source"`
+    Ms_brainscan                                NullString	`tbl:"tbl_subject_screen" json:"ms_brainscan"`
+    Ms_brainscan_type                           NullString	`tbl:"tbl_subject_screen" json:"ms_brainscan_type"`
+    Ms_brainscan_date                           NullString	`tbl:"tbl_subject_screen" json:"ms_brainscan_date"`
+    Cont_memprob_desc                           NullString	`tbl:"tbl_subject_screen" json:"cont_memprob_desc"`
+    Mmse                                        NullInt64	`tbl:"tbl_subject" json:"mmse"`
+    Mmse_date                                   NullDate	`tbl:"tbl_subject" json:"mmse_date"`
+    Mmse_comment                                NullString	`tbl:"tbl_subject" json:"mmse_comment"`
+    Moca                                        NullInt64	`tbl:"tbl_subject_screen" json:"moca"`
+    Moca_date                                   NullDate	`tbl:"tbl_subject_screen" json:"moca_date"`
+    Moca_comment                                NullString	`tbl:"tbl_subject_screen" json:"moca_comment"`
+    Drs                                         NullInt64	`tbl:"tbl_subject_screen" json:"drs"`
+    Drs_date                                    NullDate	`tbl:"tbl_subject_screen" json:"drs_date"`
+    Drs_comment                                 NullString	`tbl:"tbl_subject_screen" json:"drs_comment"`
+    Ms_day_date                                 NullString	`tbl:"tbl_subject_screen" json:"ms_day_date"`
+    Ms_day_category                             NullString	`tbl:"tbl_subject_screen" json:"ms_day_category"`
+    Ms_day_wms_r_immediate_recall_a             NullString	`tbl:"tbl_subject_screen" json:"ms_day_wms_r_immediate_recall_a"`
+    Ms_day_wms_r_delayed_recall_a               NullString	`tbl:"tbl_subject_screen" json:"ms_day_wms_r_delayed_recall_a"`
+    Moca_visual                                 NullInt64	`tbl:"tbl_subject_screen" json:"moca_visual"`
+    Moca_naming                                 NullInt64	`tbl:"tbl_subject_screen" json:"moca_naming"`
+    Moca_digit                                  NullInt64	`tbl:"tbl_subject_screen" json:"moca_digit"`
+    Moca_vigilance                              NullInt64	`tbl:"tbl_subject_screen" json:"moca_vigilance"`
+    Moca_subtract                               NullInt64	`tbl:"tbl_subject_screen" json:"moca_subtract"`
+    Moca_repetition                             NullInt64	`tbl:"tbl_subject_screen" json:"moca_repetition"`
+    Moca_fluency                                NullInt64	`tbl:"tbl_subject_screen" json:"moca_fluency"`
+    Moca_abstract                               NullInt64	`tbl:"tbl_subject_screen" json:"moca_abstract"`
+    Moca_recall                                 NullInt64	`tbl:"tbl_subject_screen" json:"moca_recall"`
+    Moca_recall_cue_cat                         NullInt64	`tbl:"tbl_subject_screen" json:"moca_recall_cue_cat"`
+    Moca_recall_cue_choice                      NullInt64	`tbl:"tbl_subject_screen" json:"moca_recall_cue_choice"`
+    Moca_orient                                 NullInt64	`tbl:"tbl_subject_screen" json:"moca_orient"`
+    Ms_day_self_assess_q1b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q1b"`
+    Ms_day_self_assess_q2b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q2b"`
+    Ms_day_self_assess_q3b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q3b"`
+    Ms_day_self_assess_q4b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q4b"`
+    Ms_day_self_assess_q5b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q5b"`
+    Ms_day_self_assess_q6b                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q6b"`
+    Ms_day_self_assess_q7                       NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q7"`
+    Ms_day_self_assess_q8                       NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q8"`
+    Ms_day_self_assess_q9                       NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q9"`
+    Ms_day_self_assess_q10                      NullInt64	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q10"`
+    Ms_day_self_assess_q11                      NullString	`tbl:"tbl_subject_screen" json:"ms_day_self_assess_q11"`
+    Contact_memory_prob                         NullString	`tbl:"tbl_subject_screen" json:"contact_memory_prob"`
+    Cerad_trial1                                NullInt64	`tbl:"tbl_subject_screen" json:"cerad_trial1"`
+    Cerad_trial2                                NullString	`tbl:"tbl_subject_screen" json:"cerad_trial2"`
+    Cerad_trial3                                NullInt64	`tbl:"tbl_subject_screen" json:"cerad_trial3"`
+    Cerad_delay                                 NullInt64	`tbl:"tbl_subject_screen" json:"cerad_delay"`
+    Cerad_recog                                 NullInt64	`tbl:"tbl_subject_screen" json:"cerad_recog"`
+    Ms_day_mmse                                 NullInt64	`tbl:"tbl_subject_screen" json:"ms_day_mmse"`
+    Lst_moca_yr                                 NullString	`tbl:"tbl_subject" json:"lst_moca_yr"`
+    Lst_moca_dat                                NullString	`tbl:"tbl_subject" json:"lst_moca_dat"`
+    Lst_moca                                    NullString	`tbl:"tbl_subject" json:"lst_moca"`
+    Lst_mms_yr                                  NullInt64	`tbl:"tbl_subject" json:"lst_mms_yr"`
+    Lst_mms_dat                                 NullDate	`tbl:"tbl_subject" json:"lst_mms_dat"`
+    Lst_mms                                     NullInt64	`tbl:"tbl_subject" json:"lst_mms"`
+    Lst_drs_yr                                  NullInt64	`tbl:"tbl_subject" json:"lst_drs_yr"`
+    Lst_drs_dat                                 NullDate	`tbl:"tbl_subject" json:"lst_drs_dat"`
+    Lst_drs                                     NullInt64	`tbl:"tbl_subject" json:"lst_drs"`
+    Lst_cdr_yr                                  NullInt64	`tbl:"tbl_subject" json:"lst_cdr_yr"`
+    Lst_cdr_dat                                 NullDate	`tbl:"tbl_subject" json:"lst_cdr_dat"`
+    Cdrglob                                     NullInt64	`tbl:"tbl_subject" json:"cdrglob"`
+    Lst_cog_stat_yr                             NullInt64	`tbl:"tbl_subject" json:"lst_cog_stat_yr"`
+    Lst_cog_stat_dat                            NullDate	`tbl:"tbl_subject" json:"lst_cog_stat_dat"`
+    Lst_cog_stat                                NullInt64	`tbl:"tbl_subject" json:"lst_cog_stat"`
+    Lst_cog_mem_yr                              NullInt64	`tbl:"tbl_subject" json:"lst_cog_mem_yr"`
+    Lst_cog_mem_dat                             NullDate	`tbl:"tbl_subject" json:"lst_cog_mem_dat"`
+    Lst_cog_mem                                 NullInt64	`tbl:"tbl_subject" json:"lst_cog_mem"`
+    Lst_cog_lan_yr                              NullInt64	`tbl:"tbl_subject" json:"lst_cog_lan_yr"`
+    Lst_cog_lan_dat                             NullDate	`tbl:"tbl_subject" json:"lst_cog_lan_dat"`
+    Lst_cog_lan                                 NullInt64	`tbl:"tbl_subject" json:"lst_cog_lan"`
+    Lst_cog_att_yr                              NullInt64	`tbl:"tbl_subject" json:"lst_cog_att_yr"`
+    Lst_cog_att_dat                             NullDate	`tbl:"tbl_subject" json:"lst_cog_att_dat"`
+    Lst_cog_att                                 NullInt64	`tbl:"tbl_subject" json:"lst_cog_att"`
+    Lst_cog_ex_yr                               NullInt64	`tbl:"tbl_subject" json:"lst_cog_ex_yr"`
+    Lst_cog_ex_dat                              NullDate	`tbl:"tbl_subject" json:"lst_cog_ex_dat"`
+    Lst_cog_ex                                  NullInt64	`tbl:"tbl_subject" json:"lst_cog_ex"`
+    Lst_cog_vis_yr                              NullInt64	`tbl:"tbl_subject" json:"lst_cog_vis_yr"`
+    Lst_cog_vis_dat                             NullDate	`tbl:"tbl_subject" json:"lst_cog_vis_dat"`
+    Lst_cog_vis                                 NullInt64	`tbl:"tbl_subject" json:"lst_cog_vis"`
+    Lst_dxn_yr                                  NullString	`tbl:"tbl_subject" json:"lst_dxn_yr"`
+    Lst_dxn_dat                                 NullString	`tbl:"tbl_subject" json:"lst_dxn_dat"`
+    Lst_dxn                                     NullString	`tbl:"tbl_subject" json:"lst_dxn"`
+    Lst_dx_yr                                   NullInt64	`tbl:"tbl_subject" json:"lst_dx_yr"`
+    Lst_dx_dat                                  NullDate	`tbl:"tbl_subject" json:"lst_dx_dat"`
+    Mcimem                                      NullString	`tbl:"tbl_subject" json:"mcimem"`
+    Mcilan                                      NullString	`tbl:"tbl_subject" json:"mcilan"`
+    Mciatt                                      NullString	`tbl:"tbl_subject" json:"mciatt"`
+    Mciex                                       NullString	`tbl:"tbl_subject" json:"mciex"`
+    Mcivis                                      NullString	`tbl:"tbl_subject" json:"mcivis"`
 }
 
 type SubjectCognitiveAccessor interface {
