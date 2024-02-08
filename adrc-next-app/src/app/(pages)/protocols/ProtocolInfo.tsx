@@ -60,9 +60,13 @@ export function ProtocolInfo({
           onKeyDown={changeHandler}
         />
         <Dropdown
-          labelName="primaryContact"
+          labelName="primary_contact_staff_id"
           labelPrompt="Primary Contact"
           labelStyles="w-[8rem]"
+          datalist={staffSearchList}
+          byID
+          defaultValue={protocolInfoData.primary_contact_staff_id}
+          onChange={changeHandler}
         />
         <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
