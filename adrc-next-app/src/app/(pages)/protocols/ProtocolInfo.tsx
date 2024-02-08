@@ -71,7 +71,8 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={staffSearchList[protocolInfoData.primary_investigator_id]}
+            byID
+            defaultValue={protocolInfoData.primary_investigator_id}
             onChange={changeHandler}
           />
           <Dropdown
@@ -80,7 +81,8 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
-            defaultValue={staffSearchList[protocolInfoData.secondary_investigator_id]}
+            byID
+            defaultValue={protocolInfoData.secondary_investigator_id}
             onChange={changeHandler}
           />
         </div>
