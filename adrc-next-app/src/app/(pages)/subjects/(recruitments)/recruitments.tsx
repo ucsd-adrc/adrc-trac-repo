@@ -12,7 +12,7 @@ import {
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
-import { getDataByID, getPhysicianName } from "@/lib/functions";
+import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
 export function ContactsButton() {
@@ -69,7 +69,7 @@ export function Recruitments({
   }, [setRecruitmentData, subjectID]);
 
   const physicianSearchList = useMemo(() => 
-  staffList.filter(staff => staff.is_active).map(getPhysicianName).sort(),
+  staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
   [staffList]
   )
 

@@ -12,6 +12,7 @@ export default function FormField({
   checkOptionsMap = {},
   radioOptionsMap = {},
   defaultValue,
+  readOnly = false,
   flipped = false,
   disabled = false,
   datalistID,
@@ -30,6 +31,7 @@ export default function FormField({
   checkOptionsMap?: { [key: string]: { label: string, checked: boolean } };
   radioOptionsMap?: { [key: string]: { label: string, checked: boolean, value: number }[] }
   defaultValue?: string | number | readonly string[];
+  readOnly?: boolean;
   flipped?: boolean;
   disabled?: boolean;
   datalistID?: string;
@@ -52,6 +54,7 @@ export default function FormField({
     }) => (
       <div key={label} className={cn("h-6 flex gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
         <input
+          readOnly={readOnly}
           title={label}
           type={inputType}
           name={key}
@@ -93,6 +96,7 @@ export default function FormField({
       <div className={labelStyles}> {labelPrompt}</div>
       {inputType == "textarea" ? (
         <textarea
+          readOnly={readOnly}
           name={labelName}
           rows={rows}
           className={"flex-1 " + (inputStyles ? inputStyles : "")}
@@ -104,6 +108,7 @@ export default function FormField({
         />
       ) : (
         <input
+          readOnly={readOnly}
           list={datalistID}
           type={inputType}
           name={labelName}
