@@ -140,6 +140,7 @@ function Header({
           />
         </div>
         <FormField
+          readOnly
           inputType="number"
           labelName="id"
           labelPrompt="Protocol ID"
