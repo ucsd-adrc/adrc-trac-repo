@@ -6,6 +6,8 @@ import DataTable from "@/components/ui/DataTable";
 import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { columns } from "./cog-column/columns";
 import {Popup} from './Popup';
+import { InformationCircleIcon } from '@heroicons/react/24/solid';
+import { Tooltip } from 'react-tooltip'
 
 interface AddRowButtonProps {
   onClick: () => void;
@@ -232,7 +234,18 @@ const updateData = (
   return (
     <div className="p-20 space-y-5">
       <div className="flex justify-center">
-        <h1>Cognitive Scores Summary</h1>
+        <h1 className="flex justify-between whitespace-nowrap">Cognitive Scores Summary&nbsp;<InformationCircleIcon className="cognitive-anchor-element h-5"/></h1>
+        <Tooltip anchorSelect=".cognitive-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+        <div className="col-span-2 justify-self-start">Acronyms:</div>
+        <div className="pr-2">LM-I</div> 
+        <div>Logical Memory - Immediate Recall</div> 
+        <div className="pr-2">LM-D</div> 
+        <div>Logical Memory - Delayed Recall</div>
+        <div className="pr-2">CS-I</div> 
+        <div>Craft Story - Immediate Recall</div> 
+        <div className="pr-2">CS-D</div> 
+        <div>Craft Story - Delayed Recall</div> 
+        </Tooltip>
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<SubjReferredData>
