@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 func TestSubjectRegistryClient_ReadBySubjectID(t *testing.T) {
@@ -46,6 +47,166 @@ func TestSubjectRegistryClient_ReadBySubjectID(t *testing.T) {
 			}
 
 			t.Logf("query sucessful, received: %s", jsonResult)
+		})
+	}
+}
+
+func TestSubjectRegistryClient_Update(t *testing.T) {
+	subjectRegistryClient := db.NewSubjectRegistryClient(testMgr.dbClient)
+
+	tests := []struct {
+		name            string
+		id              int64
+		subjectRegistry domain.SubjectRegistry
+		expectedFields  map[string]interface{}
+		wantErr         bool
+	}{
+		{
+			name:            "[1 bool update check] id:1 (consents_homebound => true): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
+			expectedFields:  map[string]interface{}{"consents_homebound": true},
+			wantErr:         false,
+		},
+		{
+			name:            "[1 idempotency check] id:1 (consents_homebound => true): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
+			expectedFields:  map[string]interface{}{"consents_homebound": true},
+			wantErr:         false,
+		},
+		{
+			name:            "[1 cleanup \\ reset] id:1 (consents_homebound => false): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: false},
+			expectedFields:  map[string]interface{}{"consents_homebound": false},
+			wantErr:         false,
+		},
+		{
+			name:            "[2 text update check] id:1 (ucsd_mrn => some id): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("some id")},
+			expectedFields:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("some id")},
+			wantErr:         false,
+		},
+		{
+			name:            "[2 idempotency check] id:1 (ucsd_mrn => some id): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("some id")},
+			expectedFields:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("some id")},
+			wantErr:         false,
+		},
+		{
+			name:            "[2 cleanup \\ reset] id:1 (ucsd_mrn => ''): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("")},
+			expectedFields:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("")},
+			wantErr:         false,
+		},
+		{
+			name:            "[3 date update check] id:1 (dod => TestDate): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{DOD: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:  map[string]interface{}{"dod": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[3 idempotency check] id:1 (dod => TestDate): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{DOD: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:  map[string]interface{}{"dod": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[3 cleanup \\ reset] id:1 (dod => Null): success",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{DOD: domain.NullDate{}},
+			expectedFields:  map[string]interface{}{"dod": domain.NullDate{}},
+			wantErr:         false,
+		},
+		{
+			name:            "[4 check invalid id] id:0 (consents_homebound: true): err no rows",
+			id:              0,
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
+			expectedFields:  map[string]interface{}{"consents_homebound": nil},
+			wantErr:         true,
+		},
+		// {
+		// 	name:            "[6 check invalid date] id:1 (exclude_all_date => Unix Epoch): err",
+		// 	id:              1,
+		// 	recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: invalidDate, Valid: true}}},
+		// 	expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
+		// 	wantErr:         true,
+		// },
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := subjectRegistryClient.Update(tc.id, tc.subjectRegistry, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.SubjectRegistry](got, tc.expectedFields, t)
+			}
+		})
+	}
+}
+
+func TestSubjectRegistryClient_Create(t *testing.T) {
+	subjectRegistryClient := db.NewSubjectRegistryClient(testMgr.dbClient)
+
+	tests := []struct {
+		name            string
+		subjectRegistry domain.SubjectRegistry
+		wantErr         bool
+	}{
+		{
+			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something"), FirstName: "John", LastName: "Doe"},
+			wantErr:         false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectRegistryClient.Create(tc.subjectRegistry)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectRegistryClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
 		})
 	}
 }

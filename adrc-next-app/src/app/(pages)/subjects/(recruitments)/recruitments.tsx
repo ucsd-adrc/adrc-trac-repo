@@ -3,8 +3,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { PhysicianData, columns } from "./columns";
-import { useEffect, useState } from "react";
-import { getDataByID, useChangeHandler } from "@/lib/functions"
+import { useEffect, useMemo, useState } from "react";
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
@@ -12,15 +11,19 @@ import {
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
-import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData } from "@/lib/types";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
+import { getDataByID, getPhysicianName } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
 export function Recruitments({
+  staffList,
   subjectID,
 }: {
+  staffList: StaffData[];
   subjectID: number;
 }) {
   const [tableData, setTableData] = useState<PhysicianData[]>([]);
@@ -64,6 +67,11 @@ export function Recruitments({
       setRecruitmentData(recInfo[0])
     })();
   }, [setRecruitmentData, subjectID]);
+
+  const physicianSearchList = useMemo(() => 
+  staffList.filter(staff => staff.is_active).map(getPhysicianName).sort(),
+  [staffList]
+  )
 
   const contactsBtn = <ContactsButton />;
 
@@ -133,30 +141,30 @@ export function Recruitments({
         <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
-              labelName="referral_source_id"
+              labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
-              defaultValue={recruitmentData.referral_source_id}
+              defaultValue={recruitmentData.referral_source_combo}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="referral_is_nonprof"
+              labelName="referral_is_nonprof_combo"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={recruitmentData.referral_is_nonprof ? 1 : 2}
+              defaultValue={recruitmentData.referral_is_nonprof_combo}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="facilitating_program_id"
+              labelName="facilitating_program_combo"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
-              defaultValue={recruitmentData.facilitating_program_id}
+              defaultValue={recruitmentData.facilitating_program_combo}
               onChange={changeHandler}
             />
           </div>
@@ -170,9 +178,12 @@ export function Recruitments({
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="initName"
+              labelName="referring_physician_name"
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
+              datalist={physicianSearchList}
+              defaultValue={recruitmentData.referring_physician_name}
+              onChange={changeHandler}
             />
             <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>

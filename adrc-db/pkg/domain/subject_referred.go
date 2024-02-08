@@ -14,7 +14,7 @@ type SubjectReferred struct {
 	ProtocolID             NullInt64  `json:"protocol_id" validate:"omitempty"`
 	ProtocolTitle          string     `json:"protocol_title"`
 	ProtocolKey            NullString `json:"protocol_key"`
-	StatusID               NullInt64  `json:"subject_referred_status_id" validate:"omitempty"`
+	StatusCombo            NullString `json:"subject_referred_status_combo" validate:"omitempty"`
 	StatusDate             NullDate   `json:"subject_referred_status_date" validate:"omitempty"`
 	StatusReason           NullString `json:"subject_referred_status_reason"`
 	StatusComment          NullString `json:"subject_referred_status_comment"`
@@ -22,7 +22,7 @@ type SubjectReferred struct {
 	LastName               string     `json:"last_name" validate:"required"`
 	RegtryId               NullInt64  `json:"regtry_id" validate:"omitempty"`
 	InitialContactDate     NullDate   `json:"initial_contact_date" validate:"omitempty"`
-	ReferralSourceID       NullInt64  `json:"referral_source_id" validate:"omitempty"`
+	ReferralSourceCombo    NullString `json:"referral_source_combo" validate:"omitempty"`
 	ReferringPhysicianName NullString `json:"referring_physician_name"`
 	HispanicStatus         NullString `json:"demographic_hispanic"`
 	PrimaryLanguage        NullString `json:"demographic_language_1"`

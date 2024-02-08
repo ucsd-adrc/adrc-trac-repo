@@ -2,7 +2,7 @@ ALTER TABLE adrc.tbl_subject
 ADD COLUMN dob                                                         DATE,
 ADD COLUMN demographic_sex_at_birth                                    VARCHAR(255),
 ADD COLUMN demographic_gender                                          VARCHAR(255),
-ADD COLUMN demographic_marital_status                                  VARCHAR(255),
+ADD COLUMN demographic_marital_status_combo                            VARCHAR(255),
 ADD COLUMN demographic_handedness                                      VARCHAR(255),
 ADD COLUMN subject_occupation                                          VARCHAR(255),
 ADD COLUMN veteran                                                     VARCHAR(255),

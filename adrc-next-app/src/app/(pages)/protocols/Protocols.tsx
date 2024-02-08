@@ -18,7 +18,8 @@ import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { generateChangeHandler, useIndexState } from "@/lib/functions";
+import { generateChangeHandler } from "@/lib/functions";
+import { useIndexState } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
 
 function getProtocolName(data: { id: number; title: string }) {
@@ -155,7 +156,7 @@ function Header({
           className="flex gap-3"
           inputStyles="w-0"
           datalist={Object.values(ENUM_PROTOCOL_STATUS)}
-          defaultValue={currProtocol.status_id}
+          defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
         <div className="flex gap-3">

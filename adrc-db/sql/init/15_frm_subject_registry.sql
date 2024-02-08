@@ -2,7 +2,6 @@ ALTER TABLE adrc.tbl_subject
 ADD COLUMN naccid                                                      VARCHAR(15),
 ADD COLUMN guid                                                        VARCHAR(255),
 ADD COLUMN ucsd_mrn                                                    VARCHAR(255),
-ADD COLUMN demographic_vip                                             VARCHAR(255),
 ADD COLUMN status_of_registry_protocol                                 VARCHAR(255),
 ADD COLUMN enrollment_date                                             DATE,
 ADD COLUMN status_date                                                 DATE,

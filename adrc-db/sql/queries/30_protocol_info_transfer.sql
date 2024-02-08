@@ -1,7 +1,7 @@
 UPDATE adrc.tbl_protocol AS dest
 SET
     description                         = protocol_description,
-    funding_src_id                      = B.id,
+    funding_source_combo                = funding_source,
     funding_start_date                  = funding_period_begin,
     funding_end_date                    = funding_period_end,
     grant_key                           = grant_number,
@@ -38,7 +38,7 @@ SET
     subject_lang_english        = english_only,
     subject_lang_spanish        = spanish_only,
     subject_lang_bilingual      = english_and_spanish,
-    scanner_type_id             = C.id,
+    scanner_type_combo          = "scannerType",
     scanner_location            = "scannerLocation",
     require_blood_work          = require_blood,
     require_mri                 = protocol_requires_mri,
@@ -47,10 +47,6 @@ SET
     require_other               = src.require_other,
     require_other_note          = src.require_other_note
 FROM transfer.tbl_protocol AS src
-LEFT JOIN adrc.combo_funding_src AS B
-    ON src.funding_source = B.enum
-LEFT JOIN adrc.combo_scanner_type AS C
-    ON src."scannerType" = C.enum
 WHERE dest.id = protocol_rec_id;
 
 SELECT SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));

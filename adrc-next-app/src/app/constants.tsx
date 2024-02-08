@@ -1,6 +1,5 @@
 import { CellContext } from "@tanstack/react-table"
 import Link from 'next/link'
-import { DefaultLocationInfo, LocationInfo } from "@/lib/types"
 
 const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
@@ -13,18 +12,13 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
+  combo: `${BASE_URL}/combo`
 } as const
 
-export const MAIN_PAGES = {
-  Home: "/",
-  Protocols: "/protocols",
-  Subjects: "/subjects",
-  "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
-  Administration: "/administration",
-} as const
-
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
+export const COMBOS = {
+  referral_src: 'combo_referral_src',
+  subject_referred_status: 'combo_referred_status',
+}
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -50,6 +44,41 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
     👓
   </Link>
 }
+
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
+}
+
+export const MAIN_PAGES = {
+  Home: "/",
+  Protocols: "/protocols",
+  Subjects: "/subjects",
+  "Professional Contacts": "/staff",
+  "Subject Reports": "/subject-reports",
+  Administration: "/administration",
+} as const
+
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
 
 export const ENUM_YES_NO = {
   0: "",
@@ -408,34 +437,6 @@ export const REPORT_BUTTONS_MAILING = {
   "tbl_subject_contacts_list": "",
  } as const
 
-export const ENUM_CONTACT_PREF_PHONE = {
-  0: '',
-  1: 'Home',
-  2: 'Work',
-  3: 'Mobile',
-  4: 'Other',
-} as const
-
-export const ENUM_CONTACT_RELATIONSHIP = {
-  0: '',
-  1: 'Partner',
-  2: 'Sibling',
-  3: 'Other NON RELATIVE',
-  4: 'Child',
-  5: 'Other relative',
-  6: 'Ex-spouse',
-  7: 'Parent',
-  8: 'Spouse',
-  9: 'In-law',
-} as const
-
-export const ENUM_CONTACT_FACILITY_TYPE = {
-  0: '',
-  1: 'Independent Living',
-  2: 'Assisted Living',
-  3: 'SNF',
-} as const
-
 export const ENUM_COMBO_STAFF_TYPE = {
   1: "Unknown",
   2: "ADRC-Staff",
@@ -447,6 +448,14 @@ export const ENUM_COMBO_STAFF_TYPE = {
   8: "Community Partner",
   9: "ADRC-related P.I"
 } as const
+
+const DefaultLocationInfo = {
+  suite: '',
+  room_no: '',
+  description: '',
+  sort_order: 0
+}
+type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
   0: DefaultLocationInfo,
@@ -500,4 +509,30 @@ export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
   48: {suite: 'C129', room_no: 'L #1', description: 'Lobby - Front Entrance', sort_order:0},
   50: {suite: 'C212', room_no: 'HML', description: 'HML', sort_order: 0}
 } as const;
+export const ENUM_CONTACT_PREF_PHONE = {
+  0: '',
+  1: 'Home',
+  2: 'Work',
+  3: 'Mobile',
+  4: 'Other',
+} as const
 
+export const ENUM_CONTACT_RELATIONSHIP = {
+  0: '',
+  1: 'Partner',
+  2: 'Sibling',
+  3: 'Other NON RELATIVE',
+  4: 'Child',
+  5: 'Other relative',
+  6: 'Ex-spouse',
+  7: 'Parent',
+  8: 'Spouse',
+  9: 'In-law',
+} as const
+
+export const ENUM_CONTACT_FACILITY_TYPE = {
+  0: '',
+  1: 'Independent Living',
+  2: 'Assisted Living',
+  3: 'SNF',
+} as const

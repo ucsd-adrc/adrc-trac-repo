@@ -15,9 +15,7 @@ CREATE TABLE adrc.tbl_protocol
         CONSTRAINT tbl_protocol_secondary_investigator_staff_id_fk
             REFERENCES adrc.tbl_staff
             ON UPDATE CASCADE,
-    status_id                      INTEGER
-        REFERENCES adrc.combo_protocol_status
-            ON UPDATE CASCADE,
+    status_combo                   VARCHAR(255),
     start_date                     DATE,
     end_date                       DATE,
     title                          VARCHAR(255),
