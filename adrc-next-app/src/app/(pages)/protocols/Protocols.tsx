@@ -151,7 +151,7 @@ function Header({
       </div>
       <div className="grid lg:grid-flow-col gap-3">
         <Dropdown
-          labelName="status_id"
+          labelName="status_combo"
           labelPrompt="Status"
           labelStyles="w-[12rem]"
           className="flex gap-3"
