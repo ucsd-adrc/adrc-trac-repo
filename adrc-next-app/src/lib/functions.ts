@@ -137,7 +137,7 @@ export function parseChange<Data extends { id: number }>(
         case 'checkbox':
           return checked
         case 'select-one':
-          return /\d+/.test(value) ? Number(value) : String(value)
+          return /^\d+$/.test(value) ? Number(value) : String(value)
         case 'number':
         case 'radio':
           return Number(value)
