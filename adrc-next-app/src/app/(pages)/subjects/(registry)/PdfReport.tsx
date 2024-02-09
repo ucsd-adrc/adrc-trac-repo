@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
 });
 
 
-export default function MyPdfReport({ 
+export function AutopsyReportPdf({ 
   subject_id 
 }: {
   subject_id: number

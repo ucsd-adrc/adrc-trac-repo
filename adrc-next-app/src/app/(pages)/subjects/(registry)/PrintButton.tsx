@@ -1,6 +1,6 @@
 import React from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import PdfReport from './PdfReport';
+import { AutopsyReportPdf } from './PdfReport';
 import { FILENAMES } from '@/app/constants';
 
 export function PrintButton({
@@ -10,7 +10,7 @@ export function PrintButton({
 }) {
   return (
     <PDFDownloadLink 
-      document={ <PdfReport subject_id={subject_id} /> } 
+      document={ <AutopsyReportPdf subject_id={subject_id} /> } 
       fileName={ FILENAMES.autopsy_report }
     >
       {({ blob, url, loading, error }) => (
