@@ -1,5 +1,6 @@
 import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
+import { Tooltip } from 'react-tooltip'
 
 export interface CognitiveData {
   ardc_visit_number: string,
@@ -47,19 +48,43 @@ export const columns: ColumnDef<CognitiveData>[] = [
   },
   {
     accessorKey: 'immed_1',
-    header: 'LM\u2011I',
+    header: props => (
+      <span className="lm-i-anchor-element">{'LM\u2011I'} 
+      <Tooltip anchorSelect=".lm-i-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <div>Logical Memory - Immediate Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'delay_1',
-    header: 'LM\u2011D',
+    header: props => (
+      <span className="lm-d-anchor-element">{'LM\u2011D'} 
+      <Tooltip anchorSelect=".lm-d-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <div>Logical Memory - Delayed Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'immed_2',
-    header: 'CS\u2011I',
+    header: props => (
+      <span className="cs-i-anchor-element">{'CS\u2011I'} 
+      <Tooltip anchorSelect=".cs-i-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <div>Craft Story - Immediate Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'delay_2',
-    header: 'CS\u2011D',
+    header: props => (
+      <span className="cs-d-anchor-element">{'CS\u2011D'} 
+      <Tooltip anchorSelect=".cs-d-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <div>Craft Story - Delayed Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'subjective_complaint',
