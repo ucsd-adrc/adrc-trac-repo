@@ -72,7 +72,7 @@ const MyPdfReport: React.FC<MyPdfReportProps> = ({ subject_id }) => {
   useEffect(() => {
     (async () => {
       const subjectContactInfo = await getDataByID(
-        1,
+        subject_id,
         ENDPOINTS.contacts,
         DefaultContactsData
       );

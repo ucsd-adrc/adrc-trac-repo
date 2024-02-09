@@ -2,9 +2,13 @@ import Dropdown from "@/components/ui/dropdown";
 import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, ENUM_COMBO_YES_NO_UNKNOWN} from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import React from "react";
-import PrintButton from "./PrintButton";
+import { PrintButton } from "./PrintButton";
 
-export default function Registry() {
+export default function Registry({
+    subject_id
+}: {
+    subject_id: number
+}) {
     return (
         <div className="p-10">
             <div className="flex flex-col items-center justify-center">
@@ -398,7 +402,7 @@ export default function Registry() {
                             className='flex flex-col items-center justify-center'
                             inputStyles='min-h-[14.5rem] w-[27rem] mt-[1rem]'
                         />
-                       <PrintButton />
+                       <PrintButton subject_id={subject_id} />
                     </div>
                 </div>
             </div>
