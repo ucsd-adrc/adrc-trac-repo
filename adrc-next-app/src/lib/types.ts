@@ -383,7 +383,7 @@ export const DefaultComboData = {
 }
 export type ComboData = typeof DefaultComboData
 
-export const DefaultAutopsyData = {
+export const DefaultAutopsyReportData = {
   id: "",
   regtry_id: "",
   first_name: "",
@@ -405,7 +405,7 @@ export const DefaultAutopsyData = {
   address_zip: ""
 }
 
-export type AutopsyData = typeof DefaultAutopsyData
+export type AutopsyReportData = typeof DefaultAutopsyReportData
 
 export type NamedData = {
     first_name: string;

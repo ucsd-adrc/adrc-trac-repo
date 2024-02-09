@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
 import { ENDPOINTS } from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
-import { AutopsyData, DefaultAutopsyData } from "@/lib/types";
+import { AutopsyReportData, DefaultAutopsyReportData } from "@/lib/types";
 
 const styles = StyleSheet.create({
   page: {
@@ -52,13 +52,13 @@ export default function MyPdfReport({
   subject_id: number
 }) {  
 
-  const [data, setData] = useState<AutopsyData>(DefaultAutopsyData)
+  const [data, setData] = useState<AutopsyReportData>(DefaultAutopsyReportData)
 
   useEffect(() => {
     getDataByID(
       subject_id,
       ENDPOINTS.autopsy,
-      DefaultAutopsyData
+      DefaultAutopsyReportData
     ).then(
       responseData => setData(responseData[0])
     )
