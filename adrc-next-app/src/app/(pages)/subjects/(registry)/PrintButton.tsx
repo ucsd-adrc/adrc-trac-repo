@@ -1,6 +1,6 @@
 import React from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import { AutopsyReportPdf } from './PdfReport';
+import { AutopsyReportPdf } from '@/components/ui/ReportPDF';
 import { FILENAMES } from '@/app/constants';
 
 export function PrintButton({
