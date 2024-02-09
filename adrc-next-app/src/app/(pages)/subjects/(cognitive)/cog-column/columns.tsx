@@ -50,7 +50,7 @@ export const columns: ColumnDef<CognitiveData>[] = [
     accessorKey: 'immed_1',
     header: props => (
       <span className="lm-i-anchor-element">{'LM\u2011I'} 
-      <Tooltip anchorSelect=".lm-i-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <Tooltip anchorSelect=".lm-i-anchor-element">
       <div>Logical Memory - Immediate Recall</div> 
       </Tooltip>
       </span>
@@ -60,7 +60,7 @@ export const columns: ColumnDef<CognitiveData>[] = [
     accessorKey: 'delay_1',
     header: props => (
       <span className="lm-d-anchor-element">{'LM\u2011D'} 
-      <Tooltip anchorSelect=".lm-d-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <Tooltip anchorSelect=".lm-d-anchor-element">
       <div>Logical Memory - Delayed Recall</div> 
       </Tooltip>
       </span>
@@ -70,7 +70,7 @@ export const columns: ColumnDef<CognitiveData>[] = [
     accessorKey: 'immed_2',
     header: props => (
       <span className="cs-i-anchor-element">{'CS\u2011I'} 
-      <Tooltip anchorSelect=".cs-i-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <Tooltip anchorSelect=".cs-i-anchor-element">
       <div>Craft Story - Immediate Recall</div> 
       </Tooltip>
       </span>
@@ -80,7 +80,7 @@ export const columns: ColumnDef<CognitiveData>[] = [
     accessorKey: 'delay_2',
     header: props => (
       <span className="cs-d-anchor-element">{'CS\u2011D'} 
-      <Tooltip anchorSelect=".cs-d-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+      <Tooltip anchorSelect=".cs-d-anchor-element">
       <div>Craft Story - Delayed Recall</div> 
       </Tooltip>
       </span>
