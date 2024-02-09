@@ -25,16 +25,16 @@ func TestAutopsyClient_ReadByID(t *testing.T) {
 			wantErr:        false,
 		},
 		{
-			name:           "GET id 2",
+			name:           "GET id 2 (empty)",
 			id:             2,
 			expectedFields: map[string]interface{}{"id": int64(2)},
-			wantErr:        false,
+			wantErr:        true,
 		},
 		{
-			name:           "GET id 0",
+			name:           "GET id 0 (empty)",
 			id:             0,
 			expectedFields: map[string]interface{}{"id": int64(0)},
-			wantErr:        false,
+			wantErr:        true,
 		},
 	}
 
@@ -57,22 +57,4 @@ func TestAutopsyClient_ReadByID(t *testing.T) {
 			}
 		})
 	}
-}
-
-func TestAutopsyClient_ReadAll(t *testing.T) {
-	t.Parallel()
-	autopsyClient := db.NewAutopsyClient(testMgr.dbClient)
-
-	autopsies, err := autopsyClient.ReadAll()
-	if err != nil {
-		t.Fatalf("query failed, error: %s", err)
-	}
-
-	t.Logf("query successful, received autopsy count: %d", len(autopsies))
-
-	_, err = json.MarshalIndent(autopsies, "\n", "  ")
-	if err != nil {
-		t.Fatalf("json encoding failed, error: %s", err)
-	}
-	// t.Logf("query successful, received: %s", jsonResult)
 }

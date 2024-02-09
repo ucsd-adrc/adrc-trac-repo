@@ -348,19 +348,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /autopsy
 	r.Route(AutopsyRoute, func(r chi.Router) {
-		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
-
-		r.Get("/", autopsyHandler.GetAutopsies)
-
 		r.Get("/{id}", autopsyHandler.GetAutopsy)
-
-		r.Post("/", autopsyHandler.PostAutopsy)
-
-		r.Patch("/{id}", autopsyHandler.PatchAutopsy)
-
-		r.Delete("/", autopsyHandler.DeleteAllAutopsies)
-
-		r.Delete("/{id}", autopsyHandler.DeleteAutopsy)
 	})
 
 	// Route for endpoint: /combo

@@ -1,7 +1,7 @@
 package api_test
 
 import (
-	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 
@@ -10,59 +10,56 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedAutopsyBody(client domain.AutopsyAccessor, id int64, t *testing.T) string {
-	autopsy, err := client.ReadByID(id)
-	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
-	}
-
-	response, err := json.Marshal(domain.GetAutopsyRenderer([]domain.Autopsy{autopsy}))
-	if err != nil {
-		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
-	}
-
-	return string(response)
-}
-
 func TestAutopsyHandler_GetAutopsy(t *testing.T) {
 	client := db.NewAutopsyClient(testMgr.dbClient)
 	handler := api.NewAutopsyHandler(client, testMgr.v)
 
-	tests := []handlerTestCase{
+	tests := []struct {
+		name     string
+		id       int64
+		expected map[string]interface{}
+		wantErr  bool
+	}{
 		{
-			name:           "OK_1",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/autopsy/1", nil), map[string]string{"id": "1"}),
-			expectedBody:   generateExpectedAutopsyBody(client, 1, t),
-			expectedHeader: jsonHeader,
+			name:     "OK_1",
+			id:       1,
+			expected: map[string]interface{}{"id": int64(1), "regtry_id": domain.NewNullInt64(8352)},
+			wantErr:  false,
 		},
 		{
-			name:           "OK_2",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/autopsy/2", nil), map[string]string{"id": "2"}),
-			expectedBody:   generateExpectedAutopsyBody(client, 2, t),
-			expectedHeader: jsonHeader,
+			name:     "OK_4",
+			id:       4,
+			expected: map[string]interface{}{"id": int64(4), "regtry_id": domain.NewNullInt64(4)},
+			wantErr:  false,
 		},
 		{
-			name:           "OK_3",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/autopsy/3", nil), map[string]string{"id": "3"}),
-			expectedBody:   generateExpectedAutopsyBody(client, 3, t),
-			expectedHeader: jsonHeader,
+			name:     "OK_13552",
+			id:       13552,
+			expected: map[string]interface{}{"id": int64(13552), "regtry_id": domain.NewNullInt64(0), "middle_name": domain.NewNullString("SOTO")},
+			wantErr:  false,
 		},
 		{
-			name:           "OK_EMPTY_0",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/autopsy/0", nil), map[string]string{"id": "0"}),
-			expectedBody:   generateExpectedAutopsyBody(client, 0, t),
-			expectedHeader: jsonHeader,
+			name:     "EMPTY_0",
+			id:       0,
+			expected: map[string]interface{}{},
+			wantErr:  true,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			handler.GetAutopsy(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
+			emptyPayload := map[string]interface{}{}
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.AutopsyRoute, "GET", emptyPayload, params, t)
+			handler.GetAutopsy(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.Autopsy](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }

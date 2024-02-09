@@ -5,58 +5,34 @@ import (
 )
 
 type Autopsy struct {
-	ID          int64    `json:"id" validate:"isdefault"`
-	RegtryId    int64    `json:"regtry_id" validate:"omitempty"`
-	FirstName   string   `json:"first_name" validate:"required"`
-	MiddleName  string   `json:"middle_name"`
-	LastName    string   `json:"last_name" validate:"required"`
-	DateOfBirth NullDate `json:"dob" validate:"omitempty"`
-	DOD         NullDate `json:"dod"`
-	Gender      string   `json:"demographic_gender"`
+	ID                  int64      `json:"id" validate:"isdefault"`
+	RegtryId            NullInt64  `json:"regtry_id"`
+	FirstName           string     `json:"first_name" validate:"required"`
+	MiddleName          NullString `json:"middle_name"`
+	LastName            string     `json:"last_name" validate:"required"`
+	DateOfBirth         NullDate   `json:"dob" validate:"omitempty"`
+	Age                 NullInt64  `json:"age"`
+	DOD                 NullDate   `json:"dod" validate:"omitempty"`
+	SexAtBirth          NullString `json:"demographic_sex_at_birth"`
+	Gender              NullString `json:"demographic_gender"`
+	ContactFirstName    NullString `json:"contact_first_name"`
+	ContactLastName     NullString `json:"contact_last_name"`
+	ContactType         NullString `json:"contact_type"`
+	ContactRelationship NullString `json:"relationship_with_subject"`
+	AddressStreet1      NullString `json:"address_street1"`
+	AddressStreet2      NullString `json:"address_street2"`
+	AddressCity         NullString `json:"address_city"`
+	AddressState        NullString `json:"address_state"`
+	AddressZip          NullString `json:"address_zip"`
 }
 
 type AutopsyAccessor interface {
 	ReadByID(id int64) (Autopsy, error)
-	ReadAll() ([]Autopsy, error)
-	ReadRange(int64, int64) ([]Autopsy, int64, error)
-	Create(autopsy Autopsy) (int64, error)
-	Update(id int64, autopsy Autopsy, fields []string) (Autopsy, error)
-	DeleteByID(id int64) error
-	DeleteAll() error
 }
 
 func GetAutopsyRenderer(autopsies []Autopsy) render.Renderer {
 	return &getRenderer[Autopsy]{
 		Data:           autopsies,
 		HTTPStatusCode: 200,
-	}
-}
-
-func GetAutopsyRangeRenderer(autopsies []Autopsy, total int64, offset int64) render.Renderer {
-	return &getRangeRenderer[Autopsy]{
-		Data:           autopsies,
-		Offset:         offset,
-		Total:          total,
-		HTTPStatusCode: 200,
-	}
-}
-
-func PostAutopsyRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
-		HTTPStatusCode: 201,
-	}
-}
-
-func PatchAutopsyRenderer(autopsy Autopsy) render.Renderer {
-	return &patchRenderer[Autopsy]{
-		HTTPStatusCode: 200,
-		Data:           autopsy,
-	}
-}
-
-func DeleteAutopsyRenderer() render.Renderer {
-	return &deleteRenderer{
-		HTTPStatusCode: 204,
 	}
 }
