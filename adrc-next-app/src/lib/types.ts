@@ -297,19 +297,6 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
-export const DefaultAutopsyData = {
-  id: 1,
-  regtry_id: 0,
-  first_name: "",
-  middle_name: "",
-  last_name: "",
-  dob: "",
-  dod: "",
-  demographic_sex_at_birth: ""
-}
-
-export type AutopsyData = typeof DefaultAutopsyData
-
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectDemographics = {
@@ -395,6 +382,30 @@ export const DefaultComboData = {
   enum: ""
 }
 export type ComboData = typeof DefaultComboData
+
+export const DefaultAutopsyData = {
+  id: "",
+  regtry_id: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  age: "",
+  dod: "",
+  demographic_sex_at_birth: "",
+  demographic_gender: "",
+  contact_first_name: "",
+  contact_last_name: "",
+  contact_type: "",
+  relationship_with_subject: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: ""
+}
+
+export type AutopsyData = typeof DefaultAutopsyData
 
 export type NamedData = {
     first_name: string;
