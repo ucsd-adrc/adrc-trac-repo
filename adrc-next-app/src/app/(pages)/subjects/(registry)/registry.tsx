@@ -78,7 +78,7 @@ export default function Registry() {
                     <FormField
                         inputType="text"
                         labelName="studyParterRegistryId"
-                        labelPrompt="ADRCID"
+                        labelPrompt="Study Partner ADRCID"
                         labelStyles="w-[14rem]"
                         defaultValue={"NIHRC933UUFPW"}
                         inputStyles="w-[9rem]"

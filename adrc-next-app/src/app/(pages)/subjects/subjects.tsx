@@ -186,7 +186,7 @@ function Header({
             <FormField
               inputType="number"
               labelName="adrcNum"
-              labelPrompt="ADRC #"
+              labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
               defaultValue={String(currSubject.regtry_id)}
