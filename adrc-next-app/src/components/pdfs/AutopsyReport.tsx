@@ -47,22 +47,10 @@ const styles = StyleSheet.create({
 
 
 export default function AutopsyReport({ 
-  subject_id 
+  data
 }: {
-  subject_id: number
+  data: AutopsyReportData
 }) {  
-
-  const [data, setData] = useState<AutopsyReportData>(DefaultAutopsyReportData)
-
-  useEffect(() => {
-    getDataByID(
-      subject_id,
-      ENDPOINTS.autopsy,
-      DefaultAutopsyReportData
-    ).then(
-      responseData => setData(responseData[0])
-    )
-  }, [subject_id])
 
   return (
   <Document>

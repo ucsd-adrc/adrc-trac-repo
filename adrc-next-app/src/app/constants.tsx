@@ -23,10 +23,6 @@ export const COMBOS = {
   subject_referred_status: 'combo_referred_status',
 }
 
-export const FILENAMES = {
-  autopsy_report: 'autopsy_report.pdf'
-}
-
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
 export function PlaceholderComponent({ }: {}): React.JSX.Element {
