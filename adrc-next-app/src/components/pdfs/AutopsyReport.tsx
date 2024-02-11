@@ -88,12 +88,12 @@ export default function AutopsyReport({
 
           <View style={styles.row}>
             <Text style={styles.label}>Date of Birth:</Text>
-            <Text style={styles.inputBox}>{data.dob}</Text>
+            <Text style={styles.inputBox}>{new Date(data.dob).toLocaleDateString()}</Text>
           </View>
 
         <View style={styles.row}>
           <Text style={styles.label}>Date of Death:</Text>
-          <Text style={styles.inputBox}>{data.dod}</Text>
+          <Text style={styles.inputBox}>{new Date(data.dod).toLocaleDateString()}</Text>
         </View>
 
         <View style={styles.row}>
