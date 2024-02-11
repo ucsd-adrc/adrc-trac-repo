@@ -137,6 +137,8 @@ export function parseChange<Data extends { id: number }>(
         case 'number':
         case 'radio':
           return Number(value)
+        case 'date':
+          return `${value}T00:00:00`
         default:
           return value
       }

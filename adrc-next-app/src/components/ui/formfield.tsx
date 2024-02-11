@@ -108,7 +108,7 @@ export default function FormField({
           type={inputType}
           name={labelName}
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
-          defaultValue={defaultValue}
+          defaultValue={inputType === 'date' ?  (defaultValue as string).replace(/T\d\d(:\d\d)*$/, '') : defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}

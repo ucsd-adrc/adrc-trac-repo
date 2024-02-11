@@ -103,7 +103,7 @@ type NullDate struct {
 
 func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
-		return json.Marshal(nt.Time.Format(time.DateOnly))
+		return json.Marshal(nt.Time.Format(time.RFC3339))
 	}
 	return json.Marshal("")
 }
@@ -118,7 +118,7 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
-		parsedTime, err := time.Parse(time.DateOnly, str)
+		parsedTime, err := time.Parse(time.RFC3339, str)
 		if err != nil {
 			return err
 		}
