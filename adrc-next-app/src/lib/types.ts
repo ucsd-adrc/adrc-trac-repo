@@ -150,6 +150,7 @@ export type ProtocolData = typeof DefaultProtocolData
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
+  primary_contact_staff_id: 0,
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
   funding_source_combo: "",
@@ -199,7 +200,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
   id: 0,
-  create_date: "",
   create_by: "",
   is_active: false,
   inactive_date: "",

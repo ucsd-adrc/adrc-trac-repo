@@ -1,7 +1,9 @@
 package api_test
 
 import (
+	"database/sql"
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 
@@ -67,3 +69,169 @@ func TestSubjectDemographicsHandler_GetSubjectDemographics(t *testing.T) {
 	}
 }
 
+func TestSubjectDemographicsHandler_PatchSubjectDemographics(t *testing.T) {
+	client := db.NewSubjectDemographicsClient(testMgr.dbClient)
+	handler := api.NewSubjectDemographicsHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 select_one update check] id:1 (hispanic => Yes): success",
+			id:       1,
+			payload:  map[string]interface{}{"hispanic": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"hispanic": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:1 (hispanic => Yes): success",
+			id:       1,
+			payload:  map[string]interface{}{"hispanic": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"hispanic": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:1 (hispanic => No): success",
+			id:       1,
+			payload:  map[string]interface{}{"hispanic": domain.NewNullString("No")},
+			expected: map[string]interface{}{"hispanic": domain.NewNullString("No")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 text update check] id:1 (education_comment => comment on education): success",
+			id:       1,
+			payload:  map[string]interface{}{"education_comment": domain.NewNullString("comment on education")},
+			expected: map[string]interface{}{"education_comment": domain.NewNullString("comment on education")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:1 (education_comment => comment on education): success",
+			id:       1,
+			payload:  map[string]interface{}{"education_comment": domain.NewNullString("comment on education")},
+			expected: map[string]interface{}{"education_comment": domain.NewNullString("comment on education")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:1 (education_comment => ''): success",
+			id:       1,
+			payload:  map[string]interface{}{"education_comment": domain.NewNullString("")},
+			expected: map[string]interface{}{"education_comment": domain.NewNullString("")},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 date update check] id:1 (dob => TestDate): success",
+			id:       1,
+			payload:  map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 idempotency check] id:1 (dob => TestDate): success",
+			id:       1,
+			payload:  map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 cleanup \\ reset] id:1 (dob => Null): success",
+			id:       1,
+			payload:  map[string]interface{}{"dob": domain.NullDate{}},
+			expected: map[string]interface{}{"dob": domain.NullDate{}},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 check invalid id] id:0 (hispanic => true): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"hispanic": domain.NewNullString("No")},
+			expected: map[string]interface{}{"hispanic": nil},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectDemographicsRoute, "PATCH", tc.payload, params, t)
+			handler.PatchSubjectDemographics(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.SubjectDemographics](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
+func TestSubjectDemographicsHandler_PostSubjectDemographics(t *testing.T) {
+	client := db.NewSubjectDemographicsClient(testMgr.dbClient)
+	handler := api.NewSubjectDemographicsHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[select_one upload check] id:13557 (hispanic => No): success",
+			id:       13557,
+			payload:  map[string]interface{}{"hispanic": domain.NewNullString("No"), "first_name": "John", "last_name": "Doe"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:13557 (education_comment => comment on education): success",
+			id:       13557,
+			payload:  map[string]interface{}{"education_comment": domain.NewNullString("comment on education"), "first_name": "John", "last_name": "Doe"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[date upload check] id:13557 (dob => testDate): success",
+			id:       13557,
+			payload:  map[string]interface{}{"dob": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}, "first_name": "John", "last_name": "Doe"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectDemographicsRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostSubjectDemographics(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.SubjectDemographics](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
+		})
+	}
+}

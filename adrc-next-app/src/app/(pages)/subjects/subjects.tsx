@@ -248,7 +248,7 @@ export function Subjects({
     "⚠ Cognitive Profile": () => <Cognitive />,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal />,
-    "⚠ Procedure": () => <Lab_Testing  />,
+    "⚠ Procedures": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;

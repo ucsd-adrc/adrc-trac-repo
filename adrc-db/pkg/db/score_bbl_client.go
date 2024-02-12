@@ -1,0 +1,89 @@
+package db
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const scoreBblTablename = `tbl_visits`
+const scoreBblSelectClause = `
+SELECT
+	id,
+	create_date,
+	create_by,
+	subject_id,
+	yr_in_study,
+	mmse_date,
+	mmse,
+	moca_date,
+	moca,
+	drs_date,
+	drs,
+	dx_date,
+	dx,
+	cdr_date,
+	cdr_glob,
+	neuro_date,
+	neuro_dx
+`
+
+var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
+
+var scoreBblQueryCount = fmt.Sprintf(`
+SELECT COUNT(id)
+FROM %s
+`, scoreBblTablename)
+
+var scoreBblQueryMaxID = fmt.Sprintf(`
+SELECT MAX(id)
+FROM %s
+`, scoreBblTablename)
+
+type scoreBblClient struct {
+	DBClient domain.DBAccessor
+}
+
+// Create implements domain.MedRecordAccessor.
+func (client scoreBblClient) Create(domain.ScoreBbl) (int64, error) {
+	panic("unimplemented")
+}
+
+// Delete implements domain.MedRecordAccessor.
+func (client scoreBblClient) Delete(id int64) error {
+	panic("unimplemented")
+}
+
+// ReadBySubjectID implements domain.ScoreBblAccessor.
+// Return scoreBbl entry from table by ID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
+func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, error) {
+	scoreBbl := []domain.ScoreBbl{}
+
+	err := client.DBClient.DB().Select(&scoreBbl, scoreBblQueryBySubjectID, subjId)
+
+	return scoreBbl, err
+}
+
+func NewScoreBblClient(msc domain.DBAccessor) domain.ScoreBblAccessor {
+	return scoreBblClient{
+		DBClient: msc,
+	}
+}
+
+func (client scoreBblClient) GetTableCount() (int64, error) {
+	var count int64
+
+	err := client.DBClient.DB().Get(&count, scoreBblQueryCount)
+
+	return count, err
+}
+
+func (client scoreBblClient) GetMaxID() (int64, error) {
+	var id int64
+
+	err := client.DBClient.DB().Get(&id, scoreBblQueryMaxID)
+
+	return id, err
+}
