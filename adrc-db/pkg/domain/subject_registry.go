@@ -20,6 +20,7 @@ type SubjectRegistry struct {
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed"`
 	SurrogateDate                               NullString `tbl:"tbl_subject" json:"surrogate_date"`
+	SurrogateName                              NullString `tbl:"tbl_subject" json:"surrogate_name"`
 	ConsentHomebound                            bool       `tbl:"tbl_subject" json:"consents_homebound"`
 	AccessToTransportation                      bool       `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
 	AgreeToReleaseAddressToDriver               bool       `tbl:"tbl_subject" json:"demographic_agree_to_release_address_to_driver"`
