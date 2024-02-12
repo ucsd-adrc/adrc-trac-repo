@@ -72,7 +72,7 @@ export function Contacts({
         }
       })
 
-      if (!changed) {
+      if (!changed && contactType != "Close") {
         setContactsData({
           ...DefaultContactsData,
           subject_id: subjectID,
@@ -127,7 +127,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="w-fit"
-            defaultValue={currContacts.contact_type}
+            defaultValue={currContacts["contact_type"]}
           />
           {state === "Subject" ? (
             <FormField
