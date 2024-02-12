@@ -137,26 +137,6 @@ const StaffInfo = ({
     })()
   }, [staffId, setStaffData])
 
-  // check box change handler 
-  const [selectAll, setSelectAll] = useState(false)
-  const checkboxChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = event.target
-
-    if (name === 'is_select_all') {
-      // If "Select All" checkbox is checked, update all other checkboxes
-      setSelectAll(checked);
-    }
-    else {
-      const allChecked =
-        checked &&
-        Object.values(staffData).every(
-          (value) => typeof value === 'boolean' && value === true
-      );
-
-      setSelectAll(allChecked)
-    }
-  }
-
   console.log(staffData)
   
   return (
@@ -302,15 +282,14 @@ const StaffInfo = ({
                 inputStyles="justify-between"
                 checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
                   is_active: staffData.is_active,
-                  is_physician: staffData.has_physician,
-                  is_ucsd: staffData.is_from_ucsd,
-                  is_adrc: staffData.is_from_adrc,
+                  has_physician: staffData.has_physician,
+                  is_from_ucsd: staffData.is_from_ucsd,
+                  is_from_adrc: staffData.is_from_adrc,
                   is_promotora: staffData.is_promatora,
-                  is_select_all: selectAll
                 })}
                 className="grid gap-3 w-min -mt-3"
                 flipped
-                onChange={checkboxChangeHandler}
+                onChange={changeHandler}
               />
             </div>
           </div>
