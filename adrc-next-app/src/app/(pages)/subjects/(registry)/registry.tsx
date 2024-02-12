@@ -10,7 +10,7 @@ export default function Registry() {
                 <h1 className="text-3xl font-bold mb-6">REGISTRY PROFILE</h1>
             </div>
             {/*// Registry Information Section*/}
-            <div className="border p-4 flex flex-col justify-start items-start max-w-8xl space-y-5">
+            <div className="border p-4 flex flex-col justify-start items-start max-w-4xl space-y-5">
                 <div className='flex flex-row gap-10'>
                     <FormField
                         inputType="text"
@@ -41,7 +41,7 @@ export default function Registry() {
                 </div>
             </div>
             {/* Status */}
-            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='Status of Registry Protocol'
@@ -127,7 +127,7 @@ export default function Registry() {
                 />
             </div>
             {/* Agreement */}
-            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>AGREEMENTS</h1>
                 <div className='flex flex-row'>
                     <Dropdown
@@ -316,7 +316,7 @@ export default function Registry() {
                     inputStyles='h-full'
                 />
             </div>
-            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>DEATH</h1>
                 <div className='flex flex-row items-start gap-10'>
                     <div className='flex flex-col justify-start items-start space-y-2'>
