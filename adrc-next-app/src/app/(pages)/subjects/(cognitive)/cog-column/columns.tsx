@@ -32,19 +32,43 @@ export const columns: ColumnDef<CognitiveData>[] = [
   },
   {
     accessorKey: 'mmse',
-    header: 'MMSE',
+    header: props => (
+      <span className="nmse-anchor-element">{'MMSE'} 
+      <Tooltip anchorSelect=".nmse-anchor-element">
+      <div>Mini Mental Status Exam</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'moca',
-    header: 'MOCA',
+    header: props => (
+      <span className="moca-anchor-element">{'MoCA'} 
+      <Tooltip anchorSelect=".moca-anchor-element">
+      <div>Montreal Cognitive Assessment</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'drs',
-    header: 'DRS',
+    header: props => (
+      <span className="drs-anchor-element">{'DRS'} 
+      <Tooltip anchorSelect=".drs-anchor-element">
+      <div>Dementia Rating Scale</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'cdr',
-    header: 'CDR',
+    header: props => (
+      <span className="cdr-anchor-element">{'CDR'} 
+      <Tooltip anchorSelect=".cdr-anchor-element">
+      <div>Clinical Dementia Rating</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'immed_1',
