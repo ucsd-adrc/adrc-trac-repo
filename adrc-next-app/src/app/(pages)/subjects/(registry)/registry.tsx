@@ -188,8 +188,8 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='mriContraindiction'
-                        labelPrompt='MRI contraindiction'
+                        labelName='mricontraindication'
+                        labelPrompt='MRI contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
@@ -213,8 +213,8 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='lpContraindiction'
-                        labelPrompt='LP contraindiction'
+                        labelName='lpcontraindication'
+                        labelPrompt='LP contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
@@ -238,8 +238,8 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='petContraindiction'
-                        labelPrompt='PET contraindiction'
+                        labelName='petcontraindication'
+                        labelPrompt='PET contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
@@ -263,8 +263,8 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='mriContraindiction'
-                        labelPrompt='SALV contraindiction'
+                        labelName='mricontraindication'
+                        labelPrompt='SALV contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
