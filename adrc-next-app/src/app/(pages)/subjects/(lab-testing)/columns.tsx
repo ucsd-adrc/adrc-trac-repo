@@ -12,7 +12,7 @@ export const columns_mri: ColumnDef<LabMriData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'protocol_id'}
         labelPrompt={''}
         datalist={protocolDatalist}
         defaultValue={info.getValue() as string}
@@ -25,7 +25,7 @@ export const columns_mri: ColumnDef<LabMriData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'mri_scan_available'}
         labelPrompt={''}
         datalist={ENUM_YES_NO}
         defaultValue={info.getValue() as string}
@@ -43,7 +43,7 @@ export const columns_mri: ColumnDef<LabMriData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'mri_scanner_type'}
         labelPrompt={''}
         datalist={ENUM_SCANNER_TYPE}
         defaultValue={info.getValue() as string}
@@ -80,7 +80,7 @@ export const columns_lp: ColumnDef<LabLpData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'protocol_id'}
         labelPrompt={''}
         datalist={protocolDatalist}
         defaultValue={info.getValue() as string}
@@ -165,7 +165,7 @@ export const columns_pet: ColumnDef<LabPetData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'protocol_id'}
         labelPrompt={''}
         datalist={protocolDatalist}
         defaultValue={info.getValue() as string}
@@ -173,17 +173,17 @@ export const columns_pet: ColumnDef<LabPetData>[] = [
     )
   },
   {
-    accessorKey: 'scan_date',
+    accessorKey: 'pet_date_scanned',
     header: 'Scan Date',
     cell: DateCell<LabPetData>
   },
   {
-    accessorKey: 'scan_type',
+    accessorKey: 'pet_image_type',
     header: 'Scan Type',
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'pet_image_type'}
         labelPrompt={''}
         datalist={ENUM_SCANNER_TYPE}
         defaultValue={info.getValue() as string}
@@ -191,12 +191,12 @@ export const columns_pet: ColumnDef<LabPetData>[] = [
     )
   },
   {
-    accessorKey: 'image_Available',
+    accessorKey: 'pet_scan_available',
     header: 'Image Available',
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'pet_scan_available'}
         labelPrompt={''}
         datalist={ENUM_YES_NO}
         defaultValue={info.getValue() as string}
@@ -212,7 +212,7 @@ export const columns_pulse: ColumnDef<LabPwvData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'protocol_id'}
         labelPrompt={''}
         datalist={protocolDatalist}
         defaultValue={info.getValue() as string}
@@ -237,7 +237,7 @@ export const columns_pulse: ColumnDef<LabPwvData>[] = [
     cell: info => (
       <Dropdown
         className="text-sm"
-        labelName={''}
+        labelName={'pwv_status'}
         labelPrompt={''}
         datalist={ENUM_REFERRED_STATUS}
         defaultValue={info.getValue() as string}
