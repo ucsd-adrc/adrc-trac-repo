@@ -85,17 +85,18 @@ export default function Registry() {
                         inputStyles="w-[10rem]"
                     />
                 </div>
+                </div>
                 <div className='flex flex-row'>
                     <Dropdown
                         labelName='Study Partner '
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
-                        labelStyles="w-[14rem]"
+                        labelStyles="w-[39rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={"Unknown"}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                     />
                 </div>
-                </div>
+                
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='agrree to surrogate'
@@ -188,7 +189,7 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='mricontraindication'
+                        labelName='mriContraindication'
                         labelPrompt='MRI contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
@@ -213,7 +214,7 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='lpcontraindication'
+                        labelName='lpContraindication'
                         labelPrompt='LP contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
@@ -238,7 +239,7 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='petcontraindication'
+                        labelName='petContraindication'
                         labelPrompt='PET contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
@@ -263,7 +264,7 @@ export default function Registry() {
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                     />
                     <Dropdown
-                        labelName='mricontraindication'
+                        labelName='mriContraindication'
                         labelPrompt='SALV contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
