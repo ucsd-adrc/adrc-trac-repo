@@ -14,7 +14,7 @@ type Staff struct {
 	MiddleName         NullString `json:"middle_name"`
 	LastName           NullString `json:"last_name" validate:"required"`
 	Credentials        NullString `json:"credentials"`
-	StaffTypeID        NullInt64  `json:"staff_type_id" validate:"omitempty"`
+	StaffTypeCombo     NullString `json:"staff_type_combo" validate:"omitempty"`
 	Organization       NullString `json:"organization"`
 	Department         NullString `json:"department"`
 	MedicalGroup       NullString `json:"medical_group"`
@@ -50,6 +50,7 @@ type StaffLookup struct {
 	MiddleName  NullString `json:"middle_name"`
 	FirstName   NullString `json:"first_name" validate:"required"`
 	Credentials NullString `json:"credentials"`
+	IsActive    bool       `json:"is_active"`
 }
 
 type StaffAccessor interface {

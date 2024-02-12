@@ -12,7 +12,6 @@ SELECT
 	naccid,
 	guid,
 	ucsd_mrn,
-	demographic_vip,
 	status_of_registry_protocol,
 	enrollment_date,
 	status_date,
@@ -79,4 +78,72 @@ func NewSubjectRegistryClient(msc domain.DBAccessor) domain.SubjectRegistryAcces
 	return subjectRegistryClient{
 		DBClient: msc,
 	}
+}
+
+func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, error) {
+	registry := domain.SubjectRegistry{}
+
+	err := client.DBClient.DB().Get(&registry, subjectRegistryQueryBySubjectID, id)
+
+	return registry, err
+}
+
+func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	query := CreateUpdateQuery(subjectTablename, subjectRegistry, fields)
+
+	emptySubjectRegistry := domain.SubjectRegistry{}
+	subjectRegistry.ID = id
+
+	if _, err := tx.NamedExec(query, subjectRegistry); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectRegistry, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
+// Create implements domain.subjectRegistryAccessor.
+// Return ID of subjectRegistry inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
+	if err != nil {
+		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectRegistryAccessor.
+// DeleteByID entry from SubjectRegistry table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectRegistryClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectTablename)
 }

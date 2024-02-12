@@ -18,10 +18,11 @@ export const DefaultRecruitmentInfoData = {
     exclude_all_protocols: false,
     exclude_all_date: "",
     exclude_all_reason: "",
-    referral_source_id: 0,
-    referral_is_nonprof: false,
-    facilitating_program_id: 0,
+    referral_source_combo: "",
+    referral_is_nonprof_combo: "",
+    facilitating_program_combo: "",
     initial_contact_date: "",
+    referring_physician_name: "",
     referral_comments: "",
     comments: "",
     med_record_packet_mailed_date_1: "",
@@ -58,7 +59,7 @@ export const DefaultSubjReferredData = {
   protocol_id: 0,
   protocol_title: "",
   protocol_key: "",
-  subject_referred_status_id: 0,
+  subject_referred_status_combo: "",
   subject_referred_status_date: "",
   subject_referred_status_reason: "",
   subject_referred_status_comment: "",
@@ -66,7 +67,7 @@ export const DefaultSubjReferredData = {
   last_name: "",
   regtry_id: 0,
   initial_contact_date: "",
-  recruitment_referral_source_id: 0,
+  referral_source_combo: "",
   recruitment_referring_physician_name: "",
   demographic_hispanic: "",
   demographic_primary_language: "",
@@ -138,7 +139,7 @@ export type LabPwvData = typeof DefaultLabMriData;
 
 export const DefaultProtocolData = {
   id: 1,
-  status_id: 0,
+  status_combo: "",
   start_date: "",
   end_date: "",
   title: "",
@@ -149,9 +150,10 @@ export type ProtocolData = typeof DefaultProtocolData
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
+  primary_contact_staff_id: 0,
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
-  funding_src_id: 0,
+  funding_source_combo: "",
   funding_start_date: "",
   funding_end_date: "",
   grant_key: "",
@@ -181,7 +183,7 @@ export const DefaultProtocolInfoData = {
   subject_lang_english: false,
   subject_lang_spanish: false,
   subject_lang_bilingual: false,
-  scanner_type_id: 0,
+  scanner_type_combo: "",
   scanner_location: "",
   require_blood_work: false,
   require_mri: false,
@@ -198,7 +200,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
   id: 0,
-  create_date: "",
   create_by: "",
   is_active: false,
   inactive_date: "",
@@ -271,8 +272,8 @@ export const DefaultContactsData = {
   contact_type: "",
   relationship_with_subject: "",
   live_with_subject: false,
-  mailing_address: "",
-  contact_for_scheduling: "",
+  is_mailing_address_combo: "",
+  agree_contact_for_scheduling_combo: "",
   autopsy_contact: false,
   first_name: "",
   middle_name: "",
@@ -297,11 +298,19 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultComboData = {
+  id: 0,
+  enum: ""
+}
+export type ComboData = typeof DefaultComboData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
 };
+
+// TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
   return ([
     data.first_name,

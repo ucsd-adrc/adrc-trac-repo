@@ -7,7 +7,7 @@ INSERT INTO adrc.tbl_staff
     middle_name,
     last_name,
     credentials,
-    staff_type_id,
+    staff_type_combo,
     organization,
     department,
     medical_group,
@@ -44,7 +44,7 @@ SELECT
     staff_mname                 AS middle_name,
     COALESCE(staff_lname, '')   AS last_name,
     staff_credential            AS credentials,
-    staff_type_rec_id           AS staff_type_id, 
+    D.enum                      AS staff_type_combo, 
     staff_organization          AS organization,
     staff_department            AS department,
     staff_medical_group         AS medical_group, 
@@ -78,6 +78,8 @@ LEFT JOIN transfer.combo_staff_location AS B
 LEFT JOIN adrc.combo_staff_location AS C 
     ON  B.locaton_suite = C.suite
     AND B.location_room = C.room
+LEFT JOIN adrc.combo_staff_type AS D
+    ON A.staff_type_rec_id = D.id
 ORDER BY staff_rec_id;
 
 SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
