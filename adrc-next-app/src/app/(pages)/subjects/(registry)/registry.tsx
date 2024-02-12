@@ -2,7 +2,8 @@ import Dropdown from "@/components/ui/dropdown";
 import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect, useState } from "react";
-import { getDataByID, useChangeHandler } from "@/lib/functions"
+import { getDataByID} from "@/lib/functions"
+import { useChangeHandler } from "@/lib/hooks";
 import React from "react";
 import { DefaultRegistryInfoData, RegistryInfoData } from "@/lib/types";
 
