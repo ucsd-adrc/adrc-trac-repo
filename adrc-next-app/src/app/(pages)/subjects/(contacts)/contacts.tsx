@@ -213,16 +213,56 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
           ) : null}
         </div>
 
-        <div id="forth_row" className="flex flex-row space-x-3 w-full">
-          <Dropdown
-            labelName={"facility_type"}
-            labelPrompt={"Type of Residence"}
-            defaultValue={currContacts["facility_type"]}
-            datalist={ENUM_CONTACT_FACILITY_TYPE}
-            onChange={changeHandler}
-            inputStyles="w-12 text-clip overflow-hidden"
-          />
-        </div>
+        
+        {(state === "Informant" || state === "Next of Kin") ? (
+          <div id="name_row" className="flex flex-row space-x-3 w-full items-end">
+            <p className="w-[7rem]"> Name </p>
+            <FormField
+              inputType="text"
+              labelName="first_name"
+              labelPrompt="First"
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+              className="grid gap-1"
+              inputStyles="w-fit"
+              labelStyles=""
+              defaultValue={currContacts["first_name"]}
+            />
+            <FormField
+              inputType="text"
+              labelName="middle_name"
+              labelPrompt="Middle"
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+              className="grid gap-1"
+              inputStyles="w-fit"
+              labelStyles=""
+              defaultValue={currContacts["middle_name"]}
+            />
+            <FormField
+              inputType="text"
+              labelName="last_name"
+              labelPrompt="Last"
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+              className="grid gap-1"
+              inputStyles="w-fit"
+              labelStyles=""
+              defaultValue={currContacts["last_name"]}
+            />
+          </div>
+        ) : (
+          <div id="forth_row" className="flex flex-row space-x-3 w-full">
+            <Dropdown
+              labelName={"facility_type"}
+              labelPrompt={"Type of Residence"}
+              defaultValue={currContacts["facility_type"]}
+              datalist={ENUM_CONTACT_FACILITY_TYPE}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+        )}
 
         <div id="fith_row" className="flex flex-row space-x-3 w-full">
           <FormField
