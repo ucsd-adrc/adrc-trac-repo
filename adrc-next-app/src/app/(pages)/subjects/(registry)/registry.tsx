@@ -82,7 +82,7 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
+                    <div className="flex flex-row justify-start items-center gap-14">
                         <FormField
                             inputType="date"
                             labelName="enrollment_date"
@@ -94,19 +94,7 @@ export default function Registry({
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
-                    </div>
-                </div>
-                <div className='flex flex-row items-center justify-start gap-10'>
-                    <Dropdown
-                        labelName='demographic_study_partner'
-                        labelPrompt='Study Partner'
-                        labelStyles="w-[14rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_study_partner}
-                        inputStyles="w-[9rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
-                    <div className="flex flex-row justify-start items-center">
+                        <div className="flex flex-row justify-start items-center">
                         <FormField
                             inputType="date"
                             labelName="status_date"
@@ -118,20 +106,28 @@ export default function Registry({
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
-                    </div> 
+                    </div>
+                    </div>
                 </div>
-                <div className='flex flex-row'>
+                <div className='flex flex-row justify-start gap-10'>
+                    <Dropdown
+                        labelName='demographic_study_partner'
+                        labelPrompt='Study Partner'
+                        labelStyles="w-[14rem]"
+                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                        defaultValue={registryData.demographic_study_partner}
+                        inputStyles="w-[9rem] text-clip overflow-hidden"
+                        onChange={changeHandler}
+                    />
                     <FormField
                         inputType="text"
                         labelName="demographic_study_partner_registry_id"
                         labelPrompt="Sudy Partner ADRCID"
-                        labelStyles="w-[14rem]"
+                        labelStyles="w-[12rem]"
                         defaultValue={registryData.demographic_study_partner_registry_id}
-                        inputStyles="w-[9rem]"
+                        inputStyles="w-[10rem]"
                         onChange={changeHandler}
                     />
-                </div>
-                <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_study_partner'
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
@@ -142,7 +138,8 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                 </div>
-                </div>
+                
+            </div>
                 
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
