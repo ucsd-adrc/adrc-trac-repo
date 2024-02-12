@@ -22,6 +22,7 @@ export const DefaultRecruitmentInfoData = {
     referral_is_nonprof_combo: "",
     facilitating_program_combo: "",
     initial_contact_date: "",
+    referring_physician_name: "",
     referral_comments: "",
     comments: "",
     med_record_packet_mailed_date_1: "",
@@ -149,6 +150,7 @@ export type ProtocolData = typeof DefaultProtocolData
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
+  primary_contact_staff_id: 0,
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
   funding_source_combo: "",
@@ -198,7 +200,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
   id: 0,
-  create_date: "",
   create_by: "",
   is_active: false,
   inactive_date: "",
@@ -300,11 +301,19 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultComboData = {
+  id: 0,
+  enum: ""
+}
+export type ComboData = typeof DefaultComboData
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
 };
+
+// TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
   return ([
     data.first_name,

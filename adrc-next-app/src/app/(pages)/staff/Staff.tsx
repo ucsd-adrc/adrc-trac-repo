@@ -175,11 +175,11 @@ const StaffInfo = ({
           />
           <FormField
             inputType="date"
-            labelName="create_date"
+            labelName="create_by"
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_date.substring(0, 10)}
+            defaultValue={staffData.create_by}
           />
         </div>
       </div>
