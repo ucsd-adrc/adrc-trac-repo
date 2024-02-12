@@ -308,18 +308,21 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_ucsd,
   is_adrc,
   is_promotora,
+  is_select_all
 }: {
   is_active: boolean,
   is_physician: boolean,
   is_ucsd: boolean,
   is_adrc: boolean,
   is_promotora: boolean,
+  is_select_all: boolean
 }) => ({
-  "is_active": { label: "Active", checked: is_active },
-  "is_physician": { label: "Physician", checked: is_physician },
-  "is_ucsd": { label: "UCSD", checked: is_ucsd },
-  "is_adrc": { label: "ADRC", checked: is_adrc },
-  "is_promotora": { label: "Promotora", checked: is_promotora },
+  "is_active": { label: "Active", checked: is_active || is_select_all },
+  "is_physician": { label: "Physician", checked: is_physician || is_select_all },
+  "is_ucsd": { label: "UCSD", checked: is_ucsd || is_select_all },
+  "is_adrc": { label: "ADRC", checked: is_adrc || is_select_all },
+  "is_promotora": { label: "Promotora", checked: is_promotora || is_select_all },
+  "is_select_all": { label: "Select all", checked: is_select_all}
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({

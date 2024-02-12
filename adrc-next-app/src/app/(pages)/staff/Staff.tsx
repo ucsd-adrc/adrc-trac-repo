@@ -7,6 +7,7 @@ import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_T
 import { DefaultStaffData, DefaultStaffInfoData, getFullName, StaffData, StaffInfoData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
+import { PlusIcon } from "@heroicons/react/24/solid";
 
 function getStaff(data: StaffData) {
   return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
@@ -84,35 +85,25 @@ function SearchBar({
   );
 }
 
-const PrefillAdressButton = forwardRef<
-  HTMLButtonElement,
-  HTMLAttributes<HTMLButtonElement>
->(({ className, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className={cn("btn btn-padding", className)}
-    {...props}
-  >
-    UCSD
-    <br />
-    Default
-  </button>
-))
-PrefillAdressButton.displayName = "Button"
-
 const ADRCPhoneListButton = forwardRef<
   HTMLButtonElement,
   HTMLAttributes<HTMLButtonElement>
 >(({ className, ...props }, ref) => (
-  <button
+  <section className="container grid-cols-5 gap-1 w-80">
+    <button
     ref={ref}
     type="button"
     className={cn("btn btn-padding", className)}
     {...props}
-  >
-    ADRC Phone List
-  </button>
+    >
+      ADRC Phone List
+    </button>
+    <button title="Add New" type="button" className="col btn btn-gray">
+      <PlusIcon className="h-6 w-6" />
+    </button>
+  </section>
+  
+  
 ))
 ADRCPhoneListButton.displayName = "Button"
 
@@ -145,6 +136,26 @@ const StaffInfo = ({
       setStaffData(staffInfo[0])
     })()
   }, [staffId, setStaffData])
+
+  // check box change handler 
+  const [selectAll, setSelectAll] = useState(false)
+  const checkboxChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = event.target
+
+    if (name === 'is_select_all') {
+      // If "Select All" checkbox is checked, update all other checkboxes
+      setSelectAll(checked);
+    }
+    else {
+      const allChecked =
+        checked &&
+        Object.values(staffData).every(
+          (value) => typeof value === 'boolean' && value === true
+      );
+
+      setSelectAll(allChecked)
+    }
+  }
 
   console.log(staffData)
   
@@ -295,10 +306,11 @@ const StaffInfo = ({
                   is_ucsd: staffData.is_from_ucsd,
                   is_adrc: staffData.is_from_adrc,
                   is_promotora: staffData.is_promatora,
+                  is_select_all: selectAll
                 })}
                 className="grid gap-3 w-min -mt-3"
                 flipped
-                onChange={changeHandler}
+                onChange={checkboxChangeHandler}
               />
             </div>
           </div>
@@ -384,7 +396,7 @@ const StaffInfo = ({
               <FormField
                 inputType="url"
                 labelName="webSite"
-                labelPrompt="Web Site"
+                labelPrompt="Website"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.staff_url}
@@ -416,7 +428,6 @@ const StaffInfo = ({
                   onChange={changeHandler}
                 />
               </div>
-              <PrefillAdressButton />
             </div>
             <div className="flex gap-3">
               <FormField
