@@ -168,7 +168,7 @@ export default function Registry({
                 </div>
                 <FormField
                     inputType="text"
-                    labelName="surrogate name"
+                    labelName="surrogate_name"
                     labelPrompt="Surrogate Name:"
                     labelStyles="w-[14rem]"
                 />
