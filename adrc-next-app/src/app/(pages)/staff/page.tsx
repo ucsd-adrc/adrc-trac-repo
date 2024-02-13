@@ -1,13 +1,6 @@
-import FormField from "@/components/ui/formfield";
-import DataTable from "@/components/ui/DataTable";
-import Dropdown from "@/components/ui/dropdown";
-import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
-import { faker } from "@faker-js/faker";
-import { cn, resolveParam } from "@/lib/utils";
-import { ProfessionalContactData, columns } from "./columns";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENDPOINTS, ENUM_STATES_ABBREV, MAIN_PAGES } from "@/app/constants";
-import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
-import { StaffData, StaffInfoData } from "@/lib/types";
+import { resolveParam } from "@/lib/utils";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
+import { StaffData } from "@/lib/types";
 import Staff from "./Staff";
 import { redirect } from "next/navigation";
 

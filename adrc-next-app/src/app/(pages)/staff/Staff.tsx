@@ -89,21 +89,19 @@ const ADRCPhoneListButton = forwardRef<
   HTMLButtonElement,
   HTMLAttributes<HTMLButtonElement>
 >(({ className, ...props }, ref) => (
-  <section className="container grid-cols-5 gap-1 w-80">
+  <div className="ml-3 space-y-3">
     <button
     ref={ref}
     type="button"
-    className={cn("btn btn-padding", className)}
+    className={cn("btn btn-padding self-end", className)}
     {...props}
     >
       ADRC Phone List
     </button>
-    <button title="Add New" type="button" className="col btn btn-gray">
-      <PlusIcon className="h-6 w-6" />
+    <button title="Add New" type="button" className="btn btn-padding w-full">
+      Add Contact
     </button>
-  </section>
-  
-  
+  </div>
 ))
 ADRCPhoneListButton.displayName = "Button"
 
@@ -298,7 +296,7 @@ const StaffInfo = ({
               <FormField
                 inputType="checkbox"
                 labelName="staffCharacteristics"
-                labelPrompt=""
+                labelPrompt="Select ALL that apply"
                 inputStyles="justify-between"
                 checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
                   is_active: staffData.is_active,
@@ -308,7 +306,7 @@ const StaffInfo = ({
                   is_promotora: staffData.is_promatora,
                   is_select_all: selectAll
                 })}
-                className="grid gap-3 w-min -mt-3"
+                className="grid gap-3 w-auto -mt-3"
                 flipped
                 onChange={checkboxChangeHandler}
               />
