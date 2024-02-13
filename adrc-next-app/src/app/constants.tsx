@@ -304,25 +304,22 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  is_physician,
-  is_ucsd,
-  is_adrc,
+  has_physician,
+  is_from_ucsd,
+  is_from_adrc,
   is_promotora,
-  is_select_all
 }: {
   is_active: boolean,
-  is_physician: boolean,
-  is_ucsd: boolean,
-  is_adrc: boolean,
+  has_physician: boolean,
+  is_from_ucsd: boolean,
+  is_from_adrc: boolean,
   is_promotora: boolean,
-  is_select_all: boolean
 }) => ({
-  "is_active": { label: "Active", checked: is_active || is_select_all },
-  "is_physician": { label: "Physician", checked: is_physician || is_select_all },
-  "is_ucsd": { label: "UCSD", checked: is_ucsd || is_select_all },
-  "is_adrc": { label: "ADRC", checked: is_adrc || is_select_all },
-  "is_promotora": { label: "Promotora", checked: is_promotora || is_select_all },
-  "is_select_all": { label: "Select all", checked: is_select_all}
+  "is_active": { label: "Active", checked: is_active },
+  "has_physician": { label: "Physician", checked: has_physician },
+  "is_from_ucsd": { label: "UCSD", checked: is_from_ucsd },
+  "is_from_adrc": { label: "ADRC", checked: is_from_adrc },
+  "is_promatora": { label: "Promotora", checked: is_promotora },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
