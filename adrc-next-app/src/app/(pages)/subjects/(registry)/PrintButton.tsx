@@ -12,7 +12,7 @@ export function PrintButton({
 }) {
   const current_datestr = new Date().toLocaleDateString().replace(/\//g, '-')
   const [data, setData] = useState<AutopsyReportData>(DefaultAutopsyReportData)
-  const filename = `autopsy_report_${data.regtry_id}_${current_datestr}.pdf`
+  const filename = `autopsy_report_${data.last_name}_${data.first_name}_${data.middle_name}_${current_datestr}.pdf`
 
   useEffect(() => {
     getDataByID(
