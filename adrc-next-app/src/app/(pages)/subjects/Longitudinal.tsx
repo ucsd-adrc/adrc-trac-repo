@@ -2,6 +2,9 @@ import React from 'react';
 import { useState, useEffect } from "react";
 import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
+import Dropdown from '@/components/ui/dropdown';
+import FormField from '@/components/ui/formfield';
+import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from '@/app/constants';
 
 interface LongitudinalProps {
 }
@@ -35,57 +38,62 @@ type VisitData = {
 
 const LeftSection: React.FC = () => {
   return (
-<div className="w-1/3 p-2 flex flex-row flex-wrap border border-black rounded-md shadow-md">
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject wants to know Dx:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
-  </div>
+<div className="w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
 
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject wants to know Psyc:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
-  </div>
+  <Dropdown
+    labelName='subject_want_to_know_dx'
+    labelPrompt='Subject wants to know Dx:'
+    labelStyles="w-[14rem]"
+    datalist={Object.values(ENUM_YES_NO)}
+    defaultValue={""}
+    inputStyles="w-[10rem] text-clip overflow-hidden"
+  />
 
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject feedback to:</label>
-    <input type="text" className="border rounded p-1 w-1/2" />
-  </div>
+  <Dropdown
+    labelName='subject_want_to_know_psyc'
+    labelPrompt='Subject wants to know Psyc:'
+    labelStyles="w-[14rem]"
+    datalist={Object.values(ENUM_YES_NO)}
+    defaultValue={""}
+    inputStyles="w-[10rem] text-clip overflow-hidden"
+  />
 
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject feedback by e-mail:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
-  </div>
+  <FormField
+    inputType="text"
+    labelName="subject_feedback_to"
+    labelPrompt="Subject feedback to:"
+    labelStyles="w-[14rem]"
+    inputStyles="w-full"
+  />
 
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">ADRC records/summary report to physician:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
-  </div>
+  <Dropdown
+    labelName='subject_feedback_by_email'
+    labelPrompt='Subject feedback by e-mail:'
+    labelStyles="w-[14rem]"
+    datalist={Object.values(ENUM_YES_NO)}
+    defaultValue={""}
+    inputStyles="w-[10rem] text-clip overflow-hidden"
+  />
 
-  <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Physician authorized to receive records/summary report:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
-  </div>
+  <Dropdown
+    labelName='adrc_records_to_physician'
+    labelPrompt='ADRC records/summary report to physician:'
+    labelStyles="w-[14rem]"
+    datalist={Object.values(ENUM_YES_NO)}
+    defaultValue={""}
+    inputStyles="w-[10rem] text-clip overflow-hidden"
+  />
+
+  <Dropdown
+    labelName='physician_authorized_to_receive_report'
+    labelPrompt='Physician authorized to receive records/summary report:'
+    labelStyles="w-[14rem]"
+    datalist={Object.values(ENUM_YES_NO)}
+    defaultValue={""}
+    inputStyles="w-[10rem] text-clip overflow-hidden"
+  />
 </div>
+
   );
 };
 
@@ -96,68 +104,114 @@ const MiddleSection: React.FC = () => {
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
           <label>Anniversary:</label>
-          <div className="flex">
-          <div className="w-1/4 pr-16">
-              <div className="pt-2">Month:</div>
-              <div className="pt-2">Day:</div>
-              <div className="pt-2">Year:</div>
-            </div>
-
-            <div className="w-1/3 pl-0">
-              <input type="text" className="border rounded p-1 w-full" />
-              <input type="text" className="border rounded p-1 w-full" />
-              <input type="text" className="border rounded p-1 w-full" />
-            </div>
-        </div>
+          <div className=" flex flex-col justify-start items-start space-y-5">
+            <FormField
+              inputType="text"
+              labelName="month"
+              labelPrompt="Month:"
+              labelStyles="w-[3rem]"
+              inputStyles="w-full"
+            />
+            <FormField
+              inputType="text"
+              labelName="day"
+              labelPrompt="Day:"
+              labelStyles="w-[3rem]"
+              inputStyles="w-full"
+            />
+            <FormField
+              inputType="text"
+              labelName="year"
+              labelPrompt="Year:"
+              labelStyles="w-[3rem]"
+              inputStyles="w-full"
+            />
+          </div>
         </div>
 
         <div className="w-1/2 pl-2">
           <label>Next Appointment:</label>
-          <div className="flex">
-            <div className="w-1/4 pr-16">
-              <div className="pt-2">Month:</div>
-              <div className="pt-2">Year:</div>
-            </div>
-
-            <div className="w-1/3 pl-0">
-              <input type="text" className="border rounded p-1 w-full" />
-              <input type="text" className="border rounded p-1 w-full" />
-            </div>
+          <div className="flex flex-col justify-start items-start space-y-5">
+            <FormField
+              inputType="text"
+              labelName="month"
+              labelPrompt="Month:"
+              labelStyles="w-[3rem]"
+              inputStyles="w-full"
+            />
+            <FormField
+              inputType="text"
+              labelName="year"
+              labelPrompt="Year:"
+              labelStyles="w-[3rem]"
+              inputStyles="w-full"
+            />
           </div>
           <button className="bg-blue-500 text-white p-1 mt-2">Calculate Next Appointment</button>
         </div>
       </div>
+
       <div className="border border-black rounded-md shadow-md">
-        <div className="w-1/3 p-4 flex flex-row">
-          <div className="flex flex-col mr-8">
-            <label className="text-sm mb-5">NIA STATUS:</label>
-            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
-          </div>
+        <div className="w-1/3 p-4 flex flex-row gap-10">
+          <FormField
+            inputType="text"
+            labelName="nia_status"
+            labelPrompt="NIA STATUS:"
+            labelStyles="w-[4rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+          />
 
-          <div className="flex flex-col mr-8">
-            <label className="text-sm">NIA STATUS REASON:</label>
-            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
-          </div>
+          <FormField
+            inputType="text"
+            labelName="nia_reason"
+            labelPrompt="NIA REASON:"
+            labelStyles="w-[4rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+          />
 
-          <div className="flex flex-col">
-            <label className="text-sm">NIA STATUS DATE:</label>
-            <input type="text" className="border rounded p-1 text-sm mb-2 w-24" />
-          </div>
+          <FormField
+            inputType="text"
+            labelName="nia_date"
+            labelPrompt="NIA DATE:"
+            labelStyles="w-[4rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+          />
         </div>
 
-        <div className="mb-4">
-          <label className="text-sm">Transferred to a different ADRC:</label>
-          <input type="checkbox" />
-          <label className="ml-2">CENTER:</label>
-          <input type="text" className="border rounded p-1 w-28" />
+        <div className="mb-4 p-4 flex flex-row gap-5">
+          <FormField
+            inputType="checkbox"
+            labelName="status_of_registry_protocol"
+            labelPrompt=""
+            checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
+              transfered_to_diff_adrc: false,
+            })}
+            className="grid gap-5 w-max -mt-3"
+          />
+
+          <FormField
+            inputType="text"
+            labelName="center"
+            labelPrompt="CENTER:"
+            labelStyles="w-[4rem]"
+            inputStyles="w-full max-w-[7rem]"
+            className="flex-1 grid"
+          />
         </div>
 
       </div>
       
-      <div className="mb-4 ">
-        <label className='text-center'>Scheduling impacted by co-enrollment in other studies:</label>
-        <textarea className="border rounded p-1 w-full" />
-      </div>
+      <FormField
+        inputType="textarea"
+        labelName="scheduling_impacted_by_coenrollment_in_other_studies"
+        labelPrompt="Scheduling impacted by co-enrollment in other studies:"
+        labelStyles="w-[26rem]"
+        inputStyles="w-full max-w-[25rem]"
+        className="flex-1 grid"
+      />
     </div>
   );
 };
@@ -167,63 +221,81 @@ const RightSection: React.FC = () => {
   return (
     <div className="w-1/3 p-4 border border-black rounded-md shadow-md">
       
-      <div className="mb-4">
-        <div className="flex flex-row items-center mb-2">
-          <label className="text-base mr-8">ADRC Year:</label>
-          <input type="text" className="border rounded p-1 w-1/4" />
-        </div>
+      <div className="flex flex-col justify-start items-start space-y-5">
+        <FormField
+          inputType="text"
+          labelName="adrc_year"
+          labelPrompt="ADRC Year:"
+          labelStyles="w-[7rem]"
+          inputStyles="w-full"
+        />
 
-        <div className="flex flex-row items-center mb-2">
-          <label className="text-base mr-4">Visit Location:</label>
-          <select className="border rounded p-1 w-1/3">
-            {/* Add options for the Visit Location dropdown */}
-          </select>
-        </div>
+      <Dropdown
+          labelName='visit_location'
+          labelPrompt='Visit Location:'
+          labelStyles="w-[7rem]"
+          defaultValue={""}
+          inputStyles="w-full text-clip overflow-hidden"
+        />
 
-        <div className="flex flex-row items-center mb-2">
-          <label className="text-base mr-16">Visit Notes:</label>
-          <textarea className="border rounded p-1 w-full" />
-        </div>
+        <FormField
+          inputType="textarea"
+          labelName="visit_notes"
+          labelPrompt="Visit Notes:"
+          labelStyles="w-[7rem]"
+          inputStyles="w-full"
+        />
 
-        <div className="flex flex-row items-center">
-          <label className="text-base mr-2">Study partner ADRC#:</label>
-          <input type="text" className="border rounded p-1 w-1/2" />
-        </div>
-      </div>
+        <FormField
+          inputType="text"
+          labelName="study_partner_adrc"
+          labelPrompt="Study partner ADRC#:"
+          labelStyles="w-[7rem]"
+          inputStyles="w-full"
+        />
 
-      <div className="mb-4">
-        <label>Dual Language Testing Required:</label>
-        <input type="checkbox" />
+        <FormField
+          inputType="checkbox"
+          labelName="dual_lang_testing_required"
+          labelPrompt=""
+          checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
+            dual_lang_testing_required: false,
+          })}
+        />
+
       </div>
 
       <div className="border border-black rounded-md shadow-md">
-        <div className="w-1/3 p-4 flex flex-row">
-          <div className="flex flex-col mr-8">
-            <label className="text-sm mb-5">FTD Module Needed:</label>
-            <select className="border rounded p-1 text-sm mb-2 w-24">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+        <div className="w-1/3 p-4 flex flex-row gap-12">
+          <Dropdown
+            labelName='ftd_module_need'
+            labelPrompt='FTD Module Needed:'
+            labelStyles="w-[4rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-full text-clip overflow-hidden"
+            className="flex-1 grid"
+          />
 
-          <div className="flex flex-col mr-8">
-            <label className="text-sm mb-5">DLB Module Needed:</label>
-            <select className="border rounded p-1 text-sm mb-2 w-24">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+          <Dropdown
+            labelName='dlb_module_need'
+            labelPrompt='DLB Module Needed:'
+            labelStyles="w-[4rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-full text-clip overflow-hidden"
+            className="flex-1 grid"
+          />
 
-          <div className="flex flex-col">
-            <label className="text-sm">DOWN&apos;s Module Needed:</label>
-            <select className="border rounded p-1 text-sm mb-2 w-24">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+          <Dropdown
+            labelName='down_module_need'
+            labelPrompt='DOWN&apos;s Module Needed:'
+            labelStyles="w-[4rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-full text-clip overflow-hidden"
+            className="flex-1 grid"
+          />
 
         </div>
 
@@ -267,28 +339,29 @@ export function Longitudinal(props: LongitudinalProps) {
     <div className="p-4">
       <h1 className="font-bold mb-4 flex flex-col items-center justify-center">Longitudinal Tab</h1>
 
-      <div className="flex flex-col mb-4 text-xs w-3/5">
+      <div className="flex flex-col gap-5 w-3/5">
         {/* Longitud Consent Version and Signed Date */}
-        <div className="flex flex-row flex-wrap mb-4">
-          {/* Longitud Consent Version */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/2 pr-2">
-            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Longitud Consent Version</label>
-            <select className="w-full md:w-2/4 lg:w-3/5 border rounded p-1 text-base">
-              {/* Add options for the dropdown */}
-            </select>
-          </div>
-
-          {/* Signed Date */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/2">
-            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Signed Date:</label>
-            <div className="w-full md:w-2/3 lg:w-2/5">
-              <input type="text" className="border rounded w-full p-1 text-base" />
-            </div>
-          </div>
+        <div className='flex flex-row items-center justify-start gap-10'>
+          <Dropdown
+            labelName='demographic_consent_version'
+            labelPrompt='Longitud Consent Version'
+            labelStyles="w-[14rem]"
+            defaultValue={""}
+            inputStyles="w-[9rem] text-clip overflow-hidden"
+          />
+          <div className="flex flex-row justify-start items-center">
+            <FormField
+              inputType="date"
+              labelName="demographic_consent_version_date"
+              labelPrompt="Signed Date:"
+              labelStyles="w-max"
+              />
+          </div> 
         </div>
 
+
         {/* Signed Consent, Autopsy, MRI, LP */}
-        <div className="flex flex-row flex-wrap">
+        <div className="flex flex-row gap-10">
           {/* Signed Consent */}
           <div className="w-full md:w-1/6">
             <label className="w-full md:w-1/3 lg:w-1/3 text-base mb-2 md:mb-0">Signed Consent:</label>
@@ -297,34 +370,34 @@ export function Longitudinal(props: LongitudinalProps) {
           
 
           {/* Autopsy */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
-            <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">Autopsy:</label>
-            <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+          <Dropdown
+            labelName='autospy'
+            labelPrompt='Autospy:'
+            labelStyles="w-[5rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-[9rem] text-clip overflow-hidden"
+          />
 
           {/* MRI */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/2 lg:w-1/4 pr-4">
-            <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">MRI:</label>
-            <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+          <Dropdown
+            labelName='mri'
+            labelPrompt='MRI:'
+            labelStyles="w-[3rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-[9rem] text-clip overflow-hidden"
+          />
 
           {/* LP */}
-          <div className="flex flex-row flex-wrap items-center w-full md:w-1/3 lg:w-1/5">
-            <label className="w-full md:w-1/3 lg:w-1/2 text-base pr-2 mb-2 md:mb-0">LP:</label>
-            <select className="w-full md:w-2/3 lg:w-1/2 border rounded p-1 text-base">
-              <option value="n/a"></option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
+          <Dropdown
+            labelName='lp'
+            labelPrompt='LP:'
+            labelStyles="w-[2rem]"
+            datalist={Object.values(ENUM_YES_NO)}
+            defaultValue={""}
+            inputStyles="w-[9rem] text-clip overflow-hidden"
+          />
         </div>
       </div>
 
