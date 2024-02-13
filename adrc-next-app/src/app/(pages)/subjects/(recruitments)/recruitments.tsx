@@ -14,6 +14,10 @@ import {
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getPhysicianName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import PdfSummary from './PdfSummary';
+
+
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -76,11 +80,13 @@ export function Recruitments({
   const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
-    <button className="btn btn-padding self-end">
-      Participant
-      <br />
-      summary sheet
-    </button>
+    <PDFDownloadLink document={<PdfSummary/>} fileName="rpt_coversheet.pdf">
+      <button className="btn btn-padding self-end">
+        Participant
+        <br />
+        summary sheet
+      </button>
+    </PDFDownloadLink>
   );
 
   const faxSheetBtn = (
