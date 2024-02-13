@@ -37,7 +37,7 @@ export default function Registry({
                 <h1 className="text-3xl font-bold mb-6">REGISTRY PROFILE</h1>
             </div>
             {/*// Registry Information Section*/}
-            <div className="border p-4 flex flex-col justify-start items-start max-w-4xl space-y-5">
+            <div className="border p-4 flex flex-col justify-start items-start max-w-8xl space-y-5">
                 <div className='flex flex-row gap-10'>
                     <FormField
                         inputType="text"
@@ -71,7 +71,7 @@ export default function Registry({
                 </div>
             </div>
             {/* Status */}
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='status_of_registry_protocol'
@@ -82,21 +82,34 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
+                    <div className="flex flex-row justify-start gap-10">
                         <FormField
                             inputType="date"
                             labelName="enrollment_date"
                             labelPrompt="Enrollment Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[12rem]"
                             defaultValue={registryData.enrollment_date}
+                            inputStyles="w-[10rem]"
+                            onBlur={changeHandler}
+                            onChange={changeHandler}
+                            onKeyDown={changeHandler}
+                        />
+                        <div className="flex flex-row justify-start">
+                        <FormField
+                            inputType="date"
+                            labelName="status_date"
+                            labelPrompt="Status Date"
+                            labelStyles="w-[13rem]"
+                            defaultValue={registryData.status_date}
+                            inputStyles="w-[10rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
                     </div>
+                    </div>
                 </div>
-                <div className='flex flex-row items-center justify-start gap-10'>
+                <div className='flex flex-row justify-start gap-10'>
                     <Dropdown
                         labelName='demographic_study_partner'
                         labelPrompt='Study Partner'
@@ -106,32 +119,15 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
-                        <FormField
-                            inputType="date"
-                            labelName="status_date"
-                            labelPrompt="Status Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
-                            defaultValue={registryData.status_date}
-                            onBlur={changeHandler}
-                            onChange={changeHandler}
-                            onKeyDown={changeHandler}
-                        />
-                    </div> 
-                </div>
-                <div className='flex flex-row'>
                     <FormField
                         inputType="text"
                         labelName="demographic_study_partner_registry_id"
-                        labelPrompt="ADRCID"
-                        labelStyles="w-[14rem]"
+                        labelPrompt="Sudy Partner ADRCID"
+                        labelStyles="w-[12rem]"
                         defaultValue={registryData.demographic_study_partner_registry_id}
-                        inputStyles="w-[9rem]"
+                        inputStyles="w-[10rem]"
                         onChange={changeHandler}
                     />
-                </div>
-                <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_study_partner'
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
@@ -142,7 +138,11 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                 </div>
-                <div className='flex flex-row items-center justify-start gap-10'>
+                
+            </div>
+                
+                <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
+                <div className='flex flex-row justify-start gap-10'>
                     <Dropdown
                         labelName='demographic_agree_consent_surrogate_signed'
                         labelPrompt='Agree to Surrogate (signed)'
@@ -157,9 +157,9 @@ export default function Registry({
                             inputType="date"
                             labelName="surrogate_date"
                             labelPrompt="Surrogate Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[12rem]"
                             defaultValue={registryData.surrogate_date}
+                            inputStyles="w-[10rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
@@ -185,9 +185,9 @@ export default function Registry({
                     className="grid gap-5 w-max -mt-3"
                     onChange={changeHandler}
                 />
-            </div>
+                </div>
             {/* Agreement */}
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>AGREEMENTS</h1>
                 <div className='flex flex-row'>
                     <Dropdown
@@ -256,7 +256,7 @@ export default function Registry({
                     />
                     <Dropdown
                         labelName='demographic_procedure_agree_consent_imaging_con'
-                        labelPrompt='MRI contraindiction'
+                        labelPrompt='MRI contraindication'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
@@ -285,7 +285,7 @@ export default function Registry({
                     />
                     <Dropdown
                         labelName='demographic_procedure_agree_lumbar_puncture_con'
-                        labelPrompt='LP contraindiction'
+                        labelPrompt='LP contraindiaction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
@@ -313,8 +313,8 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                     <Dropdown
+                        labelPrompt='PET contraindication'
                         labelName='demographic_procedure_agree_consent_amyloid_imaging_con'
-                        labelPrompt='PET contraindiction'
                         labelStyles="w-[10rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging_con}
@@ -402,7 +402,7 @@ export default function Registry({
                     onChange={changeHandler}
                 />
             </div>
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>DEATH</h1>
                 <div className='flex flex-row items-start gap-10'>
                     <div className='flex flex-col justify-start items-start space-y-2'>
@@ -533,7 +533,6 @@ export default function Registry({
                     </div>
                 </div>
             </div>
-
         </div>
     );
 }
