@@ -1,8 +1,72 @@
 import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction, useState } from "react";
+import { ChangeEvent, Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parseChange } from "./functions";
+import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
+
+// https://tanstack.com/table/v8/docs/api/core/column-def#meta
+declare module '@tanstack/react-table' {
+  interface ColumnMeta<TData extends RowData, TValue> {
+    inputType: HTMLInputTypeAttribute | "textarea";
+    inputStyles?: HTMLProps<HTMLElement>["className"];
+    options?: { [key: number]: string}
+  }
+}
+
+export const useEditableInputCell = <TData extends RowData & {id: number}, TValue>({ 
+  getValue, 
+  row, 
+  column, 
+  table 
+} : CellContext<TData, TValue>) => {
+  const tableMeta = table.options.meta
+  const columnMeta = column.columnDef.meta
+  const rowIndex = row.index
+  const labelName = column.id
+
+  // const [value, setValue] = useState(initialValue)
+  const [value, setValue, changeHandler] = useChangeHandler<TData>(
+    tableMeta?.dataList![rowIndex]!, 
+    tableMeta?.endpoint!, 
+    () => {}
+  )
+
+  const initialValue = getValue()
+  useEffect(() => {
+    const initialData = {
+      ...tableMeta?.defaultData!,
+      [labelName]: initialValue
+    }
+    setValue(initialData)
+  }, [initialValue, labelName, setValue, tableMeta?.defaultData])
+
+  return columnMeta?.inputType === 'select' ? (
+    <select
+      title={labelName+rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      defaultValue={initialValue as string}
+      onChange={changeHandler}
+    > {
+      Object.entries(columnMeta?.options!).map(([label, val], _) => (
+        <option key={label} value={val}>{val}</option>
+      ))
+    }
+    </select>
+  ) : (
+    <input
+      title={labelName+rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      type={columnMeta?.inputType || 'text'}
+      value={initialValue as string}
+      onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
+      onBlur={changeHandler}
+      onKeyDown={changeHandler}
+    />
+  )
+}
 
 /**
  * Custom hook that handles change events for a form field.
@@ -17,11 +81,11 @@ export function useChangeHandler<Data extends { id: number }>(
   defaultData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
   callback: (data: Data) => void,
-) : [
-  Data,
-  Dispatch<SetStateAction<Data>>,
-  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
-] {
+): [
+    Data,
+    Dispatch<SetStateAction<Data>>,
+    (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  ] {
   const [data, setData] = useState(defaultData)
 
   const changeHandler = (
@@ -53,14 +117,14 @@ export function useChangeHandler<Data extends { id: number }>(
 
     // push changes to db using passed in endpoint's PATCH handler
     fetch(request)
-    .catch(err => console.error(err))
-    .then(res => {
-      if (!res?.ok) {
-        console.error(`${res?.status??'NO STATUS'} ${res?.statusText??'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`)
-      } else {
-        console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
-      }
-    })
+      .catch(err => console.error(err))
+      .then(res => {
+        if (!res?.ok) {
+          console.error(`${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`)
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
+        }
+      })
 
     // set state to data w/ changes to field + unique field updates
     setData(newData)
@@ -80,15 +144,15 @@ export function useChangeHandler<Data extends { id: number }>(
 export function useIndexState<Data extends { id: number }>(
   initIndex: number,
   dataList: Data[],
-) : [
-  number,
-  Dispatch<SetStateAction<number>>
-] {
+): [
+    number,
+    Dispatch<SetStateAction<number>>
+  ] {
   const router = useRouter()
   const searchParams = new URLSearchParams(useSearchParams().toString())
   const [index, setIndex] = useState(initIndex)
 
-  const setIndexState : Dispatch<SetStateAction<number>> = (value : SetStateAction<number>) => {
+  const setIndexState: Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
     const id = dataList[value.valueOf() as number].id
     searchParams.set('id', String(id))
     router.push(`?${searchParams.toString()}`)
@@ -108,10 +172,10 @@ export function useIndexState<Data extends { id: number }>(
 export function useTabState(
   defaultTab: string,
   allowedTabs: string[],
-) : [
-  string,
-  Dispatch<SetStateAction<string>>
-] {
+): [
+    string,
+    Dispatch<SetStateAction<string>>
+  ] {
   const router = useRouter()
   const searchParams = new URLSearchParams(useSearchParams().toString())
 
@@ -119,7 +183,7 @@ export function useTabState(
   const initialTab = (urlTab && allowedTabs.includes(urlTab)) ? urlTab : defaultTab
   const [tab, setTab] = useState(initialTab)
 
-  const setTabState : Dispatch<SetStateAction<string>> = (value : SetStateAction<string>) => {
+  const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
     searchParams.set('tab', String(value))
     router.push(`?${searchParams.toString()}`)
     setTab(value)

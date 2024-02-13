@@ -1,16 +1,33 @@
+import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { generateChangeHandler } from "@/lib/functions";
+import { ColumnDef, NoInfer, RowData, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction } from "react";
+
+// https://tanstack.com/table/v8/docs/api/core/column-def#meta
+declare module '@tanstack/react-table' {
+  interface TableMeta<TData extends RowData> {
+    updateData: (rowIndex: number, columnId: string, value: unknown) => void
+    endpoint?: ValueOf<typeof ENDPOINTS>
+    defaultData?: TData
+    dataList?: TData[]
+  }
+}
 
 export default function DataTable<TData>({
   data,
   columns,
+  endpoint,
+  defaultData,
   editable = false,
   paginated = false,
-  setData
+  setData,
 }: {
   data: TData[]
-  columns: ColumnDef<TData>[]
+  columns: ColumnDef<TData, ValueOf<TData>>[]
+  endpoint?: ValueOf<typeof ENDPOINTS>
+  defaultData?: TData
   editable?: boolean
   paginated?: boolean
   setData?: Dispatch<SetStateAction<TData[]>>
@@ -19,6 +36,21 @@ export default function DataTable<TData>({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    meta: {
+      updateData: (rowIndex, columnId, value) => {
+        setData!((old) => old.map((row, index) => {
+          if (index === rowIndex) {
+            return {
+              ...old[rowIndex],
+              [columnId]: value,
+            };
+          }
+          return row;
+        }))
+      },
+      endpoint: endpoint,
+      dataList: data
+    },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })
 

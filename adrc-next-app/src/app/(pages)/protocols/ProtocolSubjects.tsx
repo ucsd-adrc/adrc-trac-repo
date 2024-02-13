@@ -40,7 +40,13 @@ export function ProtocolSubjects({
 
   return (
     <section>
-      <DataTable<ProtocolSubjectData> data={data} columns={columns} editable setData={setData} />
+      <DataTable<ProtocolSubjectData> 
+        editable
+        data={data} 
+        columns={columns}
+        setData={setData} 
+        endpoint={ENDPOINTS.subject_referred}
+      />
     </section>
   );
 }

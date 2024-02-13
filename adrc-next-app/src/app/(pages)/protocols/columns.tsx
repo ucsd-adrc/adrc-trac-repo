@@ -1,8 +1,11 @@
 import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
+import { useEditableInputCell } from "@/lib/hooks";
 import { ColumnDef } from "@tanstack/react-table";
+import { ValueOf } from "next/dist/shared/lib/constants";
 
 export interface ProtocolSubjectData {
+  id: number,
   initial_contact_date: string,
   subject_id: number,
   regtry_id: number,
@@ -23,11 +26,14 @@ export interface ProtocolSubjectData {
   del: string
 }
 
-export const columns: ColumnDef<ProtocolSubjectData>[] = [
+export const columns: ColumnDef<ProtocolSubjectData, ValueOf<ProtocolSubjectData>>[] = [
   {
     accessorKey: 'initial_contact_date',
     header: 'Initial Contact',
-    cell: info => DateCell(info)
+    cell: useEditableInputCell,
+    meta: {
+      inputType: 'date'
+    }
   },
   {
     accessorKey: 'subject_id',
@@ -52,6 +58,10 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
   {
     accessorKey: 'first_name',
     header: 'First Name',
+    cell: useEditableInputCell,
+    meta: {
+      inputType: 'text'
+    },
   },
   {
     accessorKey: 'last_name',
@@ -60,7 +70,7 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
   {
     accessorKey: 'link',
     header: 'Link to Subject',
-    cell: LinkCell<ProtocolSubjectData>
+    cell: LinkCell
   },
   {
     accessorKey: 'last_dx',
@@ -69,20 +79,26 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
   {
     accessorKey: 'subject_referred_status_combo',
     header: 'Status',
-    cell: info => {
-      return <Dropdown 
-        labelName={'subject_referred_status_combo'} 
-        labelPrompt={''} 
-        defaultValue={info.getValue() as string}
-        inputStyles='w-32 overflow-ellipsis'
-        datalist={ENUM_REFERRED_STATUS}
-      />
+    cell: useEditableInputCell,
+    meta: {
+      inputType: 'select',
+      inputStyles: 'w-32 overflow-ellipsis',
+      options: ENUM_REFERRED_STATUS
     }
+    // cell: info => {
+    //   return <Dropdown 
+    //     labelName={'subject_referred_status_combo'} 
+    //     labelPrompt={''} 
+    //     defaultValue={info.getValue() as string}
+    //     inputStyles='w-32 overflow-ellipsis'
+    //     datalist={ENUM_REFERRED_STATUS}
+    //   />
+    // }
   },
   {
     accessorKey: 'subject_referred_status_date',
     header: 'Status Date',
-    cell: DateCell<ProtocolSubjectData>
+    cell: DateCell
   },
   {
     accessorKey: 'subject_referred_status_reason',
@@ -95,15 +111,21 @@ export const columns: ColumnDef<ProtocolSubjectData>[] = [
   {
     accessorKey: 'referral_source_combo',
     header: 'Referral Source',
-    cell: info => {
-      return <Dropdown 
-        labelName='referral_source_combo' 
-        defaultValue={info.getValue() as string} 
-        labelPrompt=''
-        inputStyles='w-32 overflow-ellipsis'
-        datalist={ENUM_REFERRAL_SRC}
-      />
+    cell: useEditableInputCell,
+    meta: {
+      inputType: 'select',
+      inputStyles: 'w-32 overflow-ellipsis',
+      options: ENUM_REFERRAL_SRC
     }
+    // cell: info => {
+    //   return <Dropdown 
+    //     labelName='referral_source_combo' 
+    //     defaultValue={info.getValue() as string} 
+    //     labelPrompt=''
+    //     inputStyles='w-32 overflow-ellipsis'
+    //     datalist={ENUM_REFERRAL_SRC}
+    //   />
+    // }
   },
   {
     accessorKey: 'recruitment_referring_physician_name',
