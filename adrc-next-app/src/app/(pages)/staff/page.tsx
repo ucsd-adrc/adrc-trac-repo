@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 
 async function getData(): Promise<StaffData[]> {
   // async fetch on protocols endpoint
-  const res = await fetch(`${ENDPOINTS.staff}`).catch(err => console.log(err))
+  const res = await fetch(`${ENDPOINTS.staff}`,
+  { cache: "no-cache" }
+).catch(err => console.log(err))
   
   // log unsuccessful requests
   if (!res?.ok) {
