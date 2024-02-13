@@ -44,6 +44,7 @@ export function Contacts({
   };
   const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
+  const [reload, setReload] = useState(true);
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
@@ -54,8 +55,6 @@ export function Contacts({
       }
     }
   )
-  //const [fullContactsData, setFullContactsData] = useState([DefaultContactsData]);
-  const [reload, setReload] = useState(true);
 
   useEffect(() => {
     (async () => {
@@ -66,8 +65,6 @@ export function Contacts({
           ...DefaultContactsData,
           subject_id: subjectID
         })
-      
-      //setFullContactsData(contactsInfo)
       
       let changed = false
       contactsInfo.forEach((contact) => {
@@ -89,20 +86,6 @@ export function Contacts({
     })();
   }, [setContactsData, subjectID, reload]);
 
-  const filt = (fullContacts: ContactsData[]): ContactsData => {
-    let currContacts = {
-      ...DefaultContactsData,
-      subject_id: subjectID,
-      contact_type: contactType,
-    }
-    fullContacts.forEach((contact) => {
-      if (contact.contact_type == contactType) {
-        currContacts = contact
-        
-      }
-    })
-    return currContacts
-  }
 
   return (
     <div className="p-20 space-y-5">
