@@ -12,8 +12,10 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
+  subject_demographics: `${BASE_URL}/subject_demographics`,
   subject_registry: `${BASE_URL}/subject_registry`,
-  combo: `${BASE_URL}/combo`
+  combo: `${BASE_URL}/combo`,
+  autopsy: `${BASE_URL}/autopsy`,
 } as const
 
 export const COMBOS = {
@@ -35,7 +37,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={info.getValue() as string}
+    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')}
   />);
 }
 

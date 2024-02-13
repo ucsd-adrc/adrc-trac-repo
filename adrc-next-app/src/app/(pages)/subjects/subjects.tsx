@@ -1,10 +1,4 @@
 'use client'
-import {
-  ChevronDoubleLeftIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronDoubleRightIcon,
-} from "@heroicons/react/24/solid";
 
 import Link from "next/link";
 

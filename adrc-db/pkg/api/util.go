@@ -160,6 +160,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	longitudinalClient := db.NewLongitudinalClient(msClient)
 	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
 
+	autopsyClient := db.NewAutopsyClient(msClient)
+	autopsyHandler := NewAutopsyHandler(autopsyClient, validate)
+
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
@@ -349,6 +352,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+	})
+
+	// Route for endpoint: /autopsy
+	r.Route(AutopsyRoute, func(r chi.Router) {
+		r.Get("/{id}", autopsyHandler.GetAutopsy)
 	})
 
 	// Route for endpoint: /combo
