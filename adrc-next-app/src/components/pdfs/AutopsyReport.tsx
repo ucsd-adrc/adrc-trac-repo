@@ -43,7 +43,14 @@ const styles = StyleSheet.create({
     fontSize: 10, 
     marginLeft: 10,
   },
+  date: {
+    position: 'absolute',
+    top: 20,
+    right: 20,
+    fontSize: 10,
+  },
 });
+
 
 
 export default function AutopsyReport({ 
@@ -51,10 +58,17 @@ export default function AutopsyReport({
 }: {
   data: AutopsyReportData
 }) {  
+  const currentDate = new Date();
 
   return (
   <Document>
     <Page size="A4" style={styles.page}>
+
+       {/*Date*/}
+      <Text style={{ position: 'absolute', top: 10, right: 10, fontSize: 10 }}>
+          {currentDate.toLocaleDateString()}
+      </Text>
+
       {/* Cover Sheet */}
       <Text style={styles.coverSheet}>Autopsy Report: Cover Sheet</Text>
 
