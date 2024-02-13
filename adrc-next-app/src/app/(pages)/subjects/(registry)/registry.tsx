@@ -214,17 +214,6 @@ export default function Registry({
                 </div>
                 <div className='flex flex-row'>
                     <Dropdown
-                        labelName='demographic_procedure_agree_consent_autopsy_signed'
-                        labelPrompt='Agree to Autopsy'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_consent_autopsy_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
-                </div>
-                <div className='flex flex-row'>
-                    <Dropdown
                         labelName='demographic_procedure_consent_autopsy_eyes'
                         labelPrompt='Agree to Eye Donation'
                         labelStyles="w-[13rem]"
@@ -245,23 +234,14 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                 </div>
-                <div className='flex flex-row gap-10'>
-                    <Dropdown
-                        labelName='demographic_procedure_agree_consent_imaging_signed'
-                        labelPrompt='Agree to MRI Scan'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_consent_imaging_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
+                <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_procedure_agree_consent_imaging_con'
                         labelPrompt='MRI contraindiction'
-                        labelStyles="w-[10rem]"
+                        labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
                 </div>
@@ -276,21 +256,12 @@ export default function Registry({
 
                 <div className='flex flex-row gap-10'>
                     <Dropdown
-                        labelName='demographic_procedure_agree_lumbar_puncture_signed'
-                        labelPrompt='Agree to Lumbar Puncture'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
-                    <Dropdown
                         labelName='demographic_procedure_agree_lumbar_puncture_con'
                         labelPrompt='LP contraindiction'
-                        labelStyles="w-[10rem]"
+                        labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
                 </div>
