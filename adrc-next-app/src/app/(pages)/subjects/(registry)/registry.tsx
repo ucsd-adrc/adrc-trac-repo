@@ -82,26 +82,26 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center gap-14">
+                    <div className="flex flex-row justify-start gap-10">
                         <FormField
                             inputType="date"
                             labelName="enrollment_date"
                             labelPrompt="Enrollment Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[12rem]"
                             defaultValue={registryData.enrollment_date}
+                            inputStyles="w-[10rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
-                        <div className="flex flex-row justify-start items-center">
+                        <div className="flex flex-row justify-start">
                         <FormField
                             inputType="date"
                             labelName="status_date"
                             labelPrompt="Status Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[13rem]"
                             defaultValue={registryData.status_date}
+                            inputStyles="w-[10rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
@@ -141,7 +141,8 @@ export default function Registry({
                 
             </div>
                 
-                <div className='flex flex-row items-center justify-start gap-10'>
+                <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
+                <div className='flex flex-row justify-start gap-10'>
                     <Dropdown
                         labelName='demographic_agree_consent_surrogate_signed'
                         labelPrompt='Agree to Surrogate (signed)'
@@ -156,9 +157,9 @@ export default function Registry({
                             inputType="date"
                             labelName="surrogate_date"
                             labelPrompt="Surrogate Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[12rem]"
                             defaultValue={registryData.surrogate_date}
+                            inputStyles="w-[10rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
@@ -178,6 +179,7 @@ export default function Registry({
                     className="grid gap-5 w-max -mt-3"
                     onChange={changeHandler}
                 />
+                </div>
             {/* Agreement */}
             <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
                 <h1 className='flex flex-row justify-center'>AGREEMENTS</h1>
