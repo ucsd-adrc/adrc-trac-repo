@@ -1,5 +1,6 @@
 import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
+import { Tooltip } from 'react-tooltip'
 
 export interface CognitiveData {
   ardc_visit_number: string,
@@ -31,35 +32,83 @@ export const columns: ColumnDef<CognitiveData>[] = [
   },
   {
     accessorKey: 'mmse',
-    header: 'MMSE',
+    header: props => (
+      <span className="nmse-anchor-element">{'MMSE'} 
+      <Tooltip anchorSelect=".nmse-anchor-element">
+      <div>Mini Mental Status Exam</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'moca',
-    header: 'MOCA',
+    header: props => (
+      <span className="moca-anchor-element">{'MoCA'} 
+      <Tooltip anchorSelect=".moca-anchor-element">
+      <div>Montreal Cognitive Assessment</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'drs',
-    header: 'DRS',
+    header: props => (
+      <span className="drs-anchor-element">{'DRS'} 
+      <Tooltip anchorSelect=".drs-anchor-element">
+      <div>Dementia Rating Scale</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'cdr',
-    header: 'CDR',
+    header: props => (
+      <span className="cdr-anchor-element">{'CDR'} 
+      <Tooltip anchorSelect=".cdr-anchor-element">
+      <div>Clinical Dementia Rating</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'immed_1',
-    header: 'LM\u2011I',
+    header: props => (
+      <span className="lm-i-anchor-element">{'LM\u2011I'} 
+      <Tooltip anchorSelect=".lm-i-anchor-element">
+      <div>Logical Memory - Immediate Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'delay_1',
-    header: 'LM\u2011D',
+    header: props => (
+      <span className="lm-d-anchor-element">{'LM\u2011D'} 
+      <Tooltip anchorSelect=".lm-d-anchor-element">
+      <div>Logical Memory - Delayed Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'immed_2',
-    header: 'CS\u2011I',
+    header: props => (
+      <span className="cs-i-anchor-element">{'CS\u2011I'} 
+      <Tooltip anchorSelect=".cs-i-anchor-element">
+      <div>Craft Story - Immediate Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'delay_2',
-    header: 'CS\u2011D',
+    header: props => (
+      <span className="cs-d-anchor-element">{'CS\u2011D'} 
+      <Tooltip anchorSelect=".cs-d-anchor-element">
+      <div>Craft Story - Delayed Recall</div> 
+      </Tooltip>
+      </span>
+      ),
   },
   {
     accessorKey: 'subjective_complaint',
