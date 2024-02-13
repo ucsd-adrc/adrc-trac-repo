@@ -150,6 +150,7 @@ export type ProtocolData = typeof DefaultProtocolData
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
+  primary_contact_staff_id: 0,
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
   funding_source_combo: "",
@@ -297,8 +298,6 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
-export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
-
 export const DefaultSubjectDemographics = {
     id: 0,
     dob: "",
@@ -325,10 +324,10 @@ export const DefaultSubjectDemographics = {
     subject_contact_type: "",
 };
 
-export type SubjectRegistryData = typeof DefaultSubjectRegistry;
+export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectRegistry = {
-    id: 100,
+    id: 0,
     naccid: "",
     guid: "0",
     ucsd_mrn: "",
@@ -377,6 +376,8 @@ export const DefaultSubjectRegistry = {
     death_autopsy_notes: "",
 };
 
+export type SubjectRegistryData = typeof DefaultSubjectRegistry;
+
 export const DefaultComboData = {
   id: 0,
   enum: ""
@@ -423,3 +424,4 @@ export function getFullName(data: NamedData) {
     .filter(a => a)
     .join(' ')
 }
+

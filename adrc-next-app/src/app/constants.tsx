@@ -334,9 +334,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_notransportation: boolean,
   is_agree_to_release_address: boolean,
 }) => ({
-  "is_homebound": { label: "Homebound", checked: false },
-  "is_notransportation": { label: "No Transportation", checked: false },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+  "is_homebound": { label: "Homebound", checked: is_homebound },
+  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+})
+
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
 })
 
 export const LANGUAGES = [

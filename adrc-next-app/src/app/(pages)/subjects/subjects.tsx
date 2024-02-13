@@ -186,7 +186,7 @@ function Header({
             <FormField
               inputType="number"
               labelName="adrcNum"
-              labelPrompt="ADRC #"
+              labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
               defaultValue={String(currSubject.regtry_id)}
@@ -246,7 +246,7 @@ export function Subjects({
     "⚠ Demographics": () => <Demographics />,
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive />,
-    "⚠ Registry": () => <Registry subject_id={currSubject.id} />,
+    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal />,
     "⚠ Procedures": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
