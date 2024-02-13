@@ -29,7 +29,6 @@ const columnHelper = createColumnHelper<ProtocolSubjectData>();
 export const columns = [
   columnHelper.accessor("initial_contact_date", {
     header: "Initial Contact",
-    cell: DateCell<ProtocolSubjectData>,
   }),
   columnHelper.accessor("subject_id", {
     header: "Subject ID #",
@@ -54,7 +53,6 @@ export const columns = [
   }),
   columnHelper.accessor('link', {
     header: 'Link to Subject',
-    cell: LinkCell<ProtocolSubjectData>,
   }),
   columnHelper.accessor('last_dx', {
     header: 'Clinical Impression',
@@ -72,7 +70,6 @@ export const columns = [
   }),
   columnHelper.accessor('subject_referred_status_date', {
     header: 'Status Date',
-    cell: DateCell<ProtocolSubjectData>,
   }),
   columnHelper.accessor('subject_referred_status_reason', {
     header: 'Status Reason',
