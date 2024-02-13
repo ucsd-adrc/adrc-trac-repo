@@ -260,7 +260,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /contacts
 	r.Route(ContactsRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/{subject_id}", contactsHandler.GetContacts)
+
+		r.Patch("/{id}", contactsHandler.PatchContacts)
+
+		r.Post("/", contactsHandler.PostContacts)
 	})
 
 	// Route for endpoint: /subject_medical

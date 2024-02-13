@@ -271,6 +271,8 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
+  relationship_duration: "",
+  live_alone: false,
   live_with_subject: false,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
@@ -278,9 +280,11 @@ export const DefaultContactsData = {
   first_name: "",
   middle_name: "",
   last_name: "",
+  facility_type: "",
   salutation: "",
   salutation_2: "",
   include_in_email_blasts: true,
+  organization_company: "",
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -294,7 +298,6 @@ export const DefaultContactsData = {
   tel_other: "",
   preferred_phone: "",
   comment: "",
-  subject_contact_live_alone: false,
 };
 export type ContactsData = typeof DefaultContactsData
 
