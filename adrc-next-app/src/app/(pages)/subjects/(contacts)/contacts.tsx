@@ -38,8 +38,9 @@ export function Contacts({
       setShowPopup(false);
     } else {
       setShowPopup(true);
+      setContactType(state);
     }
-    setContactType(state);
+    setReload(false);
   };
   const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
@@ -53,6 +54,8 @@ export function Contacts({
       }
     }
   )
+  //const [fullContactsData, setFullContactsData] = useState([DefaultContactsData]);
+  const [reload, setReload] = useState(true);
 
   useEffect(() => {
     (async () => {
@@ -63,7 +66,9 @@ export function Contacts({
           ...DefaultContactsData,
           subject_id: subjectID
         })
-
+      
+      //setFullContactsData(contactsInfo)
+      
       let changed = false
       contactsInfo.forEach((contact) => {
         if (contact.contact_type == contactType) {
@@ -79,8 +84,25 @@ export function Contacts({
           contact_type: contactType,
         })
       }
+
+      if (reload == false) {setReload(true)}
     })();
-  }, [setContactsData, subjectID, contactType]);
+  }, [setContactsData, subjectID, reload]);
+
+  const filt = (fullContacts: ContactsData[]): ContactsData => {
+    let currContacts = {
+      ...DefaultContactsData,
+      subject_id: subjectID,
+      contact_type: contactType,
+    }
+    fullContacts.forEach((contact) => {
+      if (contact.contact_type == contactType) {
+        currContacts = contact
+        
+      }
+    })
+    return currContacts
+  }
 
   return (
     <div className="p-20 space-y-5">
@@ -95,19 +117,29 @@ export function Contacts({
           <KinInfoButton onClick={() => togglePopup("Next of Kin")} />
         </div>
       </div>
-      {showPopup && contactType && <PopupWindow togglePopup={togglePopup} state={contactType} currContacts={contactsData} changeHandler={changeHandler} />}
+      {showPopup && contactType && <PopupWindow SetReload={setReload} subjectID={subjectID} reload={reload} togglePopup={togglePopup} state={contactType} currContacts={contactsData} changeHandler={changeHandler} />}
     </div>
   );
 }
 
 
 
-export function PopupWindow({ currContacts, togglePopup, state, changeHandler }: {
+export function PopupWindow({ SetReload, subjectID, reload, currContacts, togglePopup, state, changeHandler }: {
+  SetReload: (rload:boolean) => void,
+  subjectID: number,
+  reload: boolean,
   currContacts: ContactsData,
   togglePopup: (state: string) => void,
   state: string,
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void,
 }) {
+
+  useEffect(() => {
+    (async () => {
+      SetReload(false)
+    })();
+  }, [subjectID]);
+
   let color = "bg-sky-200"
   if (state === "Informant") {
     color = "bg-orange-200"
@@ -117,6 +149,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
   // fixed top-0 left-0 w-1/2 h-full z-50 overflow-y-auto
   return (
     <div className="w-full h-full flex">
+      {(reload) ? (
       <div className={"w-fit flex flex-col items-center rounded-md p-4 space-y-5 " + color}>
 
         <div id="first_row" className="flex flex-row space-x-3 w-full">
@@ -458,6 +491,7 @@ export function PopupWindow({ currContacts, togglePopup, state, changeHandler }:
 
         <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={() => togglePopup("Close")}> CLOSE </button>
       </div>
+      ) : null}
     </div>
   );
 }
