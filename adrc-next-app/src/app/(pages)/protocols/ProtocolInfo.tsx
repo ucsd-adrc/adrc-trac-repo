@@ -2,7 +2,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { useEffect, useMemo } from "react";
-import { getDataByID, getFullName} from "@/lib/functions";
+import { getDataByID, getFullName, getInvestigatorName} from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 
@@ -33,12 +33,15 @@ export function ProtocolInfo({
     })()
   }, [protocolId, setProtocolInfoData])
 
-  const staffSearchList = useMemo(() => staffList.reduce((
+  const staffSearchList = useMemo(() => staffList
+  .filter(staff => staff.last_name)
+  .sort((a, b) => getInvestigatorName(a) < getInvestigatorName(b) ? -1 : 1)
+  .reduce((
     acc: { [key: number]: string },
     staff,
     ind
   ) => {
-    acc[ind+1] = getFullName(staff)
+    acc[ind+1] = getInvestigatorName(staff)
     return acc
   }, {0: ""}),
     [staffList]
@@ -57,9 +60,13 @@ export function ProtocolInfo({
           onKeyDown={changeHandler}
         />
         <Dropdown
-          labelName="primaryContact"
+          labelName="primary_contact_staff_id"
           labelPrompt="Primary Contact"
           labelStyles="w-[8rem]"
+          datalist={staffSearchList}
+          byID
+          defaultValue={protocolInfoData.primary_contact_staff_id}
+          onChange={changeHandler}
         />
         <div id="piInfo" className="flex flex-wrap gap-5">
           <Dropdown
@@ -68,6 +75,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
+            byID
             defaultValue={protocolInfoData.primary_investigator_id}
             onChange={changeHandler}
           />
@@ -77,6 +85,7 @@ export function ProtocolInfo({
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3"
             datalist={staffSearchList}
+            byID
             defaultValue={protocolInfoData.secondary_investigator_id}
             onChange={changeHandler}
           />
