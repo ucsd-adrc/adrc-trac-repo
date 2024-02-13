@@ -3,7 +3,8 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { ENUM_COMBO_YES_NO_UNKNOWN_MED_HX, ENUM_COMBO_YES_NO_UNKNOWN } from "@/app/constants";
 import { MedicalData, DefaultMedicalData } from "@/lib/types";
-import { getDataByID, useChangeHandler } from "@/lib/functions";
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
 import { ENDPOINTS } from "@/app/constants";
 import { useEffect, useState } from "react";
 

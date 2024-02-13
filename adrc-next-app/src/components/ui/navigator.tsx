@@ -2,7 +2,7 @@
 
 import { HTMLProps } from "react";
 import { cn } from "@/lib/utils";
-import { useTabState } from "@/lib/functions";
+import { useTabState } from "@/lib/hooks";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,

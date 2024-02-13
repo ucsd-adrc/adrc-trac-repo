@@ -20,8 +20,9 @@ import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
-import { SubjectData, getFullName } from "@/lib/types";
+import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { useIndexState } from "@/lib/hooks";
+import { StaffData, SubjectData, getFullName } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./Longitudinal";
@@ -185,7 +186,7 @@ function Header({
             <FormField
               inputType="number"
               labelName="adrcNum"
-              labelPrompt="ADRC #"
+              labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
               defaultValue={String(currSubject.regtry_id)}
@@ -211,9 +212,11 @@ function Header({
 
 export function Subjects({
   subjectlist,
+  stafflist,
   initialIndex
 }: {
   subjectlist: SubjectData[];
+  stafflist: StaffData[];
   initialIndex: number;
 }) {
 
@@ -243,11 +246,11 @@ export function Subjects({
     "⚠ Demographics": () => <Demographics />,
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive />,
-    "⚠ Registry": () => <Registry />,
+    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal />,
     "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 

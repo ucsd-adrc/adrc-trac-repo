@@ -126,6 +126,17 @@ export function Lab_Testing({
       })()
     }, [subject_id])
 
+    const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
+    const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
+    useEffect(() => {
+        getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData)
+        .then(data => setComboReferralSrc(data.map(entry => entry.enum).sort()))
+
+        getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
+        .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
+    }, [])
+
+
   return (
     <div className="p-4">
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>

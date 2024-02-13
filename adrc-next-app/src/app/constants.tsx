@@ -11,12 +11,15 @@ export const ENDPOINTS = {
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
-  subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
-  subject_lab_lp: `${BASE_URL}/subject_lab_lp`,
-  subject_lab_pet: `${BASE_URL}/subject_lab_pet`,
-  subject_lab_pwv: `${BASE_URL}/subject_lab_pwv`,
   contacts: `${BASE_URL}/contacts`,
+  subject_registry: `${BASE_URL}/subject_registry`,
+  combo: `${BASE_URL}/combo`
 } as const
+
+export const COMBOS = {
+  referral_src: 'combo_referral_src',
+  subject_referred_status: 'combo_referred_status',
+}
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -329,9 +332,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_notransportation: boolean,
   is_agree_to_release_address: boolean,
 }) => ({
-  "is_homebound": { label: "Homebound", checked: false },
-  "is_notransportation": { label: "No Transportation", checked: false },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+  "is_homebound": { label: "Homebound", checked: is_homebound },
+  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+})
+
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
 })
 
 export const LANGUAGES = [

@@ -17,52 +17,52 @@ const createBySubjectCognitive = "test_SubjectCognitiveHandler"
 
 var initSubjectCognitives = []domain.SubjectCognitive{
 	{
-		CreateDate:               time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2022",
-		MoCA:                     22,
-		MSBrainScan:              "Yes",
+		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
+		Moca:                     		domain.NewNullInt64(22),
+		Ms_brainscan:              		domain.NewNullString("Yes"),
 	},
 	{
-		CreateDate:               time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2021",
-		MoCA:                     21,
-		MSBrainScan:              "No",
+		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
+		Moca:                     		domain.NewNullInt64(21),
+		Ms_brainscan:              		domain.NewNullString("No"),
 	},
 	{
-		CreateDate:               time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2020",
-		MoCA:                     25,
-		MSBrainScan:              "Yes",
+		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
+		Moca:                     		domain.NewNullInt64(25),
+		Ms_brainscan:              		domain.NewNullString("Yes"),
 	},
 }
 
 var expectedSubjectCognitives = []domain.SubjectCognitive{
 	{
-		ID:                       1,
-		CreateDate:               time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2022",
-		MoCA:                     22,
-		MSBrainScan:              "Yes",
+		ID:                       		1,
+		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
+		Moca:                     		domain.NewNullInt64(22),
+		Ms_brainscan:              		domain.NewNullString("Yes"),
 	},
 	{
-		ID:                       2,
-		CreateDate:               time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2021",
-		MoCA:                     21,
-		MSBrainScan:              "No",
+		ID:                       		2,
+		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
+		Moca:                     		domain.NewNullInt64(21),
+		Ms_brainscan:              		domain.NewNullString("No"),
 	},
 	{
-		ID:                       3,
-		CreateDate:               time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 createBySubjectCognitive,
-		ContactMemoryProbOnsetYr: "2020",
-		MoCA:                     25,
-		MSBrainScan:              "Yes",
+		ID:                       		3,
+		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
+		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
+		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
+		Moca:                     		domain.NewNullInt64(25),
+		Ms_brainscan:              		domain.NewNullString("Yes"),
 	},
 }
 
@@ -147,12 +147,12 @@ func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 	h := api.NewSubjectCognitiveHandler(s, testMgr.v)
 
 	var total int
-	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(id) FROM tbl_subject_cognitive;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&total, "SELECT COUNT(id) FROM tbl_subject_screen;"); err != nil {
 		t.Fatalf("encountered error while checking total number of entries in table")
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_cognitive ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_subject_screen ORDER BY id DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 

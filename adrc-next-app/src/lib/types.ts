@@ -22,6 +22,7 @@ export const DefaultRecruitmentInfoData = {
     referral_is_nonprof_combo: "",
     facilitating_program_combo: "",
     initial_contact_date: "",
+    referring_physician_name: "",
     referral_comments: "",
     comments: "",
     med_record_packet_mailed_date_1: "",
@@ -149,6 +150,7 @@ export type ProtocolData = typeof DefaultProtocolData
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
+  primary_contact_staff_id: 0,
   primary_investigator_id: 0,
   secondary_investigator_id: 0,
   funding_source_combo: "",
@@ -198,7 +200,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
   id: 0,
-  create_date: "",
   create_by: "",
   is_active: false,
   inactive_date: "",
@@ -297,11 +298,72 @@ export const DefaultContactsData = {
 };
 export type ContactsData = typeof DefaultContactsData
 
+export const DefaultRegistryInfoData = {
+  id: 0,
+  naccid: "NIHRC933UUFPW",
+  guid: "NIHRC933UUFPW",
+  enrollment_date: "",
+  status_date: "",
+  ucsd_mrn: "NIHRC933UUFPW",
+  status_of_registry_protocol: "Unknown",
+  demographic_study_partner: "Unknown",
+  demographic_study_partner_registry_id: "NIHRC933UUFPW",
+  demographic_agree_consent_surrogate_signed: "Unknown",
+  surrogate_date: "",
+  demographic_agree_outside_contact: "Unknown",
+  demographic_procedure_agree_experimental_medication: "Unknown",
+  demographic_procedure_agree_consent_autopsy_signed: "Unknown",
+  demographic_procedure_consent_autopsy_eyes: "Unknown",
+  demographic_procedure_consent_autopsy_chord: "Unknown",
+  demographic_procedure_agree_consent_imaging_signed: "Unknown",
+  demographic_procedure_agree_consent_imaging_con: "Unknown",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_lumbar_puncture_signed: "Unknown",
+  demographic_procedure_agree_lumbar_puncture_con: "Unknown",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_amyloid_imaging: "Unknown",
+  demographic_procedure_agree_consent_amyloid_imaging_con: "Unknown",
+  demographic_procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_consent_saliva: "Unknown",
+  demographic_procedure_agree_consent_saliva_con: "Unknown",
+  demographic_procedure_agree_consent_saliva_note: "",
+  demographic_procedure_agree_consent_stool: "Unknown",
+  demographic_procedure_agree_consent_skin_punch: "Unknown",
+  demographic_procedure_agree_consent_tcd_pwv: "Unknown",
+  demographic_consent_comment: "",
+  dod: "",
+  time_died: "",
+  cause_of_death: ",",
+  where_died: "",
+  autopsy: "Unknown",
+  autopsy_letter_date_sent: "",
+  sympathy_letter_date_sent: "",
+  demographic_procedure_agree_body_donation: "Unknown",
+  path_id: "",
+  death_autopsy_notes: "",
+  non_adc_autopsy: false,
+  consents_homebound: false,
+  demographic_access_to_transportation: false,
+  demographic_agree_to_release_address_to_driver: false,
+
+
+}
+export type RegistryInfoData = typeof DefaultRegistryInfoData
+
+export const DefaultComboData = {
+  id: 0,
+  enum: ""
+}
+export type ComboData = typeof DefaultComboData
+
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
 };
+
+// TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
   return ([
     data.first_name,
@@ -311,3 +373,4 @@ export function getFullName(data: NamedData) {
     .filter(a => a)
     .join(' ')
 }
+
