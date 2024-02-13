@@ -1,10 +1,6 @@
-'use client'
 // MyPdfReport.tsx
-import React, { useEffect, useState } from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
-import { ENDPOINTS } from "@/app/constants";
-import { getDataByID } from "@/lib/functions";
-import { AutopsyReportData, DefaultAutopsyReportData } from "@/lib/types";
+import { AutopsyReportData } from "@/lib/types";
 
 const styles = StyleSheet.create({
   page: {
