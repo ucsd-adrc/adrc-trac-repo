@@ -1,7 +1,6 @@
 import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
-import FormField from "@/components/ui/formfield";
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { ColumnDef } from "@tanstack/react-table";
 
 export interface ProtocolSubjectData {
   initial_contact_date: string,
@@ -24,71 +23,90 @@ export interface ProtocolSubjectData {
   del: string
 }
 
-const columnHelper = createColumnHelper<ProtocolSubjectData>();
-
-export const columns = [
-  columnHelper.accessor("initial_contact_date", {
-    header: "Initial Contact",
-  }),
-  columnHelper.accessor("subject_id", {
-    header: "Subject ID #",
-  }),
-  columnHelper.accessor('regtry_id', {
+export const columns: ColumnDef<ProtocolSubjectData>[] = [
+  {
+    accessorKey: 'initial_contact_date',
+    header: 'Initial Contact',
+    cell: info => DateCell(info)
+  },
+  {
+    accessorKey: 'subject_id',
+    header: 'Subject ID #',
+  },
+  {
+    accessorKey: 'regtry_id',
     header: 'ADRC ID #',
-  }),
-  columnHelper.accessor('protocol_key', {
+  },
+  {
+    accessorKey: 'protocol_key',
     header: 'Protocol Subject ID',
-  }),
-  columnHelper.accessor('demographic_hispanic', {
+  },
+  {
+    accessorKey: 'demographic_hispanic',
     header: 'Hispanic',
-  }),
-  columnHelper.accessor('demographic_primary_language', {
+  },
+  {
+    accessorKey: 'demographic_primary_language',
     header: 'Language',
-  }),
-  columnHelper.accessor('first_name', {
+  },
+  {
+    accessorKey: 'first_name',
     header: 'First Name',
-  }),
-  columnHelper.accessor('last_name', {
+  },
+  {
+    accessorKey: 'last_name',
     header: 'Last Name',
-  }),
-  columnHelper.accessor('link', {
+  },
+  {
+    accessorKey: 'link',
     header: 'Link to Subject',
-  }),
-  columnHelper.accessor('last_dx', {
+    cell: LinkCell<ProtocolSubjectData>
+  },
+  {
+    accessorKey: 'last_dx',
     header: 'Clinical Impression',
-  }),
-  columnHelper.accessor('subject_referred_status_combo', {
+  },
+  {
+    accessorKey: 'subject_referred_status_combo',
     header: 'Status',
-    cell: (info) => (<Dropdown 
+    cell: info => {
+      return <Dropdown 
         labelName={'subject_referred_status_combo'} 
         labelPrompt={''} 
-        defaultValue={info.getValue()}
+        defaultValue={info.getValue() as string}
         inputStyles='w-32 overflow-ellipsis'
         datalist={ENUM_REFERRED_STATUS}
       />
-    )
-  }),
-  columnHelper.accessor('subject_referred_status_date', {
+    }
+  },
+  {
+    accessorKey: 'subject_referred_status_date',
     header: 'Status Date',
-  }),
-  columnHelper.accessor('subject_referred_status_reason', {
+    cell: DateCell<ProtocolSubjectData>
+  },
+  {
+    accessorKey: 'subject_referred_status_reason',
     header: 'Status Reason',
-  }),
-  columnHelper.accessor('subject_referred_status_comment', {
+  },
+  {
+    accessorKey: 'subject_referred_status_comment',
     header: 'Status Comment',
-  }),
-  columnHelper.accessor('referral_source_combo', {
+  },
+  {
+    accessorKey: 'referral_source_combo',
     header: 'Referral Source',
-    cell: (info) => (<Dropdown 
+    cell: info => {
+      return <Dropdown 
         labelName='referral_source_combo' 
-        defaultValue={info.getValue()} 
+        defaultValue={info.getValue() as string} 
         labelPrompt=''
         inputStyles='w-32 overflow-ellipsis'
         datalist={ENUM_REFERRAL_SRC}
       />
-    )
-  }),
-  columnHelper.accessor('recruitment_referring_physician_name', {
+    }
+  },
+  {
+    accessorKey: 'recruitment_referring_physician_name',
     header: 'Referring Physician',
-  }),
+  },
 ]
