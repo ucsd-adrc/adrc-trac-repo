@@ -1,3 +1,4 @@
+import { DateCell } from "@/app/constants"
 import { ColumnDef } from "@tanstack/react-table"
 
 export interface PhysicianData {
@@ -40,16 +41,12 @@ export const columns: ColumnDef<PhysicianData>[] = [
   {
     accessorKey: "reqDate",
     header: "Request Date",
-    cell: info => {
-      return <input disabled title='Status Date' type='date' defaultValue={(info.getValue() ?? '') as string} />
-    }
+    cell: DateCell
   },
   {
     accessorKey: "respDate",
     header: "Response Date",
-    cell: info => {
-      return <input disabled title='Status Date' type='date' defaultValue={(info.getValue() ?? '') as string} />
-    }
+    cell: DateCell
   },
   {
     accessorKey: "note",
