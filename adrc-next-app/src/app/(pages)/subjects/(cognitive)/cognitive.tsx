@@ -6,6 +6,7 @@ import DataTable from "@/components/ui/DataTable";
 import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { columns } from "./cog-column/columns";
 import {Popup} from './Popup';
+import { getDataByID } from "@/lib/functions";
 
 interface AddRowButtonProps {
   onClick: () => void;
@@ -28,7 +29,7 @@ export function AddRowButton({ onClick }: AddRowButtonProps) {
 export function Cognitive() {
   const [showPopup, setShowPopup] = useState(false);
   const [showPopup_display, setShowPopup_display] = useState(false);
-  const [data, setData] = useState<SubjReferredData[]>([]);
+  const [data, setData] = useState<CognitiveData[]>([]);
   const [ardcVisitNumber, setArdcVisitNumber] = useState<number>(0);  
   const [PopupIndex, setPopupIndex] = useState<number>(0);
   const [arraySize, setArraySize] = useState<number>(0);
@@ -50,7 +51,7 @@ export function Cognitive() {
   };
 
 
-  type SubjReferredData = {
+  type CognitiveData = {
     ardc_visit_number: string;
     date: string;
     mmse: number;
@@ -67,7 +68,6 @@ export function Cognitive() {
     source_protocol: string;
     comment: string;
   };
-
 
   type DuplicateDataItem = {
     ardc_visit_number: string;
@@ -86,6 +86,8 @@ export function Cognitive() {
     source_protocol: string;
     comment: string;
   };
+
+
 const updateData = (
   dataArray: { labelName: string; date: string; value: any }[],
   VisitDate: string,
@@ -94,7 +96,6 @@ const updateData = (
   sizeArray: number,
   setAdrc: boolean,
   comment: string,
-  
 ) => {
   setData((prevData) => {
     const updatedData = [...prevData];
@@ -107,7 +108,6 @@ const updateData = (
       const newArdcVisitNumber = setAdrc ? ardcVisitNumber + 1 : "";
       
       if(edit){
-
         const oldArdcVisitNumber = updatedData[sizeArray].ardc_visit_number;
 
         (updatedData[sizeArray] as any)[labelName] = value;
@@ -121,7 +121,6 @@ const updateData = (
         updatedDuplicateData[sizeArray].source_protocol = source;
         updatedDuplicateData[sizeArray].comment = comment;
 
-        
         if (oldArdcVisitNumber !== "" && newArdcVisitNumber === "") {
           // A row was changed to be empty, so decrease ardc_visit_number for affected rows
           setArdcVisitNumber((prev) => Math.max(0, prev - 1));
@@ -135,8 +134,8 @@ const updateData = (
         }
         updatedData[sizeArray].ardc_visit_number = newArdcVisitNumber.toString();
         updatedDuplicateData[sizeArray].ardc_visit_number = newArdcVisitNumber.toString();
-      }else{
-
+      }
+      else {
         const index = updatedData.findIndex((item) => item.date === VisitDate);
         if (index !== -1) {
           if ((updatedData[index] as any)[labelName] === "") {
@@ -159,51 +158,50 @@ const updateData = (
           }
 
 
-        }else{
+        }
+        else {
+          const newRow: CognitiveData = {
+            ardc_visit_number: newArdcVisitNumber.toString(),
+            date: VisitDate,
+            mmse: labelName === 'mmse' ? value : "",
+            moca: labelName === 'moca' ? value : "",
+            drs: labelName === 'drs' ? value : "",
+            cdr: labelName === 'cdr' ? value : "",
+            immed_1: labelName === 'immed_1' ? value : "",
+            delay_1: labelName === 'delay_1' ? value : "",
+            immed_2: labelName === 'immed_2' ? value : "",
+            delay_2: labelName === 'delay_2' ? value : "",
+            subjective_complaint: labelName === 'subjective_complaint' ? value : "",
+            clinical_impression: labelName === 'clinical_impression' ? value : "",
+            adrc_diagnosis: labelName === 'adrc_diagnosis' ? value : "",
+            source_protocol: source,
+            comment: comment,
+          };
 
-        const newRow: SubjReferredData = {
-          ardc_visit_number: newArdcVisitNumber.toString(),
-          date: VisitDate,
-          mmse: labelName === 'mmse' ? value : "",
-          moca: labelName === 'moca' ? value : "",
-          drs: labelName === 'drs' ? value : "",
-          cdr: labelName === 'cdr' ? value : "",
-          immed_1: labelName === 'immed_1' ? value : "",
-          delay_1: labelName === 'delay_1' ? value : "",
-          immed_2: labelName === 'immed_2' ? value : "",
-          delay_2: labelName === 'delay_2' ? value : "",
-          subjective_complaint: labelName === 'subjective_complaint' ? value : "",
-          clinical_impression: labelName === 'clinical_impression' ? value : "",
-          adrc_diagnosis: labelName === 'adrc_diagnosis' ? value : "",
-          source_protocol: source,
-          comment: comment,
-        };
+          const newDuplicateRow: DuplicateDataItem = {
+            ardc_visit_number: newArdcVisitNumber.toString(),
+            date: VisitDate,
+            mmse: labelName === 'mmse' ? [value || "", value ? date : ""] : ["", ""],
+            moca: labelName === 'moca' ? [value || "", value ? date : ""] : ["", ""],
+            drs: labelName === 'drs' ? [value || "", value ? date : ""] : ["", ""],
+            cdr: labelName === 'cdr' ? [value || "", value ? date : ""] : ["", ""],
+            immed_1: labelName === 'immed_1' ? [value || "", value ? date : ""] : ["", ""],
+            delay_1: labelName === 'delay_1' ? [value || "", value ? date : ""] : ["", ""],
+            immed_2: labelName === 'immed_2' ? [value || "", value ? date : ""] : ["", ""],
+            delay_2: labelName === 'delay_2' ? [value || "", value ? date : ""] : ["", ""],
+            subjective_complaint: labelName === 'subjective_complaint' ? [value || "", ""] : ["", ""],
+            clinical_impression: labelName === 'clinical_impression' ? [value || "", ""] : ["", ""],
+            adrc_diagnosis: "",
+            source_protocol: source,
+            comment: comment,
+          };
+        
+          updatedDuplicateData.push(newDuplicateRow);
+          setDuplicateData(updatedDuplicateData); // Update duplicateData state
 
-
-        const newDuplicateRow: DuplicateDataItem = {
-          ardc_visit_number: newArdcVisitNumber.toString(),
-          date: VisitDate,
-          mmse: labelName === 'mmse' ? [value || "", value ? date : ""] : ["", ""],
-          moca: labelName === 'moca' ? [value || "", value ? date : ""] : ["", ""],
-          drs: labelName === 'drs' ? [value || "", value ? date : ""] : ["", ""],
-          cdr: labelName === 'cdr' ? [value || "", value ? date : ""] : ["", ""],
-          immed_1: labelName === 'immed_1' ? [value || "", value ? date : ""] : ["", ""],
-          delay_1: labelName === 'delay_1' ? [value || "", value ? date : ""] : ["", ""],
-          immed_2: labelName === 'immed_2' ? [value || "", value ? date : ""] : ["", ""],
-          delay_2: labelName === 'delay_2' ? [value || "", value ? date : ""] : ["", ""],
-          subjective_complaint: labelName === 'subjective_complaint' ? [value || "", ""] : ["", ""],
-          clinical_impression: labelName === 'clinical_impression' ? [value || "", ""] : ["", ""],
-          adrc_diagnosis: "",
-          source_protocol: source,
-          comment: comment,
-        };
-      
-        updatedDuplicateData.push(newDuplicateRow);
-        setDuplicateData(updatedDuplicateData); // Update duplicateData state
-
-        setArdcVisitNumber((prev) => prev+1);
-        updatedData.push(newRow);
-      }
+          setArdcVisitNumber((prev) => prev+1);
+          updatedData.push(newRow);
+        }
       }
     });
 
@@ -229,15 +227,19 @@ const updateData = (
     ));
   };
 
+  const tableColumns = columns({
+    dropdowns: ['1', '2', '3', '4']
+  })
+
   return (
     <div className="p-20 space-y-5">
       <div className="flex justify-center">
         <h1>Cognitive Scores Summary</h1>
       </div>
       <div className="flex flex-col md:flex-row ">
-        <DataTable<SubjReferredData>
+        <DataTable<CognitiveData>
           data={data}
-          columns={columns}
+          columns={tableColumns}
           editable={true}
           setData={setData}
         />
