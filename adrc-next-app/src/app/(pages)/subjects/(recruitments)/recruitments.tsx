@@ -15,6 +15,7 @@ import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler, useTableData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 
+
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
@@ -67,8 +68,27 @@ export function Recruitments({
     </button>
   );
 
+  const downloadFaxSheet = () => {
+
+    const fileName = "2024-Template_Fax_Cover_Sheet.docx";
+
+    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+
+    const a = document.createElement("a");
+    a.href = filePath;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
   const faxSheetBtn = (
-    <button className="btn btn-padding self-end">Fax Sheet</button>
+    // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+    //   <button className="btn btn-padding self-end">Fax Sheet</button>
+    // </a>
+    <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
+    
+    
   );
 
   return (
