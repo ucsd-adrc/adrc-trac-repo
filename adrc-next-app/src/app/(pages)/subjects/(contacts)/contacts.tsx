@@ -232,29 +232,31 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
         
         {(state === "Informant" || state === "Next of Kin") ? (
           <div id="name_row" className="flex flex-row space-x-3 w-full items-end">
-            <p className="w-[7rem]"> Name </p>
-            <FormField
-              inputType="text"
-              labelName="first_name"
-              labelPrompt="First"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              className="grid gap-1"
-              inputStyles="w-fit"
-              labelStyles=""
-              defaultValue={currContacts["first_name"]}
-            />
-            <FormField
-              inputType="text"
-              labelName="middle_name"
-              labelPrompt="Middle"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              className="grid gap-1"
-              inputStyles="w-fit"
-              labelStyles=""
-              defaultValue={currContacts["middle_name"]}
-            />
+            <p className="w-[7rem] shrink-0"> Name </p>
+            <div className="flex flex-row space-x-3 shrink-0">
+              <FormField
+                inputType="text"
+                labelName="first_name"
+                labelPrompt="First"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                className="grid gap-1"
+                inputStyles="w-fit"
+                labelStyles=""
+                defaultValue={currContacts["first_name"]}
+              />
+              <FormField
+                inputType="text"
+                labelName="middle_name"
+                labelPrompt="Middle"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                className="grid gap-1"
+                inputStyles="w-fit"
+                labelStyles=""
+                defaultValue={currContacts["middle_name"]}
+              />
+            </div>
             <FormField
               inputType="text"
               labelName="last_name"
@@ -262,7 +264,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               className="grid gap-1"
-              inputStyles="w-fit"
+              inputStyles=""
               labelStyles=""
               defaultValue={currContacts["last_name"]}
             />
