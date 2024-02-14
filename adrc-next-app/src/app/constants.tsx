@@ -284,33 +284,32 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
 })
 
-export const CHECK_OPTIONS_PROCEDURES_MAP = ({
-  require_blood_work,
-  require_mri,
-  require_neuropsych_testing,
-  require_lumbar_puncture,
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
   require_pet_tau,
   require_pet_amyloid,
-  require_skin_biopsy,
-  require_brain_autopsy,
 }: {
-  require_blood_work: boolean,
-  require_mri: boolean,
-  require_neuropsych_testing: boolean,
-  require_lumbar_puncture: boolean,
   require_pet_tau: boolean,
   require_pet_amyloid: boolean,
-  require_skin_biopsy: boolean,
-  require_brain_autopsy: boolean,
 }) => ({
-  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
-  "require_mri": { label: "MRI", checked: require_mri },
-  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
-  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
   "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+})
+
+export const CHECK_OPTIONS_PROCEDURES_MAP = ({
+  require_blood_work,
+  require_neuropsych_testing,
+  require_lumbar_puncture,
+  require_skin_biopsy,
+}: {
+  require_blood_work: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_skin_biopsy: boolean,
+}) => ({
+  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
+  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
-  "require_brain_autopsy": { label: "Brain Autopsy", checked: require_brain_autopsy },
 })
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
