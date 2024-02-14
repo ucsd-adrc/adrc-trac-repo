@@ -1,6 +1,7 @@
-import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell } from "@/app/constants";
+import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell, MAIN_PAGES } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import { useEditableInputCell } from "@/lib/hooks";
+import { SubjReferredData } from "@/lib/types";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -26,7 +27,7 @@ export interface ProtocolSubjectData {
   del: string
 }
 
-export const columns: ColumnDef<ProtocolSubjectData, ValueOf<ProtocolSubjectData>>[] = [
+export const columns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
     accessorKey: 'initial_contact_date',
     header: 'Initial Contact',
@@ -69,6 +70,7 @@ export const columns: ColumnDef<ProtocolSubjectData, ValueOf<ProtocolSubjectData
   },
   {
     accessorKey: 'link',
+    accessorFn: ({subject_id}) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
     header: 'Link to Subject',
     cell: LinkCell
   },

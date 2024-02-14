@@ -1,8 +1,8 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
-import { ProtocolSubjectData, columns } from "./columns";
-import { ENDPOINTS, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
+import { columns } from "./columns";
+import { ENDPOINTS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 
@@ -11,36 +11,29 @@ export function ProtocolSubjects({
 }: {
   protocol_id: number
 }) {
-  const [data, setData] = useState<ProtocolSubjectData[]>([]);
+  const [data, setData] = useState<SubjReferredData[]>([]);
   useEffect(() => {
-    (async () => {
-      const subjReferredList = await getDataByID<SubjReferredData>(
-        protocol_id, 
-        ENDPOINTS.subject_referred, 
-        DefaultSubjReferredData,
-        { queryBy: 'protocol' }
-      )
+    getDataByID<SubjReferredData>(
+      protocol_id, 
+      ENDPOINTS.subject_referred, 
+      DefaultSubjReferredData,
+      { queryBy: 'protocol' }
+    ).then(responseData => {
 
-      if (JSON.stringify(subjReferredList) === JSON.stringify([DefaultSubjReferredData])) {
+      // Don't show [Default]
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultSubjReferredData])) {
         setData([])
         return
       }
 
-      // convert from JSON results --> table data
-      const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
-        ...subjectReferredEntry,
-        protocol_subject_id: subjectReferredEntry.id,
-        link: `${MAIN_PAGES.Subjects}?id=${subjectReferredEntry.subject_id}`,
-        del: ''
-      }))
-
-      setData(table_data)
-    })()
+      // otherwise, set responseData
+      setData(responseData)
+    })
   }, [protocol_id])
 
   return (
     <section>
-      <DataTable<ProtocolSubjectData> 
+      <DataTable<SubjReferredData> 
         editable
         data={data} 
         columns={columns}
