@@ -344,7 +344,7 @@ export function Longitudinal(props: LongitudinalProps) {
         <div className='flex flex-row items-center justify-start gap-10'>
           <Dropdown
             labelName='demographic_consent_version'
-            labelPrompt='Longitud Consent Version'
+            labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
             defaultValue={""}
             inputStyles="w-[9rem] text-clip overflow-hidden"
@@ -372,7 +372,7 @@ export function Longitudinal(props: LongitudinalProps) {
           {/* Autopsy */}
           <Dropdown
             labelName='autospy'
-            labelPrompt='Autospy:'
+            labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
             datalist={Object.values(ENUM_YES_NO)}
             defaultValue={""}
