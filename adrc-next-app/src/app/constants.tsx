@@ -12,7 +12,10 @@ export const ENDPOINTS = {
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   contacts: `${BASE_URL}/contacts`,
-  combo: `${BASE_URL}/combo`
+  subject_demographics: `${BASE_URL}/subject_demographics`,
+  subject_registry: `${BASE_URL}/subject_registry`,
+  combo: `${BASE_URL}/combo`,
+  autopsy: `${BASE_URL}/autopsy`,
 } as const
 
 export const COMBOS = {
@@ -34,7 +37,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={info.getValue() as string}
+    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')}
   />);
 }
 
@@ -194,12 +197,20 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP = ({
+  subject_contact_live_with_subject,
+} : {
+  subject_contact_live_with_subject: boolean,
+}) => ({
+  "live_with_subject": { label: "", checked: subject_contact_live_with_subject },
+})
+
 export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone,
 } : {
   subject_contact_live_alone: boolean,
 }) => ({
-  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+  "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
 export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
@@ -223,7 +234,7 @@ export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
 } : {
   subject_contact_email_blast: boolean,
 }) => ({
-  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+  "include_in_email_blasts": { label: "", checked: subject_contact_email_blast },
 })
 
 export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
@@ -231,7 +242,7 @@ export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
 } : {
   autopsy_contact: boolean,
 }) => ({
-  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+  "autopsy_contact": { label: "", checked: autopsy_contact },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -320,22 +331,22 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  is_physician,
-  is_ucsd,
-  is_adrc,
+  has_physician,
+  is_from_ucsd,
+  is_from_adrc,
   is_promotora,
 }: {
   is_active: boolean,
-  is_physician: boolean,
-  is_ucsd: boolean,
-  is_adrc: boolean,
+  has_physician: boolean,
+  is_from_ucsd: boolean,
+  is_from_adrc: boolean,
   is_promotora: boolean,
 }) => ({
-  "is_active": { label: "Active", checked: false },
-  "is_physician": { label: "Physician", checked: false },
-  "is_ucsd": { label: "UCSD", checked: false },
-  "is_adrc": { label: "ADRC", checked: false },
-  "is_promotora": { label: "Promotora", checked: false },
+  "is_active": { label: "Active", checked: is_active },
+  "has_physician": { label: "Physician", checked: has_physician },
+  "is_from_ucsd": { label: "UCSD", checked: is_from_ucsd },
+  "is_from_adrc": { label: "ADRC", checked: is_from_adrc },
+  "is_promatora": { label: "Promotora", checked: is_promotora },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
@@ -347,9 +358,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_notransportation: boolean,
   is_agree_to_release_address: boolean,
 }) => ({
-  "is_homebound": { label: "Homebound", checked: false },
-  "is_notransportation": { label: "No Transportation", checked: false },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+  "is_homebound": { label: "Homebound", checked: is_homebound },
+  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+})
+
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
 })
 
 export const LANGUAGES = [

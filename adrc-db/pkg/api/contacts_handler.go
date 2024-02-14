@@ -13,18 +13,19 @@ import (
 )
 
 const ContactsRoute = "/contacts"
-const contactsIdUrlParam = "subject_id"
+const ContactsIdUrlParam = "subject_id"
+const ContactsPatchIdUrlParam = "id"
 
 type ContactsHandler struct {
 	contactsClient domain.ContactsAccessor
-	validate    *validator.Validate
+	validate       *validator.Validate
 }
 
 // Constructs ContactsHandler, passing in client for db interaction.
 func NewContactsHandler(contactsClient domain.ContactsAccessor, v *validator.Validate) *ContactsHandler {
 	return &ContactsHandler{
 		contactsClient: contactsClient,
-		validate:    v,
+		validate:       v,
 	}
 }
 
@@ -33,11 +34,11 @@ func NewContactsHandler(contactsClient domain.ContactsAccessor, v *validator.Val
 // Send appropriate error response if encountered internally.
 // Rely on Renderer for JSON response.
 func (handler *ContactsHandler) GetContacts(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, contactsIdUrlParam)
+	idParam := chi.URLParam(r, ContactsIdUrlParam)
 
 	subjId, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", contactsIdUrlParam, idParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", ContactsIdUrlParam, idParam)))
 		return
 	}
 
@@ -52,4 +53,55 @@ func (handler *ContactsHandler) GetContacts(w http.ResponseWriter, r *http.Reque
 	}
 
 	render.Render(w, r, domain.GetContactsRenderer(contacts))
+}
+
+// Handle HTTP PATCH request for inserting a single contacts into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if contacts was successfully updated.
+func (handler *ContactsHandler) PatchContacts(w http.ResponseWriter, r *http.Request) {
+	var contacts domain.Contacts
+
+	idParam := chi.URLParam(r, ContactsPatchIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", ContactsPatchIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.Contacts](handler.validate, r, &contacts)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resContacts, err := handler.contactsClient.Update(id, contacts, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchContactsRenderer(resContacts))
+}
+
+// Handle HTTP POST request for inserting a single contacts into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if contacts was successfully created.
+func (handler *ContactsHandler) PostContacts(w http.ResponseWriter, r *http.Request) {
+	var contacts domain.Contacts
+
+	if errRender := ParsePayloadPOST[domain.Contacts](handler.validate, r, &contacts); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.contactsClient.Create(contacts)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostContactsRenderer(id))
 }
