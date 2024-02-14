@@ -1,11 +1,13 @@
 'use client'
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEvent, ChangeEventHandler, ComponentProps, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION } from "@/app/constants";
-import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@heroicons/react/24/solid";
-import { DefaultStaffData, StaffData } from "@/lib/types";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
+import { DefaultStaffData, DefaultStaffInfoData, getFullName, StaffData, StaffInfoData } from "@/lib/types";
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler, useIndexState } from "@/lib/hooks";
+import { PlusIcon } from "@heroicons/react/24/solid";
 
 function getStaff(data: StaffData) {
   return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
@@ -83,51 +85,57 @@ function SearchBar({
   );
 }
 
-const PrefillAdressButton = forwardRef<
-  HTMLButtonElement,
-  HTMLAttributes<HTMLButtonElement>
->(({ className, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className={cn("btn btn-padding", className)}
-    {...props}
-  >
-    UCSD
-    <br />
-    Default
-  </button>
-))
-PrefillAdressButton.displayName = "Button"
-
 const ADRCPhoneListButton = forwardRef<
   HTMLButtonElement,
   HTMLAttributes<HTMLButtonElement>
 >(({ className, ...props }, ref) => (
-  <button
+  <div className="ml-3 space-y-3">
+    <button
     ref={ref}
     type="button"
-    className={cn("btn btn-padding", className)}
+    className={cn("btn btn-padding self-end", className)}
     {...props}
-  >
-    ADRC Phone List
-  </button>
+    >
+      ADRC Phone List
+    </button>
+    <button title="Add New" type="button" className="btn btn-padding w-full">
+      Add Contact
+    </button>
+  </div>
 ))
 ADRCPhoneListButton.displayName = "Button"
 
 const StaffInfo = ({
-  className, 
-  staffData 
+  staffId
 }: {
-  staffData: StaffData, 
-  className?: HTMLProps<HTMLElement>["className"],
-} & ComponentProps<'section'>) => {
-
-  console.log(staffData)
+  staffId: number
+}) => {
   const sectionStyles = "border border-blue-700 p-5"
   const staffAffilStyles = "w-28"
   const contactInfoStyles = "w-36"
   const primInfoStyles = "w-16 whitespace-nowrap"
+
+  const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
+    DefaultStaffInfoData,
+    ENDPOINTS.staff,
+    () => {}
+  )
+
+  useEffect(() => {
+    (async () => {
+      const staffInfo = await getDataByID<StaffInfoData>(
+        staffId,
+        ENDPOINTS.staff,
+        {
+          ...DefaultStaffInfoData,
+          id: staffId
+        }
+      )
+      setStaffData(staffInfo[0])
+    })()
+  }, [staffId, setStaffData])
+
+  console.log(staffData)
   
   return (
     <div className="space-y-5">
@@ -140,6 +148,7 @@ const StaffInfo = ({
             labelPrompt="First"
             className="grid flex-1"
             defaultValue={staffData.first_name}
+            onChange={changeHandler}
           />
           <FormField
             inputType="text"
@@ -147,6 +156,7 @@ const StaffInfo = ({
             labelPrompt="Middle"
             className="grid flex-1"
             defaultValue={staffData.middle_name}
+            onChange={changeHandler}
           />
           <FormField
             inputType="text"
@@ -154,6 +164,7 @@ const StaffInfo = ({
             labelPrompt="Last"
             className="grid flex-1"
             defaultValue={staffData.last_name}
+            onChange={changeHandler}
           />
           <FormField
             inputType="text"
@@ -161,6 +172,7 @@ const StaffInfo = ({
             labelPrompt="Credential"
             className="grid"
             defaultValue={staffData.credentials}
+            onChange={changeHandler}
           />
         </div>
         <div className="flex gap-3 flex-1 justify-end">
@@ -172,14 +184,18 @@ const StaffInfo = ({
             className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
             defaultValue={staffData.id}
             disabled={true}
+            onChange={changeHandler}
           />
           <FormField
             inputType="date"
-            labelName="create_by"
+            labelName="create_date"
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_by}
+            defaultValue={staffData.create_date}
+            onBlur={changeHandler}
+            onChange={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
       </div>
@@ -194,6 +210,7 @@ const StaffInfo = ({
                 labelStyles={staffAffilStyles}
                 datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
                 defaultValue={staffData.staff_type_id}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -201,6 +218,7 @@ const StaffInfo = ({
                 labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.organization}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -208,6 +226,7 @@ const StaffInfo = ({
                 labelPrompt="Department"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.department}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -215,6 +234,7 @@ const StaffInfo = ({
                 labelPrompt="Medical Group"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.medical_group}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -222,6 +242,7 @@ const StaffInfo = ({
                 labelPrompt="Specialty"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.outreach_speciality}
+                onChange={changeHandler}
               />
               <div className="flex gap-5">
                 <Dropdown
@@ -230,6 +251,7 @@ const StaffInfo = ({
                   labelStyles={staffAffilStyles}
                   datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
                   defaultValue={staffData.staff_location_id}
+                  onChange={changeHandler}
                 />
                 <FormField
                   inputType="number"
@@ -237,6 +259,7 @@ const StaffInfo = ({
                   labelPrompt="Mail Code"
                   labelStyles={staffAffilStyles}
                   defaultValue={staffData.ucsd_mail_code}
+                  onChange={changeHandler}
                 />
               </div>
             </div>
@@ -245,22 +268,26 @@ const StaffInfo = ({
                 inputType="date"
                 labelName="inactiveDate"
                 labelPrompt="Inactive"
-                defaultValue={staffData.inactive_date ? staffData.inactive_date.substring(0, 10): ""}
+                defaultValue={staffData.inactive_date}
+                onBlur={changeHandler}
+                onChange={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="checkbox"
                 labelName="staffCharacteristics"
-                labelPrompt=""
+                labelPrompt="Select ALL that apply"
                 inputStyles="justify-between"
                 checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
-                  is_active: false,
-                  is_physician: false,
-                  is_ucsd: false,
-                  is_adrc: false,
-                  is_promotora: false,
+                  is_active: staffData.is_active,
+                  has_physician: staffData.has_physician,
+                  is_from_ucsd: staffData.is_from_ucsd,
+                  is_from_adrc: staffData.is_from_adrc,
+                  is_promotora: staffData.is_promatora,
                 })}
-                className="grid gap-3 w-min -mt-3"
+                className="grid gap-3 w-auto -mt-3"
                 flipped
+                onChange={changeHandler}
               />
             </div>
           </div>
@@ -277,6 +304,7 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between self-end"
                 defaultValue={staffData.tel_primary}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -284,6 +312,7 @@ const StaffInfo = ({
                 labelPrompt="Ext"
                 className="col-span-1 grid gap-1"
                 defaultValue={staffData.tel_primary_ext}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -298,6 +327,7 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
                 defaultValue={staffData.fax_primary}
+                onChange={changeHandler}
               />
               <br />
               <FormField
@@ -306,6 +336,7 @@ const StaffInfo = ({
                 labelPrompt=""
                 className="flex col-span-2"
                 defaultValue={staffData.fax_primary_note}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="tel"
@@ -328,6 +359,7 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.email_primary}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="email"
@@ -336,14 +368,16 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.email_alternate}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="url"
                 labelName="webSite"
-                labelPrompt="Web Site"
+                labelPrompt="Website"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.staff_url}
+                onChange={changeHandler}
               />
             </div>
           </div>
@@ -360,6 +394,7 @@ const StaffInfo = ({
                   labelPrompt="Street 1"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street1}
+                  onChange={changeHandler}
                 />
                 <FormField
                   inputType="text"
@@ -367,9 +402,9 @@ const StaffInfo = ({
                   labelPrompt="Street 2"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street2}
+                  onChange={changeHandler}
                 />
               </div>
-              <PrefillAdressButton />
             </div>
             <div className="flex gap-3">
               <FormField
@@ -379,6 +414,7 @@ const StaffInfo = ({
                 labelStyles={primInfoStyles}
                 className="flex-1 flex gap-3 justify-between"
                 defaultValue={staffData.address1_city}
+                onChange={changeHandler}
               />
               <Dropdown
                 labelName="state"
@@ -386,6 +422,7 @@ const StaffInfo = ({
                 inputStyles="w-16"
                 datalist={ENUM_STATES_ABBREV}
                 defaultValue={staffData.address1_state}
+                onChange={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -393,6 +430,7 @@ const StaffInfo = ({
                 labelPrompt="Zip"
                 inputStyles="w-24"
                 defaultValue={staffData.address1_zip}
+                onChange={changeHandler}
               />
             </div>
           </div>
@@ -421,69 +459,37 @@ const StaffInfo = ({
 }
 
 export default function Staff({
-  staffData
+  initialIndex, 
+  stafflist
 } :
 {
-  staffData: StaffData[]
+  initialIndex: number
+  stafflist: StaffData[]
 }) {
-  const [staffList, setStaffList] = useState<StaffData[]>(staffData);
-  const [currIndex, setIndex] = useState(0)
-  const [data, setStaffData] = useState<StaffData>(DefaultStaffData)
-
-  const goToFirst = () => {
-    setIndex(0);
-  };
-
-  const goToPrev = () => {
-    if (currIndex > 0) {
-      setIndex(currIndex - 1);
-    }
-  };
-
-  const goToNext = () => {
-    if (currIndex < staffData.length - 1) {
-      setIndex(currIndex + 1);
-    }
-  };
-
-  const goToLast = () => {
-    setIndex(staffData.length - 1);
-  };
+  const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
+  const [currIndex, setIndex] = useIndexState(initialIndex, staffList)
+  const [data, setStaffData] = useState<StaffData>(staffList[currIndex])
 
   useEffect(() => {
-    setStaffData(staffList[currIndex])
-  },  [currIndex, staffList])
+    console.log(staffList[currIndex]);
+    setStaffData(staffList[currIndex]);
+  }, [currIndex, staffList]);
 
   return (
     <main>
       <div className="mx-5 py-5 space-y-5">
         <section id="staffHeader" className="flex gap-5 items-center justify-between">
           <SearchBar 
-            key={data.id} 
+            key={data.id}
             staffList={staffList}
             setIndex={setIndex}
           />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffInfo">
-          <StaffInfo staffData={data}/>
-        </section>
-        <section id="staffNavBtn" className="container grid grid-cols-5 gap-1 w-80">
-          <button title="first" type="button" className="col btn btn-gray" onClick={goToFirst}>
-            <ChevronDoubleLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="prev" type="button" className="col btn btn-gray" onClick={goToPrev}>
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button title="next" type="button" className="col btn btn-gray" onClick={goToNext}>
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-          <button title="last" type="button" className="col btn btn-gray" onClick={goToLast}>
-            <ChevronDoubleRightIcon className="h-6 w-6" />
-          </button>
-          <button title="Add New" type="button" className="col btn btn-gray">
-            <PlusIcon className="h-6 w-6" />
-          </button>
+          <StaffInfo 
+            staffId={data.id}
+          />
         </section>
       </div>
     </main>
