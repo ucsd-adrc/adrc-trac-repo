@@ -63,6 +63,7 @@ const LeftSection: React.FC = () => {
     labelName="subject_feedback_to"
     labelPrompt="Subject feedback to:"
     labelStyles="w-[14rem]"
+    defaultValue={""}
     inputStyles="w-full"
   />
 
@@ -111,6 +112,7 @@ const MiddleSection: React.FC = () => {
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
+              defaultValue={""}
             />
             <FormField
               inputType="text"
@@ -118,6 +120,7 @@ const MiddleSection: React.FC = () => {
               labelPrompt="Day:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
+              defaultValue={""}
             />
             <FormField
               inputType="text"
@@ -125,6 +128,7 @@ const MiddleSection: React.FC = () => {
               labelPrompt="Year:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
+              defaultValue={""}
             />
           </div>
         </div>
@@ -138,6 +142,7 @@ const MiddleSection: React.FC = () => {
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
+              defaultValue={""}
             />
             <FormField
               inputType="text"
@@ -160,6 +165,7 @@ const MiddleSection: React.FC = () => {
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
+            defaultValue={""}
           />
 
           <FormField
@@ -169,6 +175,7 @@ const MiddleSection: React.FC = () => {
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
+            defaultValue={""}
           />
 
           <FormField
@@ -178,6 +185,7 @@ const MiddleSection: React.FC = () => {
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
+            defaultValue={""}
           />
         </div>
 
@@ -199,6 +207,7 @@ const MiddleSection: React.FC = () => {
             labelStyles="w-[4rem]"
             inputStyles="w-full max-w-[7rem]"
             className="flex-1 grid"
+            defaultValue={""}
           />
         </div>
 
@@ -211,6 +220,8 @@ const MiddleSection: React.FC = () => {
         labelStyles="w-[26rem]"
         inputStyles="w-full max-w-[25rem]"
         className="flex-1 grid"
+        defaultValue={""}
+
       />
     </div>
   );
@@ -228,6 +239,7 @@ const RightSection: React.FC = () => {
           labelPrompt="ADRC Year:"
           labelStyles="w-[7rem]"
           inputStyles="w-full"
+          defaultValue={""}
         />
 
       <Dropdown
@@ -244,6 +256,7 @@ const RightSection: React.FC = () => {
           labelPrompt="Visit Notes:"
           labelStyles="w-[7rem]"
           inputStyles="w-full"
+          defaultValue={""}
         />
 
         <FormField
@@ -252,6 +265,7 @@ const RightSection: React.FC = () => {
           labelPrompt="Study partner ADRC#:"
           labelStyles="w-[7rem]"
           inputStyles="w-full"
+          defaultValue={""}
         />
 
         <FormField
@@ -355,6 +369,7 @@ export function Longitudinal(props: LongitudinalProps) {
               labelName="demographic_consent_version_date"
               labelPrompt="Signed Date:"
               labelStyles="w-max"
+              defaultValue={""}
               />
           </div> 
         </div>
