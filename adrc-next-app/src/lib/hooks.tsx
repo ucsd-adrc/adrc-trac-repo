@@ -68,13 +68,13 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
  * Custom hook that handles change events for a form field.
  * 
  * @template Data - The type of data being handled by the hook.
- * @param defaultData - The data to default to in case API call fails.
+ * @param initialData - The data to initialize Internal data state to.
  * @param endpoint - The endpoint for making API requests.
  * @param callback - callback for any side effects prior to APi call (e.g. unique field updates)
  * @returns Current state of data, a state change handler, and a change event handler.
  */
 export function useChangeHandler<Data extends { id: number }>(
-  defaultData: Data,
+  initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
   callback: (data: Data) => void,
 ): [
@@ -82,7 +82,7 @@ export function useChangeHandler<Data extends { id: number }>(
     Dispatch<SetStateAction<Data>>,
     (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   ] {
-  const [data, setData] = useState(defaultData)
+  const [data, setData] = useState(initialData)
 
   const changeHandler = (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
