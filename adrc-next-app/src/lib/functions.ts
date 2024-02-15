@@ -4,8 +4,12 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
-export function getPhysicianName(data: StaffData) {
+export function getRefPhysicianName(data: StaffData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
+}
+
+export function getInvestigatorName(data: StaffData) {
+  return `${data.last_name}, ${data.first_name} ${data.credentials}`
 }
 
 export function getFullName(data: NamedData) {
@@ -133,10 +137,12 @@ export function parseChange<Data extends { id: number }>(
         case 'checkbox':
           return checked
         case 'select-one':
-          return String(value)
+          return /^\d+$/.test(value) ? Number(value) : String(value)
         case 'number':
         case 'radio':
           return Number(value)
+        case 'date':
+          return `${value}T00:00:00`
         default:
           return value
       }
