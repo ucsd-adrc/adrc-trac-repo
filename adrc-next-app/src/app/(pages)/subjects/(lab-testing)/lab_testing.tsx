@@ -1,23 +1,56 @@
 'use client'
 import React from 'react';
-import { useEffect, useState } from "react";
+import { useMemo, useEffect, useState } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { columns_mri, columns_lp, columns_pet, columns_pulse } from "./columns"
-import { DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData } from '@/lib/types';
-import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
+import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData, DefaultProtocolData } from '@/lib/types';
+import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES, COMBOS} from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
 
-
 export function Lab_Testing({
-  subject_id
+  subject_id,
+  protocolList,
 } : {
   subject_id: number
+  protocolList: ProtocolData[]
 }) {
     const [mri_data, mri_setData] = useState<LabMriData[]>([]);
     const [lp_data, lp_setData] = useState<LabLpData[]>([]);
     const [pet_data, pet_setData] = useState<LabPetData[]>([]);
     const [pulse_data, pulse_setData] = useState<LabPwvData[]>([]);
 
+    // get protocol list
+    const protocolSearchList = useMemo(() => protocolList
+    .filter(protocol => protocol.title)
+    .sort((a, b) => a.title < b.title ? -1 : 1)
+    .reduce((
+      acc: { [key: number]: string },
+      protocol,
+      ind
+    ) => {
+      acc[ind+1] = protocol.title
+      return acc
+    }, {0: ""}),
+      [protocolList]
+    )
+
+    // get combo tables
+    const [comboScannerAvailability, setComboScannerAvailability] = useState<string[]>([])
+    const [comboScannerType, setComboScannerType] = useState<string[]>([])
+    const [comboScannerLocation, setComboScannerLocation] = useState<string[]>([])
+
+    useEffect(() => {
+      getDataByID(COMBOS.scanner_availability, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboScannerAvailability(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.scanner_type, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboScannerType(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.scanner_location, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboScannerLocation(data.map(entry => entry.enum).sort()))
+    }, [])
+
+    // get mri data
     useEffect(() => {
       (async () => {
         const mriData = await getDataByID<LabMriData>(
@@ -45,6 +78,13 @@ export function Lab_Testing({
       })()
     }, [subject_id])
 
+    const mriTableColumns = columns_mri({
+      protocol_list: protocolSearchList,
+      combo_scanner_availability: comboScannerAvailability,
+      combo_scanner_type: comboScannerType,
+      combo_scanner_location: comboScannerLocation,
+    })
+
     useEffect(() => {
       (async () => {
         const lpData = await getDataByID<LabLpData>(
@@ -71,6 +111,10 @@ export function Lab_Testing({
         lp_setData(table_data)
       })()
     }, [subject_id])
+
+    const lpTableColumns = columns_lp({
+      protocol_list: protocolSearchList,
+    })
 
     useEffect(() => {
       (async () => {
@@ -126,24 +170,13 @@ export function Lab_Testing({
       })()
     }, [subject_id])
 
-    const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
-    const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
-    useEffect(() => {
-        getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData)
-        .then(data => setComboReferralSrc(data.map(entry => entry.enum).sort()))
-
-        getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
-        .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
-    }, [])
-
-
   return (
     <div className="p-4">
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
           data={mri_data}
-          columns={columns_mri}
+          columns={mriTableColumns}
           editable={true}
           setData={mri_setData}
         />
@@ -152,7 +185,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
           data={lp_data}
-          columns={columns_lp}
+          columns={lpTableColumns}
           editable={true}
           setData={lp_setData}
         />
