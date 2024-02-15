@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import Dropdown from "@/components/ui/dropdown";
 
 type SubjReferredData = {
     ardc_visit_number: string;
@@ -151,16 +152,18 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       labelStyles="whitespace-nowrap w-[10rem] lg:w-auto"
                       className="grid gap-1"
                       inputStyles="w-2/3"
+                      defaultValue={""}
                       onBlur={(event) => setVisitDate((event.target as HTMLInputElement).value)}
                     />
                   </div>
-                  <div id="source" className="flex-grow-2 space-y-1">
-                    <FormField
-                      inputType="text"
+                  <div id="source" className="flex-grow-2 space-y-3">
+                    <Dropdown
                       labelName="source"
                       labelPrompt="Source"
+                      labelStyles="w-[8rem]"
                       className="grid gap-1"
-                      onBlur={(event) => setSource((event.target as HTMLInputElement).value)}
+                      defaultValue={""}
+                      onChange={changeHandler}
                     />
                   </div>
                   <div id="comment" className="flex-grow-3 space-y-1">
@@ -169,6 +172,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       labelName="comment"
                       labelPrompt="Comment"
                       className="grid gap-1"
+                      defaultValue={""}
                       onBlur={(event) => setComment((event.target as HTMLInputElement).value)}
                     />
                   </div>
@@ -200,31 +204,46 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                         labelName={field.labelName}
                         labelPrompt={field.labelName}
                         labelStyles="w-[12rem]"
+                        defaultValue={""}
                         onBlur={(event) => {
                             handleDateChange((event.target as HTMLInputElement).value, field.labelName)
                           
                         }}
                       />
-                      <FormField
-                        inputType="text"
-                        labelName=""
-                        labelPrompt=""
-                        labelStyles="w-[0rem]"
-                        onBlur={(event) => {
-                          let updatedLabelName = field.labelName;
-                            if (field.labelName === "Logical Memory") {
-                              updatedLabelName = "immed_1";
-                            } else if (field.labelName === "Craft Story") {
-                              updatedLabelName = "immed_2";
-                            }
-                          handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)}}
-                      />
+                      {field.labelName === "Subjective Complaint" || field.labelName === "Clinical Impression" ? (
+                        <Dropdown
+                          labelName=""
+                          labelPrompt=""
+                          labelStyles="w-[0rem]"
+                          defaultValue={""}
+                          inputStyles="w-[10rem] text-clip overflow-hidden"
+                          onChange={changeHandler}
+                        />
+                      ) : (
+                        <FormField
+                          inputType="text"
+                          labelName=""
+                          labelPrompt=""
+                          labelStyles="w-[0rem]"
+                          defaultValue={""}
+                          onBlur={(event) => {
+                            let updatedLabelName = field.labelName;
+                              if (field.labelName === "Logical Memory") {
+                                updatedLabelName = "immed_1";
+                              } else if (field.labelName === "Craft Story") {
+                                updatedLabelName = "immed_2";
+                              }
+                            handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)}}
+                        />
+                      )}
+
                       {field.thirdfield === true ? (
                         <FormField
                           inputType="text"
                           labelName=""
                           labelPrompt=""
                           labelStyles="w-[0rem]" 
+                          defaultValue={""}
                           onBlur={(event) => {
                             let updatedLabelName = field.labelName;
                             if (field.labelName === "Logical Memory") {
