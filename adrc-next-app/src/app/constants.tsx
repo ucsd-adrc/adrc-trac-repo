@@ -1,4 +1,4 @@
-import { CellContext } from "@tanstack/react-table"
+import { CellContext, RowData } from "@tanstack/react-table"
 import Link from 'next/link'
 
 const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
@@ -31,6 +31,28 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
       <div className="text-center">Placeholder Component</div>
     </section>
   )
+}
+
+export const EditCell = <TData extends RowData, TValue>({ 
+  row, 
+  table 
+}: CellContext<TData, TValue>) => {
+  const tableMeta = table.options.meta
+
+  const setEditedRows = () => {
+    tableMeta?.setEditedRows((old) => ({
+      ...old,
+      [row.id]: !old[row.id]
+    }))
+  }
+
+  return tableMeta?.editedRows[row.id] ? (
+    <div className="flex gap-5">
+      <button>X</button>
+      <button type="button" onClick={setEditedRows}>💾</button>
+    </div>
+  ) : (
+    <button type="button" onClick={setEditedRows}>✏️</button>)
 }
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {

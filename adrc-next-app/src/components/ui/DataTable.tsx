@@ -1,15 +1,16 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { generateChangeHandler } from "@/lib/functions";
-import { ColumnDef, NoInfer, RowData, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { ColumnDef, CoreRow, RowData, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module '@tanstack/react-table' {
   interface TableMeta<TData extends RowData> {
     updateData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
+    editedRows: {[key: string]: boolean}
+    setEditedRows: Dispatch<SetStateAction<{[key: string]: boolean}>>
   }
 }
 
@@ -28,6 +29,7 @@ export default function DataTable<TData>({
   paginated?: boolean
   setData?: Dispatch<SetStateAction<TData[]>>
 }) {
+  const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
   const table = useReactTable<TData>({
     data,
     columns,
@@ -44,7 +46,9 @@ export default function DataTable<TData>({
           return row;
         }))
       },
-      endpoint: endpoint
+      endpoint: endpoint,
+      editedRows: editedRows,
+      setEditedRows: setEditedRows,
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })

@@ -1,4 +1,4 @@
-import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, LinkCell, MAIN_PAGES } from "@/app/constants";
+import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, EditCell, LinkCell, MAIN_PAGES } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import { useEditableInputCell } from "@/lib/hooks";
 import { SubjReferredData } from "@/lib/types";
@@ -133,4 +133,8 @@ export const columns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] =
     accessorKey: 'recruitment_referring_physician_name',
     header: 'Referring Physician',
   },
+  {
+    id: 'edit',
+    cell: EditCell
+  }
 ]

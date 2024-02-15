@@ -28,7 +28,7 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
   // derive any other necessary info from CellContext
   const rowIndex = row.index
   const labelName = column.id
-  const initialValue = getValue()
+  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue()
 
   // use existing hook to generate changeHandler
   const [rowData, setRowData, changeHandler] = useChangeHandler<TData>(
@@ -37,8 +37,11 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
     () => {}
   )
 
+  const disabled = !tableMeta?.editedRows[row.id]
+
   return columnMeta?.inputType === 'select' ? (
     <select
+      disabled={disabled}
       title={labelName+rowIndex}
       name={labelName}
       className={columnMeta?.inputStyles}
@@ -52,6 +55,7 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
     </select>
   ) : (
     <input
+      disabled={disabled}
       title={labelName+rowIndex}
       name={labelName}
       className={columnMeta?.inputStyles}
