@@ -1,8 +1,8 @@
 import Dropdown from "@/components/ui/dropdown";
-import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
+import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect } from "react";
-import { getDataByID} from "@/lib/functions"
+import { getDataByID } from "@/lib/functions"
 import { useChangeHandler } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
@@ -10,27 +10,27 @@ import { PrintButton } from "./PrintButton";
 
 export default function Registry({
     subjectID,
-  }: {
+}: {
     subjectID: number;
-  }) {
+}) {
     const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
         DefaultSubjectRegistry,
         ENDPOINTS.subject_registry,
-        () => {}
+        () => { }
     )
 
     useEffect(() => {
         (async () => {
-          const regInfo = await getDataByID(
-            subjectID, 
-            ENDPOINTS.subject_registry, 
-            {
-              ...DefaultSubjectRegistry,
-              subject_id: subjectID
-            })
-          setRegistryData(regInfo[0])
+            const regInfo = await getDataByID(
+                subjectID,
+                ENDPOINTS.subject_registry,
+                {
+                    ...DefaultSubjectRegistry,
+                    subject_id: subjectID
+                })
+            setRegistryData(regInfo[0])
         })();
-      }, [setRegistryData, subjectID]);
+    }, [setRegistryData, subjectID]);
 
     return (
         <div className="p-10" key={registryData.id}>
@@ -96,18 +96,18 @@ export default function Registry({
                             onKeyDown={changeHandler}
                         />
                         <div className="flex flex-row justify-start items-center">
-                        <FormField
-                            inputType="date"
-                            labelName="status_date"
-                            labelPrompt="Status Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
-                            defaultValue={registryData.status_date}
-                            onBlur={changeHandler}
-                            onChange={changeHandler}
-                            onKeyDown={changeHandler}
-                        />
-                    </div>
+                            <FormField
+                                inputType="date"
+                                labelName="status_date"
+                                labelPrompt="Status Date"
+                                labelStyles="w-max"
+                                className="flex-1 grid"
+                                defaultValue={registryData.status_date}
+                                onBlur={changeHandler}
+                                onChange={changeHandler}
+                                onKeyDown={changeHandler}
+                            />
+                        </div>
                     </div>
                 </div>
                 <div className='flex flex-row justify-start gap-10'>
@@ -498,7 +498,7 @@ export default function Registry({
                             defaultValue={registryData.death_autopsy_notes}
                             onChange={changeHandler}
                         />
-                       <PrintButton subject_id={subjectID} />
+                        <PrintButton subject_id={subjectID} />
                     </div>
                 </div>
             </div>
