@@ -10,8 +10,6 @@ declare module '@tanstack/react-table' {
   interface TableMeta<TData extends RowData> {
     updateData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
-    defaultData?: TData
-    dataList?: TData[]
   }
 }
 
@@ -19,7 +17,6 @@ export default function DataTable<TData>({
   data,
   columns,
   endpoint,
-  defaultData,
   editable = false,
   paginated = false,
   setData,
@@ -27,7 +24,6 @@ export default function DataTable<TData>({
   data: TData[]
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
-  defaultData?: TData
   editable?: boolean
   paginated?: boolean
   setData?: Dispatch<SetStateAction<TData[]>>
@@ -48,8 +44,7 @@ export default function DataTable<TData>({
           return row;
         }))
       },
-      endpoint: endpoint,
-      dataList: data
+      endpoint: endpoint
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })

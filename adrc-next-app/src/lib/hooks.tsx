@@ -20,26 +20,22 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
   column, 
   table 
 } : CellContext<TData, TValue>) => {
+  // meta contains logic (callbacks) and info (variables) passed in during
+  // column or table creation
   const tableMeta = table.options.meta
   const columnMeta = column.columnDef.meta
+
+  // derive any other necessary info from CellContext
   const rowIndex = row.index
   const labelName = column.id
+  const initialValue = getValue()
 
-  // const [value, setValue] = useState(initialValue)
-  const [value, setValue, changeHandler] = useChangeHandler<TData>(
-    tableMeta?.dataList![rowIndex]!, 
+  // use existing hook to generate changeHandler
+  const [rowData, setRowData, changeHandler] = useChangeHandler<TData>(
+    table.options.data[rowIndex], 
     tableMeta?.endpoint!, 
     () => {}
   )
-
-  const initialValue = getValue()
-  useEffect(() => {
-    const initialData = {
-      ...tableMeta?.defaultData!,
-      [labelName]: initialValue
-    }
-    setValue(initialData)
-  }, [initialValue, labelName, setValue, tableMeta?.defaultData])
 
   return columnMeta?.inputType === 'select' ? (
     <select
