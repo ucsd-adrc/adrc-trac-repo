@@ -1,3 +1,4 @@
+import Dropdown from '@/components/ui/dropdown';
 import { InformationCircleIcon } from '@heroicons/react/24/solid';
 import React from 'react';
 import { Tooltip } from 'react-tooltip'
@@ -46,9 +47,14 @@ function GeneralDemographics() {
         </select>
       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+      <div className="mb-4 flex flex-row items-center">
+        <Dropdown
+          labelName="handedness"
+          labelPrompt="Handedness:"
+          labelStyles="w-[8rem]"
+          defaultValue={""}
+          inputStyles="w-[18.5rem] text-clip overflow-hidden"
+        />
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
@@ -94,8 +100,13 @@ function GeneralDemographics() {
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
+        <Dropdown
+          labelName="hispanic origin"
+          labelPrompt="If yes, origin:"
+          labelStyles="w-[8rem]"
+          defaultValue={""}
+          inputStyles="w-[18.5rem] text-clip overflow-hidden"
+        />
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
