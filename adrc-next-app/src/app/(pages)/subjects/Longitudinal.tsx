@@ -2,6 +2,15 @@ import React from 'react';
 import { useState, useEffect } from "react";
 import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
+import FormField from "@/components/ui/formfield";
+import Dropdown from "@/components/ui/dropdown";
+import { 
+  ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
+} from "@/app/constants";
+import { SubjectLongitudinal, DefaultSubjectLongitudinal } from "@/lib/types";
+import { getDataByID } from "@/lib/functions";
+import { useChangeHandler } from "@/lib/hooks";
+import { ENDPOINTS } from "@/app/constants";
 
 interface LongitudinalProps {
 }
@@ -37,21 +46,29 @@ const LeftSection: React.FC = () => {
   return (
 <div className="w-1/3 p-2 flex flex-row flex-wrap border border-black rounded-md shadow-md">
   <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject wants to know Dx:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
+    <Dropdown
+      labelName={"wants_diagnosis"}
+      labelPrompt={"Subject wants to know Dx:"}
+      defaultValue={""}
+      datalist={ENUM_COMBO_YES_NO_MAYBE}
+      //onChange={changeHandler}
+      inputStyles="border rounded p-1 w-1/2 h-8"
+      labelStyles="w-1/2 text-base pr-2"
+      className="mb-1 flex flex-row items-center w-full"
+    />
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject wants to know Psyc:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
+    <Dropdown
+      labelName={"wants_neuropsych"}
+      labelPrompt={"Subject wants to know Psyc:"}
+      defaultValue={""}
+      datalist={ENUM_COMBO_YES_NO_MAYBE}
+      //onChange={changeHandler}
+      inputStyles="border rounded p-1 w-1/2 h-8"
+      labelStyles="w-1/2 text-base pr-2"
+      className="mb-1 flex flex-row items-center w-full"
+    />
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
@@ -60,21 +77,29 @@ const LeftSection: React.FC = () => {
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">Subject feedback by e-mail:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
+    <Dropdown
+      labelName={"feedback_by_email"}
+      labelPrompt={"Subject feedback by e-mail:"}
+      defaultValue={""}
+      datalist={ENUM_COMBO_YES_NO_MAYBE}
+      //onChange={changeHandler}
+      inputStyles="border rounded p-1 w-1/2 h-8"
+      labelStyles="w-1/2 text-base pr-2"
+      className="mb-1 flex flex-row items-center w-full"
+    />
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
-    <label className="w-1/2 text-base pr-2">ADRC records/summary report to physician:</label>
-    <select className="border rounded p-1 w-1/2">
-      <option value="n/a"></option>
-      <option value="yes">Yes</option>
-      <option value="no">No</option>
-    </select>
+    <Dropdown
+      labelName={"release_records_signed"}
+      labelPrompt={"ADRC records/summary report to physician:"}
+      defaultValue={""}
+      datalist={ENUM_COMBO_YES_NO_MAYBE}
+      //onChange={changeHandler}
+      inputStyles="border rounded p-1 w-1/2 h-8"
+      labelStyles="w-1/2 text-base pr-2"
+      className="mb-1 flex flex-row items-center w-full"
+    />
   </div>
 
   <div className="mb-1 flex flex-row items-center w-full">
@@ -233,7 +258,31 @@ const RightSection: React.FC = () => {
   );
 };
 
-export function Longitudinal(props: LongitudinalProps) {
+export function Longitudinal({
+  subjectID,
+}: {
+  subjectID: number,
+}) {
+  const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
+    DefaultSubjectLongitudinal,
+    ENDPOINTS.subject_longitudinal,
+    () => {}
+  )
+
+  useEffect(() => {
+    (async () => {
+        const longitudinalInfo = await getDataByID(
+        subjectID, 
+        ENDPOINTS.subject_longitudinal, 
+        {
+            ...DefaultSubjectLongitudinal,
+            id: subjectID
+        })
+
+        setSubjectLongitudinal(longitudinalInfo[0])
+    })();
+    }, [setSubjectLongitudinal, subjectID]);
+
   const [data, setData] = useState<VisitData[]>([]);
 
   const newRow: VisitData = {

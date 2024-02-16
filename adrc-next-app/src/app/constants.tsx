@@ -14,6 +14,7 @@ export const ENDPOINTS = {
   contacts: `${BASE_URL}/contacts`,
   subject_demographics: `${BASE_URL}/subject_demographics`,
   subject_registry: `${BASE_URL}/subject_registry`,
+  subject_longitudinal: `${BASE_URL}/longitudinal`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
 } as const
@@ -555,3 +556,18 @@ export const ENUM_CONTACT_FACILITY_TYPE = {
   2: 'Assisted Living',
   3: 'SNF',
 } as const
+
+export const ENUM_CONSENT_VERS = {
+  1: 'HRPP 08001 2 Version 0',
+  2: 'HRPP 08001 2 Version 1 (April 2016)',
+  5: 'HRPP 08001 2 Version 2 (September 2016)',
+  6: 'HRPP 08001 2 Version 3 (March 2017)',
+  7: 'HRPP 1 70957 V1 (June 2017)',
+} as const
+
+export const ENUM_COMBO_YES_NO_MAYBE = {
+  0: 'No',
+  1: 'Yes',
+  3: 'Maybe',
+  4: 'Unknown',
+}
