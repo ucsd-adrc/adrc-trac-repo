@@ -31,11 +31,11 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
   const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue()
 
   // use existing hook to generate changeHandler
-  const [rowData, setRowData, changeHandler] = useChangeHandler<TData>(
-    table.options.data[rowIndex], 
-    tableMeta?.endpoint!, 
-    () => {}
-  )
+  // const [rowData, setRowData, changeHandler] = useChangeHandler<TData>(
+  //   table.options.data[rowIndex], 
+  //   tableMeta?.endpoint!, 
+  //   () => {}
+  // )
 
   const disabled = !tableMeta?.editedRows[row.id]
 
@@ -46,7 +46,7 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
       name={labelName}
       className={columnMeta?.inputStyles}
       defaultValue={initialValue as string}
-      onChange={changeHandler}
+      onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
     > {
       Object.entries(columnMeta?.options!).map(([label, val], _) => (
         <option key={label} value={val}>{val}</option>
@@ -62,8 +62,6 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
       type={columnMeta?.inputType || 'text'}
       value={initialValue as string}
       onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
-      onBlur={changeHandler}
-      onKeyDown={changeHandler}
     />
   )
 }

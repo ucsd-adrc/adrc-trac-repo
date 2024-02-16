@@ -12,6 +12,7 @@ export function ProtocolSubjects({
   protocol_id: number
 }) {
   const [data, setData] = useState<SubjReferredData[]>([]);
+  const [originalData, setOriginalData] = useState<SubjReferredData[]>([])
   useEffect(() => {
     getDataByID<SubjReferredData>(
       protocol_id, 
@@ -28,6 +29,7 @@ export function ProtocolSubjects({
 
       // otherwise, set responseData
       setData(responseData)
+      setOriginalData([...responseData])
     })
   }, [protocol_id])
 
@@ -39,6 +41,8 @@ export function ProtocolSubjects({
         columns={columns}
         setData={setData} 
         endpoint={ENDPOINTS.subject_referred}
+        originalData={originalData}
+        setOriginalData={setOriginalData}
       />
     </section>
   );

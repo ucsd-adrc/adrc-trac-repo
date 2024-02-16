@@ -2,15 +2,17 @@ import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ColumnDef, CoreRow, RowData, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module '@tanstack/react-table' {
   interface TableMeta<TData extends RowData> {
+    revertData: (rowIndex: number) => void
+    saveData: (rowIndex: number) => void
+    toggleRowEdit: (rowId: string) => void
     updateData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
     editedRows: {[key: string]: boolean}
-    setEditedRows: Dispatch<SetStateAction<{[key: string]: boolean}>>
   }
 }
 
@@ -20,6 +22,8 @@ export default function DataTable<TData>({
   endpoint,
   editable = false,
   paginated = false,
+  originalData,
+  setOriginalData,
   setData,
 }: {
   data: TData[]
@@ -27,14 +31,33 @@ export default function DataTable<TData>({
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
+  originalData?: TData[]
+  setOriginalData?: Dispatch<SetStateAction<TData[]>>
   setData?: Dispatch<SetStateAction<TData[]>>
 }) {
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
+
   const table = useReactTable<TData>({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
     meta: {
+      revertData: (rowIndex) => {
+        setData!((old) => old.map<TData>((row, index) =>
+          index === rowIndex ? originalData![rowIndex] : row
+        ));
+      },
+      saveData: (rowIndex) => {
+        setOriginalData!((old) => old.map<TData>((row, index) => 
+          index === rowIndex ? data[rowIndex] : row
+        ))
+      },
+      toggleRowEdit: (rowId) => {
+        setEditedRows((old) => ({
+          ...old,
+          [rowId]: !old[rowId]
+        }))
+      },
       updateData: (rowIndex, columnId, value) => {
         setData!((old) => old.map((row, index) => {
           if (index === rowIndex) {
@@ -48,7 +71,6 @@ export default function DataTable<TData>({
       },
       endpoint: endpoint,
       editedRows: editedRows,
-      setEditedRows: setEditedRows,
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })

@@ -1,5 +1,6 @@
 import { CellContext, RowData } from "@tanstack/react-table"
 import Link from 'next/link'
+import { MouseEvent } from "react"
 
 const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
@@ -39,20 +40,26 @@ export const EditCell = <TData extends RowData, TValue>({
 }: CellContext<TData, TValue>) => {
   const tableMeta = table.options.meta
 
-  const setEditedRows = () => {
-    tableMeta?.setEditedRows((old) => ({
-      ...old,
-      [row.id]: !old[row.id]
-    }))
+  const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
+    tableMeta?.toggleRowEdit(row.id)
+
+    if (e.currentTarget.name === 'save') tableMeta?.saveData(row.index)
+    if (e.currentTarget.name === 'cancel') tableMeta?.revertData(row.index)
   }
 
   return tableMeta?.editedRows[row.id] ? (
     <div className="flex gap-5">
-      <button>X</button>
-      <button type="button" onClick={setEditedRows}>💾</button>
+      <button name='cancel' onClick={handleEditEvent}>
+        X
+      </button>
+      <button name='save' type="button" onClick={handleEditEvent}>
+        💾
+      </button>
     </div>
   ) : (
-    <button type="button" onClick={setEditedRows}>✏️</button>)
+    <button name='edit' type="button" onClick={handleEditEvent}>
+      ✏️
+    </button>)
 }
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
