@@ -41,17 +41,23 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
 
   return columnMeta?.inputType === 'select' ? (
     <select
+      key={initialValue as string}
       disabled={disabled}
       title={labelName+rowIndex}
       name={labelName}
       className={columnMeta?.inputStyles}
       defaultValue={initialValue as string}
       onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
-    > {
-      Object.entries(columnMeta?.options!).map(([label, val], _) => (
-        <option key={label} value={val}>{val}</option>
-      ))
-    }
+    > 
+      {
+        Object.entries(columnMeta?.options!).map(([label, val], _) => (
+          <option key={label} value={val}>{val}</option>
+        ))
+      }
+      {
+        !Object.values(columnMeta?.options!).includes(initialValue as string) &&
+        <option hidden value={initialValue as string}>{initialValue as string}</option>
+      }
     </select>
   ) : (
     <input
