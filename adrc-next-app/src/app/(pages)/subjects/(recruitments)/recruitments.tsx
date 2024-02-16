@@ -15,8 +15,8 @@ import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, 
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import PdfSummary from './PdfSummary';
-
+import ParticipantReport from "./ParticipantReport"
+import { DefaultParticipantReportData, ParticipantReportData } from '@/lib/types';
 
 
 export function ContactsButton() {
@@ -37,6 +37,9 @@ export function Recruitments({
     ENDPOINTS.subject_recruitment,
     () => {}
   )
+
+  const [data, setData] = useState<ParticipantReportData>(DefaultParticipantReportData)
+
 
   useEffect(() => {
     (async () => {
@@ -80,7 +83,7 @@ export function Recruitments({
   const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
-    <PDFDownloadLink document={<PdfSummary/>} fileName="rpt_coversheet.pdf">
+    <PDFDownloadLink document={<ParticipantReport data={data}/>} fileName="rpt_coversheet.pdf">
       <button className="btn btn-padding self-end">
         Participant
         <br />

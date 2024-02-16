@@ -450,6 +450,54 @@ export const DefaultAutopsyReportData = {
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData
 
+export const DefaultParticipantReportData = {
+  id: "",
+  regtry_id: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  dod:"",
+  age: "",
+  demographic_sex_at_birth: "",
+  demographic_marital_status_id: "",
+  subject_occupation: "",
+  education_level: "",
+  demographic_language_1: "",
+  demographic_language_1_degree: "",
+  demographic_language_2: "",
+  demographic_language_2_degree: "",
+  demographic_language_testing: "",
+  demographic_language_caregiver: "",
+  referral_source_id: "",
+  facilitating_program_id: "",
+  referring_physician_name: "",
+  comments: "",
+  initial_contact_date: "",
+  contact_memory_prob:"",
+  contact_memory_prob_onset_yr: "",
+  contact_dx: "",
+  contact_dx_source: "",
+  cont_memprob_desc: "",
+  drs: "",
+  drs_date: "",
+  drs_comment: "",
+  ms_brainscan: "",
+  ms_brainscan_type: "",
+  ms_brainscan_date: "",
+  moca: "",
+  moca_date: "",
+  demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_imaging: "",
+  demographic_procedure_agree_lumbar_puncture: "",
+  demographic_procedure_agree_experimental_medication: "",
+  demographic_agree_outside_contact: "",
+  demographic_consent_version_date: "",
+}
+
+export type ParticipantReportData = typeof DefaultParticipantReportData;
+
+
 export type NamedData = {
     first_name: string;
     middle_name: string;
