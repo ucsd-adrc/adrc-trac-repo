@@ -25,10 +25,9 @@ export function Lab_Testing({
     .sort((a, b) => a.title < b.title ? -1 : 1)
     .reduce((
       acc: { [key: number]: string },
-      protocol,
-      ind
+      protocol
     ) => {
-      acc[ind+1] = protocol.title
+      acc[protocol.id] = protocol.title
       return acc
     }, {0: ""}),
       [protocolList]
@@ -38,6 +37,8 @@ export function Lab_Testing({
     const [comboScannerAvailability, setComboScannerAvailability] = useState<string[]>([])
     const [comboScannerType, setComboScannerType] = useState<string[]>([])
     const [comboScannerLocation, setComboScannerLocation] = useState<string[]>([])
+    const [comboPetImageType, setcomboPetImageType] = useState<string[]>([])
+    const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
 
     useEffect(() => {
       getDataByID(COMBOS.scanner_availability, ENDPOINTS.combo, DefaultComboData)
@@ -48,6 +49,12 @@ export function Lab_Testing({
 
       getDataByID(COMBOS.scanner_location, ENDPOINTS.combo, DefaultComboData)
       .then(data => setComboScannerLocation(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.pet_image_type, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setcomboPetImageType(data.map(entry => entry.enum).sort()))
+
+      getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
+      .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
     }, [])
 
     // get mri data
@@ -143,6 +150,12 @@ export function Lab_Testing({
       })()
     }, [subject_id])
 
+    const petTableColumns = columns_pet({
+      protocol_list: protocolSearchList,
+      combo_scanner_availability: comboScannerAvailability,
+      combo_pet_image_type: comboPetImageType,
+    })
+
     useEffect(() => {
       (async () => {
         const pwvData = await getDataByID<LabPwvData>(
@@ -170,6 +183,11 @@ export function Lab_Testing({
       })()
     }, [subject_id])
 
+    const pwvTableColumns = columns_pulse({
+      protocol_list: protocolSearchList,
+      combo_subject_referred_status: comboSubjectReferredStatus,
+    })
+
   return (
     <div className="p-4">
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
@@ -194,7 +212,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
           data={pet_data}
-          columns={columns_pet}
+          columns={petTableColumns}
           editable={true}
           setData={pet_setData}
         />
@@ -203,7 +221,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
           data={pulse_data}
-          columns={columns_pulse}
+          columns={pwvTableColumns}
           editable={true}
           setData={pulse_setData}
         />

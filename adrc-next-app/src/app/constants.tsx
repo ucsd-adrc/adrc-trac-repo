@@ -27,6 +27,7 @@ export const COMBOS = {
   scanner_availability: 'combo_scanner_availability',
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
+  pet_image_type: 'combo_pet_image_type',
 }
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
