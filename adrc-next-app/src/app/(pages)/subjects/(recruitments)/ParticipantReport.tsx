@@ -366,8 +366,9 @@ const styles = StyleSheet.create({
         <Text style={styles.label}>Medical Hx</Text>
         <View style={styles.box}>
           {/* Grouping #1 */}
-          <View style={styles.box}>
           <Text style={styles.label}>Grouping #1</Text>
+          <View style={styles.box}>
+          
 
           {/* Header Row */}
           <View style={styles.row}>
@@ -379,7 +380,7 @@ const styles = StyleSheet.create({
 
           {/* Heart Attack */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Condition: */} Heart Attack</Text>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Heart Attack</Text>
             <View style={styles.inputBox_fixed}>
               {/* Yes/No for Heart Attack */}
               <Text>{}</Text>
@@ -396,7 +397,7 @@ const styles = StyleSheet.create({
 
           {/* Other Heart */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Condition: */} Other Heart</Text>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Other Heart</Text>
             <View style={styles.inputBox_fixed}>
               {/* Yes/No for Other Heart */}
               <Text>{}</Text>
@@ -413,7 +414,7 @@ const styles = StyleSheet.create({
 
           {/* Stroke */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Condition: */} Stroke</Text>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Stroke</Text>
             <View style={styles.inputBox_fixed}>
               {/* Yes/No for Stroke */}
               <Text>{}</Text>
@@ -430,7 +431,7 @@ const styles = StyleSheet.create({
 
           {/* Insulin Dependent Diabetes */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Condition: */} Insulin Dependent Diabetes</Text>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Insulin Dependent Diabetes</Text>
             <View style={styles.inputBox_fixed}>
               {/* Yes/No for Insulin Dependent Diabetes */}
               <Text>{}</Text>
@@ -449,7 +450,7 @@ const styles = StyleSheet.create({
             
             {/* Psychiatric Hx */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Psychiatric Hx</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Psychiatric Hx</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Psychiatric Hx */}
                 <Text>{}</Text>
@@ -466,7 +467,7 @@ const styles = StyleSheet.create({
 
             {/* Substance Abuse */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Substance Abuse</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Substance Abuse</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Substance Abuse */}
                 <Text>{}</Text>
@@ -483,7 +484,7 @@ const styles = StyleSheet.create({
 
             {/* Impaired Vision */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Impaired Vision</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Impaired Vision</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Impaired Vision */}
                 <Text>{}</Text>
@@ -500,7 +501,7 @@ const styles = StyleSheet.create({
 
             {/* Impaired Hearing */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Impaired Hearing</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Impaired Hearing</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Impaired Hearing */}
                 <Text>{}</Text>
@@ -517,7 +518,7 @@ const styles = StyleSheet.create({
 
             {/* Head Trauma */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Head Trauma</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Head Trauma</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Head Trauma */}
                 <Text>{}</Text>
@@ -538,7 +539,7 @@ const styles = StyleSheet.create({
 
             {/* Depression */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Depression</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Depression</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Depression */}
                 <Text>{}</Text>
@@ -555,7 +556,7 @@ const styles = StyleSheet.create({
 
             {/* Cancer */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Cancer</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Cancer</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Cancer */}
                 <Text>{}</Text>
@@ -573,12 +574,13 @@ const styles = StyleSheet.create({
           
           </View>
           {/* Biomarker Contraindications */}
+          <Text style={styles.label}>Biomarker Contraindications</Text>
           <View style={styles.box}>
-            <Text style={styles.label}>Biomarker Contraindications</Text>
+            
 
             {/* LP Contraindications */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} LP Contraindications</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} LP Contraindications</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for LP Contraindications */}
                 <Text>{}</Text>
@@ -595,12 +597,13 @@ const styles = StyleSheet.create({
           </View>
 
           {/* LBD Symptoms */}
+          <Text style={styles.label}>LBD Symptoms</Text>
           <View style={styles.box}>
-            <Text style={styles.label}>LBD Symptoms</Text>
+            
 
             {/* Hallucinations */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Hallucinations</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Hallucinations</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Hallucinations */}
                 <Text>{}</Text>
@@ -617,12 +620,13 @@ const styles = StyleSheet.create({
           </View>
 
           {/* Treatments */}
+          <Text style={styles.label}>Treatments</Text>
           <View style={styles.box}>
-            <Text style={styles.label}>Treatments</Text>
+            
 
             {/* Azheimers Meds */}
             <View style={styles.row}>
-              <Text style={styles.inputBox}>{/* Condition: */} Azheimers Meds</Text>
+              <Text style={styles.smallerLabel}>{/* Condition: */} Azheimers Meds</Text>
               <View style={styles.inputBox_fixed}>
                 {/* Yes/No for Azheimers Meds */}
                 <Text>{}</Text>
@@ -639,9 +643,8 @@ const styles = StyleSheet.create({
           </View>
 
           {/* Family Hx */}
+          <Text style={styles.label}>Family Hx</Text>
           <View style={styles.box}>
-            <Text style={styles.label}>Family Hx</Text>
-
             {/* Family Hx of Dementia and PD */}
             <View style={styles.row}>
               <View style={styles.inputBox}>
@@ -652,24 +655,22 @@ const styles = StyleSheet.create({
                 {/* Family Hx of PD */}
                 <Text>{}</Text>
               </View>
-            </View>        
-         </View>
+            </View>
             {/* All Other Med Hx Comments */}
-                  <View style={styles.box}>
             <Text style={styles.label}>All Other Med Hx Comments</Text>
-
             {/* Input for All Other Med Hx Comments */}
             <View style={styles.inputBox}>
               <Text>{}</Text>
-            </View>
-          </View>
+          </View>        
+         </View>
+
       </View> 
         <Text style={styles.label}>Consents</Text>
         <View style={styles.box}>
 
           {/* Agree Autopsy */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree Autopsy? */} Agree Autopsy?</Text>
+            <Text style={styles.smallerLabel}>{/* Agree Autopsy? */} Agree Autopsy?</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree Autopsy */}
               <Text>{data.demographic_procedure_agree_consent_autopsy_signed}</Text>
@@ -678,7 +679,7 @@ const styles = StyleSheet.create({
 
           {/* Agree Imaging */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree Imaging? */} Agree Imaging?</Text>
+            <Text style={styles.smallerLabel}>{/* Agree Imaging? */} Agree Imaging?</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree Imaging */}
               <Text>{data.demographic_procedure_agree_consent_imaging}</Text>
@@ -687,7 +688,7 @@ const styles = StyleSheet.create({
 
           {/* Agree to Outside Studies */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree to Outside Studies? */} Agree to Outside Studies?</Text>
+            <Text style={styles.smallerLabel}>{/* Agree to Outside Studies? */} Agree to Outside Studies?</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree to Outside Studies */}
               <Text>{data.demographic_agree_outside_contact}</Text>
@@ -696,7 +697,7 @@ const styles = StyleSheet.create({
 
           {/* Agree LP */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree LP? */} Agree LP?</Text>
+            <Text style={styles.smallerLabel}>{/* Agree LP? */} Agree LP?</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree LP */}
               <Text>{data.demographic_procedure_agree_lumbar_puncture}</Text>
@@ -705,7 +706,7 @@ const styles = StyleSheet.create({
 
           {/* Agree Exp. Med */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree Exp. Med? */} Agree Exp. Med?</Text>
+            <Text style={styles.smallerLabel}>{/* Agree Exp. Med? */} Agree Exp. Med?</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree Exp. Med */}
               <Text>{data.demographic_procedure_agree_experimental_medication}</Text>
@@ -714,7 +715,7 @@ const styles = StyleSheet.create({
 
           {/* Agree date */}
           <View style={styles.row}>
-            <Text style={styles.inputBox}>{/* Agree date: */} Agree date:</Text>
+            <Text style={styles.smallerLabel}>{/* Agree date: */} Agree date:</Text>
             <View style={styles.inputBox_fixed}>
               {/* Input for Agree date */}
               <Text>{data.demographic_consent_version_date}</Text>
