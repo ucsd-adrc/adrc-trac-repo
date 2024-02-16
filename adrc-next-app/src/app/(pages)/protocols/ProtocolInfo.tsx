@@ -39,9 +39,8 @@ export function ProtocolInfo({
   .reduce((
     acc: { [key: number]: string },
     staff,
-    ind
   ) => {
-    acc[ind+1] = getInvestigatorName(staff)
+    acc[staff.id] = getInvestigatorName(staff)
     return acc
   }, {0: ""}),
     [staffList]
