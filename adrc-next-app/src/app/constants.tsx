@@ -1,3 +1,4 @@
+import { PencilSquareIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/solid"
 import { CellContext, RowData } from "@tanstack/react-table"
 import Link from 'next/link'
 import { MouseEvent } from "react"
@@ -49,16 +50,16 @@ export const EditCell = <TData extends RowData, TValue>({
 
   return tableMeta?.editedRows[row.id] ? (
     <div className="flex gap-5">
-      <button name='cancel' onClick={handleEditEvent}>
-        X
+      <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+        <XCircleIcon className="h-5 hover:text-red-500"/>
       </button>
-      <button name='save' type="button" onClick={handleEditEvent}>
-        💾
+      <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+        <CheckCircleIcon className="h-5 hover:text-green-500"/>
       </button>
     </div>
   ) : (
-    <button name='edit' type="button" onClick={handleEditEvent}>
-      ✏️
+    <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+      <PencilSquareIcon className="h-5 hover:text-blue-500"/>
     </button>)
 }
 
