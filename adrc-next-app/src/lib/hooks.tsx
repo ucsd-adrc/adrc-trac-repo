@@ -1,9 +1,9 @@
 import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { ChangeEvent, Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { parseChange } from "./functions";
-import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
+import { getDataByID, parseChange } from "./functions";
+import { CellContext, RowData } from "@tanstack/react-table";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module '@tanstack/react-table' {
@@ -70,6 +70,42 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
       onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
     />
   )
+}
+
+export function useColumnData<Data extends {id: number }>(
+  id: number,
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  defaultData: Data,
+  params?: Record<string, string>,
+): [
+  Data[],
+  Dispatch<SetStateAction<Data[]>>,
+  Data[],
+  Dispatch<SetStateAction<Data[]>>
+] {
+  const [data, setData] = useState<Data[]>([]);
+  const [originalData, setOriginalData] = useState<Data[]>([]);
+  useEffect(() => {
+    getDataByID<Data>(
+      id,
+      endpoint,
+      defaultData,
+      params
+    ).then(responseData => {
+
+      // Don't show [Default]
+      if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
+        setData([])
+        return
+      }
+
+      // otherwise, set responseData
+      setData(responseData)
+      setOriginalData([...responseData])
+    })
+  }, [defaultData, endpoint, id, params])
+
+  return [data, setData, originalData, setOriginalData]
 }
 
 /**
