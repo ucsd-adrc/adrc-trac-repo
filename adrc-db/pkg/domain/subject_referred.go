@@ -33,6 +33,8 @@ type SubjectReferred struct {
 type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
+	Update(id int64, payload SubjectReferred, fields []string, by string) (SubjectReferred, error)
+	// Create(payload SubjectReferred) (int, error)
 }
 
 func GetSubjectReferredRenderer(subjects []SubjectReferred) render.Renderer {
