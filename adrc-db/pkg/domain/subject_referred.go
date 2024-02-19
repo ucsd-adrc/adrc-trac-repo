@@ -7,27 +7,27 @@ import (
 )
 
 type SubjectReferred struct {
-	ID                     int        `json:"id" validate:"isdefault"`
-	CreateDate             time.Time  `json:"create_date" validate:"omitempty"`
-	CreateBy               string     `json:"create_by" validate:"omitempty"`
-	SubjectID              int64      `json:"subject_id" validate:"required"`
-	ProtocolID             NullInt64  `json:"protocol_id" validate:"omitempty"`
-	ProtocolTitle          string     `json:"protocol_title"`
-	ProtocolKey            NullString `json:"protocol_key"`
-	StatusCombo            NullString `json:"subject_referred_status_combo" validate:"omitempty"`
-	StatusDate             NullDate   `json:"subject_referred_status_date" validate:"omitempty"`
-	StatusReason           NullString `json:"subject_referred_status_reason"`
-	StatusComment          NullString `json:"subject_referred_status_comment"`
-	FirstName              string     `json:"first_name" validate:"required"`
-	LastName               string     `json:"last_name" validate:"required"`
-	RegtryId               NullInt64  `json:"regtry_id" validate:"omitempty"`
-	InitialContactDate     NullDate   `json:"initial_contact_date" validate:"omitempty"`
-	ReferralSourceCombo    NullString `json:"referral_source_combo" validate:"omitempty"`
-	ReferringPhysicianName NullString `json:"referring_physician_name"`
-	HispanicStatus         NullString `json:"demographic_hispanic"`
-	PrimaryLanguage        NullString `json:"demographic_language_1"`
-	LastDiagnosis          NullString `json:"last_dx"`
-	ContactDiagnosis       NullString `json:"contact_dx"`
+	ID                     int64      `tbl:"tbl_subject_referred" json:"id" validate:"isdefault"`
+	CreateDate             time.Time  `tbl:"tbl_subject_referred" json:"create_date" validate:"omitempty"`
+	CreateBy               string     `tbl:"tbl_subject_referred" json:"create_by" validate:"omitempty"`
+	SubjectID              int64      `tbl:"tbl_subject_referred" json:"subject_id" validate:"required"`
+	ProtocolID             NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
+	ProtocolTitle          string     `tbl:"tbl_protocol" json:"protocol_title"`
+	ProtocolKey            NullString `tbl:"tbl_recruitment" json:"protocol_key"`
+	StatusCombo            NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
+	StatusDate             NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
+	StatusReason           NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
+	StatusComment          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_comment"`
+	FirstName              string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
+	LastName               string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
+	RegtryId               NullInt64  `tbl:"tbl_subject" json:"regtry_id" validate:"omitempty"`
+	InitialContactDate     NullDate   `tbl:"tbl_recruitment" json:"initial_contact_date" validate:"omitempty"`
+	ReferralSourceCombo    NullString `tbl:"tbl_recruitment" json:"referral_source_combo" validate:"omitempty"`
+	ReferringPhysicianName NullString `tbl:"tbl_recruitment" json:"referring_physician_name"`
+	HispanicStatus         NullString `tbl:"tbl_subject" json:"demographic_hispanic"`
+	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
+	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
+	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
 }
 
 type SubjectReferredAccessor interface {
