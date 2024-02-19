@@ -86,6 +86,7 @@ func GenerateInsertStatements(tx sqlx.Tx, data any) ([]*sqlx.NamedStmt, error) {
 // Return an UPDATE query into tableName using passed in bindVars
 // useful for NamedQueries
 func CreateUpdateQuery(tableName string, data any, bindVars []string, optionals ...string) string {
+	idTarget := "id"
 	idBind := "id"
 	var setVars []string
 
@@ -94,17 +95,21 @@ func CreateUpdateQuery(tableName string, data any, bindVars []string, optionals 
 	}
 
 	if len(optionals) > 0 {
-		idBind = optionals[0]
+		idTarget = optionals[0]
+	}
+
+	if len(optionals) > 1 {
+		idBind = optionals[1]
 	}
 
 	setList := strings.Join(setVars, ",")
-	return fmt.Sprintf(`UPDATE %s SET %s WHERE ID=:%s`, tableName, setList, idBind)
+	return fmt.Sprintf(`UPDATE %s SET %s WHERE %s=:%s`, tableName, setList, idTarget, idBind)
 }
 
 // Return a slice of UPDATE statements for each table name in data
 // passed in bindVars will be used to select the fields to be included in each
 // UPDATE statement in the corresponding table
-func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBindings map[string]string) ([]*sqlx.NamedStmt, error) {
+func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBindings map[string][]string) ([]*sqlx.NamedStmt, error) {
 	structTypes := reflect.TypeOf(data)
 	structValues := reflect.ValueOf(data)
 
@@ -127,8 +132,9 @@ func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBinding
 	}
 
 	for tableName, fields := range tableFields {
-		idBind := idBindings[tableName]
-		query := CreateUpdateQuery(tableName, data, fields, idBind)
+		idTarget := idBindings[tableName][0]
+		idBind := idBindings[tableName][1]
+		query := CreateUpdateQuery(tableName, data, fields, idTarget, idBind)
 		stmt, err := tx.PrepareNamed(query)
 		if err != nil {
 			return nil, err
