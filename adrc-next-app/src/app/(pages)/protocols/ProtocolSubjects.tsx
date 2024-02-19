@@ -1,10 +1,10 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useState } from "react";
-import { columns } from "./columns";
 import { ENDPOINTS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
+import { ProtocolSubjectColumns } from "@/app/columns";
 
 export function ProtocolSubjects({
   protocol_id
@@ -38,7 +38,7 @@ export function ProtocolSubjects({
       <DataTable<SubjReferredData> 
         editable
         data={data} 
-        columns={columns}
+        columns={ProtocolSubjectColumns}
         setData={setData} 
         endpoint={ENDPOINTS.subject_referred}
         originalData={originalData}

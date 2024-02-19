@@ -1,33 +1,10 @@
-import { DateCell, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, EditCell, LinkCell, MAIN_PAGES } from "@/app/constants";
-import Dropdown from "@/components/ui/dropdown";
 import { useEditableInputCell } from "@/lib/hooks";
-import { SubjReferredData } from "@/lib/types";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
+import { MAIN_PAGES, LinkCell, ENUM_REFERRED_STATUS, DateCell, ENUM_REFERRAL_SRC, EditCell } from "./constants";
+import { SubjReferredData } from "@/lib/types";
 
-export interface ProtocolSubjectData {
-  id: number,
-  initial_contact_date: string,
-  subject_id: number,
-  regtry_id: number,
-  protocol_key: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  first_name: string,
-  last_name: string,
-  link: string,
-  last_dx: string,
-  contact_dx: string,
-  subject_referred_status_combo: string,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  referral_source_combo: string,
-  recruitment_referring_physician_name: string,
-  del: string
-}
-
-export const columns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
+export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
     accessorKey: 'initial_contact_date',
     header: 'Initial Contact',
@@ -87,15 +64,6 @@ export const columns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] =
       inputStyles: 'w-32 overflow-ellipsis',
       options: ENUM_REFERRED_STATUS
     }
-    // cell: info => {
-    //   return <Dropdown 
-    //     labelName={'subject_referred_status_combo'} 
-    //     labelPrompt={''} 
-    //     defaultValue={info.getValue() as string}
-    //     inputStyles='w-32 overflow-ellipsis'
-    //     datalist={ENUM_REFERRED_STATUS}
-    //   />
-    // }
   },
   {
     accessorKey: 'subject_referred_status_date',
@@ -119,15 +87,6 @@ export const columns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] =
       inputStyles: 'w-32 overflow-ellipsis',
       options: ENUM_REFERRAL_SRC
     }
-    // cell: info => {
-    //   return <Dropdown 
-    //     labelName='referral_source_combo' 
-    //     defaultValue={info.getValue() as string} 
-    //     labelPrompt=''
-    //     inputStyles='w-32 overflow-ellipsis'
-    //     datalist={ENUM_REFERRAL_SRC}
-    //   />
-    // }
   },
   {
     accessorKey: 'recruitment_referring_physician_name',
