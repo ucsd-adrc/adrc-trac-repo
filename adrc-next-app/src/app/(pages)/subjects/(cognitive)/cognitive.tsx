@@ -1,5 +1,4 @@
-// Cognitive.tsx
-
+'use client'
 import React, { useState, useEffect } from "react";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
@@ -7,6 +6,8 @@ import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the sam
 import { columns } from "./cog-column/columns";
 import {Popup} from './Popup';
 import { getDataByID } from "@/lib/functions";
+import { ENDPOINTS, MAIN_PAGES} from "@/app/constants";
+import { DefaultCognitiveData, CognitiveData } from "@/lib/types";
 
 interface AddRowButtonProps {
   onClick: () => void;
@@ -26,7 +27,11 @@ export function AddRowButton({ onClick }: AddRowButtonProps) {
   );
 }
 
-export function Cognitive() {
+export function Cognitive({
+  subject_id
+} : {
+  subject_id: number
+}) {
   const [showPopup, setShowPopup] = useState(false);
   const [showPopup_display, setShowPopup_display] = useState(false);
   const [data, setData] = useState<CognitiveData[]>([]);
@@ -50,6 +55,30 @@ export function Cognitive() {
     setShowPopup(!showPopup);
   };
 
+  useEffect(() => {
+    (async () => {
+      const cognitiveList = await getDataByID<CognitiveData>(
+        subject_id,
+        ENDPOINTS.subject_cognitive,
+        DefaultCognitiveData,
+        { queryBy: 'subject'}
+      )
+
+      if (JSON.stringify(cognitiveList) === JSON.stringify([DefaultCognitiveData])) {
+        setData([])
+        return
+      }
+
+      // convert from JSON results --> table data
+      const table_data: CognitiveData[] = cognitiveList.map(cognitiveEntry => ({
+        ...cognitiveEntry,
+        link: `${MAIN_PAGES.Subjects}?id=${cognitiveEntry.ardc_visit_number}`,
+        del: ''
+      }))
+
+      setData(table_data)
+    })()
+  }, [subject_id]);
 
   type CognitiveData = {
     ardc_visit_number: string;
@@ -156,8 +185,6 @@ const updateData = (
             updatedDuplicateData[duplicateIndex].source_protocol = source;
             updatedDuplicateData[duplicateIndex].comment = comment;
           }
-
-
         }
         else {
           const newRow: CognitiveData = {
@@ -220,7 +247,6 @@ const updateData = (
       key={index} 
       className="bg-black text-white px-2 py-1 mb-1 text-sm"
       onClick={() => handleClick(index)}      
-
       >
         Edit
       </button>

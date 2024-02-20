@@ -99,10 +99,10 @@ function GeneralDemographics() {
       </div>
 
       <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):<InformationCircleIcon className="my-anchor-element h-5"/></label>
+        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):<InformationCircleIcon className="education-anchor-element h-5"/></label>
         <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" />
         
-        <Tooltip anchorSelect=".my-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
+        <Tooltip anchorSelect=".education-anchor-element" className="grid grid-cols-[auto-fill,minmax(0,1fr)] ">
         <div className="col-span-2 justify-self-center">To Note For Education Level:</div>
         <div className="justify-self-center">0-11</div> <div>Less than HS</div> 
         <div className="justify-self-center">12</div> <div>HS or GED</div>

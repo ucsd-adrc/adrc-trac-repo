@@ -1,32 +1,46 @@
+import { resolveParam } from "@/lib/utils";
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { StaffData } from "@/lib/types";
-import { ENDPOINTS } from "@/app/constants";
 import Staff from "./Staff";
-  
-type StaffJsonResponse = {
-    data: StaffData[]
-}
-  
+import { redirect } from "next/navigation";
+
 async function getData(): Promise<StaffData[]> {
-    // async fetch on protocols endpoint
-    const res = await fetch(`${ENDPOINTS.staff}`, { cache: "no-store" }).catch(err => console.log(err))
+  // async fetch on protocols endpoint
+  const res = await fetch(`${ENDPOINTS.staff}`,
+  { cache: "no-cache" }
+).catch(err => console.log(err))
   
-    // log unsuccessful requests
-    if (!res?.ok) {
-      console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
-    }
-  
-    // retrieve entire JSON resonse
-    const resp: Promise<StaffJsonResponse> = await res?.json()
-  
-    // retrieve data from response
-    const staffList = (await resp)?.data
-  
-    return staffList
+  // log unsuccessful requests
+  if (!res?.ok) {
+    console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
+  }
+
+  // retrieve entire JSON resonse
+  const resp: Promise<{
+    data: StaffData[];
+  }> = await res?.json()
+
+  // retrieve data from response 
+  const staffList = (await resp)?.data
+
+  return staffList
 }
 
-export default async function Wrapper() {
-    const staffList = await getData()
-    return <Staff
-      staffData={staffList}
-    />
+export default async function Wrapper({
+  searchParams
+} : {
+  searchParams: { [key: string]: string | string[] | undefined }
+}) {
+  const staffList = await getData()
+
+  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  let index = staffList.findIndex(staff => staff.id === id)
+  if (index == -1 && id != 1 ) {
+    redirect(`${MAIN_PAGES["Professional Contacts"]}?id=1`)
   }
+
+  return <Staff
+    initialIndex={index}
+    stafflist = {staffList}
+  />
+}

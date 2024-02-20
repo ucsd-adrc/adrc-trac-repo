@@ -1,19 +1,20 @@
 import Dropdown from "@/components/ui/dropdown";
-import {CHECK_STAFF_CHARACTERISTICS_MAP, CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
+import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
 import FormField from "@/components/ui/formfield";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getDataByID} from "@/lib/functions"
 import { useChangeHandler } from "@/lib/hooks";
 import React from "react";
-import { DefaultRegistryInfoData, RegistryInfoData } from "@/lib/types";
+import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
+import { PrintButton } from "./PrintButton";
 
 export default function Registry({
     subjectID,
   }: {
     subjectID: number;
   }) {
-    const [registryData, setRegistryData, changeHandler] = useChangeHandler<RegistryInfoData>(
-        DefaultRegistryInfoData,
+    const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
+        DefaultSubjectRegistry,
         ENDPOINTS.subject_registry,
         () => {}
     )
@@ -24,7 +25,7 @@ export default function Registry({
             subjectID, 
             ENDPOINTS.subject_registry, 
             {
-              ...DefaultRegistryInfoData,
+              ...DefaultSubjectRegistry,
               subject_id: subjectID
             })
           setRegistryData(regInfo[0])
@@ -167,6 +168,12 @@ export default function Registry({
                     </div>
                 </div>
                 <FormField
+                    inputType="text"
+                    labelName="surrogate_name"
+                    labelPrompt="Surrogate Name:"
+                    labelStyles="w-[14rem]"
+                />
+                <FormField
                     inputType="checkbox"
                     labelName="status_of_registry_protocol"
                     labelPrompt=""
@@ -207,17 +214,6 @@ export default function Registry({
                 </div>
                 <div className='flex flex-row'>
                     <Dropdown
-                        labelName='demographic_procedure_agree_consent_autopsy_signed'
-                        labelPrompt='Agree to Autopsy'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_consent_autopsy_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
-                </div>
-                <div className='flex flex-row'>
-                    <Dropdown
                         labelName='demographic_procedure_consent_autopsy_eyes'
                         labelPrompt='Agree to Eye Donation'
                         labelStyles="w-[13rem]"
@@ -238,23 +234,14 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                 </div>
-                <div className='flex flex-row gap-10'>
-                    <Dropdown
-                        labelName='demographic_procedure_agree_consent_imaging_signed'
-                        labelPrompt='Agree to MRI Scan'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_consent_imaging_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
+                <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_procedure_agree_consent_imaging_con'
                         labelPrompt='MRI contraindiction'
-                        labelStyles="w-[10rem]"
+                        labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
                 </div>
@@ -269,21 +256,12 @@ export default function Registry({
 
                 <div className='flex flex-row gap-10'>
                     <Dropdown
-                        labelName='demographic_procedure_agree_lumbar_puncture_signed'
-                        labelPrompt='Agree to Lumbar Puncture'
-                        labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_signed}
-                        inputStyles="w-[10rem] text-clip overflow-hidden"
-                        onChange={changeHandler}
-                    />
-                    <Dropdown
                         labelName='demographic_procedure_agree_lumbar_puncture_con'
                         labelPrompt='LP contraindiction'
-                        labelStyles="w-[10rem]"
+                        labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
-                        inputStyles="w-[5rem] text-clip overflow-hidden"
+                        inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
                 </div>
@@ -521,9 +499,7 @@ export default function Registry({
                             defaultValue={registryData.death_autopsy_notes}
                             onChange={changeHandler}
                         />
-                        <button className="bg-white text-black font-semibold py-3 w-[12rem] border border-gray-400 rounded shadow">
-                            Print Autopsy Report
-                        </button>
+                       <PrintButton subject_id={subjectID} />
                     </div>
                 </div>
             </div>

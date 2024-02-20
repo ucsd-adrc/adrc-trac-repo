@@ -108,7 +108,7 @@ export const DefaultLabLpData = {
   lp_notes: "",
   lp_clinician: "",
 }
-export type LabLpData = typeof DefaultLabMriData;
+export type LabLpData = typeof DefaultLabLpData;
 
 export const DefaultLabPetData = {
   id: 0,
@@ -123,7 +123,7 @@ export const DefaultLabPetData = {
   pet_notes: "",
   pet_tracer_type: "",
 }
-export type LabPetData = typeof DefaultLabMriData;
+export type LabPetData = typeof DefaultLabPetData;
 
 export const DefaultLabPwvData = {
   id: 0,
@@ -135,7 +135,7 @@ export const DefaultLabPwvData = {
   pwv_ADRCvis: "",
   pwv_notes: "",
 }
-export type LabPwvData = typeof DefaultLabMriData;
+export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
   id: 1,
@@ -271,6 +271,8 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
+  relationship_duration: "",
+  live_alone: false,
   live_with_subject: false,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
@@ -278,9 +280,11 @@ export const DefaultContactsData = {
   first_name: "",
   middle_name: "",
   last_name: "",
+  facility_type: "",
   salutation: "",
   salutation_2: "",
   include_in_email_blasts: true,
+  organization_company: "",
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -294,61 +298,146 @@ export const DefaultContactsData = {
   tel_other: "",
   preferred_phone: "",
   comment: "",
-  subject_contact_live_alone: false,
 };
 export type ContactsData = typeof DefaultContactsData
 
-export const DefaultRegistryInfoData = {
+export const DefaultSubjectDemographics = {
+    id: 0,
+    dob: "",
+    demographic_sex_at_birth: "",
+    demographic_gender: "",
+    demographic_marital_status_combo: "",
+    demographic_handedness: "",
+    subject_occupation: "",
+    veteran: "",
+    demographic_race: "",
+    demographic_race_additional: "",
+    hispanic: "",
+    demographic_country_origin: "",
+    education_level: 0,
+    education_comment: "",
+    demographic_language_1: "",
+    demographic_language_1_degree: "",
+    demographic_language_2: "",
+    demographic_language_2_degree: "",
+    demographic_language_3: "",
+    demographic_language_3_degree: "",
+    demographic_language_testing: "",
+    demographic_language_caregiver: "",
+    subject_contact_type: "",
+};
+
+export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
+
+export const DefaultSubjectRegistry = {
+    id: 0,
+    naccid: "",
+    guid: "0",
+    ucsd_mrn: "",
+    status_of_registry_protocol: "",
+    enrollment_date: "",
+    status_date: "",
+    demographic_study_partner: "",
+    demographic_study_partner_registry_id: 0,
+    demographic_consent_caregiver: "",
+    demographic_agree_consent_surrogate_signed: "",
+    surrogate_date: "",
+    consents_homebound: false,
+    demographic_access_to_transportation: true,
+    demographic_agree_to_release_address_to_driver: false,
+    demographic_agree_outside_contact: "",
+    demographic_procedure_agree_experimental_medication: "",
+    demographic_procedure_consent_autopsy: "",
+    demographic_procedure_consent_autopsy_eyes: "",
+    demographic_procedure_consent_autopsy_chord: "",
+    demographic_procedure_agree_consent_imaging: "",
+    demographic_procedure_agree_consent_imaging_con: "",
+    demographic_procedure_agree_consent_imaging_note: "",
+    demographic_procedure_agree_lumbar_puncture: "",
+    demographic_procedure_agree_lumbar_puncture_con: "",
+    demographic_procedure_agree_consent_lumbar_puncture_note: "",
+    demographic_procedure_agree_consent_amyloid_imaging: "",
+    demographic_procedure_agree_consent_amyloid_imaging_con: "",
+    demographic_procedure_agree_consent_pet_note: "",
+    demographic_procedure_agree_consent_saliva: "",
+    demographic_procedure_agree_consent_saliva_con: "",
+    demographic_procedure_agree_consent_saliva_note: "",
+    demographic_procedure_agree_consent_stool: "",
+    demographic_procedure_agree_consent_skin_punch: "",
+    demographic_procedure_agree_consent_tcd_pwv: "",
+    demographic_consent_comment: "",
+    dod: "",
+    time_died: "",
+    cause_of_death: "",
+    where_died: "",
+    autopsy: "",
+    autopsy_letter_date_sent: "",
+    sympathy_letter_date_sent: "",
+    demographic_procedure_agree_body_donation: "",
+    path_id: "",
+    non_adc_autopsy: false,
+    death_autopsy_notes: "",
+};
+
+export type SubjectRegistryData = typeof DefaultSubjectRegistry;
+
+export const DefaultStaffInfoData = {
+  create_data: "",
   id: 0,
-  naccid: "NIHRC933UUFPW",
-  guid: "NIHRC933UUFPW",
-  enrollment_date: "",
-  status_date: "",
-  ucsd_mrn: "NIHRC933UUFPW",
-  status_of_registry_protocol: "Unknown",
-  demographic_study_partner: "Unknown",
-  demographic_study_partner_registry_id: "NIHRC933UUFPW",
-  demographic_agree_consent_surrogate_signed: "Unknown",
-  surrogate_date: "",
-  demographic_agree_outside_contact: "Unknown",
-  demographic_procedure_agree_experimental_medication: "Unknown",
-  demographic_procedure_agree_consent_autopsy_signed: "Unknown",
-  demographic_procedure_consent_autopsy_eyes: "Unknown",
-  demographic_procedure_consent_autopsy_chord: "Unknown",
-  demographic_procedure_agree_consent_imaging_signed: "Unknown",
-  demographic_procedure_agree_consent_imaging_con: "Unknown",
-  demographic_procedure_agree_consent_imaging_note: "",
-  demographic_procedure_agree_lumbar_puncture_signed: "Unknown",
-  demographic_procedure_agree_lumbar_puncture_con: "Unknown",
-  demographic_procedure_agree_consent_lumbar_puncture_note: "",
-  demographic_procedure_agree_consent_amyloid_imaging: "Unknown",
-  demographic_procedure_agree_consent_amyloid_imaging_con: "Unknown",
-  demographic_procedure_agree_consent_pet_note: "",
-  demographic_procedure_agree_consent_saliva: "Unknown",
-  demographic_procedure_agree_consent_saliva_con: "Unknown",
-  demographic_procedure_agree_consent_saliva_note: "",
-  demographic_procedure_agree_consent_stool: "Unknown",
-  demographic_procedure_agree_consent_skin_punch: "Unknown",
-  demographic_procedure_agree_consent_tcd_pwv: "Unknown",
-  demographic_consent_comment: "",
-  dod: "",
-  time_died: "",
-  cause_of_death: ",",
-  where_died: "",
-  autopsy: "Unknown",
-  autopsy_letter_date_sent: "",
-  sympathy_letter_date_sent: "",
-  demographic_procedure_agree_body_donation: "Unknown",
-  path_id: "",
-  death_autopsy_notes: "",
-  non_adc_autopsy: false,
-  consents_homebound: false,
-  demographic_access_to_transportation: false,
-  demographic_agree_to_release_address_to_driver: false,
+  create_date: "",
+  create_by: "",
+  is_active: false,
+  inactive_date: "",
+  has_physician: false,
+  is_from_ucsd: false,
+  is_from_adrc: false,
+  is_promatora: false,
+  staff_type_id: 0,
+  staff_location_id: 0,
+  staff_url: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  credentials: "",
+  organization: "",
+  department: "",
+  medical_group: "",
+  outreach_speciality: "",
+  ucsd_mail_code: "",
+  email_primary: "",
+  email_alternate: "",
+  tel_primary: "",
+  fax_primary: "",
+  tel_primary_ext: "",
+  fax_primary_note: "",
+  address1_street1: "",
+  address1_street2: "",
+  address1_city: "",
+  address1_state: "",
+  address1_zip: "",
+  outreach_visit_date: "",
+  visit_notes: "",
+} 
+export type StaffInfoData = typeof DefaultStaffInfoData
 
-
+export const DefaultCognitiveData = {
+  ardc_visit_number: "",
+  date: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr: 0,
+  immed_1: 0,
+  delay_1: 0,
+  immed_2: 0,
+  delay_2: 0,
+  subjective_complaint: "",
+  clinical_impression: "",
+  adrc_diagnosis: "",
+  source_protocol: "",
+  comment: "",
 }
-export type RegistryInfoData = typeof DefaultRegistryInfoData
+export type CognitiveData = typeof DefaultCognitiveData
 
 export const DefaultComboData = {
   id: 0,
@@ -356,6 +445,29 @@ export const DefaultComboData = {
 }
 export type ComboData = typeof DefaultComboData
 
+export const DefaultAutopsyReportData = {
+  id: "",
+  regtry_id: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  age: "",
+  dod: "",
+  demographic_sex_at_birth: "",
+  demographic_gender: "",
+  contact_first_name: "",
+  contact_last_name: "",
+  contact_type: "",
+  relationship_with_subject: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: ""
+}
+
+export type AutopsyReportData = typeof DefaultAutopsyReportData
 
 export type NamedData = {
     first_name: string;

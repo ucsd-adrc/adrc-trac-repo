@@ -101,9 +101,12 @@ type NullDate struct {
 	sql.NullTime
 }
 
+// Derived from RFC3339 - excluding timezone info
+const customTimeFormat = "2006-01-02T00:00"
+
 func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
-		return json.Marshal(nt.Time.Format(time.DateOnly))
+		return json.Marshal(nt.Time.Format(customTimeFormat))
 	}
 	return json.Marshal("")
 }
@@ -118,7 +121,7 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
-		parsedTime, err := time.Parse(time.DateOnly, str)
+		parsedTime, err := time.Parse(customTimeFormat, str)
 		if err != nil {
 			return err
 		}
