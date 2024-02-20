@@ -1,8 +1,55 @@
 import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseChange } from "./functions";
+import { ComboData, DefaultComboData } from "./types";
+
+export function useComboData<K extends string>(
+  emptyComboState: Record<K, ComboData[]>
+): Record<K, string[]> {
+  // memoize the derived comboTableNames (keys)
+  const comboTables = useMemo(() => (
+    Object.keys(emptyComboState) as K[]
+  ), [emptyComboState])
+
+  // maintain state for combo data retrieved from API call
+  // maps comboTableNames to their API responses
+  const [comboData, setComboData] = useState(emptyComboState)
+
+  // Fetch combo data when the list of comboTables to grab data changes
+  // Promise.all executes the async commands in parallel
+  // - generate list of fetches to perform
+  // - setComboData once all fetches have responses
+  useEffect(() => {
+    const fetches = comboTables.map(tbl_combo => (
+      getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboData)
+    ))
+
+    function handleResponses (responses: ComboData[][]) {
+      const newComboData = {} as Record<K, ComboData[]>
+      comboTables.forEach((tbl_combo, idx) => {
+        newComboData[tbl_combo] = responses[idx]
+      })
+      setComboData(newComboData)
+    }
+
+    Promise.all(fetches).then(handleResponses)
+  }, [comboTables])
+
+  // memoize the mapping of responses to values
+  const ENUM_COMBOS = useMemo<Record<K, string[]>>(() => {
+    const initialMap = {} as Record<K, string[]>
+
+    comboTables.forEach(tbl_combo => {
+      initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
+    })
+
+    return initialMap
+  },[comboData, comboTables])
+
+  return ENUM_COMBOS
+}
 
 /**
  * Cusom hook that handles data retrieval and storage for ColumnData
