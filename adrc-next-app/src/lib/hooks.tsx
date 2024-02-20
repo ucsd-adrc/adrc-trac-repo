@@ -5,6 +5,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseChange } from "./functions";
 import { ComboData, DefaultComboData } from "./types";
 
+/**
+ * Custom hook that handles data retrieval and transformation for combo options
+ * 
+ * @template K - union type of all possible combo table names for page in question
+ * @param emptyComboState - initial mapping of all combo tables to default data
+ * @returns mapping of combo tables to transformed data after making API call
+ */
 export function useComboData<K extends string>(
   emptyComboState: Record<K, ComboData[]>
 ): Record<K, string[]> {
@@ -52,8 +59,9 @@ export function useComboData<K extends string>(
 }
 
 /**
- * Cusom hook that handles data retrieval and storage for ColumnData
- * Parametrized by generic Data type
+ * Custom hook that handles data retrieval and storage for ColumnData
+ * 
+ * @template Data - type of data to be retrieved and handled
  * 
  * @param id - id for which to retrieve data for
  * @param endpoint - API endpoint to make data request to
