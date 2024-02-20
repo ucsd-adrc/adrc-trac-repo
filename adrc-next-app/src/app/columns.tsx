@@ -1,4 +1,4 @@
-import { useEditableInputCell } from "@/lib/hooks";
+import { InputCell } from "./constants";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, LinkCell, ENUM_REFERRED_STATUS, DateCell, ENUM_REFERRAL_SRC, EditCell } from "./constants";
@@ -8,7 +8,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   {
     accessorKey: 'initial_contact_date',
     header: 'Initial Contact',
-    cell: useEditableInputCell,
+    cell: InputCell,
     meta: {
       inputType: 'date'
     }
@@ -36,7 +36,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   {
     accessorKey: 'first_name',
     header: 'First Name',
-    cell: useEditableInputCell,
+    cell: InputCell,
     meta: {
       inputType: 'text'
     },
@@ -58,7 +58,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   {
     accessorKey: 'subject_referred_status_combo',
     header: 'Status',
-    cell: useEditableInputCell,
+    cell: InputCell,
     meta: {
       inputType: 'select',
       inputStyles: 'w-32 overflow-ellipsis',
@@ -81,7 +81,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   {
     accessorKey: 'referral_source_combo',
     header: 'Referral Source',
-    cell: useEditableInputCell,
+    cell: InputCell,
     meta: {
       inputType: 'select',
       inputStyles: 'w-32 overflow-ellipsis',

@@ -4,18 +4,6 @@ import { ColumnDef, CoreRow, RowData, flexRender, getCoreRowModel, getPagination
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
-// https://tanstack.com/table/v8/docs/api/core/column-def#meta
-declare module '@tanstack/react-table' {
-  interface TableMeta<TData extends RowData> {
-    revertLocalData: (rowIndex: number) => void
-    saveServerData: (rowIndex: number) => void
-    toggleRowEdit: (rowId: string) => void
-    updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
-    endpoint?: ValueOf<typeof ENDPOINTS>
-    editedRows: {[key: string]: boolean}
-  }
-}
-
 export default function DataTable<TData>({
   localData: localData,
   columns,

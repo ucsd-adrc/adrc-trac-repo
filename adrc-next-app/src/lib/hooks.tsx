@@ -1,76 +1,8 @@
 import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseChange } from "./functions";
-import { CellContext, RowData } from "@tanstack/react-table";
-
-// https://tanstack.com/table/v8/docs/api/core/column-def#meta
-declare module '@tanstack/react-table' {
-  interface ColumnMeta<TData extends RowData, TValue> {
-    inputType: HTMLInputTypeAttribute | "textarea";
-    inputStyles?: HTMLProps<HTMLElement>["className"];
-    options?: { [key: number]: string}
-  }
-}
-
-export const useEditableInputCell = <TData extends RowData & {id: number}, TValue>({ 
-  getValue, 
-  row, 
-  column, 
-  table 
-} : CellContext<TData, TValue>) => {
-  // meta contains logic (callbacks) and info (variables) passed in during
-  // column or table creation
-  const tableMeta = table.options.meta
-  const columnMeta = column.columnDef.meta
-
-  // derive any other necessary info from CellContext
-  const rowIndex = row.index
-  const labelName = column.id
-  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue()
-
-  // use existing hook to generate changeHandler
-  // const [rowData, setRowData, changeHandler] = useChangeHandler<TData>(
-  //   table.options.data[rowIndex], 
-  //   tableMeta?.endpoint!, 
-  //   () => {}
-  // )
-
-  const disabled = !tableMeta?.editedRows[row.id]
-
-  return columnMeta?.inputType === 'select' ? (
-    <select
-      key={initialValue as string}
-      disabled={disabled}
-      title={labelName+rowIndex}
-      name={labelName}
-      className={columnMeta?.inputStyles}
-      defaultValue={initialValue as string}
-      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
-    > 
-      {
-        Object.entries(columnMeta?.options!).map(([label, val], _) => (
-          <option key={label} value={val}>{val}</option>
-        ))
-      }
-      {
-        !Object.values(columnMeta?.options!).includes(initialValue as string) &&
-        <option hidden value={initialValue as string}>{initialValue as string}</option>
-      }
-    </select>
-  ) : (
-    <input
-      disabled={disabled}
-      title={labelName+rowIndex}
-      name={labelName}
-      className={columnMeta?.inputStyles}
-      type={columnMeta?.inputType || 'text'}
-      value={initialValue as string}
-      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
-    />
-  )
-}
 
 export function useColumnData<Data extends {id: number }>(
   id: number,

@@ -63,6 +63,49 @@ export const EditCell = <TData extends RowData, TValue>({
     </button>)
 }
 
+export const InputCell = <TData extends RowData & { id: number; }, TValue>({
+  getValue, row, column, table
+}: CellContext<TData, TValue>) => {
+  // meta contains logic (callbacks) and info (variables) passed in during
+  // column or table creation
+  const tableMeta = table.options.meta;
+  const columnMeta = column.columnDef.meta;
+
+  // derive any other necessary info from CellContext
+  const rowIndex = row.index;
+  const labelName = column.id;
+  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue();
+
+  const disabled = !tableMeta?.editedRows[row.id];
+
+  return columnMeta?.inputType === 'select' ? (
+    <select
+      key={initialValue as string}
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      defaultValue={initialValue as string}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
+    >
+      {Object.entries((columnMeta?.options)!).map(([label, val], _) => (
+        <option key={label} value={val}>{val}</option>
+      ))}
+      {!Object.values((columnMeta?.options)!).includes(initialValue as string) &&
+        <option hidden value={initialValue as string}>{initialValue as string}</option>}
+    </select>
+  ) : (
+    <input
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      type={columnMeta?.inputType || 'text'}
+      value={initialValue as string}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)} />
+  );
+};
+
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
