@@ -89,9 +89,9 @@ export function Recruitments({
 
   const physicianTable = (
     <DataTable<PhysicianData>
-      data={tableData}
+      localData={tableData}
       columns={columns}
-      setData={setTableData} /*paginated={true}*/
+      setLocalData={setTableData} /*paginated={true}*/
     />
   );
 

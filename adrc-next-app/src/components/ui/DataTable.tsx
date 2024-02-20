@@ -7,49 +7,49 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module '@tanstack/react-table' {
   interface TableMeta<TData extends RowData> {
-    revertData: (rowIndex: number) => void
-    saveData: (rowIndex: number) => void
+    revertLocalData: (rowIndex: number) => void
+    saveServerData: (rowIndex: number) => void
     toggleRowEdit: (rowId: string) => void
-    updateData: (rowIndex: number, columnId: string, value: unknown) => void
+    updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
     editedRows: {[key: string]: boolean}
   }
 }
 
 export default function DataTable<TData>({
-  data,
+  localData: localData,
   columns,
   endpoint,
   editable = false,
   paginated = false,
-  originalData,
-  setOriginalData,
-  setData,
+  serverData: serverData,
+  setServerData: setServerData,
+  setLocalData: setLocalData,
 }: {
-  data: TData[]
+  localData: TData[]
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
-  originalData?: TData[]
-  setOriginalData?: Dispatch<SetStateAction<TData[]>>
-  setData?: Dispatch<SetStateAction<TData[]>>
+  serverData?: TData[]
+  setServerData?: Dispatch<SetStateAction<TData[]>>
+  setLocalData?: Dispatch<SetStateAction<TData[]>>
 }) {
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
 
   const table = useReactTable<TData>({
-    data,
+    data: localData,
     columns,
     getCoreRowModel: getCoreRowModel(),
     meta: {
-      revertData: (rowIndex) => {
-        setData!((old) => old.map<TData>((row, index) =>
-          index === rowIndex ? originalData![rowIndex] : row
+      revertLocalData: (rowIndex) => {
+        setLocalData!((old) => old.map<TData>((row, index) =>
+          index === rowIndex ? serverData![rowIndex] : row
         ));
       },
-      saveData: (rowIndex) => {
-        setOriginalData!((old) => old.map<TData>((row, index) => 
-          index === rowIndex ? data[rowIndex] : row
+      saveServerData: (rowIndex) => {
+        setServerData!((old) => old.map<TData>((row, index) => 
+          index === rowIndex ? localData[rowIndex] : row
         ))
       },
       toggleRowEdit: (rowId) => {
@@ -58,8 +58,8 @@ export default function DataTable<TData>({
           [rowId]: !old[rowId]
         }))
       },
-      updateData: (rowIndex, columnId, value) => {
-        setData!((old) => old.map((row, index) => {
+      updateLocalData: (rowIndex, columnId, value) => {
+        setLocalData!((old) => old.map((row, index) => {
           if (index === rowIndex) {
             return {
               ...old[rowIndex],
@@ -147,7 +147,7 @@ export default function DataTable<TData>({
           editable &&
           <button
             type='button'
-            onClick={() => setData!(data.concat([[]] as TData[]))}
+            onClick={() => setLocalData!(localData.concat([[]] as TData[]))}
             className="border rounded p-1 px-4">
             +
           </button>

@@ -340,10 +340,10 @@ export function Longitudinal(props: LongitudinalProps) {
      
       <div className='flex'>
         <DataTable<VisitData>
-          data={data}
+          localData={data}
           columns={columns}
           editable={true}
-          setData={setData}
+          setLocalData={setData}
         />
       </div>
 

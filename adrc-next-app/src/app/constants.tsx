@@ -44,8 +44,8 @@ export const EditCell = <TData extends RowData, TValue>({
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
     tableMeta?.toggleRowEdit(row.id)
 
-    if (e.currentTarget.name === 'save') tableMeta?.saveData(row.index)
-    if (e.currentTarget.name === 'cancel') tableMeta?.revertData(row.index)
+    if (e.currentTarget.name === 'save') tableMeta?.saveServerData(row.index)
+    if (e.currentTarget.name === 'cancel') tableMeta?.revertLocalData(row.index)
   }
 
   return tableMeta?.editedRows[row.id] ? (

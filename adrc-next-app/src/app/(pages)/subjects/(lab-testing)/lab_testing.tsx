@@ -15,37 +15,37 @@ export function Lab_Testing() {
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
-          data={mri_data}
+          localData={mri_data}
           columns={columns_mri}
           editable={true}
-          setData={mri_setData}
+          setLocalData={mri_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
-          data={lp_data}
+          localData={lp_data}
           columns={columns_lp}
           editable={true}
-          setData={lp_setData}
+          setLocalData={lp_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
-          data={pet_data}
+          localData={pet_data}
           columns={columns_pet}
           editable={true}
-          setData={pet_setData}
+          setLocalData={pet_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
-          data={pulse_data}
+          localData={pulse_data}
           columns={columns_pulse}
           editable={true}
-          setData={pulse_setData}
+          setLocalData={pulse_setData}
         />
       </div>
     </div>

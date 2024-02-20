@@ -47,7 +47,7 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
       name={labelName}
       className={columnMeta?.inputStyles}
       defaultValue={initialValue as string}
-      onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
     > 
       {
         Object.entries(columnMeta?.options!).map(([label, val], _) => (
@@ -67,7 +67,7 @@ export const useEditableInputCell = <TData extends RowData & {id: number}, TValu
       className={columnMeta?.inputStyles}
       type={columnMeta?.inputType || 'text'}
       value={initialValue as string}
-      onChange={(e) => tableMeta?.updateData(rowIndex, labelName, e.target.value)}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
     />
   )
 }
@@ -83,8 +83,8 @@ export function useColumnData<Data extends {id: number }>(
   Data[],
   Dispatch<SetStateAction<Data[]>>
 ] {
-  const [data, setData] = useState<Data[]>([]);
-  const [originalData, setOriginalData] = useState<Data[]>([]);
+  const [localData, setLocalData] = useState<Data[]>([]);
+  const [serverData, setServerData] = useState<Data[]>([]);
   useEffect(() => {
     getDataByID<Data>(
       id,
@@ -95,17 +95,17 @@ export function useColumnData<Data extends {id: number }>(
 
       // Don't show [Default]
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
-        setData([])
+        setLocalData([])
         return
       }
 
       // otherwise, set responseData
-      setData(responseData)
-      setOriginalData([...responseData])
+      setLocalData(responseData)
+      setServerData([...responseData])
     })
   }, [defaultData, endpoint, id, params])
 
-  return [data, setData, originalData, setOriginalData]
+  return [localData, setLocalData, serverData, setServerData]
 }
 
 /**

@@ -64,7 +64,7 @@ export function ProtocolsAssigned({
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<ProtocolAssignedData> columns={tableColumns} data={data} setData={setData} editable />
+        <DataTable<ProtocolAssignedData> columns={tableColumns} localData={data} setLocalData={setData} editable />
       </section>
     </div>
   );

@@ -12,7 +12,7 @@ export function ProtocolSubjects({
   protocol_id: number
 }) {
   const params = useMemo(() => ({ queryBy: 'protocol' }), [])
-  const [data, setData, originalData, setOriginalData] = useColumnData<SubjReferredData>(
+  const [localData, setLocalData, serverData, setServerData] = useColumnData<SubjReferredData>(
     protocol_id,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
@@ -23,12 +23,12 @@ export function ProtocolSubjects({
     <section>
       <DataTable<SubjReferredData> 
         editable
-        data={data} 
+        localData={localData} 
         columns={ProtocolSubjectColumns}
-        setData={setData} 
+        setLocalData={setLocalData} 
         endpoint={ENDPOINTS.subject_referred}
-        originalData={originalData}
-        setOriginalData={setOriginalData}
+        serverData={serverData}
+        setServerData={setServerData}
       />
     </section>
   );
