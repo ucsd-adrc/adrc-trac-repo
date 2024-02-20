@@ -1,11 +1,12 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { useEffect, useState } from "react";
-import { ProtocolAssignedData, columns } from "./columns";
+import { useEffect, useMemo, useState } from "react";
+import { columns } from "./columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
-import { COMBOS, ENDPOINTS, MAIN_PAGES} from "@/app/constants";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
+import { useColumnData } from "@/lib/hooks";
 
 export function ADRCButton() {
   return <button className="btn btn-padding self-end">ADRC #</button>;
@@ -16,31 +17,15 @@ export function ProtocolsAssigned({
 } : {
   subject_id: number
 }) {
-  const [data, setData] = useState<ProtocolAssignedData[]>([]);
-  useEffect(() => {
-    (async () => {
-      const protocolAssignedList = await getDataByID<SubjReferredData>(
-        subject_id,
-        ENDPOINTS.subject_referred,
-        DefaultSubjReferredData,
-        { queryBy: 'subject'}
-      )
 
-      if (JSON.stringify(protocolAssignedList) === JSON.stringify([DefaultSubjReferredData])) {
-        setData([])
-        return
-      }
+  const params = useMemo(() => ({ queryBy: 'subject' }), [])
 
-      // convert from JSON results --> table data
-      const table_data: ProtocolAssignedData[] = protocolAssignedList.map(protocolAssignedEntry => ({
-        ...protocolAssignedEntry,
-        link: `${MAIN_PAGES.Protocols}?id=${protocolAssignedEntry.protocol_id}`,
-        del: ''
-      }))
-
-      setData(table_data)
-    })()
-  }, [subject_id])
+  const [data, setData, originalData, setOriginalData] = useColumnData<SubjReferredData>(
+    subject_id,
+    ENDPOINTS.subject_referred,
+    DefaultSubjReferredData,
+    params
+  )
 
   const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
   const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
@@ -64,7 +49,15 @@ export function ProtocolsAssigned({
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<ProtocolAssignedData> columns={tableColumns} localData={data} setLocalData={setData} editable />
+        <DataTable<SubjReferredData>
+          editable
+          columns={tableColumns}
+          localData={data}
+          setLocalData={setData}
+          endpoint={ENDPOINTS.subject_referred}
+          serverData={originalData}
+          setServerData={setOriginalData}
+        />
       </section>
     </div>
   );

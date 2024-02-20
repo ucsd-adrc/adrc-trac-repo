@@ -1,5 +1,7 @@
-import { LinkCell, DateCell } from '@/app/constants';
+import { LinkCell, DateCell, MAIN_PAGES, EditCell } from '@/app/constants';
 import Dropdown from '@/components/ui/dropdown';
+import { InputCell } from "@/app/constants";
+import { SubjReferredData } from '@/lib/types';
 import { ColumnDef } from '@tanstack/react-table';
 
 export interface ProtocolAssignedData {
@@ -21,79 +23,77 @@ export function columns({
 } : {
   combo_referral_src: string[]
   combo_subject_referred_status: string[]
-}): ColumnDef<ProtocolAssignedData>[] {
+}): ColumnDef<SubjReferredData>[] {
   return [
     {
       accessorKey: 'protocol_title',
       header: 'Protocol',
-      cell: info => {
-        return <input title='Protocol' type='text' defaultValue={info.getValue() as string
-        } />
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
     {
       accessorKey: 'link',
+      accessorFn: ({protocol_id}) => `${MAIN_PAGES.Protocols}?id=${protocol_id}`,
       header: 'Link to Protocol',
-      cell: LinkCell<ProtocolAssignedData>
+      cell: LinkCell
     },
     {
       accessorKey: 'referral_source_combo',
       header: 'Referral Source',
-      cell: info => {
-        return <Dropdown
-          labelName='referral_source_combo'
-          defaultValue={info.getValue() as string}
-          labelPrompt=''
-          inputStyles='w-32 overflow-ellipsis'
-          datalist={combo_referral_src}
-        />
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_referral_src
       }
     },
     {
       accessorKey: 'subject_referred_status_date',
       header: 'Status Date',
-      cell: DateCell<ProtocolAssignedData>
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
     },
     {
       accessorKey: 'subject_referred_status_combo',
       header: 'Status',
-      cell: info => {
-        return <Dropdown
-          labelName={'subject_referred_status_combo'}
-          labelPrompt={''}
-          defaultValue={info.getValue() as string}
-          inputStyles='w-32 overflow-ellipsis'
-          datalist={combo_subject_referred_status}
-        />
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_subject_referred_status
       }
     },
     {
       accessorKey: 'subject_referred_status_reason',
       header: 'Status Reason',
-      cell: info => {
-        return <input title='Status Reason' type='text' defaultValue={info.getValue() as string} />
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
     {
       accessorKey: 'subject_referred_status_comment',
       header: 'Status Comment',
-      cell: info => {
-        return <input title='Status Comment' type='text' defaultValue={info.getValue() as string} />
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
       }
+
     },
     {
       accessorKey: 'protocol_key',
       header: 'Protocol Subject ID',
-      cell: info => {
-        return <div>{info.getValue() as string}</div>
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
+
     },
-    // {
-    //   accessorKey: 'del',
-    //   header: '️',
-    //   cell: info => {
-    //     return <button type='button' className='hover:bg-red-200'>{info.getValue() as string}</button>
-    //   }
-    // }
+    {
+      id: 'edit',
+      cell: EditCell
+    }
   ]
 }
