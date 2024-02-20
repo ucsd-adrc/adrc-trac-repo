@@ -1,4 +1,4 @@
-import { InputCell } from "./constants";
+import { COMBOS, InputCell } from "./constants";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, LinkCell, ENUM_REFERRED_STATUS, DateCell, ENUM_REFERRAL_SRC, EditCell } from "./constants";
@@ -98,11 +98,9 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   }
 ]
 export function ProtocolAssignedColumns({
-  combo_referral_src, combo_subject_referred_status
-}: {
-  combo_referral_src: string[];
-  combo_subject_referred_status: string[];
-}): ColumnDef<SubjReferredData>[] {
+  combo_referral_src, 
+  combo_referred_status
+}: Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<SubjReferredData>[] {
   return [
     {
       accessorKey: 'protocol_title',
@@ -141,7 +139,7 @@ export function ProtocolAssignedColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_subject_referred_status
+        options: combo_referred_status
       }
     },
     {
