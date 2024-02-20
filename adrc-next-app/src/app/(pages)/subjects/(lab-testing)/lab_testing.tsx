@@ -3,8 +3,8 @@ import React from 'react';
 import { useMemo, useEffect, useState } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { columns_mri, columns_lp, columns_pet, columns_pulse } from "./columns"
-import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData, DefaultProtocolData } from '@/lib/types';
-import { ENDPOINTS, ENUM_REFERRED_STATUS, MAIN_PAGES, COMBOS} from "@/app/constants";
+import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
+import { ENDPOINTS, MAIN_PAGES, COMBOS} from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
 
 export function Lab_Testing({
