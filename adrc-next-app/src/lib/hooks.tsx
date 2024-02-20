@@ -4,6 +4,22 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseChange } from "./functions";
 
+/**
+ * Cusom hook that handles data retrieval and storage for ColumnData
+ * Parametrized by generic Data type
+ * 
+ * @param id - id for which to retrieve data for
+ * @param endpoint - API endpoint to make data request to
+ * @param defaultData - expected defaultData type to expect from endpoint
+ * @param params - additional params to send when making data request
+ * @returns states for localData as well as serverData
+ * 
+ * localData - tracks state of ColumnData within application only
+ * serverData - tracks state of ColumnData within the database
+ * 
+ * Both are needed to keep proper track of ColumnData changes and
+ * needed to revert localData or save serverData
+ */
 export function useColumnData<Data extends {id: number }>(
   id: number,
   endpoint: ValueOf<typeof ENDPOINTS>,
@@ -17,6 +33,10 @@ export function useColumnData<Data extends {id: number }>(
 ] {
   const [localData, setLocalData] = useState<Data[]>([]);
   const [serverData, setServerData] = useState<Data[]>([]);
+
+  // fetch new data on ID change. 
+  // all other dependencies expected to be constant 
+  // (kept only to adhere to exhaustive-deps rule)
   useEffect(() => {
     getDataByID<Data>(
       id,
@@ -25,13 +45,14 @@ export function useColumnData<Data extends {id: number }>(
       params
     ).then(responseData => {
 
-      // Don't show [Default]
+      // getDataByID returns defaultData if response is empty (useful for form pages)
+      // empty results should be displayed as such by tables though
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
         setLocalData([])
         return
       }
 
-      // otherwise, set responseData
+      // do a deep copy to ensure states track separate references
       setLocalData(responseData)
       setServerData([...responseData])
     })
