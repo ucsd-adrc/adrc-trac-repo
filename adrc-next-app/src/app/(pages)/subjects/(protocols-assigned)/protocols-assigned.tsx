@@ -27,20 +27,41 @@ export function ProtocolsAssigned({
     params
   )
 
-  const [comboReferralSrc, setComboReferralSrc] = useState<string[]>([])
-  const [comboSubjectReferredStatus, setComboSubjectReferredStatus] = useState<string[]>([])
-  useEffect(() => {
-      getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData)
-      .then(data => setComboReferralSrc(data.map(entry => entry.enum).sort()))
+  type ComboKeys = 'combo_referral_src' | 'combo_subject_referred_status'
+  type ComboValue = {id: number, enum: string}
 
+  // state for combo data
+  const [comboData, setComboData] = useState<{[K in ComboKeys]: ComboValue[]}>({
+    'combo_referral_src': [],
+    'combo_subject_referred_status': [],
+  })
+
+  // Fetch combo data when the component mounts
+  // Promise.all executes the async commands in parallel
+  useEffect(() => {
+    Promise.all([
+      getDataByID(COMBOS.referral_src, ENDPOINTS.combo, DefaultComboData),
       getDataByID(COMBOS.subject_referred_status, ENDPOINTS.combo, DefaultComboData)
-      .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
+    ]).then(([referralSrcData, subjectReferredStatusData]) => {
+      setComboData({
+        'combo_referral_src': referralSrcData,
+        'combo_subject_referred_status': subjectReferredStatusData,
+      })
+    })
   }, [])
 
-  const tableColumns = ProtocolAssignedColumns({
-    combo_referral_src: comboReferralSrc,
-    combo_subject_referred_status: comboSubjectReferredStatus
-  })
+  const ENUM_COMBOS = useMemo<{[K in ComboKeys]: string[]}>(() => {
+    const initialMap: Record<ComboKeys, string[]> = {
+      combo_referral_src: [],
+      combo_subject_referred_status: []
+    }
+
+    for (const [key, value] of Object.entries(comboData)) {
+      initialMap[key as ComboKeys] = value.map(entry => entry.enum).sort()
+    }
+
+    return initialMap
+  },[comboData])
 
   return (
     <div className="m-5 space-y-5">
@@ -51,7 +72,7 @@ export function ProtocolsAssigned({
       <section id="protoAssignTable">
         <DataTable<SubjReferredData>
           editable
-          columns={tableColumns}
+          columns={ProtocolAssignedColumns(ENUM_COMBOS)}
           localData={data}
           setLocalData={setData}
           endpoint={ENDPOINTS.subject_referred}
