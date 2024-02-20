@@ -1,7 +1,7 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useMemo, useState } from "react";
-import { columns } from "./columns";
+import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
@@ -37,7 +37,7 @@ export function ProtocolsAssigned({
       .then(data => setComboSubjectReferredStatus(data.map(entry => entry.enum).sort()))
   }, [])
 
-  const tableColumns = columns({
+  const tableColumns = ProtocolAssignedColumns({
     combo_referral_src: comboReferralSrc,
     combo_subject_referred_status: comboSubjectReferredStatus
   })
