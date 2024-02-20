@@ -11,6 +11,10 @@ export const ENDPOINTS = {
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
+  subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
+  subject_lab_lp: `${BASE_URL}/subject_lab_lp`,
+  subject_lab_pet: `${BASE_URL}/subject_lab_pet`,
+  subject_lab_pwv: `${BASE_URL}/subject_lab_pwv`,
   contacts: `${BASE_URL}/contacts`,
   subject_demographics: `${BASE_URL}/subject_demographics`,
   subject_registry: `${BASE_URL}/subject_registry`,
@@ -21,6 +25,11 @@ export const ENDPOINTS = {
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
+  //yes_no_empty: 'combo_yes_no_empty',
+  scanner_availability: 'combo_scanner_availability',
+  scanner_type: 'combo_scanner_type',
+  scanner_location: 'combo_scanner_location',
+  pet_image_type: 'combo_pet_image_type',
 }
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
