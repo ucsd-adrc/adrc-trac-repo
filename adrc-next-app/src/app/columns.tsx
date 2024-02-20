@@ -1,7 +1,8 @@
-import { COMBOS, InputCell } from "./constants";
+import { COMBOS } from "./constants";
+import { DateCell, EditCell, InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { MAIN_PAGES, LinkCell, ENUM_REFERRED_STATUS, DateCell, ENUM_REFERRAL_SRC, EditCell } from "./constants";
+import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
 import { SubjReferredData } from "@/lib/types";
 
 export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [

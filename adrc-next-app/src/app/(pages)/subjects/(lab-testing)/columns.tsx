@@ -1,4 +1,6 @@
-import { DateCell, ENUM_REFERRED_STATUS, ENUM_SCANNER_TYPE, ENUM_YES_NO, LinkCell } from "@/app/constants";
+import { ENUM_REFERRED_STATUS, ENUM_SCANNER_TYPE, ENUM_YES_NO } from "@/app/constants";
+import { LinkCell } from "@/components/ui/Cells";
+import { DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import Dropdown from "@/components/ui/dropdown";
 import { LabLpData, LabMriData, LabPetData, LabPwvData } from "@/lib/types";

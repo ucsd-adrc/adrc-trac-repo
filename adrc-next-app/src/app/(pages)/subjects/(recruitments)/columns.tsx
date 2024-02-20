@@ -1,4 +1,4 @@
-import { DateCell } from "@/app/constants"
+import { DateCell } from "@/components/ui/Cells"
 import { ColumnDef } from "@tanstack/react-table"
 
 export interface PhysicianData {

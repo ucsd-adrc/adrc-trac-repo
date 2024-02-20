@@ -1,0 +1,90 @@
+import { PencilSquareIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/solid";
+import { CellContext, RowData } from "@tanstack/react-table";
+import Link from "next/link";
+import { MouseEvent } from "react";
+
+
+export const EditCell = <TData extends RowData, TValue>({
+  row, table
+}: CellContext<TData, TValue>) => {
+  const tableMeta = table.options.meta;
+
+  const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
+    tableMeta?.toggleRowEdit(row.id);
+
+    if (e.currentTarget.name === 'save') tableMeta?.saveServerData(row.index);
+    if (e.currentTarget.name === 'cancel') tableMeta?.revertLocalData(row.index);
+  };
+
+  return tableMeta?.editedRows[row.id] ? (
+    <div className="flex gap-5">
+      <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+        <XCircleIcon className="h-5 hover:text-red-500" />
+      </button>
+      <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+        <CheckCircleIcon className="h-5 hover:text-green-500" />
+      </button>
+    </div>
+  ) : (
+    <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+      <PencilSquareIcon className="h-5 hover:text-blue-500" />
+    </button>);
+};
+
+export const InputCell = <TData extends RowData & { id: number} , TValue>({
+  getValue, row, column, table
+}: CellContext<TData, TValue>) => {
+  // meta contains logic (callbacks) and info (variables) passed in during
+  // column or table creation
+  const tableMeta = table.options.meta
+  const columnMeta = column.columnDef.meta
+
+  // derive any other necessary info from CellContext
+  const rowIndex = row.index
+  const labelName = column.id
+  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue()
+
+  const disabled = !tableMeta?.editedRows[row.id]
+
+  return columnMeta?.inputType === 'select' ? (
+    <select
+      key={initialValue as string}
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      defaultValue={initialValue as string}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
+    >
+      {Object.entries((columnMeta?.options)!).map(([label, val], _) => (
+        <option key={label} value={val}>{val}</option>
+      ))}
+      {!Object.values((columnMeta?.options)!).includes(initialValue as string) &&
+        <option hidden value={initialValue as string}>{initialValue as string}</option>}
+    </select>
+  ) : (
+    <input
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      className={columnMeta?.inputStyles}
+      type={columnMeta?.inputType || 'text'}
+      value={initialValue as string}
+      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)} />
+  )
+};
+
+export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  return (<input
+    title={info.column.columnDef.header as string}
+    type='date'
+    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')} />)
+};
+
+export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const link = info.getValue() as string
+  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
+    👓
+  </Link>
+}
+
