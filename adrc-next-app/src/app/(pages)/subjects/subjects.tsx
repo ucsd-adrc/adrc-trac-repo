@@ -16,7 +16,7 @@ import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
 import { getInitials, generateChangeHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
-import { StaffData, SubjectData, getFullName } from "@/lib/types";
+import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./Longitudinal";
@@ -207,11 +207,13 @@ function Header({
 export function Subjects({
   subjectlist,
   stafflist,
-  initialIndex
+  initialIndex,
+  protocollist
 }: {
   subjectlist: SubjectData[];
   stafflist: StaffData[];
   initialIndex: number;
+  protocollist: ProtocolData[];
 }) {
 
   const [subjectList, setSubjectList] = useState(subjectlist)
@@ -242,7 +244,7 @@ export function Subjects({
     "⚠ Cognitive Profile": () => <Cognitive />,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal />,
-    "⚠ Procedures": () => <Lab_Testing  />,
+    "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;

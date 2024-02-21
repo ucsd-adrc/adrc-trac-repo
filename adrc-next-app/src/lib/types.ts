@@ -136,7 +136,7 @@ export const DefaultLabLpData = {
   lp_notes: "",
   lp_clinician: "",
 }
-export type LabLpData = typeof DefaultLabMriData;
+export type LabLpData = typeof DefaultLabLpData;
 
 export const DefaultLabPetData = {
   id: 0,
@@ -151,7 +151,7 @@ export const DefaultLabPetData = {
   pet_notes: "",
   pet_tracer_type: "",
 }
-export type LabPetData = typeof DefaultLabMriData;
+export type LabPetData = typeof DefaultLabPetData;
 
 export const DefaultLabPwvData = {
   id: 0,
@@ -163,7 +163,7 @@ export const DefaultLabPwvData = {
   pwv_ADRCvis: "",
   pwv_notes: "",
 }
-export type LabPwvData = typeof DefaultLabMriData;
+export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
   id: 1,

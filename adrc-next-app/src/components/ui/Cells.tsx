@@ -42,7 +42,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
   // derive any other necessary info from CellContext
   const rowIndex = row.index
   const labelName = column.id
-  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string).replace(/T\d\d(:\d\d)*$/, '') : getValue()
+  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '') : getValue()
 
   const disabled = !tableMeta?.editedRows[row.id]
 
@@ -78,7 +78,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')} />)
+    defaultValue={(info.getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '')} />)
 };
 
 export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
