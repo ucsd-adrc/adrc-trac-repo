@@ -67,6 +67,7 @@ export const DefaultMedRecordData = {
     first_name: "",
     middle_name: "",
     last_name: "",
+    credentials: "",
     organization: "",
     department: "",
     tel_primary: "",
