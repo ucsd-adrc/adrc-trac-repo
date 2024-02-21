@@ -6,7 +6,7 @@ import { HTMLInputTypeAttribute, HTMLProps } from "react";
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
-    inputType: HTMLInputTypeAttribute | "textarea";
+    inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
     options?: { [key: number]: string}
   }
