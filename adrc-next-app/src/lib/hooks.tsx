@@ -2,7 +2,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getDataByID, parseChange } from "./functions";
+import { getDataByID, parseEvent } from "./functions";
 import { ComboData, DefaultComboData } from "./types";
 
 /**
@@ -139,7 +139,7 @@ export function useChangeHandler<Data extends { id: number }>(
   const changeHandler = (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
   ) => {
-    const [fieldname, newVal] = parseChange(data, event) as [keyof Data, Data[keyof Data]]
+    const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]]
     if (!fieldname) {
       return
     }

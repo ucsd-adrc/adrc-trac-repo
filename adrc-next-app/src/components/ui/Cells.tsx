@@ -1,7 +1,8 @@
+import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, RowData } from "@tanstack/react-table";
 import Link from "next/link";
-import { MouseEvent } from "react";
+import { ChangeEvent, MouseEvent } from "react";
 
 
 export const EditCell = <TData extends RowData, TValue>({
@@ -53,6 +54,11 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
 
   const disabled = !editedRows[row.id]
 
+  function localChangeHandler(e: ChangeEvent) {
+    const [_, newVal] = parseChange(e)
+    updateLocalData(rowIndex, labelName, newVal)
+  }
+
   return inputType === 'select' ? (
     <select
       key={initialValue as string}
@@ -61,7 +67,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       name={labelName}
       className={inputStyles}
       defaultValue={initialValue as string}
-      onChange={(e) => updateLocalData(rowIndex, labelName, e.target.value)}
+      onChange={localChangeHandler}
     >
       {Object.entries(options!).map(([id, val], _) => (
         <option 
@@ -87,7 +93,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       className={inputStyles}
       type={inputType || 'text'}
       value={initialValue as string}
-      onChange={(e) => updateLocalData(rowIndex, labelName, e.target.value)} />
+      onChange={localChangeHandler} />
   )
 };
 

@@ -109,23 +109,8 @@ export async function getDataByID<Data>(
   return data
 }
 
-export function parseChange<Data extends { id: number }>(
-  currData: Data,
-  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
-) {
-    // require "Enter" if Keyboard event
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return []
-    }
-
-    // require "ctrl+Enter" for textarea elements
-    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-      return []
-    }
-
-    // otherwise, trigger on any Focus (blur) event
+export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) {
     const { name, value, checked, type } = (event.target as HTMLInputElement)
-    const fieldname = (name as keyof Data)
     const newVal = (() => {
       switch (type) {
         case 'checkbox':
@@ -141,6 +126,27 @@ export function parseChange<Data extends { id: number }>(
           return value
       }
     })()
+
+    return [ name, newVal ]
+}
+
+export function parseEvent<Data extends { id: number }>(
+  currData: Data,
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
+) {
+    // require "Enter" if Keyboard event
+    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
+      return []
+    }
+
+    // require "ctrl+Enter" for textarea elements
+    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
+      return []
+    }
+
+    // otherwise, trigger on any Focus (blur) event
+    const [name, newVal] = parseChange(event)
+    const fieldname = (name as keyof Data)
 
     // require change to target to trigger update
     if (currData[fieldname] === newVal) {
@@ -161,7 +167,7 @@ export function generateChangeHandler<Data extends { id: number }>(
   tags?: string[]
 ): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
   return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    const [fieldname, newVal] = parseChange(currData, event) as [keyof Data, Data[keyof Data]]
+    const [fieldname, newVal] = parseEvent(currData, event) as [keyof Data, Data[keyof Data]]
     if (!fieldname) {
       return
     }
