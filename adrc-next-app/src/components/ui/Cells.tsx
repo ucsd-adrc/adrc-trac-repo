@@ -7,18 +7,18 @@ import { MouseEvent } from "react";
 export const EditCell = <TData extends RowData, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const tableMeta = table.options.meta;
+  const { editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    tableMeta?.toggleRowEdit(row.id);
+    toggleRowEdit(row.id);
 
-    if (e.currentTarget.name === 'save') tableMeta?.saveServerData(row.index);
-    if (e.currentTarget.name === 'cancel') tableMeta?.revertLocalData(row.index);
+    if (e.currentTarget.name === 'save') saveServerData(row.index);
+    if (e.currentTarget.name === 'cancel') revertLocalData(row.index);
   };
 
   return (
     <div className="flex gap-5"> {
-      tableMeta?.editedRows[row.id] ? (<>
+      editedRows[row.id] ? (<>
         <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
           <CheckCircleIcon className="h-5 hover:text-green-500" />
         </button>
@@ -43,35 +43,35 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
 }: CellContext<TData, TValue>) => {
   // meta contains logic (callbacks) and info (variables) passed in during
   // column or table creation
-  const tableMeta = table.options.meta
-  const columnMeta = column.columnDef.meta
+  const { editedRows, updateLocalData } = table.options.meta!
+  const { inputType, inputStyles, options, byID } = column.columnDef.meta!
 
   // derive any other necessary info from CellContext
   const rowIndex = row.index
   const labelName = column.id
-  const initialValue = columnMeta?.inputType === 'date' ? (getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '') : getValue()
+  const initialValue = inputType === 'date' ? (getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '') : getValue()
 
-  const disabled = !tableMeta?.editedRows[row.id]
+  const disabled = !editedRows[row.id]
 
-  return columnMeta?.inputType === 'select' ? (
+  return inputType === 'select' ? (
     <select
       key={initialValue as string}
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
-      className={columnMeta?.inputStyles}
+      className={inputStyles}
       defaultValue={initialValue as string}
-      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
+      onChange={(e) => updateLocalData(rowIndex, labelName, e.target.value)}
     >
-      {Object.entries((columnMeta?.options)!).map(([id, val], _) => (
+      {Object.entries(options!).map(([id, val], _) => (
         <option 
           key={id} 
-          value={columnMeta.byID ? Number(id) : val}
+          value={byID ? Number(id) : val}
         >{
           val
         }</option>
       ))}
-      {!Object.values((columnMeta?.options)!).includes(initialValue as string) &&
+      {!Object.values((options)!).includes(initialValue as string) &&
         <option 
           hidden 
           value={initialValue as string}
@@ -84,10 +84,10 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
-      className={columnMeta?.inputStyles}
-      type={columnMeta?.inputType || 'text'}
+      className={inputStyles}
+      type={inputType || 'text'}
       value={initialValue as string}
-      onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)} />
+      onChange={(e) => updateLocalData(rowIndex, labelName, e.target.value)} />
   )
 };
 
