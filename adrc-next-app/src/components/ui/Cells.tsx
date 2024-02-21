@@ -1,4 +1,4 @@
-import { PencilSquareIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/solid";
+import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, RowData } from "@tanstack/react-table";
 import Link from "next/link";
 import { MouseEvent } from "react";
@@ -16,19 +16,26 @@ export const EditCell = <TData extends RowData, TValue>({
     if (e.currentTarget.name === 'cancel') tableMeta?.revertLocalData(row.index);
   };
 
-  return tableMeta?.editedRows[row.id] ? (
-    <div className="flex gap-5">
-      <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
-        <XCircleIcon className="h-5 hover:text-red-500" />
-      </button>
-      <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
-        <CheckCircleIcon className="h-5 hover:text-green-500" />
-      </button>
+  return (
+    <div className="flex gap-5"> {
+      tableMeta?.editedRows[row.id] ? (<>
+        <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+          <CheckCircleIcon className="h-5 hover:text-green-500" />
+        </button>
+        <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+          <XCircleIcon className="h-5 hover:text-red-500" />
+        </button>
+      </>) : (<>
+        <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+          <PencilSquareIcon className="h-5 hover:text-green-500" />
+        </button>
+        <button aria-label="Delete" name='delete' type="button">
+          <TrashIcon className="h-5 hover:text-red-500" />
+        </button>
+      </>)
+    }
     </div>
-  ) : (
-    <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
-      <PencilSquareIcon className="h-5 hover:text-blue-500" />
-    </button>);
+  )
 };
 
 export const InputCell = <TData extends RowData & { id: number} , TValue>({
