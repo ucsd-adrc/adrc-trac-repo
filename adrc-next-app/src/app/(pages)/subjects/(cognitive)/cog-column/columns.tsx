@@ -24,14 +24,14 @@ export interface CognitiveData {
 export function columns({} : {}) : ColumnDef<CognitiveData>[] {
   return [
     {
-      accessorKey: 'ardc_visit_number',
+      accessorKey: 'yr_in_study',
       header: 'ADRC Visit #',
       cell: info => {
         return <div>{info.getValue() as string}</div>
       }
     },
     {
-      accessorKey: 'dx_date', // CHANGE TO visit_date
+      accessorKey: 'visit_date', // CHANGE TO visit_date
       header: 'Date',
       cell: DateCell<CognitiveData>
     },

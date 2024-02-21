@@ -12,4 +12,5 @@ add column dx                                   varchar(255),
 add column cdr_date                             date,
 add column cdr_glob                             integer,
 -- add column neuro_date                           date,
-add column neuro_dx                             varchar(255);
+add column neuro_dx                             varchar(255),
+add column visit_date                           date;

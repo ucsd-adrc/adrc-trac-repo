@@ -25,7 +25,8 @@ SELECT
 	cdr_date,
 	cdr_glob,
 	neuro_date,
-	neuro_dx
+	neuro_dx,
+	visit_date
 `
 
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)

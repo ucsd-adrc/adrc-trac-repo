@@ -24,6 +24,7 @@ type ScoreBbl struct {
     Cdr_glob                    NullInt64		`tbl:"tbl_visits" json:"cdr_glob"`
     Neuro_date                  NullDate		`tbl:"tbl_visits" json:"neuro_date"`
     Neuro_dx                    NullString		`tbl:"tbl_visits" json:"neuro_dx"`
+	Visit_date					NullDate		`tbl:"tbl_visits" json:"visit_date"`
 }
 
 type ScoreBblAccessor interface {
