@@ -1,6 +1,7 @@
 package db_test
 
 import (
+	"database/sql"
 	"encoding/json"
 	"testing"
 
@@ -298,3 +299,199 @@ func TestSubjectLabPwvClient_ReadAll(t *testing.T) {
 	}
 	// t.Logf("query sucessful, received: %s", jsonResult)
 }
+
+func TestSubjectLabMriClient_Update(t *testing.T) {
+	subjectLabClient := db.NewSubjectLabClient[domain.SubjectLabMri](testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		subjectLab     domain.SubjectLabMri
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "[1 select-one update check] id:1 (mri_scanner_type => 1.5): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriScannerType: domain.NewNullString("1.5")},
+			expectedFields: map[string]interface{}{"mri_scanner_type": domain.NewNullString("1.5")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:1 (mri_scanner_type => 1.5): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriScannerType: domain.NewNullString("1.5")},
+			expectedFields: map[string]interface{}{"mri_scanner_type": domain.NewNullString("1.5")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:1 (mri_scanner_type => 3T): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriScannerType: domain.NewNullString("3T")},
+			expectedFields: map[string]interface{}{"mri_scanner_type": domain.NewNullString("3T")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 text update check] id:1 (mri_notes => notes on mri): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriNotes: domain.NewNullString("comment on education")},
+			expectedFields: map[string]interface{}{"mri_notes": domain.NewNullString("comment on education")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:1 (mri_notes => notes on mri): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriNotes: domain.NewNullString("comment on education")},
+			expectedFields: map[string]interface{}{"mri_notes": domain.NewNullString("comment on education")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:1 (mri_notes => ''): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriNotes: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"mri_notes": domain.NewNullString("")},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 date update check] id:1 (mri_date_scanned => testDate): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriDateScanned: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"mri_date_scanned": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 idempotency check] id:1 (mri_date_scanned => testDate): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriDateScanned: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"mri_date_scanned": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 cleanup \\ reset] id:1 (mri_date_scanned => ''): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabMri{MriDateScanned: domain.NullDate{}},
+			expectedFields: map[string]interface{}{"mri_date_scanned": domain.NullDate{}},
+			wantErr:        false,
+		},
+		{
+			name:           "[4 check invalid id] id:0 (mri_scanner_type => 3T): err no rows",
+			id:             0,
+			subjectLab:     domain.SubjectLabMri{MriScannerType: domain.NewNullString("3T")},
+			expectedFields: map[string]interface{}{"mri_scanner_type": nil},
+			wantErr:        true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := subjectLabClient.Update(tc.id, tc.subjectLab, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.SubjectLabMri](got, tc.expectedFields, t)
+			}
+		})
+	}
+}
+
+/*
+func TestSubjectLabLpClient_Update(t *testing.T) {
+	subjectLabClient := db.NewSubjectLabClient[domain.SubjectLabLp](testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		subjectLab     domain.SubjectLabLp
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "[1 text update check] id:1 (lp_csfid => 123): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpCSFID: domain.NewNullString("123")},
+			expectedFields: map[string]interface{}{"lp_csfid": domain.NewNullString("123")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:1 (lp_csfid => 123): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpCSFID: domain.NewNullString("123")},
+			expectedFields: map[string]interface{}{"lp_csfid": domain.NewNullString("123")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:1 (lp_csfid => ''): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpCSFID: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"lp_csfid": domain.NewNullString("3T")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 date update check] id:1 (lp_date_extracted => testDate): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpDateExtracted: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"lp_date_extracted": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:1 (lp_date_extracted => testDate): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpDateExtracted: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"lp_date_extracted": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:1 (lp_date_extracted => ''): success",
+			id:             1,
+			subjectLab:     domain.SubjectLabLp{LpDateExtracted: domain.NullDate{}},
+			expectedFields: map[string]interface{}{"lp_date_extracted": domain.NullDate{}},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 check invalid id] id:0 (lp_csfid => 3T): err no rows",
+			id:             0,
+			subjectLab:     domain.SubjectLabLp{LpCSFID: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"lp_csfid": nil},
+			wantErr:        true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := subjectLabClient.Update(tc.id, tc.subjectLab, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.SubjectLabLp](got, tc.expectedFields, t)
+			}
+		})
+	}
+}*/

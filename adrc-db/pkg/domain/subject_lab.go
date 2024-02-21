@@ -59,6 +59,7 @@ type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | Subject
 	ReadRange(int64, int64) ([]T, int64, error)
 	Create(subjectLab T) (int64, error)
 	DeleteAll() error
+	Update(id int64, subjectLab T, fields []string) (T, error)
 }
 
 func GetSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLabs []T) render.Renderer {

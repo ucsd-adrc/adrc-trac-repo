@@ -244,6 +244,77 @@ func (s SubjectLabClient[T]) DeleteAll() error {
 	return s.DBClient.DeleteAll(tableName)
 }
 
+// readByID utility function for Update function.
+// Return SubjectLab entry from table by ID.
+func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
+	var subjectLab T
+
+	var selectClause, tableName string
+	switch reflect.TypeOf(subjectLab).Elem() {
+	case reflect.TypeOf(domain.SubjectLabMri{}):
+		selectClause = labMriSelectClause
+		tableName = labMriTableName
+	case reflect.TypeOf(domain.SubjectLabLp{}):
+		selectClause = labLpSelectClause
+		tableName = labLpTableName
+	case reflect.TypeOf(domain.SubjectLabPwv{}):
+		selectClause = labPwvSelectClause
+		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabPet{}):
+		selectClause = labPetSelectClause
+		tableName = labPetTableName
+	}
+
+	query := fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", selectClause, tableName, subjectLabOrderByClause)
+
+	err := s.DBClient.DB().Select(&subjectLab, query, id)
+
+	return subjectLab, err
+}
+
+func (client SubjectLabClient[T]) Update(id int64, subjectLab T, fields []string) (T, error) {
+	var tableName string
+	var emptySubjectLab T
+
+	switch reflect.TypeOf([]T{}).Elem() {
+	case reflect.TypeOf(domain.SubjectLabMri{}):
+		tableName = labMriTableName
+	case reflect.TypeOf(domain.SubjectLabLp{}):
+		tableName = labLpTableName
+	case reflect.TypeOf(domain.SubjectLabPwv{}):
+		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabPet{}):
+		tableName = labPetTableName
+	}
+
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(tableName, subjectLab, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	value := reflect.ValueOf(subjectLab)
+	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(*domain.SubjectLab)
+	if !ok {
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
+	}
+
+	subjectLabPtr.ID = id
+	if _, err := tx.NamedExec(query, subjectLab); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectLab, fmt.Errorf("UPDATE critical error on subjectLab! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptySubjectLab, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectLab, fmt.Errorf("UPDATE failure on subjectLab! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
 func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {
 	return SubjectLabClient[T]{
 		DBClient: msc,
