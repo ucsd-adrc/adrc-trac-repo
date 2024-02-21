@@ -3,7 +3,8 @@ import { DateCell, EditCell, InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
-import { SubjReferredData } from "@/lib/types";
+import { MedRecordData, SubjReferredData } from "@/lib/types";
+import { getClinicianName } from "@/lib/functions";
 
 export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
@@ -98,6 +99,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     cell: EditCell
   }
 ]
+
 export function ProtocolAssignedColumns({
   combo_referral_src, 
   combo_referred_status
@@ -173,3 +175,60 @@ export function ProtocolAssignedColumns({
     }
   ];
 }
+
+export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordData>>[] = [
+  {
+    accessorKey: 'physicianName',
+    accessorFn: getClinicianName,
+    header: 'Name'
+  },
+  {
+    accessorKey: 'organization',
+    header: 'Organization'
+  },
+  {
+    accessorKey: 'department',
+    header: 'Department'
+  },
+  {
+    accessorKey: 'tel_primary',
+    header: 'Telephone',
+    cell: InputCell,
+    meta: {
+      inputType: 'tel',
+    }
+  },
+  {
+    accessorKey: 'fax_primary',
+    header: 'Fax',
+    cell: InputCell,
+    meta: {
+      inputType: 'tel'
+    }
+  },
+  {
+    accessorKey: 'request_date',
+    header: 'Request Date',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    }
+  },
+  {
+    accessorKey: 'response_date',
+    header: 'Response Date',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    }
+
+  },
+  {
+    accessorKey: 'request_note',
+    header: 'Request Note'
+  },
+  {
+    id: 'edit',
+    cell: EditCell
+  }
+]
