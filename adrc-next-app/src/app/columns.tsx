@@ -7,6 +7,7 @@ import { LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjRefer
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
+type PartialComboParams = Partial<Record<ValueOf<typeof COMBOS>, string[]>>
 
 export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
@@ -101,7 +102,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
 export function ProtocolAssignedColumns({
   combo_referral_src, 
   combo_referred_status
-}: Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<SubjReferredData>[] {
+}: PartialComboParams): ColumnDef<SubjReferredData>[] {
   return [
     {
       accessorKey: 'protocol_title',
@@ -227,7 +228,7 @@ export function LabMriColumns({
   protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
 }: {
   protocol_list: {[key: number]: string}
-} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabMriData>[] {
+} & PartialComboParams): ColumnDef<LabMriData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -406,7 +407,7 @@ export function LabPetColumns({
   protocol_list, combo_pet_image_type, combo_scanner_availability,
 }: {
   protocol_list: {[key: number]: string}
-} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabPetData>[] {
+} & PartialComboParams): ColumnDef<LabPetData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -452,7 +453,7 @@ export function LabPulseColumns({
   protocol_list, combo_referred_status,
 }: {
   protocol_list: {[key: number]: string}
-} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabPwvData>[] {
+} & PartialComboParams): ColumnDef<LabPwvData>[] {
   return [
     {
       accessorKey: 'protocol_id',
