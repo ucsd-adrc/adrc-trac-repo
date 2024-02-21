@@ -421,6 +421,7 @@ export const DefaultStaffInfoData = {
 export type StaffInfoData = typeof DefaultStaffInfoData
 
 export const DefaultCognitiveData = {
+  subject_id: 0,
   ardc_visit_number: "",
   date: "",
   mmse: 0,

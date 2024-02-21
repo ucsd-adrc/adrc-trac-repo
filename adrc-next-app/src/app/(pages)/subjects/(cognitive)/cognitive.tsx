@@ -59,7 +59,7 @@ export function Cognitive({
     (async () => {
       const cognitiveList = await getDataByID<CognitiveData>(
         subject_id,
-        ENDPOINTS.subject_cognitive,
+        ENDPOINTS.score_bbl,
         DefaultCognitiveData,
         { queryBy: 'subject'}
       )
@@ -72,7 +72,7 @@ export function Cognitive({
       // convert from JSON results --> table data
       const table_data: CognitiveData[] = cognitiveList.map(cognitiveEntry => ({
         ...cognitiveEntry,
-        link: `${MAIN_PAGES.Subjects}?id=${cognitiveEntry.ardc_visit_number}`,
+        link: `${MAIN_PAGES.Subjects}?id=${cognitiveEntry.subject_id}`,
         del: ''
       }))
 
@@ -81,6 +81,7 @@ export function Cognitive({
   }, [subject_id]);
 
   type CognitiveData = {
+    subject_id: number;
     ardc_visit_number: string;
     date: string;
     mmse: number;
@@ -99,6 +100,7 @@ export function Cognitive({
   };
 
   type DuplicateDataItem = {
+    subject_id: number;
     ardc_visit_number: string;
     date: string;
     mmse: [number, string];
@@ -188,6 +190,7 @@ const updateData = (
         }
         else {
           const newRow: CognitiveData = {
+            subject_id: subject_id,
             ardc_visit_number: newArdcVisitNumber.toString(),
             date: VisitDate,
             mmse: labelName === 'mmse' ? value : "",
@@ -206,6 +209,7 @@ const updateData = (
           };
 
           const newDuplicateRow: DuplicateDataItem = {
+            subject_id: subject_id,
             ardc_visit_number: newArdcVisitNumber.toString(),
             date: VisitDate,
             mmse: labelName === 'mmse' ? [value || "", value ? date : ""] : ["", ""],
