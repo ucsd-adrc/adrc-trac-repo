@@ -482,6 +482,7 @@ export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
+    credentials?: string;
 };
 
 // TODO: remove after refactoring all usages to use definition in functions.ts
