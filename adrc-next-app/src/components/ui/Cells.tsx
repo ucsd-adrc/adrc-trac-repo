@@ -63,11 +63,21 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       defaultValue={initialValue as string}
       onChange={(e) => tableMeta?.updateLocalData(rowIndex, labelName, e.target.value)}
     >
-      {Object.entries((columnMeta?.options)!).map(([label, val], _) => (
-        <option key={label} value={val}>{val}</option>
+      {Object.entries((columnMeta?.options)!).map(([id, val], _) => (
+        <option 
+          key={id} 
+          value={columnMeta.byID ? Number(id) : val}
+        >{
+          val
+        }</option>
       ))}
       {!Object.values((columnMeta?.options)!).includes(initialValue as string) &&
-        <option hidden value={initialValue as string}>{initialValue as string}</option>}
+        <option 
+          hidden 
+          value={initialValue as string}
+        >{
+          initialValue as string
+        }</option>}
     </select>
   ) : (
     <input

@@ -236,7 +236,8 @@ export function LabMriColumns({
       meta: {
         inputType: 'select',
         inputStyles: dropdownStyle,
-        options: protocol_list
+        options: protocol_list,
+        byID: true
       },
     },
     {
@@ -307,7 +308,8 @@ export function LabLpColumns({
       meta: {
         inputType: 'select',
         inputStyles: dropdownStyle,
-        options: protocol_list
+        options: protocol_list,
+        byID: true,
       },
     },
     {
@@ -413,7 +415,8 @@ export function LabPetColumns({
       meta: {
         inputType: 'select',
         inputStyles: dropdownStyle,
-        options: protocol_list
+        options: protocol_list,
+        byID: true,
       }
     },
     {
@@ -458,7 +461,8 @@ export function LabPulseColumns({
       meta: {
         inputType: 'select',
         inputStyles: dropdownStyle,
-        options: protocol_list
+        options: protocol_list,
+        byID: true,
       }
     },
     {

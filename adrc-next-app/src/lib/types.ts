@@ -8,7 +8,8 @@ declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
     inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
-    options?: { [key: number]: string}
+    options?: { [key: number]: string};
+    byID?: boolean;
   }
 }
 
