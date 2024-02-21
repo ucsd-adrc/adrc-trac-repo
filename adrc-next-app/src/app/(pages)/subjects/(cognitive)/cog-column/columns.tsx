@@ -45,7 +45,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input title='MMSE' type='text' defaultValue={info.getValue() as string
+        return <input className="w-10" title='MMSE' type='text' defaultValue={info.getValue() as string
         } />
       }
     },
@@ -59,7 +59,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input title='MoCA' type='text' defaultValue={info.getValue() as string
+        return <input className="w-10" title='MoCA' type='text' defaultValue={info.getValue() as string
         } />
       }
     },
@@ -73,7 +73,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input title='DRS' type='text' defaultValue={info.getValue() as string
+        return <input className="w-10" title='DRS' type='text' defaultValue={info.getValue() as string
         } />
       }
     },
@@ -87,7 +87,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input title='CDR' type='text' defaultValue={info.getValue() as string
+        return <input className="w-10" title='CDR' type='text' defaultValue={info.getValue() as string
         } />
       }
     },
