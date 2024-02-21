@@ -402,14 +402,14 @@ export const DefaultSubjectLongitudinal = {
 	// + NiaStatus
 	// + NiaStatusReason
 	// + NiaStatusDate
-	subject_status_adrc_xfer: false,
+	subject_status_adrc_xfer: {Bool:false, Valid:true},
 	subject_status_adrc_xfer_name: "",
 	// + SchedlingNotes
 	// + AdrcYear
 	// + VisitLocation
 	visit_notes: "",
 	informant: "",
-	dual_language_testing_required: false,
+	dual_language_testing_required: {Bool:false, Valid:true},
 	ftd_forms: "",
 	dlb_forms: "",
 };

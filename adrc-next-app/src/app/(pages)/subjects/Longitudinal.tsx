@@ -1,5 +1,5 @@
 import React from 'react';
-import { useState, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from '@/components/ui/dropdown';
@@ -8,8 +8,8 @@ import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_D
 import { 
   ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
 } from "@/app/constants";
-import { SubjectLongitudinal, DefaultSubjectLongitudinal } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
+import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData } from "@/lib/types";
+import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { ENDPOINTS } from "@/app/constants";
 
@@ -40,69 +40,84 @@ type VisitData = {
 };
 
 
-const LeftSection: React.FC = () => {
+function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
+  subjectLongitudinal: SubjectLongitudinal
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  physicianSearchList: string[]
+}) {
   return (
 <div className="w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
 
   <Dropdown
-    labelName='subject_want_to_know_dx'
+    labelName='wants_diagnosis'
     labelPrompt='Subject wants to know Dx:'
     labelStyles="w-[14rem]"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
-    defaultValue={""}
+    defaultValue={subjectLongitudinal["wants_diagnosis"]}
     inputStyles="w-[10rem] text-clip overflow-hidden"
+    onChange={changeHandler}
   />
 
   <Dropdown
-    labelName='subject_want_to_know_psyc'
+    labelName='wants_neuropsych'
     labelPrompt='Subject wants to know Psyc:'
     labelStyles="w-[14rem]"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
-    defaultValue={""}
+    defaultValue={subjectLongitudinal["wants_neuropsych"]}
     inputStyles="w-[10rem] text-clip overflow-hidden"
+    onChange={changeHandler}
   />
 
   <FormField
     inputType="text"
-    labelName="subject_feedback_to"
+    labelName="feedback_to"
     labelPrompt="Subject feedback to:"
     labelStyles="w-[14rem]"
-    defaultValue={""}
+    defaultValue={subjectLongitudinal["feedback_to"]}
     inputStyles="w-full"
+    onBlur={changeHandler}
+    onKeyDown={changeHandler}
   />
 
   <Dropdown
-    labelName='subject_feedback_by_email'
+    labelName='feedback_by_email'
     labelPrompt='Subject feedback by e-mail:'
     labelStyles="w-[14rem]"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
-    defaultValue={""}
+    defaultValue={subjectLongitudinal["feedback_by_email"]}
     inputStyles="w-[10rem] text-clip overflow-hidden"
+    onChange={changeHandler}
   />
 
   <Dropdown
-    labelName='adrc_records_to_physician'
+    labelName='release_records_signed'
     labelPrompt='ADRC records/summary report to physician:'
     labelStyles="w-[14rem]"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
-    defaultValue={""}
+    defaultValue={subjectLongitudinal["release_records_signed"]}
     inputStyles="w-[10rem] text-clip overflow-hidden"
+    onChange={changeHandler}
   />
 
   <Dropdown
-    labelName='physician_authorized_to_receive_report'
+    labelName='release_records_physician'
     labelPrompt='Physician authorized to receive records/summary report:'
     labelStyles="w-[14rem]"
-    datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
-    defaultValue={""}
+    datalist={physicianSearchList}
+    defaultValue={subjectLongitudinal["release_records_physician"]}
     inputStyles="w-[10rem] text-clip overflow-hidden"
+    onChange={changeHandler}
   />
 </div>
 
   );
 };
 
-const MiddleSection: React.FC = () => {
+function MiddleSection({subjectLongitudinal, changeHandler} : {
+  subjectLongitudinal: SubjectLongitudinal
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+}) {
+  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
     <div className="w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -112,27 +127,33 @@ const MiddleSection: React.FC = () => {
           <div className=" flex flex-col justify-start items-start space-y-5">
             <FormField
               inputType="text"
-              labelName="month"
+              labelName="anniversary_mo"
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
-              defaultValue={""}
+              defaultValue={subjectLongitudinal["anniversary_mo"]}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="text"
-              labelName="day"
+              labelName="anniversary_day"
               labelPrompt="Day:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
-              defaultValue={""}
+              defaultValue={subjectLongitudinal["anniversary_day"]}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="text"
-              labelName="year"
+              labelName="anniversary_yr"
               labelPrompt="Year:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
-              defaultValue={""}
+              defaultValue={subjectLongitudinal["anniversary_yr"]}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -142,18 +163,23 @@ const MiddleSection: React.FC = () => {
           <div className="flex flex-col justify-start items-start space-y-5">
             <FormField
               inputType="text"
-              labelName="month"
+              labelName="next_appointment_mo"
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
-              defaultValue={""}
+              defaultValue={subjectLongitudinal["next_appointment_mo"]}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="text"
-              labelName="year"
+              labelName="next_appointment_yr"
               labelPrompt="Year:"
               labelStyles="w-[3rem]"
               inputStyles="w-full"
+              defaultValue={subjectLongitudinal["next_appointment_yr"]}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
           <button className="bg-blue-500 text-white p-1 mt-2">Calculate Next Appointment</button>
@@ -170,6 +196,8 @@ const MiddleSection: React.FC = () => {
             inputStyles="w-full"
             className="flex-1 grid"
             defaultValue={""}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
 
           <FormField
@@ -180,6 +208,8 @@ const MiddleSection: React.FC = () => {
             inputStyles="w-full"
             className="flex-1 grid"
             defaultValue={""}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
 
           <FormField
@@ -190,28 +220,33 @@ const MiddleSection: React.FC = () => {
             inputStyles="w-full"
             className="flex-1 grid"
             defaultValue={""}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
 
         <div className="mb-4 p-4 flex flex-row gap-5">
           <FormField
             inputType="checkbox"
-            labelName="status_of_registry_protocol"
+            labelName="subject_status_adrc_xfer"
             labelPrompt=""
             checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-              transfered_to_diff_adrc: false,
+              transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
             })}
             className="grid gap-5 w-max -mt-3"
+            onChange={changeHandler}
           />
 
           <FormField
             inputType="text"
-            labelName="center"
+            labelName="subject_status_adrc_xfer"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
             inputStyles="w-full max-w-[7rem]"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
 
@@ -225,14 +260,18 @@ const MiddleSection: React.FC = () => {
         inputStyles="w-full max-w-[25rem]"
         className="flex-1 grid"
         defaultValue={""}
-
+        onBlur={changeHandler}
+        onKeyDown={changeHandler}
       />
     </div>
   );
 };
 
 
-const RightSection: React.FC = () => {
+function RightSection({subjectLongitudinal, changeHandler} : {
+  subjectLongitudinal: SubjectLongitudinal
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+}) {
   return (
     <div className="w-1/3 p-4 border border-black rounded-md shadow-md">
       
@@ -244,6 +283,8 @@ const RightSection: React.FC = () => {
           labelStyles="w-[7rem]"
           inputStyles="w-full"
           defaultValue={""}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
         />
 
       <Dropdown
@@ -252,6 +293,7 @@ const RightSection: React.FC = () => {
           labelStyles="w-[7rem]"
           defaultValue={""}
           inputStyles="w-full text-clip overflow-hidden"
+          onChange={changeHandler}
         />
 
         <FormField
@@ -260,25 +302,30 @@ const RightSection: React.FC = () => {
           labelPrompt="Visit Notes:"
           labelStyles="w-[7rem]"
           inputStyles="w-full"
-          defaultValue={""}
+          defaultValue={subjectLongitudinal["visit_notes"]}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
         />
 
         <FormField
           inputType="text"
-          labelName="study_partner_adrc"
+          labelName="informant"
           labelPrompt="Study partner ADRC#:"
           labelStyles="w-[7rem]"
           inputStyles="w-full"
-          defaultValue={""}
+          defaultValue={subjectLongitudinal["informant"]}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
         />
 
         <FormField
           inputType="checkbox"
-          labelName="dual_lang_testing_required"
+          labelName="dual_language_testing_required"
           labelPrompt=""
           checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
-            dual_lang_testing_required: false,
+            dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"]["Bool"],
           })}
+          onChange={changeHandler}
         />
 
       </div>
@@ -286,23 +333,25 @@ const RightSection: React.FC = () => {
       <div className="border border-black rounded-md shadow-md">
         <div className="w-1/3 p-4 flex flex-row gap-12">
           <Dropdown
-            labelName='ftd_module_need'
+            labelName='ftd_forms'
             labelPrompt='FTD Module Needed:'
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["ftd_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
+            onChange={changeHandler}
           />
 
           <Dropdown
-            labelName='dlb_module_need'
+            labelName='dlb_forms'
             labelPrompt='DLB Module Needed:'
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["dlb_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
+            onChange={changeHandler}
           />
 
           <Dropdown
@@ -313,6 +362,7 @@ const RightSection: React.FC = () => {
             defaultValue={""}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
+            onChange={changeHandler}
           />
 
         </div>
@@ -324,8 +374,10 @@ const RightSection: React.FC = () => {
 };
 
 export function Longitudinal({
+  staffList,
   subjectID,
 }: {
+  staffList: StaffData[],
   subjectID: number,
 }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
@@ -348,6 +400,12 @@ export function Longitudinal({
     })();
     }, [setSubjectLongitudinal, subjectID]);
   const [data, setData] = useState<VisitData[]>([]);
+  console.log(subjectLongitudinal)
+
+  const physicianSearchList = useMemo(() => 
+  staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
+  [staffList]
+  )
 
   const newRow: VisitData = {
     adrcYear: '',
@@ -387,8 +445,9 @@ export function Longitudinal({
             labelName='demographic_consent_version'
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
+            onChange={changeHandler}
           />
           <div className="flex flex-row justify-start items-center">
             <FormField
@@ -396,7 +455,8 @@ export function Longitudinal({
               labelName="demographic_consent_version_date"
               labelPrompt="Signed Date:"
               labelStyles="w-max"
-              defaultValue={""}
+              defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
+              onChange={changeHandler}
               />
           </div> 
         </div>
@@ -416,9 +476,10 @@ export function Longitudinal({
             labelName='autospy'
             labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
-            datalist={Object.values(ENUM_YES_NO)}
-            defaultValue={""}
+            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
+            onChange={changeHandler}
           />
 
           {/* MRI */}
@@ -426,9 +487,10 @@ export function Longitudinal({
             labelName='mri'
             labelPrompt='MRI:'
             labelStyles="w-[3rem]"
-            datalist={Object.values(ENUM_YES_NO)}
-            defaultValue={""}
+            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
+            onChange={changeHandler}
           />
 
           {/* LP */}
@@ -436,9 +498,10 @@ export function Longitudinal({
             labelName='lp'
             labelPrompt='LP:'
             labelStyles="w-[2rem]"
-            datalist={Object.values(ENUM_YES_NO)}
-            defaultValue={""}
+            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
+            onChange={changeHandler}
           />
         </div>
       </div>
@@ -448,9 +511,9 @@ export function Longitudinal({
        
       
       <div className='flex p-1'>
-        <LeftSection />
-        <MiddleSection />
-        <RightSection />
+        <LeftSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler} physicianSearchList={physicianSearchList}/>
+        <MiddleSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
+        <RightSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
       </div>
      
       <div className='flex'>

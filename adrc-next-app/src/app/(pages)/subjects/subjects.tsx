@@ -241,7 +241,7 @@ export function Subjects({
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive />,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
-    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id}/>,
+    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist}/>,
     "⚠ Procedures": () => <Lab_Testing  />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
