@@ -5,7 +5,8 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
 import { LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
-import Dropdown from "@/components/ui/dropdown";
+
+const dropdownStyle = 'w-32 overflow-ellipsis'
 
 export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
@@ -64,7 +65,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     cell: InputCell,
     meta: {
       inputType: 'select',
-      inputStyles: 'w-32 overflow-ellipsis',
+      inputStyles: dropdownStyle,
       options: ENUM_REFERRED_STATUS
     }
   },
@@ -87,7 +88,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     cell: InputCell,
     meta: {
       inputType: 'select',
-      inputStyles: 'w-32 overflow-ellipsis',
+      inputStyles: dropdownStyle,
       options: ENUM_REFERRAL_SRC
     }
   },
@@ -234,87 +235,78 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   }
 ]
 
-export function columns_mri({
+export function LabMriColumns({
   protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
 }: {
-  protocol_list: { [key: number]: string; };
-  combo_scanner_availability: string[];
-  combo_scanner_type: string[];
-  combo_scanner_location: string[];
-}): ColumnDef<LabMriData>[] {
+  protocol_list: {[key: number]: string}
+} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabMriData>[] {
   return [
     {
       accessorKey: 'protocol_id',
       header: 'Protocol',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'protocol_id'}
-          labelPrompt={''}
-          datalist={protocol_list}
-          byID
-          defaultValue={info.getValue() as string} />;
-      }
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list
+      },
     },
     {
       accessorKey: 'mri_scan_available',
       header: 'Scanned',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'mri_scan_available'}
-          labelPrompt={''}
-          datalist={combo_scanner_availability}
-          defaultValue={info.getValue() as string} />;
-      }
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_availability
+      },
     },
     {
       accessorKey: 'mri_date_scanned',
       header: 'Scan Date',
-      cell: (DateCell<LabMriData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
     },
     {
       accessorKey: 'mri_scanner_type',
       header: 'Scan Type',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'mri_scanner_type'}
-          labelPrompt={''}
-          datalist={combo_scanner_type}
-          defaultValue={info.getValue() as string} />;
-      }
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_type
+      },
     },
     {
       accessorKey: 'mri_scanner_location',
       header: 'Scanner Location',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'mri_scanner_location'}
-          labelPrompt={''}
-          datalist={combo_scanner_location}
-          defaultValue={info.getValue() as string} />;
-      }
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_location
+      },
     },
     {
       accessorKey: 'vmri_analyzed',
       header: 'VMRI Analyzed',
-      cell: info => {
-        return <input className="w-20" title='VMRI Analyzed' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
       }
     },
     {
       accessorKey: 'mri_notes',
       header: 'Notes',
-      cell: info => {
-        return <input title='Notes' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
       }
     },
   ];
 }
 
-export function columns_lp({
+export function LabLpColumns({
   protocol_list,
 }: {
   protocol_list: { [key: number]: string; };
@@ -323,63 +315,80 @@ export function columns_lp({
     {
       accessorKey: 'protocol_id',
       header: 'Protocol',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'protocol_id'}
-          labelPrompt={''}
-          datalist={protocol_list}
-          byID
-          defaultValue={info.getValue() as string} />;
-      }
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list
+      },
     },
     {
       accessorKey: 'lp_date_scheduled',
       header: 'Date Scheduled',
-      cell: (DateCell<LabLpData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
     },
     {
       accessorKey: 'lp_date_extracted',
       header: 'Date Extracted',
-      cell: (DateCell<LabLpData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
     },
     {
       accessorKey: 'lp_adrc_vis',
       header: 'ADRC Visit',
-      cell: info => {
-        return <input className="w-10" title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
       }
     },
     {
       accessorKey: 'lp_cc_extracted',
       header: 'CC Extracted',
-      cell: info => {
-        return <input className="w-20" title='CC Extracted' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
       }
     },
     {
       accessorKey: 'lp_csfid',
       header: 'CSF ID',
-      cell: info => {
-        return <input className="w-20" title='CSF ID' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
       }
     },
     {
       accessorKey: 'lp_analyzed',
       header: 'Analyzed',
-      cell: info => {
-        return <input className="w-20" title='Analyzed' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
       }
     },
     {
       accessorKey: 'lp_date_ncrad_collected',
       header: 'BioStac Collected',
-      cell: (DateCell<LabLpData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
     },
     {
       accessorKey: 'lp_date_ncrad_sent',
       header: 'BioStac Sent',
-      cell: (DateCell<LabLpData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
       /*cell: info => {
         return <input className="w-20" title='BioStac Sent' type='text' defaultValue={info.getValue() as string} />
       }*/
@@ -387,122 +396,115 @@ export function columns_lp({
     {
       accessorKey: 'lp_notes',
       header: 'Notes',
-      cell: info => {
-        return <input title='Notes' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
     {
       accessorKey: 'lp_clinician',
       header: 'Clinician',
-      cell: info => {
-        return <input title='Clinician' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
   ];
 }
 
-export function columns_pet({
+export function LabPetColumns({
   protocol_list, combo_pet_image_type, combo_scanner_availability,
 }: {
-  protocol_list: { [key: number]: string} 
-  combo_scanner_availability: string[]
-  combo_pet_image_type: string[]
-}): ColumnDef<LabPetData>[] {
+  protocol_list: {[key: number]: string}
+} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabPetData>[] {
   return [
     {
       accessorKey: 'protocol_id',
       header: 'Protocol',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'protocol_id'}
-          labelPrompt={''}
-          datalist={protocol_list}
-          byID
-          defaultValue={info.getValue() as string} />
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list
       }
     },
     {
       accessorKey: 'pet_date_scanned',
       header: 'Scan Date',
-      cell: (DateCell<LabPetData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
     },
     {
       accessorKey: 'pet_image_type',
       header: 'Scan Type',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'pet_image_type'}
-          labelPrompt={''}
-          datalist={combo_pet_image_type}
-          defaultValue={info.getValue() as string} />
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_pet_image_type
       }
     },
     {
       accessorKey: 'pet_scan_available',
       header: 'Scanned',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'pet_scan_available'}
-          labelPrompt={''}
-          datalist={combo_scanner_availability}
-          defaultValue={info.getValue() as string} />
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_availability
       }
     },
   ]
 }
 
-export function columns_pulse({
-  protocol_list, combo_subject_referred_status,
+export function LabPulseColumns({
+  protocol_list, combo_referred_status,
 }: {
-  protocol_list: { [key: number]: string; };
-  combo_subject_referred_status: string[];
-}): ColumnDef<LabPwvData>[] {
+  protocol_list: {[key: number]: string}
+} & Record<ValueOf<typeof COMBOS>, string[]>): ColumnDef<LabPwvData>[] {
   return [
     {
       accessorKey: 'protocol_id',
       header: 'Protocol',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'protocol_id'}
-          labelPrompt={''}
-          datalist={protocol_list}
-          byID
-          defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list
       }
     },
     {
       accessorKey: 'pwv_date',
       header: 'Date',
-      cell: (DateCell<LabPwvData>)
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
     },
     {
       accessorKey: 'pwv_adrcvis',
       header: 'ADRC Visit',
-      cell: info => {
-        return <input className="w-10" title='ADRC Visit' type='number' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
       }
     },
     {
       accessorKey: 'pwv_status',
       header: 'Status',
-      cell: info => {
-        return <Dropdown
-          className="text-sm"
-          labelName={'pwv_status'}
-          labelPrompt={''}
-          datalist={combo_subject_referred_status}
-          defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_referred_status
       }
     },
     {
       accessorKey: 'pwv_notes',
       header: 'Notes',
-      cell: info => {
-        return <input title='Notes' type='text' defaultValue={info.getValue() as string} />;
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
   ];
