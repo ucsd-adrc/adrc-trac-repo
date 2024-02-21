@@ -1,5 +1,5 @@
 import { COMBOS } from "./constants";
-import { DateCell, EditCell, InputCell, LinkCell } from "@/components/ui/Cells";
+import { DateCell, InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
@@ -96,10 +96,6 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     accessorKey: 'recruitment_referring_physician_name',
     header: 'Referring Physician',
   },
-  {
-    id: 'edit',
-    cell: EditCell
-  }
 ]
 
 export function ProtocolAssignedColumns({
@@ -171,10 +167,6 @@ export function ProtocolAssignedColumns({
         inputType: 'text'
       }
     },
-    {
-      id: 'edit',
-      cell: EditCell
-    }
   ];
 }
 
@@ -229,10 +221,6 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
     accessorKey: 'request_note',
     header: 'Request Note'
   },
-  {
-    id: 'edit',
-    cell: EditCell
-  }
 ]
 
 export function LabMriColumns({

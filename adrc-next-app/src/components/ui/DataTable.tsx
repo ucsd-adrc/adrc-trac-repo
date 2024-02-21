@@ -1,8 +1,9 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, CoreRow, RowData, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
+import { EditCell } from "./Cells";
 
 export default function DataTable<TData>({
   localData: localData,
@@ -23,11 +24,20 @@ export default function DataTable<TData>({
   setServerData?: Dispatch<SetStateAction<TData[]>>
   setLocalData?: Dispatch<SetStateAction<TData[]>>
 }) {
+  // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
 
+  // conditionally render the edit column if editability is enabled for Table
+  const editColumn: ColumnDef<TData> = {
+    id: 'edit',
+    cell: EditCell
+  }
+
+  // define tanstack react table instance
+  // provide functions that the cells can use to handle edit actions
   const table = useReactTable<TData>({
     data: localData,
-    columns,
+    columns: columns.concat(editable ? editColumn : []),
     getCoreRowModel: getCoreRowModel(),
     meta: {
       revertLocalData: (rowIndex) => {
