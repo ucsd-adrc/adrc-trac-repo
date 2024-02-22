@@ -1,13 +1,12 @@
 'use client'
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, HTMLProps, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
 import { DefaultStaffData, DefaultStaffInfoData, getFullName, StaffData, StaffInfoData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
-import { PlusIcon } from "@heroicons/react/24/solid";
 
 function getStaff(data: StaffData) {
   return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
@@ -62,7 +61,6 @@ function SearchBar({
       return;
     }
 
-    console.log(ind)
     // perform search if passed all requirements
     setIndex(ind);
 
@@ -136,7 +134,6 @@ const StaffInfo = ({
   }, [staffId, setStaffData])
 
   console.log(staffData)
-  
   return (
     <div className="space-y-5">
       <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
@@ -148,7 +145,8 @@ const StaffInfo = ({
             labelPrompt="First"
             className="grid flex-1"
             defaultValue={staffData.first_name}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
           <FormField
             inputType="text"
@@ -156,7 +154,8 @@ const StaffInfo = ({
             labelPrompt="Middle"
             className="grid flex-1"
             defaultValue={staffData.middle_name}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
           <FormField
             inputType="text"
@@ -164,7 +163,8 @@ const StaffInfo = ({
             labelPrompt="Last"
             className="grid flex-1"
             defaultValue={staffData.last_name}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
           <FormField
             inputType="text"
@@ -172,7 +172,8 @@ const StaffInfo = ({
             labelPrompt="Credential"
             className="grid"
             defaultValue={staffData.credentials}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
           />
         </div>
         <div className="flex gap-3 flex-1 justify-end">
@@ -192,7 +193,7 @@ const StaffInfo = ({
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_date}
+            defaultValue={staffData.create_date.substring(0, 10)}
             onBlur={changeHandler}
             onChange={changeHandler}
             onKeyDown={changeHandler}
@@ -205,11 +206,11 @@ const StaffInfo = ({
           <div className={sectionStyles + " flex gap-3"}>
             <div className="flex-1 grid gap-3">
               <Dropdown
-                labelName="staffType"
+                labelName="staff_type_combo"
                 labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
                 datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
-                defaultValue={staffData.staff_type_id}
+                defaultValue={staffData.staff_type_combo}
                 onChange={changeHandler}
               />
               <FormField
@@ -218,7 +219,8 @@ const StaffInfo = ({
                 labelPrompt="Organization"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.organization}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -226,7 +228,8 @@ const StaffInfo = ({
                 labelPrompt="Department"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.department}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -234,7 +237,8 @@ const StaffInfo = ({
                 labelPrompt="Medical Group"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.medical_group}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -242,7 +246,8 @@ const StaffInfo = ({
                 labelPrompt="Specialty"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.outreach_speciality}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <div className="flex gap-5">
                 <Dropdown
@@ -250,6 +255,7 @@ const StaffInfo = ({
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
                   datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  byID
                   defaultValue={staffData.staff_location_id}
                   onChange={changeHandler}
                 />
@@ -259,7 +265,8 @@ const StaffInfo = ({
                   labelPrompt="Mail Code"
                   labelStyles={staffAffilStyles}
                   defaultValue={staffData.ucsd_mail_code}
-                  onChange={changeHandler}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
                 />
               </div>
             </div>
@@ -304,7 +311,8 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between self-end"
                 defaultValue={staffData.tel_primary}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -312,7 +320,8 @@ const StaffInfo = ({
                 labelPrompt="Ext"
                 className="col-span-1 grid gap-1"
                 defaultValue={staffData.tel_primary_ext}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="text"
@@ -327,7 +336,8 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
                 defaultValue={staffData.fax_primary}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <br />
               <FormField
@@ -336,7 +346,8 @@ const StaffInfo = ({
                 labelPrompt=""
                 className="flex col-span-2"
                 defaultValue={staffData.fax_primary_note}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="tel"
@@ -359,7 +370,8 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.email_primary}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="email"
@@ -368,7 +380,8 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.email_alternate}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="url"
@@ -377,7 +390,8 @@ const StaffInfo = ({
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
                 defaultValue={staffData.staff_url}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
           </div>
@@ -394,7 +408,8 @@ const StaffInfo = ({
                   labelPrompt="Street 1"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street1}
-                  onChange={changeHandler}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
                 />
                 <FormField
                   inputType="text"
@@ -402,7 +417,8 @@ const StaffInfo = ({
                   labelPrompt="Street 2"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street2}
-                  onChange={changeHandler}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
                 />
               </div>
             </div>
@@ -414,10 +430,11 @@ const StaffInfo = ({
                 labelStyles={primInfoStyles}
                 className="flex-1 flex gap-3 justify-between"
                 defaultValue={staffData.address1_city}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <Dropdown
-                labelName="state"
+                labelName="address1_state"
                 labelPrompt="State"
                 inputStyles="w-16"
                 datalist={ENUM_STATES_ABBREV}
@@ -430,7 +447,8 @@ const StaffInfo = ({
                 labelPrompt="Zip"
                 inputStyles="w-24"
                 defaultValue={staffData.address1_zip}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
             </div>
           </div>
@@ -444,6 +462,8 @@ const StaffInfo = ({
               labelName="visitDate"
               labelPrompt="Date outreach visit made"
               defaultValue={staffData.outreach_visit_date}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <FormField
               inputType="textarea"
@@ -451,6 +471,8 @@ const StaffInfo = ({
               labelPrompt="Visit notes"
               className="grid gap-1"
               defaultValue={staffData.visit_notes}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
