@@ -46,67 +46,73 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
   physicianSearchList: string[]
 }) {
   return (
-<div className="w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
+<div className="min-w-min w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
 
   <Dropdown
     labelName='wants_diagnosis'
     labelPrompt='Subject wants to know Dx:'
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
     defaultValue={subjectLongitudinal["wants_diagnosis"]}
-    inputStyles="w-[10rem] text-clip overflow-hidden"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onChange={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 
   <Dropdown
     labelName='wants_neuropsych'
     labelPrompt='Subject wants to know Psyc:'
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
     defaultValue={subjectLongitudinal["wants_neuropsych"]}
-    inputStyles="w-[10rem] text-clip overflow-hidden"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onChange={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 
   <FormField
     inputType="text"
     labelName="feedback_to"
     labelPrompt="Subject feedback to:"
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     defaultValue={subjectLongitudinal["feedback_to"]}
-    inputStyles="w-full"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onBlur={changeHandler}
     onKeyDown={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 
   <Dropdown
     labelName='feedback_by_email'
     labelPrompt='Subject feedback by e-mail:'
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
     defaultValue={subjectLongitudinal["feedback_by_email"]}
-    inputStyles="w-[10rem] text-clip overflow-hidden"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onChange={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 
   <Dropdown
     labelName='release_records_signed'
     labelPrompt='ADRC records/summary report to physician:'
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
     defaultValue={subjectLongitudinal["release_records_signed"]}
-    inputStyles="w-[10rem] text-clip overflow-hidden"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onChange={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 
   <Dropdown
     labelName='release_records_physician'
     labelPrompt='Physician authorized to receive records/summary report:'
-    labelStyles="w-[14rem]"
+    labelStyles="w-1/2 text-base pr-2"
     datalist={physicianSearchList}
     defaultValue={subjectLongitudinal["release_records_physician"]}
-    inputStyles="w-[10rem] text-clip overflow-hidden"
+    inputStyles="border rounded p-1 w-1/2 h-8"
     onChange={changeHandler}
+    className="mb-1 flex flex-row items-center w-full"
   />
 </div>
 
@@ -119,7 +125,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 }) {
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
-    <div className="w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
+    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -130,7 +136,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               labelName="anniversary_mo"
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
-              inputStyles="w-full"
+              inputStyles="border rounded p-1 w-full"
               defaultValue={subjectLongitudinal["anniversary_mo"]}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -140,7 +146,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               labelName="anniversary_day"
               labelPrompt="Day:"
               labelStyles="w-[3rem]"
-              inputStyles="w-full"
+              inputStyles="border rounded p-1 w-full"
               defaultValue={subjectLongitudinal["anniversary_day"]}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -150,7 +156,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               labelName="anniversary_yr"
               labelPrompt="Year:"
               labelStyles="w-[3rem]"
-              inputStyles="w-full"
+              inputStyles="border rounded p-1 w-full"
               defaultValue={subjectLongitudinal["anniversary_yr"]}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -166,7 +172,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               labelName="next_appointment_mo"
               labelPrompt="Month:"
               labelStyles="w-[3rem]"
-              inputStyles="w-full"
+              inputStyles="border rounded p-1 w-full"
               defaultValue={subjectLongitudinal["next_appointment_mo"]}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -176,7 +182,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               labelName="next_appointment_yr"
               labelPrompt="Year:"
               labelStyles="w-[3rem]"
-              inputStyles="w-full"
+              inputStyles="border rounded p-1 w-full"
               defaultValue={subjectLongitudinal["next_appointment_yr"]}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -193,7 +199,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName="nia_status"
             labelPrompt="NIA STATUS:"
             labelStyles="w-[4rem]"
-            inputStyles="w-full"
+            inputStyles="border rounded w-full"
             className="flex-1 grid"
             defaultValue={""}
             onBlur={changeHandler}
@@ -205,7 +211,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName="nia_reason"
             labelPrompt="NIA REASON:"
             labelStyles="w-[4rem]"
-            inputStyles="w-full"
+            inputStyles="border rounded w-full"
             className="flex-1 grid"
             defaultValue={""}
             onBlur={changeHandler}
@@ -217,7 +223,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName="nia_date"
             labelPrompt="NIA DATE:"
             labelStyles="w-[4rem]"
-            inputStyles="w-full"
+            inputStyles="border rounded w-full"
             className="flex-1 grid"
             defaultValue={""}
             onBlur={changeHandler}
@@ -242,7 +248,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName="subject_status_adrc_xfer"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
-            inputStyles="w-full max-w-[7rem]"
+            inputStyles="w-full max-w-[7rem] border rounded"
             className="flex-1 grid"
             defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
             onBlur={changeHandler}
@@ -257,7 +263,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
         labelPrompt="Scheduling impacted by co-enrollment in other studies:"
         labelStyles="w-[26rem]"
-        inputStyles="w-full max-w-[25rem]"
+        inputStyles="w-full max-w-[25rem] border rounded p-1"
         className="flex-1 grid"
         defaultValue={""}
         onBlur={changeHandler}
@@ -273,7 +279,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
   return (
-    <div className="w-1/3 p-4 border border-black rounded-md shadow-md">
+    <div className="min-w-min w-1/3 p-4 border border-black rounded-md shadow-md">
       
       <div className="flex flex-col justify-start items-start space-y-5">
         <FormField
@@ -281,7 +287,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           labelName="adrc_year"
           labelPrompt="ADRC Year:"
           labelStyles="w-[7rem]"
-          inputStyles="w-full"
+          inputStyles="border rounded w-full"
           defaultValue={""}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
@@ -292,7 +298,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           labelPrompt='Visit Location:'
           labelStyles="w-[7rem]"
           defaultValue={""}
-          inputStyles="w-full text-clip overflow-hidden"
+          inputStyles="border rounded w-full text-clip overflow-hidden"
           onChange={changeHandler}
         />
 
@@ -301,7 +307,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           labelName="visit_notes"
           labelPrompt="Visit Notes:"
           labelStyles="w-[7rem]"
-          inputStyles="w-full"
+          inputStyles="border rounded w-full"
           defaultValue={subjectLongitudinal["visit_notes"]}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
@@ -312,7 +318,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           labelName="informant"
           labelPrompt="Study partner ADRC#:"
           labelStyles="w-[7rem]"
-          inputStyles="w-full"
+          inputStyles="border rounded w-full"
           defaultValue={subjectLongitudinal["informant"]}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
@@ -338,7 +344,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
             defaultValue={subjectLongitudinal["ftd_forms"]}
-            inputStyles="w-full text-clip overflow-hidden"
+            inputStyles="border rounded w-full text-clip overflow-hidden"
             className="flex-1 grid"
             onChange={changeHandler}
           />
@@ -349,7 +355,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
             defaultValue={subjectLongitudinal["dlb_forms"]}
-            inputStyles="w-full text-clip overflow-hidden"
+            inputStyles="border rounded w-full text-clip overflow-hidden"
             className="flex-1 grid"
             onChange={changeHandler}
           />
@@ -360,7 +366,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
             defaultValue={""}
-            inputStyles="w-full text-clip overflow-hidden"
+            inputStyles="border rounded w-full text-clip overflow-hidden"
             className="flex-1 grid"
             onChange={changeHandler}
           />
@@ -446,7 +452,7 @@ export function Longitudinal({
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
-            inputStyles="w-[9rem] text-clip overflow-hidden"
+            inputStyles="border rounded w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
           <div className="flex flex-row justify-start items-center">
@@ -456,6 +462,7 @@ export function Longitudinal({
               labelPrompt="Signed Date:"
               labelStyles="w-max"
               defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
+              inputStyles="border rounded"
               onChange={changeHandler}
               />
           </div> 
@@ -478,7 +485,7 @@ export function Longitudinal({
             labelStyles="w-[5rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
-            inputStyles="w-[9rem] text-clip overflow-hidden"
+            inputStyles="border rounded w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
 
@@ -489,7 +496,7 @@ export function Longitudinal({
             labelStyles="w-[3rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
-            inputStyles="w-[9rem] text-clip overflow-hidden"
+            inputStyles="border rounded w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
 
@@ -500,7 +507,7 @@ export function Longitudinal({
             labelStyles="w-[2rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
-            inputStyles="w-[9rem] text-clip overflow-hidden"
+            inputStyles="border rounded w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
         </div>
