@@ -236,10 +236,9 @@ const updateData = (
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<SubjReferredData>
-          localData={data}
+          initialData={data}
           columns={columns}
           editable={true}
-          setLocalData={setData}
         />
 
         <div className="flex flex-col items-end mt-16 ml-2">

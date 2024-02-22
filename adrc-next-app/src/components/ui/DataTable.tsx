@@ -2,30 +2,33 @@ import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction, useState } from "react";
+import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
 
 export default function DataTable<TData>({
-  localData: localData,
+  initialData,
   columns,
   endpoint,
   editable = false,
   paginated = false,
-  serverData: serverData,
-  setServerData: setServerData,
-  setLocalData: setLocalData,
 }: {
-  localData: TData[]
+  initialData: TData[]
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
-  serverData?: TData[]
-  setServerData?: Dispatch<SetStateAction<TData[]>>
-  setLocalData?: Dispatch<SetStateAction<TData[]>>
 }) {
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
+
+  // separate states for tracking data within application (local) and database (server)
+  const [localData, setLocalData] = useState([...initialData]);
+  const [serverData, setServerData] = useState([...initialData]);
+
+  useEffect(() => {
+    setLocalData([...initialData])
+    setServerData([...initialData])
+  }, [initialData])
 
   // conditionally render the edit column if editability is enabled for Table
   const editColumn: ColumnDef<TData> = {
@@ -41,12 +44,12 @@ export default function DataTable<TData>({
     getCoreRowModel: getCoreRowModel(),
     meta: {
       revertLocalData: (rowIndex) => {
-        setLocalData!((old) => old.map<TData>((row, index) =>
+        setLocalData((old) => old.map<TData>((row, index) =>
           index === rowIndex ? serverData![rowIndex] : row
         ));
       },
       saveServerData: (rowIndex) => {
-        setServerData!((old) => old.map<TData>((row, index) => 
+        setServerData((old) => old.map<TData>((row, index) => 
           index === rowIndex ? localData[rowIndex] : row
         ))
       },
@@ -57,7 +60,7 @@ export default function DataTable<TData>({
         }))
       },
       updateLocalData: (rowIndex, columnId, value) => {
-        setLocalData!((old) => old.map((row, index) => {
+        setLocalData((old) => old.map((row, index) => {
           if (index === rowIndex) {
             return {
               ...old[rowIndex],

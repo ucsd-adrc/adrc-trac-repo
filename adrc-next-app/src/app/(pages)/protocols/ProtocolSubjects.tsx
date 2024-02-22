@@ -23,12 +23,9 @@ export function ProtocolSubjects({
     <section>
       <DataTable<SubjReferredData> 
         editable
-        localData={localData} 
+        initialData={localData} 
         columns={ProtocolSubjectColumns}
-        setLocalData={setLocalData} 
         endpoint={ENDPOINTS.subject_referred}
-        serverData={serverData}
-        setServerData={setServerData}
       />
     </section>
   );

@@ -251,12 +251,9 @@ export function Recruitments({
           </div>
         </div>
         <DataTable<MedRecordData>
-          localData={localData}
+          initialData={localData}
           columns={MedicalRecordsColumns}
-          setLocalData={setLocalData}
           endpoint={ENDPOINTS.med_records}
-          serverData={serverData}
-          setServerData={setServerData}
         />
       </section>
     </div>

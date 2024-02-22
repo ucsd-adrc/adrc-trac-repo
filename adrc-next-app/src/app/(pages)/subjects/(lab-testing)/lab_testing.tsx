@@ -1,11 +1,10 @@
 'use client'
 import React from 'react';
-import { useMemo, useEffect, useState } from "react";
+import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns"
 import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
-import { ENDPOINTS, MAIN_PAGES, COMBOS} from "@/app/constants";
-import { getDataByID } from "@/lib/functions";
+import { ENDPOINTS, COMBOS} from "@/app/constants";
 import { useColumnData, useComboData } from '@/lib/hooks';
 
 export function Lab_Testing({
@@ -68,56 +67,44 @@ export function Lab_Testing({
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
-          localData={localMriData}
+          initialData={localMriData}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
           editable={true}
-          setLocalData={setLocalMriData}
-          serverData={serverMriData}
-          setServerData={setServerMriData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
-          localData={localLpData}
+          initialData={localLpData}
           columns={LabLpColumns({
             protocol_list: protocolSearchList
           })}
           editable={true}
-          setLocalData={setLocalLpData}
-          serverData={serverLpData}
-          setServerData={setServerLpData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
-          localData={localPetData}
+          initialData={localPetData}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
           editable={true}
-          setLocalData={setLocalPetData}
-          serverData={serverPetData}
-          setServerData={setServerPetData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
-          localData={localPwvData}
+          initialData={localPwvData}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
           editable={true}
-          setLocalData={setLocalPwvData}
-          serverData={serverPwvData}
-          setServerData={setServerPwvData}
         />
       </div>
     </div>

@@ -45,11 +45,8 @@ export function ProtocolsAssigned({
         <DataTable<SubjReferredData>
           editable
           columns={ProtocolAssignedColumns(ENUM_COMBOS)}
-          localData={data}
-          setLocalData={setData}
+          initialData={data}
           endpoint={ENDPOINTS.subject_referred}
-          serverData={originalData}
-          setServerData={setOriginalData}
         />
       </section>
     </div>
