@@ -273,7 +273,7 @@ const StaffInfo = ({
             <div className="flex-1 grid gap-3">
               <FormField
                 inputType="date"
-                labelName="inactiveDate"
+                labelName="inactive_date"
                 labelPrompt="Inactive"
                 defaultValue={staffData.inactive_date}
                 onBlur={changeHandler}
@@ -365,7 +365,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="email"
-                labelName="email_alternate"
+                labelName="email_primary"
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
@@ -375,7 +375,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="email"
-                labelName="altEmail"
+                labelName="email_alternate"
                 labelPrompt="Alternate Email"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
@@ -510,6 +510,7 @@ export default function Staff({
         </section>
         <section id="staffInfo">
           <StaffInfo 
+            key={data.id}
             staffId={data.id}
           />
         </section>
