@@ -92,7 +92,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'immed_1',
+      accessorKey: 'lm_immediate_recall',
       header: props => (
         <span className="lm-i-anchor-element">{'LM\u2011I'} 
         <Tooltip anchorSelect=".lm-i-anchor-element">
@@ -105,7 +105,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'delay_1',
+      accessorKey: 'lm_delayed_recall',
       header: props => (
         <span className="lm-d-anchor-element">{'LM\u2011D'} 
         <Tooltip anchorSelect=".lm-d-anchor-element">
@@ -118,7 +118,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'immed_2',
+      accessorKey: 'cs_immediate_recall',
       header: props => (
         <span className="cs-i-anchor-element">{'CS\u2011I'} 
         <Tooltip anchorSelect=".cs-i-anchor-element">
@@ -131,7 +131,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'delay_2',
+      accessorKey: 'cs_delayed_recall',
       header: props => (
         <span className="cs-d-anchor-element">{'CS\u2011D'} 
         <Tooltip anchorSelect=".cs-d-anchor-element">
@@ -174,7 +174,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'comment',
+      accessorKey: 'cog_comment',
       header: 'Comment',
       cell: info => {
         return <div>{info.getValue() as string}</div>

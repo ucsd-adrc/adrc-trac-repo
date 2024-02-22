@@ -26,7 +26,14 @@ SELECT
 	cdr_glob,
 	neuro_date,
 	neuro_dx,
-	visit_date
+	visit_date,
+	lm_immediate_recall,
+	lm_delayed_recall,
+	cs_immediate_recall,
+	cs_delayed_recall,
+	source_protocol,
+	cog_comment,
+	protocol_id
 `
 
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)

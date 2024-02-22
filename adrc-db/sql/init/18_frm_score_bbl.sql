@@ -13,4 +13,11 @@ add column cdr_date                             date,
 add column cdr_glob                             integer,
 -- add column neuro_date                           date,
 add column neuro_dx                             varchar(255),
-add column visit_date                           date;
+add column visit_date                           date,
+add column lm_immediate_recall                  varchar(255), --temp
+add column lm_delayed_recall                    varchar(255), --temp
+add column cs_immediate_recall                  varchar(255), --temp
+add column cs_delayed_recall                    varchar(255), --temp
+add column source_protocol                      integer,
+add column cog_comment                          varchar(255),
+add column protocol_id                          integer;
