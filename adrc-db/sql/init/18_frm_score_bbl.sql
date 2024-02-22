@@ -18,6 +18,6 @@ add column lm_immediate_recall                  varchar(255), --temp
 add column lm_delayed_recall                    varchar(255), --temp
 add column cs_immediate_recall                  varchar(255), --temp
 add column cs_delayed_recall                    varchar(255), --temp
+add column subjective_complaint                 varchar(255),
 add column source_protocol                      integer,
-add column cog_comment                          varchar(255),
-add column protocol_id                          integer;
+add column cog_comment                          varchar(255);

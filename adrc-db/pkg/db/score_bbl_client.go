@@ -32,8 +32,8 @@ SELECT
 	cs_immediate_recall,
 	cs_delayed_recall,
 	source_protocol,
-	cog_comment,
-	protocol_id
+	subjective_complaint,
+	cog_comment
 `
 
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)

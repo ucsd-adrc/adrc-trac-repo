@@ -30,8 +30,8 @@ type ScoreBbl struct {
 	Cs_immediate_recall			NullInt64		`tbl:"tbl_visits" json:"cs_immediate_recall"`
 	Cs_delayed_recall			NullInt64		`tbl:"tbl_visits" json:"cs_delayed_recall"`
 	Source_protocol				NullInt64		`tbl:"tbl_visits" json:"source_protocol"`
+	Subjective_complaint		NullString		`tbl:"tbl_visits" json:"subjective_complaint"`
 	Cog_comment					NullString		`tbl:"tbl_visits" json:"cog_comment"`
-	Protocol_id					NullInt64		`tbl:"tbl_visits" json:"protocol_id"`
 }
 
 type ScoreBblAccessor interface {
