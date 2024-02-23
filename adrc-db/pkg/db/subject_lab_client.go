@@ -267,7 +267,7 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 
 	query := fmt.Sprintf("%s\nFROM %s\nWHERE id = $1", selectClause, tableName)
 
-	err := s.DBClient.DB().Select(&subjectLab, query, id)
+	err := s.DBClient.DB().Get(&subjectLab, query, id)
 
 	return subjectLab, err
 }
