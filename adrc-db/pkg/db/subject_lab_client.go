@@ -71,7 +71,7 @@ type SubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.Subj
 
 func (s SubjectLabClient[T]) GetID(subjectLab T) (int64, error) {
 	value := reflect.ValueOf(subjectLab)
-	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(*domain.SubjectLab)
+	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(domain.SubjectLab)
 	if !ok {
 		return -1, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
 	}
@@ -295,7 +295,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab T, fields []string
 	tx := client.DBClient.DB().MustBegin()
 
 	value := reflect.ValueOf(subjectLab)
-	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(*domain.SubjectLab)
+	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(domain.SubjectLab)
 	if !ok {
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed to cast to SubjectLab: %T", subjectLab)
 	}
