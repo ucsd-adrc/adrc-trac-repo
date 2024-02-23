@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
@@ -26,13 +26,13 @@ export function ProtocolsAssigned({
     params
   )
 
-  const emptyComboState = useMemo(() => ({
-    [COMBOS.referral_src]: [DefaultComboData], 
-    [COMBOS.subject_referred_status]: [DefaultComboData],
-  }), []);
+  const comboTableNames = useMemo(() => ([
+    COMBOS.referral_src,
+    COMBOS.subject_referred_status,
+  ]), []);
 
-  const ENUM_COMBOS = useComboData<keyof typeof emptyComboState>(
-    emptyComboState
+  const ENUM_COMBOS = useComboData(
+    comboTableNames
   )
 
   return (

@@ -3,7 +3,7 @@ import React from 'react';
 import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns"
-import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
+import { DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
 import { ENDPOINTS, COMBOS} from "@/app/constants";
 import { useTableData, useComboData } from '@/lib/hooks';
 
@@ -50,16 +50,16 @@ export function Lab_Testing({
     [protocolList]
   )
 
-  const emptyComboState = useMemo(() => ({
-    [COMBOS.scanner_availability]: [DefaultComboData],
-    [COMBOS.scanner_type]: [DefaultComboData],
-    [COMBOS.scanner_location]: [DefaultComboData],
-    [COMBOS.subject_referred_status]: [DefaultComboData],
-    [COMBOS.pet_image_type]: [DefaultComboData]
-  }), [])
+  const comboTableNames = useMemo(() => ([
+    COMBOS.scanner_availability,
+    COMBOS.scanner_type,
+    COMBOS.scanner_location,
+    COMBOS.subject_referred_status,
+    COMBOS.pet_image_type,
+  ]), [])
 
   const ENUM_COMBOS = useComboData(
-    emptyComboState
+    comboTableNames,
   )
 
   return (

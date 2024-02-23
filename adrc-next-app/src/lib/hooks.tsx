@@ -1,59 +1,64 @@
-import { ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
 import { ComboData, DefaultComboData } from "./types";
 
+type ComboTableName = ValueOf<typeof COMBOS>
+type ComboDataMap = Record<ComboTableName, ComboData[]>
+type ComboEnumMap = Record<ComboTableName, string[]>
 /**
  * Custom hook that handles data retrieval and transformation for combo options
  * 
- * @template K - union type of all possible combo table names for page in question
- * @param emptyComboState - initial mapping of all combo tables to default data
+ * @param tableNames - combo table names to retrieve data for
  * @returns mapping of combo tables to transformed data after making API call
  */
-export function useComboData<K extends string>(
-  emptyComboState: Record<K, ComboData[]>
-): Record<K, string[]> {
-  // memoize the derived comboTableNames (keys)
-  const comboTables = useMemo(() => (
-    Object.keys(emptyComboState) as K[]
-  ), [emptyComboState])
+export function useComboData(
+  tableNames: ComboTableName[]
+): ComboEnumMap {
+  // memoized the derived initial mapping of tablenames to DefaultComboData
+  const initData = useMemo(() => (
+    tableNames.reduce<ComboDataMap>((initMap, tbl_name) => {
+      initMap[tbl_name] = [DefaultComboData]
+      return initMap
+    }, {} as ComboDataMap)
+  ), [tableNames])
 
   // maintain state for combo data retrieved from API call
   // maps comboTableNames to their API responses
-  const [comboData, setComboData] = useState(emptyComboState)
+  const [comboData, setComboData] = useState<ComboDataMap>(initData)
 
   // Fetch combo data when the list of comboTables to grab data changes
   // Promise.all executes the async commands in parallel
   // - generate list of fetches to perform
   // - setComboData once all fetches have responses
   useEffect(() => {
-    const fetches = comboTables.map(tbl_combo => (
+    const fetches = tableNames.map(tbl_combo => (
       getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboData)
     ))
 
     function handleResponses (responses: ComboData[][]) {
-      const newComboData = {} as Record<K, ComboData[]>
-      comboTables.forEach((tbl_combo, idx) => {
+      const newComboData = {} as ComboDataMap
+      tableNames.forEach((tbl_combo, idx) => {
         newComboData[tbl_combo] = responses[idx]
       })
       setComboData(newComboData)
     }
 
     Promise.all(fetches).then(handleResponses)
-  }, [comboTables])
+  }, [tableNames])
 
   // memoize the mapping of responses to values
-  const ENUM_COMBOS = useMemo<Record<K, string[]>>(() => {
-    const initialMap = {} as Record<K, string[]>
+  const ENUM_COMBOS = useMemo<ComboEnumMap>(() => {
+    const initialMap = {} as ComboEnumMap
 
-    comboTables.forEach(tbl_combo => {
+    tableNames.forEach(tbl_combo => {
       initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
     })
 
     return initialMap
-  },[comboData, comboTables])
+  },[comboData, tableNames])
 
   return ENUM_COMBOS
 }
