@@ -272,7 +272,7 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 	return subjectLab, err
 }
 
-func (client SubjectLabClient[T]) Update(id int64, subjectLab T, fields []string) (T, error) {
+func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []string) (T, error) {
 	var tableName string
 	var emptySubjectLab T
 
@@ -294,8 +294,8 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab T, fields []string
 	query := CreateUpdateQuery(tableName, subjectLab, fields)
 	tx := client.DBClient.DB().MustBegin()
 
-	value := reflect.ValueOf(subjectLab)
-	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(domain.SubjectLab)
+	value := reflect.ValueOf(subjectLab).Elem()
+	subjectLabPtr, ok := value.FieldByName("SubjectLab").Addr().Interface().(*domain.SubjectLab)
 	if !ok {
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed to cast to SubjectLab: %T", subjectLab)
 	}

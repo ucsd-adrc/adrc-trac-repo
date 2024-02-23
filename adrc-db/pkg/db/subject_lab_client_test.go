@@ -389,7 +389,7 @@ func TestSubjectLabMriClient_Update(t *testing.T) {
 				fieldNames = append(fieldNames, field)
 			}
 
-			got, err := subjectLabClient.Update(tc.id, tc.subjectLab, fieldNames)
+			got, err := subjectLabClient.Update(tc.id, &tc.subjectLab, fieldNames)
 			if (err != nil) != tc.wantErr {
 				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
 				return
