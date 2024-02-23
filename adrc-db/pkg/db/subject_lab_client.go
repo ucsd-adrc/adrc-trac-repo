@@ -297,7 +297,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab T, fields []string
 	value := reflect.ValueOf(subjectLab)
 	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(*domain.SubjectLab)
 	if !ok {
-		return emptySubjectLab, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed to cast to SubjectLab: %T", subjectLab)
 	}
 
 	subjectLabPtr.ID = id
