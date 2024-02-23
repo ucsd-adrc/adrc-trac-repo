@@ -4,7 +4,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { ProtocolSubjectColumns } from "@/app/columns";
 import { useTableData } from "@/lib/hooks";
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 
 export function ProtocolSubjects({
   protocol_id
