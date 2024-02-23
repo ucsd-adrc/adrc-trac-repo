@@ -250,7 +250,7 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 	var subjectLab T
 
 	var selectClause, tableName string
-	switch reflect.TypeOf(subjectLab).Elem() {
+	switch reflect.TypeOf([]T{subjectLab}).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
 		selectClause = labMriSelectClause
 		tableName = labMriTableName
