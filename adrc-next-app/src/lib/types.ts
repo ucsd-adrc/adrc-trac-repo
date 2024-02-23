@@ -381,6 +381,41 @@ export const DefaultSubjectRegistry = {
 
 export type SubjectRegistryData = typeof DefaultSubjectRegistry;
 
+export const DefaultSubjectLongitudinal = {
+  id: 0,
+	demographic_consent_version: "",
+	demographic_consent_version_date: "",
+	demographic_procedure_agree_consent_autopsy_signed: "",
+	demographic_procedure_agree_consent_imaging_signed: "",
+	demographic_procedure_agree_lumbar_puncture_signed: "",
+	wants_diagnosis: "",
+	wants_neuropsych: "",
+	feedback_to: "",
+	feedback_by_email: "",
+	release_records_signed: "",
+	release_records_physician: "",
+	anniversary_mo: "",
+	anniversary_day: "",
+	anniversary_yr: "",
+	next_appointment_mo: "",
+	next_appointment_yr: "",
+	// + NiaStatus
+	// + NiaStatusReason
+	// + NiaStatusDate
+	subject_status_adrc_xfer: {Bool:false, Valid:true},
+	subject_status_adrc_xfer_name: "",
+	// + SchedlingNotes
+	// + AdrcYear
+	// + VisitLocation
+	visit_notes: "",
+	informant: "",
+	dual_language_testing_required: {Bool:false, Valid:true},
+	ftd_forms: "",
+	dlb_forms: "",
+};
+
+export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+
 export const DefaultStaffInfoData = {
   create_data: "",
   id: 0,
