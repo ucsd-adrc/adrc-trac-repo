@@ -449,6 +449,26 @@ export const DefaultStaffInfoData = {
 } 
 export type StaffInfoData = typeof DefaultStaffInfoData
 
+export const DefaultCognitiveData = {
+  subject_id: 0,
+  ardc_visit_number: "",
+  date: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr: 0,
+  immed_1: 0,
+  delay_1: 0,
+  immed_2: 0,
+  delay_2: 0,
+  subjective_complaint: "",
+  clinical_impression: "",
+  adrc_diagnosis: "",
+  source_protocol: "",
+  comment: "",
+}
+export type CognitiveData = typeof DefaultCognitiveData
+
 export const DefaultComboData = {
   id: 0,
   enum: ""
