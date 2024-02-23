@@ -451,6 +451,7 @@ export function Longitudinal({
             labelName='demographic_consent_version'
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
+            datalist={Object.values(ENUM_CONSENT_VERS)}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
