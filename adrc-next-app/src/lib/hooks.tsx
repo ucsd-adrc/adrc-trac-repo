@@ -59,7 +59,7 @@ export function useComboData<K extends string>(
 }
 
 /**
- * Custom hook that handles data retrieval and storage for ColumnData
+ * Custom hook that handles data retrieval for TableData
  * 
  * @template Data - type of data to be retrieved and handled
  * 
@@ -67,27 +67,15 @@ export function useComboData<K extends string>(
  * @param endpoint - API endpoint to make data request to
  * @param defaultData - expected defaultData type to expect from endpoint
  * @param params - additional params to send when making data request
- * @returns states for localData as well as serverData
- * 
- * localData - tracks state of ColumnData within application only
- * serverData - tracks state of ColumnData within the database
- * 
- * Both are needed to keep proper track of ColumnData changes and
- * needed to revert localData or save serverData
+ * @returns data 
  */
-export function useColumnData<Data extends {id: number }>(
+export function useTableData<Data extends {id: number }>(
   id: number,
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
-): [
-  Data[],
-  Dispatch<SetStateAction<Data[]>>,
-  Data[],
-  Dispatch<SetStateAction<Data[]>>
-] {
-  const [localData, setLocalData] = useState<Data[]>([]);
-  const [serverData, setServerData] = useState<Data[]>([]);
+): Data[] {
+  const [data, setData] = useState<Data[]>([]);
 
   // fetch new data on ID change. 
   // all other dependencies expected to be constant 
@@ -103,17 +91,16 @@ export function useColumnData<Data extends {id: number }>(
       // getDataByID returns defaultData if response is empty (useful for form pages)
       // empty results should be displayed as such by tables though
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
-        setLocalData([])
+        setData([])
         return
       }
 
       // do a deep copy to ensure states track separate references
-      setLocalData(responseData)
-      setServerData([...responseData])
+      setData(responseData)
     })
   }, [defaultData, endpoint, id, params])
 
-  return [localData, setLocalData, serverData, setServerData]
+  return data
 }
 
 /**

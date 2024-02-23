@@ -5,7 +5,7 @@ import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns"
 import { DefaultComboData, DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
 import { ENDPOINTS, COMBOS} from "@/app/constants";
-import { useColumnData, useComboData } from '@/lib/hooks';
+import { useTableData, useComboData } from '@/lib/hooks';
 
 export function Lab_Testing({
   subject_id,
@@ -15,22 +15,22 @@ export function Lab_Testing({
   protocolList: ProtocolData[]
 }) {
 
-  const [localMriData, setLocalMriData, serverMriData, setServerMriData] = useColumnData<LabMriData>(
+  const mriTableData = useTableData<LabMriData>(
     subject_id,
     ENDPOINTS.subject_lab_mri,
     DefaultLabMriData
   )
-  const [localLpData, setLocalLpData, serverLpData, setServerLpData] = useColumnData<LabLpData>(
+  const lpTableData = useTableData<LabLpData>(
     subject_id,
     ENDPOINTS.subject_lab_lp,
     DefaultLabLpData
   )
-  const [localPetData, setLocalPetData, serverPetData, setServerPetData] = useColumnData<LabPetData>(
+  const petTableData = useTableData<LabPetData>(
     subject_id,
     ENDPOINTS.subject_lab_pet,
     DefaultLabPetData
   )
-  const [localPwvData, setLocalPwvData, serverPwvData, setServerPwvData] = useColumnData<LabPwvData>(
+  const pwvTableData = useTableData<LabPwvData>(
     subject_id,
     ENDPOINTS.subject_lab_pwv,
     DefaultLabPwvData
@@ -67,7 +67,7 @@ export function Lab_Testing({
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
-          initialData={localMriData}
+          initialData={mriTableData}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -78,7 +78,7 @@ export function Lab_Testing({
       <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
-          initialData={localLpData}
+          initialData={lpTableData}
           columns={LabLpColumns({
             protocol_list: protocolSearchList
           })}
@@ -88,7 +88,7 @@ export function Lab_Testing({
       <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
-          initialData={localPetData}
+          initialData={petTableData}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -99,7 +99,7 @@ export function Lab_Testing({
       <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
-          initialData={localPwvData}
+          initialData={pwvTableData}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList

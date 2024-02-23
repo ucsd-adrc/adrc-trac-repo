@@ -3,8 +3,8 @@ import DataTable from "@/components/ui/DataTable";
 import { ENDPOINTS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { ProtocolSubjectColumns } from "@/app/columns";
-import { useColumnData } from "@/lib/hooks";
-import { useMemo } from "react";
+import { useTableData } from "@/lib/hooks";
+import { useCallback, useMemo } from "react";
 
 export function ProtocolSubjects({
   protocol_id
@@ -12,7 +12,7 @@ export function ProtocolSubjects({
   protocol_id: number
 }) {
   const params = useMemo(() => ({ queryBy: 'protocol' }), [])
-  const [localData, setLocalData, serverData, setServerData] = useColumnData<SubjReferredData>(
+  const tableData = useTableData<SubjReferredData>(
     protocol_id,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
@@ -23,7 +23,7 @@ export function ProtocolSubjects({
     <section>
       <DataTable<SubjReferredData> 
         editable
-        initialData={localData} 
+        initialData={tableData} 
         columns={ProtocolSubjectColumns}
         endpoint={ENDPOINTS.subject_referred}
       />

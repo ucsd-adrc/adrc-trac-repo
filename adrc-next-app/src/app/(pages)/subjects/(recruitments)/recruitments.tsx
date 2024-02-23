@@ -12,7 +12,7 @@ import {
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler, useColumnData } from "@/lib/hooks";
+import { useChangeHandler, useTableData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 
 export function ContactsButton() {
@@ -46,7 +46,7 @@ export function Recruitments({
   }, [setRecruitmentData, subjectID]);
 
 
-  const [localData, setLocalData, serverData, setServerData] = useColumnData<MedRecordData>(
+  const tableData = useTableData<MedRecordData>(
     subjectID,
     ENDPOINTS.med_records,
     DefaultMedRecordData
@@ -251,7 +251,7 @@ export function Recruitments({
           </div>
         </div>
         <DataTable<MedRecordData>
-          initialData={localData}
+          initialData={tableData}
           columns={MedicalRecordsColumns}
           endpoint={ENDPOINTS.med_records}
         />

@@ -21,10 +21,14 @@ export default function DataTable<TData>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
 
-  // separate states for tracking data within application (local) and database (server)
-  const [localData, setLocalData] = useState([...initialData]);
-  const [serverData, setServerData] = useState([...initialData]);
+  // separate states for tracking data (needed for proper saves and reverts)
+  // * localData - tracks state of ColumnData within application only
+  // * serverData - tracks state of ColumnData within the database
+  const [localData, setLocalData] = useState<TData[]>([]);
+  const [serverData, setServerData] = useState<TData[]>([]);
 
+  // Refresh data when initialData changes
+  // - relies on encapsulating component to handle API calls for data refresh
   useEffect(() => {
     setLocalData([...initialData])
     setServerData([...initialData])

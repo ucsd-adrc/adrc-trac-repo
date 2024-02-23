@@ -5,7 +5,7 @@ import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { DefaultComboData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
-import { useColumnData, useComboData } from "@/lib/hooks";
+import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
   return <button className="btn btn-padding self-end">ADRC #</button>;
@@ -19,7 +19,7 @@ export function ProtocolsAssigned({
 
   const params = useMemo(() => ({ queryBy: 'subject' }), [])
 
-  const [data, setData, originalData, setOriginalData] = useColumnData<SubjReferredData>(
+  const tableData = useTableData<SubjReferredData>(
     subject_id,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
@@ -45,7 +45,7 @@ export function ProtocolsAssigned({
         <DataTable<SubjReferredData>
           editable
           columns={ProtocolAssignedColumns(ENUM_COMBOS)}
-          initialData={data}
+          initialData={tableData}
           endpoint={ENDPOINTS.subject_referred}
         />
       </section>
