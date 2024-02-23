@@ -18,6 +18,8 @@ export const ENDPOINTS = {
   contacts: `${BASE_URL}/contacts`,
   subject_demographics: `${BASE_URL}/subject_demographics`,
   subject_registry: `${BASE_URL}/subject_registry`,
+  subject_cognitive: `${BASE_URL}/subject_cognitive`,
+  score_bbl: `${BASE_URL}/score_bbl`,
   subject_longitudinal: `${BASE_URL}/longitudinal`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
