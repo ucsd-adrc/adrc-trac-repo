@@ -4,7 +4,7 @@ import Dropdown from "@/components/ui/dropdown";
 import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { DefaultStaffData, DefaultStaffInfoData, getFullName, StaffData, StaffInfoData } from "@/lib/types";
+import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
 
