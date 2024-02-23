@@ -3,11 +3,10 @@ import { DateCell, InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
-import { LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData } from "@/lib/types";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
-type PartialComboParams = Partial<Record<ValueOf<typeof COMBOS>, string[]>>
 
 export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
   {
@@ -102,7 +101,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
 export function ProtocolAssignedColumns({
   combo_referral_src, 
   combo_referred_status
-}: PartialComboParams): ColumnDef<SubjReferredData>[] {
+}: ComboEnumMap): ColumnDef<SubjReferredData>[] {
   return [
     {
       accessorKey: 'protocol_title',
@@ -228,7 +227,7 @@ export function LabMriColumns({
   protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
 }: {
   protocol_list: {[key: number]: string}
-} & PartialComboParams): ColumnDef<LabMriData>[] {
+} & ComboEnumMap): ColumnDef<LabMriData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -407,7 +406,7 @@ export function LabPetColumns({
   protocol_list, combo_pet_image_type, combo_scanner_availability,
 }: {
   protocol_list: {[key: number]: string}
-} & PartialComboParams): ColumnDef<LabPetData>[] {
+} & ComboEnumMap): ColumnDef<LabPetData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -453,7 +452,7 @@ export function LabPulseColumns({
   protocol_list, combo_referred_status,
 }: {
   protocol_list: {[key: number]: string}
-} & PartialComboParams): ColumnDef<LabPwvData>[] {
+} & ComboEnumMap): ColumnDef<LabPwvData>[] {
   return [
     {
       accessorKey: 'protocol_id',

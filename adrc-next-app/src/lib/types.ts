@@ -1,4 +1,4 @@
-import { ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { RowData } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { HTMLInputTypeAttribute, HTMLProps } from "react";
@@ -25,6 +25,9 @@ declare module '@tanstack/react-table' {
   }
 }
 
+export type ComboTableName = ValueOf<typeof COMBOS>
+export type ComboDataMap = Record<ComboTableName, ComboData[]>
+export type ComboEnumMap = Record<ComboTableName, string[]>
 
 export const DefaultSubjectData = {
   id: 1,

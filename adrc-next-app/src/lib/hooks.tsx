@@ -1,13 +1,10 @@
-import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import { ComboData, DefaultComboData } from "./types";
+import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
 
-type ComboTableName = ValueOf<typeof COMBOS>
-type ComboDataMap = Record<ComboTableName, ComboData[]>
-type ComboEnumMap = Record<ComboTableName, string[]>
 /**
  * Custom hook that handles data retrieval and transformation for combo options
  * 
