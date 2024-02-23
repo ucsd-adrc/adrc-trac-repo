@@ -4,40 +4,14 @@ import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from '@/components/ui/dropdown';
 import FormField from '@/components/ui/formfield';
-import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from '@/app/constants';
+import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP, ENUM_COMBO_YES_NO_NA, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_VISITS_COMP_MADE } from '@/app/constants';
 import { 
   ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
 } from "@/app/constants";
-import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData } from "@/lib/types";
+import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
-import { ENDPOINTS } from "@/app/constants";
-
-
-type VisitData = {
-  adrcYear: string,
-  udsYear: string,
-  nurseExamDate: string,
-  nurse: string,
-  neuroDate: string,
-  mdName: string,
-  psychometryDate: string,
-  psychometrist: string,
-  biometricsDate: string,
-  biometrist: string,
-  ncradCollected: string,
-  mcradSent: string,
-  localLabSent: string,
-  note: string,
-  diagnosisCallMade: string,
-  diagnosisCallNote: string,
-  diagnosisLetterSent: string,
-  feedbackLetterSent: string,
-  appointmentLetterSent: string,
-  transportationProvided: string,
-  voucherOffered: string,
-  voucherNote: string,
-};
+import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -405,39 +379,50 @@ export function Longitudinal({
         setSubjectLongitudinal(longitudinalInfo[0])
     })();
     }, [setSubjectLongitudinal, subjectID]);
-  const [data, setData] = useState<VisitData[]>([]);
-  console.log(subjectLongitudinal)
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
   [staffList]
   )
 
-  const newRow: VisitData = {
-    adrcYear: '',
-    udsYear: '',
-    nurseExamDate: '',
-    nurse: "",
-    neuroDate: '',
-    mdName: '',
-    psychometryDate: '',
-    psychometrist: '',
-    biometricsDate: '',
-    biometrist: '',
-    ncradCollected: '',
-    mcradSent: '',
-    localLabSent: '',
-    note: '',
-    diagnosisCallMade: '',
-    diagnosisCallNote: '',
-    diagnosisLetterSent: '',
-    feedbackLetterSent: '',
-    appointmentLetterSent: '',
-    transportationProvided: '',
-    voucherOffered: '',
-    voucherNote: '',
-  };
+  const [visitsData, setVisitsData] = useState<VisitsData[]>([])
 
+  useEffect(() => {
+    (async () => {
+      const visitsInfo = await getDataByID<VisitsData>(
+        subjectID,
+        ENDPOINTS.visits,
+        {
+          ...DefaultVisitsData, 
+          subject_id: subjectID
+        } 
+      )
+
+      if (JSON.stringify(visitsInfo) === JSON.stringify([DefaultVisitsData])) {
+        setVisitsData([])
+        return
+      }
+
+      // convert from JSON results --> table data
+      const table_data: VisitsData[] = visitsInfo.map(visitsDataEntry => ({
+        ...visitsDataEntry,
+        link: `${MAIN_PAGES.Subjects}?id=${visitsDataEntry.subject_id}`,
+        del: ''
+      }))
+
+      setVisitsData(table_data)
+    })();
+  }, [subjectID])
+
+  console.log(visitsData)
+
+  const visitsColumns = columns({
+    physicianSearchList: physicianSearchList,
+    combo_yes_no_na: Object.values(ENUM_COMBO_YES_NO_NA),
+    combo_yes_no_maybe: Object.values(ENUM_COMBO_YES_NO_MAYBE),
+    combo_feedback_letter_sent: Object.values(ENUM_COMBO_FEEDBACK_LETTER_SENT),
+    combo_comp_made: Object.values(ENUM_VISITS_COMP_MADE)
+})
 
   return (
     
@@ -451,6 +436,7 @@ export function Longitudinal({
             labelName='demographic_consent_version'
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
+            datalist={Object.values(ENUM_CONSENT_VERS)}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
@@ -523,11 +509,11 @@ export function Longitudinal({
       </div>
      
       <div className='flex'>
-        <DataTable<VisitData>
-          data={data}
-          columns={columns}
+        <DataTable<VisitsData>
+          data={visitsData}
+          columns={visitsColumns}
           editable={true}
-          setData={setData}
+          setData={setVisitsData}
         />
       </div>
 

@@ -19,6 +19,7 @@ export const ENDPOINTS = {
   subject_demographics: `${BASE_URL}/subject_demographics`,
   subject_registry: `${BASE_URL}/subject_registry`,
   subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
 } as const
@@ -47,7 +48,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')}
+    defaultValue={info.getValue() != null ?　(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, ''):''}
   />);
 }
 
@@ -253,6 +254,14 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
   dual_lang_testing_required: boolean,
 }) => ({
   "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+})
+
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -594,4 +603,22 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   1: 'Yes',
   3: 'Maybe',
   4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
 }
