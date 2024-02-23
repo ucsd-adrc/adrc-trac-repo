@@ -9,7 +9,7 @@ import {
   ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
 } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
-import { getDataByID, getRefPhysicianName } from "@/lib/functions";
+import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 
@@ -385,6 +385,17 @@ export function Longitudinal({
   [staffList]
   )
 
+  const physicianSearchIdList = useMemo(() => 
+  staffList.filter(staff => staff.is_active)
+    .map(getRefPhysicianIdName)
+    .sort((a, b) => a.name >= b.name ? 1 : -1)
+    .reduce((acc: { [key: number]: string }, physician) => {
+      acc[physician.id] = physician.name
+      return acc
+    }, {0: ""}),
+  [staffList]
+  )
+
   const [visitsData, setVisitsData] = useState<VisitsData[]>([])
 
   useEffect(() => {
@@ -414,10 +425,8 @@ export function Longitudinal({
     })();
   }, [subjectID])
 
-  console.log(visitsData)
-
   const visitsColumns = columns({
-    physicianSearchList: physicianSearchList,
+    physicianSearchList: physicianSearchIdList,
     combo_yes_no_na: Object.values(ENUM_COMBO_YES_NO_NA),
     combo_yes_no_maybe: Object.values(ENUM_COMBO_YES_NO_MAYBE),
     combo_feedback_letter_sent: Object.values(ENUM_COMBO_FEEDBACK_LETTER_SENT),

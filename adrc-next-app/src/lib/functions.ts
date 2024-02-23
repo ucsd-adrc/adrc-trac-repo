@@ -8,6 +8,11 @@ export function getRefPhysicianName(data: StaffData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
 }
 
+export function getRefPhysicianIdName(data: StaffData) {
+  return {id: data.id,
+          name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`}
+}
+
 export function getInvestigatorName(data: StaffData) {
   return `${data.last_name}, ${data.first_name} ${data.credentials}`
 }

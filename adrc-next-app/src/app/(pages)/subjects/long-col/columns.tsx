@@ -5,12 +5,6 @@ import FormField from "@/components/ui/formfield";
 import { VisitsData } from "@/lib/types";
 import { CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants";
 
-const nurseDatalist = ['Nurse1', 'Nurse2', 'Nurse3'];
-const mdNameDatalist = ['MD1', 'MD2', 'MD3'];
-const psychometristDatalist = ['Psychometrist1', 'Psychometrist2', 'Psychometrist3'];
-const biometristDatalist = ['Biometrist1', 'Biometrist2', 'Biometrist3'];
-const confirmation = ['','Yes', 'No'];
-
 
 export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_maybe, combo_feedback_letter_sent, combo_comp_made}: {
   physicianSearchList: {[key: number] : string}
@@ -44,6 +38,7 @@ export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_mayb
           labelName={'visit_coordinator'}
           labelPrompt={''}
           datalist={physicianSearchList}
+          byID
           defaultValue={info.getValue() as string} />
       ),
     },
@@ -59,6 +54,7 @@ export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_mayb
           labelName={'visit_md'}
           labelPrompt={''}
           datalist={physicianSearchList}
+          byID
           defaultValue={info.getValue() as string} />
       ), 
     },
@@ -74,6 +70,7 @@ export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_mayb
           labelName={'visit_psychometrist'}
           labelPrompt={''}
           datalist={physicianSearchList}
+          byID
           defaultValue={info.getValue() as string} />
       ), 
     },
@@ -89,6 +86,7 @@ export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_mayb
           labelName={'visit_biometrist'}
           labelPrompt={''}
           datalist={physicianSearchList}
+          byID
           defaultValue={info.getValue() as string} />
       ), 
     },
