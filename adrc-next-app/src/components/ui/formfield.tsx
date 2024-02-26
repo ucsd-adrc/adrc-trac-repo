@@ -11,7 +11,7 @@ export default function FormField({
   rows = 2,
   checkOptionsMap = {},
   radioOptionsMap = {},
-  defaultValue,
+  defaultValue = "",
   readOnly = false,
   flipped = false,
   disabled = false,

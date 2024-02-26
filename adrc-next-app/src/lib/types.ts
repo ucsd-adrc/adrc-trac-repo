@@ -381,6 +381,41 @@ export const DefaultSubjectRegistry = {
 
 export type SubjectRegistryData = typeof DefaultSubjectRegistry;
 
+export const DefaultSubjectLongitudinal = {
+  id: 0,
+	demographic_consent_version: "",
+	demographic_consent_version_date: "",
+	demographic_procedure_agree_consent_autopsy_signed: "",
+	demographic_procedure_agree_consent_imaging_signed: "",
+	demographic_procedure_agree_lumbar_puncture_signed: "",
+	wants_diagnosis: "",
+	wants_neuropsych: "",
+	feedback_to: "",
+	feedback_by_email: "",
+	release_records_signed: "",
+	release_records_physician: "",
+	anniversary_mo: "",
+	anniversary_day: "",
+	anniversary_yr: "",
+	next_appointment_mo: "",
+	next_appointment_yr: "",
+	// + NiaStatus
+	// + NiaStatusReason
+	// + NiaStatusDate
+	subject_status_adrc_xfer: {Bool:false, Valid:true},
+	subject_status_adrc_xfer_name: "",
+	// + SchedlingNotes
+	// + AdrcYear
+	// + VisitLocation
+	visit_notes: "",
+	informant: "",
+	dual_language_testing_required: {Bool:false, Valid:true},
+	ftd_forms: "",
+	dlb_forms: "",
+};
+
+export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+
 export const DefaultStaffInfoData = {
   create_data: "",
   id: 0,
@@ -419,6 +454,26 @@ export const DefaultStaffInfoData = {
   visit_notes: "",
 } 
 export type StaffInfoData = typeof DefaultStaffInfoData
+
+export const DefaultCognitiveData = {
+  subject_id: 0,
+  ardc_visit_number: "",
+  date: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr: 0,
+  immed_1: 0,
+  delay_1: 0,
+  immed_2: 0,
+  delay_2: 0,
+  subjective_complaint: "",
+  clinical_impression: "",
+  adrc_diagnosis: "",
+  source_protocol: "",
+  comment: "",
+}
+export type CognitiveData = typeof DefaultCognitiveData
 
 export const DefaultComboData = {
   id: 0,
