@@ -5,7 +5,7 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  regtry_id: 0,
+  subject_adrcid: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
@@ -65,7 +65,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  regtry_id: 0,
+  subject_adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   recruitment_referring_physician_name: "",
@@ -448,7 +448,7 @@ export type ComboData = typeof DefaultComboData
 
 export const DefaultAutopsyReportData = {
   id: "",
-  regtry_id: "",
+  subject_adrcid: "",
   first_name: "",
   middle_name: "",
   last_name: "",
