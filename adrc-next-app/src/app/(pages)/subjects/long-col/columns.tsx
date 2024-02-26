@@ -102,7 +102,7 @@ export function columns({physicianSearchList, combo_yes_no_na, combo_yes_no_mayb
       header: 'Local Lab Sent',
       cell: DateCell<VisitsData>
     },
-    { accessorKey: 'note', 
+    { accessorKey: 'notes', 
       header: 'Note',
       cell: info => {
         return <input title='Note' type='text' defaultValue={info.getValue() as string} />
