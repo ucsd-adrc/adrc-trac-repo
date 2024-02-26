@@ -48,7 +48,7 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   return (<input
     title={info.column.columnDef.header as string}
     type='date'
-    defaultValue={(info.getValue() as string).replace(/T\d\d(:\d\d)*$/, '')}
+    defaultValue={((info.getValue() as string) || "").replace(/T\d\d(:\d\d)*$/, '')}
   />);
 }
 

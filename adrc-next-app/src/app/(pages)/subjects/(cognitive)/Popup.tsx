@@ -2,26 +2,33 @@
 
 import React, { useState, ChangeEvent } from "react";
 
-type DuplicateDataItem = {
-  ardc_visit_number: string;
-  date: string;
-  mmse: [number, string];
-  moca: [number, string];
-  drs: [number, string];
-  cdr: [number, string];
-  immed_1: [number, string];
-  delay_1: [number, string];
-  immed_2: [number, string];
-  delay_2: [number, string];
-  subjective_complaint: [string, string];
-  clinical_impression: [string, string];
-  adrc_diagnosis: string;
+type CognitiveData = {
+  subject_id: number;
+  yr_in_study: string; // adrc visit number; should this be a number???
+  mmse_date: string;
+  mmse: number;
+  moca_date: string;
+  moca: number;
+  drs_date: string;
+  drs: number;
+  dx_date: string;
+  dx: number; // adrc diagnosis
+  cdr_date: string;
+  cdr_glob: number; // CDR
+  neuro_date: string;
+  neuro_dx: number; // clinical impression
+  visit_date: string; // Date
+  lm_immediate_recall: number;
+  lm_delayed_recall: number;
+  cs_immediate_recall: number;
+  cs_delayed_recall: number;
   source_protocol: string;
-  comment: string;
+  subjective_complaint: string;
+  cog_comment: string;
 };
 
 interface PopupProps {
-  rowData: DuplicateDataItem;
+  rowData: CognitiveData;
   togglePopup_display: () => void;
   updateData: (dataArray: { labelName: string; date: string; value: any }[],
     dateArray: string,
@@ -38,7 +45,7 @@ interface FormField {
   thirdfield?: boolean;
 }
 
-const convertRowDataToDataArray = (rowData: DuplicateDataItem): { labelName: string; date: string; value: any }[] => {
+const convertRowDataToDataArray = (rowData: CognitiveData): { labelName: string; date: string; value: any }[] => {
   const dataArray: { labelName: string; date: string; value: any }[] = [];
 
   Object.keys(rowData).forEach((key) => {
@@ -74,8 +81,8 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
     { labelName: "delay_2", thirdfield: true },
     // Add more dropdown fields here
   ];
-  const [editedRowData, setEditedRowData] = useState<DuplicateDataItem>({ ...rowData });
-  const [adrcVal, setAdrcVal] = useState<boolean>(!(editedRowData.ardc_visit_number == ""));
+  const [editedRowData, setEditedRowData] = useState<CognitiveData>({ ...rowData });
+  const [adrcVal, setAdrcVal] = useState<boolean>(!(editedRowData.yr_in_study == ""));
 
 
   const handleInputChange = (
@@ -87,9 +94,9 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
   
     setEditedRowData((prevData) => {
       const updatedValue =
-        valueType === "value" ? (newValue as string) : (prevData[labelName as keyof DuplicateDataItem][0] as string);
+        valueType === "value" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][0] as string);
       const updatedDate =
-        valueType === "date" ? (newValue as string) : (prevData[labelName as keyof DuplicateDataItem][1] as string);
+        valueType === "date" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][1] as string);
 
       return {
         ...prevData,
@@ -106,9 +113,9 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
     // Close the popup 
     togglePopup_display();
   };
-  const [visitDate, setVisitDate] = useState<string>(rowData.date);
+  const [visitDate, setVisitDate] = useState<string>(rowData.visit_date);
   const [source, setSource] = useState<string>(rowData.source_protocol);
-  const [comment, setComment] = useState<string>(rowData.comment);
+  const [comment, setComment] = useState<string>(rowData.cog_comment);
   return (
     <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
@@ -163,13 +170,13 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
               <p className="w-40 md:w-48 lg:w-56">{field.labelName}</p>
               <input
                 type="text"
-                value={editedRowData[field.labelName as keyof DuplicateDataItem]?.[0]}
+                value={editedRowData[field.labelName as keyof CognitiveData]?.[0]}
                 onChange={(e) => handleInputChange(e, field.labelName, "value")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />
               <input
                 type="date"
-                value={editedRowData[field.labelName as keyof DuplicateDataItem]?.[1]}
+                value={editedRowData[field.labelName as keyof CognitiveData]?.[1]}
                 onChange={(e) => handleInputChange(e, field.labelName, "date")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />

@@ -2,24 +2,30 @@ import { DateCell, LinkCell } from "@/app/constants";
 import { ColumnDef } from "@tanstack/react-table";
 import { Tooltip } from 'react-tooltip'
 
-export interface CognitiveData {
-  subject_id: number,
-  ardc_visit_number: string,
-  date: string,
-  mmse: number,
-  moca: number,
-  drs: number,
-  cdr: number,
-  immed_1: number,
-  delay_1: number,
-  immed_2: number,
-  delay_2: number,
-  subjective_complaint: string,
-  clinical_impression: string,
-  adrc_diagnosis: string,
-  source_protocol: string,
-  comment: string
-}
+type CognitiveData = {
+    subject_id: number;
+    yr_in_study: string; // adrc visit number; should this be a number???
+    mmse_date: string;
+    mmse: number;
+    moca_date: string;
+    moca: number;
+    drs_date: string;
+    drs: number;
+    dx_date: string;
+    dx: number; // adrc diagnosis
+    cdr_date: string;
+    cdr_glob: number; // CDR
+    neuro_date: string;
+    neuro_dx: number; // clinical impression
+    visit_date: string; // Date
+    lm_immediate_recall: number;
+    lm_delayed_recall: number;
+    cs_immediate_recall: number;
+    cs_delayed_recall: number;
+    source_protocol: string;
+    subjective_complaint: string;
+    cog_comment: string;
+  };
 
 export function columns({} : {}) : ColumnDef<CognitiveData>[] {
   return [
@@ -31,7 +37,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       }
     },
     {
-      accessorKey: 'visit_date', // CHANGE TO visit_date
+      accessorKey: 'visit_date',
       header: 'Date',
       cell: DateCell<CognitiveData>
     },
@@ -45,8 +51,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input className="w-10" title='MMSE' type='text' defaultValue={info.getValue() as string
-        } />
+        return <div>{info.getValue() as string}</div>
       }
     },
     {
@@ -59,8 +64,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input className="w-10" title='MoCA' type='text' defaultValue={info.getValue() as string
-        } />
+        return <div>{info.getValue() as string}</div>
       }
     },
     {
@@ -73,8 +77,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input className="w-10" title='DRS' type='text' defaultValue={info.getValue() as string
-        } />
+        return <div>{info.getValue() as string}</div>
       }
     },
     {
@@ -87,8 +90,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <input className="w-10" title='CDR' type='text' defaultValue={info.getValue() as string
-        } />
+        return <div>{info.getValue() as string}</div>
       }
     },
     {
@@ -154,16 +156,14 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       accessorKey: 'neuro_dx',
       header: 'Clinical Impression',
       cell: info => {
-        return <input title='Clinical Impression' type='text' defaultValue={info.getValue() as string
-        } />
+        return <input title='Clinical Impression' type='text' defaultValue={info.getValue() as string} />
       }
     },
     {
       accessorKey: 'dx',
       header: 'ADRC Diagnosis',
       cell: info => {
-        return <input title='ADRC Diagnosis' type='text' defaultValue={info.getValue() as string
-        } />
+        return <input title='ADRC Diagnosis' type='text' defaultValue={info.getValue() as string} />
       }
     },
     {
