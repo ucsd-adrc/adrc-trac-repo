@@ -233,7 +233,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="text"
-                labelName="medGrp"
+                labelName="medical_group"
                 labelPrompt="Medical Group"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.medical_group}
@@ -242,7 +242,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="text"
-                labelName="spec"
+                labelName="outreach_speciality"
                 labelPrompt="Specialty"
                 labelStyles={staffAffilStyles}
                 defaultValue={staffData.outreach_speciality}
@@ -261,7 +261,7 @@ const StaffInfo = ({
                 />
                 <FormField
                   inputType="number"
-                  labelName="mailCode"
+                  labelName="ucsd_mail_code"
                   labelPrompt="Mail Code"
                   labelStyles={staffAffilStyles}
                   defaultValue={staffData.ucsd_mail_code}
@@ -316,7 +316,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="number"
-                labelName="primExt"
+                labelName="tel_primary_ext"
                 labelPrompt="Ext"
                 className="col-span-1 grid gap-1"
                 defaultValue={staffData.tel_primary_ext}
@@ -342,7 +342,7 @@ const StaffInfo = ({
               <br />
               <FormField
                 inputType="text"
-                labelName="primFaxNote"
+                labelName="fax_primary_note"
                 labelPrompt=""
                 className="flex col-span-2"
                 defaultValue={staffData.fax_primary_note}
@@ -385,7 +385,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="url"
-                labelName="webSite"
+                labelName="staff_url"
                 labelPrompt="Website"
                 labelStyles={contactInfoStyles}
                 className="col-span-7 flex gap-3 justify-between"
@@ -404,7 +404,7 @@ const StaffInfo = ({
               <div className="flex-1 space-y-3">
                 <FormField
                   inputType="text"
-                  labelName="street1"
+                  labelName="address1_street1"
                   labelPrompt="Street 1"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street1}
@@ -413,7 +413,7 @@ const StaffInfo = ({
                 />
                 <FormField
                   inputType="text"
-                  labelName="street2"
+                  labelName="address1_street2"
                   labelPrompt="Street 2"
                   labelStyles={primInfoStyles}
                   defaultValue={staffData.address1_street2}
@@ -425,7 +425,7 @@ const StaffInfo = ({
             <div className="flex gap-3">
               <FormField
                 inputType="text"
-                labelName="city"
+                labelName="address1_city"
                 labelPrompt="City"
                 labelStyles={primInfoStyles}
                 className="flex-1 flex gap-3 justify-between"
@@ -443,7 +443,7 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="number"
-                labelName="zip"
+                labelName="address1_zip"
                 labelPrompt="Zip"
                 inputStyles="w-24"
                 defaultValue={staffData.address1_zip}
@@ -459,7 +459,7 @@ const StaffInfo = ({
           <div className={sectionStyles + " space-y-3"}>
             <FormField
               inputType="date"
-              labelName="visitDate"
+              labelName="outreach_visit_date"
               labelPrompt="Date outreach visit made"
               defaultValue={staffData.outreach_visit_date}
               onBlur={changeHandler}
@@ -467,7 +467,7 @@ const StaffInfo = ({
             />
             <FormField
               inputType="textarea"
-              labelName="visitNotes"
+              labelName="visit_notes"
               labelPrompt="Visit notes"
               className="grid gap-1"
               defaultValue={staffData.visit_notes}
