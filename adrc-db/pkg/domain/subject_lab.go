@@ -53,7 +53,7 @@ type SubjectLabPwv struct {
 }
 
 type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {
-	GetID(T) (int64, error)
+	GetSubjectLabPtr(*T) (*SubjectLab, error)
 	ReadBySubjectID(id int64) ([]T, error)
 	ReadAll() ([]T, error)
 	ReadRange(int64, int64) ([]T, int64, error)

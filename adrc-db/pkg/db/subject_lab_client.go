@@ -69,13 +69,13 @@ type SubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.Subj
 	DBClient domain.DBAccessor
 }
 
-func (s SubjectLabClient[T]) GetID(subjectLab T) (int64, error) {
-	value := reflect.ValueOf(subjectLab)
-	subjectLabPtr, ok := value.FieldByName("SubjectLab").Interface().(domain.SubjectLab)
+func (s SubjectLabClient[T]) GetSubjectLabPtr(subjectLab *T) (*domain.SubjectLab, error) {
+	value := reflect.ValueOf(subjectLab).Elem()
+	subjectLabPtr, ok := value.FieldByName("SubjectLab").Addr().Interface().(*domain.SubjectLab)
 	if !ok {
-		return -1, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
+		return &domain.SubjectLab{}, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
 	}
-	return subjectLabPtr.ID, nil
+	return subjectLabPtr, nil
 }
 
 func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
@@ -294,10 +294,9 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	query := CreateUpdateQuery(tableName, subjectLab, fields)
 	tx := client.DBClient.DB().MustBegin()
 
-	value := reflect.ValueOf(subjectLab).Elem()
-	subjectLabPtr, ok := value.FieldByName("SubjectLab").Addr().Interface().(*domain.SubjectLab)
-	if !ok {
-		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed to cast to SubjectLab: %T", subjectLab)
+	subjectLabPtr, err := client.GetSubjectLabPtr(subjectLab)
+	if err != nil {
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
 	}
 
 	subjectLabPtr.ID = id
