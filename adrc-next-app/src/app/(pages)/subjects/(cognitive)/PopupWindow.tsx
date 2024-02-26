@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import Dropdown from "@/components/ui/dropdown";
+import { ENUM_COGNITIVE_CLINICAL_IMPRESSION, ENUM_COGNITIVE_SOURCE } from "@/app/constants";
 
 type CognitiveData = {
     ardc_visit_number: string;
@@ -161,6 +162,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       labelName="source"
                       labelPrompt="Source"
                       labelStyles="w-[8rem]"
+                      datalist={ENUM_COGNITIVE_SOURCE}
                       className="grid gap-1"
                       defaultValue={""}
                       onChange={changeHandler}
@@ -210,11 +212,13 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                           
                         }}
                       />
+                      
                       {field.labelName === "Subjective Complaint" || field.labelName === "Clinical Impression" ? (
                         <Dropdown
                           labelName=""
                           labelPrompt=""
                           labelStyles="w-[0rem]"
+                          datalist={field.labelName === "Clinical Impression" ? (ENUM_COGNITIVE_CLINICAL_IMPRESSION) : ""}
                           defaultValue={""}
                           inputStyles="w-[10rem] text-clip overflow-hidden"
                           onChange={changeHandler}
