@@ -82,6 +82,12 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
+	subjectLabPtr, err := s.GetSubjectLabPtr(&subjectLab)
+	if err != nil {
+		return -1, fmt.Errorf("subjectLabClient.Create failed while calling GetID: %s", err)
+	}
+	fmt.Printf("%d", subjectLabPtr.SubjectID)
+
 	var tableName string
 
 	switch reflect.TypeOf([]T{}).Elem() {
