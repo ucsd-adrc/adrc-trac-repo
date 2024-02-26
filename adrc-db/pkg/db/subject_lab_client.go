@@ -88,7 +88,7 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 	}
 	fmt.Printf("%d", subjectLabPtr.SubjectID)
 
-	var tableName string
+	/*var tableName string
 
 	switch reflect.TypeOf([]T{}).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
@@ -99,9 +99,23 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 		tableName = labPwvTableName
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		tableName = labPetTableName
+	}*/
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
+	if err != nil {
+		return -1, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
 	}
 
-	query := CreateInsertQuery(tableName, subjectLab)
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectLab); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	/*query := CreateInsertQuery(tableName, subjectLab)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
 		return -1, fmt.Errorf("subjectLabClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
@@ -112,7 +126,7 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 			return -1, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
 		return -1, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-	}
+	}*/
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		return -1, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
@@ -318,6 +332,25 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	}
 
 	return client.readByID(id)
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectLabAccessor.
+// DeleteByID entry from SubjectLab table by ID.
+// Return error if deletion is unsuccessful.
+func (client SubjectLabClient[T]) DeleteByID(id int64) error {
+	var tableName string
+	switch reflect.TypeOf([]T{}).Elem() {
+	case reflect.TypeOf(domain.SubjectLabMri{}):
+		tableName = labMriTableName
+	case reflect.TypeOf(domain.SubjectLabLp{}):
+		tableName = labLpTableName
+	case reflect.TypeOf(domain.SubjectLabPwv{}):
+		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabPet{}):
+		tableName = labPetTableName
+	}
+	return client.DBClient.DeleteByID(id, tableName)
 }
 
 func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {

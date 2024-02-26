@@ -16,40 +16,40 @@ type SubjectLab struct {
 
 type SubjectLabMri struct {
 	SubjectLab
-	MriScanAvailable   NullString `json:"mri_scan_available"`
-	MriDateScanned     NullDate   `json:"mri_date_scanned"  validate:"omitempty"`
-	MriScannerType     NullString `json:"mri_scanner_type"`
-	MriScannerLocation NullString `json:"mri_scanner_location"`
-	VMRIAnalayzed      NullInt64  `json:"vmri_analyzed"`
-	MriNotes           NullString `json:"mri_notes"`
+	//MriScanAvailable   NullString `tbl:"tbl_subject_lab_mri" json:"mri_scan_available"`
+	MriDateScanned     NullDate   `tbl:"tbl_subject_lab_mri" json:"mri_date_scanned"  validate:"omitempty"`
+	MriScannerType     NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_type"`
+	MriScannerLocation NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_location"`
+	VMRIAnalayzed      NullInt64  `tbl:"tbl_subject_lab_mri" json:"vmri_analyzed"`
+	MriNotes           NullString `tbl:"tbl_subject_lab_mri" json:"mri_notes"`
 }
 type SubjectLabLp struct {
 	SubjectLab
-	LpDateScheduled      NullString `json:"lp_date_scheduled" validate:"omitempty"`
-	LpDateExtracted      NullDate   `json:"lp_date_extracted"  validate:"omitempty"`
-	LpADRCVis            NullInt64  `json:"lp_adrc_vis"`
-	LpCCSExtracted       NullInt64  `json:"lp_ccs_extracted"`
-	LpCSFID              NullString `json:"lp_csfid"`
-	LpAnalyzed           NullString `json:"lp_analyzed"`
-	LpDateNCRADCollected NullString `json:"lp_date_ncrad_collected" validate:"omitempty"`
-	LpDateLocalLabSent   NullString `json:"lp_date_local_lab_sent" validate:"omitempty"`
-	LpNotes              NullString `json:"lp_notes"`
-	LpClinician          NullString `json:"lp_clinician"`
+	LpDateScheduled      NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_scheduled" validate:"omitempty"`
+	LpDateExtracted      NullDate   `tbl:"tbl_subject_lab_lp" json:"lp_date_extracted"  validate:"omitempty"`
+	LpADRCVis            NullInt64  `tbl:"tbl_subject_lab_lp" json:"lp_adrc_vis"`
+	LpCCSExtracted       NullInt64  `tbl:"tbl_subject_lab_lp" json:"lp_ccs_extracted"`
+	LpCSFID              NullString `tbl:"tbl_subject_lab_lp" json:"lp_csfid"`
+	LpAnalyzed           NullString `tbl:"tbl_subject_lab_lp" json:"lp_analyzed"`
+	LpDateNCRADCollected NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_ncrad_collected" validate:"omitempty"`
+	LpDateLocalLabSent   NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_local_lab_sent" validate:"omitempty"`
+	LpNotes              NullString `tbl:"tbl_subject_lab_lp" json:"lp_notes"`
+	LpClinician          NullString `tbl:"tbl_subject_lab_lp" json:"lp_clinician"`
 }
 type SubjectLabPet struct {
 	SubjectLab
-	PetDateScanned   NullDate   `json:"pet_date_scanned"  validate:"omitempty"`
-	PetImageType     NullString `json:"pet_image_type"`
-	PetScanAvailable NullString `json:"pet_scan_available"`
-	PetAnalyzed      NullString `json:"pet_analyzed"`
-	PetNotes         NullString `json:"pet_notes"`
-	PetTracerType    NullString `json:"pet_tracer_type"`
+	PetDateScanned   NullDate   `tbl:"tbl_subject_lab_amyloid" json:"pet_date_scanned"  validate:"omitempty"`
+	PetImageType     NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_image_type"`
+	PetScanAvailable NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_scan_available"`
+	PetAnalyzed      NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_analyzed"`
+	PetNotes         NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_notes"`
+	PetTracerType    NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_tracer_type"`
 }
 type SubjectLabPwv struct {
 	SubjectLab
-	PwvDate    NullDate   `json:"pwv_date"  validate:"omitempty"`
-	PwvADRCVis NullString `json:"pwv_adrcvis"`
-	PwvNotes   NullString `json:"pwv_notes"`
+	PwvDate    NullDate   `tbl:"tbl_subject_lab_pwv" json:"pwv_date"  validate:"omitempty"`
+	PwvADRCVis NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_adrcvis"`
+	PwvNotes   NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_notes"`
 }
 
 type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {
@@ -60,6 +60,7 @@ type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | Subject
 	Create(subjectLab T) (int64, error)
 	DeleteAll() error
 	Update(id int64, subjectLab *T, fields []string) (T, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLabs []T) render.Renderer {
