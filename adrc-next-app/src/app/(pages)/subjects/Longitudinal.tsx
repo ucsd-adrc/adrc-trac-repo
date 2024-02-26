@@ -525,10 +525,9 @@ export function Longitudinal({
      
       <div className='flex'>
         <DataTable<VisitData>
-          data={data}
+          initialData={data}
           columns={columns}
           editable={true}
-          setData={setData}
         />
       </div>
 

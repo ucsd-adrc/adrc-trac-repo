@@ -1,24 +1,82 @@
+import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
-import { Dispatch, SetStateAction } from "react";
+import { ValueOf } from "next/dist/shared/lib/constants";
+import { useEffect, useState } from "react";
+import { EditCell } from "./Cells";
 
 export default function DataTable<TData>({
-  data,
+  initialData,
   columns,
+  endpoint,
   editable = false,
   paginated = false,
-  setData
 }: {
-  data: TData[]
-  columns: ColumnDef<TData>[]
+  initialData: TData[]
+  columns: ColumnDef<TData, ValueOf<TData>>[]
+  endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
-  setData?: Dispatch<SetStateAction<TData[]>>
 }) {
+  // tracks edit toggle state for rows
+  const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
+
+  // separate states for tracking data (needed for proper saves and reverts)
+  // * localData - tracks state of ColumnData within application only
+  // * serverData - tracks state of ColumnData within the database
+  const [localData, setLocalData] = useState<TData[]>([]);
+  const [serverData, setServerData] = useState<TData[]>([]);
+
+  // Refresh data when initialData changes
+  // - relies on encapsulating component to handle API calls for data refresh
+  useEffect(() => {
+    setLocalData([...initialData])
+    setServerData([...initialData])
+  }, [initialData])
+
+  // conditionally render the edit column if editability is enabled for Table
+  const editColumn: ColumnDef<TData> = {
+    id: 'edit',
+    cell: EditCell
+  }
+
+  // define tanstack react table instance
+  // provide functions that the cells can use to handle edit actions
   const table = useReactTable<TData>({
-    data,
-    columns,
+    data: localData,
+    columns: columns.concat(editable ? editColumn : []),
     getCoreRowModel: getCoreRowModel(),
+    meta: {
+      revertLocalData: (rowIndex) => {
+        setLocalData((old) => old.map<TData>((row, index) =>
+          index === rowIndex ? serverData![rowIndex] : row
+        ));
+      },
+      saveServerData: (rowIndex) => {
+        setServerData((old) => old.map<TData>((row, index) => 
+          index === rowIndex ? localData[rowIndex] : row
+        ))
+      },
+      toggleRowEdit: (rowId) => {
+        setEditedRows((old) => ({
+          ...old,
+          [rowId]: !old[rowId]
+        }))
+      },
+      updateLocalData: (rowIndex, columnId, value) => {
+        setLocalData((old) => old.map((row, index) => {
+          if (index === rowIndex) {
+            return {
+              ...old[rowIndex],
+              [columnId]: value,
+            };
+          }
+          return row;
+        }))
+      },
+      endpoint: endpoint,
+      editedRows: editedRows,
+    },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })
 
@@ -94,7 +152,7 @@ export default function DataTable<TData>({
           editable &&
           <button
             type='button'
-            onClick={() => setData!(data.concat([[]] as TData[]))}
+            onClick={() => setLocalData!(localData.concat([[]] as TData[]))}
             className="border rounded p-1 px-4">
             +
           </button>

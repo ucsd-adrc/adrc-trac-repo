@@ -39,6 +39,10 @@ func TestComboTblClient_ReadAll(t *testing.T) {
 			name:    "GET combo_usps_state_abbrev",
 			tblname: "combo_usps_state_abbrev",
 		},
+		{
+			name:    "GET combo_scanner_availability",
+			tblname: "combo_scanner_availability",
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

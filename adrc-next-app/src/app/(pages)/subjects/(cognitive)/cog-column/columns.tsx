@@ -1,4 +1,5 @@
-import { DateCell, LinkCell } from "@/app/constants";
+import { LinkCell } from "@/components/ui/Cells";
+import { DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { Tooltip } from 'react-tooltip'
 
