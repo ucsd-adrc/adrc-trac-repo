@@ -1,8 +1,8 @@
 import Dropdown from "@/components/ui/dropdown";
-import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS} from "@/app/constants";
+import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect } from "react";
-import { getDataByID} from "@/lib/functions"
+import { getDataByID } from "@/lib/functions"
 import { useChangeHandler } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
@@ -10,27 +10,27 @@ import { PrintButton } from "./PrintButton";
 
 export default function Registry({
     subjectID,
-  }: {
+}: {
     subjectID: number;
-  }) {
+}) {
     const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
         DefaultSubjectRegistry,
         ENDPOINTS.subject_registry,
-        () => {}
+        () => { }
     )
 
     useEffect(() => {
         (async () => {
-          const regInfo = await getDataByID(
-            subjectID, 
-            ENDPOINTS.subject_registry, 
-            {
-              ...DefaultSubjectRegistry,
-              subject_id: subjectID
-            })
-          setRegistryData(regInfo[0])
+            const regInfo = await getDataByID(
+                subjectID,
+                ENDPOINTS.subject_registry,
+                {
+                    ...DefaultSubjectRegistry,
+                    subject_id: subjectID
+                })
+            setRegistryData(regInfo[0])
         })();
-      }, [setRegistryData, subjectID]);
+    }, [setRegistryData, subjectID]);
 
     return (
         <div className="p-10" key={registryData.id}>
@@ -38,7 +38,7 @@ export default function Registry({
                 <h1 className="text-3xl font-bold mb-6">REGISTRY PROFILE</h1>
             </div>
             {/*// Registry Information Section*/}
-            <div className="border p-4 flex flex-col justify-start items-start max-w-4xl space-y-5">
+            <div className="border p-4 flex flex-col justify-start items-start space-y-5">
                 <div className='flex flex-row gap-10'>
                     <FormField
                         inputType="text"
@@ -72,8 +72,8 @@ export default function Registry({
                 </div>
             </div>
             {/* Status */}
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
-                <div className='flex flex-row items-center justify-start gap-10'>
+            <div className='border p-4 flex-col justify-start items-start space-y-5'>
+                <div className='flex flex-wrap items-center justify-start gap-10'>
                     <Dropdown
                         labelName='status_of_registry_protocol'
                         labelPrompt='Status of Registry Protocol'
@@ -83,21 +83,30 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
                         <FormField
                             inputType="date"
                             labelName="enrollment_date"
                             labelPrompt="Enrollment Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
+                            labelStyles="w-[14rem]"
                             defaultValue={registryData.enrollment_date}
+                            inputStyles="w-[9rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}
                         />
-                    </div>
+                        <FormField
+                            inputType="date"
+                            labelName="status_date"
+                            labelPrompt="Status Date"
+                            labelStyles="w-[14rem]"
+                            defaultValue={registryData.status_date}
+                            inputStyles="w-[9rem]"
+                            onBlur={changeHandler}
+                            onChange={changeHandler}
+                            onKeyDown={changeHandler}
+                        />
                 </div>
-                <div className='flex flex-row items-center justify-start gap-10'>
+                <div className='flex flex-wrap justify-start gap-10'>
                     <Dropdown
                         labelName='demographic_study_partner'
                         labelPrompt='Study Partner'
@@ -107,32 +116,15 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
-                        <FormField
-                            inputType="date"
-                            labelName="status_date"
-                            labelPrompt="Status Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
-                            defaultValue={registryData.status_date}
-                            onBlur={changeHandler}
-                            onChange={changeHandler}
-                            onKeyDown={changeHandler}
-                        />
-                    </div> 
-                </div>
-                <div className='flex flex-row'>
                     <FormField
                         inputType="text"
                         labelName="demographic_study_partner_registry_id"
-                        labelPrompt="ADRCID"
+                        labelPrompt="Sudy Partner ADRCID"
                         labelStyles="w-[14rem]"
                         defaultValue={registryData.demographic_study_partner_registry_id}
                         inputStyles="w-[9rem]"
                         onChange={changeHandler}
                     />
-                </div>
-                <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_study_partner'
                         labelPrompt='Study Partner is caregiver and agrees to contact for caregiver study'
@@ -143,6 +135,9 @@ export default function Registry({
                         onChange={changeHandler}
                     />
                 </div>
+            </div>
+
+            <div className='border p-4 flex-col justify-start items-start max-w-8xl space-y-5'>
                 <div className='flex flex-row items-center justify-start gap-10'>
                     <Dropdown
                         labelName='demographic_agree_consent_surrogate_signed'
@@ -153,19 +148,17 @@ export default function Registry({
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
-                    <div className="flex flex-row justify-start items-center">
-                        <FormField
-                            inputType="date"
-                            labelName="surrogate_date"
-                            labelPrompt="Surrogate Date"
-                            labelStyles="w-max"
-                            className="flex-1 grid"
-                            defaultValue={registryData.surrogate_date}
-                            onBlur={changeHandler}
-                            onChange={changeHandler}
-                            onKeyDown={changeHandler}
-                        />
-                    </div>
+                    <FormField
+                        inputType="date"
+                        labelName="surrogate_date"
+                        labelPrompt="Surrogate Date"
+                        labelStyles="w-[14rem]"
+                        inputStyles="w-[9rem]"
+                        defaultValue={registryData.surrogate_date}
+                        onBlur={changeHandler}
+                        onChange={changeHandler}
+                        onKeyDown={changeHandler}
+                    />
                 </div>
                 <FormField
                     inputType="text"
@@ -188,7 +181,7 @@ export default function Registry({
                 />
             </div>
             {/* Agreement */}
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start space-y-5'>
                 <h1 className='flex flex-row justify-center'>AGREEMENTS</h1>
                 <div className='flex flex-row'>
                     <Dropdown
@@ -237,7 +230,7 @@ export default function Registry({
                 <div className='flex flex-row'>
                     <Dropdown
                         labelName='demographic_procedure_agree_consent_imaging_con'
-                        labelPrompt='MRI contraindiction'
+                        labelPrompt='MRI contraindication'
                         labelStyles="w-[13rem]"
                         datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
                         defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
@@ -374,7 +367,7 @@ export default function Registry({
                     onChange={changeHandler}
                 />
             </div>
-            <div className='border p-4 flex-col justify-start items-start max-w-4xl space-y-5'>
+            <div className='border p-4 flex-col justify-start items-start space-y-5'>
                 <h1 className='flex flex-row justify-center'>DEATH</h1>
                 <div className='flex flex-row items-start gap-10'>
                     <div className='flex flex-col justify-start items-start space-y-2'>
@@ -499,7 +492,7 @@ export default function Registry({
                             defaultValue={registryData.death_autopsy_notes}
                             onChange={changeHandler}
                         />
-                       <PrintButton subject_id={subjectID} />
+                        <PrintButton subject_id={subjectID} />
                     </div>
                 </div>
             </div>
