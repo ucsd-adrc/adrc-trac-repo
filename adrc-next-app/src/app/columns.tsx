@@ -1,5 +1,4 @@
-import { COMBOS } from "./constants";
-import { DateCell, InputCell, LinkCell } from "@/components/ui/Cells";
+import { InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
@@ -40,10 +39,6 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
   {
     accessorKey: 'first_name',
     header: 'First Name',
-    cell: InputCell,
-    meta: {
-      inputType: 'text'
-    },
   },
   {
     accessorKey: 'last_name',
@@ -67,20 +62,31 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
       inputType: 'select',
       inputStyles: dropdownStyle,
       options: ENUM_REFERRED_STATUS
-    }
+    },
   },
   {
     accessorKey: 'subject_referred_status_date',
     header: 'Status Date',
-    cell: DateCell
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    },
   },
   {
     accessorKey: 'subject_referred_status_reason',
     header: 'Status Reason',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
   },
   {
     accessorKey: 'subject_referred_status_comment',
     header: 'Status Comment',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
   },
   {
     accessorKey: 'referral_source_combo',
@@ -93,8 +99,12 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     }
   },
   {
-    accessorKey: 'recruitment_referring_physician_name',
+    accessorKey: 'referring_physician_name',
     header: 'Referring Physician',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
   },
 ]
 
@@ -187,18 +197,10 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: 'tel_primary',
     header: 'Telephone',
-    cell: InputCell,
-    meta: {
-      inputType: 'tel',
-    }
   },
   {
     accessorKey: 'fax_primary',
     header: 'Fax',
-    cell: InputCell,
-    meta: {
-      inputType: 'tel'
-    }
   },
   {
     accessorKey: 'request_date',
@@ -219,7 +221,11 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   },
   {
     accessorKey: 'request_note',
-    header: 'Request Note'
+    header: 'Request Note',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
   },
 ]
 
