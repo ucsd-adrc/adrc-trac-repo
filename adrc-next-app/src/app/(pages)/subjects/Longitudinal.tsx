@@ -522,7 +522,7 @@ export function Longitudinal({
           data={visitsData}
           columns={visitsColumns}
           editable={true}
-          setData={setVisitsData}
+          setData={setData}
         />
       </div>
 

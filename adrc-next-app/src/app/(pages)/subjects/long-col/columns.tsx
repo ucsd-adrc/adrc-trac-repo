@@ -1,4 +1,5 @@
-import { DateCell, LinkCell } from "@/app/constants";
+import { LinkCell } from "@/components/ui/Cells";
+import { DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";

@@ -1,3 +1,34 @@
+import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { RowData } from "@tanstack/react-table";
+import { ValueOf } from "next/dist/shared/lib/constants";
+import { HTMLInputTypeAttribute, HTMLProps } from "react";
+
+// https://tanstack.com/table/v8/docs/api/core/column-def#meta
+declare module '@tanstack/react-table' {
+  interface ColumnMeta<TData extends RowData, TValue> {
+    inputType: HTMLInputTypeAttribute | "textarea" | "select";
+    inputStyles?: HTMLProps<HTMLElement>["className"];
+    options?: { [key: number]: string};
+    byID?: boolean;
+  }
+}
+
+// https://tanstack.com/table/v8/docs/api/core/table#meta
+declare module '@tanstack/react-table' {
+  interface TableMeta<TData extends RowData> {
+    revertLocalData: (rowIndex: number) => void
+    saveServerData: (rowIndex: number) => void
+    toggleRowEdit: (rowId: string) => void
+    updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
+    endpoint?: ValueOf<typeof ENDPOINTS>
+    editedRows: {[key: string]: boolean}
+  }
+}
+
+export type ComboTableName = ValueOf<typeof COMBOS>
+export type ComboDataMap = Record<ComboTableName, ComboData[]>
+export type ComboEnumMap = Record<ComboTableName, string[]>
+
 export const DefaultSubjectData = {
   id: 1,
   create_date: "",
@@ -40,6 +71,7 @@ export const DefaultMedRecordData = {
     first_name: "",
     middle_name: "",
     last_name: "",
+    credentials: "",
     organization: "",
     department: "",
     tel_primary: "",
@@ -484,6 +516,26 @@ export const DefaultStaffInfoData = {
 } 
 export type StaffInfoData = typeof DefaultStaffInfoData
 
+export const DefaultCognitiveData = {
+  subject_id: 0,
+  ardc_visit_number: "",
+  date: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr: 0,
+  immed_1: 0,
+  delay_1: 0,
+  immed_2: 0,
+  delay_2: 0,
+  subjective_complaint: "",
+  clinical_impression: "",
+  adrc_diagnosis: "",
+  source_protocol: "",
+  comment: "",
+}
+export type CognitiveData = typeof DefaultCognitiveData
+
 export const DefaultComboData = {
   id: 0,
   enum: ""
@@ -518,6 +570,7 @@ export type NamedData = {
     first_name: string;
     middle_name: string;
     last_name: string;
+    credentials?: string;
 };
 
 // TODO: remove after refactoring all usages to use definition in functions.ts
