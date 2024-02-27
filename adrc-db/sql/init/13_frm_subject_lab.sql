@@ -14,7 +14,7 @@ CREATE TABLE adrc.tbl_subject_lab_mri
             REFERENCES adrc.tbl_protocol
             ON UPDATE CASCADE 
             ON DELETE CASCADE,
-    -- + mri_scan_available
+    mri_scan_available                  VARCHAR(255),
     mri_date_scanned                    DATE,
     mri_scanner_type                    VARCHAR(255),
     mri_scanner_location                VARCHAR(255),
@@ -44,7 +44,7 @@ CREATE TABLE adrc.tbl_subject_lab_lp (
     lp_CSFID                            VARCHAR(255),
     lp_analyzed                         VARCHAR(255),
     lp_date_NCRAD_collected             VARCHAR(255)             DEFAULT ''::CHARACTER VARYING,
-    -- + lp_date_NCRAD_sent
+    lp_date_NCRAD_sent                  DATE,
     lp_date_local_lab_sent              VARCHAR(255)             DEFAULT ''::CHARACTER VARYING,
     lp_notes                            VARCHAR(255),
     lp_clinician                        VARCHAR(255)
@@ -67,7 +67,7 @@ CREATE TABLE adrc.tbl_subject_lab_pwv (
             ON DELETE CASCADE, 
     pwv_date                            DATE,
     pwv_ADRCvis                         VARCHAR(255),
-    -- + pwv_status
+    pwv_status                          VARCHAR(255),
     pwv_notes                           VARCHAR(255)
 );
 CREATE TABLE adrc.tbl_subject_lab_amyloid (

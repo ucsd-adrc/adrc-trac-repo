@@ -3,7 +3,7 @@ INSERT INTO adrc.tbl_subject_lab_mri
     id,
     subject_id,
     protocol_id,
-    -- + mri_scan_available,
+    mri_scan_available,
     mri_date_scanned,
     mri_scanner_type,
     mri_scanner_location,
@@ -14,7 +14,7 @@ SELECT
     src.id              AS id,
     src.subject_rec_id      AS subject_id,
     src.protocol_rec_id     AS protocol_id,
-    -- + src.scanned             AS mri_scan_available,
+    src.scanned             AS mri_scan_available,
     src."dateScanned"       AS mri_date_scanned,
     src."scannerType"       AS mri_scanner_type,
     src."scannerLocation"   AS mri_scanner_location,
@@ -36,7 +36,7 @@ INSERT INTO adrc.tbl_subject_lab_lp
     lp_CSFID,
     lp_analyzed,
     lp_date_NCRAD_collected,
-    -- + lp_date_NCRAD_sent
+    lp_date_NCRAD_sent,
     lp_date_local_lab_sent,
     lp_notes
 )
@@ -51,7 +51,7 @@ SELECT
     src."CSFID"                 AS lp_CSFID,
     src."Analyzed"              AS lp_analyzed,
     src."dateBioStacCollected"  AS lp_date_NCRAD_collected,
-    -- + dateBioStacSent  AS lp_date_NCRAD_sent
+    src."dateBioStacSent"       AS lp_date_NCRAD_sent,
     src."dateLocalLabSent"      AS lp_date_local_lab_sent,
     src."Notes"                 AS lp_notes
 FROM transfer.tbl_subject_lab_lp AS src;
@@ -64,7 +64,7 @@ INSERT INTO adrc.tbl_subject_lab_pwv
     protocol_id,
     pwv_date,
     pwv_ADRCvis,
-    -- + pwv_status
+    pwv_status,
     pwv_notes
 )
 SELECT
@@ -73,7 +73,7 @@ SELECT
     src.protocol_rec_id AS protocol_id,
     src.datepwv         AS pwv_date,
     src."ADRCvis"       AS pwv_ADRCvis,
-    -- + status pwv_status
+    src.status          AS pwv_status
     src."Notes"         AS pwv_notes
 FROM transfer.tbl_subject_lab_pwv AS src;
 SELECT SETVAL('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
