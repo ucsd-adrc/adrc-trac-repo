@@ -1,7 +1,7 @@
+CREATE OR REPLACE VIEW adrc.qry_scheduling_beata AS
 
 SELECT 
 	CASE 
-		/*TODO: Fix the date difference syntax*/
 		WHEN adrc.qry_last_sched_visit.exam_date IS NULL OR((CURRENT_DATE - exam_date::date) > 270) THEN 'PENDING' ELSE 'SCHEDULED'
 		END AS visit_status,
 	CASE 
@@ -43,7 +43,7 @@ ORDER BY
 		WHEN adrc.tbl_subject.subject_status_description='Telephone Int' THEN 1 ELSE 0
 		END,
 	CASE
-		WHEN adrc.qry_last_sched_visit.exam_date IS NULL OR(CURRENT_DATE - adrc.qry_last_sched_visit.exam_date > INTERVAL '270 days') THEN 'PENDING' ELSE 'SCHEDULED'
+		WHEN adrc.qry_last_sched_visit.exam_date IS NULL OR(CURRENT_DATE - adrc.qry_last_sched_visit.exam_date::date > 270) THEN 'PENDING' ELSE 'SCHEDULED'
 		END,
 	CASE
 		WHEN adrc.qry_last_sched_visit.exam_date IS NULL THEN DATE '1800-01-01' ELSE exam_date
