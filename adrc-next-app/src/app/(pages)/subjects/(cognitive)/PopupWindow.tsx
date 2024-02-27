@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 
-type SubjReferredData = {
+type CognitiveData = {
     ardc_visit_number: string;
     date: string;
     mmse: number;
@@ -41,7 +41,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         const [adrcVal, setAdrcVal] = useState<boolean>(false);
         
 
-        const [rows, setRows] = useState<SubjReferredData[]>([]);
+        const [rows, setRows] = useState<CognitiveData[]>([]);
 
         const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
 

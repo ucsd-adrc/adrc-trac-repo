@@ -2,7 +2,7 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, ENUM_SCANNER_LOCATION, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
 import { useEffect, useMemo } from "react";
-import { getDataByID, getFullName, getInvestigatorName} from "@/lib/functions";
+import { getDataByID, getClinicianName} from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 
@@ -35,13 +35,12 @@ export function ProtocolInfo({
 
   const staffSearchList = useMemo(() => staffList
   .filter(staff => staff.last_name)
-  .sort((a, b) => getInvestigatorName(a) < getInvestigatorName(b) ? -1 : 1)
+  .sort((a, b) => getClinicianName(a) < getClinicianName(b) ? -1 : 1)
   .reduce((
     acc: { [key: number]: string },
     staff,
-    ind
   ) => {
-    acc[ind+1] = getInvestigatorName(staff)
+    acc[staff.id] = getClinicianName(staff)
     return acc
   }, {0: ""}),
     [staffList]
@@ -343,11 +342,22 @@ export function ProtocolInfo({
       <div id="protocolProcedures" className="space-y-3">
         <h2>Study Procedures to be performed (check all that apply)</h2>
         <div className="border border-blue-700 p-5 space-y-5">
-          <div className="flex flex-wrap gap-5">
+          <div className="flex flex-row gap-5">
+          <div className="flex gap-1">
+              <input
+                type="checkbox"
+                name="require_mri"
+                id="mriProcedure"
+                defaultChecked={protocolInfoData.require_mri}
+                onChange={changeHandler}
+              />
+              <label htmlFor="mriProcedure">MRI</label>
+            </div>
             <Dropdown
               labelName="scanner_type_combo"
               labelPrompt="Scanner Type"
-              labelStyles="w-[10rem]"
+              labelStyles="w-[8rem]"
+              className="flex gap-1"
               datalist={Object.values(ENUM_SCANNER_TYPE)}
               defaultValue={protocolInfoData.scanner_type_combo}
               onChange={changeHandler}
@@ -364,24 +374,43 @@ export function ProtocolInfo({
           </div>
           <FormField
             inputType="checkbox"
-            labelName="reqProcedures"
+            labelName="reqRow2"
+            labelPrompt=""
+            labelStyles="hidden"
+            className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+            inputStyles="md:col-span-1"
+            checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET({
+              require_pet_amyloid: protocolInfoData.require_pet_amyloid,
+              require_pet_tau: protocolInfoData.require_pet_tau,
+            })}
+            onChange={changeHandler}
+          />
+          <FormField
+            inputType="checkbox"
+            labelName="reqRow3"
             labelPrompt=""
             labelStyles="hidden"
             className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
             inputStyles="md:col-span-1"
             checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
               require_blood_work: protocolInfoData.require_blood_work,
-              require_mri: protocolInfoData.require_mri,
-              require_neuropsych_testing: protocolInfoData.require_neuropsych_testing,
               require_lumbar_puncture: protocolInfoData.require_lumbar_puncture,
-              require_pet_tau: protocolInfoData.require_pet_tau,
-              require_pet_amyloid: protocolInfoData.require_pet_amyloid,
+              require_neuropsych_testing: protocolInfoData.require_neuropsych_testing,
               require_skin_biopsy: protocolInfoData.require_skin_biopsy,
-              require_brain_autopsy: protocolInfoData.require_brain_autopsy,
             })}
             onChange={changeHandler}
           />
-          <div className="flex gap-5">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="flex gap-1">
+              <input
+                type="checkbox"
+                name="require_brain_autopsy"
+                id="brainAutopsyProcedure"
+                defaultChecked={protocolInfoData.require_brain_autopsy}
+                onChange={changeHandler}
+              />
+              <label htmlFor="brainAutopsyProcedure">Brain Autopsy</label>
+            </div>
             <div className="flex gap-1">
               <input
                 type="checkbox"
