@@ -5,16 +5,39 @@ import Link from "next/link";
 import { ChangeEvent, MouseEvent } from "react";
 
 
-export const EditCell = <TData extends RowData, TValue>({
+export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const data = row.original
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
     toggleRowEdit(row.id);
 
-    if (e.currentTarget.name === 'save') saveServerData(row.index);
-    if (e.currentTarget.name === 'cancel') revertLocalData(row.index);
+    if (e.currentTarget.name === 'save') {
+      const payload = JSON.stringify(data)
+
+      fetch(`${endpoint}/${data.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: payload,
+      }).catch(err => {
+        console.log(err)
+      }).then(res => {
+        if (!res?.ok) {
+          console.log(`${res?.status} ${res?.statusText} - failed to patch ${payload}`)
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - patched ${payload}`)
+        }
+      })
+      saveServerData(row.index);
+    }
+
+    if (e.currentTarget.name === 'cancel') {
+      revertLocalData(row.index);
+    }
   };
 
   return (
