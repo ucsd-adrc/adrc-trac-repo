@@ -63,7 +63,7 @@ const convertRowDataToDataArray = (rowData: DuplicateDataItem): { labelName: str
 export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, updateData, PopupIndex }) => {
   const formFields: FormField[] = [
     { labelName: "subjective_complaint", thirdfield: false },
-    { labelName: "clinical_impression", thirdfield: false },
+    { labelName: "neuro_dx", thirdfield: false },
     { labelName: "moca", thirdfield: false },
     { labelName: "mmse", thirdfield: false },
     { labelName: "drs", thirdfield: false },

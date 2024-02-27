@@ -21,6 +21,7 @@ SELECT
     COALESCE(B.first_name, '')      AS first_name,
     COALESCE(B.middle_name, '')     AS middle_name,
     COALESCE(B.last_name, '')       AS last_name,
+    COALESCE(B.credentials, '')     AS credentials,
     COALESCE(B.organization, '')    AS organization,
     COALESCE(B.department, '')      AS department,
     COALESCE(B.tel_primary, '')     AS tel_primary,

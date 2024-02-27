@@ -1,51 +1,110 @@
+'use client'
 import React from 'react';
-import { useState } from "react";
+import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
-import { columns_mri, columns_lp, columns_pet, columns_pulse } from "./columns"
-import { LabMriData, LabLpData, LabPetData, LabPwvData } from '@/lib/types';
+import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns"
+import { DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
+import { ENDPOINTS, COMBOS} from "@/app/constants";
+import { useTableData, useComboData } from '@/lib/hooks';
 
-export function Lab_Testing() {
-    const [mri_data, mri_setData] = useState<LabMriData[]>([]);
-    const [lp_data, lp_setData] = useState<LabLpData[]>([]);
-    const [pet_data, pet_setData] = useState<LabPetData[]>([]);
-    const [pulse_data, pulse_setData] = useState<LabPwvData[]>([]);
+export function Lab_Testing({
+  subject_id,
+  protocolList,
+} : {
+  subject_id: number
+  protocolList: ProtocolData[]
+}) {
+
+  const mriTableData = useTableData<LabMriData>(
+    subject_id,
+    ENDPOINTS.subject_lab_mri,
+    DefaultLabMriData
+  )
+  const lpTableData = useTableData<LabLpData>(
+    subject_id,
+    ENDPOINTS.subject_lab_lp,
+    DefaultLabLpData
+  )
+  const petTableData = useTableData<LabPetData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pet,
+    DefaultLabPetData
+  )
+  const pwvTableData = useTableData<LabPwvData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pwv,
+    DefaultLabPwvData
+  )
+
+  // get protocol list
+  const protocolSearchList = useMemo(() => protocolList
+  .filter(protocol => protocol.title)
+  .sort((a, b) => a.title < b.title ? -1 : 1)
+  .reduce((
+    acc: { [key: number]: string },
+    protocol
+  ) => {
+    acc[protocol.id] = protocol.title
+    return acc
+  }, {0: ""}),
+    [protocolList]
+  )
+
+  const comboTableNames = useMemo(() => ([
+    COMBOS.scanner_availability,
+    COMBOS.scanner_type,
+    COMBOS.scanner_location,
+    COMBOS.subject_referred_status,
+    COMBOS.pet_image_type,
+  ]), [])
+
+  const ENUM_COMBOS = useComboData(
+    comboTableNames,
+  )
 
   return (
     <div className="p-4">
       <h1 className="font-bold mb-4 flex flex-col">MRI Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
-          data={mri_data}
-          columns={columns_mri}
+          initialData={mriTableData}
+          columns={LabMriColumns({
+            ...ENUM_COMBOS,
+            protocol_list: protocolSearchList
+          })}
           editable={true}
-          setData={mri_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">LP Summary</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
-          data={lp_data}
-          columns={columns_lp}
+          initialData={lpTableData}
+          columns={LabLpColumns({
+            protocol_list: protocolSearchList
+          })}
           editable={true}
-          setData={lp_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pet Imaging</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
-          data={pet_data}
-          columns={columns_pet}
+          initialData={petTableData}
+          columns={LabPetColumns({
+            ...ENUM_COMBOS,
+            protocol_list: protocolSearchList
+          })}
           editable={true}
-          setData={pet_setData}
         />
       </div>
       <h1 className="font-bold mb-4 flex flex-col">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
-          data={pulse_data}
-          columns={columns_pulse}
+          initialData={pwvTableData}
+          columns={LabPulseColumns({
+            ...ENUM_COMBOS,
+            protocol_list: protocolSearchList
+          })}
           editable={true}
-          setData={pulse_setData}
         />
       </div>
     </div>
