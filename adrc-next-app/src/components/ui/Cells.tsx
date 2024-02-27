@@ -12,7 +12,9 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
   const data = row.original
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    toggleRowEdit(row.id);
+    if (e.currentTarget.name === 'edit') {
+      toggleRowEdit(row.id);
+    }
 
     if (e.currentTarget.name === 'save') {
       const payload = JSON.stringify(data)
@@ -28,15 +30,18 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
       }).then(res => {
         if (!res?.ok) {
           console.log(`${res?.status} ${res?.statusText} - failed to patch ${payload}`)
+          window.alert('Error - Could not save data')
         } else {
           console.log(`${res?.status} ${res?.statusText} - patched ${payload}`)
+          saveServerData(row.index);
+          toggleRowEdit(row.id);
         }
       })
-      saveServerData(row.index);
     }
 
     if (e.currentTarget.name === 'cancel') {
       revertLocalData(row.index);
+      toggleRowEdit(row.id);
     }
   };
 
