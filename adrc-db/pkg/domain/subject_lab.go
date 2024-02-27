@@ -10,13 +10,13 @@ type SubjectLab struct {
 	ID         int64      `json:"id" validate:"isdefault"`
 	CreateDate time.Time  `json:"create_date" validate:"omitempty"`
 	CreateBy   NullString `json:"create_by" validate:"omitempty"`
-	SubjectID  int64      `json:"subject_id" validate:"required"`
+	SubjectID  int64      `json:"subject_id" validate:"required"` // "required" tag not upheld
 	ProtocolID NullInt64  `json:"protocol_id" validate:"omitempty"`
 }
 
 type SubjectLabMri struct {
 	SubjectLab
-	//MriScanAvailable   NullString `tbl:"tbl_subject_lab_mri" json:"mri_scan_available"`
+	MriScanAvailable   NullString `tbl:"tbl_subject_lab_mri" json:"mri_scan_available"`
 	MriDateScanned     NullDate   `tbl:"tbl_subject_lab_mri" json:"mri_date_scanned"  validate:"omitempty"`
 	MriScannerType     NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_type"`
 	MriScannerLocation NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_location"`
@@ -32,6 +32,7 @@ type SubjectLabLp struct {
 	LpCSFID              NullString `tbl:"tbl_subject_lab_lp" json:"lp_csfid"`
 	LpAnalyzed           NullString `tbl:"tbl_subject_lab_lp" json:"lp_analyzed"`
 	LpDateNCRADCollected NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_ncrad_collected" validate:"omitempty"`
+	LpDateNCRADSent      NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_NCRAD_sent"`
 	LpDateLocalLabSent   NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_local_lab_sent" validate:"omitempty"`
 	LpNotes              NullString `tbl:"tbl_subject_lab_lp" json:"lp_notes"`
 	LpClinician          NullString `tbl:"tbl_subject_lab_lp" json:"lp_clinician"`
@@ -49,6 +50,7 @@ type SubjectLabPwv struct {
 	SubjectLab
 	PwvDate    NullDate   `tbl:"tbl_subject_lab_pwv" json:"pwv_date"  validate:"omitempty"`
 	PwvADRCVis NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_adrcvis"`
+	PwvStatus  NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_status"`
 	PwvNotes   NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_notes"`
 }
 

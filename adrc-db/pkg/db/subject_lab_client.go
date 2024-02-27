@@ -23,6 +23,7 @@ SELECT
 `
 
 var labMriSelectClause = fmt.Sprintf(`%s
+	mri_scan_available 		AS mri_scan_available,
 	mri_date_scanned,
 	mri_scanner_type        AS mri_scanner_type,
 	mri_scanner_location    AS mri_scanner_location,
@@ -38,6 +39,7 @@ var labLpSelectClause = fmt.Sprintf(`%s
 	lp_csfid                AS lp_csfid,
 	lp_analyzed             AS lp_analyzed,
 	lp_date_ncrad_collected AS lp_date_ncrad_collected,
+	lp_date_ncrad_sent,
 	lp_date_local_lab_sent  AS lp_date_local_lab_sent,
 	lp_notes                AS lp_notes,
 	lp_clinician            AS lp_clinician
@@ -46,6 +48,7 @@ var labLpSelectClause = fmt.Sprintf(`%s
 var labPwvSelectClause = fmt.Sprintf(`%s
 	pwv_date,
 	pwv_adrcvis AS pwv_adrcvis,
+	pwv_status	AS pwv_status,
 	pwv_notes   AS pwv_notes
 `, subjectLabSelectClause)
 
@@ -82,24 +85,13 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	subjectLabPtr, err := s.GetSubjectLabPtr(&subjectLab)
-	if err != nil {
-		return -1, fmt.Errorf("subjectLabClient.Create failed while calling GetID: %s", err)
-	}
-	fmt.Printf("%d", subjectLabPtr.SubjectID)
-
-	/*var tableName string
-
-	switch reflect.TypeOf([]T{}).Elem() {
-	case reflect.TypeOf(domain.SubjectLabMri{}):
-		tableName = labMriTableName
-	case reflect.TypeOf(domain.SubjectLabLp{}):
-		tableName = labLpTableName
-	case reflect.TypeOf(domain.SubjectLabPwv{}):
-		tableName = labPwvTableName
-	case reflect.TypeOf(domain.SubjectLabPet{}):
-		tableName = labPetTableName
-	}*/
+	/*
+		subjectLabPtr, err := s.GetSubjectLabPtr(&subjectLab)
+		if err != nil {
+			return -1, fmt.Errorf("subjectLabClient.Create failed while calling GetID: %s", err)
+		}
+		fmt.Printf("%d", subjectLabPtr.SubjectID)
+	*/
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
 	if err != nil {
@@ -114,19 +106,6 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 			return -1, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
-
-	/*query := CreateInsertQuery(tableName, subjectLab)
-	namedStmt, err := tx.PrepareNamed(query)
-	if err != nil {
-		return -1, fmt.Errorf("subjectLabClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
-	}
-
-	if err := namedStmt.Get(&id, subjectLab); err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return -1, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-		}
-		return -1, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-	}*/
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		return -1, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
@@ -318,6 +297,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	if err != nil {
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
 	}
+	fmt.Printf("%d", subjectLabPtr.SubjectID)
 
 	subjectLabPtr.ID = id
 	if _, err := tx.NamedExec(query, subjectLab); err != nil {
