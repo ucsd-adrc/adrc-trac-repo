@@ -147,7 +147,7 @@ export const ENUM_SCANNER_LOCATION = {
   0: "",
   1: "Keck",
   2: "ACTRI",
-  3: "408 Dickinson Street (HCOP); Canon Galan 3T"
+  3: "UCSD Health Outpatient MRI: Dickinson"
 } as const
 
 export const ENUM_FUNDING_SRC = {
