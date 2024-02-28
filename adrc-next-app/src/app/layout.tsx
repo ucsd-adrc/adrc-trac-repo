@@ -29,6 +29,7 @@ export default function RootLayout({
           richColors
           visibleToasts={9}
           closeButton
+          position="top-right"
           pauseWhenPageIsHidden
         />
       </body>
