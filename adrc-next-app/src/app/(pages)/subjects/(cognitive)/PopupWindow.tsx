@@ -108,41 +108,49 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
       {
         labelName: "Subjective Complaint",
         backendName: "subjective_complaint",
+        dateName: "", 
         thirdfield: false,
       },
       {
         labelName: "Clinical Impression",
         backendName: "neuro_dx",
+        dateName: "neuro_date", 
         thirdfield: false,
       },
       {
         labelName: "MOCA",
         backendName: "moca",
+        dateName: "moca_date", 
         thirdfield: false,
       },
       {
         labelName: "MMSE",
         backendName: "mmse",
+        dateName: "mmse_date", 
         thirdfield: false,
       },
       {
         labelName: "DRS",
         backendName: "drs",
+        dateName: "drs_date", 
         thirdfield: false,
       },
       {
         labelName: "CDR Global",
         backendName: "cdr_glob",
+        dateName: "cdr_date", 
         thirdfield: false,
       },
       {
         labelName: "Logical Memory",
         backendName: "",
+        dateName: "", 
         thirdfield: true,
       },           
       {
         labelName: "Craft Story",
         backendName: "",
+        dateName: "", 
         thirdfield: true,
       },
       // Add more dropdown fields here
@@ -214,7 +222,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                   labelPrompt={field.labelName}
                   labelStyles="w-[12rem]"
                   onBlur={(event) => {
-                    handleDateChange((event.target as HTMLInputElement).value, field.labelName)
+                    handleDateChange((event.target as HTMLInputElement).value, field.dateName)
                   }}
                 />
                 <FormField
