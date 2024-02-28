@@ -10,6 +10,7 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
 }: CellContext<TData, TValue>) => {
   const { endpoint, editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
   const data = row.original
+  const rowNo = row.index + 1
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
     if (e.currentTarget.name === 'edit') {
@@ -29,11 +30,11 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
         console.log("Received unexpected error while executing PATCH request:", err)
       }).then(res => {
         if (!res?.ok) {
-          throw `Failed to save row ${row.index + 1}`
+          throw `Failed to save row ${rowNo}`
         } else {
           saveServerData(row.index);
           toggleRowEdit(row.id);
-          return `Sucessfully saved row ${row.index + 1}`
+          return `Sucessfully saved row ${rowNo}`
         }
       })
 
@@ -47,6 +48,7 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
     if (e.currentTarget.name === 'cancel') {
       revertLocalData(row.index);
       toggleRowEdit(row.id);
+      toast.info(`Reverting changes to row ${rowNo}`)
     }
   };
 
