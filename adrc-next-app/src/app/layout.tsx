@@ -1,8 +1,8 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { ENUM_PLACEHOLDER } from "./constants";
 import Titlebar from "@/components/ui/titlebar";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,6 +25,7 @@ export default function RootLayout({
         <div className="4xl:container !max-w-screen-3xl !px-0 bg-pearl min-h-screen">
           {children}
         </div>
+        <Toaster richColors visibleToasts={3} />
       </body>
     </html>
   );

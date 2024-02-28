@@ -3,7 +3,7 @@ import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@hero
 import { CellContext, RowData } from "@tanstack/react-table";
 import Link from "next/link";
 import { ChangeEvent, MouseEvent } from "react";
-
+import { toast } from "sonner";
 
 export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
@@ -19,23 +19,28 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
     if (e.currentTarget.name === 'save') {
       const payload = JSON.stringify(data)
 
-      fetch(`${endpoint}/${data.id}`, {
+      const promise = fetch(`${endpoint}/${data.id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
         body: payload,
       }).catch(err => {
-        console.log(err)
+        console.log("Received unexpected error while executing PATCH request:", err)
       }).then(res => {
         if (!res?.ok) {
-          console.log(`${res?.status} ${res?.statusText} - failed to patch ${payload}`)
-          window.alert('Error - Could not save data')
+          throw `Failed to save row ${row.index + 1}`
         } else {
-          console.log(`${res?.status} ${res?.statusText} - patched ${payload}`)
           saveServerData(row.index);
           toggleRowEdit(row.id);
+          return `Sucessfully saved row ${row.index + 1}`
         }
+      })
+
+      toast.promise(promise, {
+        loading: 'Saving...',
+        success: (msg) => msg,
+        error: (msg) => msg
       })
     }
 
