@@ -59,7 +59,7 @@ SELECT
     staff_prom_ck               AS is_promatora,
     staff_tel_primary           AS tel_primary,
     staff_tel_primary_ext       AS tel_primary_ext, 
-    -- + tel_primary_note
+    staff_tel_primary_note      AS tel_primary_note,
     staff_tel_fax_primary       AS fax_primary,
     staff_tel_fax_primary_note  AS fax_primary_note,
     staff_email_primary         AS email_primary, 

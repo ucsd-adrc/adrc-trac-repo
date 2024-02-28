@@ -25,7 +25,7 @@ CREATE TABLE adrc.tbl_staff
     is_promatora        BOOLEAN,
     tel_primary         VARCHAR(255),
     tel_primary_ext     VARCHAR(255), 
-    -- + tel_primary_note
+    tel_primary_note    TEXT,
     fax_primary         VARCHAR(255),
     fax_primary_note    VARCHAR(255),
     email_primary       VARCHAR(255),
