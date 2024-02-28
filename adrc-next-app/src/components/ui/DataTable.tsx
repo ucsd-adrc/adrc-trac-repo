@@ -76,6 +76,7 @@ export default function DataTable<TData extends {id: number}>({
       },
       endpoint: endpoint,
       editedRows: editedRows,
+      serverData: serverData
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })

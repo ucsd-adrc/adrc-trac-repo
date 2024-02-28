@@ -8,7 +8,7 @@ import { toast } from "sonner";
 export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { endpoint, editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
   const data = row.original
   const rowNo = row.index + 1
 
@@ -18,6 +18,11 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
     }
 
     if (e.currentTarget.name === 'save') {
+      if (data === serverData[row.index]) {
+        toggleRowEdit(row.id)
+        return
+      }
+
       const payload = JSON.stringify(data)
 
       const promise = fetch(`${endpoint}/${data.id}`, {

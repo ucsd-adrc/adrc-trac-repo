@@ -22,6 +22,7 @@ declare module '@tanstack/react-table' {
     updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
     editedRows: {[key: string]: boolean}
+    serverData: TData[]
   }
 }
 
