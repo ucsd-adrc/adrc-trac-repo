@@ -5,7 +5,7 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
 
-export default function DataTable<TData>({
+export default function DataTable<TData extends {id: number}>({
   initialData,
   columns,
   endpoint,
@@ -76,6 +76,7 @@ export default function DataTable<TData>({
       },
       endpoint: endpoint,
       editedRows: editedRows,
+      serverData: serverData
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
   })
@@ -152,7 +153,7 @@ export default function DataTable<TData>({
           editable &&
           <button
             type='button'
-            onClick={() => setLocalData!(localData.concat([[]] as TData[]))}
+            onClick={() => setLocalData(localData.concat([{id: 0} as TData]))}
             className="border rounded p-1 px-4">
             +
           </button>

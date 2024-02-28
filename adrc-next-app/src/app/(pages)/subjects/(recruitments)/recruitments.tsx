@@ -254,6 +254,7 @@ export function Recruitments({
           initialData={tableData}
           columns={MedicalRecordsColumns}
           endpoint={ENDPOINTS.med_records}
+          editable
         />
       </section>
     </div>
