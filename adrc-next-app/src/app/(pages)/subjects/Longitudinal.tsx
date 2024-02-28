@@ -1,17 +1,19 @@
 import React from 'react';
 import { useState, useMemo, useEffect } from "react";
-import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from '@/components/ui/dropdown';
 import FormField from '@/components/ui/formfield';
-import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP, ENUM_COMBO_YES_NO_NA, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_VISITS_COMP_MADE } from '@/app/constants';
+import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, 
+  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP 
+} from '@/app/constants';
 import { 
   ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
 } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
-import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
+import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { VisitsColumns } from "@/app/columns"
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -378,14 +380,14 @@ export function Longitudinal({
 
         setSubjectLongitudinal(longitudinalInfo[0])
     })();
-    }, [setSubjectLongitudinal, subjectID]);
+  }, [setSubjectLongitudinal, subjectID]);
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
   [staffList]
   )
 
-  const physicianSearchIdList = useMemo(() => 
+  const physicianIdSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active)
     .map(getRefPhysicianIdName)
     .sort((a, b) => a.name >= b.name ? 1 : -1)
@@ -396,42 +398,22 @@ export function Longitudinal({
   [staffList]
   )
 
-  const [visitsData, setVisitsData] = useState<VisitsData[]>([])
+  const visitsTableData = useTableData<VisitsData>(
+    subjectID,
+    ENDPOINTS.visits,
+    DefaultVisitsData
+  )
 
-  useEffect(() => {
-    (async () => {
-      const visitsInfo = await getDataByID<VisitsData>(
-        subjectID,
-        ENDPOINTS.visits,
-        {
-          ...DefaultVisitsData, 
-          subject_id: subjectID
-        } 
-      )
+  const comboTableNames = useMemo(() => ([
+    COMBOS.yes_no_na,
+    COMBOS.yes_no_maybe,
+    COMBOS.feedback_letter_send,
+    COMBOS.compensation_made,
+  ]), [])
 
-      if (JSON.stringify(visitsInfo) === JSON.stringify([DefaultVisitsData])) {
-        setVisitsData([])
-        return
-      }
-
-      // convert from JSON results --> table data
-      const table_data: VisitsData[] = visitsInfo.map(visitsDataEntry => ({
-        ...visitsDataEntry,
-        link: `${MAIN_PAGES.Subjects}?id=${visitsDataEntry.subject_id}`,
-        del: ''
-      }))
-
-      setVisitsData(table_data)
-    })();
-  }, [subjectID])
-
-  const visitsColumns = columns({
-    physicianSearchList: physicianSearchIdList,
-    combo_yes_no_na: Object.values(ENUM_COMBO_YES_NO_NA),
-    combo_yes_no_maybe: Object.values(ENUM_COMBO_YES_NO_MAYBE),
-    combo_feedback_letter_sent: Object.values(ENUM_COMBO_FEEDBACK_LETTER_SENT),
-    combo_comp_made: Object.values(ENUM_VISITS_COMP_MADE)
-})
+  const ENUM_COMBOS = useComboData(
+    comboTableNames,
+  )
 
   return (
     
@@ -519,10 +501,12 @@ export function Longitudinal({
      
       <div className='flex'>
         <DataTable<VisitsData>
-          initialData={visitsData}
-          columns={visitsColumns}
+          initialData={visitsTableData}
+          columns={VisitsColumns({
+            ...ENUM_COMBOS,
+            physicianSearchList: physicianIdSearchList
+          })}
           editable={true}
-          //setData={setVisitsData}
         />
       </div>
 

@@ -32,6 +32,10 @@ export const COMBOS = {
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
   pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
