@@ -114,8 +114,6 @@ const updateData = (
   setData((prevData) => {
     const updatedData = [...prevData];
 
-    console.log(updatedData);
-
     dataArray.forEach(({ labelName, date, value }) => {
       const newArdcVisitNumber = setAdrc ? ardcVisitNumber + 1 : "";
       
@@ -154,22 +152,22 @@ const updateData = (
             subject_id: subject_id,
             yr_in_study: newArdcVisitNumber.toString(),
             mmse_date: labelName === 'mmse_date' ? value : "",
-            mmse: labelName === 'mmse' ? value : 0,
+            mmse: labelName === 'mmse' ? value : "",
             moca_date: labelName === 'moca_date' ? value : "",
-            moca: labelName === 'moca' ? value : 0,
+            moca: labelName === 'moca' ? value : "",
             drs_date: labelName === 'drs_date' ? value : "",
-            drs: labelName === 'drs' ? value : 0,
+            drs: labelName === 'drs' ? value : "",
             dx_date: labelName === 'dx_date' ? value : "",
             dx: labelName === 'dx' ? value : "",
             cdr_date: labelName === 'cdr_date' ? value : "",
-            cdr_glob: labelName === 'cdr' ? value : 0,
+            cdr_glob: labelName === 'cdr' ? value : "",
             neuro_date: labelName === 'neuro_date' ? value : "",
             neuro_dx: labelName === 'neuro_dx' ? value : "",
             visit_date: visitDate,
-            lm_immediate_recall: labelName === 'lm_immediate_recall' ? value : 0,
-            lm_delayed_recall: labelName === 'lm_delayed_recall' ? value : 0,
-            cs_immediate_recall: labelName === 'cs_immediate_recall' ? value : 0,
-            cs_delayed_recall: labelName === 'cs_delayed_recall' ? value : 0,
+            lm_immediate_recall: labelName === 'lm_immediate_recall' ? value : "",
+            lm_delayed_recall: labelName === 'lm_delayed_recall' ? value : "",
+            cs_immediate_recall: labelName === 'cs_immediate_recall' ? value : "",
+            cs_delayed_recall: labelName === 'cs_delayed_recall' ? value : "",
             source_protocol: source,
             subjective_complaint: labelName === 'subjective_complaint' ? value : "",            
             cog_comment: comment,
@@ -180,6 +178,8 @@ const updateData = (
         }
       }
     });
+
+    console.log(updatedData);
 
     setArraySize(updatedData.length);
     return updatedData;

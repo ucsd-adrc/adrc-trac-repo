@@ -107,34 +107,42 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     const formFields = [
       {
         labelName: "Subjective Complaint",
+        backendName: "subjective_complaint",
         thirdfield: false,
       },
       {
         labelName: "Clinical Impression",
+        backendName: "neuro_dx",
         thirdfield: false,
       },
       {
         labelName: "MOCA",
+        backendName: "moca",
         thirdfield: false,
       },
       {
         labelName: "MMSE",
+        backendName: "mmse",
         thirdfield: false,
       },
       {
         labelName: "DRS",
+        backendName: "drs",
         thirdfield: false,
       },
       {
         labelName: "CDR Global",
+        backendName: "cdr_glob",
         thirdfield: false,
       },
       {
         labelName: "Logical Memory",
+        backendName: "",
         thirdfield: true,
       },           
       {
         labelName: "Craft Story",
+        backendName: "",
         thirdfield: true,
       },
       // Add more dropdown fields here
@@ -215,13 +223,14 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                   labelPrompt=""
                   labelStyles="w-[0rem]"
                   onBlur={(event) => {
-                    let updatedLabelName = field.labelName;
-                      if (field.labelName === "Logical Memory") {
-                        updatedLabelName = "lm_immediate_recall";
-                      } else if (field.labelName === "Craft Story") {
-                        updatedLabelName = "cs_immediate_recall";
-                      }
-                    handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)}}
+                    let updatedLabelName = field.backendName;
+                    if (field.labelName === "Logical Memory") {
+                      updatedLabelName = "lm_immediate_recall";
+                    } else if (field.labelName === "Craft Story") {
+                      updatedLabelName = "cs_immediate_recall";
+                    }
+                    handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)
+                  }}
                 />
                 {field.thirdfield === true ? (
                   <FormField
@@ -230,7 +239,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                     labelPrompt=""
                     labelStyles="w-[0rem]" 
                     onBlur={(event) => {
-                      let updatedLabelName = field.labelName;
+                      let updatedLabelName = field.backendName;
                       if (field.labelName === "Logical Memory") {
                         updatedLabelName = "lm_delayed_recall";
                       } else if (field.labelName === "Craft Story") {
