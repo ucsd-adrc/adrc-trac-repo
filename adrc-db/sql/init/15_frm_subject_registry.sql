@@ -6,7 +6,7 @@ ADD COLUMN status_of_registry_protocol                                 VARCHAR(2
 ADD COLUMN enrollment_date                                             DATE,
 ADD COLUMN status_date                                                 DATE,
 ADD COLUMN demographic_study_partner                                   VARCHAR(255),
-ADD COLUMN demographic_study_partner_registry_id                       int,
+ADD COLUMN demographic_study_partner_adrc_id                       int,
 ADD COLUMN demographic_consent_caregiver                               VARCHAR(255),
 ADD COLUMN demographic_agree_consent_surrogate_signed                  VARCHAR(255),
 ADD COLUMN surrogate_date                                              VARCHAR(255),

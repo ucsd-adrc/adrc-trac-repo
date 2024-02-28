@@ -5,7 +5,7 @@ SET
     status_of_registry_protocol                                 = subject_demographic_consent_contact,
     status_date                                                 = subject_demographic_consent_date,
     demographic_study_partner                                   = subject_demographic_study_partner,
-    demographic_study_partner_registry_id                       = "Informant",
+    demographic_study_partner_adrc_id                           = "Informant",
     demographic_consent_caregiver                               = subject_demographic_consent_caregiver,
     demographic_agree_consent_surrogate_signed                  = subject_demographic_agree_consent_surrogate_signed,
     surrogate_date                                              = "Surrogate_Date",

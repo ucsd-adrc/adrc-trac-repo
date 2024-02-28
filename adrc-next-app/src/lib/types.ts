@@ -36,7 +36,7 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  regtry_id: 0,
+  subject_adrcid: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
@@ -97,7 +97,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  regtry_id: 0,
+  subject_adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   recruitment_referring_physician_name: "",
@@ -370,7 +370,7 @@ export const DefaultSubjectRegistry = {
     enrollment_date: "",
     status_date: "",
     demographic_study_partner: "",
-    demographic_study_partner_registry_id: 0,
+    demographic_study_partner_adrc_id: 0,
     demographic_consent_caregiver: "",
     demographic_agree_consent_surrogate_signed: "",
     surrogate_date: "",
@@ -515,7 +515,7 @@ export type ComboData = typeof DefaultComboData
 
 export const DefaultAutopsyReportData = {
   id: "",
-  regtry_id: "",
+  subject_adrcid: "",
   first_name: "",
   middle_name: "",
   last_name: "",
