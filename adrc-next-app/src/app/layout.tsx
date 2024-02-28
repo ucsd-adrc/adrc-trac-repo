@@ -25,7 +25,12 @@ export default function RootLayout({
         <div className="4xl:container !max-w-screen-3xl !px-0 bg-pearl min-h-screen">
           {children}
         </div>
-        <Toaster richColors visibleToasts={3} />
+        <Toaster
+          richColors
+          visibleToasts={9}
+          closeButton
+          pauseWhenPageIsHidden
+        />
       </body>
     </html>
   );
