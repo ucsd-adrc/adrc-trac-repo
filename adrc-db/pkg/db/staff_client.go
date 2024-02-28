@@ -32,6 +32,7 @@ SELECT
 	is_promatora,
 	tel_primary,
 	tel_primary_ext,
+	tel_primary_note,
 	fax_primary,
 	fax_primary_note,
 	email_primary,

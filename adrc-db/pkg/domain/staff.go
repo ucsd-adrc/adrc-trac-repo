@@ -29,19 +29,19 @@ type Staff struct {
 	IsPromatora        bool       `json:"is_promatora"`
 	TelPrimary         NullString `json:"tel_primary"`
 	TelPrimaryExt      NullString `json:"tel_primary_ext"`
-	// TelPrimaryNote
-	FaxPrimary        NullString `json:"fax_primary"`
-	FaxPrimaryNote    NullString `json:"fax_primary_note"`
-	EmailPrimary      NullString `json:"email_primary"`
-	EmailAlternate    NullString `json:"email_alternate"`
-	StaffURL          NullString `json:"staff_url"`
-	Address1Street1   NullString `json:"address1_street1"`
-	Address1Street2   NullString `json:"address1_street2"`
-	Address1City      NullString `json:"address1_city"`
-	Address1State     NullString `json:"address1_state"`
-	Address1Zip       NullString `json:"address1_zip"`
-	OutreachVisitDate NullDate   `json:"outreach_visit_date"`
-	VisitNotes        NullString `json:"visit_notes"`
+	TelPrimaryNote     NullString `json:"tel_primary_note"`
+	FaxPrimary         NullString `json:"fax_primary"`
+	FaxPrimaryNote     NullString `json:"fax_primary_note"`
+	EmailPrimary       NullString `json:"email_primary"`
+	EmailAlternate     NullString `json:"email_alternate"`
+	StaffURL           NullString `json:"staff_url"`
+	Address1Street1    NullString `json:"address1_street1"`
+	Address1Street2    NullString `json:"address1_street2"`
+	Address1City       NullString `json:"address1_city"`
+	Address1State      NullString `json:"address1_state"`
+	Address1Zip        NullString `json:"address1_zip"`
+	OutreachVisitDate  NullDate   `json:"outreach_visit_date"`
+	VisitNotes         NullString `json:"visit_notes"`
 }
 
 type StaffLookup struct {
