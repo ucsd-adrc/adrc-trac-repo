@@ -64,7 +64,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
 
   function tableStateHandler(e: ChangeEvent) {
     const [_, newVal] = parseChange(e)
-    updateLocalData(rowIndex, labelName, newVal)
+    if (initialValue !== newVal) updateLocalData(rowIndex, labelName, newVal)
   }
 
   return inputType === 'select' ? (
