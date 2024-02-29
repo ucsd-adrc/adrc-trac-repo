@@ -260,7 +260,7 @@ const StaffInfo = ({
                   onChange={changeHandler}
                 />
                 <FormField
-                  inputType="number"
+                  inputType="text"
                   labelName="ucsd_mail_code"
                   labelPrompt="Mail Code"
                   labelStyles={staffAffilStyles}
@@ -314,7 +314,7 @@ const StaffInfo = ({
                 onKeyDown={changeHandler}
               />
               <FormField
-                inputType="number"
+                inputType="text"
                 labelName="tel_primary_ext"
                 labelPrompt="Ext"
                 className="col-span-1 grid gap-1"
@@ -444,7 +444,7 @@ const StaffInfo = ({
                 onChange={changeHandler}
               />
               <FormField
-                inputType="number"
+                inputType="text"
                 labelName="address1_zip"
                 labelPrompt="Zip"
                 inputStyles="w-24"
