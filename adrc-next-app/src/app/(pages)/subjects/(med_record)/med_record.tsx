@@ -75,24 +75,22 @@ export function Medical({ subject_id }: { subject_id: number }) {
 
   return (
     <main className="sm:overflow-auto min-w-[640px]">
-      {/* <section className="my-5"> */}
 
-      <div className="my-5 flex bg-blue rounded max-w-full">
-        {/* Condition left block */}
-        <div
-          id="Left Condition Block"
-          className="pt-5 px-5 flex-container max-w-full"
-        >
-          {/* Condition title list */}
+      <div className="my-5 lg:flex bg-blue rounded">
+        <div id="Left Condition Block" className="pt-5 px-5  flex-1 lg:w-1/2">
           <div className="flex flex-row gap-3 mb-3">
-            <div className="w-[12rem] text-base font-bold text-white">Condition</div>
-            <div className="w-[15rem] text-base font-bold text-white">Yes/No</div>
+            <div className="w-[12rem] text-base font-bold text-white">
+              Condition
+            </div>
+            <div className="w-[15rem] text-base font-bold text-white">
+              Yes/No
+            </div>
             <div className=" text-base font-bold text-white">Details</div>
           </div>
 
           <div id="Condition List Block" className="flex flex-col gap-6">
             {dropdownFields.map((field) => (
-              <div key={field.labelName} className="flex flex-row gap-4">
+              <div key={field.labelName} className="flex flex-row gap-11">
                 <Dropdown
                   labelName={field.labelName}
                   labelPrompt={field.labelPrompt}
@@ -104,6 +102,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 />
                 {field.defaultValue !== "" ? (
                   <FormField
+                    className="flex-1 grid"
                     inputType="text"
                     labelName={field.defaultValue}
                     labelPrompt=""
@@ -123,20 +122,19 @@ export function Medical({ subject_id }: { subject_id: number }) {
           </div>
         </div>
 
-        {/* <div className="border-l-2 "></div> */}
-
-        {/* Right side Block */}
-        <div className=" p-5 flex-container max-w-full">
-            {/* Treatment Section */}
+        <div className=" p-5 lg:w-1/2">
           <div className="flex flex-row gap-3 mb-3">
-            <div className="w-[16rem] text-base font-bold text-white">Treatment</div>
-            <div className=" w-[8rem] text-base font-bold text-white">Yes/No</div>
+            <div className="w-[16rem] text-base font-bold text-white">
+              Treatment
+            </div>
+            <div className=" w-[8rem] text-base font-bold text-white">
+              Yes/No
+            </div>
             <div className="text-base font-bold text-white">Details</div>
           </div>
-          <div className="flex flex-col gap-3">
-            {/* Disease Modifying */}
+          <div className=" flex-col gap-3">
             <div className="flex flex-col">
-              <div className="flex flex-row gap-4">
+              <div className="flex gap-11">
                 <Dropdown
                   labelName="ad_disease_modifying"
                   labelPrompt="Disease Modifying"
@@ -147,6 +145,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   inputStyles="w-24 text-clip overflow-hidden text-sm"
                 />
                 <FormField
+                  className="flex-1 grid"
                   inputType="text"
                   labelName="ad_disease_modifying_memo"
                   labelPrompt=""
@@ -157,13 +156,12 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   inputStyles="text-sm"
                 />
               </div>
-              <div className="text-xs text-gray-500 pl-1 text-white">
+              <div className="text-xs text-white pl-1">
                 (i.e. Lecanemab, Donanemab)
               </div>
             </div>
-            {/* Symptomatic */}
             <div className="flex flex-col">
-              <div className="flex flex-row gap-4">
+              <div className="flex gap-11">
                 <Dropdown
                   labelName="ad_symptomatic"
                   labelPrompt="Symptomatic"
@@ -174,6 +172,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   inputStyles="w-24 text-clip overflow-hidden text-sm"
                 />
                 <FormField
+                  className="flex-1 grid"
                   inputType="text"
                   labelName="ad_symptomatic_memo"
                   labelPrompt=""
@@ -184,23 +183,23 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   inputStyles="text-sm"
                 />
               </div>
-              <div className="text-xs text-gray-500 pl-1 text-white">
+              <div className="text-xs pl-1 text-white">
                 (i.e. cholinesterase inhibitors, Exeioni, Aricept, ...)
               </div>
             </div>
           </div>
 
-
-          {/* Contraindication Section */}
           <div className="flex flex-row gap-3 pt-5 mb-3">
             <div className="w-[16rem] text-base font-bold text-white">
               Contraindication Treatment
             </div>
-            <div className="w-[8rem] text-base font-bold text-white">Yes/No</div>
+            <div className="w-[8rem] text-base font-bold text-white">
+              Yes/No
+            </div>
             <div className="text-base font-bold text-white">Details</div>
           </div>
           <div className="flex flex-col gap-3">
-            <div className="flex flex-row gap-4">
+            <div className="flex gap-11">
               <Dropdown
                 labelName="procedure_agree_lumbar_puncture_con"
                 labelPrompt="LP Contraindications"
@@ -213,10 +212,11 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="w-24 text-clip overflow-hidden text-sm"
               />
               <FormField
+                className="flex-1 grid"
                 inputType="text"
                 labelName="procedure_agree_consent_lumbar_puncture_note"
                 labelPrompt=""
-                labelStyles="w-[1rem] flex-wrap"
+                labelStyles="w-[1rem]"
                 defaultValue={
                   SubjectMedicalData[
                     "procedure_agree_consent_lumbar_puncture_note"
@@ -227,7 +227,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="text-sm"
               />
             </div>
-            <div className="flex flex-row gap-4">
+            <div className="flex gap-11">
               <Dropdown
                 labelName="procedure_agree_consent_imaging_con"
                 labelPrompt="MRI Contraindications"
@@ -240,6 +240,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="w-24 text-clip overflow-hidden text-sm"
               />
               <FormField
+                className="flex-1 grid"
                 inputType="text"
                 labelName="procedure_agree_consent_imaging_note"
                 labelPrompt=""
@@ -252,7 +253,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="text-sm"
               />
             </div>
-            <div className="flex flex-row gap-4">
+            <div className="flex gap-11">
               <Dropdown
                 labelName="procedure_agree_consent_amyloid_imaging_con"
                 labelPrompt="PET Contraindications"
@@ -267,6 +268,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="w-24 text-clip overflow-hidden text-sm"
               />
               <FormField
+                className="flex-1 grid"
                 inputType="text"
                 labelName="procedure_agree_consent_pet_note"
                 labelPrompt=""
@@ -281,18 +283,18 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          {/* Family Hx Section */}
-          <div className="w-[12rem] text-base font-bold pt-5 mb-3 text-white">Family Hx</div>
+          <div className="w-[12rem] text-base font-bold pt-5 mb-3 text-white">
+            Family Hx
+          </div>
           <div className="flex flex-col gap-3">
             <Dropdown
               labelName="ms_famhxad"
               labelPrompt="Family Hx of AD or Dementia?"
               labelStyles="w-[16rem] text-sm text-white"
-              className="flex gap-3 w-3/5"
               datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
               defaultValue={SubjectMedicalData["ms_famhxad"]}
               onChange={changeHandler}
-              inputStyles="w-12 text-clip overflow-hidden text-sm"
+              inputStyles="text-clip overflow-hidden text-sm"
             />
             <FormField
               inputType="text"
@@ -307,7 +309,6 @@ export function Medical({ subject_id }: { subject_id: number }) {
           </div>
         </div>
       </div>
-      {/* </section> */}
     </main>
   );
 }
