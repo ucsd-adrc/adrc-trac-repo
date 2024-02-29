@@ -1,46 +1,32 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { useEffect, useState } from "react";
-import { ProtocolSubjectData, columns } from "./columns";
-import { ENDPOINTS, ENUM_REFERRAL_SRC, ENUM_REFERRED_STATUS, MAIN_PAGES} from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
+import { ProtocolSubjectColumns } from "@/app/columns";
+import { useTableData } from "@/lib/hooks";
+import { useMemo } from "react";
 
 export function ProtocolSubjects({
   protocol_id
 }: {
   protocol_id: number
 }) {
-  const [data, setData] = useState<ProtocolSubjectData[]>([]);
-  useEffect(() => {
-    (async () => {
-      const subjReferredList = await getDataByID<SubjReferredData>(
-        protocol_id, 
-        ENDPOINTS.subject_referred, 
-        DefaultSubjReferredData,
-        { queryBy: 'protocol' }
-      )
-
-      if (JSON.stringify(subjReferredList) === JSON.stringify([DefaultSubjReferredData])) {
-        setData([])
-        return
-      }
-
-      // convert from JSON results --> table data
-      const table_data: ProtocolSubjectData[] = subjReferredList.map(subjectReferredEntry => ({
-        ...subjectReferredEntry,
-        protocol_subject_id: subjectReferredEntry.id,
-        link: `${MAIN_PAGES.Subjects}?id=${subjectReferredEntry.subject_id}`,
-        del: ''
-      }))
-
-      setData(table_data)
-    })()
-  }, [protocol_id])
+  const params = useMemo(() => ({ queryBy: 'protocol' }), [])
+  const tableData = useTableData<SubjReferredData>(
+    protocol_id,
+    ENDPOINTS.subject_referred,
+    DefaultSubjReferredData,
+    params
+  )
 
   return (
     <section>
-      <DataTable<ProtocolSubjectData> data={data} columns={columns} editable setData={setData} />
+      <DataTable<SubjReferredData> 
+        editable
+        initialData={tableData} 
+        columns={ProtocolSubjectColumns}
+        endpoint={ENDPOINTS.subject_referred}
+      />
     </section>
   );
 }
