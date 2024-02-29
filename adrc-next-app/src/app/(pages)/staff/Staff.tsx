@@ -251,7 +251,7 @@ const StaffInfo = ({
               />
               <div className="flex gap-5">
                 <Dropdown
-                  labelName="suiterm"
+                  labelName="staff_location_id"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
                   datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
@@ -277,7 +277,6 @@ const StaffInfo = ({
                 labelPrompt="Inactive"
                 defaultValue={staffData.inactive_date}
                 onBlur={changeHandler}
-                onChange={changeHandler}
                 onKeyDown={changeHandler}
               />
               <FormField
