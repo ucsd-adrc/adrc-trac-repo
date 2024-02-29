@@ -85,12 +85,12 @@ function Header({
   }
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
-      const subject_adrcid = (event.target as HTMLInputElement).valueAsNumber
-      if (subject_adrcid < 0) {
+      const adrcid = (event.target as HTMLInputElement).valueAsNumber
+      if (adrcid < 0) {
         return
       }
 
-      const ind = subjectList.findIndex(subject => subject.subject_adrcid === subject_adrcid)
+      const ind = subjectList.findIndex(subject => subject.adrcid === adrcid)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -183,7 +183,7 @@ function Header({
               labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.subject_adrcid)}
+              defaultValue={String(currSubject.adrcid)}
               onKeyDown={handleAdrcLookup}
             />
           </div>

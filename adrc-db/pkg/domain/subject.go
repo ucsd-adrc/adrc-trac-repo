@@ -13,7 +13,7 @@ type Subject struct {
 	FirstName  string    `json:"first_name" validate:"required"`
 	MiddleName string    `json:"middle_name"`
 	LastName   string    `json:"last_name" validate:"required"`
-	ADRCId     int64     `json:"subject_adrc_id" validate:"omitempty"`
+	ADRCId     int64     `json:"adrcid" validate:"omitempty"`
 	Initials   string    `json:"initials" validate:"isdefault"`
 }
 

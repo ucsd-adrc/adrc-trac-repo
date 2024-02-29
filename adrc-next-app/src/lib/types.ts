@@ -37,7 +37,7 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  subject_adrcid: 0,
+  adrcid: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
