@@ -325,9 +325,12 @@ const StaffInfo = ({
               />
               <FormField
                 inputType="text"
-                labelName="primTelNote"
+                labelName="tel_primary_note"
                 labelPrompt="Note"
                 className="col-span-2 grid gap-1"
+                defaultValue={staffData.tel_primary_note}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="tel"
