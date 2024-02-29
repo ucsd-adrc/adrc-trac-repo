@@ -1,8 +1,8 @@
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
-import { CellContext, RowData } from "@tanstack/react-table";
+import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
 import Link from "next/link";
-import { ChangeEvent, MouseEvent } from "react";
+import { ChangeEvent, MouseEvent, useState } from "react";
 
 
 export const EditCell = <TData extends RowData, TValue>({
@@ -54,20 +54,28 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
 
   const disabled = !editedRows[row.id]
 
+  // Keep local state within InputCell
+  const [value, setValue] = useState(initialValue)
+
   function localChangeHandler(e: ChangeEvent) {
+    const [_, newVal] = parseChange(e)
+    setValue(newVal as NoInfer<TValue>)
+  }
+
+  function tableStateHandler(e: ChangeEvent) {
     const [_, newVal] = parseChange(e)
     updateLocalData(rowIndex, labelName, newVal)
   }
 
   return inputType === 'select' ? (
     <select
-      key={initialValue as string}
+      key={value as string}
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
       className={inputStyles}
-      defaultValue={initialValue as string}
-      onChange={localChangeHandler}
+      defaultValue={value as string}
+      onChange={tableStateHandler}
     >
       {Object.entries(options!).map(([id, val], _) => (
         <option 
@@ -77,12 +85,12 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
           val
         }</option>
       ))}
-      {!Object.values((options)!).includes(initialValue as string) &&
+      {!Object.values((options)!).includes(value as string) &&
         <option 
           hidden 
-          value={initialValue as string}
+          value={value as string}
         >{
-          initialValue as string
+          value as string
         }</option>}
     </select>
   ) : (
@@ -90,11 +98,13 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
-      checked={initialValue as boolean}
+      checked={value as boolean}
       className={inputStyles}
       type={inputType || 'text'}
-      value={initialValue as string}
-      onChange={localChangeHandler} />
+      value={value as string}
+      onChange={localChangeHandler} 
+      onBlur={tableStateHandler}
+    />
   )
 };
 
