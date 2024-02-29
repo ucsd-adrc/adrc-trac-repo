@@ -76,7 +76,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
   return (
     <main className="sm:overflow-auto min-w-[640px]">
 
-      <div className="my-5 lg:flex bg-blue rounded">
+      <div className="my-5 lg:flex bg-charcoal rounded">
         <div id="Left Condition Block" className="pt-5 px-5  flex-1 lg:w-1/2">
           <div className="flex flex-row gap-3 mb-3">
             <div className="w-[12rem] text-base font-bold text-white">
