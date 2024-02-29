@@ -90,6 +90,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
+      checked={initialValue as boolean}
       className={inputStyles}
       type={inputType || 'text'}
       value={initialValue as string}
