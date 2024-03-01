@@ -121,7 +121,7 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
         case 'radio':
           return Number(value)
         case 'date':
-          return `${value}T00:00:00`
+          return `${value}T00:00`
         default:
           return value
       }

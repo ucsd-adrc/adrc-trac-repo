@@ -21,7 +21,7 @@ export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjRef
     header: 'Subject ID #',
   },
   {
-    accessorKey: 'regtry_id',
+    accessorKey: 'adrcid',
     header: 'ADRC ID #',
   },
   {
