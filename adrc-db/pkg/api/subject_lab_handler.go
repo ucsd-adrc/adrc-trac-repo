@@ -70,13 +70,22 @@ func (s *SubjectLabHandler[T]) GetSubjectLabs(w http.ResponseWriter, r *http.Req
 		return
 	}
 
+	subjectLabPtr, err := s.SubjectLabClient.GetSubjectLabPtr(&subjectLabs[len(subjectLabs)-1])
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+	fmt.Printf("%d", subjectLabPtr.SubjectID)
+
 	if len(subjectLabs) != 0 {
-		lastEvalKey, err = s.SubjectLabClient.GetID((subjectLabs[len(subjectLabs)-1]))
+		//lastEvalKey, err = s.SubjectLabClient.GetID((subjectLabs[len(subjectLabs)-1]))
+		subjectLabPtr, err = s.SubjectLabClient.GetSubjectLabPtr(&subjectLabs[len(subjectLabs)-1])
 		if err != nil {
 			render.Render(w, r, ErrServerError(err))
 			return
 		}
 	}
+	lastEvalKey = subjectLabPtr.ID
 	render.Render(w, r, domain.GetSubjectLabRangeRenderer(subjectLabs, int64(len(subjectLabs)), lastEvalKey))
 }
 
@@ -89,7 +98,7 @@ func (s *SubjectLabHandler[T]) GetSubjectLab(w http.ResponseWriter, r *http.Requ
 
 	subjectLabID, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectCognitiveIdUrlParam, idParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectLabIdUrlParam, idParam)))
 		return
 	}
 
