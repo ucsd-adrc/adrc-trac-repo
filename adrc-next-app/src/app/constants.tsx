@@ -43,21 +43,6 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
   )
 }
 
-export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  return (<input
-    title={info.column.columnDef.header as string}
-    type='date'
-    defaultValue={((info.getValue() as string) || "").replace(/T\d\d(:\d\d)*$/, '')}
-  />);
-}
-
-export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
-    👓
-  </Link>
-}
-
 export type SubjReferredData = {
   id: number,
   create_date: string,

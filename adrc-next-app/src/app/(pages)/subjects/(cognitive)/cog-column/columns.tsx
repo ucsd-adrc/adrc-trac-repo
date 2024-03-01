@@ -4,6 +4,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Tooltip } from 'react-tooltip'
 
 type CognitiveData = {
+    id: number;
     subject_id: number;
     yr_in_study: string; // adrc visit number; should this be a number???
     mmse_date: string;

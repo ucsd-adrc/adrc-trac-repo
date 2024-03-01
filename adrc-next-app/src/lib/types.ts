@@ -489,6 +489,7 @@ export const DefaultStaffInfoData = {
 export type StaffInfoData = typeof DefaultStaffInfoData
 
 export const DefaultCognitiveData = {
+  id: 0,
   subject_id: 0,
   yr_in_study: "",
   mmse_date: "",

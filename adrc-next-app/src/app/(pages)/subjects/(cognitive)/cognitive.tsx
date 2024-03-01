@@ -78,6 +78,7 @@ export function Cognitive({
   }, [subject_id]);
 
   type CognitiveData = {
+    id: number;
     subject_id: number;
     yr_in_study: string; // adrc visit number; should this be a number???
     mmse_date: string;
@@ -149,6 +150,7 @@ const updateData = (
         }
         else {
           const newRow: CognitiveData = {
+            id: labelName === 'id' ? value : 0,
             subject_id: subject_id,
             yr_in_study: newArdcVisitNumber.toString(),
             mmse_date: labelName === 'mmse_date' ? value : "",
