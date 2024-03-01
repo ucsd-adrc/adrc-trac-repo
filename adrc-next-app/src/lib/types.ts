@@ -114,12 +114,12 @@ export const DefaultLabMriData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  mri_scan_available: "",
-  mri_date_scanned: "",
-  mri_scanner_type: "",
-  mri_scanner_location: "",
+  scan_available: "",
+  scanned_date: "",
+  combo_scanner_type: "",
+  combo_scanner_location: "",
   vmri_analyzed: 0,
-  mri_notes: "",
+  notes: "",
 }
 export type LabMriData = typeof DefaultLabMriData;
 
@@ -129,16 +129,17 @@ export const DefaultLabLpData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  lp_date_scheduled: "",
-  lp_date_extracted: "",
-  lp_adrc_vis: 0,
-  lp_ccs_extracted: 0,
-  lp_csfid: "",
-  lp_analyzed: "",
-  lp_date_ncrad_collected: "",
-  lp_date_local_lab_sent: "",
-  lp_notes: "",
-  lp_clinician: "",
+  scheduled_date: "",
+  extracted_date: "",
+  adrc_visit: 0,
+  ccs_extracted: 0,
+  csf_sid: "",
+  analyzed: "",
+  ncrad_collected_date: "",
+  ncrad_sent_date: "",
+  local_lab_send_date: "",
+  notes: "",
+  clinician: "",
 }
 export type LabLpData = typeof DefaultLabLpData;
 
@@ -148,12 +149,11 @@ export const DefaultLabPetData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  pet_date_scanned: "",
-  pet_image_type: "",
-  pet_scan_available: "",
-  pet_analyzed: "",
-  pet_notes: "",
-  pet_tracer_type: "",
+  scanned_date: "",
+  combo_pet_image_type: "",
+  combo_scan_available: "",
+  combo_scan_analyzed: "",
+  notes: "",
 }
 export type LabPetData = typeof DefaultLabPetData;
 
@@ -163,9 +163,10 @@ export const DefaultLabPwvData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  pwv_date: "",
-  pwv_ADRCvis: "",
-  pwv_notes: "",
+  test_date: "",
+  adrc_visit: "",
+  status: "",
+  notes: "",
 }
 export type LabPwvData = typeof DefaultLabPwvData;
 
