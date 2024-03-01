@@ -32,6 +32,8 @@ type Staff struct {
 	TelPrimaryNote     NullString `json:"tel_primary_note"`
 	FaxPrimary         NullString `json:"fax_primary"`
 	FaxPrimaryNote     NullString `json:"fax_primary_note"`
+	MedRecordTel       NullString `json:"med_record_tel"`
+	MedRecordFax       NullString `json:"med_record_fax"`
 	EmailPrimary       NullString `json:"email_primary"`
 	EmailAlternate     NullString `json:"email_alternate"`
 	StaffURL           NullString `json:"staff_url"`
