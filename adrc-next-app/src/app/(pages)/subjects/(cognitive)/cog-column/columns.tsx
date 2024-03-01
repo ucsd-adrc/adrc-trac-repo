@@ -66,7 +66,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -79,7 +79,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -92,7 +92,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -105,7 +105,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -118,7 +118,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -131,7 +131,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -144,7 +144,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         </span>
       ),
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
@@ -172,7 +172,7 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       accessorKey: 'source_protocol',
       header: 'Source Protocol',
       cell: info => {
-        return <div>{info.getValue() as string}</div>
+        return <div>{info.getValue() as string || ""}</div>
       }
     },
     {
