@@ -16,7 +16,7 @@ SELECT
 	enrollment_date,
 	status_date,
 	demographic_study_partner,
-	demographic_study_partner_registry_id,
+	demographic_study_partner_adrc_id,
 	demographic_consent_caregiver,
 	demographic_agree_consent_surrogate_signed,
 	surrogate_date,
