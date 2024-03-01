@@ -20,7 +20,7 @@ type SubjectReferred struct {
 	StatusComment          NullString `json:"subject_referred_status_comment"`
 	FirstName              string     `json:"first_name" validate:"required"`
 	LastName               string     `json:"last_name" validate:"required"`
-	RegtryId               NullInt64  `json:"regtry_id" validate:"omitempty"`
+	AdrcId                 NullInt64  `json:"adrcid" validate:"omitempty"`
 	InitialContactDate     NullDate   `json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceCombo    NullString `json:"referral_source_combo" validate:"omitempty"`
 	ReferringPhysicianName NullString `json:"referring_physician_name"`

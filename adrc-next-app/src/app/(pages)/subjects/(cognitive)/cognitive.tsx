@@ -213,10 +213,9 @@ const updateData = (
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<CognitiveData>
-          data={data}
+          initialData={data}
           columns={tableColumns}
           editable={true}
-          setData={setData}
         />
 
         <div className="flex flex-col items-end mt-16 ml-2">

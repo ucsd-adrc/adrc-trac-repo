@@ -118,10 +118,10 @@ export default function Registry({
                     />
                     <FormField
                         inputType="text"
-                        labelName="demographic_study_partner_registry_id"
+                        labelName="demographic_study_partner_adrc_id"
                         labelPrompt="Sudy Partner ADRCID"
                         labelStyles="w-[14rem]"
-                        defaultValue={registryData.demographic_study_partner_registry_id}
+                        defaultValue={registryData.demographic_study_partner_adrc_id}
                         inputStyles="w-[9rem]"
                         onChange={changeHandler}
                     />
