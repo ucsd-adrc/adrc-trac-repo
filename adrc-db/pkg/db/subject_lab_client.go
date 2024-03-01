@@ -23,42 +23,41 @@ SELECT
 `
 
 var labMriSelectClause = fmt.Sprintf(`%s
-	mri_scan_available 		AS mri_scan_available,
-	mri_date_scanned,
-	mri_scanner_type        AS mri_scanner_type,
-	mri_scanner_location    AS mri_scanner_location,
-	vmri_analyzed           AS vmri_analyzed,
-	mri_notes               AS mri_notes
+	scan_available 			AS	scan_available,
+	scanned_date,
+	combo_scanner_type      AS combo_scanner_type,
+	combo_scanner_location  AS combo_scanner_location,
+	vmri_analyzed          	AS vmri_analyzed,
+	notes               	AS notes
 `, subjectLabSelectClause)
 
 var labLpSelectClause = fmt.Sprintf(`%s
-	lp_date_scheduled       AS lp_date_scheduled,
-	lp_date_extracted,
-	lp_adrc_vis             AS lp_adrc_vis, 
-	lp_ccs_extracted        AS lp_ccs_extracted,
-	lp_csfid                AS lp_csfid,
-	lp_analyzed             AS lp_analyzed,
-	lp_date_ncrad_collected AS lp_date_ncrad_collected,
-	lp_date_ncrad_sent,
-	lp_date_local_lab_sent  AS lp_date_local_lab_sent,
-	lp_notes                AS lp_notes,
-	lp_clinician            AS lp_clinician
+	scheduled_date       	AS scheduled_date,
+	extracted_date,
+	adrc_visit             	AS adrc_visit, 
+	ccs_extracted        	AS ccs_extracted,
+	csf_sid                	AS csf_sid,
+	analyzed             	AS analyzed,
+	ncrad_collected_date, 	
+	ncrad_sent_date,
+	local_lab_send_date,
+	notes                	AS notes,
+	clinician            	AS clinician
 `, subjectLabSelectClause)
 
 var labPwvSelectClause = fmt.Sprintf(`%s
-	pwv_date,
-	pwv_adrcvis AS pwv_adrcvis,
-	pwv_status	AS pwv_status,
-	pwv_notes   AS pwv_notes
+	test_date,
+	adrc_visit 				AS adrc_visit,
+	status					AS status,
+	notes   				AS notes
 `, subjectLabSelectClause)
 
 var labPetSelectClause = fmt.Sprintf(`%s
-	pet_date_scanned,
-	pet_image_type          AS pet_image_type,
-	pet_scan_available      AS pet_scan_available,
-	pet_analyzed            AS pet_analyzed,
-	pet_notes               AS pet_notes,
-	pet_tracer_type         AS pet_tracer_type
+	scanned_date,
+	combo_pet_image_type    AS combo_pet_image_type,
+	combo_scan_available    AS combo_scan_available,
+	combo_scan_analyzed     AS combo_scan_analyzed,
+	notes               	AS notes
 `, subjectLabSelectClause)
 
 const subjectLabOrderByClause = `order by subject_id`

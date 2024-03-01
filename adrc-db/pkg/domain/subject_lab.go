@@ -16,42 +16,41 @@ type SubjectLab struct {
 
 type SubjectLabMri struct {
 	SubjectLab
-	MriScanAvailable   NullString `tbl:"tbl_subject_lab_mri" json:"mri_scan_available"`
-	MriDateScanned     NullDate   `tbl:"tbl_subject_lab_mri" json:"mri_date_scanned"  validate:"omitempty"`
-	MriScannerType     NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_type"`
-	MriScannerLocation NullString `tbl:"tbl_subject_lab_mri" json:"mri_scanner_location"`
-	VMRIAnalayzed      NullInt64  `tbl:"tbl_subject_lab_mri" json:"vmri_analyzed"`
-	MriNotes           NullString `tbl:"tbl_subject_lab_mri" json:"mri_notes"`
+	ScanAvailable        NullString `tbl:"tbl_subject_lab_mri" json:"scan_available"`
+	ScannedDate          NullDate   `tbl:"tbl_subject_lab_mri" json:"scanned_date"  validate:"omitempty"`
+	ComboScannnerType    NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_type"`
+	ComboScannerLocation NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_location"`
+	VMRIAnalayzed        NullInt64  `tbl:"tbl_subject_lab_mri" json:"vmri_analyzed"`
+	Notes                NullString `tbl:"tbl_subject_lab_mri" json:"notes"`
 }
 type SubjectLabLp struct {
 	SubjectLab
-	LpDateScheduled      NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_scheduled" validate:"omitempty"`
-	LpDateExtracted      NullDate   `tbl:"tbl_subject_lab_lp" json:"lp_date_extracted"  validate:"omitempty"`
-	LpADRCVis            NullInt64  `tbl:"tbl_subject_lab_lp" json:"lp_adrc_vis"`
-	LpCCSExtracted       NullInt64  `tbl:"tbl_subject_lab_lp" json:"lp_ccs_extracted"`
-	LpCSFID              NullString `tbl:"tbl_subject_lab_lp" json:"lp_csfid"`
-	LpAnalyzed           NullString `tbl:"tbl_subject_lab_lp" json:"lp_analyzed"`
-	LpDateNCRADCollected NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_ncrad_collected" validate:"omitempty"`
-	LpDateNCRADSent      NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_NCRAD_sent"`
-	LpDateLocalLabSent   NullString `tbl:"tbl_subject_lab_lp" json:"lp_date_local_lab_sent" validate:"omitempty"`
-	LpNotes              NullString `tbl:"tbl_subject_lab_lp" json:"lp_notes"`
-	LpClinician          NullString `tbl:"tbl_subject_lab_lp" json:"lp_clinician"`
+	ScheduledDate      NullDate   `tbl:"tbl_subject_lab_lp" json:"scheduled_date" validate:"omitempty"`
+	ExtractedDate      NullDate   `tbl:"tbl_subject_lab_lp" json:"extracted_date"  validate:"omitempty"`
+	ADRCVisit          NullInt64  `tbl:"tbl_subject_lab_lp" json:"adrc_visit"`
+	CCSExtracted       NullInt64  `tbl:"tbl_subject_lab_lp" json:"ccs_extracted"`
+	CSFSID             NullString `tbl:"tbl_subject_lab_lp" json:"csf_sid"`
+	Analyzed           NullString `tbl:"tbl_subject_lab_lp" json:"analyzed"`
+	NCRADCollectedDate NullDate   `tbl:"tbl_subject_lab_lp" json:"ncrad_collected_date" validate:"omitempty"`
+	NCRADSentDate      NullDate   `tbl:"tbl_subject_lab_lp" json:"ncrad_sent_date"`
+	LocalLabSendDate   NullDate   `tbl:"tbl_subject_lab_lp" json:"local_lab_send_date" validate:"omitempty"`
+	Notes              NullString `tbl:"tbl_subject_lab_lp" json:"notes"`
+	Clinician          NullString `tbl:"tbl_subject_lab_lp" json:"clinician"`
 }
 type SubjectLabPet struct {
 	SubjectLab
-	PetDateScanned   NullDate   `tbl:"tbl_subject_lab_amyloid" json:"pet_date_scanned"  validate:"omitempty"`
-	PetImageType     NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_image_type"`
-	PetScanAvailable NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_scan_available"`
-	PetAnalyzed      NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_analyzed"`
-	PetNotes         NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_notes"`
-	PetTracerType    NullString `tbl:"tbl_subject_lab_amyloid" json:"pet_tracer_type"`
+	ScannedDate        NullDate   `tbl:"tbl_subject_lab_amyloid" json:"scanned_date"  validate:"omitempty"`
+	ComboPetImageType  NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_pet_image_type"`
+	ComboScanAvailable NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_scan_available"`
+	ComboScanAnalyzed  NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_scan_analyzed"`
+	Notes              NullString `tbl:"tbl_subject_lab_amyloid" json:"notes"`
 }
 type SubjectLabPwv struct {
 	SubjectLab
-	PwvDate    NullDate   `tbl:"tbl_subject_lab_pwv" json:"pwv_date"  validate:"omitempty"`
-	PwvADRCVis NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_adrcvis"`
-	PwvStatus  NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_status"`
-	PwvNotes   NullString `tbl:"tbl_subject_lab_pwv" json:"pwv_notes"`
+	TestDate  NullDate   `tbl:"tbl_subject_lab_pwv" json:"test_date"  validate:"omitempty"`
+	ADRCVisit NullString `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
+	Status    NullString `tbl:"tbl_subject_lab_pwv" json:"status"`
+	Notes     NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
 }
 
 type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {
