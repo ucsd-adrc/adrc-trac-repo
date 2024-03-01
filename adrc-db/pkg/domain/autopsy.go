@@ -6,7 +6,7 @@ import (
 
 type Autopsy struct {
 	ID                  int64      `json:"id" validate:"isdefault"`
-	RegtryId            NullInt64  `json:"regtry_id"`
+	AdrcId              NullInt64  `json:"adrcid"`
 	FirstName           string     `json:"first_name" validate:"required"`
 	MiddleName          NullString `json:"middle_name"`
 	LastName            string     `json:"last_name" validate:"required"`

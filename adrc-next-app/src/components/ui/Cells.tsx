@@ -3,18 +3,58 @@ import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@hero
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
 import Link from "next/link";
 import { ChangeEvent, MouseEvent, useState } from "react";
+import { toast } from "sonner";
 
-
-export const EditCell = <TData extends RowData, TValue>({
+export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const data = row.original
+  const rowNo = row.index + 1
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    toggleRowEdit(row.id);
+    if (e.currentTarget.name === 'edit') {
+      toggleRowEdit(row.id);
+    }
 
-    if (e.currentTarget.name === 'save') saveServerData(row.index);
-    if (e.currentTarget.name === 'cancel') revertLocalData(row.index);
+    if (e.currentTarget.name === 'save') {
+      if (data === serverData[row.index]) {
+        toggleRowEdit(row.id)
+        return
+      }
+
+      const payload = JSON.stringify(data)
+
+      const promise = fetch(`${endpoint}/${data.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: payload,
+      }).catch(err => {
+        console.log("Received unexpected error while executing PATCH request:", err)
+      }).then(res => {
+        if (!res?.ok) {
+          throw `Failed to save row ${rowNo}`
+        } else {
+          saveServerData(row.index);
+          toggleRowEdit(row.id);
+          return `Sucessfully saved row ${rowNo}`
+        }
+      })
+
+      toast.promise(promise, {
+        loading: 'Saving...',
+        success: (msg) => msg,
+        error: (msg) => msg
+      })
+    }
+
+    if (e.currentTarget.name === 'cancel') {
+      revertLocalData(row.index);
+      toggleRowEdit(row.id);
+      toast.info(`Reverting changes to row ${rowNo}`)
+    }
   };
 
   return (

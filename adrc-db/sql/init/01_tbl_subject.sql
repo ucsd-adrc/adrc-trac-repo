@@ -7,7 +7,7 @@ CREATE TABLE adrc.tbl_subject
     first_name  VARCHAR(255)    NOT NULL,
     middle_name VARCHAR(255)    DEFAULT ''::CHARACTER VARYING,
     last_name   VARCHAR(255)    NOT NULL,
-    regtry_id   INTEGER         UNIQUE CHECK (regtry_id > 0),
+    adrcid      INTEGER         UNIQUE CHECK (adrcid > 0),
     initials    VARCHAR(3)      GENERATED ALWAYS AS ((
         (COALESCE("left"((first_name)::TEXT, 1), ''::TEXT) || 
         COALESCE("left"((middle_name)::TEXT, 1), ''::TEXT)) ||
