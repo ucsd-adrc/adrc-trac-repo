@@ -164,10 +164,10 @@ VALUES (''),
        ('ENROLLED/CONSENTED'),
        ('POST-CONSENT-COMPLETED'),
        ('POST-CONSENT-DIED'),
-       ('POST-CONSENT-PI DROPPED');
+       ('POST-CONSENT-PI DROPPED'),
        ('POST-CONSENT-Protocol SCREEN-FAIL'),
        ('POST-CONSENT-Participant WITHDRAWAL'),
-       ('POST-CONSENT-DROPPED-UNKNOWN-WHY'),
+       ('POST-CONSENT-DROPPED-UNKNOWN-WHY');
 
 CREATE TABLE adrc.combo_scanner_type
 (
