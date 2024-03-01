@@ -28,6 +28,8 @@ CREATE TABLE adrc.tbl_staff
     tel_primary_note    TEXT,
     fax_primary         VARCHAR(255),
     fax_primary_note    VARCHAR(255),
+    med_record_tel      VARCHAR(255),
+    med_record_fax      VARCHAR(255),
     email_primary       VARCHAR(255),
     email_alternate     VARCHAR(255),
     staff_url           VARCHAR(255),    

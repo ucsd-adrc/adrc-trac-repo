@@ -480,6 +480,8 @@ export const DefaultStaffInfoData = {
   tel_primary_ext: "",
   fax_primary_note: "",
   tel_primary_note: "",
+  med_record_tel: "",
+  med_record_fax: "",
   address1_street1: "",
   address1_street2: "",
   address1_city: "",

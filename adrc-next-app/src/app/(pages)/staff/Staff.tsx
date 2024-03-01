@@ -352,18 +352,24 @@ const StaffInfo = ({
                 onKeyDown={changeHandler}
               />
               <FormField
-                inputType="tel"
-                labelName="medRecTel"
+                inputType="text"
+                labelName="med_record_tel"
                 labelPrompt="Med Records Tel"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
+                defaultValue={staffData.med_record_tel}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
-                inputType="tel"
-                labelName="medRecFax"
+                inputType="text"
+                labelName="med_record_fax"
                 labelPrompt="Med Records Fax"
                 labelStyles={contactInfoStyles}
                 className="col-span-4 flex gap-3 justify-between"
+                defaultValue={staffData.med_record_fax}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="email"
