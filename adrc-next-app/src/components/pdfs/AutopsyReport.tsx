@@ -72,7 +72,7 @@ export default function AutopsyReport({
       <View style={styles.box}>
           <View style={styles.row}>
             <Text style={styles.label}>Register ID:</Text>
-            <Text style={styles.inputBox}>{data.regtry_id}</Text>
+            <Text style={styles.inputBox}>{data.adrcid}</Text>
 
             <Text style={styles.label}>First Name:</Text>
             <Text style={styles.inputBox}>{data.first_name}</Text>

@@ -17,7 +17,7 @@ select
 	first_name,
 	middle_name,
 	last_name,
-	COALESCE(subject_adrcid, 0) as subject_adrcid,
+	COALESCE(adrcid, 0) as adrcid,
 	initials`
 const subjectOrderByClause = `order by id`
 

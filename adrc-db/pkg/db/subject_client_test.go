@@ -190,11 +190,11 @@ func TestSubjectClient_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (RegtryId:71432, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (AdrcId:71432, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
 				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 				CreateBy:   createBy,
-				RegtryId:   71432,
+				ADRCId:     71432,
 				FirstName:  "Jane",
 				LastName:   "Doe",
 			},
@@ -210,30 +210,30 @@ func TestSubjectClient_Create(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "Jamie Doe (RegtryId:71433)",
+			name: "Jamie Doe (AdrcId:71433)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				RegtryId:  71433,
+				ADRCId:    71433,
 				FirstName: "Jamie",
 				LastName:  "Doe",
 			},
 			wantErr: false,
 		},
 		{
-			name: "invalid RegtryId value (-1)",
+			name: "invalid AdrcId value (-1)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				RegtryId:  -1,
+				ADRCId:    -1,
 				FirstName: "Jeremy",
 				LastName:  "Doe",
 			},
 			wantErr: true,
 		},
 		{
-			name: "duplicate unique RegtryId",
+			name: "duplicate unique ADRCId",
 			subject: domain.Subject{
 				CreateBy:  createBy,
-				RegtryId:  2,
+				ADRCId:    2,
 				FirstName: "Jacob",
 				LastName:  "Doe",
 			},
