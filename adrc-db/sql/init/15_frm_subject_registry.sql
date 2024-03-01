@@ -47,6 +47,23 @@ ADD COLUMN death_autopsy_notes                                         TEXT;
 ALTER TABLE adrc.tbl_subject_referred
 ADD COLUMN enrollment_date                                             DATE;
 
+CREATE OR REPLACE FUNCTION fn_set_enrollment_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$ 
+BEGIN
+    NEW.enrollment_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER tgr_enrollment_date
+BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (NEW.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND NEW.enrollment_date IS NULL)
+EXECUTE FUNCTION fn_set_enrollment_date();
+
+
 -- removal requested after initial TABLE definition
 -- ALTER TABLE adrc.tbl_subject
 -- ADD COLUMN consent_registry_on_file                                    VARCHAR(255),
