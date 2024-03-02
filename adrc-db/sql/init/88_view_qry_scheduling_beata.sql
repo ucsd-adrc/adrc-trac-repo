@@ -1,3 +1,4 @@
+DROP VIEW IF EXISTS adrc.qry_scheduling_beata;
 CREATE OR REPLACE VIEW adrc.qry_scheduling_beata AS
 
 SELECT 
@@ -7,12 +8,12 @@ SELECT
 	CASE 
 		WHEN adrc.tbl_subject.subject_status_description='Telephone Int' THEN 1 ELSE 0 
 		END AS telephone,
-	adrc.tbl_subject.subject_status_description AS sat_desc, 
+	adrc.tbl_subject.subject_status_description AS stat_desc, 
 	adrc.tbl_subject.regtry_id, 
 	adrc.tbl_subject.informant, 
 	adrc.tbl_subject.last_name AS last_name, 
 	adrc.tbl_subject.first_name AS first_name, 
-	adrc.qry_last_sched_visit.yr_in_study_nursing AS yr_in_study_nursing, 
+	adrc.qry_last_sched_visit.yr_in_study_nursing AS mMax_of_yr_in_study, 
 	adrc.qry_last_sched_visit.exam_date, 
 	adrc.qry_last_sched_visit.nurse, 
 	adrc.qry_last_sched_visit.md, 
@@ -31,13 +32,13 @@ SELECT
 	adrc.tbl_subject.demographic_procedure_agree_lumbar_puncture_signed, 
 	adrc.tbl_subject.demographic_procedure_agree_consent_imaging_signed, 
 
- 	EXTRACT(YEAR FROM AGE(dob)) +
-    	CASE WHEN TO_CHAR(CURRENT_DATE, 'MMDD') < TO_CHAR(dob, 'MMDD') THEN 1 ELSE 0 END AS age,
+ 	EXTRACT(YEAR FROM (AGE(CURRENT_DATE, adrc.tbl_subject.dob))) AS age,
 	adrc.tbl_subject.ncrad_blood, 
-	demographic_agree_to_release_address_to_driver
+	adrc.tbl_subject.demographic_agree_to_release_address_to_driver
 	
-FROM adrc.tbl_subject LEFT JOIN adrc.qry_last_sched_visit ON adrc.tbl_subject.id = adrc.qry_last_sched_visit.subject_id
-WHERE adrc.tbl_subject.subject_status_adrc_xfer_name = 'Active'  
+FROM adrc.tbl_subject LEFT JOIN adrc.qry_last_sched_visit 
+ON adrc.tbl_subject.id = adrc.qry_last_sched_visit.subject_id
+-- WHERE adrc.tbl_subject.subject_status_adrc_xfer_name = 'Active'  -- this column is all null in tbl_subject
 ORDER BY
 	CASE
 		WHEN adrc.tbl_subject.subject_status_description='Telephone Int' THEN 1 ELSE 0
