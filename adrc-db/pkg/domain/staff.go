@@ -1,14 +1,12 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Staff struct {
 	ID                 int64      `json:"id" validate:"isdefault"`
-	CreateDate         time.Time  `json:"create_date" validate:"omitempty"`
+	CreateDate         NullDate   `json:"create_date" validate:"omitempty"`
 	CreateBy           NullString `json:"create_by" validate:"omitempty"`
 	FirstName          NullString `json:"first_name" validate:"required"`
 	MiddleName         NullString `json:"middle_name"`
