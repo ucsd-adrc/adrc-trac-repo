@@ -2,10 +2,15 @@ import { ENDPOINTS } from "@/app/constants";
 import { revalidateTag } from "next/cache";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction } from "react";
-import { NamedData } from "./types";
+import { NamedData, StaffData } from "./types";
 
 export function getRefPhysicianName(data: NamedData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
+}
+
+export function getRefPhysicianIdName(data: StaffData) {
+  return {id: data.id,
+          name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`}
 }
 
 export function getClinicianName(data: NamedData) {
