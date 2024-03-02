@@ -193,9 +193,8 @@ const StaffInfo = ({
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_date.substring(0, 10)}
+            defaultValue={staffData.create_date}
             onBlur={changeHandler}
-            onChange={changeHandler}
             onKeyDown={changeHandler}
           />
         </div>
