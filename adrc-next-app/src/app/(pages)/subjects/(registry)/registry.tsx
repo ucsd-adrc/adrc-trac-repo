@@ -1,9 +1,9 @@
 import Dropdown from "@/components/ui/dropdown";
-import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS } from "@/app/constants";
+import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS, COMBOS } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { getDataByID } from "@/lib/functions"
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
 import { PrintButton } from "./PrintButton";
@@ -31,6 +31,11 @@ export default function Registry({
             setRegistryData(regInfo[0])
         })();
     }, [setRegistryData, subjectID]);
+
+    const comboTableNames = useMemo(() => ([
+        COMBOS.subject_referred_status
+    ]), [])
+    const COMBO_ENUM_MAP = useComboData(comboTableNames)
 
     return (
         <div className="p-10" key={registryData.id}>
@@ -75,11 +80,11 @@ export default function Registry({
             <div className='border p-4 flex-col justify-start items-start space-y-5'>
                 <div className='flex flex-wrap items-center justify-start gap-10'>
                     <Dropdown
-                        labelName='status_of_registry_protocol'
+                        labelName='subject_referred_status_combo'
                         labelPrompt='Status of Registry Protocol'
                         labelStyles="w-[14rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                        defaultValue={registryData.status_of_registry_protocol}
+                        datalist={COMBO_ENUM_MAP.combo_referred_status}
+                        defaultValue={registryData.subject_referred_status_combo}
                         inputStyles="w-[9rem] text-clip overflow-hidden"
                         onChange={changeHandler}
                     />
@@ -96,10 +101,10 @@ export default function Registry({
                         />
                         <FormField
                             inputType="date"
-                            labelName="status_date"
+                            labelName="subject_referred_satus_date"
                             labelPrompt="Status Date"
                             labelStyles="w-[14rem]"
-                            defaultValue={registryData.status_date}
+                            defaultValue={registryData.subject_referred_status_date}
                             inputStyles="w-[9rem]"
                             onBlur={changeHandler}
                             onChange={changeHandler}
