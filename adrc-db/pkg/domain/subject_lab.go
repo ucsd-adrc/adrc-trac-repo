@@ -10,7 +10,7 @@ type SubjectLab struct {
 	ID         int64      `json:"id" validate:"isdefault"`
 	CreateDate time.Time  `json:"create_date" validate:"omitempty"`
 	CreateBy   NullString `json:"create_by" validate:"omitempty"`
-	SubjectID  int64      `json:"subject_id" validate:"required"` // "required" tag not upheld
+	SubjectID  int64      `json:"subject_id" validate:"omitempty"`
 	ProtocolID NullInt64  `json:"protocol_id" validate:"omitempty"`
 }
 
