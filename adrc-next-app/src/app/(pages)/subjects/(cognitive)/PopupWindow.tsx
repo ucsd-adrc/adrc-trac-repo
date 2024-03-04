@@ -47,7 +47,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     const [comment, setComment] = useState<string>("");
     const [adrcVal, setAdrcVal] = useState<boolean>(false);
     
-    const [rows, setRows] = useState<CognitiveData[]>([]);
+    // const [rows, setRows] = useState<CognitiveData[]>([]);
 
     const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
 

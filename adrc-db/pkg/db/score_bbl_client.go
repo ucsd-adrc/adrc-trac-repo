@@ -27,11 +27,14 @@ SELECT
 	neuro_date,
 	neuro_dx,
 	visit_date,
+	lm_date,
 	lm_immediate_recall,
 	lm_delayed_recall,
+	cs_date
 	cs_immediate_recall,
 	cs_delayed_recall,
 	source_protocol,
+	subjective_complaint_date,
 	subjective_complaint,
 	cog_comment
 `
