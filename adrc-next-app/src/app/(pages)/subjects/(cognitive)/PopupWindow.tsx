@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import Dropdown from "@/components/ui/dropdown";
-import { ENUM_COGNITIVE_CLINICAL_IMPRESSION, ENUM_COGNITIVE_SOURCE } from "@/app/constants";
+import { ENUM_COGNITIVE_CLINICAL_IMPRESSION, ENUM_COGNITIVE_SOURCE, ENUM_YES_NO } from "@/app/constants";
 
 type CognitiveData = {
     ardc_visit_number: string;
@@ -218,7 +218,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                           labelName=""
                           labelPrompt=""
                           labelStyles="w-[0rem]"
-                          datalist={field.labelName === "Clinical Impression" ? (ENUM_COGNITIVE_CLINICAL_IMPRESSION) : ""}
+                          datalist={field.labelName === "Clinical Impression" ? (ENUM_COGNITIVE_CLINICAL_IMPRESSION) : (ENUM_YES_NO)}
                           defaultValue={""}
                           inputStyles="w-[10rem] text-clip overflow-hidden"
                           onChange={changeHandler}
