@@ -83,22 +83,22 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 		{
 			name:     "[1 bool update check] id:1 (consents_homebound => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": true},
-			expected: map[string]interface{}{"consents_homebound": true},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 idempotency check] id:1 (consents_homebound => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": true},
-			expected: map[string]interface{}{"consents_homebound": true},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 cleanup \\ reset] id:1 (consents_homebound => false): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": false},
-			expected: map[string]interface{}{"consents_homebound": false},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(false)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewBool(false)},
 			wantErr:  false,
 		},
 		{
@@ -146,8 +146,8 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 		{
 			name:     "[4 check invalid id] id:0 (consents_homebound => true): err no rows",
 			id:       0,
-			payload:  map[string]interface{}{"consents_homebound": true},
-			expected: map[string]interface{}{"consents_homebound": nil},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.Bool{}},
 			wantErr:  true,
 		},
 	}
