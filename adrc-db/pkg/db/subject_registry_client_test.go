@@ -64,22 +64,22 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 		{
 			name:            "[1 bool update check] id:1 (consents_homebound => true): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
-			expectedFields:  map[string]interface{}{"consents_homebound": true},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 idempotency check] id:1 (consents_homebound => true): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
-			expectedFields:  map[string]interface{}{"consents_homebound": true},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 cleanup \\ reset] id:1 (consents_homebound => false): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: false},
-			expectedFields:  map[string]interface{}{"consents_homebound": false},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(false)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(false)},
 			wantErr:         false,
 		},
 		{
@@ -127,8 +127,8 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 		{
 			name:            "[4 check invalid id] id:0 (consents_homebound: true): err no rows",
 			id:              0,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: true},
-			expectedFields:  map[string]interface{}{"consents_homebound": nil},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.Bool{}},
 			wantErr:         true,
 		},
 		// {
