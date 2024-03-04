@@ -85,12 +85,12 @@ function Header({
   }
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
-      const regtry_id = (event.target as HTMLInputElement).valueAsNumber
-      if (regtry_id < 0) {
+      const adrcid = (event.target as HTMLInputElement).valueAsNumber
+      if (adrcid < 0) {
         return
       }
 
-      const ind = subjectList.findIndex(subject => subject.regtry_id === regtry_id)
+      const ind = subjectList.findIndex(subject => subject.adrcid === adrcid)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -183,7 +183,7 @@ function Header({
               labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.regtry_id)}
+              defaultValue={String(currSubject.adrcid)}
               onKeyDown={handleAdrcLookup}
             />
           </div>
@@ -243,7 +243,7 @@ export function Subjects({
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
-    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist}/>,
+    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,
     "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,

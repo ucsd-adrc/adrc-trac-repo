@@ -19,6 +19,7 @@ export const ENDPOINTS = {
   subject_cognitive: `${BASE_URL}/subject_cognitive`,
   score_bbl: `${BASE_URL}/score_bbl`,
   subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
 } as const
@@ -31,6 +32,10 @@ export const COMBOS = {
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
   pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -216,6 +221,13 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
   "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
 })
 
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
+})
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
   exclude_all_protocols,
@@ -556,4 +568,22 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   1: 'Yes',
   3: 'Maybe',
   4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
 }

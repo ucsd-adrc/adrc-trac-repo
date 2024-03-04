@@ -22,6 +22,7 @@ declare module '@tanstack/react-table' {
     updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
     editedRows: {[key: string]: boolean}
+    serverData: TData[]
   }
 }
 
@@ -36,7 +37,7 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  regtry_id: 0,
+  adrcid: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
@@ -97,7 +98,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  regtry_id: 0,
+  adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   recruitment_referring_physician_name: "",
@@ -370,7 +371,7 @@ export const DefaultSubjectRegistry = {
     enrollment_date: "",
     status_date: "",
     demographic_study_partner: "",
-    demographic_study_partner_registry_id: 0,
+    demographic_study_partner_adrc_id: 0,
     demographic_consent_caregiver: "",
     demographic_agree_consent_surrogate_signed: "",
     surrogate_date: "",
@@ -448,6 +449,35 @@ export const DefaultSubjectLongitudinal = {
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
+export const DefaultVisitsData = {
+  id: 0,
+  subject_id: 0,
+	yr_in_study: 0,
+	uds_yr:0,
+	exam_date: "",
+	visit_coordinator: 0,
+	neuro_date: "",
+	visit_md: 0,
+	psych_date: "",
+	visit_psychometrist: 0,
+	biometrics_date: "", 
+	visit_biometrist: 0,
+	ncrad_date_collected: "",
+	ncrad_date_sent: "",
+	local_lab_date_sent: "",
+	notes: "",
+	diagnosis_call_made: "",
+	diagnosis_call_note: "",
+	diagnosis_letter_sent: "",
+	feedback_letter_sent: "",
+	apt_letter_sent: "",
+	visit_transportation_provided: false,
+	compensation_made: "",
+	compensation_note: "",
+};
+
+export type VisitsData = typeof DefaultVisitsData;
+
 export const DefaultStaffInfoData = {
   create_data: "",
   id: 0,
@@ -515,7 +545,7 @@ export type ComboData = typeof DefaultComboData
 
 export const DefaultAutopsyReportData = {
   id: "",
-  regtry_id: "",
+  adrcid: "",
   first_name: "",
   middle_name: "",
   last_name: "",
