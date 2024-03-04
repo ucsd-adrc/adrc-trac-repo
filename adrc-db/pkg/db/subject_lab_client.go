@@ -285,9 +285,17 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 		tableName = labPetTableName
 	}
 
-	if len(fields) == 0 {
-		return client.readByID(id)
+	oldSubjectLab, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectLab, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
+	if len(fields) == 0 {
+		return oldSubjectLab, err
+	}
+
+	/*if len(fields) == 0 {
+		return client.readByID(id)
+	}*/
 
 	query := CreateUpdateQuery(tableName, subjectLab, fields)
 	tx := client.DBClient.DB().MustBegin()
@@ -298,7 +306,18 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	}
 	fmt.Printf("%d", subjectLabPtr.SubjectID)
 
+	oldSubjectLabPtr, err := client.GetSubjectLabPtr(&oldSubjectLab)
+	if err != nil {
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
+	}
+	fmt.Printf("%d", oldSubjectLabPtr.SubjectID)
+
 	subjectLabPtr.ID = id
+	subjectLabPtr.SubjectID = oldSubjectLabPtr.SubjectID
+	if err != nil {
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update GenerateInsertStatements error: %s", err)
+	}
+
 	if _, err := tx.NamedExec(query, subjectLab); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			return emptySubjectLab, fmt.Errorf("UPDATE critical error on subjectLab! Unable to rolback, error: %s", rollbackErr)
