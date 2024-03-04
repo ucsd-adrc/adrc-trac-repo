@@ -184,22 +184,6 @@ export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
-export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
-  transfered_to_diff_adrc,
-} : {
-  transfered_to_diff_adrc: boolean,
-}) => ({
-  "transfered_to_diff_adrc": { label: "Transferd to a different ADRC", checked: transfered_to_diff_adrc },
-})
-
-export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
-  dual_lang_testing_required,
-} : {
-  dual_lang_testing_required: boolean,
-}) => ({
-  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
-})
-
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   subject_contact_email_blast,
 } : {
@@ -229,8 +213,9 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 } : {
   dual_lang_testing_required: boolean,
 }) => ({
-  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
 })
+
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
   exclude_all_protocols,
