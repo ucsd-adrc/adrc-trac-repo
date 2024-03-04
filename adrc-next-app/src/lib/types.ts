@@ -449,6 +449,35 @@ export const DefaultSubjectLongitudinal = {
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
+export const DefaultVisitsData = {
+  id: 0,
+  subject_id: 0,
+	yr_in_study: 0,
+	uds_yr:0,
+	exam_date: "",
+	visit_coordinator: 0,
+	neuro_date: "",
+	visit_md: 0,
+	psych_date: "",
+	visit_psychometrist: 0,
+	biometrics_date: "", 
+	visit_biometrist: 0,
+	ncrad_date_collected: "",
+	ncrad_date_sent: "",
+	local_lab_date_sent: "",
+	notes: "",
+	diagnosis_call_made: "",
+	diagnosis_call_note: "",
+	diagnosis_letter_sent: "",
+	feedback_letter_sent: "",
+	apt_letter_sent: "",
+	visit_transportation_provided: false,
+	compensation_made: "",
+	compensation_note: "",
+};
+
+export type VisitsData = typeof DefaultVisitsData;
+
 export const DefaultStaffInfoData = {
   create_data: "",
   id: 0,

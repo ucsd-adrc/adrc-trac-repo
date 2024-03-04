@@ -2,7 +2,7 @@ import { InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
-import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData } from "@/lib/types";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
@@ -506,4 +506,203 @@ export function LabPulseColumns({
       }
     },
   ];
+}
+
+export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_no_maybe, combo_feedback_letter_sent, combo_accepted_rejected}: {
+  physicianSearchList: {[key: number] : string}
+  combo_yes_no_na: string[]
+  combo_yes_no_maybe: string[]
+  combo_feedback_letter_sent: string[]
+  combo_accepted_rejected: string[]
+} & ComboEnumMap): ColumnDef<VisitsData>[] {
+  return [
+    { accessorKey: 'yr_in_study', 
+      header: 'ADRC Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'uds_yr', 
+      header: 'UDS Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'exam_date', 
+      header: 'Nurse Exam Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_coordinator', 
+      header: 'Nurse' ,
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'neuro_date', 
+      header: 'Neuro Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_md', 
+      header: 'MD Name',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'psych_date', 
+      header: 'Psychometry Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_psychometrist', 
+      header: 'Psychometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'biometrics_date', 
+      header: 'Biometrics Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_biometrist', 
+      header: 'Biometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'ncrad_date_collected', 
+      header: 'NCRAD Collected',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'ncrad_date_sent', 
+      header: 'MCRAD Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'local_lab_date_sent', 
+      header: 'Local Lab Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'notes', 
+      header: 'Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_call_made', 
+      header: 'Diagnosis Call Made',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'diagnosis_call_note', 
+      header: 'Diagnosis Call Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_letter_sent', 
+      header: 'Diagnosis Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'feedback_letter_sent', 
+      header: 'Feedback Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_feedback_letter_sent
+      },
+    },
+    { accessorKey: 'apt_letter_sent', 
+      header: 'Appointment Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_maybe
+      },
+    },
+    { accessorKey: 'visit_transportation_provided', 
+      header: 'Transportation Provided',
+      cell: InputCell,
+      meta: {
+        inputType: 'checkbox'
+      }
+      /*
+      cell: info => (
+        <FormField
+          inputType="checkbox"
+          labelName="visit_transportation_provided"
+          labelPrompt=""
+          checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
+            visit_transportation_provided: info.getValue() as boolean,
+          })}
+        />
+      ), */
+    },
+    { accessorKey: 'compensation_made', 
+      header: 'Voucher Offered',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_accepted_rejected
+      },
+    },
+    { accessorKey: 'compensation_note', 
+      header: 'Voucher Note', 
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }  
+    },
+  ]
 }
