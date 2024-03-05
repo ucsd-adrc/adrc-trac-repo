@@ -36,8 +36,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         setFormData(updatedFormData);
       } else {
         // If the labelName doesn't exist, add a new entry
-        const newValue = field?.thirdfield ? { value } : value;
-        setFormData((prevFormData) => [...prevFormData, { labelName, value: newValue }]);
+        setFormData((prevFormData) => [...prevFormData, { labelName, value}]);
       }
     };
 
@@ -58,49 +57,67 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         labelName: "Subjective Complaint",
         backendName: "subjective_complaint",
         dateName: "subjective_complaint_date", 
-        thirdfield: false,
+        dateField: true
       },
       {
         labelName: "Clinical Impression",
         backendName: "neuro_dx",
         dateName: "neuro_date", 
-        thirdfield: false,
+        dateField: true
+      },
+      {
+        labelName: "ADRC Diagnosis",
+        backendName: "dx",
+        dateName: "dx_date", 
+        dateField: true
       },
       {
         labelName: "MOCA",
         backendName: "moca",
         dateName: "moca_date", 
-        thirdfield: false,
+        dateField: true
       },
       {
         labelName: "MMSE",
         backendName: "mmse",
         dateName: "mmse_date", 
-        thirdfield: false,
+        dateField: true
       },
       {
         labelName: "DRS",
         backendName: "drs",
         dateName: "drs_date", 
-        thirdfield: false,
+        dateField: true
       },
       {
         labelName: "CDR Global",
         backendName: "cdr_glob",
         dateName: "cdr_date", 
-        thirdfield: false,
+        dateField: true
       },
       {
-        labelName: "Logical Memory",
-        backendName: "",
+        labelName: "Logical Memory - Immediate",
+        backendName: "lm_immediate_recall",
         dateName: "lm_date", 
-        thirdfield: true,
-      },           
+        dateField: true
+      },
       {
-        labelName: "Craft Story",
-        backendName: "",
+        labelName: "Logical Memory - Delayed",
+        backendName: "lm_delayed_recall",
+        dateName: "", 
+        dateField: false
+      },
+      {
+        labelName: "Craft Story - Immediate",
+        backendName: "cs_immediate_recall",
         dateName: "cs_date", 
-        thirdfield: true,
+        dateField: true
+      },
+      {
+        labelName: "Craft Story - Delayed",
+        backendName: "cs_delayed_recall",
+        dateName: "", 
+        dateField: false
       },
       // Add more dropdown fields here
     ];
@@ -165,47 +182,26 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     
             {formFields.map((field) => (
               <div key={field.labelName} className="flex flex-row gap-5">
-                <FormField
-                  inputType="date"
-                  labelName={field.labelName}
-                  labelPrompt={field.labelName}
-                  labelStyles="w-[12rem]"
-                  onBlur={(event) => {
-                    handleFormFieldChange(field.dateName, (event.target as HTMLInputElement).value)
-                  }}
-                />
+                {field.dateField === true ? (
+                  <FormField
+                    inputType="date"
+                    labelName={field.labelName}
+                    labelPrompt={field.labelName}
+                    labelStyles="w-[12rem]"
+                    onBlur={(event) => {
+                      handleFormFieldChange(field.dateName, (event.target as HTMLInputElement).value)
+                    }}
+                  />)
+                 : null}
                 <FormField
                   inputType="text"
-                  labelName=""
-                  labelPrompt=""
-                  labelStyles="w-[0rem]"
+                  labelName={!field.dateField ? field.labelName : ""}
+                  labelPrompt={!field.dateField ? field.labelName : ""}
+                  labelStyles={!field.dateField ? "w-[12rem]" : "w-[0rem]"}
                   onBlur={(event) => {
-                    let updatedLabelName = field.backendName;
-                    if (field.labelName === "Logical Memory") {
-                      updatedLabelName = "lm_immediate_recall";
-                    } else if (field.labelName === "Craft Story") {
-                      updatedLabelName = "cs_immediate_recall";
-                    }
-                    handleFormFieldChange(updatedLabelName, (event.target as HTMLInputElement).value)
+                    handleFormFieldChange(field.backendName, (event.target as HTMLInputElement).value)
                   }}
                 />
-                {field.thirdfield === true ? (
-                  <FormField
-                    inputType="text"
-                    labelName=""
-                    labelPrompt=""
-                    labelStyles="w-[0rem]" 
-                    onBlur={(event) => {
-                      let updatedLabelName = field.backendName;
-                      if (field.labelName === "Logical Memory") {
-                        updatedLabelName = "lm_delayed_recall";
-                      } else if (field.labelName === "Craft Story") {
-                        updatedLabelName = "cs_delayed_recall";
-                      }
-                      handleFormFieldChange(updatedLabelName, (event.target as HTMLInputElement).value);
-                    }}
-                  />
-                ) : null}
               </div>
             ))}
           </div>
