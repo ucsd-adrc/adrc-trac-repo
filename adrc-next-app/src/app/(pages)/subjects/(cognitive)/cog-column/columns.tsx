@@ -30,6 +30,8 @@ type CognitiveData = {
   subjective_complaint_date: string;
   subjective_complaint: string;
   cog_comment: string;
+  moca_mis: number;
+  t_moca: number;
 };
 
 export function columns({} : {}) : ColumnDef<CognitiveData>[] {

@@ -104,6 +104,8 @@ export function Cognitive({
     subjective_complaint_date: string;
     subjective_complaint: string;
     cog_comment: string;
+    moca_mis: number;
+    t_moca: number;
   };
 
 const updateData = (
@@ -179,6 +181,8 @@ const updateData = (
             subjective_complaint_date : labelName === 'subjective_complaint_date' ? value : "",
             subjective_complaint: labelName === 'subjective_complaint' ? value : "",            
             cog_comment: comment,
+            moca_mis: labelName === 'moca_mis' ? value : "",
+            t_moca: labelName === 't_moca' ? value : ""
           };
         
           setArdcVisitNumber((prev) => prev+1);

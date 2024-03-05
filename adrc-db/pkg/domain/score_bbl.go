@@ -35,6 +35,8 @@ type ScoreBbl struct {
 	Subjective_complaint_date	NullDate		`tbl:"tbl_visits" json:"subjective_complaint_date"`
 	Subjective_complaint		NullString		`tbl:"tbl_visits" json:"subjective_complaint"`
 	Cog_comment					NullString		`tbl:"tbl_visits" json:"cog_comment"`
+	Moca_mis					NullInt64		`tbl:"tbl_visits" json:"moca_mis"`
+	T_moca						NullInt64		`tbl:"tbl_visits" json:"t_moca"`
 }
 
 type ScoreBblAccessor interface {

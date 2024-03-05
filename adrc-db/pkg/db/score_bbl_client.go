@@ -36,7 +36,9 @@ SELECT
 	source_protocol,
 	subjective_complaint_date,
 	subjective_complaint,
-	cog_comment
+	cog_comment,
+	moca_mis,
+	t_moca
 `
 
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)

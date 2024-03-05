@@ -515,6 +515,8 @@ export const DefaultCognitiveData = {
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
+  moca_mis: 0,
+  t_moca: 0,
 }
 export type CognitiveData = typeof DefaultCognitiveData
 
