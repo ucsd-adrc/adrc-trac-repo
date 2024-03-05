@@ -17,7 +17,6 @@ CREATE TABLE adrc.tbl_recruitment_med_record
     request_date                                DATE,
     response_date                               DATE,
     request_note                                TEXT,
-    request_sent                                BOOLEAN
 );
 
 ALTER TABLE adrc.tbl_recruitment_med_record
