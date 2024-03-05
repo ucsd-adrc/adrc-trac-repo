@@ -224,11 +224,11 @@ const updateData = (
         <h1>Cognitive Scores Summary</h1>
       </div>
       <div className="flex flex-col md:flex-row ">
-        <DataTable<CognitiveData>
+        {/* <DataTable<CognitiveData>
           initialData={data}
           columns={tableColumns}
           editable={true}
-        />
+        /> */}
 
         <div className="flex flex-col items-end mt-16 ml-2">
           {generateEditButtons()}
