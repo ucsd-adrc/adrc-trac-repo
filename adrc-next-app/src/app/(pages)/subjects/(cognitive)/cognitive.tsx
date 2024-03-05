@@ -94,17 +94,20 @@ export function Cognitive({
     neuro_date: string;
     neuro_dx: number; // clinical impression
     visit_date: string; // Date
+    lm_date: string;
     lm_immediate_recall: number;
     lm_delayed_recall: number;
+    cs_date: string;
     cs_immediate_recall: number;
     cs_delayed_recall: number;
     source_protocol: string;
+    subjective_complaint_date: string;
     subjective_complaint: string;
     cog_comment: string;
   };
 
 const updateData = (
-  dataArray: { labelName: string; date: string; value: any }[],
+  dataArray: { labelName: string; value: any }[],
   visitDate: string,
   source: string,
   edit: boolean,
@@ -115,10 +118,10 @@ const updateData = (
   setData((prevData) => {
     const updatedData = [...prevData];
 
-    dataArray.forEach(({ labelName, date, value }) => {
+    dataArray.forEach(({ labelName, value }) => {
       const newArdcVisitNumber = setAdrc ? ardcVisitNumber + 1 : "";
       
-      if(edit){
+      if (edit) { // case if entry was edited
         const oldArdcVisitNumber = updatedData[sizeArray].yr_in_study;
 
         (updatedData[sizeArray] as any)[labelName] = value;
@@ -138,9 +141,9 @@ const updateData = (
         }
         updatedData[sizeArray].yr_in_study = newArdcVisitNumber.toString();
       }
-      else {
-        const index = updatedData.findIndex((item) => item.visit_date === visitDate);
-        if (index !== -1) {
+      else { // case if entry was not edited
+        const index = updatedData.findIndex((item) => item.visit_date === visitDate); // try to find existing entry using visit date
+        if (index !== -1) { // if found
           if ((updatedData[index] as any)[labelName] === "") {
             (updatedData[index] as any)[labelName] = value;
           }
@@ -148,7 +151,7 @@ const updateData = (
           updatedData[index].source_protocol = source;
           updatedData[index].cog_comment = comment;
         }
-        else {
+        else { // entry not found, create new row
           const newRow: CognitiveData = {
             id: labelName === 'id' ? value : 0,
             subject_id: subject_id,
@@ -166,11 +169,14 @@ const updateData = (
             neuro_date: labelName === 'neuro_date' ? value : "",
             neuro_dx: labelName === 'neuro_dx' ? value : "",
             visit_date: visitDate,
+            lm_date: labelName === 'lm_date' ? value : "",
             lm_immediate_recall: labelName === 'lm_immediate_recall' ? value : "",
             lm_delayed_recall: labelName === 'lm_delayed_recall' ? value : "",
+            cs_date : labelName === 'cs_date' ? value : "",
             cs_immediate_recall: labelName === 'cs_immediate_recall' ? value : "",
             cs_delayed_recall: labelName === 'cs_delayed_recall' ? value : "",
             source_protocol: source,
+            subjective_complaint_date : labelName === 'subjective_complaint_date' ? value : "",
             subjective_complaint: labelName === 'subjective_complaint' ? value : "",            
             cog_comment: comment,
           };

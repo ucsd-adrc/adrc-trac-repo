@@ -4,30 +4,33 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Tooltip } from 'react-tooltip'
 
 type CognitiveData = {
-    id: number;
-    subject_id: number;
-    yr_in_study: string; // adrc visit number; should this be a number???
-    mmse_date: string;
-    mmse: number;
-    moca_date: string;
-    moca: number;
-    drs_date: string;
-    drs: number;
-    dx_date: string;
-    dx: number; // adrc diagnosis
-    cdr_date: string;
-    cdr_glob: number; // CDR
-    neuro_date: string;
-    neuro_dx: number; // clinical impression
-    visit_date: string; // Date
-    lm_immediate_recall: number;
-    lm_delayed_recall: number;
-    cs_immediate_recall: number;
-    cs_delayed_recall: number;
-    source_protocol: string;
-    subjective_complaint: string;
-    cog_comment: string;
-  };
+  id: number;
+  subject_id: number;
+  yr_in_study: string; // adrc visit number; should this be a number???
+  mmse_date: string;
+  mmse: number;
+  moca_date: string;
+  moca: number;
+  drs_date: string;
+  drs: number;
+  dx_date: string;
+  dx: number; // adrc diagnosis
+  cdr_date: string;
+  cdr_glob: number; // CDR
+  neuro_date: string;
+  neuro_dx: number; // clinical impression
+  visit_date: string; // Date
+  lm_date: string;
+  lm_immediate_recall: number;
+  lm_delayed_recall: number;
+  cs_date: string;
+  cs_immediate_recall: number;
+  cs_delayed_recall: number;
+  source_protocol: string;
+  subjective_complaint_date: string;
+  subjective_complaint: string;
+  cog_comment: string;
+};
 
 export function columns({} : {}) : ColumnDef<CognitiveData>[] {
   return [

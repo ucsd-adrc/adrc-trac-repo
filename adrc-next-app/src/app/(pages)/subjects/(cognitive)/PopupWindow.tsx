@@ -2,36 +2,11 @@ import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 
-type CognitiveData = {
-  subject_id: number;
-  yr_in_study: string; // adrc visit number; should this be a number???
-  mmse_date: string;
-  mmse: number;
-  moca_date: string;
-  moca: number;
-  drs_date: string;
-  drs: number;
-  dx_date: string;
-  dx: number; // adrc diagnosis
-  cdr_date: string;
-  cdr_glob: number; // CDR
-  neuro_date: string;
-  neuro_dx: number; // clinical impression
-  visit_date: string; // Date
-  lm_immediate_recall: number;
-  lm_delayed_recall: number;
-  cs_immediate_recall: number;
-  cs_delayed_recall: number;
-  source_protocol: string;
-  subjective_complaint: string;
-  cog_comment: string;
-};
-
 export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size }: { 
   togglePopup: () => void, 
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   updateData: (
-    dataArray: { labelName: string; date: string; value: any }[],
+    dataArray: { labelName: string; value: any }[],
     dateArray: string,
     source: string,
     edit: boolean,
@@ -47,49 +22,36 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     const [comment, setComment] = useState<string>("");
     const [adrcVal, setAdrcVal] = useState<boolean>(false);
     
-    // const [rows, setRows] = useState<CognitiveData[]>([]);
+    const [formData, setFormData] = useState<{ labelName: string; value: any }[]>([]);
 
-    const [formData, setFormData] = useState<{ labelName: string; date: string; value: any }[]>([]);
+    useEffect(() => {
+      console.log(formData);
+    }, [formData]);
 
-    const handleFormFieldChange = (labelName: string, date: string, value: string) => {
+    const handleFormFieldChange = (labelName: string, value: string) => {
       const field = formFields.find((f) => f.labelName === labelName);
       // Check if the labelName already exists in formData
       const existingIndex = formData.findIndex((item) => item.labelName === labelName);
+
+      console.log("field is: " + field);
+      console.log("existing index is: " + existingIndex);
     
       if (existingIndex !== -1) {
         // If the labelName exists, update the value
         const updatedFormData = [...formData];
-        updatedFormData[existingIndex] = { labelName, date, value };
+        updatedFormData[existingIndex] = { labelName, value };
         setFormData(updatedFormData);
       } else {
         // If the labelName doesn't exist, add a new entry
         //setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
-        const newValue = field?.thirdfield ? { value, date } : value;
-        setFormData((prevFormData) => [...prevFormData, { labelName, date, value: newValue }]);
+        const newValue = field?.thirdfield ? { value } : value;
+        setFormData((prevFormData) => [...prevFormData, { labelName, value: newValue }]);
       }
     };
 
-    const [dates, setDates] = useState<{ [key: string]: string }>({});
-
-    const handleDateChange = (String: string, labelName: string) => {
-      //setDates((prevDates) => ({ ...prevDates, [labelName]: String }));
-      setDates((prevDates) => {
-        let updatedDates = { ...prevDates };
-        if (labelName === "Logical Memory") {
-          updatedDates.immed_1 = String;
-          updatedDates.delay_1 = String; 
-        } else if (labelName === "Craft Story") {
-          updatedDates.immed_2 = String;
-          updatedDates.delay_2 = String; 
-        } else {
-          updatedDates[labelName] = String;
-        }
-        return updatedDates;
-      });
-    };
-
     const getDateForLabel = (labelName: string): string  => {
-      return dates[labelName];
+      // return dates[labelName];
+      return ""
     };
 
     const handleSave = () => {
@@ -108,7 +70,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
       {
         labelName: "Subjective Complaint",
         backendName: "subjective_complaint",
-        dateName: "", 
+        dateName: "subjective_complaint_date", 
         thirdfield: false,
       },
       {
@@ -144,13 +106,13 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
       {
         labelName: "Logical Memory",
         backendName: "",
-        dateName: "", 
+        dateName: "lm_date", 
         thirdfield: true,
       },           
       {
         labelName: "Craft Story",
         backendName: "",
-        dateName: "", 
+        dateName: "cs_date", 
         thirdfield: true,
       },
       // Add more dropdown fields here
@@ -222,7 +184,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                   labelPrompt={field.labelName}
                   labelStyles="w-[12rem]"
                   onBlur={(event) => {
-                    handleDateChange((event.target as HTMLInputElement).value, field.dateName)
+                    handleFormFieldChange(field.dateName, (event.target as HTMLInputElement).value)
                   }}
                 />
                 <FormField
@@ -237,7 +199,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                     } else if (field.labelName === "Craft Story") {
                       updatedLabelName = "cs_immediate_recall";
                     }
-                    handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value)
+                    handleFormFieldChange(updatedLabelName, (event.target as HTMLInputElement).value)
                   }}
                 />
                 {field.thirdfield === true ? (
@@ -253,7 +215,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                       } else if (field.labelName === "Craft Story") {
                         updatedLabelName = "cs_delayed_recall";
                       }
-                      handleFormFieldChange(updatedLabelName, getDateForLabel(updatedLabelName), (event.target as HTMLInputElement).value);
+                      handleFormFieldChange(updatedLabelName, (event.target as HTMLInputElement).value);
                     }}
                   />
                 ) : null}
