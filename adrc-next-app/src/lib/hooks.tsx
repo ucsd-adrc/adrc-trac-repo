@@ -139,10 +139,6 @@ export function useChangeHandler<Data extends { id: number }>(
       [fieldname]: newVal,
     }
 
-    // run any needed callbacks for side effects prior to API call
-    // e.g. handle any unique field updates (e.g. subject.initial generation)
-    callback(newData)
-
     // conditionally generate a POST/PATCH request
     const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ''}`, {
       method: data.id ? "PATCH" : "POST",
@@ -161,10 +157,12 @@ export function useChangeHandler<Data extends { id: number }>(
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
         }
+        return res?.json()
       })
-
-    // set state to data w/ changes to field + unique field updates
-    setData(newData)
+      .then((responseData: {data: Data} | void) => setData({
+        ...newData,
+        ...responseData,
+      }))
   }
 
   return [data, setData, changeHandler]
