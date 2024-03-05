@@ -192,8 +192,8 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     
           {/* ... your existing code for form fields ... */}
     
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-row justify-center gap-20">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-row justify-center gap-10">
               <h3 className="pr-10">Date</h3>
               <h3 className="pl-5">Value</h3>
               <h3 className="px-20"></h3>
@@ -216,7 +216,7 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
                   inputType="text"
                   labelName={!field.dateField ? field.labelName : ""}
                   labelPrompt={!field.dateField ? field.labelName : ""}
-                  labelStyles={!field.dateField ? "w-[12rem]" : "w-[0rem]"}
+                  labelStyles={!field.dateField ? "w-[23rem]" : "w-[0rem]"}
                   onBlur={(event) => {
                     handleFormFieldChange(field.backendName, (event.target as HTMLInputElement).value)
                   }}
