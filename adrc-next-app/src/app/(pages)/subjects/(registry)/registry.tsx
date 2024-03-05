@@ -95,6 +95,7 @@ export default function Registry({
                             labelStyles="w-[14rem]"
                             defaultValue={registryData.enrollment_date}
                             inputStyles="w-[9rem]"
+                            disabled
                             onBlur={changeHandler}
                             onChange={changeHandler}
                             onKeyDown={changeHandler}

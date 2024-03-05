@@ -13,7 +13,7 @@ type SubjectRegistry struct {
 	GUID                                        NullString `tbl:"tbl_subject" json:"guid" validate:"omitempty"`
 	UCSDMRN                                     NullString `tbl:"tbl_subject" json:"ucsd_mrn" validate:"omitempty"`
 	StatusOfRegistry                            NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
-	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"omitempty"`
+	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
 	StudyPartner                                NullString `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitempty"`
 	StudyPartnerADRCID                          NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrcid" validate:"omitempty"`
