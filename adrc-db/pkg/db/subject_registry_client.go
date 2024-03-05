@@ -93,21 +93,33 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 }
 
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
+	emptySubjectRegistry := domain.SubjectRegistry{}
+	oldSubjectRegistry, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update issue looking up by id [%d] %s", id, err)
+	}
 	if len(fields) == 0 {
-		return client.readByID(id)
+		return oldSubjectRegistry, err
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	query := CreateUpdateQuery(subjectTablename, subjectRegistry, fields)
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
+		subjectTablename:         {"id", "id"},
+		subjectReferredTablename: {"subject_id", "id"},
+	})
 
-	emptySubjectRegistry := domain.SubjectRegistry{}
 	subjectRegistry.ID = id
+	if err != nil {
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
+	}
 
-	if _, err := tx.NamedExec(query, subjectRegistry); err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectRegistry); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
-		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
