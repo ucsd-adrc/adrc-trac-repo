@@ -24,10 +24,17 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     
     const [formData, setFormData] = useState<{ labelName: string; value: any }[]>([]);
 
+    // useEffect(() => {
+    //   console.log(formData);
+    // }, [formData])
+
     const handleFormFieldChange = (labelName: string, value: string) => {
       const field = formFields.find((f) => f.labelName === labelName);
       // Check if the labelName already exists in formData
       const existingIndex = formData.findIndex((item) => item.labelName === labelName);
+      
+      // console.log("field is: " + field)
+      // console.log("existing idx is: " + existingIndex);
     
       if (existingIndex !== -1) {
         // If the labelName exists, update the value
@@ -72,16 +79,28 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         dateField: true
       },
       {
-        labelName: "MOCA",
+        labelName: "MMSE",
+        backendName: "mmse",
+        dateName: "mmse_date", 
+        dateField: true
+      },
+      {
+        labelName: "MoCA",
         backendName: "moca",
         dateName: "moca_date", 
         dateField: true
       },
       {
-        labelName: "MMSE",
-        backendName: "mmse",
-        dateName: "mmse_date", 
-        dateField: true
+        labelName: "MoCA MIS",
+        backendName: "moca_mis",
+        dateName: "", 
+        dateField: false
+      },
+      {
+        labelName: "T-MoCA",
+        backendName: "t_moca",
+        dateName: "", 
+        dateField: false
       },
       {
         labelName: "DRS",
