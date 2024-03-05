@@ -83,10 +83,10 @@ export function Recruitments({
   };
 
   const faxSheetBtn = (
-    // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
-    //   <button className="btn btn-padding self-end">Fax Sheet</button>
-    // </a>
-    <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
+    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+      <button className="btn btn-padding self-end">Fax Sheet</button>
+    </a>
+    // <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
     
     
   );
