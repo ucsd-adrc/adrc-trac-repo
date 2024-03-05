@@ -7,34 +7,32 @@ import (
 )
 
 type SubjectReferred struct {
-	ID                     int       `json:"id" validate:"isdefault"`
-	CreateDate             time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy               string    `json:"create_by" validate:"required"`
-	SubjectID              int64     `json:"subject_id" validate:"required"`
-	ProtocolID             int       `json:"protocol_id"`
-	ProtocolTitle          string    `json:"protocol_title"`
-	ProtocolKey            string    `json:"protocol_key"`
-	StatusID               int       `json:"subject_referred_status_id"`
-	StatusDate             NullDate  `json:"subject_referred_status_date" validate:"omitempty"`
-	StatusReason           string    `json:"subject_referred_status_reason"`
-	StatusComment          string    `json:"subject_referred_status_comment"`
-	FirstName              string    `json:"first_name" validate:"required"`
-	LastName               string    `json:"last_name" validate:"required"`
-	RegtryId               int64     `json:"regtry_id" validate:"omitempty"`
-	InitialContactDate     NullDate  `json:"initial_contact_date" validate:"omitempty"`
-	ReferralSourceID       int       `json:"referral_source_id"`
-	ReferringPhysicianName string    `json:"referring_physician_name"`
-	HispanicStatus         string    `json:"demographic_hispanic"`
-	PrimaryLanguage        string    `json:"demographic_language_1"`
-	LastDiagnosis          string    `json:"last_dx"`
-	ContactDiagnosis       string    `json:"contact_dx"`
+	ID                     int        `json:"id" validate:"isdefault"`
+	CreateDate             time.Time  `json:"create_date" validate:"omitempty"`
+	CreateBy               string     `json:"create_by" validate:"omitempty"`
+	SubjectID              int64      `json:"subject_id" validate:"required"`
+	ProtocolID             NullInt64  `json:"protocol_id" validate:"omitempty"`
+	ProtocolTitle          string     `json:"protocol_title"`
+	ProtocolKey            NullString `json:"protocol_key"`
+	StatusCombo            NullString `json:"subject_referred_status_combo" validate:"omitempty"`
+	StatusDate             NullDate   `json:"subject_referred_status_date" validate:"omitempty"`
+	StatusReason           NullString `json:"subject_referred_status_reason"`
+	StatusComment          NullString `json:"subject_referred_status_comment"`
+	FirstName              string     `json:"first_name" validate:"required"`
+	LastName               string     `json:"last_name" validate:"required"`
+	AdrcId                 NullInt64  `json:"adrcid" validate:"omitempty"`
+	InitialContactDate     NullDate   `json:"initial_contact_date" validate:"omitempty"`
+	ReferralSourceCombo    NullString `json:"referral_source_combo" validate:"omitempty"`
+	ReferringPhysicianName NullString `json:"referring_physician_name"`
+	HispanicStatus         NullString `json:"demographic_hispanic"`
+	PrimaryLanguage        NullString `json:"demographic_language_1"`
+	LastDiagnosis          NullString `json:"last_dx"`
+	ContactDiagnosis       NullString `json:"contact_dx"`
 }
 
 type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
-	ReadAll() ([]SubjectReferred, error)
-	ReadRange(int, int) ([]SubjectReferred, int, error)
 }
 
 func GetSubjectReferredRenderer(subjects []SubjectReferred) render.Renderer {

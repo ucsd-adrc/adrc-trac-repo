@@ -1,10 +1,4 @@
 'use client'
-import {
-  ChevronDoubleLeftIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronDoubleRightIcon,
-} from "@heroicons/react/24/solid";
 
 import Link from "next/link";
 
@@ -19,8 +13,9 @@ import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler, useIndexState } from "@/lib/functions";
-import { SubjectData, getFullName } from "@/lib/types";
+import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { useIndexState } from "@/lib/hooks";
+import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./Longitudinal";
@@ -79,12 +74,6 @@ function Header({
     setIndex(ind)
   }
 
-  // handle navigational arrow buttons
-  const handleFirst = () => setIndex(0)
-  const handlePrev = () => setIndex(Math.max(0, currIndex - 1))
-  const handleNext = () => setIndex(Math.min(subjectList.length - 1, currIndex + 1))
-  const handleLast = () => setIndex(subjectList.length - 1)
-
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
@@ -97,12 +86,12 @@ function Header({
   }
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
-      const regtry_id = (event.target as HTMLInputElement).valueAsNumber
-      if (regtry_id < 0) {
+      const adrcid = (event.target as HTMLInputElement).valueAsNumber
+      if (adrcid < 0) {
         return
       }
 
-      const ind = subjectList.findIndex(subject => subject.regtry_id === regtry_id)
+      const ind = subjectList.findIndex(subject => subject.adrcid === adrcid)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -192,26 +181,12 @@ function Header({
             <FormField
               inputType="number"
               labelName="adrcNum"
-              labelPrompt="ADRC #"
+              labelPrompt="Subject ADRCID"
               labelStyles="whitespace-nowrap rtl:truncate"
               className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.regtry_id)}
+              defaultValue={String(currSubject.adrcid)}
               onKeyDown={handleAdrcLookup}
             />
-          </div>
-          <div id="subjectNavBtn" className="grid grid-cols-4 gap-1 ">
-            <button title="first" type="button" className="col btn btn-gray" onClick={handleFirst} disabled={currIndex === 0}>
-              <ChevronDoubleLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="prev" type="button" className="col btn btn-gray" onClick={handlePrev} disabled={currIndex === 0}>
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <button title="next" type="button" className="col btn btn-gray" onClick={handleNext} disabled={currIndex === subjectList.length - 1}>
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-            <button title="last" type="button" className="col btn btn-gray" onClick={handleLast} disabled={currIndex === subjectList.length - 1}>
-              <ChevronDoubleRightIcon className="h-6 w-6" />
-            </button>
           </div>
         </div>
         <div className="ml-3 space-y-3">
@@ -232,10 +207,14 @@ function Header({
 
 export function Subjects({
   subjectlist,
-  initialIndex
+  stafflist,
+  initialIndex,
+  protocollist
 }: {
   subjectlist: SubjectData[];
+  stafflist: StaffData[];
   initialIndex: number;
+  protocollist: ProtocolData[];
 }) {
   
   const [subjectList, setSubjectList] = useState(subjectlist)
@@ -263,12 +242,12 @@ export function Subjects({
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
     "⚠ Demographics": () => <Demographics subjectID={currSubject.id}/>,
     "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
-    "⚠ Cognitive Profile": () => <Cognitive />,
-    "⚠ Registry": () => <Registry />,
-    "⚠ Longitudinal": () => <Longitudinal />,
-    "⚠ LAB/TESTING": () => <Lab_Testing  />,
+    "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
+    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
+    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,
+    "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} />,
     "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id}/>,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
@@ -284,7 +263,7 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"Recruitment"}
+        defaultTab={"⚠ Contacts"}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"

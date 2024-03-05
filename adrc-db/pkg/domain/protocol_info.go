@@ -7,9 +7,10 @@ import (
 type ProtocolInfo struct {
 	ID                         int      `json:"id" validate:"isdefault"`
 	Description                string   `json:"description"`
+	PrimaryContactID           int      `json:"primary_contact_staff_id" validate:"omitempty"`
 	PrimaryInvestigatorID      int      `json:"primary_investigator_id" validate:"omitempty"`
 	SecondaryInvestigatorID    int      `json:"secondary_investigator_id" validate:"omitempty"`
-	FundingSrcID               int      `json:"funding_src_id" validate:"omitempty"`
+	FundingSourceCombo         string   `json:"funding_source_combo" validate:"omitempty"`
 	FundingStartDate           NullDate `json:"funding_start_date" validate:"omitempty"`
 	FundingEndDate             NullDate `json:"funding_end_date" validate:"omitempty"`
 	GrantKey                   string   `json:"grant_key"`
@@ -39,7 +40,7 @@ type ProtocolInfo struct {
 	SubjectLangEnglish         Bool     `json:"subject_lang_english"`
 	SubjectLangSpanish         Bool     `json:"subject_lang_spanish"`
 	SubjectLangBilingual       Bool     `json:"subject_lang_bilingual"`
-	ScannerTypeID              int      `json:"scanner_type_id" validate:"omitempty"`
+	ScannerTypeCombo           string   `json:"scanner_type_combo" validate:"omitempty"`
 	ScannerLocation            string   `json:"scanner_location"`
 	RequireBloodWork           Bool     `json:"require_blood_work"`
 	RequireMri                 Bool     `json:"require_mri"`
@@ -56,8 +57,6 @@ type ProtocolInfo struct {
 type ProtocolInfoAccessor interface {
 	Create(ProtocolInfo) (int, error)
 	ReadByID(id int) (ProtocolInfo, error)
-	ReadRange(offset int, limit int) ([]ProtocolInfo, int, error)
-	ReadAll() ([]ProtocolInfo, error)
 	Update(int, ProtocolInfo, []string) (ProtocolInfo, error)
 	DeleteByID(id int) error
 }
@@ -65,15 +64,6 @@ type ProtocolInfoAccessor interface {
 func GetProtocolInfoRenderer(protocol []ProtocolInfo) render.Renderer {
 	return &getRenderer[ProtocolInfo]{
 		Data:           protocol,
-		HTTPStatusCode: 200,
-	}
-}
-
-func GetProtocolInfoRangeRenderer(protocols []ProtocolInfo, total int, offset int) render.Renderer {
-	return &getRangeRenderer[ProtocolInfo]{
-		Data:           protocols,
-		Offset:         int64(offset),
-		Total:          int64(total),
 		HTTPStatusCode: 200,
 	}
 }

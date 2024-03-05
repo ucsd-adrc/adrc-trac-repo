@@ -142,15 +142,6 @@ function GeneralDemographics(subjectDem: {
         
 
       </div>
-
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">VIP:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
-          <option value="">Select</option>
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-        </select>
-      </div>
      
     </div>
   );

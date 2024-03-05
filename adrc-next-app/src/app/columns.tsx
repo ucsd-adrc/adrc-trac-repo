@@ -1,0 +1,708 @@
+import { InputCell, LinkCell } from "@/components/ui/Cells";
+import { ColumnDef } from "@tanstack/react-table";
+import { ValueOf } from "next/dist/shared/lib/constants";
+import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData } from "@/lib/types";
+import { getClinicianName } from "@/lib/functions";
+
+const dropdownStyle = 'w-32 overflow-ellipsis'
+
+export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
+  {
+    accessorKey: 'initial_contact_date',
+    header: 'Initial Contact',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    }
+  },
+  {
+    accessorKey: 'subject_id',
+    header: 'Subject ID #',
+  },
+  {
+    accessorKey: 'adrcid',
+    header: 'ADRC ID #',
+  },
+  {
+    accessorKey: 'protocol_key',
+    header: 'Protocol Subject ID',
+  },
+  {
+    accessorKey: 'demographic_hispanic',
+    header: 'Hispanic',
+  },
+  {
+    accessorKey: 'demographic_primary_language',
+    header: 'Language',
+  },
+  {
+    accessorKey: 'first_name',
+    header: 'First Name',
+  },
+  {
+    accessorKey: 'last_name',
+    header: 'Last Name',
+  },
+  {
+    accessorKey: 'link',
+    accessorFn: ({subject_id}) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+    header: 'Link to Subject',
+    cell: LinkCell
+  },
+  {
+    accessorKey: 'last_dx',
+    header: 'Clinical Impression',
+  },
+  {
+    accessorKey: 'subject_referred_status_combo',
+    header: 'Status',
+    cell: InputCell,
+    meta: {
+      inputType: 'select',
+      inputStyles: dropdownStyle,
+      options: ENUM_REFERRED_STATUS
+    },
+  },
+  {
+    accessorKey: 'subject_referred_status_date',
+    header: 'Status Date',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    },
+  },
+  {
+    accessorKey: 'subject_referred_status_reason',
+    header: 'Status Reason',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
+  },
+  {
+    accessorKey: 'subject_referred_status_comment',
+    header: 'Status Comment',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
+  },
+  {
+    accessorKey: 'referral_source_combo',
+    header: 'Referral Source',
+    cell: InputCell,
+    meta: {
+      inputType: 'select',
+      inputStyles: dropdownStyle,
+      options: ENUM_REFERRAL_SRC
+    }
+  },
+  {
+    accessorKey: 'referring_physician_name',
+    header: 'Referring Physician',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
+  },
+]
+
+export function ProtocolAssignedColumns({
+  combo_referral_src, 
+  combo_referred_status
+}: ComboEnumMap): ColumnDef<SubjReferredData>[] {
+  return [
+    {
+      accessorKey: 'protocol_title',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    {
+      accessorKey: 'link',
+      accessorFn: ({ protocol_id }) => `${MAIN_PAGES.Protocols}?id=${protocol_id}`,
+      header: 'Link to Protocol',
+      cell: LinkCell
+    },
+    {
+      accessorKey: 'referral_source_combo',
+      header: 'Referral Source',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_referral_src
+      }
+    },
+    {
+      accessorKey: 'subject_referred_status_date',
+      header: 'Status Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'subject_referred_status_combo',
+      header: 'Status',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_referred_status
+      }
+    },
+    {
+      accessorKey: 'subject_referred_status_reason',
+      header: 'Status Reason',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    {
+      accessorKey: 'subject_referred_status_comment',
+      header: 'Status Comment',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+      }
+    },
+    {
+      accessorKey: 'protocol_key',
+      header: 'Protocol Subject ID',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+  ];
+}
+
+export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordData>>[] = [
+  {
+    accessorKey: 'physicianName',
+    accessorFn: getClinicianName,
+    header: 'Name'
+  },
+  {
+    accessorKey: 'organization',
+    header: 'Organization'
+  },
+  {
+    accessorKey: 'department',
+    header: 'Department'
+  },
+  {
+    accessorKey: 'tel_primary',
+    header: 'Telephone',
+  },
+  {
+    accessorKey: 'fax_primary',
+    header: 'Fax',
+  },
+  {
+    accessorKey: 'request_date',
+    header: 'Request Date',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    }
+  },
+  {
+    accessorKey: 'response_date',
+    header: 'Response Date',
+    cell: InputCell,
+    meta: {
+      inputType: 'date'
+    }
+
+  },
+  {
+    accessorKey: 'request_note',
+    header: 'Request Note',
+    cell: InputCell,
+    meta: {
+      inputType: 'text'
+    }
+  },
+]
+
+export function LabMriColumns({
+  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
+}: {
+  protocol_list: {[key: number]: string}
+} & ComboEnumMap): ColumnDef<LabMriData>[] {
+  return [
+    {
+      accessorKey: 'protocol_id',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list,
+        byID: true
+      },
+    },
+    {
+      accessorKey: 'mri_scan_available',
+      header: 'Scanned',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_availability
+      },
+    },
+    {
+      accessorKey: 'mri_date_scanned',
+      header: 'Scan Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
+    },
+    {
+      accessorKey: 'mri_scanner_type',
+      header: 'Scan Type',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_type
+      },
+    },
+    {
+      accessorKey: 'mri_scanner_location',
+      header: 'Scanner Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_location
+      },
+    },
+    {
+      accessorKey: 'vmri_analyzed',
+      header: 'VMRI Analyzed',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
+      }
+    },
+    {
+      accessorKey: 'mri_notes',
+      header: 'Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+      }
+    },
+  ];
+}
+
+export function LabLpColumns({
+  protocol_list,
+}: {
+  protocol_list: { [key: number]: string; };
+}): ColumnDef<LabLpData>[] {
+  return [
+    {
+      accessorKey: 'protocol_id',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list,
+        byID: true,
+      },
+    },
+    {
+      accessorKey: 'lp_date_scheduled',
+      header: 'Date Scheduled',
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
+    },
+    {
+      accessorKey: 'lp_date_extracted',
+      header: 'Date Extracted',
+      cell: InputCell,
+      meta: {
+        inputType: 'date',
+      }
+    },
+    {
+      accessorKey: 'lp_adrc_vis',
+      header: 'ADRC Visit',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    {
+      accessorKey: 'lp_cc_extracted',
+      header: 'CC Extracted',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
+      }
+    },
+    {
+      accessorKey: 'lp_csfid',
+      header: 'CSF ID',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
+      }
+    },
+    {
+      accessorKey: 'lp_analyzed',
+      header: 'Analyzed',
+      cell: InputCell,
+      meta: {
+        inputType: 'text',
+        inputStyles: 'w-20'
+      }
+    },
+    {
+      accessorKey: 'lp_date_ncrad_collected',
+      header: 'BioStac Collected',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'lp_date_ncrad_sent',
+      header: 'BioStac Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+      /*cell: info => {
+        return <input className="w-20" title='BioStac Sent' type='text' defaultValue={info.getValue() as string} />
+      }*/
+    },
+    {
+      accessorKey: 'lp_notes',
+      header: 'Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    {
+      accessorKey: 'lp_clinician',
+      header: 'Clinician',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+  ];
+}
+
+export function LabPetColumns({
+  protocol_list, combo_pet_image_type, combo_scanner_availability,
+}: {
+  protocol_list: {[key: number]: string}
+} & ComboEnumMap): ColumnDef<LabPetData>[] {
+  return [
+    {
+      accessorKey: 'protocol_id',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list,
+        byID: true,
+      }
+    },
+    {
+      accessorKey: 'pet_date_scanned',
+      header: 'Scan Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'pet_image_type',
+      header: 'Scan Type',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_pet_image_type
+      }
+    },
+    {
+      accessorKey: 'pet_scan_available',
+      header: 'Scanned',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_scanner_availability
+      }
+    },
+  ]
+}
+
+export function LabPulseColumns({
+  protocol_list, combo_referred_status,
+}: {
+  protocol_list: {[key: number]: string}
+} & ComboEnumMap): ColumnDef<LabPwvData>[] {
+  return [
+    {
+      accessorKey: 'protocol_id',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocol_list,
+        byID: true,
+      }
+    },
+    {
+      accessorKey: 'pwv_date',
+      header: 'Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'pwv_adrcvis',
+      header: 'ADRC Visit',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    {
+      accessorKey: 'pwv_status',
+      header: 'Status',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_referred_status
+      }
+    },
+    {
+      accessorKey: 'pwv_notes',
+      header: 'Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+  ];
+}
+
+export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_no_maybe, combo_feedback_letter_sent, combo_accepted_rejected}: {
+  physicianSearchList: {[key: number] : string}
+  combo_yes_no_na: string[]
+  combo_yes_no_maybe: string[]
+  combo_feedback_letter_sent: string[]
+  combo_accepted_rejected: string[]
+} & ComboEnumMap): ColumnDef<VisitsData>[] {
+  return [
+    { accessorKey: 'yr_in_study', 
+      header: 'ADRC Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'uds_yr', 
+      header: 'UDS Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'exam_date', 
+      header: 'Nurse Exam Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_coordinator', 
+      header: 'Nurse' ,
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'neuro_date', 
+      header: 'Neuro Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_md', 
+      header: 'MD Name',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'psych_date', 
+      header: 'Psychometry Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_psychometrist', 
+      header: 'Psychometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'biometrics_date', 
+      header: 'Biometrics Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_biometrist', 
+      header: 'Biometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'ncrad_date_collected', 
+      header: 'NCRAD Collected',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'ncrad_date_sent', 
+      header: 'MCRAD Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'local_lab_date_sent', 
+      header: 'Local Lab Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'notes', 
+      header: 'Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_call_made', 
+      header: 'Diagnosis Call Made',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'diagnosis_call_note', 
+      header: 'Diagnosis Call Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_letter_sent', 
+      header: 'Diagnosis Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'feedback_letter_sent', 
+      header: 'Feedback Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_feedback_letter_sent
+      },
+    },
+    { accessorKey: 'apt_letter_sent', 
+      header: 'Appointment Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_maybe
+      },
+    },
+    { accessorKey: 'visit_transportation_provided', 
+      header: 'Transportation Provided',
+      cell: InputCell,
+      meta: {
+        inputType: 'checkbox'
+      }
+      /*
+      cell: info => (
+        <FormField
+          inputType="checkbox"
+          labelName="visit_transportation_provided"
+          labelPrompt=""
+          checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
+            visit_transportation_provided: info.getValue() as boolean,
+          })}
+        />
+      ), */
+    },
+    { accessorKey: 'compensation_made', 
+      header: 'Voucher Offered',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_accepted_rejected
+      },
+    },
+    { accessorKey: 'compensation_note', 
+      header: 'Voucher Note', 
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }  
+    },
+  ]
+}

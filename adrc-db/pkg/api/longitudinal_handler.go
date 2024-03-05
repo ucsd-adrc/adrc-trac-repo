@@ -17,14 +17,14 @@ const longitudinalIdUrlParam = "id"
 
 type LongitudinalHandler struct {
 	longitudinalClient domain.LongitudinalAccessor
-	validate        *validator.Validate
+	validate           *validator.Validate
 }
 
 // Constructs LongitudinalHandler, passing in client for db interaction.
 func NewLongitudinalHandler(longitudinalClient domain.LongitudinalAccessor, v *validator.Validate) *LongitudinalHandler {
 	return &LongitudinalHandler{
 		longitudinalClient: longitudinalClient,
-		validate:        v,
+		validate:           v,
 	}
 }
 
@@ -41,7 +41,7 @@ func (handler *LongitudinalHandler) GetLongitudinals(w http.ResponseWriter, r *h
 		return
 	}
 
-	longitudinals, err := handler.longitudinalClient.ReadByID(int64(id))
+	longitudinals, err := handler.longitudinalClient.ReadBySubjectID(int64(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetLongitudinalRenderer([]domain.Longitudinal{}))

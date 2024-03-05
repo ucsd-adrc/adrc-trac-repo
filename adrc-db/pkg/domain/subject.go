@@ -9,17 +9,12 @@ import (
 type Subject struct {
 	ID         int64     `json:"id" validate:"isdefault"`
 	CreateDate time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy   string    `json:"create_by" validate:"required"`
-	RegtryId   int64     `json:"regtry_id" validate:"omitempty"`
+	CreateBy   string    `json:"create_by" validate:"omitempty"`
 	FirstName  string    `json:"first_name" validate:"required"`
 	MiddleName string    `json:"middle_name"`
 	LastName   string    `json:"last_name" validate:"required"`
+	ADRCId     int64     `json:"adrcid" validate:"omitempty"`
 	Initials   string    `json:"initials" validate:"isdefault"`
-	// ReferringPhysicianName string    `json:"recruitment_referring_physician_name"`
-	// HispanicStatus         string    `json:"demographic_hispanic"`
-	// PrimaryLanguage        string    `json:"demographic_primary_language"`
-	// LastDiagnosis          string    `json:"last_dx"`
-	// ContactDiagnosis       string    `json:"contact_dx"`
 }
 
 type SubjectAccessor interface {

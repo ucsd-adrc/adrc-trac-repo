@@ -6,68 +6,55 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const longitudinalTablename = `tbl_longitudinal`
 const longitudinalSelectClause = `
 SELECT
     id,
-    create_date,
-    create_by,
-    COALESCE(anniversary_mo, '')                                        AS anniversary_mo,
-    COALESCE(anniversary_day, '')                                       AS anniversary_day,
-    COALESCE(anniversary_yr, '')                                        AS anniversary_yr,
-    COALESCE(next_appointment_mo, '')                                   AS next_appointment_mo,
-    COALESCE(next_appointment_yr, '')                                   AS next_appointment_yr,
-    COALESCE(visit_notes, '')                                           AS visit_notes,
-    COALESCE(ftd_forms, '')                                             AS ftd_forms,
-    COALESCE(dlb_forms, '')                                             AS dlb_forms,
-    COALESCE(informant, 0)                                              AS informant,
-    dual_language_testing_required,
-    COALESCE(demographic_procedure_agree_consent_autopsy_signed, '')    AS demographic_procedure_agree_consent_autopsy_signed,
-    COALESCE(demographic_procedure_agree_consent_imaging_signed, '')    AS demographic_procedure_agree_consent_imaging_signed,
-    COALESCE(demographic_procedure_agree_lumbar_puncture_signed, '')    AS demographic_procedure_agree_lumbar_puncture_signed,
-    COALESCE(demographic_consent_version, '')                           AS demographic_consent_version,
+    demographic_consent_version                           AS demographic_consent_version,
     demographic_consent_version_date,
-    COALESCE(wants_diagnosis, '')                                       AS wants_diagnosis,
-    COALESCE(wants_neuropsych, '')                                      AS wants_neuropsych,
-    COALESCE(feedback_to, '')                                           AS feedback_to,
-    COALESCE(feedback_by_email, '')                                     AS feedback_by_email,
-    COALESCE(release_records_signed, '')                                AS release_records_signed,
-    COALESCE(release_records_physician, '')                             AS release_records_physician,
+    demographic_procedure_agree_consent_autopsy_signed    AS demographic_procedure_agree_consent_autopsy_signed,
+    demographic_procedure_agree_consent_imaging_signed    AS demographic_procedure_agree_consent_imaging_signed,
+    demographic_procedure_agree_lumbar_puncture_signed    AS demographic_procedure_agree_lumbar_puncture_signed,
+    wants_diagnosis                                       AS wants_diagnosis,
+    wants_neuropsych                                      AS wants_neuropsych,
+    feedback_to                                           AS feedback_to,
+    feedback_by_email                                     AS feedback_by_email,
+    release_records_signed                                AS release_records_signed,
+    release_records_physician                             AS release_records_physician,
+    anniversary_mo                                        AS anniversary_mo,
+    anniversary_day                                       AS anniversary_day,
+    anniversary_yr                                        AS anniversary_yr,
+    next_appointment_mo                                   AS next_appointment_mo,
+    next_appointment_yr                                   AS next_appointment_yr,
     subject_status_adrc_xfer,
-    COALESCE(subject_status_adrc_xfer_name, '')                         AS subject_status_adrc_xfer_name
+    subject_status_adrc_xfer_name                         AS subject_status_adrc_xfer_name,
+    visit_notes                                           AS visit_notes,
+    informant                                             AS informant,
+    dual_language_testing_required,
+    ftd_forms                                             AS ftd_forms,
+    dlb_forms                                             AS dlb_forms
 `
 
-var longitudinalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", longitudinalSelectClause, longitudinalTablename, orderClause)
+var longitudinalQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", longitudinalSelectClause, subjectTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
-`, longitudinalTablename)
+`, subjectTablename)
 
 var longitudinalQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
-`, longitudinalTablename)
+`, subjectTablename)
 
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
 }
 
-// Create implements domain.LongitudinalAccessor.
-func (client longitudinalClient) Create(domain.Longitudinal) (int64, error) {
-	panic("unimplemented")
-}
-
-// Delete implements domain.LongitudinalAccessor.
-func (client longitudinalClient) Delete(id int64) error {
-	panic("unimplemented")
-}
-
-// ReadByID implements domain.LongitudinalAccessor.
+// ReadBySubjectID implements domain.LongitudinalAccessor.
 // Return Longitudinal entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client longitudinalClient) ReadByID(id int64) ([]domain.Longitudinal, error) {
+func (client longitudinalClient) ReadBySubjectID(id int64) ([]domain.Longitudinal, error) {
 	longitudinals := []domain.Longitudinal{}
 
 	err := client.DBClient.DB().Select(&longitudinals, longitudinalQueryByID, id)

@@ -1,7 +1,5 @@
-import { CellContext } from "@tanstack/react-table"
-import Link from 'next/link'
 
-const BASE_URL = "http://localhost:8080"
+const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
@@ -12,7 +10,33 @@ export const ENDPOINTS = {
   subject_demographic: `${BASE_URL}/subject_demographics`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
+  subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
+  subject_lab_lp: `${BASE_URL}/subject_lab_lp`,
+  subject_lab_pet: `${BASE_URL}/subject_lab_pet`,
+  subject_lab_pwv: `${BASE_URL}/subject_lab_pwv`,
   contacts: `${BASE_URL}/contacts`,
+  subject_demographics: `${BASE_URL}/subject_demographics`,
+  subject_registry: `${BASE_URL}/subject_registry`,
+  subject_cognitive: `${BASE_URL}/subject_cognitive`,
+  score_bbl: `${BASE_URL}/score_bbl`,
+  subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
+  combo: `${BASE_URL}/combo`,
+  autopsy: `${BASE_URL}/autopsy`,
+} as const
+
+export const COMBOS = {
+  referral_src: 'combo_referral_src',
+  subject_referred_status: 'combo_referred_status',
+  //yes_no_empty: 'combo_yes_no_empty',
+  scanner_availability: 'combo_scanner_availability',
+  scanner_type: 'combo_scanner_type',
+  scanner_location: 'combo_scanner_location',
+  pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -219,12 +243,20 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP = ({
+  subject_contact_live_with_subject,
+} : {
+  subject_contact_live_with_subject: boolean,
+}) => ({
+  "live_with_subject": { label: "", checked: subject_contact_live_with_subject },
+})
+
 export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone,
 } : {
   subject_contact_live_alone: boolean,
 }) => ({
-  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+  "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
@@ -232,7 +264,7 @@ export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
 } : {
   subject_contact_email_blast: boolean,
 }) => ({
-  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+  "include_in_email_blasts": { label: "", checked: subject_contact_email_blast },
 })
 
 export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
@@ -240,7 +272,31 @@ export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
 } : {
   autopsy_contact: boolean,
 }) => ({
-  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+  "autopsy_contact": { label: "", checked: autopsy_contact },
+})
+
+export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
+  transfered_to_diff_adrc,
+} : {
+  transfered_to_diff_adrc: boolean,
+}) => ({
+  "subject_status_adrc_xfer": { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
+})
+
+export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
+  dual_lang_testing_required,
+} : {
+  dual_lang_testing_required: boolean,
+}) => ({
+  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+})
+
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -298,53 +354,52 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
 })
 
-export const CHECK_OPTIONS_PROCEDURES_MAP = ({
-  require_blood_work,
-  require_mri,
-  require_neuropsych_testing,
-  require_lumbar_puncture,
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
   require_pet_tau,
   require_pet_amyloid,
-  require_skin_biopsy,
-  require_brain_autopsy,
 }: {
-  require_blood_work: boolean,
-  require_mri: boolean,
-  require_neuropsych_testing: boolean,
-  require_lumbar_puncture: boolean,
   require_pet_tau: boolean,
   require_pet_amyloid: boolean,
-  require_skin_biopsy: boolean,
-  require_brain_autopsy: boolean,
 }) => ({
-  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
-  "require_mri": { label: "MRI", checked: require_mri },
-  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
-  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
   "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+})
+
+export const CHECK_OPTIONS_PROCEDURES_MAP = ({
+  require_blood_work,
+  require_neuropsych_testing,
+  require_lumbar_puncture,
+  require_skin_biopsy,
+}: {
+  require_blood_work: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_skin_biopsy: boolean,
+}) => ({
+  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
+  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
-  "require_brain_autopsy": { label: "Brain Autopsy", checked: require_brain_autopsy },
 })
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  is_physician,
-  is_ucsd,
-  is_adrc,
-  is_promatora,
+  has_physician,
+  is_from_ucsd,
+  is_from_adrc,
+  is_promotora,
 }: {
   is_active: boolean,
-  is_physician: boolean,
-  is_ucsd: boolean,
-  is_adrc: boolean,
-  is_promatora: boolean,
+  has_physician: boolean,
+  is_from_ucsd: boolean,
+  is_from_adrc: boolean,
+  is_promotora: boolean,
 }) => ({
-  "is_active": { label: "Active", checked: false },
-  "is_physician": { label: "Physician", checked: false },
-  "is_ucsd": { label: "UCSD", checked: false },
-  "is_adrc": { label: "ADRC", checked: false },
-  "is_promatora": { label: "Promatora", checked: false },
+  "is_active": { label: "Active", checked: is_active },
+  "has_physician": { label: "Physician", checked: has_physician },
+  "is_from_ucsd": { label: "UCSD", checked: is_from_ucsd },
+  "is_from_adrc": { label: "ADRC", checked: is_from_adrc },
+  "is_promatora": { label: "Promotora", checked: is_promotora },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
@@ -356,9 +411,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_notransportation: boolean,
   is_agree_to_release_address: boolean,
 }) => ({
-  "is_homebound": { label: "Homebound", checked: false },
-  "is_notransportation": { label: "No Transportation", checked: false },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+  "is_homebound": { label: "Homebound", checked: is_homebound },
+  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+})
+
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
 })
 
 export const LANGUAGES = [
@@ -519,6 +582,78 @@ export const REPORT_BUTTONS_MAILING = {
   "tbl_subject_contacts_list": "",
  } as const
 
+export const ENUM_COMBO_STAFF_TYPE = {
+  1: "Unknown",
+  2: "ADRC-Staff",
+  3: "ADRC-Student",
+  4: "Non-ADRC",
+  5: "Diener",
+  6: "Consultant",
+  7: "Promotora",
+  8: "Community Partner",
+  9: "ADRC-related P.I"
+} as const
+
+const DefaultLocationInfo = {
+  suite: '',
+  room_no: '',
+  description: '',
+  sort_order: 0
+}
+type LocationInfo = typeof DefaultLocationInfo;
+
+export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
+  0: DefaultLocationInfo,
+  1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
+  2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
+  3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
+  4: {suite: 'C129', room_no: '202', description: 'Psychometry', sort_order: 0},
+  5: {suite: 'C129', room_no: '203', description: 'Psychometry', sort_order:0},
+  6: {suite: 'C129', room_no: '204', description: 'Psychometry', sort_order:0},
+  7: {suite: 'C129', room_no: '205', description: 'Exam Room', sort_order:0},
+  8: {suite: 'C129', room_no: '206', description: 'Exam Room', sort_order:0},
+  9: {suite: 'C129', room_no: '207', description: 'IT Server Room', sort_order:0},
+  10: {suite: 'C129', room_no: '208', description: '', sort_order:0},
+  11: {suite: 'C129', room_no: '209', description: '', sort_order:0},
+  12: {suite: 'C129', room_no: '210', description: '', sort_order:0},
+  13: {suite: 'C129', room_no: '211', description: 'Exam Room', sort_order:0},
+  14: {suite: 'C129', room_no: '212', description: 'File Room #1', sort_order:0},
+  15: {suite: 'C129', room_no: '213', description: 'Exam Room', sort_order:0},
+  16: {suite: 'C129', room_no: '214', description: '', sort_order:0},
+  17: {suite: 'C129', room_no: '215', description: 'File Room #2', sort_order:0},
+  18: {suite: 'C129', room_no: '216', description: 'Lab #1', sort_order:0},
+  19: {suite: 'C129', room_no: '217', description: 'Exam Room', sort_order:0},
+  20: {suite: 'C129', room_no: '218', description: 'Conference Room', sort_order:0},
+  21: {suite: 'C129', room_no: '219', description: 'Social Work', sort_order:0},
+  22: {suite: 'C129', room_no: '220', description: 'Storage', sort_order:0},
+  23: {suite: 'C129', room_no: '221', description: '', sort_order:0},
+  24: {suite: 'C129', room_no: '222', description: '', sort_order:0},
+  25: {suite: 'C129', room_no: '300', description: '', sort_order:0},
+  26: {suite: 'C129', room_no: '301', description: '', sort_order:0},
+  27: {suite: 'C129', room_no: '302', description: '', sort_order:0},
+  28: {suite: 'C129', room_no: '303', description: '', sort_order:0},
+  29: {suite: 'C129', room_no: '304', description: '', sort_order:0},
+  30: {suite: 'C129', room_no: '305', description: '', sort_order:0},
+  31: {suite: 'C129', room_no: 'P #1', description: 'Public - Kitchen', sort_order:0},
+  32: {suite: 'C129', room_no: 'P #2', description: 'Public - Near 210', sort_order:0},
+  33: {suite: 'C129', room_no: 'P #3', description: '(closed) Public - Near 300', sort_order:0},
+  34: {suite: 'C129', room_no: 'P #4', description: 'Public - Near 216', sort_order:0},
+  35: {suite: 'C119', room_no: '101', description: '', sort_order:0},
+  36: {suite: 'C119', room_no: '102', description: '', sort_order:0},
+  37: {suite: 'C119', room_no: '103', description: '', sort_order:0},
+  38: {suite: 'C119', room_no: '104', description: '', sort_order:0},
+  39: {suite: 'C119', room_no: '105', description: '', sort_order:0},
+  40: {suite: 'C119', room_no: 'P #1', description: 'Public - Common Area', sort_order:0},
+  41: {suite: 'B109', room_no: '101', description: 'Conference Room', sort_order:0},
+  42: {suite: 'B109', room_no: '102', description: '', sort_order:0},
+  43: {suite: 'B109', room_no: '103', description: '', sort_order:0},
+  44: {suite: 'B109', room_no: '104', description: '', sort_order:0},
+  45: {suite: 'B109', room_no: '105', description: '', sort_order:0},
+  46: {suite: 'B109', room_no: '106', description: '', sort_order:0},
+  47: {suite: 'Home', room_no: 'Home', description: 'Home', sort_order:0},
+  48: {suite: 'C129', room_no: 'L #1', description: 'Lobby - Front Entrance', sort_order:0},
+  50: {suite: 'C212', room_no: 'HML', description: 'HML', sort_order: 0}
+} as const;
 export const ENUM_CONTACT_PREF_PHONE = {
   0: '',
   1: 'Home',
@@ -546,3 +681,36 @@ export const ENUM_CONTACT_FACILITY_TYPE = {
   2: 'Assisted Living',
   3: 'SNF',
 } as const
+
+export const ENUM_CONSENT_VERS = {
+  1: 'HRPP 08001 2 Version 0',
+  2: 'HRPP 08001 2 Version 1 (April 2016)',
+  5: 'HRPP 08001 2 Version 2 (September 2016)',
+  6: 'HRPP 08001 2 Version 3 (March 2017)',
+  7: 'HRPP 1 70957 V1 (June 2017)',
+} as const
+
+export const ENUM_COMBO_YES_NO_MAYBE = {
+  0: 'No',
+  1: 'Yes',
+  3: 'Maybe',
+  4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
+}

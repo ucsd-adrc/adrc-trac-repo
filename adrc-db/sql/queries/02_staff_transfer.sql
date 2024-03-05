@@ -6,27 +6,28 @@ INSERT INTO adrc.tbl_staff
     first_name,
     middle_name,
     last_name,
+    credentials,
+    staff_type_combo,
     organization,
     department,
-    tel_primary,
-    fax_primary,
-    is_active,
+    medical_group,
+    outreach_speciality,
+    staff_location_id,
+    ucsd_mail_code,
     inactive_date,
+    is_active,
     has_physician,
     is_from_ucsd,
     is_from_adrc,
     is_promatora,
-    staff_type_id,
-    staff_location_id,
-    staff_url,
-    credentials,
-    medical_group,
-    outreach_speciality,
-    ucsd_mail_code,
+    tel_primary,
+    tel_primary_ext,
+    -- + tel_primary_note
+    fax_primary,
+    fax_primary_note,
     email_primary,
     email_alternate,
-    tel_primary_ext,
-    fax_primary_note,
+    staff_url,
     address1_street1,
     address1_street2,
     address1_city,
@@ -42,27 +43,28 @@ SELECT
     COALESCE(staff_fname, '')   AS first_name,
     staff_mname                 AS middle_name,
     COALESCE(staff_lname, '')   AS last_name,
+    staff_credential            AS credentials,
+    D.enum                      AS staff_type_combo, 
     staff_organization          AS organization,
     staff_department            AS department,
-    REGEXP_REPLACE(staff_tel_primary, '[^0-9]', '', 'g')        AS tel_primary,
-    REGEXP_REPLACE(staff_tel_fax_primary, '[^0-9]', '', 'g')    AS fax_primary,
-    staff_active_ck             AS is_active, 
+    staff_medical_group         AS medical_group, 
+    outreach_speciality         AS outreach_speciality, 
+    C.id                        AS staff_location_id,
+    staff_ucsd_mail_code        AS ucsd_mail_code, 
     inactive_date               AS inactive_date,
+    staff_active_ck             AS is_active, 
     staff_physician_ck          AS has_physician,
     staff_ucsd_ck               AS is_from_ucsd,
     staff_adrc_ck               AS is_from_adrc,
     staff_prom_ck               AS is_promatora,
-    staff_type_rec_id           AS staff_type_id, 
-    C.id                        AS staff_location_id,
-    staff_url                   AS staff_url,  
-    staff_credential            AS credentials,
-    staff_medical_group         AS medical_group, 
-    outreach_speciality         AS outreach_speciality, 
-    staff_ucsd_mail_code        AS ucsd_mail_code, 
+    staff_tel_primary           AS tel_primary,
+    staff_tel_primary_ext       AS tel_primary_ext, 
+    -- + tel_primary_note
+    staff_tel_fax_primary       AS fax_primary,
+    staff_tel_fax_primary_note  AS fax_primary_note,
     staff_email_primary         AS email_primary, 
     staff_email_alternate       AS email_alternate, 
-    staff_tel_primary_ext       AS tel_primary_ext, 
-    staff_tel_fax_primary_note  AS fax_primary_note,
+    staff_url                   AS staff_url,  
     staff_address1_street1      AS address1_street1,
     staff_address1_street2      AS address1_street2,
     staff_address1_city         AS address1_city, 
@@ -70,12 +72,14 @@ SELECT
     staff_address1_zip          AS address1_zip, 
     outreach_visit_made         AS outreach_visit_date, 
     staff_visit_notes           AS visit_notes
-FROM transfer.tbl_staff AS a
+FROM transfer.tbl_staff AS A
 LEFT JOIN transfer.combo_staff_location AS B 
     ON A.location_rec_id = B.location_rec_id
 LEFT JOIN adrc.combo_staff_location AS C 
     ON  B.locaton_suite = C.suite
     AND B.location_room = C.room
+LEFT JOIN adrc.combo_staff_type AS D
+    ON A.staff_type_rec_id = D.id
 ORDER BY staff_rec_id;
 
-SELECT setval('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
+SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));

@@ -10,6 +10,7 @@ export default function Dropdown({
   datalist = ENUM_PLACEHOLDER,
   placeholder,
   defaultValue,
+  byID = false,
   onChange,
 }: {
   labelName: string;
@@ -20,6 +21,7 @@ export default function Dropdown({
   datalist?: { [key: number]: string };
   placeholder?: string;
   defaultValue?: string | number | readonly string[];
+  byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
   return (
@@ -32,10 +34,11 @@ export default function Dropdown({
         id={labelName}
         className={"flex-1 h-6 min-w-0 truncate " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
-        value={defaultValue}
+        value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={val}>{val}</option>)}
+        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={byID ? Number(id) : val}>{val}</option>)}
+        {!Object.values(datalist).includes(defaultValue as string) && <option hidden value={defaultValue as string}>{defaultValue}</option>}
       </select>
     </div>
   );

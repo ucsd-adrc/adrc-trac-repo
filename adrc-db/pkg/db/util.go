@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -44,7 +45,7 @@ func CreateInsertQuery(tableName string, data any) string {
 	return fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
 }
 
-// Return a series of delimited INSERT statements for each table name in data
+// Return a slice of INSERT statements for each table name in data
 // each INSERT query will have bindVars for each field in the corresponding table
 func GenerateInsertStatements(tx sqlx.Tx, data any) ([]*sqlx.NamedStmt, error) {
 	structTypes := reflect.TypeOf(data)
@@ -84,15 +85,58 @@ func GenerateInsertStatements(tx sqlx.Tx, data any) ([]*sqlx.NamedStmt, error) {
 
 // Return an UPDATE query into tableName using passed in bindVars
 // useful for NamedQueries
-func CreateUpdateQuery(tableName string, data any, bindVars []string) string {
+func CreateUpdateQuery(tableName string, data any, bindVars []string, optionals ...string) string {
+	idBind := "id"
 	var setVars []string
 
 	for _, bindVar := range bindVars {
 		setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVar))
 	}
 
+	if len(optionals) > 0 {
+		idBind = optionals[0]
+	}
+
 	setList := strings.Join(setVars, ",")
-	return fmt.Sprintf("UPDATE %s SET %s WHERE ID=:id", tableName, setList)
+	return fmt.Sprintf(`UPDATE %s SET %s WHERE ID=:%s`, tableName, setList, idBind)
+}
+
+// Return a slice of UPDATE statements for each table name in data
+// passed in bindVars will be used to select the fields to be included in each
+// UPDATE statement in the corresponding table
+func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBindings map[string]string) ([]*sqlx.NamedStmt, error) {
+	structTypes := reflect.TypeOf(data)
+	structValues := reflect.ValueOf(data)
+
+	var (
+		tableFields = make(map[string][]string)
+		statements  []*sqlx.NamedStmt
+	)
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		tags := structTypes.Field(index).Tag
+		dbTag := tags.Get("json")
+		tblTag := tags.Get("tbl")
+		valTag := tags.Get("validate")
+		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
+			continue
+		}
+		if tblTag != "" && slices.Contains(bindVars, dbTag) {
+			tableFields[tblTag] = append(tableFields[tblTag], dbTag)
+		}
+	}
+
+	for tableName, fields := range tableFields {
+		idBind := idBindings[tableName]
+		query := CreateUpdateQuery(tableName, data, fields, idBind)
+		stmt, err := tx.PrepareNamed(query)
+		if err != nil {
+			return nil, err
+		}
+		statements = append(statements, stmt)
+	}
+
+	return statements, nil
 }
 
 // Initialize PgSqlClient to be used by main executable

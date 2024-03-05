@@ -12,17 +12,20 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const SubjectLabRoute = "/subject_lab"
+const SubjectLabMriRoute = "/subject_lab_mri"
+const SubjectLabLpRoute = "/subject_lab_lp"
+const SubjectLabPetRoute = "/subject_lab_pet"
+const SubjectLabPwvRoute = "/subject_lab_pwv"
 const subjectLabIdUrlParam = "id"
 
-type SubjectLabHandler struct {
-	SubjectLabClient domain.SubjectLabAccessor
+type SubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv] struct {
+	SubjectLabClient domain.SubjectLabAccessor[T]
 	validate         *validator.Validate
 }
 
 // Constructs SubjectCognitiveHandler, passing in client for db interaction.
-func NewSubjectLabHandler(SubjectLabClient domain.SubjectLabAccessor, v *validator.Validate) *SubjectLabHandler {
-	return &SubjectLabHandler{
+func NewSubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](SubjectLabClient domain.SubjectLabAccessor[T], v *validator.Validate) *SubjectLabHandler[T] {
+	return &SubjectLabHandler[T]{
 		SubjectLabClient: SubjectLabClient,
 		validate:         v,
 	}
@@ -32,7 +35,7 @@ func NewSubjectLabHandler(SubjectLabClient domain.SubjectLabAccessor, v *validat
 // Send err response if query params are invalid
 // Send appropriate error response if needed.
 // Rely on Renderer for JSON response.
-func (s *SubjectLabHandler) GetSubjectLabs(w http.ResponseWriter, r *http.Request) {
+func (s *SubjectLabHandler[T]) GetSubjectLabs(w http.ResponseWriter, r *http.Request) {
 	var offset, limit, lastEvalKey int64
 	var err error
 
@@ -68,7 +71,11 @@ func (s *SubjectLabHandler) GetSubjectLabs(w http.ResponseWriter, r *http.Reques
 	}
 
 	if len(subjectLabs) != 0 {
-		lastEvalKey = subjectLabs[len(subjectLabs)-1].ID
+		lastEvalKey, err = s.SubjectLabClient.GetID((subjectLabs[len(subjectLabs)-1]))
+		if err != nil {
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
 	}
 	render.Render(w, r, domain.GetSubjectLabRangeRenderer(subjectLabs, int64(len(subjectLabs)), lastEvalKey))
 }
@@ -77,7 +84,7 @@ func (s *SubjectLabHandler) GetSubjectLabs(w http.ResponseWriter, r *http.Reques
 // Send err response if URL params are invalid.
 // Send err response if internal errors arise.
 // Rely on Renderer for JSON response.
-func (s *SubjectLabHandler) GetSubjectLab(w http.ResponseWriter, r *http.Request) {
+func (s *SubjectLabHandler[T]) GetSubjectLab(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, subjectLabIdUrlParam)
 
 	subjectLabID, err := strconv.Atoi(idParam)
@@ -86,10 +93,10 @@ func (s *SubjectLabHandler) GetSubjectLab(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	subjectLab, err := s.SubjectLabClient.ReadByID(int64(subjectLabID))
+	subjectLab, err := s.SubjectLabClient.ReadBySubjectID(int64(subjectLabID))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetSubjectLabRenderer([]domain.SubjectLab{}))
+			render.Render(w, r, domain.GetSubjectLabRenderer[T]([]T{}))
 			return
 		}
 		render.Render(w, r, ErrServerError(err))

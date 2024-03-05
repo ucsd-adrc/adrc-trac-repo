@@ -2,9 +2,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { PhysicianData, columns } from "./columns";
-import { useEffect, useState } from "react";
-import { getDataByID, useChangeHandler } from "@/lib/functions"
+import { useEffect, useMemo, useState } from "react";
 import {
   ENUM_FACILITATING_PROGRAM,
   ENUM_REFERRAL_SRC,
@@ -12,58 +10,52 @@ import {
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
-import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData } from "@/lib/types";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
+import { getDataByID, getRefPhysicianName } from "@/lib/functions";
+import { useChangeHandler, useTableData } from "@/lib/hooks";
+import { MedicalRecordsColumns } from "@/app/columns";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
 
 export function Recruitments({
+  staffList,
   subjectID,
 }: {
+  staffList: StaffData[];
   subjectID: number;
-}) {
-  const [tableData, setTableData] = useState<PhysicianData[]>([]);
-
+  }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => {}
+    () => { }
   )
 
   useEffect(() => {
-    (async () => {
-      const medRecords = await getDataByID(
-        subjectID, 
-        ENDPOINTS.med_records, 
-        {
-          ...DefaultMedRecordData, 
-          subject_id: subjectID
-        }) 
-      const recInfo = await getDataByID(
-        subjectID, 
-        ENDPOINTS.subject_recruitment, 
-        {
-          ...DefaultRecruitmentInfoData,
-          subject_id: subjectID
-        })
-      // convert from JSON results --> table data
-      const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
-        physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
-        org: medrecord.organization,
-        dept: medrecord.department,
-        phone: medrecord.tel_primary,
-        fax: medrecord.fax_primary,
-        sent: medrecord.request_sent,
-        reqDate: medrecord.request_date,
-        respDate: medrecord.response_date,
-        note: medrecord.request_note,
-      }));
-
-      setTableData(table_data);
-      setRecruitmentData(recInfo[0])
-    })();
+    getDataByID(
+      subjectID,
+      ENDPOINTS.subject_recruitment,
+      {
+        ...DefaultRecruitmentInfoData,
+        subject_id: subjectID
+      }
+    ).then(
+      recInfo => setRecruitmentData(recInfo[0])
+    )
   }, [setRecruitmentData, subjectID]);
+
+
+  const tableData = useTableData<MedRecordData>(
+    subjectID,
+    ENDPOINTS.med_records,
+    DefaultMedRecordData
+  )
+
+  const physicianSearchList = useMemo(() =>
+    staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
+    [staffList]
+  )
 
   const contactsBtn = <ContactsButton />;
 
@@ -77,14 +69,6 @@ export function Recruitments({
 
   const faxSheetBtn = (
     <button className="btn btn-padding self-end">Fax Sheet</button>
-  );
-
-  const physicianTable = (
-    <DataTable<PhysicianData>
-      data={tableData}
-      columns={columns}
-      setData={setTableData} /*paginated={true}*/
-    />
   );
 
   return (
@@ -133,30 +117,30 @@ export function Recruitments({
         <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
-              labelName="referral_source_id"
+              labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
               datalist={Object.values(ENUM_REFERRAL_SRC)}
-              defaultValue={recruitmentData.referral_source_id}
+              defaultValue={recruitmentData.referral_source_combo}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="referral_is_nonprof"
+              labelName="referral_is_nonprof_combo"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={recruitmentData.referral_is_nonprof ? 1 : 2}
+              defaultValue={recruitmentData.referral_is_nonprof_combo}
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="facilitating_program_id"
+              labelName="facilitating_program_combo"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
               datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
-              defaultValue={recruitmentData.facilitating_program_id}
+              defaultValue={recruitmentData.facilitating_program_combo}
               onChange={changeHandler}
             />
           </div>
@@ -170,9 +154,12 @@ export function Recruitments({
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="initName"
+              labelName="referring_physician_name"
               labelPrompt="Physician Name"
               labelStyles="w-[16rem] lg:w-[8rem]"
+              datalist={physicianSearchList}
+              defaultValue={recruitmentData.referring_physician_name}
+              onChange={changeHandler}
             />
             <p>(or Recruiter&apos;s Name, if not a Physician Referral)</p>
           </div>
@@ -263,7 +250,12 @@ export function Recruitments({
             />
           </div>
         </div>
-        {physicianTable}
+        <DataTable<MedRecordData>
+          initialData={tableData}
+          columns={MedicalRecordsColumns}
+          endpoint={ENDPOINTS.med_records}
+          editable
+        />
       </section>
     </div>
   );
