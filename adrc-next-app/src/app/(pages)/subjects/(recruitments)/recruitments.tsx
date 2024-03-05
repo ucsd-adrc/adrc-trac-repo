@@ -72,7 +72,7 @@ export function Recruitments({
 
     const fileName = "2024-Template_Fax_Cover_Sheet.docx";
 
-    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+    const filePath = `/files/${fileName}`;
 
     const a = document.createElement("a");
     a.href = filePath;
