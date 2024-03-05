@@ -163,5 +163,5 @@ func (handler *SubjectLabHandler[T]) PostSubjectLab(w http.ResponseWriter, r *ht
 		return
 	}
 
-	render.Render(w, r, domain.PostSubjectDemographicsRenderer(id))
+	render.Render(w, r, domain.PostSubjectLabRenderer(id))
 }

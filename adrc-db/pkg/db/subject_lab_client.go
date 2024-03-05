@@ -84,14 +84,6 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	/*
-		subjectLabPtr, err := s.GetSubjectLabPtr(&subjectLab)
-		if err != nil {
-			return -1, fmt.Errorf("subjectLabClient.Create failed while calling GetID: %s", err)
-		}
-		fmt.Printf("%d", subjectLabPtr.SubjectID)
-	*/
-
 	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
 	if err != nil {
 		return -1, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
@@ -292,10 +284,6 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	if len(fields) == 0 {
 		return oldSubjectLab, err
 	}
-
-	/*if len(fields) == 0 {
-		return client.readByID(id)
-	}*/
 
 	query := CreateUpdateQuery(tableName, subjectLab, fields)
 	tx := client.DBClient.DB().MustBegin()

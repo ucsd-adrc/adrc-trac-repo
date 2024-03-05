@@ -431,42 +431,42 @@ func TestSubjectLabPwvHandler_Patch(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 text update check] id:1 (notes => notes on pwv): success",
+			name:     "[1 text update check] id:16 (notes => notes on pwv): success",
 			id:       16,
 			payload:  map[string]interface{}{"notes": domain.NewNullString("notes on pwv")},
 			expected: map[string]interface{}{"notes": domain.NewNullString("notes on pwv")},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:1 (notes => notes on pwv): success",
+			name:     "[1 idempotency check] id:16 (notes => notes on pwv): success",
 			id:       16,
 			payload:  map[string]interface{}{"notes": domain.NewNullString("notes on pwv")},
 			expected: map[string]interface{}{"notes": domain.NewNullString("notes on pwv")},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 cleanup \\ reset] id:1 (notes => ''): success",
+			name:     "[1 cleanup \\ reset] id:16 (notes => ''): success",
 			id:       16,
 			payload:  map[string]interface{}{"notes": domain.NewNullString("")},
 			expected: map[string]interface{}{"notes": domain.NewNullString("")},
 			wantErr:  false,
 		},
 		{
-			name:     "[2 date update check] id:1 (test_date => TestDate): success",
+			name:     "[2 date update check] id:16 (test_date => TestDate): success",
 			id:       16,
 			payload:  map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
-			name:     "[2 idempotency check] id:1 (test_date => TestDate): success",
+			name:     "[2 idempotency check] id:16 (test_date => TestDate): success",
 			id:       16,
 			payload:  map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
-			name:     "[2 cleanup \\ reset] id:1 (test_date => Null): success",
+			name:     "[2 cleanup \\ reset] id:16 (test_date => Null): success",
 			id:       16,
 			payload:  map[string]interface{}{"test_date": domain.NullDate{}},
 			expected: map[string]interface{}{"test_date": domain.NullDate{}},
@@ -610,14 +610,14 @@ func TestSubjectLabMriHandler_Post(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[select-one upload check] id:1827 (combo_scanner_type => 3T): success",
+			name:     "[select-one upload check] id:3 (combo_scanner_type => 3T): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "combo_scanner_type": domain.NewNullString("3T")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:1827 (notes => notes on mri): success",
+			name:     "[text upload check] id:3 (notes => notes on mri): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "notes": domain.NewNullString("notes on mri")},
 			expected: map[string]interface{}{},
@@ -670,14 +670,14 @@ func TestSubjectLabLpHandler_Post(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[select-one upload check] id:789 (csf_sid => 123): success",
+			name:     "[select-one upload check] id:3 (csf_sid => 123): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "csf_sid": domain.NewNullString("123")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[date upload check] id:789 (extracted_date => testDate): success",
+			name:     "[date upload check] id:3 (extracted_date => testDate): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "extracted_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{},
@@ -730,14 +730,14 @@ func TestSubjectLabPwvHandler_Post(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[date upload check] id:313 (test_date => testDate): success",
+			name:     "[date upload check] id:3 (test_date => testDate): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:313 (notes => notes on pwv): success",
+			name:     "[text upload check] id:3 (notes => notes on pwv): success",
 			id:       3,
 			payload:  map[string]interface{}{"subject_id": 3, "notes": domain.NewNullString("notes on pwv")},
 			expected: map[string]interface{}{},
