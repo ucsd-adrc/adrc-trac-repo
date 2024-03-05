@@ -1,6 +1,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP } from "@/app/constants";
+import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, ENUM_SCANNER_LOCATION, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET } from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName} from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
@@ -362,16 +362,15 @@ export function ProtocolInfo({
               defaultValue={protocolInfoData.scanner_type_combo}
               onChange={changeHandler}
             />
-            <FormField
-              inputType="text"
+            <Dropdown
               labelName="scanner_location"
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
-              className="flex gap-1"
+              datalist={Object.values(ENUM_SCANNER_LOCATION)}
               defaultValue={protocolInfoData.scanner_location}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
+              onChange={changeHandler}
             />
+
           </div>
           <FormField
             inputType="checkbox"
