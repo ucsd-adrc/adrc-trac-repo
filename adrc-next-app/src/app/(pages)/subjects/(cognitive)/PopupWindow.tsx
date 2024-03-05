@@ -24,17 +24,10 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
     
     const [formData, setFormData] = useState<{ labelName: string; value: any }[]>([]);
 
-    useEffect(() => {
-      console.log(formData);
-    }, [formData]);
-
     const handleFormFieldChange = (labelName: string, value: string) => {
       const field = formFields.find((f) => f.labelName === labelName);
       // Check if the labelName already exists in formData
       const existingIndex = formData.findIndex((item) => item.labelName === labelName);
-
-      console.log("field is: " + field);
-      console.log("existing index is: " + existingIndex);
     
       if (existingIndex !== -1) {
         // If the labelName exists, update the value
@@ -43,15 +36,9 @@ export function PopupWindow({ togglePopup, changeHandler, updateData, Array_size
         setFormData(updatedFormData);
       } else {
         // If the labelName doesn't exist, add a new entry
-        //setFormData((prevFormData) => [...prevFormData, { labelName, date,  value }]);
         const newValue = field?.thirdfield ? { value } : value;
         setFormData((prevFormData) => [...prevFormData, { labelName, value: newValue }]);
       }
-    };
-
-    const getDateForLabel = (labelName: string): string  => {
-      // return dates[labelName];
-      return ""
     };
 
     const handleSave = () => {
