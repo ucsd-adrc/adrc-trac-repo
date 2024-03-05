@@ -16,10 +16,11 @@ type SubjectRegistry struct {
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject" json:"enrollment_date"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject" json:"status_date"`
 	StudyPartner                                NullString `tbl:"tbl_subject" json:"demographic_study_partner"`
-	StudyPartnerRegistryID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_registry_id" validate:"omitempty"`
+	StudyPartnerADRCID                          NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrcid" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed"`
 	SurrogateDate                               NullString `tbl:"tbl_subject" json:"surrogate_date"`
+	SurrogateName                               NullString `tbl:"tbl_subject" json:"surrogate_name"`
 	ConsentHomebound                            bool       `tbl:"tbl_subject" json:"consents_homebound"`
 	AccessToTransportation                      bool       `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
 	AgreeToReleaseAddressToDriver               bool       `tbl:"tbl_subject" json:"demographic_agree_to_release_address_to_driver"`

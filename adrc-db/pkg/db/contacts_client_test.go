@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 func TestContactsClient_ReadBySubjectID(t *testing.T) {
@@ -49,6 +50,150 @@ func TestContactsClient_ReadBySubjectID(t *testing.T) {
 			}
 
 			t.Logf("query sucessful, received: %s", jsonResult)
+		})
+	}
+}
+
+func TestContactsClient_Update(t *testing.T) {
+	contactsClient := db.NewContactsClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		contacts       domain.Contacts
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "[1 bool update check] id:33 (live_alone => true): success",
+			id:             33,
+			contacts:       domain.Contacts{Live_alone: true},
+			expectedFields: map[string]interface{}{"live_alone": true},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:33 (live_alone => true): success",
+			id:             33,
+			contacts:       domain.Contacts{Live_alone: true},
+			expectedFields: map[string]interface{}{"live_alone": true},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:33 (live_alone => false): success",
+			id:             33,
+			contacts:       domain.Contacts{Live_alone: false},
+			expectedFields: map[string]interface{}{"live_alone": false},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 text update check] id:33 (organization_company => something something): success",
+			id:             33,
+			contacts:       domain.Contacts{Organization_company: domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"organization_company": domain.NewNullString("something something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:33 (organization_company => something something): success",
+			id:             33,
+			contacts:       domain.Contacts{Organization_company: domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"organization_company": domain.NewNullString("something something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:33 (organization_company => ''): success",
+			id:             33,
+			contacts:       domain.Contacts{Organization_company: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"organization_company": domain.NewNullString("")},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 check invalid id] id:0 (live_with_subject => true): err no rows",
+			id:             0,
+			contacts:       domain.Contacts{Live_with_subject: true},
+			expectedFields: map[string]interface{}{"live_with_subject": nil},
+			wantErr:        true,
+		},
+		// {
+		// 	name:            "[6 check invalid date] id:1 (exclude_all_date => Unix Epoch): err",
+		// 	id:              1,
+		// 	recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: invalidDate, Valid: true}}},
+		// 	expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
+		// 	wantErr:         true,
+		// },
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := contactsClient.Update(tc.id, tc.contacts, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.Contacts](got, tc.expectedFields, t)
+			}
+		})
+	}
+}
+
+func TestContactsClient_Create(t *testing.T) {
+	contactsClient := db.NewContactsClient(testMgr.dbClient)
+
+	tests := []struct {
+		name     string
+		contacts domain.Contacts
+		wantErr  bool
+	}{
+		{
+			name:     "Empty contacts entry (invalid - no subject_id)",
+			contacts: domain.Contacts{},
+			wantErr:  true,
+		},
+		{
+			name:     "Subject 1 - contacts entry (valid - default\\blank)",
+			contacts: domain.Contacts{SubjectID: 1},
+			wantErr:  false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject_contacts"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := contactsClient.Create(tc.contacts)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := contactsClient.DeleteByID(got); err != nil {
+				t.Errorf("TestContactsClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
 		})
 	}
 }

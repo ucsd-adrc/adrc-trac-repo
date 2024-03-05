@@ -16,7 +16,7 @@ SELECT
 	C.initial_contact_date              AS initial_contact_date,
 	A.subject_id                        AS subject_id,
     A.protocol_id                       AS protocol_id,
-	B.regtry_id                         AS regtry_id,
+	B.adrcid                         	AS adrcid,
 	A.protocol_key                      AS protocol_key,
 	B.hispanic                          AS demographic_hispanic,
 	B.demographic_language_1            AS demographic_language_1,
@@ -35,7 +35,7 @@ LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
 LEFT JOIN   %s as D ON D.subject_id = B.id
 WHERE       protocol_id = $1
-ORDER BY    B.regtry_id
+ORDER BY    B.adrcid
 `, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`

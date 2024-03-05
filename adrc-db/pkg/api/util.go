@@ -130,6 +130,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	subjectCognitiveClient := db.NewSubjectCognitiveClient(msClient)
 	subjectCognitiveHandler := NewSubjectCognitiveHandler(subjectCognitiveClient, validate)
 
+	scoreBblClient := db.NewScoreBblClient(msClient)
+	scoreBblHandler := NewScoreBblHandler(scoreBblClient, validate)
+
 	contactsClient := db.NewContactsClient(msClient)
 	contactsHandler := NewContactsHandler(contactsClient, validate)
 
@@ -156,6 +159,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	longitudinalClient := db.NewLongitudinalClient(msClient)
 	longitudinalHandler := NewLongitudinalHandler(longitudinalClient, validate)
+
+	autopsyClient := db.NewAutopsyClient(msClient)
+	autopsyHandler := NewAutopsyHandler(autopsyClient, validate)
 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
@@ -210,6 +216,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /staff
 	r.Route(StaffRoute, func(r chi.Router) {
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", staffHandler.GetStaff)
 		r.Get("/{id}", staffHandler.GetStaffByID)
 		r.Patch("/{id}", staffHandler.PatchStaff)
@@ -241,7 +249,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
 	})
 
-	// Route for endpoint: /subject_referred
+	// Route for endpoint: /subject_cognitive
 	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
 
 		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
@@ -249,9 +257,23 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
 	})
 
+	// Route for endpoint: /score_bbl
+	r.Route(ScoreBblRoute, func(r chi.Router) {
+
+		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
+	})
+
 	// Route for endpoint: /contacts
 	r.Route(ContactsRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/{subject_id}", contactsHandler.GetContacts)
+
+		r.Patch("/{id}", contactsHandler.PatchContacts)
+
+		r.Post("/", contactsHandler.PostContacts)
 	})
 
 	// Route for endpoint: /subject_medical
@@ -269,9 +291,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_demographics
 	r.Route(SubjectDemographicsRoute, func(r chi.Router) {
-		r.Get("/", subjectDemographicsHandler.GetSubjectDemographics)
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/{id}", subjectDemographicsHandler.GetSubjectDemographics)
+
+		r.Post("/", subjectDemographicsHandler.PostSubjectDemographics)
+
+		r.Patch("/{id}", subjectDemographicsHandler.PatchSubjectDemographics)
 	})
 
 	// Route for endpoint: /subject_registry
@@ -326,6 +354,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+	})
+
+	// Route for endpoint: /autopsy
+	r.Route(AutopsyRoute, func(r chi.Router) {
+		r.Get("/{id}", autopsyHandler.GetAutopsy)
 	})
 
 	// Route for endpoint: /combo

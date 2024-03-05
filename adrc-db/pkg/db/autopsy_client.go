@@ -1,0 +1,60 @@
+package db
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+var autopsyQueryByID = fmt.Sprintf(`
+SELECT
+	subject.id,
+	subject.adrcid,
+	subject.first_name,
+	subject.last_name,
+	subject.middle_name,
+	subject.dob,
+	(dod-dob)/365                        AS age,
+	subject.dod,
+	subject.demographic_sex_at_birth,
+	subject.demographic_gender,
+	contact.first_name                   AS contact_first_name,
+	contact.last_name                    AS contact_last_name,
+	contact.contact_type,
+	contact.relationship_with_subject,
+	contact.address_street1,
+	contact.address_street2,
+	contact.address_city,
+	contact.address_state,
+	contact.address_zip
+FROM        %s AS subject
+LEFT JOIN   %s AS contact ON subject.id = contact.subject_id
+WHERE
+	(
+		contact_type = 'Informant' OR
+		contact_type = 'Next of Kin'
+	) AND
+	autopsy_contact AND
+	subject_id = $1
+ORDER BY
+	subject.id,
+	contact_type DESC;
+`, subjectTablename, contactsTablename)
+
+type autopsyClient struct {
+	DBClient domain.DBAccessor
+}
+
+func NewAutopsyClient(msc domain.DBAccessor) domain.AutopsyAccessor {
+	return autopsyClient{
+		DBClient: msc,
+	}
+}
+
+func (a autopsyClient) ReadByID(id int64) (domain.Autopsy, error) {
+	autopsy := domain.Autopsy{}
+
+	err := a.DBClient.DB().Get(&autopsy, autopsyQueryByID, id)
+
+	return autopsy, err
+}

@@ -1,5 +1,3 @@
-import { CellContext } from "@tanstack/react-table"
-import Link from 'next/link'
 
 const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
@@ -11,14 +9,34 @@ export const ENDPOINTS = {
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
+  subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
+  subject_lab_lp: `${BASE_URL}/subject_lab_lp`,
+  subject_lab_pet: `${BASE_URL}/subject_lab_pet`,
+  subject_lab_pwv: `${BASE_URL}/subject_lab_pwv`,
   contacts: `${BASE_URL}/contacts`,
-  combo: `${BASE_URL}/combo`
+  subject_demographics: `${BASE_URL}/subject_demographics`,
+  subject_registry: `${BASE_URL}/subject_registry`,
+  subject_cognitive: `${BASE_URL}/subject_cognitive`,
+  score_bbl: `${BASE_URL}/score_bbl`,
+  subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
+  combo: `${BASE_URL}/combo`,
+  autopsy: `${BASE_URL}/autopsy`,
 } as const
 
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
-}
+  //yes_no_empty: 'combo_yes_no_empty',
+  scanner_availability: 'combo_scanner_availability',
+  scanner_type: 'combo_scanner_type',
+  scanner_location: 'combo_scanner_location',
+  pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
+} as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
@@ -28,45 +46,6 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
       <div className="text-center">Placeholder Component</div>
     </section>
   )
-}
-
-export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  return (<input
-    title={info.column.columnDef.header as string}
-    type='date'
-    defaultValue={info.getValue() as string}
-  />);
-}
-
-export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
-    👓
-  </Link>
-}
-
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
 }
 
 export const MAIN_PAGES = {
@@ -194,12 +173,20 @@ export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   ],
 })
 
+export const CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP = ({
+  subject_contact_live_with_subject,
+} : {
+  subject_contact_live_with_subject: boolean,
+}) => ({
+  "live_with_subject": { label: "", checked: subject_contact_live_with_subject },
+})
+
 export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone,
 } : {
   subject_contact_live_alone: boolean,
 }) => ({
-  "subject_contact_live_alone": { label: "Check if living with subject", checked: subject_contact_live_alone },
+  "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
@@ -207,7 +194,7 @@ export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
 } : {
   subject_contact_email_blast: boolean,
 }) => ({
-  "subject_contact_email_blast": { label: "Email Blast OK?", checked: subject_contact_email_blast },
+  "include_in_email_blasts": { label: "", checked: subject_contact_email_blast },
 })
 
 export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
@@ -215,7 +202,31 @@ export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
 } : {
   autopsy_contact: boolean,
 }) => ({
-  "autopsy_contact": { label: "Autopsy Contact", checked: autopsy_contact },
+  "autopsy_contact": { label: "", checked: autopsy_contact },
+})
+
+export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
+  transfered_to_diff_adrc,
+} : {
+  transfered_to_diff_adrc: boolean,
+}) => ({
+  "subject_status_adrc_xfer": { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
+})
+
+export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
+  dual_lang_testing_required,
+} : {
+  dual_lang_testing_required: boolean,
+}) => ({
+  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+})
+
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -273,53 +284,52 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
 })
 
-export const CHECK_OPTIONS_PROCEDURES_MAP = ({
-  require_blood_work,
-  require_mri,
-  require_neuropsych_testing,
-  require_lumbar_puncture,
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
   require_pet_tau,
   require_pet_amyloid,
-  require_skin_biopsy,
-  require_brain_autopsy,
 }: {
-  require_blood_work: boolean,
-  require_mri: boolean,
-  require_neuropsych_testing: boolean,
-  require_lumbar_puncture: boolean,
   require_pet_tau: boolean,
   require_pet_amyloid: boolean,
-  require_skin_biopsy: boolean,
-  require_brain_autopsy: boolean,
 }) => ({
-  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
-  "require_mri": { label: "MRI", checked: require_mri },
-  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
-  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
   "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+})
+
+export const CHECK_OPTIONS_PROCEDURES_MAP = ({
+  require_blood_work,
+  require_neuropsych_testing,
+  require_lumbar_puncture,
+  require_skin_biopsy,
+}: {
+  require_blood_work: boolean,
+  require_neuropsych_testing: boolean,
+  require_lumbar_puncture: boolean,
+  require_skin_biopsy: boolean,
+}) => ({
+  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
+  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
   "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
-  "require_brain_autopsy": { label: "Brain Autopsy", checked: require_brain_autopsy },
 })
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  is_physician,
-  is_ucsd,
-  is_adrc,
+  has_physician,
+  is_from_ucsd,
+  is_from_adrc,
   is_promotora,
 }: {
   is_active: boolean,
-  is_physician: boolean,
-  is_ucsd: boolean,
-  is_adrc: boolean,
+  has_physician: boolean,
+  is_from_ucsd: boolean,
+  is_from_adrc: boolean,
   is_promotora: boolean,
 }) => ({
-  "is_active": { label: "Active", checked: false },
-  "is_physician": { label: "Physician", checked: false },
-  "is_ucsd": { label: "UCSD", checked: false },
-  "is_adrc": { label: "ADRC", checked: false },
-  "is_promotora": { label: "Promotora", checked: false },
+  "is_active": { label: "Active", checked: is_active },
+  "has_physician": { label: "Physician", checked: has_physician },
+  "is_from_ucsd": { label: "UCSD", checked: is_from_ucsd },
+  "is_from_adrc": { label: "ADRC", checked: is_from_adrc },
+  "is_promatora": { label: "Promotora", checked: is_promotora },
 })
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
@@ -331,9 +341,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_notransportation: boolean,
   is_agree_to_release_address: boolean,
 }) => ({
-  "is_homebound": { label: "Homebound", checked: false },
-  "is_notransportation": { label: "No Transportation", checked: false },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: false },
+  "is_homebound": { label: "Homebound", checked: is_homebound },
+  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
+  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+})
+
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
+  is_non_adc_autopsy,
+}: {
+  is_non_adc_autopsy: boolean,
+}) => ({
+  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
 })
 
 export const LANGUAGES = [
@@ -536,3 +554,36 @@ export const ENUM_CONTACT_FACILITY_TYPE = {
   2: 'Assisted Living',
   3: 'SNF',
 } as const
+
+export const ENUM_CONSENT_VERS = {
+  1: 'HRPP 08001 2 Version 0',
+  2: 'HRPP 08001 2 Version 1 (April 2016)',
+  5: 'HRPP 08001 2 Version 2 (September 2016)',
+  6: 'HRPP 08001 2 Version 3 (March 2017)',
+  7: 'HRPP 1 70957 V1 (June 2017)',
+} as const
+
+export const ENUM_COMBO_YES_NO_MAYBE = {
+  0: 'No',
+  1: 'Yes',
+  3: 'Maybe',
+  4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
+}

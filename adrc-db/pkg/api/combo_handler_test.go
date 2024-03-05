@@ -100,6 +100,13 @@ func TestComboTblHandler_GetComboTbl(t *testing.T) {
 			expectedBody:   generateExpectedComboTblBody(client, "combo_usps_state_abbrev", t),
 			expectedHeader: jsonHeader,
 		},
+		{
+			name:           "OK_combo_scanner_availability",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_scanner_availability", nil), map[string]string{"tbl_name": "combo_scanner_availability"}),
+			expectedBody:   generateExpectedComboTblBody(client, "combo_scanner_availability", t),
+			expectedHeader: jsonHeader,
+		},
 	}
 
 	for _, tc := range tests {
