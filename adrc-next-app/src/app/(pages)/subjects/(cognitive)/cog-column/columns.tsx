@@ -49,6 +49,27 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       cell: DateCell<CognitiveData>
     },
     {
+      accessorKey: 'subjective_complaint',
+      header: 'Subjective Complaint',
+      cell: info => {
+        return <div>{info.getValue() as string}</div>
+      }
+    },
+    {
+      accessorKey: 'neuro_dx',
+      header: 'Clinical Impression',
+      cell: info => {
+        return <input title='Clinical Impression' type='text' defaultValue={info.getValue() as string} />
+      }
+    },
+    {
+      accessorKey: 'dx',
+      header: 'ADRC Diagnosis',
+      cell: info => {
+        return <input title='ADRC Diagnosis' type='text' defaultValue={info.getValue() as string} />
+      }
+    },
+    {
       accessorKey: 'mmse',
       header: props => (
         <span className="nmse-anchor-element">{'MMSE'} 
@@ -67,6 +88,32 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
         <span className="moca-anchor-element">{'MoCA'} 
         <Tooltip anchorSelect=".moca-anchor-element">
         <div>Montreal Cognitive Assessment</div> 
+        </Tooltip>
+        </span>
+      ),
+      cell: info => {
+        return <div>{info.getValue() as string || ""}</div>
+      }
+    },
+    {
+      accessorKey: 'moca_mis',
+      header: props => (
+        <span className="moca-anchor-element">{'MoCA MIS'} 
+        <Tooltip anchorSelect=".moca-anchor-element">
+        <div>MoCA MIS</div> 
+        </Tooltip>
+        </span>
+      ),
+      cell: info => {
+        return <div>{info.getValue() as string || ""}</div>
+      }
+    },
+    {
+      accessorKey: 't_moca',
+      header: props => (
+        <span className="moca-anchor-element">{'T-MoCA'} 
+        <Tooltip anchorSelect=".moca-anchor-element">
+        <div>T-MoCA</div> 
         </Tooltip>
         </span>
       ),
@@ -150,27 +197,6 @@ export function columns({} : {}) : ColumnDef<CognitiveData>[] {
       ),
       cell: info => {
         return <div>{info.getValue() as string || ""}</div>
-      }
-    },
-    {
-      accessorKey: 'subjective_complaint',
-      header: 'Subjective Complaint',
-      cell: info => {
-        return <div>{info.getValue() as string}</div>
-      }
-    },
-    {
-      accessorKey: 'neuro_dx',
-      header: 'Clinical Impression',
-      cell: info => {
-        return <input title='Clinical Impression' type='text' defaultValue={info.getValue() as string} />
-      }
-    },
-    {
-      accessorKey: 'dx',
-      header: 'ADRC Diagnosis',
-      cell: info => {
-        return <input title='ADRC Diagnosis' type='text' defaultValue={info.getValue() as string} />
       }
     },
     {
