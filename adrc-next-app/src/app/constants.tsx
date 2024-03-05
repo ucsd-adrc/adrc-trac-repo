@@ -1,3 +1,5 @@
+import { CellContext } from "@tanstack/react-table"
+import { Link } from "lucide-react"
 
 const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
 export const ENDPOINTS = {
@@ -87,36 +89,6 @@ export type SubjReferredData = {
   last_dx: string,
   contact_dx: string,
 }
-
-export type SubjectDemographics = {
-  id: number,
-  create_date?: string,
-  create_by: string,
-  dob?: string,
-  age: number 
-  demographic_sex_at_birth: string,
-  demographic_gender: string,
-  demographic_marital_status: string,
-  demographic_handedness: string,
-  subject_occupation: string,
-  veteran: string,
-  demographic_race: string,
-  demographic_race_additional: string,
-  hispanic: string,
-  demographic_country_origin: string,
-  education_level: number,
-  education_comment: string,
-  education_potential: string,
-  demographic_language_1: string,
-  demographic_language_2: string,
-  demographic_language_3: string,
-  demographic_language_testing: string,
-  demographic_language_caregiver: string,
-  subject_contact_type: string,
-  demographic_language_1_degree: string,
-  demographic_language_2_degree: string,
-  demographic_language_3_degree: string
-};
 
 export const MAIN_PAGES = {
   Home: "/",

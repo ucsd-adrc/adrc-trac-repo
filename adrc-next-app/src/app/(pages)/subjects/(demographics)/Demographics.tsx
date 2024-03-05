@@ -1,167 +1,166 @@
 'use client'
 import React, { useState, useEffect } from 'react';
-import { ENUM_GENDER_OPTIONS, ENUM_YES_NO_SELECT, ENUM_MARITAL_STATUS, ENUM_RACE, ENUM_VETERAN_STATUS, SubjectDemographics, ENUM_LANGUAGE, ENUM_PROFICIENCY_OF_LANGUAGE } from '@/app/constants';
+import { ENUM_GENDER_OPTIONS, ENUM_YES_NO_SELECT, ENUM_MARITAL_STATUS, ENUM_RACE, ENUM_VETERAN_STATUS, ENUM_LANGUAGE, ENUM_PROFICIENCY_OF_LANGUAGE } from '@/app/constants';
 import { ENDPOINTS } from '@/app/constants';
 import Dropdown from '@/components/ui/dropdown';
-import { useChangeHandler } from "@/lib/functions"
-import { DefaultSubjectDemographicData } from '@/lib/types';
+import { DefaultSubjectDemographics, SubjectDemographicsData } from '@/lib/types';
+import { useChangeHandler } from '@/lib/hooks';
+import { getDataByID } from '@/lib/functions';
 
-function GeneralDemographics({subjectDem}: {subjectDem: SubjectDemographics}
-){
-  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographics>(
-    DefaultSubjectDemographicData,
-    ENDPOINTS.subject_demographic,
-    () => {}
-  )
+// function GeneralDemographics({
+//   subjectDemographicData
+// }: 
+// {
+//   subjectDemographicData: SubjectDemographicsData
+// }
+// ){
+//   return (
+//     <div className="p-4 w-2/3">
+//       <h2 className="font-bold text-lg mb-4">General Demographics</h2>
 
-  return (
-    <div className="p-4 w-2/3">
-      <h2 className="font-bold text-lg mb-4">General Demographics</h2>
+//       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">DOB:</label>
+//         <div className="w-full md:w-2/3 lg:w-1/4">
+//           <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={subjectDemographicData.dob}/>
+//         </div>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">DOB:</label>
-        <div className="w-full md:w-2/3 lg:w-1/4">
-          <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={subjectDem.dob}/>
-        </div>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Age:</label>
+//         <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1"/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Age:</label>
-        <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={subjectDem.age}/>
-      </div>
-
-      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
-        <Dropdown 
-          labelName="gender"
-          labelPrompt="Gender"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_GENDER_OPTIONS)}
-          defaultValue={subjectDem.demographic_gender}
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+//         <Dropdown 
+//           labelName="gender"
+//           labelPrompt="Gender"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_GENDER_OPTIONS)}
+//           defaultValue={subjectDemographicData.demographic_gender}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
      
-      <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
-        <Dropdown 
-          labelName="marital_status"
-          labelPrompt="Marital Status"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_MARITAL_STATUS)}
-          defaultValue={subjectDem.demographic_marital_status}
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+//         <Dropdown 
+//           labelName="demographic_marital_status_combo"
+//           labelPrompt="Marital Status"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_MARITAL_STATUS)}
+//           defaultValue={subjectDemographicData.demographic_marital_status_combo}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.demographic_handedness}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
+//         <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_handedness}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Occupation:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.subject_occupation}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Occupation:</label>
+//         <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.subject_occupation}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <Dropdown 
-          labelName="veteran_status"
-          labelPrompt="Veteran Status"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_VETERAN_STATUS)}
-          defaultValue={subjectDem.veteran}
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <Dropdown 
+//           labelName="veteran_status"
+//           labelPrompt="Veteran Status"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_VETERAN_STATUS)}
+//           defaultValue={subjectDemographicData.veteran}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <Dropdown 
-          labelName="race"
-          labelPrompt="Race"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_RACE)}
-          defaultValue={subjectDem.demographic_race}
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <Dropdown 
+//           labelName="race"
+//           labelPrompt="Race"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_RACE)}
+//           defaultValue={subjectDemographicData.demographic_race}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race (other):</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.demographic_race_additional}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race (other):</label>
+//         <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_race_additional}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <Dropdown 
-          labelName="hispanic_status"
-          labelPrompt="Hispanic?"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_YES_NO_SELECT)}
-          defaultValue={subjectDem.hispanic}
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <Dropdown 
+//           labelName="hispanic_status"
+//           labelPrompt="Hispanic?"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_YES_NO_SELECT)}
+//           defaultValue={subjectDemographicData.hispanic}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.demographic_country_origin}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
+//         <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_country_origin}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
-        <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.education_level}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
+//         <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.education_level}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
-        To Note For Education Level:<br />
-        0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
+//         To Note For Education Level:<br />
+//         0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>
-        <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDem.education_comment}/>
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>
+//         <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.education_comment}/>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Study Partner:</label>
-        <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
-          <option value="">Select</option>
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-          <Dropdown 
-          labelName="study_partner"
-          labelPrompt="Study Partner?"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_YES_NO_SELECT)}
-          defaultValue={subjectDem.hispanic} // study partner? 
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-        </select>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Study Partner:</label>
+//         <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+//           <option value="">Select</option>
+//           <option value="yes">Yes</option>
+//           <option value="no">No</option>
+//           <Dropdown 
+//           labelName="study_partner"
+//           labelPrompt="Study Partner?"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_YES_NO_SELECT)}
+//           defaultValue={subjectDemographicData.hispanic} // study partner? 
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//         </select>
         
 
-      </div>
+//       </div>
 
-      <div className="mb-4 flex flex-row flex-wrap items-center">
-        <Dropdown 
-          labelName="vip_status"
-          labelPrompt="VIP"
-          labelStyles="w-[12rem]"
-          datalist={Object.values(ENUM_YES_NO_SELECT)}
-          defaultValue={subjectDem.hispanic} //vip? 
-          onChange={changeHandler}
-          inputStyles="w-12 text-clip overflow-hidden"
-        />
-      </div>
+//       <div className="mb-4 flex flex-row flex-wrap items-center">
+//         <Dropdown 
+//           labelName="vip_status"
+//           labelPrompt="VIP"
+//           labelStyles="w-[12rem]"
+//           datalist={Object.values(ENUM_YES_NO_SELECT)}
+//           onChange={changeHandler}
+//           inputStyles="w-12 text-clip overflow-hidden"
+//         />
+//       </div>
      
-    </div>
-  );
-}
+//     </div>
+//   );
+// }
 
-function LanguageInformation({subjectDem}: {subjectDem: SubjectDemographics}) {
+function LanguageInformation({subjectDem}: {subjectDem: SubjectDemographicsData}) {
   return (
     <div className="w-1/2 pr-8">
       <div className="border p-2">
@@ -287,115 +286,180 @@ function UCSDInfo() {
   );
 }
 
-async function getDataByID(
-  subjectID: number, 
-  endpoint: string, 
-  defaultData: SubjectDemographics
-  ) {
-  const url = `${endpoint}/${subjectID}`
-
-  const response = await fetch(
-    url,
-    { cache: "no-cache"}
-  ).catch(err => console.log(err))
-
-  // log unsuccessful requests
-  // return defaultData on failure
-  if (!response?.ok) {
-    console.log(`Failed to fetch ${url}: ${response?.status}`)
-    return [defaultData]
-  }
-
-  console.log(response)
-  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const json: Promise<{ data: SubjectDemographics[] }> = await response?.json()
-
-  // retrieve data from response
-  const data = (await json)?.data
-
-  // check for empty list (return default otherwise)
-  if (!data.length) {
-    return [defaultData]
-  }
-
-  // return serversideprop (data)
-  return data
-}
-
 export function Demographics({subjectID}: {
   subjectID: number
 }
 ) {
-  const defaultData: SubjectDemographics = {
-    id: 0,
-    age: 0,
-    create_by: "",
-    demographic_sex_at_birth: "",
-    demographic_gender: "",
-    demographic_marital_status: "",
-    demographic_handedness: "",
-    subject_occupation: "",
-    veteran: "",
-    demographic_race: "",
-    demographic_race_additional: "",
-    hispanic: "",
-    demographic_country_origin: "",
-    education_level: 0,
-    education_comment: "",
-    education_potential: "",
-    demographic_language_1: "",
-    demographic_language_2: "",
-    demographic_language_3: "",
-    demographic_language_testing: "",
-    demographic_language_caregiver: "",
-    subject_contact_type: "",
-    demographic_language_1_degree: "",
-    demographic_language_2_degree: "",
-    demographic_language_3_degree: "",
-  };
-
-  const [subjectDemList, setDemographicList] = useState<SubjectDemographics[]>([]);
-  const [subjectDemData, setDemographicData] = useState<SubjectDemographics>(defaultData)
-
-  // Functions.ts and types.ts not defined yet 
-  // const changeHandler = generateChangeHandler<SubjectDemographics>(
-  //   subjectDemData,
-  //   subjectDemList,
-  //   0,
-  //   ENDPOINTS.subject_recruitment,
-  //   () => {},
-  //   setRecruitmentList
-  // )
-
-  // temp default Data 
-  
+  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
+    DefaultSubjectDemographics,
+    ENDPOINTS.subject_demographic,
+    () => {}
+  )
 
   useEffect(() => {
     (async () => {
       const subjectDem = await getDataByID(
         subjectID, 
         ENDPOINTS.subject_demographic, 
-        defaultData
+        DefaultSubjectDemographics
       )
-      
-      console.log(subjectDem)
-      setDemographicList(subjectDem);
-      setDemographicData(subjectDem[0])
+      setSubjectDemData(subjectDem[0])
     })();
-  }, [subjectID]);
+  }, [setSubjectDemData, subjectID]);
 
-  console.log(subjectDemData)
-    return (
-      <div className="p-20 space-y-5">
+  console.log(subjectDemographicData)
+  
+  return (
+    <div className="p-20 space-y-5">
 
-        <div className="flex space-x-5">
-          <GeneralDemographics subjectDem={subjectDemData}/>
-          
+      <div className="flex space-x-5">
+        <div className="p-4 w-2/3">
+          <h2 className="font-bold text-lg mb-4">General Demographics</h2>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">DOB:</label>
+            <div className="w-full md:w-2/3 lg:w-1/4">
+              <input type="date" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" defaultValue={subjectDemographicData.dob} />
+            </div>
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Age:</label>
+            <input type="number" className="border rounded w-full md:w-2/3 lg:w-3/4 border rounded p-1" />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+            <Dropdown
+              labelName="gender"
+              labelPrompt="Gender"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_GENDER_OPTIONS)}
+              defaultValue={subjectDemographicData.demographic_gender}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
+            <Dropdown
+              labelName="demographic_marital_status_combo"
+              labelPrompt="Marital Status"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_MARITAL_STATUS)}
+              defaultValue={subjectDemographicData.demographic_marital_status_combo}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Handedness:</label>
+            <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_handedness} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Occupation:</label>
+            <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.subject_occupation} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <Dropdown
+              labelName="veteran_status"
+              labelPrompt="Veteran Status"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_VETERAN_STATUS)}
+              defaultValue={subjectDemographicData.veteran}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <Dropdown
+              labelName="race"
+              labelPrompt="Race"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_RACE)}
+              defaultValue={subjectDemographicData.demographic_race}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Race (other):</label>
+            <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_race_additional} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <Dropdown
+              labelName="hispanic_status"
+              labelPrompt="Hispanic?"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_YES_NO_SELECT)}
+              defaultValue={subjectDemographicData.hispanic}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">If yes, origin:</label>
+            <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.demographic_country_origin} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education Level (year):</label>
+            <input type="number" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.education_level} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
+            To Note For Education Level:<br />
+            0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's degree, 18 Master's degree, 20 Doctorate
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Education comment:</label>
+            <input type="text" className="border rounded p-1 w-full md:w-2/3 lg:w-3/4 text-base" defaultValue={subjectDemographicData.education_comment} />
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <label className="w-full md:w-1/3 lg:w-1/4 text-base pr-2 mb-2 md:mb-0">Study Partner:</label>
+            <select className="w-full md:w-2/3 lg:w-3/4 border rounded p-1 text-base">
+              <option value="">Select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <Dropdown
+                labelName="study_partner"
+                labelPrompt="Study Partner?"
+                labelStyles="w-[12rem]"
+                datalist={Object.values(ENUM_YES_NO_SELECT)}
+                defaultValue={subjectDemographicData.hispanic} // study partner? 
+                onChange={changeHandler}
+                inputStyles="w-12 text-clip overflow-hidden"
+              />
+            </select>
+
+
+          </div>
+
+          <div className="mb-4 flex flex-row flex-wrap items-center">
+            <Dropdown
+              labelName="vip_status"
+              labelPrompt="VIP"
+              labelStyles="w-[12rem]"
+              datalist={Object.values(ENUM_YES_NO_SELECT)}
+              onChange={changeHandler}
+              inputStyles="w-12 text-clip overflow-hidden"
+            />
+          </div>
         </div>
-        <div className="flex space-x-5">
-          <LanguageInformation subjectDem={subjectDemData}/>
-        </div>
-
       </div>
-    );
-  }
+
+      <div className="flex space-x-5">
+        {/* <LanguageInformation subjectDem={subjectDemographicData} /> */}
+      </div>
+
+    </div>
+  );
+}
