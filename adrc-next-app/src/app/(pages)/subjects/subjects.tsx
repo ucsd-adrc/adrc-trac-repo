@@ -19,7 +19,7 @@ import { useIndexState } from "@/lib/hooks";
 import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
-import { Longitudinal } from "./Longitudinal";
+import { Longitudinal } from "./(longitudinal)/Longitudinal";
 
 
 

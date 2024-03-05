@@ -14,6 +14,7 @@ import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/f
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns"
+import { PopupWindow } from "./LongPopupWin"
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -99,7 +100,6 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
-  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -368,6 +368,15 @@ export function Longitudinal({
     () => {}
   )
 
+  const [showPopup, setShowPopup] = useState(false);
+  
+  const visitsTableData = useTableData<VisitsData>(
+    subjectID,
+    ENDPOINTS.visits,
+    DefaultVisitsData
+  )
+  const [dupeVisitsData, setDupeVisitsData] = useState<VisitsData[]>([])
+
   useEffect(() => {
     (async () => {
         const longitudinalInfo = await getDataByID(
@@ -381,6 +390,12 @@ export function Longitudinal({
         setSubjectLongitudinal(longitudinalInfo[0])
     })();
   }, [setSubjectLongitudinal, subjectID]);
+
+  useEffect(() => {
+    (async () => {
+        setDupeVisitsData(visitsTableData)
+    })();
+  }, [visitsTableData])
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
@@ -398,12 +413,6 @@ export function Longitudinal({
   [staffList]
   )
 
-  const visitsTableData = useTableData<VisitsData>(
-    subjectID,
-    ENDPOINTS.visits,
-    DefaultVisitsData
-  )
-
   const comboTableNames = useMemo(() => ([
     COMBOS.yes_no_na,
     COMBOS.yes_no_maybe,
@@ -414,6 +423,10 @@ export function Longitudinal({
   const ENUM_COMBOS = useComboData(
     comboTableNames,
   )
+
+  const addRow = (newRow: VisitsData) => {
+    visitsTableData.push(newRow)
+  }
 
   return (
     
@@ -501,16 +514,22 @@ export function Longitudinal({
      
       <div className='flex'>
         <DataTable<VisitsData>
-          initialData={visitsTableData}
+          initialData={dupeVisitsData}
           columns={VisitsColumns({
             ...ENUM_COMBOS,
             physicianSearchList: physicianIdSearchList
           })}
           editable={true}
+          key={dupeVisitsData.length}
         />
       </div>
 
-
+      <div>
+        <button className="bg-black text-white btn btn-padding self-end" onClick={() => setShowPopup(true)}>
+          Add Row
+        </button>
+        {showPopup && <PopupWindow togglePopup={(up:boolean) => setShowPopup(up)} updateData={addRow} physicianDropdown={physicianIdSearchList}/>}
+      </div>
     </div>
   );
 }
