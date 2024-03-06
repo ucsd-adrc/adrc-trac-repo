@@ -119,6 +119,13 @@ export const ENUM_SCANNER_TYPE = {
   2: "3T"
 } as const
 
+export const ENUM_SCANNER_LOCATION = {
+  0: "",
+  1: "Keck",
+  2: "ACTRI",
+  3: "UCSD Health Outpatient MRI: Dickinson"
+} as const
+
 export const ENUM_FUNDING_SRC = {
   0: "",
   1: "ADCS",
@@ -155,6 +162,36 @@ export const ENUM_FUNDING_SRC = {
   32: "VERASCI",
   33: "Veterans Affairs",
   34: "Vivoryon Therapeutics"
+} as const
+
+export const ENUM_COGNITIVE_SOURCE = {
+  0: "",
+  1: "Interviewer Impression",
+  2: "Memory Screening Day-General",
+  3: "Memory Screening Day-PD",
+  4: "Memory Screening Day-SMART",
+  5: "Memory Screening Day-Spanish", 
+  6: "Outside Medical Records"
+} as const
+
+export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
+  0: "",
+  1: "Prob AD",
+  2: "CBDG",
+  3: "Posterior Cortical Atrophy",
+  4: "FTD",
+  5: "LBD", 
+  6: "PD",
+  7: "PPA",
+  8: "Vascular Dementia",
+  9: "Dementia (unspecified)",
+  10: "MCI",
+  11: "Possible Decline",
+  12: "Likely Decline",
+  13: "Depression",
+  14: "Normal",
+  15: "Other",
+  16: "Downs Syndrome"
 } as const
 
 export const ENUM_PLACEHOLDER = {
