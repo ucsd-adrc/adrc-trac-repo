@@ -417,10 +417,11 @@ export function Longitudinal({
   )
 
   const popupParams: { 
-    togglePopup?: (show:boolean) => void , 
+    togglePopup?: (show: boolean) => void,
     setLocalData?: (newRow: VisitsData) => void,
-    physicianDropdown: {[key: number] : string}
-    } = {physicianDropdown:physicianIdSearchList}
+    physicianDropdown: {[key: number] : string},
+    subjectID: number
+    } = {physicianDropdown: physicianIdSearchList, subjectID: subjectID}
 
   return (
     

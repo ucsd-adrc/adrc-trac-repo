@@ -10,10 +10,11 @@ import { parseEvent } from "@/lib/functions"
 export const PopupWindow:React.FC<{ 
   togglePopup: (up:boolean) => void , 
   setLocalData: (newRow: VisitsData) => void,
-  physicianDropdown: {[key: number] : string}
-  }> = ({ togglePopup, setLocalData, physicianDropdown }) => {
+  physicianDropdown: {[key: number] : string},
+  subjectID: number
+  }> = ({ togglePopup, setLocalData, physicianDropdown, subjectID }) => {
 
-  const [newRow, setNewRow] = useState<VisitsData>(DefaultVisitsData)
+  const [newRow, setNewRow] = useState<VisitsData>({...DefaultVisitsData, subject_id: subjectID})
 
   const changeHandlerRow = (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
