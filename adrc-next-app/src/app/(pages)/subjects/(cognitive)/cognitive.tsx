@@ -73,7 +73,6 @@ export function Cognitive({
       }))
 
       setData(table_data)
-      console.log(data);
     })()
   }, [subject_id]);
 
