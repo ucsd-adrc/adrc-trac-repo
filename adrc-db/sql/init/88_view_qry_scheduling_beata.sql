@@ -38,7 +38,7 @@ SELECT
 	
 FROM adrc.tbl_subject LEFT JOIN adrc.qry_last_sched_visit 
 ON adrc.tbl_subject.id = adrc.qry_last_sched_visit.subject_id
--- WHERE adrc.tbl_subject.subject_status_adrc_xfer_name = 'Active'  -- this column is all null in tbl_subject
+WHERE adrc.tbl_subject.subject_status = 'Active' 
 ORDER BY
 	CASE
 		WHEN adrc.tbl_subject.subject_status_description='Telephone Int' THEN 1 ELSE 0

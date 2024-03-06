@@ -48,5 +48,5 @@ FROM (((adrc.tbl_visits
 		LEFT JOIN adrc.tbl_staff ON adrc.tbl_visits.visit_coordinator = adrc.tbl_staff.id) 
 	    LEFT JOIN adrc.tbl_staff AS tbl_staff_1 ON adrc.tbl_visits.visit_MD = tbl_staff_1.id) 
 	    LEFT JOIN adrc.tbl_staff AS tbl_staff_2 ON adrc.tbl_visits.visit_psychometrist = tbl_staff_2.id) 
-	    LEFT JOIN adrc.tbl_subject ON adrc.tbl_visits.subject_id = adrc.tbl_subject.id;
-
+	    LEFT JOIN adrc.tbl_subject ON adrc.tbl_visits.subject_id = adrc.tbl_subject.id
+ORDER BY tbl_visits.id;
