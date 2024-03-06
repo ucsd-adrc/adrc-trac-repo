@@ -3,26 +3,58 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DefaultVisitsData, VisitsData } from "@/lib/types"
-import { useChangeHandler } from "@/lib/hooks";
 import { ENDPOINTS, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
   ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants";
+import { parseEvent } from "@/lib/functions"
 
 export const PopupWindow:React.FC<{ 
   togglePopup: (up:boolean) => void , 
   setLocalData: (newRow: VisitsData) => void,
-  updateData?: (newRow: VisitsData) => void,
   physicianDropdown: {[key: number] : string}
-  }> = ({ togglePopup, setLocalData, updateData, physicianDropdown }) => {
+  }> = ({ togglePopup, setLocalData, physicianDropdown }) => {
 
-  const [newRow, setNewRow, changeHandlerRow] = useChangeHandler<VisitsData>(
-    DefaultVisitsData,
-    ENDPOINTS.visits,
-    () => {}
-  )
+  const [newRow, setNewRow] = useState<VisitsData>(DefaultVisitsData)
+
+  const changeHandlerRow = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
+  ) => {
+    const [fieldname, newVal] = parseEvent(newRow, event) as [keyof VisitsData, VisitsData[keyof VisitsData]]
+    if (!fieldname) {
+      return
+    }
+
+    // use spread operator to deep copy, modifying the changed field
+    const newData = {
+      ...newRow,
+      [fieldname]: newVal,
+    }
+
+    setNewRow(newData)
+  }
+  
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
     setLocalData(newRow);
+  
+    const request = new Request(`${ENDPOINTS.visits}/${newRow.id !== 0 ? newRow.id : ''}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(newRow)
+    })
+
+    // push changes to db using passed in endpoint's PATCH handler
+    fetch(request)
+      .catch(err => console.error(err))
+      .then(res => {
+        if (!res?.ok) {
+          console.error(`${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`)
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
+        }
+      })
 
     // Close the popup 
     togglePopup(false);
@@ -34,7 +66,7 @@ export const PopupWindow:React.FC<{
     
   const formFields1 = [
     {
-      labelPrompt: "Nurse",
+      labelPrompt: "Coordinator",
       labelName1: "exam_date",
       labelName2: "visit_coordinator",
     },
@@ -124,7 +156,7 @@ export const PopupWindow:React.FC<{
   return (
     <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
-        <button className="text-black rounded-3xl self-end" onClick={cancel}> <XMarkIcon className="h-8" /> </button>
+        <button title="close" className="text-black rounded-3xl self-end" onClick={cancel}> <XMarkIcon className="h-8" /> </button>
         <h2>Enter data for visit and push SUBMIT </h2>
         {/* ... your existing code for form fields ... */}
   
@@ -212,6 +244,7 @@ export const PopupWindow:React.FC<{
             <div id="diagnosis" className="flex flex-col gap-5">
               {formFields3.map((field, index) => (
                 field.inputType === "dropdown" ?
+                <div key={field.labelName}>
                   <Dropdown
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
@@ -220,8 +253,10 @@ export const PopupWindow:React.FC<{
                     onChange={changeHandlerRow}
                     inputStyles="w-20 text-clip overflow-hidden"
                     labelStyles="text-base w-[13rem]"
-                  /> :
+                  /> 
+                </div> :
 
+                <div key={field.labelName}>
                   <FormField
                     inputType={field.inputType}
                     labelName={field.labelName}
@@ -233,6 +268,7 @@ export const PopupWindow:React.FC<{
                     })}
                     onChange={field.inputType === "checkbox" ? changeHandlerRow: ()=>{}}
                   />
+                </div>
               ))}
             </div>
           
@@ -242,7 +278,7 @@ export const PopupWindow:React.FC<{
 
 
         <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
-        <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={handleSave}> SUBMIT </button>
+        <button title="close" className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={handleSave}> SUBMIT </button>
 
       </div>
     </div>

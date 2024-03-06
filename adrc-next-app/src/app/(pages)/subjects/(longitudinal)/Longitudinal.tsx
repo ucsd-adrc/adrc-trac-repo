@@ -368,15 +368,6 @@ export function Longitudinal({
     () => {}
   )
 
-  //const [showPopup, setShowPopup] = useState(false);
-  
-  const visitsTableData = useTableData<VisitsData>(
-    subjectID,
-    ENDPOINTS.visits,
-    DefaultVisitsData
-  )
-  //const [dupeVisitsData, setDupeVisitsData] = useState<VisitsData[]>([])
-
   useEffect(() => {
     (async () => {
         const longitudinalInfo = await getDataByID(
@@ -391,12 +382,6 @@ export function Longitudinal({
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
-  /*
-  useEffect(() => {
-    (async () => {
-        setDupeVisitsData(visitsTableData)
-    })();
-  }, [visitsTableData])*/
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
@@ -414,6 +399,12 @@ export function Longitudinal({
   [staffList]
   )
 
+  const visitsTableData = useTableData<VisitsData>(
+    subjectID,
+    ENDPOINTS.visits,
+    DefaultVisitsData
+  )
+
   const comboTableNames = useMemo(() => ([
     COMBOS.yes_no_na,
     COMBOS.yes_no_maybe,
@@ -424,20 +415,12 @@ export function Longitudinal({
   const ENUM_COMBOS = useComboData(
     comboTableNames,
   )
-  
-  /*
-  const addRow = (newRow: VisitsData) => {
-    visitsTableData.push(newRow)
-  }*/
 
   const popupParams: { 
     togglePopup?: (show:boolean) => void , 
     setLocalData?: (newRow: VisitsData) => void,
-    updateData?: (newRow: VisitsData) => void,
     physicianDropdown: {[key: number] : string}
     } = {physicianDropdown:physicianIdSearchList}
-  
-  //{showPopup && <PopupWindow togglePopup={(up:boolean) => setShowPopup(up)} updateData={addRow} physicianDropdown={physicianIdSearchList}/>}
 
   return (
     
@@ -531,15 +514,9 @@ export function Longitudinal({
             physicianSearchList: physicianIdSearchList
           })}
           editable={true}
-          //addRow={() => setShowPopup(true)}
           component={PopupWindow}
           componentParams={popupParams}
-          //key={dupeVisitsData.length}
         />
-      </div>
-
-      <div>
-        
       </div>
     </div>
   );

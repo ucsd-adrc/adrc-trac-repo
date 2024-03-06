@@ -533,14 +533,14 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
       }
     },
     { accessorKey: 'exam_date', 
-      header: 'Nurse Exam Date',
+      header: 'Coordinator Exam Date',
       cell: InputCell,
       meta: {
         inputType: 'date'
       }
     },
     { accessorKey: 'visit_coordinator', 
-      header: 'Nurse' ,
+      header: 'Coordinator' ,
       cell: InputCell,
       meta: {
         inputType: 'select',
@@ -676,17 +676,6 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
       meta: {
         inputType: 'checkbox'
       }
-      /*
-      cell: info => (
-        <FormField
-          inputType="checkbox"
-          labelName="visit_transportation_provided"
-          labelPrompt=""
-          checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
-            visit_transportation_provided: info.getValue() as boolean,
-          })}
-        />
-      ), */
     },
     { accessorKey: 'compensation_made', 
       header: 'Voucher Offered',
