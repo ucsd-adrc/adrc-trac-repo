@@ -18,8 +18,8 @@ where dest.id = src.visit_rec_id;
 
 UPDATE adrc.tbl_visits AS dest2
 SET 
-  dest2.visit_date = src2.contact_diagnosis_date
+  visit_date = src2.contact_diagnosis_date
 FROM transfer.tbl_subject_screen AS src2
-WHERE dest2.subject_id = src2.subject_rec_id
+WHERE dest2.subject_id = src2.subject_rec_id;
 
 SELECT SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
