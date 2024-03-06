@@ -92,17 +92,17 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
   ) => {
     const newValue = e.target.value;
   
-    setEditedRowData((prevData) => {
-      const updatedValue =
-        valueType === "value" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][0] as string);
-      const updatedDate =
-        valueType === "date" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][1] as string);
+    // setEditedRowData((prevData) => {
+    //   const updatedValue =
+    //     valueType === "value" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][0] as string);
+    //   const updatedDate =
+    //     valueType === "date" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][1] as string);
 
-      return {
-        ...prevData,
-        [labelName]: [updatedValue, updatedDate],
-      };
-    });
+    //   return {
+    //     ...prevData,
+    //     [labelName]: [updatedValue, updatedDate],
+    //   };
+    // });
   };
 
   const handleSave = () => {
@@ -170,13 +170,13 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
               <p className="w-40 md:w-48 lg:w-56">{field.labelName}</p>
               <input
                 type="text"
-                value={editedRowData[field.labelName as keyof CognitiveData]?.[0]}
+                // value={editedRowData[field.labelName as keyof CognitiveData]?.[0]}
                 onChange={(e) => handleInputChange(e, field.labelName, "value")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />
               <input
                 type="date"
-                value={editedRowData[field.labelName as keyof CognitiveData]?.[1]}
+                // value={editedRowData[field.labelName as keyof CognitiveData]?.[1]}
                 onChange={(e) => handleInputChange(e, field.labelName, "date")}
                 className="border border-gray-300 px-2 py-1 rounded"
               />
