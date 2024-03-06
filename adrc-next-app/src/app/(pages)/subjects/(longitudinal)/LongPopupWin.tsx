@@ -3,40 +3,26 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DefaultVisitsData, VisitsData } from "@/lib/types"
-import { parseEvent } from "@/lib/functions";
-import { ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
+import { useChangeHandler } from "@/lib/hooks";
+import { ENDPOINTS, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
   ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants";
 
-export function PopupWindow({ togglePopup, changeHandler, updateData, physicianDropdown }: { 
+export const PopupWindow:React.FC<{ 
   togglePopup: (up:boolean) => void , 
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
-  updateData: (newRow: VisitsData) => void,
+  setLocalData: (newRow: VisitsData) => void,
+  updateData?: (newRow: VisitsData) => void,
   physicianDropdown: {[key: number] : string}
-  }) {
+  }> = ({ togglePopup, setLocalData, updateData, physicianDropdown }) => {
 
-  const [newRow, setNewRow] = useState<VisitsData>(DefaultVisitsData)
-
-  const changeHandlerRow = (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
-  ) => {
-    const [fieldname, newVal] = parseEvent(newRow, event) as [keyof VisitsData, VisitsData[keyof VisitsData]]
-    if (!fieldname) {
-      return
-    }
-
-    // use spread operator to deep copy, modifying the changed field
-    const newData = {
-      ...newRow,
-      [fieldname]: newVal,
-    }
-
-    setNewRow(newData)
-    console.log(newRow)
-  }
+  const [newRow, setNewRow, changeHandlerRow] = useChangeHandler<VisitsData>(
+    DefaultVisitsData,
+    ENDPOINTS.visits,
+    () => {}
+  )
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    updateData(newRow);
+    setLocalData(newRow);
 
     // Close the popup 
     togglePopup(false);

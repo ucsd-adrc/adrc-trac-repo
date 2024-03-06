@@ -368,14 +368,14 @@ export function Longitudinal({
     () => {}
   )
 
-  const [showPopup, setShowPopup] = useState(false);
+  //const [showPopup, setShowPopup] = useState(false);
   
   const visitsTableData = useTableData<VisitsData>(
     subjectID,
     ENDPOINTS.visits,
     DefaultVisitsData
   )
-  const [dupeVisitsData, setDupeVisitsData] = useState<VisitsData[]>([])
+  //const [dupeVisitsData, setDupeVisitsData] = useState<VisitsData[]>([])
 
   useEffect(() => {
     (async () => {
@@ -391,11 +391,12 @@ export function Longitudinal({
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
+  /*
   useEffect(() => {
     (async () => {
         setDupeVisitsData(visitsTableData)
     })();
-  }, [visitsTableData])
+  }, [visitsTableData])*/
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
@@ -423,10 +424,20 @@ export function Longitudinal({
   const ENUM_COMBOS = useComboData(
     comboTableNames,
   )
-
+  
+  /*
   const addRow = (newRow: VisitsData) => {
     visitsTableData.push(newRow)
-  }
+  }*/
+
+  const popupParams: { 
+    togglePopup?: (show:boolean) => void , 
+    setLocalData?: (newRow: VisitsData) => void,
+    updateData?: (newRow: VisitsData) => void,
+    physicianDropdown: {[key: number] : string}
+    } = {physicianDropdown:physicianIdSearchList}
+  
+  //{showPopup && <PopupWindow togglePopup={(up:boolean) => setShowPopup(up)} updateData={addRow} physicianDropdown={physicianIdSearchList}/>}
 
   return (
     
@@ -514,21 +525,21 @@ export function Longitudinal({
      
       <div className='flex'>
         <DataTable<VisitsData>
-          initialData={dupeVisitsData}
+          initialData={visitsTableData}
           columns={VisitsColumns({
             ...ENUM_COMBOS,
             physicianSearchList: physicianIdSearchList
           })}
           editable={true}
-          key={dupeVisitsData.length}
+          //addRow={() => setShowPopup(true)}
+          component={PopupWindow}
+          componentParams={popupParams}
+          //key={dupeVisitsData.length}
         />
       </div>
 
       <div>
-        <button className="bg-black text-white btn btn-padding self-end" onClick={() => setShowPopup(true)}>
-          Add Row
-        </button>
-        {showPopup && <PopupWindow togglePopup={(up:boolean) => setShowPopup(up)} updateData={addRow} physicianDropdown={physicianIdSearchList}/>}
+        
       </div>
     </div>
   );
