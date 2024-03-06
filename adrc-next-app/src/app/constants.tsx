@@ -23,6 +23,7 @@ export const ENDPOINTS = {
   subject_longitudinal: `${BASE_URL}/longitudinal`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
+  subject_demographic: `${BASE_URL}/subject_demographics`,
 } as const
 
 export const COMBOS = {
