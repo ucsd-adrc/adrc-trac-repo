@@ -20,8 +20,8 @@ export default function DataTable<TData extends {id: number}>({
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
-  component: React.FC<any>
-  componentParams: any
+  component?: React.FC<any>
+  componentParams?: any
 }) {
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
@@ -159,12 +159,12 @@ export default function DataTable<TData extends {id: number}>({
           editable &&
           <button
             type='button'
-            onClick={() => setShowPopup(true)} //() => setLocalData(localData.concat([{id: 0} as TData]))
+            onClick={component ? () => setShowPopup(true): () => setLocalData(localData.concat([{id: 0} as TData]))} 
             className="border rounded p-1 px-4">
             +
           </button>
         }
-        {showPopup && React.createElement(component, {...componentParams, togglePopup:(show:boolean) => setShowPopup(show), setLocalData:(newRow: TData) => setLocalData(localData.concat([newRow]))})}
+        {showPopup && component ? React.createElement(component, {...componentParams, togglePopup:(show:boolean) => setShowPopup(show), setLocalData:(newRow: TData) => setLocalData(localData.concat([newRow]))}): null}
       </div>
     </div>
   )
