@@ -485,7 +485,14 @@ export const ENUM_GENDER_OPTIONS = {
   7: 'I use a different term',
   8: 'Don\'t Know',
   9: 'Prefer not to answer'
-};
+}
+
+export const ENUM_HANDEDNESS = {
+  0: 'Select Handedness',
+  1: 'Right',
+  2: 'Left',
+  3: 'Ambidextrous'
+}
 
 export const ENUM_MARITAL_STATUS = {
   0: 'Select Martial Status',
@@ -501,13 +508,25 @@ export const ENUM_VETERAN_STATUS = {
 
 export const ENUM_RACE = {
   0: 'Select Race',
-  1: 'Caucasian',
-  2: 'African American',
-  3: 'Hispanic or Latino',
-  4: 'Asian',
-  5: 'Native American',
-  6: 'Middle Eastern',
-  7: 'Pacific Islander',
+  1: 'White',
+  2: 'Black or African American',
+  3: 'American Indian or Alaska Native',
+  4: 'Native Hawaiian or other Pacific Islander',
+  5: 'Asian',
+  6: 'Other',
+  7: 'Unknown',
+}
+
+export const ENUM_COUNTRY_ORIGIN = {
+  0: 'Select Country Origin',
+  1: 'Mexican/Chicano/Mexican-American',
+  2: 'Puerto Rican',
+  3: 'Cuban',
+  4: 'Dominican',
+  5: 'Central American',
+  6: 'South American',
+  7: 'Portuguese',
+  8: 'Other',
 }
 
 export const ENUM_YES_NO_SELECT = {
@@ -516,20 +535,50 @@ export const ENUM_YES_NO_SELECT = {
   2: 'No'
 }
 
+export const ENUM_YES_NO_DECLINE = {
+  0: 'Select',
+  1: 'Yes',
+  2: 'No',
+  3: 'Decline to State'
+}
+
 export const ENUM_LANGUAGE = {
   0: 'Select Language',
   1: 'English',
   2: 'Spanish',
-  3: 'French',
-  4: 'German',
-  5: 'Chinese'
+  3: 'English and Spanish - Bot',
+  4: 'French',
+  5: 'German',
+  6: 'Chinese',
+  7: 'Japanese',
+  8: 'Tagalog',
+  9: 'Italian',
+  10: 'Russian',
+  12: 'Vietnamese',
+  13: 'Korean',
+  14: 'Polish',
+  15: 'Farsi',
+  16: 'Czech',
+  17: 'Arabic',
+  18: 'Ilacano',
+  19: 'Other',
+  20: 'Samoan',
+  21: 'Swiss',
+  22: 'Norwegian',
+  23: 'Croatian',
+  24: 'Gujarata'
 }
 
 export const ENUM_PROFICIENCY_OF_LANGUAGE = {
   0: 'Select Proficiency',
-  1: 'Beginner',
-  2: 'Intermediate',
-  3: 'Advanced'
+  1: 'Almost None',
+  2: 'Very Poor',
+  3: 'Fair',
+  4: 'Functional',
+  5: 'Good',
+  6: 'Very Good',
+  7: 'Like Native',
+  8: 'Unknown',
 }
 export const REPORT_BUTTONS_SUBJECTS = {
   "Beata\'s Scheduling Query": "",
