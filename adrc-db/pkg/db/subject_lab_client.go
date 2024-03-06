@@ -302,10 +302,6 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 
 	subjectLabPtr.ID = id
 	subjectLabPtr.SubjectID = oldSubjectLabPtr.SubjectID
-	if err != nil {
-		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update GenerateInsertStatements error: %s", err)
-	}
-
 	if _, err := tx.NamedExec(query, subjectLab); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			return emptySubjectLab, fmt.Errorf("UPDATE critical error on subjectLab! Unable to rolback, error: %s", rollbackErr)
