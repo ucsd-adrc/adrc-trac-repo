@@ -16,7 +16,6 @@ export function Medical({ subject_id }: { subject_id: number }) {
     useChangeHandler<MedicalData>(
       DefaultMedicalData,
       ENDPOINTS.subject_medical,
-      () => {}
     );
 
   useEffect(() => {

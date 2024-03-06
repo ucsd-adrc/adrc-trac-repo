@@ -356,7 +356,6 @@ export function Longitudinal({
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
     ENDPOINTS.subject_longitudinal,
-    () => {}
   )
 
   useEffect(() => {
