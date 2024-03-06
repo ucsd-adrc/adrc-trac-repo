@@ -1,5 +1,5 @@
 
-const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
