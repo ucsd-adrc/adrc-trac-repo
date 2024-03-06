@@ -54,7 +54,6 @@ export function Demographics({subjectID}: {
   }, [setSubjectDemData, subjectID]);
 
   console.log(subjectDemographicData)
-  
   return (
     <div className="p-20 space-y-5">
 
@@ -79,7 +78,6 @@ export function Demographics({subjectID}: {
               labelPrompt="Age:"
               labelStyles={"w-[6rem]"}
               inputStyles={"w-[6.5rem] mr-2.5"}
-              defaultValue={(new Date()).getFullYear() - new Date(subjectDemographicData.dob).getFullYear()}
               onKeyDown={changeHandler}
               onBlur={changeHandler}
             />
