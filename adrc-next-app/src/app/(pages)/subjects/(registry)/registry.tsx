@@ -16,7 +16,6 @@ export default function Registry({
     const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
         DefaultSubjectRegistry,
         ENDPOINTS.subject_registry,
-        () => { }
     )
 
     useEffect(() => {

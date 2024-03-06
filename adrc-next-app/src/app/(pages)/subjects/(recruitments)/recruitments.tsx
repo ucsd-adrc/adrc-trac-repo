@@ -29,7 +29,6 @@ export function Recruitments({
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => { }
   )
 
   useEffect(() => {

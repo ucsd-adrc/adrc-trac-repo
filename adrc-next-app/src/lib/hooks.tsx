@@ -111,13 +111,11 @@ export function useTableData<Data extends {id: number }>(
  * @template Data - The type of data being handled by the hook.
  * @param initialData - The data to initialize Internal data state to.
  * @param endpoint - The endpoint for making API requests.
- * @param callback - callback for any side effects prior to APi call (e.g. unique field updates)
  * @returns Current state of data, a state change handler, and a change event handler.
  */
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-  callback: (data: Data) => void,
 ): [
     Data,
     Dispatch<SetStateAction<Data>>,

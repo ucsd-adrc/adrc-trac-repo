@@ -118,7 +118,6 @@ const StaffInfo = ({
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
     DefaultStaffInfoData,
     ENDPOINTS.staff,
-    () => {}
   )
 
   useEffect(() => {
