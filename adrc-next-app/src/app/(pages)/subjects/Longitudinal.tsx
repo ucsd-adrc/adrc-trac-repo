@@ -269,15 +269,6 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           onKeyDown={changeHandler}
         />
 
-      <Dropdown
-          labelName='visit_location'
-          labelPrompt='Visit Location:'
-          labelStyles="w-[7rem]"
-          defaultValue={""}
-          inputStyles="w-full text-clip overflow-hidden"
-          onChange={changeHandler}
-        />
-
         <FormField
           inputType="textarea"
           labelName="visit_notes"
