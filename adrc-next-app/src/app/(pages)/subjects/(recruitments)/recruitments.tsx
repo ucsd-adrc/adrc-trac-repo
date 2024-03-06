@@ -68,26 +68,11 @@ export function Recruitments({
     </button>
   );
 
-  const downloadFaxSheet = () => {
-
-    const fileName = "2024-Template_Fax_Cover_Sheet.docx";
-
-    const filePath = `/files/${fileName}`;
-
-    const a = document.createElement("a");
-    a.href = filePath;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  };
 
   const faxSheetBtn = (
-    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
       <button className="btn btn-padding self-end">Fax Sheet</button>
     </a>
-    // <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
-    
     
   );
 
