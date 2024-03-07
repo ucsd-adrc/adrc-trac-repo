@@ -420,17 +420,17 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               onChange={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="text-sm w-[8rem]"
-              className="flex flex-row grid-flow-row"
+              className="flex flex-row "
             />
             <FormField
               inputType="text"
               labelName="time_died"
               labelPrompt="Time of Death"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="text-sm"
+              labelStyles="w-fit text-sm pr-5"
+              inputStyles="text-sm w-[10rem]"
               defaultValue={registryData.time_died}
               onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
+              className="flex flex-row "
             />
             <FormField
               inputType="text"
