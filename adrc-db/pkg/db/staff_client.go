@@ -7,7 +7,6 @@ import (
 )
 
 const staffTablename = `tbl_staff`
-const staffMedRecordTablename = `tbl_medical_record`
 
 var staffQueryByID = fmt.Sprintf(`
 SELECT 
@@ -36,8 +35,8 @@ SELECT
 	A.tel_primary_note,
 	A.fax_primary,
 	A.fax_primary_note,
-	B.mr_tel AS med_record_tel,
-	B.mr_fax AS med_record_fax, 
+	A.med_record_tel AS med_record_tel,
+	A.med_record_fax AS med_record_fax, 
 	A.email_primary,
 	A.email_alternate,
 	A.staff_url,
@@ -49,9 +48,8 @@ SELECT
 	A.outreach_visit_date,
 	A.visit_notes
 FROM %s AS A
-LEFT JOIN %s AS B ON A.organization = B.organization
 WHERE id = $1
-%s`, staffTablename, staffMedRecordTablename, orderClause)
+%s`, staffTablename, orderClause)
 
 const staffLookupSelectClause = `
 SELECT
