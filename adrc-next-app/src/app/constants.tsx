@@ -537,7 +537,7 @@ const DefaultLocationInfo = {
 type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
-  0: DefaultLocationInfo,
+  0: {suite: '', room_no: '', description: '', sort_order: 0},
   1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
   2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
   3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
