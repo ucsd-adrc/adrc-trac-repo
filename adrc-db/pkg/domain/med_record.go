@@ -19,7 +19,7 @@ type MedRecord struct {
 	Department     string    `json:"department"`
 	TelPrimary     string    `json:"tel_primary"`
 	FaxPrimary     string    `json:"fax_primary"`
-	RequestHasSent Bool      `json:"request_sent" validate:"omitempty"`
+	RequestHasSent Bool      `json:"request_sent"`
 	RequestDate    NullDate  `json:"request_date" validate:"omitempty"`
 	ResponseDate   NullDate  `json:"response_date" validate:"omitempty"`
 	RequestNote    string    `json:"request_note"`
