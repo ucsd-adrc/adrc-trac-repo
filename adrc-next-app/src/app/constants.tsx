@@ -39,6 +39,16 @@ export const COMBOS = {
   feedback_letter_send: 'combo_feedback_letter_sent',
   yes_no_na: 'combo_yes_no_na',
   compensation_made: 'combo_accepted_rejected',
+  sex_at_birth: 'combo_demographic_sex_at_birth',
+  gender: 'combo_demographic_gender',
+  marital: 'combo_demographic_marital_status',
+  handedness: 'combo_demographic_handedness',
+  yes_no_unknown: 'combo_yes_no_unknown',
+  race: 'combo_demographic_race',
+  yes_no_decline: 'combo_yes_no_decline',
+  country_origin: 'combo_demographic_country_origin',
+  language: 'combo_demographic_language',
+  language_degree: 'combo_demographic_language_degree'
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
