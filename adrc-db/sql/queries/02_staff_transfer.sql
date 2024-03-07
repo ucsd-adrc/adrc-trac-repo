@@ -84,8 +84,8 @@ LEFT JOIN adrc.combo_staff_location AS C
     AND B.location_room = C.room
 LEFT JOIN adrc.combo_staff_type AS D
     ON A.staff_type_rec_id = D.id
-LEFT JOIN adrc.tbl_medical_record AS E
-    ON A.staff_organization = E.organization
+LEFT JOIN transfer.tbl_medical_record AS E
+    ON A.staff_organization = E.staff_organization
 ORDER BY staff_rec_id;
 
 SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
