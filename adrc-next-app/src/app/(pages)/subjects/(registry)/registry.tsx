@@ -409,105 +409,106 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
         <div className="mt-10">
           <div className="text-lg font-bold">Death</div>
-          <div className="flex flex-row lg:gap-8 gap-3 pt-3 px-5 flex-wrap">
-            <FormField
-              inputType="date"
-              labelName="dod"
-              labelPrompt="Date of Death"
-              labelStyles="w-fit text-sm pr-3"
-              defaultValue={registryData.dod}
-              onBlur={changeHandler}
-              onChange={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="text-sm w-[8rem]"
-              className="flex flex-row "
-            />
-            <FormField
-              inputType="text"
-              labelName="time_died"
-              labelPrompt="Time of Death"
-              labelStyles="w-fit text-sm pr-5"
-              inputStyles="text-sm w-[10rem]"
-              defaultValue={registryData.time_died}
-              onChange={changeHandler}
-              className="flex flex-row "
-            />
-            <FormField
-              inputType="text"
-              labelName="cause_of_death"
-              labelPrompt="Cause of Death"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="text-sm"
-              defaultValue={registryData.cause_of_death}
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
-            <FormField
-              inputType="text"
-              labelName="where_died"
-              labelPrompt="Death Location"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="text-sm"
-              defaultValue={registryData.where_died}
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
-          </div>
-
-          <div className="flex flex-row lg:gap-8 gap-3 pt-5 px-5 flex-wrap">
-            <Dropdown
-              labelName="autopsy"
-              labelPrompt="Autopsy Done"
-              labelStyles="w-fit text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-              defaultValue={registryData.autopsy}
-              inputStyles="w-[9.3rem] text-clip overflow-hidden"
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
-            <FormField
-              inputType="date"
-              labelName="autopsy_letter_date_sent"
-              labelPrompt="Autopsy Letter - Date Sent:"
-              labelStyles="w-[8rem] text-sm pr-3"
-              // className="flex flex-row flex-1 grid-flow-row"
-              defaultValue={registryData.autopsy_letter_date_sent}
-              inputStyles="text-sm"
-              onBlur={changeHandler}
-              onChange={changeHandler}
-              onKeyDown={changeHandler}
-            />
-            <Dropdown
-              labelName="demographic_procedure_agree_body_donation"
-              labelPrompt="Body Donation Interest"
-              labelStyles="w-fit text-sm"
-              datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-              defaultValue={
-                registryData.demographic_procedure_agree_body_donation
-              }
-              inputStyles="w-[9.3rem] text-clip overflow-hidden text-sm"
-              onChange={changeHandler}
-            />
-            <FormField
-              inputType="text"
-              labelName="path_id"
-              labelPrompt="PATH ID"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="w-[9.3rem] text-sm"
-              defaultValue={registryData.path_id}
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
-            <FormField
-              inputType="checkbox"
-              labelName="non_adc_autopsy"
-              labelPrompt=""
-              inputStyles="text-sm"
-              checkOptionsMap={CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP({
-                is_non_adc_autopsy: registryData.non_adc_autopsy,
-              })}
-              onChange={changeHandler}
-            />
+          <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+            <div className="flex flex-col gap-3 flex-1">
+              <FormField
+                inputType="date"
+                labelName="dod"
+                labelPrompt="Date of Death"
+                labelStyles="w-fit text-sm pr-3"
+                defaultValue={registryData.dod}
+                onBlur={changeHandler}
+                onChange={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="text-sm w-[8rem]"
+              />
+              <Dropdown
+                labelName="autopsy"
+                labelPrompt="Autopsy Done"
+                labelStyles="w-fit text-sm pr-3"
+                datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                defaultValue={registryData.autopsy}
+                inputStyles="w-[9.3rem] text-clip overflow-hidden"
+                onChange={changeHandler}
+              />
+            </div>
+            <div className="flex flex-col gap-3 flex-1">
+              <FormField
+                inputType="text"
+                labelName="time_died"
+                labelPrompt="Time of Death"
+                labelStyles="w-fit text-sm pr-5"
+                inputStyles="text-sm w-[10rem]"
+                defaultValue={registryData.time_died}
+                onChange={changeHandler}
+              />
+              <FormField
+                inputType="date"
+                labelName="autopsy_letter_date_sent"
+                labelPrompt="Autopsy Letter - Date Sent:"
+                labelStyles="w-[8rem] text-sm pr-3"
+                defaultValue={registryData.autopsy_letter_date_sent}
+                inputStyles="text-sm"
+                onBlur={changeHandler}
+                onChange={changeHandler}
+                onKeyDown={changeHandler}
+              />
+            </div>
+            <div className="flex flex-col gap-3 flex-1">
+              <FormField
+                inputType="text"
+                labelName="cause_of_death"
+                labelPrompt="Cause of Death"
+                labelStyles="w-fit text-sm pr-3"
+                inputStyles="text-sm"
+                defaultValue={registryData.cause_of_death}
+                onChange={changeHandler}
+              />
+              <Dropdown
+                labelName="demographic_procedure_agree_body_donation"
+                labelPrompt="Body Donation Interest"
+                labelStyles="w-[8rem] text-sm"
+                datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                defaultValue={
+                  registryData.demographic_procedure_agree_body_donation
+                }
+                inputStyles="w-[9.3rem] text-clip overflow-hidden text-sm"
+                onChange={changeHandler}
+              />
+            </div>
+            <div className="flex flex-col gap-3 flex-1">
+              <FormField
+                inputType="text"
+                labelName="where_died"
+                labelPrompt="Death Location"
+                labelStyles="w-fit text-sm pr-3"
+                inputStyles="text-sm"
+                defaultValue={registryData.where_died}
+                onChange={changeHandler}
+              />
+              <div className="flex flow-row">
+                <FormField
+                  inputType="text"
+                  labelName="path_id"
+                  labelPrompt="PATH ID"
+                  labelStyles="w-fit text-sm pr-3"
+                  inputStyles="w-[9.3rem] text-sm"
+                  defaultValue={registryData.path_id}
+                  onChange={changeHandler}
+                  className="flex flex-row flex-1 grid-flow-row"
+                />
+                <FormField
+                  inputType="checkbox"
+                  labelName="non_adc_autopsy"
+                  labelPrompt=""
+                  inputStyles="text-sm"
+                  checkOptionsMap={CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP({
+                    is_non_adc_autopsy: registryData.non_adc_autopsy,
+                  })}
+                  onChange={changeHandler}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-row lg:gap-8 gap-3 p-5 flex-wrap">
