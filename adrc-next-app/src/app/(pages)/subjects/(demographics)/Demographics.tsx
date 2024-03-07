@@ -67,6 +67,9 @@ export function Demographics({subjectID}: {
   ]), [])
   const COMBO_ENUM_MAP = useComboData(comboTableNames)
 
+  const age = new Date().getFullYear() - (subjectDemographicData.dob ? new Date(subjectDemographicData.dob).getFullYear(): new Date().getFullYear())
+  console.log(age)
+
   console.log(subjectDemographicData)
   return (
     <div className="p-20 space-y-5">
@@ -92,7 +95,8 @@ export function Demographics({subjectID}: {
               labelPrompt="Age:"
               labelStyles={"w-[6rem]"}
               inputStyles={"w-[6.5rem] mr-2.5"}
-              onKeyDown={changeHandler}
+              defaultValue={age}
+              onChange={changeHandler}
               onBlur={changeHandler}
             />
             <Dropdown
