@@ -523,13 +523,13 @@ export function Longitudinal({
         <RightSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
       </div>
      
-      <div className='flex'>
+      {/* <div className='flex'>
         <DataTable<VisitData>
           initialData={data}
           columns={columns}
           editable={true}
         />
-      </div>
+      </div> */}
 
 
     </div>

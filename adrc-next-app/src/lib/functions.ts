@@ -117,7 +117,7 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
           return checked
         case 'select-one':
           if (/^\d+$/.test(value)) {
-            return Number(value) ? Number(value) : null
+            return Number(value) > 0 ? Number(value) : null
           }
           return String(value)
         case 'number':
