@@ -27,7 +27,7 @@ export const ENDPOINTS = {
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
-  //yes_no_empty: 'combo_yes_no_empty',
+  yes_no: 'combo_yes_no',
   scanner_availability: 'combo_scanner_availability',
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',

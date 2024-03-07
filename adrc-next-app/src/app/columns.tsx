@@ -247,7 +247,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_scan_available',
+      accessorKey: 'scan_available',
       header: 'Scanned',
       cell: InputCell,
       meta: {
@@ -256,7 +256,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_date_scanned',
+      accessorKey: 'scanned_date',
       header: 'Scan Date',
       cell: InputCell,
       meta: {
@@ -264,7 +264,7 @@ export function LabMriColumns({
       }
     },
     {
-      accessorKey: 'mri_scanner_type',
+      accessorKey: 'combo_scanner_type',
       header: 'Scan Type',
       cell: InputCell,
       meta: {
@@ -273,7 +273,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_scanner_location',
+      accessorKey: 'combo_scanner_location',
       header: 'Scanner Location',
       cell: InputCell,
       meta: {
@@ -291,7 +291,7 @@ export function LabMriColumns({
       }
     },
     {
-      accessorKey: 'mri_notes',
+      accessorKey: 'notes',
       header: 'Notes',
       cell: InputCell,
       meta: {
@@ -319,7 +319,7 @@ export function LabLpColumns({
       },
     },
     {
-      accessorKey: 'lp_date_scheduled',
+      accessorKey: 'scheduled_date',
       header: 'Date Scheduled',
       cell: InputCell,
       meta: {
@@ -327,7 +327,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_date_extracted',
+      accessorKey: 'extracted_date',
       header: 'Date Extracted',
       cell: InputCell,
       meta: {
@@ -335,7 +335,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_adrc_vis',
+      accessorKey: 'adrc_visit',
       header: 'ADRC Visit',
       cell: InputCell,
       meta: {
@@ -344,7 +344,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_cc_extracted',
+      accessorKey: 'ccs_extracted',
       header: 'CC Extracted',
       cell: InputCell,
       meta: {
@@ -353,7 +353,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_csfid',
+      accessorKey: 'csf_sid',
       header: 'CSF ID',
       cell: InputCell,
       meta: {
@@ -362,7 +362,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_analyzed',
+      accessorKey: 'analyzed',
       header: 'Analyzed',
       cell: InputCell,
       meta: {
@@ -371,7 +371,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_date_ncrad_collected',
+      accessorKey: 'ncrad_collected_date',
       header: 'BioStac Collected',
       cell: InputCell,
       meta: {
@@ -379,7 +379,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_date_ncrad_sent',
+      accessorKey: 'ncrad_sent_date',
       header: 'BioStac Sent',
       cell: InputCell,
       meta: {
@@ -390,16 +390,24 @@ export function LabLpColumns({
       }*/
     },
     {
-      accessorKey: 'lp_notes',
-      header: 'Notes',
+      accessorKey: 'local_lab_send_date',
+      header: 'Local Lab Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'clinician',
+      header: 'Clinician',
       cell: InputCell,
       meta: {
         inputType: 'text'
       }
     },
     {
-      accessorKey: 'lp_clinician',
-      header: 'Clinician',
+      accessorKey: 'notes',
+      header: 'Notes',
       cell: InputCell,
       meta: {
         inputType: 'text'
@@ -409,7 +417,7 @@ export function LabLpColumns({
 }
 
 export function LabPetColumns({
-  protocol_list, combo_pet_image_type, combo_scanner_availability,
+  protocol_list, combo_pet_image_type, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
@@ -426,7 +434,7 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_date_scanned',
+      accessorKey: 'scanned_date',
       header: 'Scan Date',
       cell: InputCell,
       meta: {
@@ -434,7 +442,7 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_image_type',
+      accessorKey: 'combo_pet_image_type',
       header: 'Scan Type',
       cell: InputCell,
       meta: {
@@ -443,12 +451,29 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_scan_available',
+      accessorKey: 'combo_scan_available',
       header: 'Scanned',
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_scanner_availability
+        options: combo_yes_no
+      }
+    },
+    {
+      accessorKey: 'combo_scan_analyzed',
+      header: 'Analyzed',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_yes_no
+      }
+    },
+    {
+      accessorKey: 'notes',
+      header: 'Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
   ]
@@ -472,7 +497,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_date',
+      accessorKey: 'test_date',
       header: 'Date',
       cell: InputCell,
       meta: {
@@ -480,7 +505,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_adrcvis',
+      accessorKey: 'adrc_visit',
       header: 'ADRC Visit',
       cell: InputCell,
       meta: {
@@ -489,7 +514,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_status',
+      accessorKey: 'status',
       header: 'Status',
       cell: InputCell,
       meta: {
@@ -498,7 +523,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_notes',
+      accessorKey: 'notes',
       header: 'Notes',
       cell: InputCell,
       meta: {

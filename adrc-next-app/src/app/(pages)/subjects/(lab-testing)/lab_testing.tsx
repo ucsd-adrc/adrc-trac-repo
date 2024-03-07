@@ -56,6 +56,7 @@ export function Lab_Testing({
     COMBOS.scanner_location,
     COMBOS.subject_referred_status,
     COMBOS.pet_image_type,
+    COMBOS.yes_no,
   ]), [])
 
   const ENUM_COMBOS = useComboData(
