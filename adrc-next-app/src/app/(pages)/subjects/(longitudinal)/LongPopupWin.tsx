@@ -4,7 +4,8 @@ import Dropdown from "@/components/ui/dropdown";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DefaultVisitsData, VisitsData } from "@/lib/types"
 import { ENDPOINTS, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
-  ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants";
+  ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP,
+  ENUM_COORDINATOR_LOCATION, ENUM_MD_LOCATION, ENUM_PSYCH_LOCATION } from "@/app/constants";
 import { parseEvent } from "@/lib/functions"
 
 export const PopupWindow:React.FC<{ 
@@ -70,21 +71,29 @@ export const PopupWindow:React.FC<{
       labelPrompt: "Coordinator",
       labelName1: "exam_date",
       labelName2: "visit_coordinator",
+      labelName3: "coordinator_location",
+      datalist: ENUM_COORDINATOR_LOCATION
     },
     {
       labelPrompt: "MD",
       labelName1: "neuro_date",
       labelName2: "visit_md",
+      labelName3: "md_location",
+      datalist: ENUM_MD_LOCATION
     },
     {
       labelPrompt: "Psychometrist",
       labelName1: "psych_date",
       labelName2: "visit_psychometrist",
+      labelName3: "psychometrist_location",
+      datalist: ENUM_PSYCH_LOCATION
     },
     {
       labelPrompt: "Biometrist",
       labelName1: "biometrics_date",
       labelName2: "visit_biometrist",
+      labelName3: "",
+      datalist: []
     }
   ];
 
@@ -212,6 +221,19 @@ export const PopupWindow:React.FC<{
                     byID
                     className={index == 0 ? "grid gap-2" : " "}
                   />
+
+                  {field.labelName2 !== "visit_biometrist" ? 
+                    <Dropdown
+                      labelName={field.labelName3}
+                      labelPrompt={index == 0 ? "Location": ""}
+                      labelStyles="text-base"
+                      datalist={field.datalist}
+                      defaultValue={(newRow as any)[field.labelName3]}
+                      inputStyles="w-40 text-clip overflow-hidden"
+                      onChange={changeHandlerRow}
+                      className={index == 0 ? "grid gap-2" : " "}
+                    />
+                    : null} 
                   
                 </div>
               ))}

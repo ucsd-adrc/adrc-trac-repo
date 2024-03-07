@@ -36,6 +36,9 @@ export const COMBOS = {
   feedback_letter_send: 'combo_feedback_letter_sent',
   yes_no_na: 'combo_yes_no_na',
   compensation_made: 'combo_accepted_rejected',
+  coordinator_loc: 'combo_coordinator_location',
+  md_loc: 'combo_md_location',
+  psych_loc: 'combo_psych_location',
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -586,4 +589,33 @@ export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
 export const ENUM_VISITS_COMP_MADE = {
   0: 'Accepted',
   1: 'Rejected',
+}
+
+export const ENUM_COORDINATOR_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay Clinic (in-person)',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
+  6: 'Other',
+}
+
+export const ENUM_MD_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay B8 only',
+  4: 'South Bay NAS (Zoom)',
+  5: 'Other Remote Zoom',
+  6: 'No Neurology Exam / B8',
+}
+
+export const ENUM_PSYCH_LOCATION = {
+  0: 'La Jolla',
+  1: 'South Bay',
+  2: 'Home',
+  3: 'In person-other',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
 }

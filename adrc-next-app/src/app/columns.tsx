@@ -508,12 +508,24 @@ export function LabPulseColumns({
   ];
 }
 
-export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_no_maybe, combo_feedback_letter_sent, combo_accepted_rejected}: {
+export function VisitsColumns({
+  physicianSearchList, 
+  combo_yes_no_na, 
+  combo_yes_no_maybe, 
+  combo_feedback_letter_sent, 
+  combo_accepted_rejected, 
+  combo_coordinator_location, 
+  combo_md_location,
+  combo_psych_location,
+} : {
   physicianSearchList: {[key: number] : string}
   combo_yes_no_na: string[]
   combo_yes_no_maybe: string[]
   combo_feedback_letter_sent: string[]
   combo_accepted_rejected: string[]
+  combo_coordinator_location: string[]
+  combo_md_location: string[]
+  combo_psych_location: string[]
 } & ComboEnumMap): ColumnDef<VisitsData>[] {
   return [
     { accessorKey: 'yr_in_study', 
@@ -549,6 +561,15 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
         byID: true,
       }
     },
+    { accessorKey: 'coordinator_location', 
+      header: 'Coordinator Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_coordinator_location
+      }
+    },
     { accessorKey: 'neuro_date', 
       header: 'Neuro Date',
       cell: InputCell,
@@ -566,6 +587,15 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
         byID: true,
       }
     },
+    { accessorKey: 'md_location', 
+      header: 'Neurology Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_md_location
+      }
+    },
     { accessorKey: 'psych_date', 
       header: 'Psychometry Date', 
       cell: InputCell,
@@ -581,6 +611,15 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
         inputStyles: dropdownStyle,
         options: physicianSearchList,
         byID: true,
+      }
+    },
+    { accessorKey: 'psychometrist_location', 
+      header: 'Psychometry Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_psych_location
       }
     },
     { accessorKey: 'biometrics_date', 

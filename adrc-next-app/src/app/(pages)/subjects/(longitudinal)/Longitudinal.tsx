@@ -410,6 +410,9 @@ export function Longitudinal({
     COMBOS.yes_no_maybe,
     COMBOS.feedback_letter_send,
     COMBOS.compensation_made,
+    COMBOS.coordinator_loc,
+    COMBOS.md_loc,
+    COMBOS.psych_loc,
   ]), [])
 
   const ENUM_COMBOS = useComboData(
