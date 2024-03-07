@@ -434,9 +434,9 @@ export const DefaultSubjectLongitudinal = {
 	anniversary_yr: "",
 	next_appointment_mo: "",
 	next_appointment_yr: "",
-	// + NiaStatus
-	// + NiaStatusReason
-	// + NiaStatusDate
+	subject_referred_status_combo: "",
+	subject_referred_status_reason: "",
+	subject_referred_status_date: "",
 	subject_status_adrc_xfer: {Bool:false, Valid:true},
 	subject_status_adrc_xfer_name: "",
 	// + SchedlingNotes
