@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useMemo } from 'react';
-import { ENUM_GENDER_OPTIONS, ENUM_YES_NO_SELECT, ENUM_MARITAL_STATUS, ENUM_RACE, ENUM_VETERAN_STATUS, ENUM_LANGUAGE, ENUM_PROFICIENCY_OF_LANGUAGE, ENUM_HANDEDNESS, ENUM_YES_NO_DECLINE, ENUM_COUNTRY_ORIGIN, COMBOS } from '@/app/constants';
+import { COMBOS } from '@/app/constants';
 import { ENDPOINTS } from '@/app/constants';
 import Dropdown from '@/components/ui/dropdown';
 import { DefaultSubjectDemographics, SubjectDemographicsData } from '@/lib/types';
@@ -228,29 +228,6 @@ export function Demographics({subjectID}: {
               onBlur={changeHandler}
             />
           </div>
-
-          {/* VIP and Study Partner moved */}
-          {/* <div className="mb-4 flex flex-row flex-wrap items-center">
-            <Dropdown
-              labelName="study_partner"
-              labelPrompt="Study Partner?"
-              labelStyles={"w-[10rem]"}
-              datalist={Object.values(ENUM_YES_NO_SELECT)}
-              defaultValue={subjectDemographicData.hispanic} // study partner? 
-              onChange={changeHandler}
-            />
-          </div>
-
-          <div className="mb-4 flex flex-row flex-wrap items-center">
-            <Dropdown
-              labelName="vip_status"
-              labelPrompt="VIP"
-              labelStyles="w-[10rem]"
-              datalist={Object.values(ENUM_YES_NO_SELECT)}
-              onChange={changeHandler}
-              inputStyles="w-12 text-clip overflow-hidden"
-            />
-          </div> */}
         </div>
       </div>
 
