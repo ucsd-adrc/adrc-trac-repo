@@ -174,13 +174,11 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
       </div>
 
       <div className="border border-black rounded-md shadow-md">
-        <div className="w-1/3 p-4 flex flex-row gap-10">
+        <div className="p-4 flex flex-row gap-3">
           <Dropdown
             labelName="subject_referred_status_combo"
-            labelPrompt="Long Status:"
-            labelStyles="w-[4rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
+            labelPrompt="Long Status"
+            className="flex-1 grid gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_combo}
             datalist={COMBO_ENUM_MAP.combo_referred_status}
             onChange={changeHandler}
@@ -189,10 +187,8 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
           <FormField
             inputType="text"
             labelName="subject_referred_status_reason"
-            labelPrompt="Long Reason:"
-            labelStyles="w-[4rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
+            labelPrompt="Long Reason"
+            className="flex-1 grid gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
@@ -201,10 +197,8 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
           <FormField
             inputType="date"
             labelName="subject_referred_status_date"
-            labelPrompt="Long Date:"
-            labelStyles="w-[4rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
+            labelPrompt="Long Date"
+            className="flex-1 grid gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_date}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
