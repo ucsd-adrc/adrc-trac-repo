@@ -27,7 +27,7 @@ export const ENDPOINTS = {
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
-  //yes_no_empty: 'combo_yes_no_empty',
+  yes_no: 'combo_yes_no',
   scanner_availability: 'combo_scanner_availability',
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
@@ -46,6 +46,30 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
       <div className="text-center">Placeholder Component</div>
     </section>
   )
+}
+
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
 }
 
 export const MAIN_PAGES = {
@@ -255,7 +279,7 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 } : {
   dual_lang_testing_required: boolean,
 }) => ({
-  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
 })
 
 export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
@@ -513,7 +537,7 @@ const DefaultLocationInfo = {
 type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
-  0: DefaultLocationInfo,
+  0: {suite: '', room_no: '', description: '', sort_order: 0},
   1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
   2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
   3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},

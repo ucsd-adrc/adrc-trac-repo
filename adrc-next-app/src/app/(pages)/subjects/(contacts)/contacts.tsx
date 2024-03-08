@@ -49,11 +49,6 @@ export function Contacts({
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
     ENDPOINTS.contacts,
-    (contact) => {
-      if (contact.contact_type == "") {
-        contact.contact_type = contactType
-      }
-    }
   )
 
   useEffect(() => {

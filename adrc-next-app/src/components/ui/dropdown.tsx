@@ -9,7 +9,7 @@ export default function Dropdown({
   inputStyles,
   datalist = ENUM_PLACEHOLDER,
   placeholder,
-  defaultValue,
+  defaultValue = "",
   byID = false,
   onChange,
 }: {

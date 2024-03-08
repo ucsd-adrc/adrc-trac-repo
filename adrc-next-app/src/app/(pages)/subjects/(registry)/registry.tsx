@@ -4,33 +4,44 @@ import {
   CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP,
   ENUM_COMBO_YES_NO_UNKNOWN,
   ENDPOINTS,
+  COMBOS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
 import { PrintButton } from "./PrintButton";
 
-export default function Registry({ subjectID }: { subjectID: number }) {
-  const [registryData, setRegistryData, changeHandler] =
-    useChangeHandler<SubjectRegistryData>(
-      DefaultSubjectRegistry,
-      ENDPOINTS.subject_registry,
-      () => {}
-    );
+export default function Registry({
+  subjectID,
+}: {
+  subjectID: number;
+}) {
+  const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
+    DefaultSubjectRegistry,
+    ENDPOINTS.subject_registry,
+  );
 
   useEffect(() => {
     (async () => {
-      const regInfo = await getDataByID(subjectID, ENDPOINTS.subject_registry, {
-        ...DefaultSubjectRegistry,
-        subject_id: subjectID,
-      });
+      const regInfo = await getDataByID(
+        subjectID,
+        ENDPOINTS.subject_registry,
+        {
+          ...DefaultSubjectRegistry,
+          subject_id: subjectID,
+        })
       setRegistryData(regInfo[0]);
     })();
   }, [setRegistryData, subjectID]);
+
+  const comboTableNames = useMemo(() => ([
+    COMBOS.subject_referred_status,
+  ]), []);
+  const COMBO_ENUM_MAP = useComboData(comboTableNames);
 
   return (
     <div className="py-5 flex gap-2 flex-col" key={registryData.id}>
@@ -56,6 +67,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputType="date"
               labelName="exclude_all_date"
               labelPrompt="Date Excluded"
+              disabled
               labelStyles="w-[fit] text-sm pr-3"
               inputStyles="w-[16rem] text-sm border shadow-sm"
               defaultValue={registryData.exclude_all_date}
@@ -118,11 +130,11 @@ export default function Registry({ subjectID }: { subjectID: number }) {
         {/* Status */}
         <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
           <Dropdown
-            labelName="status_of_registry_protocol"
+            labelName="subject_referred_status_combo"
             labelPrompt="Status of Registry Protocol"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-            defaultValue={registryData.status_of_registry_protocol}
+            datalist={COMBO_ENUM_MAP.combo_referred_status}
+            defaultValue={registryData.subject_referred_status_combo}
             inputStyles="w-[9rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
             className="flex flex-row flex-1 grid-flow-row"
@@ -134,6 +146,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.enrollment_date}
             inputStyles="w-[9rem] text-sm border shadow-sm"
+            disabled
             onBlur={changeHandler}
             onChange={changeHandler}
             onKeyDown={changeHandler}
@@ -141,10 +154,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <FormField
             inputType="date"
-            labelName="status_date"
+            labelName="subject_referred_status_date"
             labelPrompt="Status Date"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.status_date}
+            defaultValue={registryData.subject_referred_status_date}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onChange={changeHandler}
