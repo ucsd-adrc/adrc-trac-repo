@@ -119,7 +119,7 @@ export const DefaultLabMriData = {
   scanned_date: "",
   combo_scanner_type: "",
   combo_scanner_location: "",
-  vmri_analyzed: 0,
+  vmri_analyzed: "",
   notes: "",
 }
 export type LabMriData = typeof DefaultLabMriData;
