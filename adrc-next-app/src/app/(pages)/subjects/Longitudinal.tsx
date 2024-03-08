@@ -99,6 +99,11 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+  const ComboTablenames = useMemo(() => [
+    COMBOS.subject_referred_status
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
@@ -170,22 +175,21 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       <div className="border border-black rounded-md shadow-md">
         <div className="w-1/3 p-4 flex flex-row gap-10">
-          <FormField
-            inputType="text"
+          <Dropdown
             labelName="subject_referred_status_combo"
-            labelPrompt="NIA STATUS:"
+            labelPrompt="Long Status:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
             defaultValue={subjectLongitudinal.subject_referred_status_combo}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
+            datalist={COMBO_ENUM_MAP.combo_referred_status}
+            onChange={changeHandler}
           />
 
           <FormField
             inputType="text"
             labelName="subject_referred_status_reason"
-            labelPrompt="NIA REASON:"
+            labelPrompt="Long Reason:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
@@ -195,9 +199,9 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
           />
 
           <FormField
-            inputType="text"
+            inputType="date"
             labelName="subject_referred_status_date"
-            labelPrompt="NIA DATE:"
+            labelPrompt="Long Date:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
