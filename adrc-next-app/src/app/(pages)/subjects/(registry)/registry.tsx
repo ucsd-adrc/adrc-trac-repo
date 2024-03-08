@@ -451,7 +451,7 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-8 gap-3 px-5 pt-5 flex-wrap">
+        <div className="flex flex-row lg:gap-8 gap-3 p-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_saliva"
             labelPrompt="Agree to Saliva"
@@ -488,6 +488,9 @@ export default function Registry({
             onChange={changeHandler}
             className="flex flex-row flex-1 grid-flow-row"
           />
+        </div>
+        <hr />
+        <div className="flex flex-row lg:gap-8 gap-3 px-5 pt-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_stool"
             labelPrompt="Agree to Stool"
