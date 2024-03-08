@@ -15,6 +15,7 @@ import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { useChangeHandler, useTableData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 
+
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
 }
@@ -67,8 +68,12 @@ export function Recruitments({
     </button>
   );
 
+
   const faxSheetBtn = (
-    <button className="btn btn-padding self-end">Fax Sheet</button>
+    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
+      <button className="btn btn-padding self-end">Fax Sheet</button>
+    </a>
+    
   );
 
   return (
