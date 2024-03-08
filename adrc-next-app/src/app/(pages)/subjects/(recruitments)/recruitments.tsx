@@ -30,7 +30,6 @@ export function Recruitments({
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => { }
   )
 
   useEffect(() => {
@@ -104,6 +103,7 @@ export function Recruitments({
               inputType="date"
               labelName="exclude_all_date"
               labelPrompt="Date Excluded"
+              disabled
               defaultValue={recruitmentData.exclude_all_date}
               onChange={changeHandler}
             />

@@ -2,8 +2,6 @@ UPDATE adrc.tbl_subject AS dest
 SET
     guid                                                        = "GUID",
     ucsd_mrn                                                    = "subject_demographic_UCSD_med_rec_number",
-    status_of_registry_protocol                                 = subject_demographic_consent_contact,
-    status_date                                                 = subject_demographic_consent_date,
     demographic_study_partner                                   = subject_demographic_study_partner,
     demographic_study_partner_adrcid                            = "Informant",
     demographic_consent_caregiver                               = subject_demographic_consent_caregiver,
