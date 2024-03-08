@@ -1,6 +1,6 @@
 import { resolveParam } from "@/lib/utils";
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
-import { StaffData } from "@/lib/types";
+import { DefaultStaffData, StaffData } from "@/lib/types";
 import Staff from "./Staff";
 import { redirect } from "next/navigation";
 
@@ -13,6 +13,7 @@ async function getData(): Promise<StaffData[]> {
   // log unsuccessful requests
   if (!res?.ok) {
     console.log(`Failed to fetch ${ENDPOINTS.staff}: ${res?.status}`)
+    return [DefaultStaffData]
   }
 
   // retrieve entire JSON resonse
