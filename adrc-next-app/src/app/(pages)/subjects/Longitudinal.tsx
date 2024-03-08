@@ -172,36 +172,36 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         <div className="w-1/3 p-4 flex flex-row gap-10">
           <FormField
             inputType="text"
-            labelName="nia_status"
+            labelName="subject_referred_status_combo"
             labelPrompt="NIA STATUS:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal.subject_referred_status_combo}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
 
           <FormField
             inputType="text"
-            labelName="nia_reason"
+            labelName="subject_referred_status_reason"
             labelPrompt="NIA REASON:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal.subject_referred_status_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
 
           <FormField
             inputType="text"
-            labelName="nia_date"
+            labelName="subject_referred_status_date"
             labelPrompt="NIA DATE:"
             labelStyles="w-[4rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal.subject_referred_status_date}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
