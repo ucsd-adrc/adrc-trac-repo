@@ -78,7 +78,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
       <div className="my-5 lg:flex rounded">
         <div
           id="Left Condition Block"
-          className="bg-white p-4  flex-1 lg:w-1/2 rounded border border-black lg:mr-2"
+          className="bg-white p-4  flex-1 lg:w-1/2 rounded border border-black lg:mr-1"
         >
           <div className="flex flex-row gap-3 mb-3">
             <div className="w-[12rem] text-base font-bold">Condition</div>
@@ -86,7 +86,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
             <div className=" text-base font-bold ">Details</div>
           </div>
 
-          <div id="Condition List Block" className="flex flex-col gap-10">
+          <div id="Condition List Block" className="flex flex-col gap-9">
             {dropdownFields.map((field) => (
               <div key={field.labelName} className="flex flex-row gap-11">
                 <Dropdown
@@ -121,7 +121,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
         </div>
 
         <div className="lg:w-1/2">
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-2 lg:mb-4">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1 lg:mb-2">
             <div className="flex flex-row gap-3 mb-3">
               <div className="w-[16rem] text-base font-bold ">Treatment</div>
               <div className=" w-[8rem] text-base font-bold ">Yes/No</div>
@@ -185,7 +185,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-2 lg:mb-4">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1 lg:mb-2">
             <div className="flex flex-row gap-3 mb-3">
               <div className="w-[16rem] text-base font-bold ">
                 Contraindication Treatment
@@ -279,7 +279,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-2">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1">
             <div className="w-[12rem] text-base font-bold mb-3 ">
               Family Hx
             </div>
