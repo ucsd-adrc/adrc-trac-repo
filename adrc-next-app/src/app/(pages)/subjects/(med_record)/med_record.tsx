@@ -121,7 +121,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
         </div>
 
         <div className="lg:w-1/2">
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1 lg:mb-2">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1 lg:mb-2">
             <div className="flex flex-row gap-3 mb-3">
               <div className="w-[16rem] text-base font-bold ">Treatment</div>
               <div className=" w-[8rem] text-base font-bold ">Yes/No</div>
@@ -185,7 +185,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1 lg:mb-2">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1 lg:mb-2">
             <div className="flex flex-row gap-3 mb-3">
               <div className="w-[16rem] text-base font-bold ">
                 Contraindication Treatment
@@ -279,7 +279,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-4 lg:ml-1">
+          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1">
             <div className="w-[12rem] text-base font-bold mb-3 ">
               Family Hx
             </div>
