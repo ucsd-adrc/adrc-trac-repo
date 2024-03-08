@@ -6,7 +6,7 @@ INSERT INTO adrc.tbl_subject_referred
     subject_id,
     protocol_id
 )
-SELECT 
+SELECT DISTINCT ON (A.subject_rec_id, A.protocol_rec_id)
     A.subject_referred_rec_id               AS id,
     COALESCE(A.create_date, CURRENT_DATE)   AS create_date,
     COALESCE(A.create_by, '')               AS create_by,
