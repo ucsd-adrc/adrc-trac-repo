@@ -63,6 +63,26 @@ FOR EACH ROW
 WHEN (NEW.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND NEW.enrollment_date IS NULL)
 EXECUTE FUNCTION fn_set_enrollment_date();
 
+ALTER TABLE adrc.tbl_recruitment
+ADD COLUMN exclude_all_protocols                    BOOLEAN,
+ADD COLUMN exclude_all_date                         DATE,
+ADD COLUMN exclude_all_reason                       TEXT;
+
+CREATE OR REPLACE FUNCTION fn_set_exclude_all_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.exclude_all_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_exclude_all_date
+BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
+FOR EACH ROW
+WHEN (new.exclude_all_protocols AND new.exclude_all_date IS NULL)
+EXECUTE FUNCTION fn_set_exclude_all_date();
 
 -- removal requested after initial TABLE definition
 -- ALTER TABLE adrc.tbl_subject
