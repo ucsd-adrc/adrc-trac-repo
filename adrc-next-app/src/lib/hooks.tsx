@@ -159,7 +159,7 @@ export function useChangeHandler<Data extends { id: number }>(
       })
       .then((responseData: {data: Data} | void) => setData({
         ...newData,
-        ...responseData,
+        ...responseData?.data,
       }))
   }
 
