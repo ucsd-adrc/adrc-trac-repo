@@ -98,7 +98,7 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
   const [value, setValue] = useState(initialValue)
 
   function localChangeHandler(e: ChangeEvent) {
-    const [_, newVal] = parseChange(e)
+    const [_, newVal] = parseChange(e, true)
     setValue(newVal as NoInfer<TValue>)
   }
 

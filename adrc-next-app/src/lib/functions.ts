@@ -114,7 +114,7 @@ export async function getDataByID<Data>(
   return data
 }
 
-export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) {
+export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, isLocal = false) {
     const { name, value, checked, type } = (event.target as HTMLInputElement)
     const newVal = (() => {
       switch (type) {
@@ -126,7 +126,7 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
         case 'radio':
           return Number(value)
         case 'date':
-          return `${value}T00:00`
+          return isLocal ? value : `${value}T00:00`
         default:
           return value
       }
