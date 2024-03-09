@@ -47,9 +47,6 @@ export const DefaultSubjectData = {
 export type SubjectData = typeof DefaultSubjectData;
 
 export const DefaultRecruitmentInfoData = {
-  exclude_all_protocols: false,
-  exclude_all_date: "",
-  exclude_all_reason: "",
   id: 0,
   create_date: "",
   create_by: "",
@@ -370,10 +367,10 @@ export const DefaultSubjectDemographics = {
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectRegistry = {
+  id: 0,
   exclude_all_protocols: false,
   exclude_all_date: "",
   exclude_all_reason: "",
-  id: 0,
   naccid: "",
   guid: "0",
   ucsd_mrn: "",
