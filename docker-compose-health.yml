@@ -91,7 +91,7 @@ services:
           "wget",
           "-O",
           "-",
-          "http://localhost:${PGADMIN_PORT}/misc/ping"
+          "http://localhost/misc/ping"
         ]
       interval: 5s
       timeout: 5s
