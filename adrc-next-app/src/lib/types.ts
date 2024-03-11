@@ -77,7 +77,6 @@ export const DefaultMedRecordData = {
     department: "",
     tel_primary: "",
     fax_primary: "",
-    request_sent: false,
     request_date: "",
     response_date: "",
     request_note: "",
