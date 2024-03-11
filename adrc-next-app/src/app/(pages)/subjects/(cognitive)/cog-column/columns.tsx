@@ -34,7 +34,7 @@ type CognitiveData = {
   t_moca: number;
 };
 
-export function columns({} : {}) : ColumnDef<CognitiveData>[] {
+export function CognitiveColumns({} : {}) : ColumnDef<CognitiveData>[] {
   return [
     {
       accessorKey: 'yr_in_study',
