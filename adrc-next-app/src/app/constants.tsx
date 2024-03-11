@@ -648,3 +648,11 @@ export const ENUM_VISITS_COMP_MADE = {
   0: 'Accepted',
   1: 'Rejected',
 }
+
+export const ENUM_CONTACTS_SALUTATION = {
+  0: '',
+  1: 'Mr.',
+  2: 'Mrs.',
+  3: 'Ms.',
+  4: 'Dr.',
+}
