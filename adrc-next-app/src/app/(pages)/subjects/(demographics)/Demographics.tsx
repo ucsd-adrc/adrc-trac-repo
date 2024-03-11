@@ -72,7 +72,7 @@ export function Demographics({subjectID}: {
               onKeyDown={changeHandler}
             />
             <Dropdown
-              labelName="gender"
+              labelName="demographic_gender"
               labelPrompt="Gender:"
               labelStyles="w-[3rem]"
               datalist={COMBO_ENUM_MAP.combo_demographic_gender}
