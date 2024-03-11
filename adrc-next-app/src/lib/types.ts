@@ -339,6 +339,7 @@ export type ContactsData = typeof DefaultContactsData
 export const DefaultSubjectDemographics = {
     id: 0,
     dob: "",
+    age: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",
     demographic_marital_status_combo: "",
@@ -349,7 +350,7 @@ export const DefaultSubjectDemographics = {
     demographic_race_additional: "",
     hispanic: "",
     demographic_country_origin: "",
-    education_level: 0,
+    education_level: "",
     education_comment: "",
     demographic_language_1: "",
     demographic_language_1_degree: "",
@@ -361,7 +362,6 @@ export const DefaultSubjectDemographics = {
     demographic_language_caregiver: "",
     subject_contact_type: "",
 };
-
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectRegistry = {

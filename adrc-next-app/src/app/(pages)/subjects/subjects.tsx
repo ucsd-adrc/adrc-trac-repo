@@ -4,10 +4,9 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-
-import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
-import { Demographics } from "./Demographics";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
@@ -49,6 +48,8 @@ function Header({
     [subjectList]
   )
 
+  console.log(subjectList)
+  
   // handle search for SubjectName
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
@@ -215,7 +216,7 @@ export function Subjects({
   initialIndex: number;
   protocollist: ProtocolData[];
 }) {
-
+  
   const [subjectList, setSubjectList] = useState(subjectlist)
   const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList)
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
@@ -239,7 +240,7 @@ export function Subjects({
 
   const SUBJECT_TABS = {
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
-    "⚠ Demographics": () => <Demographics />,
+    "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
