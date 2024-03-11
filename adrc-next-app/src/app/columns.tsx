@@ -425,7 +425,7 @@ export function LabLpColumns({
 }
 
 export function LabPetColumns({
-  protocol_list, combo_pet_image_type, combo_yes_no,
+  protocol_list, combo_pet_image_type, combo_scanner_availability, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
@@ -464,7 +464,7 @@ export function LabPetColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_yes_no
+        options: combo_scanner_availability
       }
     },
     {
