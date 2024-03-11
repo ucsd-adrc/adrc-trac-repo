@@ -111,13 +111,11 @@ export function useTableData<Data extends {id: number }>(
  * @template Data - The type of data being handled by the hook.
  * @param initialData - The data to initialize Internal data state to.
  * @param endpoint - The endpoint for making API requests.
- * @param callback - callback for any side effects prior to APi call (e.g. unique field updates)
  * @returns Current state of data, a state change handler, and a change event handler.
  */
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-  callback: (data: Data) => void,
 ): [
     Data,
     Dispatch<SetStateAction<Data>>,
@@ -139,10 +137,6 @@ export function useChangeHandler<Data extends { id: number }>(
       [fieldname]: newVal,
     }
 
-    // run any needed callbacks for side effects prior to API call
-    // e.g. handle any unique field updates (e.g. subject.initial generation)
-    callback(newData)
-
     // conditionally generate a POST/PATCH request
     const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ''}`, {
       method: data.id ? "PATCH" : "POST",
@@ -161,10 +155,12 @@ export function useChangeHandler<Data extends { id: number }>(
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`)
         }
+        return res?.json()
       })
-
-    // set state to data w/ changes to field + unique field updates
-    setData(newData)
+      .then((responseData: {data: Data} | void) => setData({
+        ...newData,
+        ...responseData,
+      }))
   }
 
   return [data, setData, changeHandler]

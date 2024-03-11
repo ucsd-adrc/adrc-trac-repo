@@ -14,3 +14,19 @@ ADD COLUMN med_record_packet_mailed_date_2          DATE,
 ADD COLUMN med_record_signed_auth_receive_date      DATE,
 ADD COLUMN med_record_permission_receive_date       DATE,
 ADD COLUMN med_record_enrollment_status_send_date   DATE;
+
+CREATE OR REPLACE FUNCTION fn_set_exclude_all_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.exclude_all_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_exclude_all_date
+BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
+FOR EACH ROW
+WHEN (NEW.exclude_all_protocols AND NEW.exclude_all_date IS NULL)
+EXECUTE FUNCTION fn_set_exclude_all_date();

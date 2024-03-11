@@ -155,17 +155,19 @@ CREATE TABLE adrc.combo_referred_status
 ALTER TABLE adrc.combo_referred_status
     OWNER TO "adrc-admin";
 
-INSERT INTO adrc.combo_referred_status (id, enum)
-VALUES  (1, 'Accepted'),
-        (8, 'Completed'),
-        (4, 'Declined'),
-        (6, 'Enrolled'),
-        (3, 'Excluded'),
-        (2, 'Pending'),
-        (5, 'Referred'),
-        (9, 'Scheduled'),
-        (10, 'ScreenFail'),
-        (7, 'Unknown');
+INSERT INTO adrc.combo_referred_status (enum)
+VALUES (''),
+       ('NA'),
+       ('PENDING'),
+       ('PI EXCLUDED'),
+       ('Participant DECLINED'),
+       ('ENROLLED/CONSENTED'),
+       ('POST-CONSENT-COMPLETED'),
+       ('POST-CONSENT-DIED'),
+       ('POST-CONSENT-PI DROPPED'),
+       ('POST-CONSENT-Protocol SCREEN-FAIL'),
+       ('POST-CONSENT-Participant WITHDRAWAL'),
+       ('POST-CONSENT-DROPPED-UNKNOWN-WHY');
 
 CREATE TABLE adrc.combo_scanner_type
 (
