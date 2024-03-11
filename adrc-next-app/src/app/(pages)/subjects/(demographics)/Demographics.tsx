@@ -14,8 +14,7 @@ export function Demographics({subjectID}: {
 ) {
   const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
     DefaultSubjectDemographics,
-    ENDPOINTS.subject_demographic,
-    () => {}
+    ENDPOINTS.subject_demographic
   )
 
   useEffect(() => {
