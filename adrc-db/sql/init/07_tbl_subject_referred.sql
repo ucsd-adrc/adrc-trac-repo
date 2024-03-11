@@ -12,7 +12,9 @@ CREATE TABLE adrc.tbl_subject_referred (
         CONSTRAINT tbl_subject_referred_protocol_id_fk
             REFERENCES adrc.tbl_protocol
             ON UPDATE CASCADE 
-            ON DELETE CASCADE
+            ON DELETE CASCADE,
+    CONSTRAINT tbl_subject_referred_unique_subject_protocol_mapping
+        UNIQUE(subject_id, protocol_id)
 );
 
 ALTER TABLE adrc.tbl_subject_referred

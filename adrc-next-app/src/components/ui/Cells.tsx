@@ -1,20 +1,60 @@
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
-import { CellContext, RowData } from "@tanstack/react-table";
+import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
 import Link from "next/link";
-import { ChangeEvent, MouseEvent } from "react";
+import { ChangeEvent, MouseEvent, useState } from "react";
+import { toast } from "sonner";
 
-
-export const EditCell = <TData extends RowData, TValue>({
+export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { editedRows, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const data = row.original
+  const rowNo = row.index + 1
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    toggleRowEdit(row.id);
+    if (e.currentTarget.name === 'edit') {
+      toggleRowEdit(row.id);
+    }
 
-    if (e.currentTarget.name === 'save') saveServerData(row.index);
-    if (e.currentTarget.name === 'cancel') revertLocalData(row.index);
+    if (e.currentTarget.name === 'save') {
+      if (data === serverData[row.index]) {
+        toggleRowEdit(row.id)
+        return
+      }
+
+      const payload = JSON.stringify(data)
+
+      const promise = fetch(`${endpoint}/${data.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: payload,
+      }).catch(err => {
+        console.log("Received unexpected error while executing PATCH request:", err)
+      }).then(res => {
+        if (!res?.ok) {
+          throw `Failed to save row ${rowNo}`
+        } else {
+          saveServerData(row.index);
+          toggleRowEdit(row.id);
+          return `Sucessfully saved row ${rowNo}`
+        }
+      })
+
+      toast.promise(promise, {
+        loading: 'Saving...',
+        success: (msg) => msg,
+        error: (msg) => msg
+      })
+    }
+
+    if (e.currentTarget.name === 'cancel') {
+      revertLocalData(row.index);
+      toggleRowEdit(row.id);
+      toast.info(`Reverting changes to row ${rowNo}`)
+    }
   };
 
   return (
@@ -54,20 +94,28 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
 
   const disabled = !editedRows[row.id]
 
+  // Keep local state within InputCell
+  const [value, setValue] = useState(initialValue)
+
   function localChangeHandler(e: ChangeEvent) {
+    const [_, newVal] = parseChange(e, true)
+    setValue(newVal as NoInfer<TValue>)
+  }
+
+  function tableStateHandler(e: ChangeEvent) {
     const [_, newVal] = parseChange(e)
-    updateLocalData(rowIndex, labelName, newVal)
+    if (initialValue !== newVal) updateLocalData(rowIndex, labelName, newVal)
   }
 
   return inputType === 'select' ? (
     <select
-      key={initialValue as string}
+      key={value as string}
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
       className={inputStyles}
-      defaultValue={initialValue as string}
-      onChange={localChangeHandler}
+      defaultValue={value as string}
+      onChange={tableStateHandler}
     >
       {Object.entries(options!).map(([id, val], _) => (
         <option 
@@ -77,12 +125,12 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
           val
         }</option>
       ))}
-      {!Object.values((options)!).includes(initialValue as string) &&
+      {!Object.values((options)!).includes(value as string) &&
         <option 
           hidden 
-          value={initialValue as string}
+          value={value as string}
         >{
-          initialValue as string
+          value as string
         }</option>}
     </select>
   ) : (
@@ -90,10 +138,13 @@ export const InputCell = <TData extends RowData & { id: number} , TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
+      checked={value as boolean}
       className={inputStyles}
       type={inputType || 'text'}
-      value={initialValue as string}
-      onChange={localChangeHandler} />
+      value={value as string}
+      onChange={localChangeHandler} 
+      onBlur={tableStateHandler}
+    />
   )
 };
 

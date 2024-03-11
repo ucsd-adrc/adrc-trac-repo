@@ -1,5 +1,5 @@
 
-const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
 export const ENDPOINTS = {
   subjects: `${BASE_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
@@ -19,6 +19,7 @@ export const ENDPOINTS = {
   subject_cognitive: `${BASE_URL}/subject_cognitive`,
   score_bbl: `${BASE_URL}/score_bbl`,
   subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
 } as const
@@ -26,11 +27,15 @@ export const ENDPOINTS = {
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
-  //yes_no_empty: 'combo_yes_no_empty',
+  yes_no: 'combo_yes_no',
   scanner_availability: 'combo_scanner_availability',
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
   pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
 } as const
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
@@ -41,6 +46,30 @@ export function PlaceholderComponent({ }: {}): React.JSX.Element {
       <div className="text-center">Placeholder Component</div>
     </section>
   )
+}
+
+export type SubjReferredData = {
+  id: number,
+  create_date: string,
+  create_by: string,
+  subject_id: number,
+  protocol_id: number,
+  protocol_title: string,
+  protocol_key: string,
+  subject_referred_status_id: number,
+  subject_referred_status_date: string,
+  subject_referred_status_reason: string,
+  subject_referred_status_comment: string,
+  first_name: string,
+  last_name: string,
+  regtry_id: number,
+  initial_contact_date: string,
+  recruitment_referral_source_id: number,
+  recruitment_referring_physician_name: string,
+  demographic_hispanic: string,
+  demographic_primary_language: string,
+  last_dx: string,
+  contact_dx: string,
 }
 
 export const MAIN_PAGES = {
@@ -114,6 +143,13 @@ export const ENUM_SCANNER_TYPE = {
   2: "3T"
 } as const
 
+export const ENUM_SCANNER_LOCATION = {
+  0: "",
+  1: "Keck",
+  2: "ACTRI",
+  3: "UCSD Health Outpatient MRI: Dickinson"
+} as const
+
 export const ENUM_FUNDING_SRC = {
   0: "",
   1: "ADCS",
@@ -150,6 +186,36 @@ export const ENUM_FUNDING_SRC = {
   32: "VERASCI",
   33: "Veterans Affairs",
   34: "Vivoryon Therapeutics"
+} as const
+
+export const ENUM_COGNITIVE_SOURCE = {
+  0: "",
+  1: "Interviewer Impression",
+  2: "Memory Screening Day-General",
+  3: "Memory Screening Day-PD",
+  4: "Memory Screening Day-SMART",
+  5: "Memory Screening Day-Spanish", 
+  6: "Outside Medical Records"
+} as const
+
+export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
+  0: "",
+  1: "Prob AD",
+  2: "CBDG",
+  3: "Posterior Cortical Atrophy",
+  4: "FTD",
+  5: "LBD", 
+  6: "PD",
+  7: "PPA",
+  8: "Vascular Dementia",
+  9: "Dementia (unspecified)",
+  10: "MCI",
+  11: "Possible Decline",
+  12: "Likely Decline",
+  13: "Depression",
+  14: "Normal",
+  15: "Other",
+  16: "Downs Syndrome"
 } as const
 
 export const ENUM_PLACEHOLDER = {
@@ -213,7 +279,15 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 } : {
   dual_lang_testing_required: boolean,
 }) => ({
-  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+})
+
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -463,7 +537,7 @@ const DefaultLocationInfo = {
 type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
-  0: DefaultLocationInfo,
+  0: {suite: '', room_no: '', description: '', sort_order: 0},
   1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
   2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
   3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
@@ -555,4 +629,22 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   1: 'Yes',
   3: 'Maybe',
   4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
 }

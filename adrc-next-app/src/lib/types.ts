@@ -22,6 +22,7 @@ declare module '@tanstack/react-table' {
     updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
     endpoint?: ValueOf<typeof ENDPOINTS>
     editedRows: {[key: string]: boolean}
+    serverData: TData[]
   }
 }
 
@@ -36,7 +37,7 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  regtry_id: 0,
+  adrcid: 0,
   initials: "",
 };
 export type SubjectData = typeof DefaultSubjectData
@@ -96,7 +97,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  regtry_id: 0,
+  adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   recruitment_referring_physician_name: "",
@@ -113,12 +114,12 @@ export const DefaultLabMriData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  mri_scan_available: "",
-  mri_date_scanned: "",
-  mri_scanner_type: "",
-  mri_scanner_location: "",
+  scan_available: "",
+  scanned_date: "",
+  combo_scanner_type: "",
+  combo_scanner_location: "",
   vmri_analyzed: 0,
-  mri_notes: "",
+  notes: "",
 }
 export type LabMriData = typeof DefaultLabMriData;
 
@@ -128,16 +129,17 @@ export const DefaultLabLpData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  lp_date_scheduled: "",
-  lp_date_extracted: "",
-  lp_adrc_vis: 0,
-  lp_ccs_extracted: 0,
-  lp_csfid: "",
-  lp_analyzed: "",
-  lp_date_ncrad_collected: "",
-  lp_date_local_lab_sent: "",
-  lp_notes: "",
-  lp_clinician: "",
+  scheduled_date: "",
+  extracted_date: "",
+  adrc_visit: 0,
+  ccs_extracted: 0,
+  csf_sid: "",
+  analyzed: "",
+  ncrad_collected_date: "",
+  ncrad_sent_date: "",
+  local_lab_send_date: "",
+  notes: "",
+  clinician: "",
 }
 export type LabLpData = typeof DefaultLabLpData;
 
@@ -147,12 +149,11 @@ export const DefaultLabPetData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  pet_date_scanned: "",
-  pet_image_type: "",
-  pet_scan_available: "",
-  pet_analyzed: "",
-  pet_notes: "",
-  pet_tracer_type: "",
+  scanned_date: "",
+  combo_pet_image_type: "",
+  combo_scan_available: "",
+  combo_scan_analyzed: "",
+  notes: "",
 }
 export type LabPetData = typeof DefaultLabPetData;
 
@@ -162,9 +163,10 @@ export const DefaultLabPwvData = {
   create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  pwv_date: "",
-  pwv_ADRCvis: "",
-  pwv_notes: "",
+  test_date: "",
+  adrc_visit: "",
+  status: "",
+  notes: "",
 }
 export type LabPwvData = typeof DefaultLabPwvData;
 
@@ -230,7 +232,9 @@ export const DefaultProtocolInfoData = {
 export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
+  create_data: "",
   id: 0,
+  create_date: "",
   create_by: "",
   is_active: false,
   inactive_date: "",
@@ -238,7 +242,7 @@ export const DefaultStaffData = {
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
-  staff_type_id: 0,
+  staff_type_combo: "",
   staff_location_id: 0,
   staff_url: "",
   first_name: "",
@@ -253,8 +257,8 @@ export const DefaultStaffData = {
   email_primary: "",
   email_alternate: "",
   tel_primary: "",
-  tel_primary_ext: "",
   fax_primary: "",
+  tel_primary_ext: "",
   fax_primary_note: "",
   address1_street1: "",
   address1_street2: "",
@@ -365,11 +369,11 @@ export const DefaultSubjectRegistry = {
     naccid: "",
     guid: "0",
     ucsd_mrn: "",
-    status_of_registry_protocol: "",
+    subject_referred_status_combo: "",
     enrollment_date: "",
-    status_date: "",
+    subject_referred_status_date: "",
     demographic_study_partner: "",
-    demographic_study_partner_registry_id: 0,
+    demographic_study_partner_adrc_id: 0,
     demographic_consent_caregiver: "",
     demographic_agree_consent_surrogate_signed: "",
     surrogate_date: "",
@@ -430,9 +434,9 @@ export const DefaultSubjectLongitudinal = {
 	anniversary_yr: "",
 	next_appointment_mo: "",
 	next_appointment_yr: "",
-	// + NiaStatus
-	// + NiaStatusReason
-	// + NiaStatusDate
+	subject_referred_status_combo: "",
+	subject_referred_status_reason: "",
+	subject_referred_status_date: "",
 	subject_status_adrc_xfer: {Bool:false, Valid:true},
 	subject_status_adrc_xfer_name: "",
 	// + SchedlingNotes
@@ -447,6 +451,35 @@ export const DefaultSubjectLongitudinal = {
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
+export const DefaultVisitsData = {
+  id: 0,
+  subject_id: 0,
+	yr_in_study: 0,
+	uds_yr:0,
+	exam_date: "",
+	visit_coordinator: 0,
+	neuro_date: "",
+	visit_md: 0,
+	psych_date: "",
+	visit_psychometrist: 0,
+	biometrics_date: "", 
+	visit_biometrist: 0,
+	ncrad_date_collected: "",
+	ncrad_date_sent: "",
+	local_lab_date_sent: "",
+	notes: "",
+	diagnosis_call_made: "",
+	diagnosis_call_note: "",
+	diagnosis_letter_sent: "",
+	feedback_letter_sent: "",
+	apt_letter_sent: "",
+	visit_transportation_provided: false,
+	compensation_made: "",
+	compensation_note: "",
+};
+
+export type VisitsData = typeof DefaultVisitsData;
+
 export const DefaultStaffInfoData = {
   create_data: "",
   id: 0,
@@ -458,7 +491,7 @@ export const DefaultStaffInfoData = {
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
-  staff_type_id: 0,
+  staff_type_combo: "",
   staff_location_id: 0,
   staff_url: "",
   first_name: "",
@@ -476,6 +509,9 @@ export const DefaultStaffInfoData = {
   fax_primary: "",
   tel_primary_ext: "",
   fax_primary_note: "",
+  tel_primary_note: "",
+  med_record_tel: "",
+  med_record_fax: "",
   address1_street1: "",
   address1_street2: "",
   address1_city: "",
@@ -487,22 +523,34 @@ export const DefaultStaffInfoData = {
 export type StaffInfoData = typeof DefaultStaffInfoData
 
 export const DefaultCognitiveData = {
+  id: 0,
   subject_id: 0,
-  ardc_visit_number: "",
-  date: "",
+  yr_in_study: "",
+  mmse_date: "",
   mmse: 0,
+  moca_date: "",
   moca: 0,
+  drs_date: "",
   drs: 0,
-  cdr: 0,
-  immed_1: 0,
-  delay_1: 0,
-  immed_2: 0,
-  delay_2: 0,
-  subjective_complaint: "",
-  clinical_impression: "",
-  adrc_diagnosis: "",
+  dx_date: "",
+  dx: 0,
+  cdr_date: "",
+  cdr_glob: 0,
+  neuro_date: "",
+  neuro_dx: 0,
+  visit_date: "",
+  lm_date: "",
+  lm_immediate_recall: 0,
+  lm_delayed_recall: 0,
+  cs_date: "",
+  cs_immediate_recall: 0,
+  cs_delayed_recall: 0,
   source_protocol: "",
-  comment: "",
+  subjective_complaint_date: "",
+  subjective_complaint: "",
+  cog_comment: "",
+  moca_mis: 0,
+  t_moca: 0,
 }
 export type CognitiveData = typeof DefaultCognitiveData
 
@@ -514,7 +562,7 @@ export type ComboData = typeof DefaultComboData
 
 export const DefaultAutopsyReportData = {
   id: "",
-  regtry_id: "",
+  adrcid: "",
   first_name: "",
   middle_name: "",
   last_name: "",

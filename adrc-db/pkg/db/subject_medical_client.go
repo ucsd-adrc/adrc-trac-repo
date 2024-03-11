@@ -8,11 +8,6 @@ import (
 
 const subjectScreenTableName = `tbl_subject_screen`
 
-var idBindings = map[string]string{
-	subjectTablename:       "subject_id",
-	subjectScreenTableName: "id",
-}
-
 var subjectMedicalQuerySelectClause = fmt.Sprintf(`
 SELECT
 	A.id,
@@ -126,7 +121,10 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields, idBindings)
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields, map[string][]string{
+		subjectTablename:       []string{"id", "subject_id"},
+		subjectScreenTableName: []string{"id", "id"},
+	})
 
 	subjectMedical.ID = id
 	subjectMedical.SubjectID = oldSubjectMedical.SubjectID
