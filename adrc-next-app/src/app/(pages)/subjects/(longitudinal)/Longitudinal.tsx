@@ -221,7 +221,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
           <FormField
             inputType="text"
-            labelName="subject_status_adrc_xfer"
+            labelName="subject_status_adrc_xfer_name"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
             inputStyles="w-full max-w-[7rem] border rounded"
@@ -337,7 +337,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           />
 
           <Dropdown
-            labelName='down_module_need'
+            labelName='downs_module_need'
             labelPrompt='DOWN&apos;s Module Needed:'
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
@@ -466,7 +466,7 @@ export function Longitudinal({
 
           {/* Autopsy */}
           <Dropdown
-            labelName='autospy'
+            labelName='demographic_procedure_agree_consent_autopsy_signed'
             labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -477,7 +477,7 @@ export function Longitudinal({
 
           {/* MRI */}
           <Dropdown
-            labelName='mri'
+            labelName='demographic_procedure_agree_consent_imaging_signed'
             labelPrompt='MRI:'
             labelStyles="w-[3rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -488,7 +488,7 @@ export function Longitudinal({
 
           {/* LP */}
           <Dropdown
-            labelName='lp'
+            labelName='demographic_procedure_agree_lumbar_puncture_signed'
             labelPrompt='LP:'
             labelStyles="w-[2rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}

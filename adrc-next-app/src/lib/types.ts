@@ -440,14 +440,15 @@ export const DefaultSubjectLongitudinal = {
 	subject_referred_status_date: "",
 	subject_status_adrc_xfer: {Bool:false, Valid:true},
 	subject_status_adrc_xfer_name: "",
-	// + SchedlingNotes
-	// + AdrcYear
-	// + VisitLocation
+	// + scheduling_notes
+  // + adrc_year
+  // + visit_location
 	visit_notes: "",
 	informant: "",
 	dual_language_testing_required: {Bool:false, Valid:true},
 	ftd_forms: "",
 	dlb_forms: "",
+  // + downs_module_needed
 };
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
