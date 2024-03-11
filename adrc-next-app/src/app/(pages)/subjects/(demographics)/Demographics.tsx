@@ -8,30 +8,6 @@ import { useChangeHandler, useComboData } from '@/lib/hooks';
 import { getDataByID } from '@/lib/functions';
 import FormField from '@/components/ui/formfield';
 
-// Not sure if we need, basing off picture in issue 76
-// function UCSDInfo() {
-//   return (
-//     <div className="w-1/4 p-4">
-//       <h2 className="font-bold text-sm mb-2">Pertinent to UCSD</h2>
-
-//       <div className="mb-2 flex flex-row items-center">
-//         <label className="w-1/3 text-sm pr-2">UCSD Medical Record Number:</label>
-//         <input type="text" className="border rounded p-1 w-2/3 text-sm" />
-//       </div>
-
-//       <div className="mb-2 flex flex-row items-center">
-//         <label className="w-1/3 text-sm pr-2">UCSD Billing Pt. Number:</label>
-//         <input type="text" className="border rounded p-1 w-2/3 text-sm" />
-//       </div>
-
-//       <div className="mb-2 flex flex-row items-center">
-//         <label className="w-1/3 text-sm pr-2">UCSD Billing Expiration Date:</label>
-//         <input type="date" className="border rounded p-1 w-2/3 text-sm" />
-//       </div>
-//     </div>
-//   );
-// }
-
 export function Demographics({subjectID}: {
   subjectID: number
 }
@@ -67,9 +43,6 @@ export function Demographics({subjectID}: {
   ]), [])
   const COMBO_ENUM_MAP = useComboData(comboTableNames)
 
-  const age = new Date().getFullYear() - (subjectDemographicData.dob ? new Date(subjectDemographicData.dob).getFullYear(): new Date().getFullYear())
-  console.log(age)
-
   console.log(subjectDemographicData)
   return (
     <div className="p-20 space-y-5">
@@ -90,14 +63,14 @@ export function Demographics({subjectID}: {
           </div>
           <div className="mb-4 flex flex-row flex-wrap items-center justify-start">
             <FormField
-              inputType="text"
+              inputType="number"
               labelName="age"
               labelPrompt="Age:"
               labelStyles={"w-[6rem]"}
               inputStyles={"w-[6.5rem] mr-2.5"}
-              defaultValue={age}
-              onChange={changeHandler}
+              defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
             <Dropdown
               labelName="gender"

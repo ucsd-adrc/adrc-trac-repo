@@ -10,6 +10,10 @@ const subjectDemographicsSelectClause = `
 SELECT
 	id,
 	dob,
+	CASE
+        WHEN dod IS NOT NULL THEN (dod - dob) / 365
+        ELSE (CURRENT_DATE - dob) / 365
+    END 			AS age,
 	demographic_sex_at_birth,
 	demographic_gender,
 	demographic_marital_status_combo,
