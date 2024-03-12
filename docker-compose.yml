@@ -39,7 +39,7 @@ services:
       retries: 5
   api:
     container_name: "adrc-api"
-    image: adrc-api:0.7.0
+    image: actri-adrc-api:0.7.0
     ports:
       - "${APP_PORT}:${APP_PORT}"
     depends_on:
@@ -59,7 +59,7 @@ services:
       - adrc-net
   web:
     container_name: "adrc-web"
-    image: adrc-web:0.7.0
+    image: actri-adrc-web:0.7.0
     environment:
       NEXT_PORT: ${NEXT_PORT}
     ports: 
