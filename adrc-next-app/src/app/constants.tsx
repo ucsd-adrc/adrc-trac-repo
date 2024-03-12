@@ -1,3 +1,6 @@
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
 const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
 
@@ -53,23 +56,13 @@ export const COMBOS = {
   psych_loc: 'combo_psych_location',
 } as const
 
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-
-export function PlaceholderComponent({ }: {}): React.JSX.Element {
-  return (
-    <section className="justify-center bg-slate-300 m-5">
-      <div className="text-center">Placeholder Component</div>
-    </section>
-  )
-}
-
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
-  Administration: "/administration",
+  Administration: ADMIN_URL!,
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
