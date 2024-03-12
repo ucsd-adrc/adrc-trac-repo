@@ -233,7 +233,7 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData
 
 export const DefaultStaffData = {
   create_data: "",
-  id: 0,
+  id: 1,
   create_date: "",
   create_by: "",
   is_active: false,
