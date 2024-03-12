@@ -15,9 +15,6 @@ ADD COLUMN anniversary_day                                     VARCHAR(255),
 ADD COLUMN anniversary_yr                                      VARCHAR(255),
 ADD COLUMN next_appointment_mo                                 VARCHAR(255),
 ADD COLUMN next_appointment_yr                                 VARCHAR(255),
--- + nia_status
--- + nia_status_reason
--- + nia_status_date
 ADD COLUMN subject_status_adrc_xfer                            BOOLEAN,
 ADD COLUMN subject_status_adrc_xfer_name                       VARCHAR(255),
 -- + scheduling_notes

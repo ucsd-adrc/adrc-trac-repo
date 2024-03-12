@@ -16,7 +16,6 @@ export function ProtocolInfo({
   const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
     DefaultProtocolInfoData,
     ENDPOINTS.protocol_info,
-    () => {}
   )
 
   useEffect(() => {
