@@ -1,3 +1,5 @@
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
 const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
 
@@ -52,9 +54,6 @@ export const COMBOS = {
   md_loc: 'combo_md_location',
   psych_loc: 'combo_psych_location',
 } as const
-
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-
 
 export const MAIN_PAGES = {
   Home: "/",
