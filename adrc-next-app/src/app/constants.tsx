@@ -1,11 +1,12 @@
-
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
+const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
+
 export const ENDPOINTS = {
-  subjects: `${BASE_URL}/subject`,
+  subjects: `${SERVER_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`,
+  protocols: `${SERVER_URL}/protocol`,
   protocol_info: `${BASE_URL}/protocol_info`,
-  staff: `${BASE_URL}/staff`,
+  staff: `${SERVER_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
