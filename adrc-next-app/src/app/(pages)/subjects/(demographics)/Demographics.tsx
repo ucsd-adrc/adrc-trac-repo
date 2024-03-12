@@ -46,6 +46,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames);
 
+  console.log(subjectDemographicData);
   return (
     <div className="my-5 lg:flex">
       <div className="lg:flex w-full">
@@ -74,7 +75,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               inputStyles="w-[6.5rem] text-sm border shaow-sm"
               defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1 grid-flow-row"
             />
             <Dropdown
@@ -88,7 +88,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_marital_status_combo"
@@ -113,7 +112,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <FormField
               inputType="text"
@@ -137,7 +135,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_race"
@@ -161,7 +158,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="hispanic"
@@ -184,7 +180,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-
           <div className="mb-4 flex flex-row flex-wrap items-center">
             <div className="text-xs pl-4 pr-8">
               <div className="">To Note For Education Level:</div>
@@ -208,9 +203,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               />
             </div>
           </div>
-
-          
-
           <div className="mb-4 flex flex-row flex-wrap items-center">
             <FormField
               inputType="text"
@@ -225,6 +217,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             />
           </div>
         </div>
+
         <div className="lg:w-1/2">
           <div className="p-4 bg-white flex-1 rounded border border-black -lg:mt-2 lg:ml-1 h-full">
             <h2 className="font-bold text-base mb-3">Language Information</h2>
@@ -240,7 +233,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
-
                 <Dropdown
                   labelName="demographic_language_1_degree"
                   labelPrompt="Degree of Proficiency:"
@@ -254,7 +246,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   className="flex flex-1 grid-flow-row"
                 />
               </div>
-
               <div className=" flex flex-row gap-5 flex-wrap">
                 <Dropdown
                   labelName="demographic_language_2"
@@ -279,7 +270,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   className="flex flex-1 grid-flow-row"
                 />
               </div>
-
               <div className="mb-14 flex flex-row gap-5 flex-wrap">
                 <Dropdown
                   labelName="demographic_language_3"
@@ -305,7 +295,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 />
               </div>
             </div>
-
             <div className="mb-4 flex flex-1 flex-col gap-8 flex-wrap">
               <Dropdown
                 labelName="demographic_language_testing"
