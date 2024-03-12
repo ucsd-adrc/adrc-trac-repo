@@ -14,11 +14,11 @@ CREATE TABLE adrc.tbl_subject_lab_mri
             REFERENCES adrc.tbl_protocol
             ON UPDATE CASCADE 
             ON DELETE CASCADE,
-    scan_available                      VARCHAR(255),
+    scan_available                  VARCHAR(255),
     scanned_date                        DATE,
     combo_scanner_type                  VARCHAR(255),
     combo_scanner_location              VARCHAR(255),
-    vmri_analyzed                       VARCHAR(255),
+    vmri_analyzed                       INTEGER,
     notes                               VARCHAR(255)
 );
 
@@ -44,7 +44,7 @@ CREATE TABLE adrc.tbl_subject_lab_lp (
     csf_sid                             VARCHAR(255),
     analyzed                            VARCHAR(255),
     ncrad_collected_date                DATE,
-    ncrad_sent_date                     DATE,
+    ncrad_sent_date                  DATE,
     local_lab_send_date                 DATE,
     notes                               VARCHAR(255),
     clinician                           VARCHAR(255)
@@ -67,7 +67,7 @@ CREATE TABLE adrc.tbl_subject_lab_pwv (
             ON DELETE CASCADE, 
     test_date                           DATE,
     adrc_visit                          VARCHAR(255),
-    status                              VARCHAR(255),
+    status                          VARCHAR(255),
     notes                               VARCHAR(255)
 );
 CREATE TABLE adrc.tbl_subject_lab_amyloid (

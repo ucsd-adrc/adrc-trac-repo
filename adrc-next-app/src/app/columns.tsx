@@ -230,7 +230,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
 ]
 
 export function LabMriColumns({
-  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location, combo_yes_no,
+  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
@@ -286,13 +286,9 @@ export function LabMriColumns({
       header: 'VMRI Analyzed',
       cell: InputCell,
       meta: {
-        inputType: 'select',
-        options: combo_yes_no
-      },
-      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }*/
+      }
     },
     {
       accessorKey: 'notes',
@@ -306,10 +302,10 @@ export function LabMriColumns({
 }
 
 export function LabLpColumns({
-  protocol_list, combo_yes_no,
+  protocol_list,
 }: {
-  protocol_list: {[key: number]: string}
-} & ComboEnumMap): ColumnDef<LabLpData>[] {
+  protocol_list: { [key: number]: string; };
+}): ColumnDef<LabLpData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -349,7 +345,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ccs_extracted',
-      header: 'CC Extracted (99 = Unknown)',
+      header: 'CC Extracted',
       cell: InputCell,
       meta: {
         inputType: 'text',
@@ -370,13 +366,9 @@ export function LabLpColumns({
       header: 'Analyzed',
       cell: InputCell,
       meta: {
-        inputType: 'select',
-        options: combo_yes_no
-      },
-      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }*/
+      }
     },
     {
       accessorKey: 'ncrad_collected_date',
@@ -425,7 +417,7 @@ export function LabLpColumns({
 }
 
 export function LabPetColumns({
-  protocol_list, combo_pet_image_type, combo_scanner_availability, combo_yes_no,
+  protocol_list, combo_pet_image_type, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
@@ -464,7 +456,7 @@ export function LabPetColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_scanner_availability
+        options: combo_yes_no
       }
     },
     {
