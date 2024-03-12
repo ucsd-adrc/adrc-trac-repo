@@ -11,12 +11,14 @@ import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
 
-export function Demographics({ subjectID }: { subjectID: number }) {
-  const [subjectDemographicData, setSubjectDemData, changeHandler] =
-    useChangeHandler<SubjectDemographicsData>(
-      DefaultSubjectDemographics,
-      ENDPOINTS.subject_demographic
-    );
+export function Demographics({subjectID}: {
+  subjectID: number
+}
+) {
+  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
+    DefaultSubjectDemographics,
+    ENDPOINTS.subject_demographic
+  )
 
   useEffect(() => {
     (async () => {
