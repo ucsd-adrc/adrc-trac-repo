@@ -1,5 +1,5 @@
 import Dropdown from "@/components/ui/dropdown";
-import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS, COMBOS } from "@/app/constants";
+import { CHECK_STATUS_REGISTRY_MAP, CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP, ENUM_COMBO_YES_NO_UNKNOWN, ENDPOINTS, COMBOS, ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect, useMemo } from "react";
 import { getDataByID } from "@/lib/functions"
@@ -193,7 +193,7 @@ export default function Registry({
                         labelName='demographic_agree_outside_contact'
                         labelPrompt='Agree to Outside Studies'
                         labelStyles="w-[13rem]"
-                        datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                        datalist={Object.values(ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES)}
                         defaultValue={registryData.demographic_agree_outside_contact}
                         inputStyles="w-[10rem] text-clip overflow-hidden"
                         onChange={changeHandler}

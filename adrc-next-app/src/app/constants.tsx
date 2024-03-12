@@ -496,6 +496,15 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   9: 'Unknown',
 } as const
 
+export const ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES= {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'ADRC-like STUDIES ONLY',
+  9: 'Unknown',
+} as const
+
+
 export const REPORT_BUTTONS_SUBJECTS = {
   "Beata\'s Scheduling Query": "",
   "Algorithm": "",
