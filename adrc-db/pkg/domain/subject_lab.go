@@ -20,7 +20,7 @@ type SubjectLabMri struct {
 	ScannedDate          NullDate   `tbl:"tbl_subject_lab_mri" json:"scanned_date"  validate:"omitempty"`
 	ComboScannnerType    NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_type"`
 	ComboScannerLocation NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_location"`
-	VMRIAnalayzed        NullString `tbl:"tbl_subject_lab_mri" json:"vmri_analyzed"`
+	VMRIAnalayzed        NullInt64  `tbl:"tbl_subject_lab_mri" json:"vmri_analyzed"`
 	Notes                NullString `tbl:"tbl_subject_lab_mri" json:"notes"`
 }
 type SubjectLabLp struct {

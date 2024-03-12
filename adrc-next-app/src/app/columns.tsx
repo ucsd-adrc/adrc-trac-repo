@@ -230,7 +230,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
 ]
 
 export function LabMriColumns({
-  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location, combo_yes_no,
+  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
@@ -286,13 +286,9 @@ export function LabMriColumns({
       header: 'VMRI Analyzed',
       cell: InputCell,
       meta: {
-        inputType: 'select',
-        options: combo_yes_no
-      },
-      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }*/
+      }
     },
     {
       accessorKey: 'notes',
@@ -306,10 +302,10 @@ export function LabMriColumns({
 }
 
 export function LabLpColumns({
-  protocol_list, combo_yes_no,
+  protocol_list,
 }: {
-  protocol_list: {[key: number]: string}
-} & ComboEnumMap): ColumnDef<LabLpData>[] {
+  protocol_list: { [key: number]: string; };
+}): ColumnDef<LabLpData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -349,7 +345,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ccs_extracted',
-      header: 'CC Extracted (99 = Unknown)',
+      header: 'CC Extracted',
       cell: InputCell,
       meta: {
         inputType: 'text',
@@ -370,13 +366,9 @@ export function LabLpColumns({
       header: 'Analyzed',
       cell: InputCell,
       meta: {
-        inputType: 'select',
-        options: combo_yes_no
-      },
-      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }*/
+      }
     },
     {
       accessorKey: 'ncrad_collected_date',
@@ -425,7 +417,7 @@ export function LabLpColumns({
 }
 
 export function LabPetColumns({
-  protocol_list, combo_pet_image_type, combo_scanner_availability, combo_yes_no,
+  protocol_list, combo_pet_image_type, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
@@ -464,7 +456,7 @@ export function LabPetColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_scanner_availability
+        options: combo_yes_no
       }
     },
     {
@@ -541,12 +533,24 @@ export function LabPulseColumns({
   ];
 }
 
-export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_no_maybe, combo_feedback_letter_sent, combo_accepted_rejected}: {
+export function VisitsColumns({
+  physicianSearchList, 
+  combo_yes_no_na, 
+  combo_yes_no_maybe, 
+  combo_feedback_letter_sent, 
+  combo_accepted_rejected, 
+  combo_coordinator_location, 
+  combo_md_location,
+  combo_psych_location,
+} : {
   physicianSearchList: {[key: number] : string}
   combo_yes_no_na: string[]
   combo_yes_no_maybe: string[]
   combo_feedback_letter_sent: string[]
   combo_accepted_rejected: string[]
+  combo_coordinator_location: string[]
+  combo_md_location: string[]
+  combo_psych_location: string[]
 } & ComboEnumMap): ColumnDef<VisitsData>[] {
   return [
     { accessorKey: 'yr_in_study', 
@@ -566,20 +570,29 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
       }
     },
     { accessorKey: 'exam_date', 
-      header: 'Nurse Exam Date',
+      header: 'Coordinator Exam Date',
       cell: InputCell,
       meta: {
         inputType: 'date'
       }
     },
     { accessorKey: 'visit_coordinator', 
-      header: 'Nurse' ,
+      header: 'Coordinator' ,
       cell: InputCell,
       meta: {
         inputType: 'select',
         inputStyles: dropdownStyle,
         options: physicianSearchList,
         byID: true,
+      }
+    },
+    { accessorKey: 'coordinator_location', 
+      header: 'Coordinator Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_coordinator_location
       }
     },
     { accessorKey: 'neuro_date', 
@@ -599,6 +612,15 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
         byID: true,
       }
     },
+    { accessorKey: 'md_location', 
+      header: 'Neurology Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_md_location
+      }
+    },
     { accessorKey: 'psych_date', 
       header: 'Psychometry Date', 
       cell: InputCell,
@@ -614,6 +636,15 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
         inputStyles: dropdownStyle,
         options: physicianSearchList,
         byID: true,
+      }
+    },
+    { accessorKey: 'psychometrist_location', 
+      header: 'Psychometry Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_psych_location
       }
     },
     { accessorKey: 'biometrics_date', 
@@ -709,17 +740,6 @@ export function VisitsColumns({physicianSearchList, combo_yes_no_na, combo_yes_n
       meta: {
         inputType: 'checkbox'
       }
-      /*
-      cell: info => (
-        <FormField
-          inputType="checkbox"
-          labelName="visit_transportation_provided"
-          labelPrompt=""
-          checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
-            visit_transportation_provided: info.getValue() as boolean,
-          })}
-        />
-      ), */
     },
     { accessorKey: 'compensation_made', 
       header: 'Voucher Offered',

@@ -81,7 +81,6 @@ export function Lab_Testing({
         <DataTable<LabLpData>
           initialData={lpTableData}
           columns={LabLpColumns({
-            ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
           editable={true}

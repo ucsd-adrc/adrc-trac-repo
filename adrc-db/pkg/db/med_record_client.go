@@ -14,7 +14,6 @@ SELECT
     A.create_date,
     A.create_by,
     A.subject_id,
-    (A.request_sent = true)         AS request_sent,
     A.request_date                  AS request_date,
     A.response_date                 AS response_date,
     COALESCE(A.request_note, '')    AS request_note,

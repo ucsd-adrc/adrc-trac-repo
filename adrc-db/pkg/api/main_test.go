@@ -48,6 +48,7 @@ func TestMain(m *testing.M) {
 }
 
 var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
+var currDate, err = time.Parse(time.DateOnly, time.Now().Format(time.DateOnly))
 
 func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t *testing.T) string {
 	data, err := client.ReadByID(id)
