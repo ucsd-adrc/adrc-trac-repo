@@ -3,7 +3,7 @@ INSERT INTO adrc.tbl_subject_lab_mri
     id,
     subject_id,
     protocol_id,
-    scan_available,
+    -- scan_available,
     scanned_date,
     combo_scanner_type,
     combo_scanner_location,
@@ -14,11 +14,15 @@ SELECT
     src.id              AS id,
     src.subject_rec_id      AS subject_id,
     src.protocol_rec_id     AS protocol_id,
-    src.scanned             AS scan_available,
+    -- src.scanned             AS scan_available,
     src."dateScanned"       AS scanned_date,
     src."scannerType"       AS combo_scanner_type,
     src."scannerLocation"   AS combo_scanner_location,
-    src."VMRIanalyzed"      AS vmri_analyzed,
+    --src."VMRIanalyzed"    AS vmri_analyzed,      
+    CASE
+        WHEN src."VMRIanalyzed" = 1 THEN (SELECT enum FROM adrc.combo_yes_no WHERE id = 1)
+        WHEN src."VMRIanalyzed" = 0 THEN (SELECT enum FROM adrc.combo_yes_no WHERE id = 2)
+    END AS vmri_analyzed,
     src."Notes"             AS notes
 FROM transfer.tbl_subject_lab_mri AS src
 INNER JOIN transfer.tbl_subject AS chk ON src.subject_rec_id = chk.subject_rec_id;
