@@ -207,10 +207,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 onBlur={changeHandler}
               />
             </div>
-            {/* <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
-            To Note For Education Level:<br />
-            0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor&apos;s degree, 18 Master&apos;s degree, 20 Doctorate
-          </div> */}
           </div>
 
           
