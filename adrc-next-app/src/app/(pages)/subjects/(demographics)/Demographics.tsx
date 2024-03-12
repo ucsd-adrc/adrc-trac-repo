@@ -11,14 +11,12 @@ import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
 
-export function Demographics({subjectID}: {
-  subjectID: number
-}
-) {
-  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
-    DefaultSubjectDemographics,
-    ENDPOINTS.subject_demographic
-  )
+export function Demographics({ subjectID }: { subjectID: number }) {
+  const [subjectDemographicData, setSubjectDemData, changeHandler] =
+    useChangeHandler<SubjectDemographicsData>(
+      DefaultSubjectDemographics,
+      ENDPOINTS.subject_demographic
+    );
 
   useEffect(() => {
     (async () => {
@@ -50,12 +48,12 @@ export function Demographics({subjectID}: {
 
   return (
     <div className="my-5 lg:flex">
-      <div className="lg:flex">
+      <div className="lg:flex w-full">
         <div
           id="General Demographics"
           className="bg-white p-4 flex-1 lg:w-1/2 rounded border border-black lg:mr-1"
         >
-          <h2 className="font-bold text-lg mb-3">General Demographics</h2>
+          <div className="font-bold text-base mb-3">General Demographics</div>
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <FormField
               inputType="date"
@@ -78,7 +76,6 @@ export function Demographics({subjectID}: {
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               className="flex flex-1 grid-flow-row"
-
             />
             <Dropdown
               labelName="demographic_gender"
@@ -163,6 +160,9 @@ export function Demographics({subjectID}: {
               onBlur={changeHandler}
               className="flex flex-1 grid-flow-row"
             />
+          </div>
+
+          <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="hispanic"
               labelPrompt="Hispanic?"
@@ -186,13 +186,22 @@ export function Demographics({subjectID}: {
           </div>
 
           <div className="mb-4 flex flex-row flex-wrap items-center">
-            <div className="flex">
+            <div className="text-xs pl-4 pr-8">
+              <div className="">To Note For Education Level:</div>
+              <div className="pl-2">0-11 Less than HS</div>
+              <div className="pl-2">12 HS or GED</div>
+              <div className="pl-2">13-15 Some college</div>
+              <div className="pl-2">16 Bachelor's degree</div>
+              <div className="pl-2">18 Master's degree</div>
+              <div className="pl-2">20 Doctorate</div>
+            </div>
+            <div className="flex w-fit">
               <FormField
                 inputType="number"
                 labelName="education_level"
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"
-                inputStyles="w-[3rem] text-sm border shadow-sm"
+                inputStyles="w-[8rem] text-sm border shadow-sm"
                 defaultValue={subjectDemographicData.education_level}
                 onKeyDown={changeHandler}
                 onBlur={changeHandler}
@@ -221,85 +230,87 @@ export function Demographics({subjectID}: {
           </div>
         </div>
         <div className="lg:w-1/2">
-          <div className="p-4 bg-white flex-1 rounded border border-black -lg:mt-2 lg:ml-1">
-            <h2 className="font-bold text-lg mb-4">Language Information</h2>
-            <div className="mb-4 flex flex-row gap-5 flex-wrap">
-              <Dropdown
-                labelName="demographic_language_1"
-                labelPrompt="Language of Proficiency:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language}
-                defaultValue={subjectDemographicData.demographic_language_1}
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
+          <div className="p-4 bg-white flex-1 rounded border border-black -lg:mt-2 lg:ml-1 h-full">
+            <h2 className="font-bold text-base mb-3">Language Information</h2>
+            <div className="flex flex-col gap-8">
+              <div className=" flex flex-row gap-5 flex-wrap">
+                <Dropdown
+                  labelName="demographic_language_1"
+                  labelPrompt="Language of Proficiency:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language}
+                  defaultValue={subjectDemographicData.demographic_language_1}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
 
-              <Dropdown
-                labelName="demographic_language_1_degree"
-                labelPrompt="Degree of Proficiency:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                defaultValue={
-                  subjectDemographicData.demographic_language_1_degree
-                }
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
+                <Dropdown
+                  labelName="demographic_language_1_degree"
+                  labelPrompt="Degree of Proficiency:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
+                  defaultValue={
+                    subjectDemographicData.demographic_language_1_degree
+                  }
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+              </div>
+
+              <div className=" flex flex-row gap-5 flex-wrap">
+                <Dropdown
+                  labelName="demographic_language_2"
+                  labelPrompt="Other Language Known #2:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language}
+                  defaultValue={subjectDemographicData.demographic_language_2}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+                <Dropdown
+                  labelName="demographic_language_2_degree"
+                  labelPrompt="Degree of Proficiency:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
+                  defaultValue={
+                    subjectDemographicData.demographic_language_2_degree
+                  }
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+              </div>
+
+              <div className="mb-14 flex flex-row gap-5 flex-wrap">
+                <Dropdown
+                  labelName="demographic_language_3"
+                  labelPrompt="Other Language Known #3:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language}
+                  defaultValue={subjectDemographicData.demographic_language_3}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+                <Dropdown
+                  labelName="demographic_language_3_degree"
+                  labelPrompt="Degree of Proficiency:"
+                  labelStyles="w-fit text-sm pr-3"
+                  datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
+                  defaultValue={
+                    subjectDemographicData.demographic_language_3_degree
+                  }
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+              </div>
             </div>
 
-            <div className="mb-4 flex flex-row gap-5 flex-wrap">
-              <Dropdown
-                labelName="demographic_language_2"
-                labelPrompt="Other Language Known #2:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language}
-                defaultValue={subjectDemographicData.demographic_language_2}
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
-              <Dropdown
-                labelName="demographic_language_2_degree"
-                labelPrompt="Degree of Proficiency:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                defaultValue={
-                  subjectDemographicData.demographic_language_2_degree
-                }
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
-            </div>
-
-            <div className="mb-8 flex flex-row gap-5 flex-wrap">
-              <Dropdown
-                labelName="demographic_language_3"
-                labelPrompt="Other Language Known #3:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language}
-                defaultValue={subjectDemographicData.demographic_language_3}
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
-              <Dropdown
-                labelName="demographic_language_3_degree"
-                labelPrompt="Degree of Proficiency:"
-                labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                defaultValue={
-                  subjectDemographicData.demographic_language_3_degree
-                }
-                inputStyles="text-sm border shadow-sm"
-                onChange={changeHandler}
-                className="flex flex-1 grid-flow-row"
-              />
-            </div>
-
-            <div className="mb-4 flex flex-1 flex-col gap-5 flex-wrap">
+            <div className="mb-4 flex flex-1 flex-col gap-8 flex-wrap">
               <Dropdown
                 labelName="demographic_language_testing"
                 labelPrompt="Language of Testing:"
