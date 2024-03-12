@@ -704,14 +704,6 @@ export const ENUM_CONTACTS_SALUTATION = {
   4: 'Dr.',
 }
 
-export const ENUM_CONTACTS_SALUTATION = {
-  0: '',
-  1: 'Mr.',
-  2: 'Mrs.',
-  3: 'Ms.',
-  4: 'Dr.',
-}
-
 export const ENUM_COORDINATOR_LOCATION = {
   0: 'La Jolla ADRC',
   1: 'Home',
