@@ -1,12 +1,17 @@
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
+const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
+
 export const ENDPOINTS = {
-  subjects: `${BASE_URL}/subject`,
+  subjects: `${SERVER_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`,
+  protocols: `${SERVER_URL}/protocol`,
   protocol_info: `${BASE_URL}/protocol_info`,
-  staff: `${BASE_URL}/staff`,
+  staff: `${SERVER_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_demographic: `${BASE_URL}/subject_demographics`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
@@ -36,41 +41,20 @@ export const COMBOS = {
   feedback_letter_send: 'combo_feedback_letter_sent',
   yes_no_na: 'combo_yes_no_na',
   compensation_made: 'combo_accepted_rejected',
+  sex_at_birth: 'combo_demographic_sex_at_birth',
+  gender: 'combo_demographic_gender',
+  marital: 'combo_demographic_marital_status',
+  handedness: 'combo_demographic_handedness',
+  yes_no_unknown: 'combo_yes_no_unknown',
+  race: 'combo_demographic_race',
+  yes_no_decline: 'combo_yes_no_decline',
+  country_origin: 'combo_demographic_country_origin',
+  language: 'combo_demographic_language',
+  language_degree: 'combo_demographic_language_degree',
+  coordinator_loc: 'combo_coordinator_location',
+  md_loc: 'combo_md_location',
+  psych_loc: 'combo_psych_location',
 } as const
-
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-
-export function PlaceholderComponent({ }: {}): React.JSX.Element {
-  return (
-    <section className="justify-center bg-slate-300 m-5">
-      <div className="text-center">Placeholder Component</div>
-    </section>
-  )
-}
-
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
-}
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -78,7 +62,7 @@ export const MAIN_PAGES = {
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
-  Administration: "/administration",
+  Administration: ADMIN_URL!,
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
@@ -647,4 +631,33 @@ export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
 export const ENUM_VISITS_COMP_MADE = {
   0: 'Accepted',
   1: 'Rejected',
+}
+
+export const ENUM_COORDINATOR_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay Clinic (in-person)',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
+  6: 'Other',
+}
+
+export const ENUM_MD_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay B8 only',
+  4: 'South Bay NAS (Zoom)',
+  5: 'Other Remote Zoom',
+  6: 'No Neurology Exam / B8',
+}
+
+export const ENUM_PSYCH_LOCATION = {
+  0: 'La Jolla',
+  1: 'South Bay',
+  2: 'Home',
+  3: 'In person-other',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
 }
