@@ -191,8 +191,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               <div className="pl-2">0-11 Less than HS</div>
               <div className="pl-2">12 HS or GED</div>
               <div className="pl-2">13-15 Some college</div>
-              <div className="pl-2">16 Bachelor's degree</div>
-              <div className="pl-2">18 Master's degree</div>
+              <div className="pl-2">16 Bachelor&apos;s degree</div>
+              <div className="pl-2">18 Master&apos;s degree</div>
               <div className="pl-2">20 Doctorate</div>
             </div>
             <div className="flex w-fit">
@@ -207,10 +207,10 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 onBlur={changeHandler}
               />
             </div>
-            <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
+            {/* <div className="mb-4 flex flex-row flex-wrap items-center text-sm">
             To Note For Education Level:<br />
             0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor&apos;s degree, 18 Master&apos;s degree, 20 Doctorate
-          </div>
+          </div> */}
           </div>
 
           
