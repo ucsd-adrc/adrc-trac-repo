@@ -100,6 +100,12 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+  const ComboTablenames = useMemo(() => [
+    COMBOS.subject_referred_status
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
+  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -169,27 +175,22 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
       </div>
 
       <div className="border border-black rounded-md shadow-md">
-        <div className="w-1/3 p-4 flex flex-row gap-10">
-          <FormField
-            inputType="text"
+        <div className="p-4 flex flex-row gap-3">
+          <Dropdown
             labelName="subject_referred_status_combo"
-            labelPrompt="NIA STATUS:"
-            labelStyles="w-[8rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
-            defaultValue={subjectLongitudinal["subject_referred_status_combo"]}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
+            labelPrompt="Long Status"
+            className="flex-1 grid gap-1"
+            defaultValue={subjectLongitudinal.subject_referred_status_combo}
+            datalist={COMBO_ENUM_MAP.combo_referred_status}
+            onChange={changeHandler}
           />
 
           <FormField
             inputType="text"
             labelName="subject_referred_status_reason"
-            labelPrompt="NIA REASON:"
-            labelStyles="w-[8rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
-            defaultValue={subjectLongitudinal["subject_referred_status_reason"]}
+            labelPrompt="Long Reason"
+            className="flex-1 grid gap-1"
+            defaultValue={subjectLongitudinal.subject_referred_status_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -197,11 +198,9 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
           <FormField
             inputType="date"
             labelName="subject_referred_status_date"
-            labelPrompt="NIA DATE:"
-            labelStyles="w-[8rem]"
-            inputStyles="w-full"
-            className="flex-1 grid"
-            defaultValue={subjectLongitudinal["subject_referred_status_date"]}
+            labelPrompt="Long Date"
+            className="flex-1 grid gap-1"
+            defaultValue={subjectLongitudinal.subject_referred_status_date}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -364,7 +363,7 @@ export function Longitudinal({
 }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
-    ENDPOINTS.subject_longitudinal
+    ENDPOINTS.subject_longitudinal,
   )
 
   useEffect(() => {
