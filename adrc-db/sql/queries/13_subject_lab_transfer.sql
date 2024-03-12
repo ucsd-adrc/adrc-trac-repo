@@ -83,8 +83,8 @@ INSERT INTO adrc.tbl_subject_lab_amyloid
     subject_id,
     protocol_id,
     scanned_date,
-    combo_pet_image_type,
-    combo_scan_available
+    combo_pet_image_type
+    -- combo_scan_available
 )
 SELECT
     src.subject_rec_id  AS subject_id,
