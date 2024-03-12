@@ -55,13 +55,6 @@ export const COMBOS = {
 
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
-export function PlaceholderComponent({ }: {}): React.JSX.Element {
-  return (
-    <section className="justify-center bg-slate-300 m-5">
-      <div className="text-center">Placeholder Component</div>
-    </section>
-  )
-}
 
 export const MAIN_PAGES = {
   Home: "/",
