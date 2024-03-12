@@ -68,7 +68,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                 className="flex flex-row flex-1 grid-flow-row"
               />
             </div>
-            <div className="flex justify-center items-center">
+            <div className="flex justify-center items-center mr-5">
               <FormField
                 inputType="checkbox"
                 labelName="status_of_registry_protocol"
@@ -81,7 +81,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                   is_agree_to_release_address:
                     registryData.demographic_agree_to_release_address_to_driver,
                 })}
-                className="gap-8 flex-row"
+                className=" flex-row"
                 onChange={changeHandler}
               />
             </div>
