@@ -1,0 +1,164 @@
+import { parseChange } from "@/lib/functions";
+import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
+import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
+import Link from "next/link";
+import { ChangeEvent, MouseEvent, useState } from "react";
+import { toast } from "sonner";
+
+export const EditCell = <TData extends RowData & {id: number}, TValue>({
+  row, table
+}: CellContext<TData, TValue>) => {
+  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const data = row.original
+  const rowNo = row.index + 1
+
+  const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
+    if (e.currentTarget.name === 'edit') {
+      toggleRowEdit(row.id);
+    }
+
+    if (e.currentTarget.name === 'save') {
+      if (data === serverData[row.index]) {
+        toggleRowEdit(row.id)
+        return
+      }
+
+      const payload = JSON.stringify(data)
+
+      const promise = fetch(`${endpoint}/${data.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: payload,
+      }).catch(err => {
+        console.log("Received unexpected error while executing PATCH request:", err)
+      }).then(res => {
+        if (!res?.ok) {
+          throw `Failed to save row ${rowNo}`
+        } else {
+          saveServerData(row.index);
+          toggleRowEdit(row.id);
+          return `Sucessfully saved row ${rowNo}`
+        }
+      })
+
+      toast.promise(promise, {
+        loading: 'Saving...',
+        success: (msg) => msg,
+        error: (msg) => msg
+      })
+    }
+
+    if (e.currentTarget.name === 'cancel') {
+      revertLocalData(row.index);
+      toggleRowEdit(row.id);
+      toast.info(`Reverting changes to row ${rowNo}`)
+    }
+  };
+
+  return (
+    <div className="flex gap-5"> {
+      editedRows[row.id] ? (<>
+        <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+          <CheckCircleIcon className="h-5 hover:text-green-500" />
+        </button>
+        <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+          <XCircleIcon className="h-5 hover:text-red-500" />
+        </button>
+      </>) : (<>
+        <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+          <PencilSquareIcon className="h-5 hover:text-green-500" />
+        </button>
+        <button aria-label="Delete" name='delete' type="button">
+          <TrashIcon className="h-5 hover:text-red-500" />
+        </button>
+      </>)
+    }
+    </div>
+  )
+};
+
+export const InputCell = <TData extends RowData & { id: number} , TValue>({
+  getValue, row, column, table
+}: CellContext<TData, TValue>) => {
+  // meta contains logic (callbacks) and info (variables) passed in during
+  // column or table creation
+  const { editedRows, updateLocalData } = table.options.meta!
+  const { inputType, inputStyles, options, byID } = column.columnDef.meta!
+
+  // derive any other necessary info from CellContext
+  const rowIndex = row.index
+  const labelName = column.id
+  const initialValue = inputType === 'date' ? (getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '') : getValue()
+
+  const disabled = !editedRows[row.id]
+
+  // Keep local state within InputCell
+  const [value, setValue] = useState(initialValue)
+
+  function localChangeHandler(e: ChangeEvent) {
+    const [_, newVal] = parseChange(e, true)
+    setValue(newVal as NoInfer<TValue>)
+  }
+
+  function tableStateHandler(e: ChangeEvent) {
+    const [_, newVal] = parseChange(e)
+    if (initialValue !== newVal) updateLocalData(rowIndex, labelName, newVal)
+  }
+
+  return inputType === 'select' ? (
+    <select
+      key={value as string}
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      className={inputStyles}
+      defaultValue={value as string}
+      onChange={tableStateHandler}
+    >
+      {Object.entries(options!).map(([id, val], _) => (
+        <option 
+          key={id} 
+          value={byID ? Number(id) : val}
+        >{
+          val
+        }</option>
+      ))}
+      {!Object.values((options)!).includes(value as string) &&
+        <option 
+          hidden 
+          value={value as string}
+        >{
+          value as string
+        }</option>}
+    </select>
+  ) : (
+    <input
+      disabled={disabled}
+      title={labelName + rowIndex}
+      name={labelName}
+      checked={value as boolean}
+      className={inputStyles}
+      type={inputType || 'text'}
+      value={value as string}
+      onChange={localChangeHandler} 
+      onBlur={tableStateHandler}
+    />
+  )
+};
+
+export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  return (<input
+    title={info.column.columnDef.header as string}
+    type='date'
+    defaultValue={(info.getValue() as string)?.replace(/T\d\d(:\d\d)*$/, '')} />)
+};
+
+export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const link = info.getValue() as string
+  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
+    👓
+  </Link>
+}
+

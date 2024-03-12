@@ -16,9 +16,6 @@ SET
     anniversary_yr                                      =  "EntryYr",
     next_appointment_mo                                 =  "Next_App_Mo",
     next_appointment_yr                                 =  "Next_App_Yr",
--- + nia_status
--- + nia_status_reason
--- + nia_status_date
     subject_status_adrc_xfer                            =  src.subject_status_adrc_xfer,
     subject_status_adrc_xfer_name                       =  src.subject_status_adrc_xfer_name,
 -- + scheduling_notes

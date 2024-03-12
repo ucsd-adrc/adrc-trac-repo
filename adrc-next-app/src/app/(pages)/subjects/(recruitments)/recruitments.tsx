@@ -2,7 +2,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { PhysicianData, columns } from "./columns";
 import { useEffect, useMemo, useState } from "react";
 import {
   ENUM_FACILITATING_PROGRAM,
@@ -11,9 +10,10 @@ import {
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
-import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useTableData } from "@/lib/hooks";
+import { MedicalRecordsColumns } from "@/app/columns";
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import ParticipantReport from "./ParticipantReport"
 import { DefaultParticipantReportData, ParticipantReportData } from '@/lib/types';
@@ -29,55 +29,38 @@ export function Recruitments({
 }: {
   staffList: StaffData[];
   subjectID: number;
-}) {
-  const [tableData, setTableData] = useState<PhysicianData[]>([]);
-
+  }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => {}
   )
 
   const [data, setData] = useState<ParticipantReportData>(DefaultParticipantReportData)
 
 
   useEffect(() => {
-    (async () => {
-      const medRecords = await getDataByID(
-        subjectID, 
-        ENDPOINTS.med_records, 
-        {
-          ...DefaultMedRecordData, 
-          subject_id: subjectID
-        }) 
-      const recInfo = await getDataByID(
-        subjectID, 
-        ENDPOINTS.subject_recruitment, 
-        {
-          ...DefaultRecruitmentInfoData,
-          subject_id: subjectID
-        })
-      // convert from JSON results --> table data
-      const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
-        physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
-        org: medrecord.organization,
-        dept: medrecord.department,
-        phone: medrecord.tel_primary,
-        fax: medrecord.fax_primary,
-        sent: medrecord.request_sent,
-        reqDate: medrecord.request_date,
-        respDate: medrecord.response_date,
-        note: medrecord.request_note,
-      }));
-
-      setTableData(table_data);
-      setRecruitmentData(recInfo[0])
-    })();
+    getDataByID(
+      subjectID,
+      ENDPOINTS.subject_recruitment,
+      {
+        ...DefaultRecruitmentInfoData,
+        subject_id: subjectID
+      }
+    ).then(
+      recInfo => setRecruitmentData(recInfo[0])
+    )
   }, [setRecruitmentData, subjectID]);
 
-  const physicianSearchList = useMemo(() => 
-  staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
-  [staffList]
+
+  const tableData = useTableData<MedRecordData>(
+    subjectID,
+    ENDPOINTS.med_records,
+    DefaultMedRecordData
+  )
+
+  const physicianSearchList = useMemo(() =>
+    staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
+    [staffList]
   )
 
   const contactsBtn = <ContactsButton />;
@@ -92,16 +75,12 @@ export function Recruitments({
     </PDFDownloadLink>
   );
 
-  const faxSheetBtn = (
-    <button className="btn btn-padding self-end">Fax Sheet</button>
-  );
 
-  const physicianTable = (
-    <DataTable<PhysicianData>
-      data={tableData}
-      columns={columns}
-      setData={setTableData} /*paginated={true}*/
-    />
+  const faxSheetBtn = (
+    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
+      <button className="btn btn-padding self-end">Fax Sheet</button>
+    </a>
+    
   );
 
   return (
@@ -132,6 +111,7 @@ export function Recruitments({
               inputType="date"
               labelName="exclude_all_date"
               labelPrompt="Date Excluded"
+              disabled
               defaultValue={recruitmentData.exclude_all_date}
               onChange={changeHandler}
             />
@@ -283,7 +263,12 @@ export function Recruitments({
             />
           </div>
         </div>
-        {physicianTable}
+        <DataTable<MedRecordData>
+          initialData={tableData}
+          columns={MedicalRecordsColumns}
+          endpoint={ENDPOINTS.med_records}
+          editable
+        />
       </section>
     </div>
   );

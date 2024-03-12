@@ -6,57 +6,61 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectRegistrySelectClause = `
+var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
 SELECT
-	id,
-	naccid,
-	guid,
-	ucsd_mrn,
-	status_of_registry_protocol,
-	enrollment_date,
-	status_date,
-	demographic_study_partner,
-	demographic_study_partner_registry_id,
-	demographic_consent_caregiver,
-	demographic_agree_consent_surrogate_signed,
-	surrogate_date,
-	surrogate_name,
-	consents_homebound,
-	demographic_access_to_transportation,
-	demographic_agree_to_release_address_to_driver,
-	demographic_agree_outside_contact,
-	demographic_procedure_agree_experimental_medication,
-	demographic_procedure_consent_autopsy,
-	demographic_procedure_consent_autopsy_eyes,
-	demographic_procedure_consent_autopsy_chord,
-	demographic_procedure_agree_consent_imaging,
-	demographic_procedure_agree_consent_imaging_con,
-	demographic_procedure_agree_consent_imaging_note,
-	demographic_procedure_agree_lumbar_puncture,
-	demographic_procedure_agree_lumbar_puncture_con,
-	demographic_procedure_agree_consent_lumbar_puncture_note,
-	demographic_procedure_agree_consent_amyloid_imaging_con,
-	demographic_procedure_agree_consent_pet_note,
-	demographic_procedure_agree_consent_saliva,
-	demographic_procedure_agree_consent_saliva_con,
-	demographic_procedure_agree_consent_saliva_note,
-	demographic_procedure_agree_consent_stool,
-	demographic_procedure_agree_consent_skin_punch,
-	demographic_procedure_agree_consent_tcd_pwv,
-	dod,
-	time_died,
-	cause_of_death,
-	where_died,
-	autopsy,
-	autopsy_letter_date_sent,
-	sympathy_letter_date_sent,
-	demographic_procedure_agree_body_donation,
-	path_id,
-	non_adc_autopsy,
-	death_autopsy_notes
-`
-
-var subjectRegistryQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectRegistrySelectClause, subjectTablename, orderClause)
+	A.id,
+	A.naccid,
+	A.guid,
+	A.ucsd_mrn,
+	B.subject_referred_status_combo,
+	B.enrollment_date,
+	B.subject_referred_status_date,
+	A.demographic_study_partner,
+	A.demographic_study_partner_adrcid,
+	A.demographic_consent_caregiver,
+	A.demographic_agree_consent_surrogate_signed,
+	A.surrogate_date,
+	A.surrogate_name,
+	A.consents_homebound,
+	A.demographic_access_to_transportation,
+	A.demographic_agree_to_release_address_to_driver,
+	A.demographic_agree_outside_contact,
+	A.demographic_procedure_agree_experimental_medication,
+	A.demographic_procedure_consent_autopsy,
+	A.demographic_procedure_consent_autopsy_eyes,
+	A.demographic_procedure_consent_autopsy_chord,
+	A.demographic_procedure_agree_consent_imaging,
+	A.demographic_procedure_agree_consent_imaging_con,
+	A.demographic_procedure_agree_consent_imaging_note,
+	A.demographic_procedure_agree_lumbar_puncture,
+	A.demographic_procedure_agree_lumbar_puncture_con,
+	A.demographic_procedure_agree_consent_lumbar_puncture_note,
+	A.demographic_procedure_agree_consent_amyloid_imaging_con,
+	A.demographic_procedure_agree_consent_pet_note,
+	A.demographic_procedure_agree_consent_saliva,
+	A.demographic_procedure_agree_consent_saliva_con,
+	A.demographic_procedure_agree_consent_saliva_note,
+	A.demographic_procedure_agree_consent_stool,
+	A.demographic_procedure_agree_consent_skin_punch,
+	A.demographic_procedure_agree_consent_tcd_pwv,
+	A.dod,
+	A.time_died,
+	A.cause_of_death,
+	A.where_died,
+	A.autopsy,
+	A.autopsy_letter_date_sent,
+	A.sympathy_letter_date_sent,
+	A.demographic_procedure_agree_body_donation,
+	A.path_id,
+	A.non_adc_autopsy,
+	A.death_autopsy_notes
+FROM 
+	%s AS A LEFT JOIN
+	%s AS B ON A.id = B.subject_id
+WHERE 
+	A.id = $1 AND
+	B.protocol_id = 346
+%s`, subjectTablename, subjectReferredTablename, orderClause)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
@@ -89,21 +93,33 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 }
 
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
+	emptySubjectRegistry := domain.SubjectRegistry{}
+	oldSubjectRegistry, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update issue looking up by id [%d] %s", id, err)
+	}
 	if len(fields) == 0 {
-		return client.readByID(id)
+		return oldSubjectRegistry, err
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	query := CreateUpdateQuery(subjectTablename, subjectRegistry, fields)
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
+		subjectTablename:         {"id", "id"},
+		subjectReferredTablename: {"subject_id", "id"},
+	})
 
-	emptySubjectRegistry := domain.SubjectRegistry{}
 	subjectRegistry.ID = id
+	if err != nil {
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
+	}
 
-	if _, err := tx.NamedExec(query, subjectRegistry); err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectRegistry); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
-		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {

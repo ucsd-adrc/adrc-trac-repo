@@ -16,8 +16,7 @@ CREATE TABLE adrc.tbl_recruitment_med_record
             ON DELETE CASCADE,
     request_date                                DATE,
     response_date                               DATE,
-    request_note                                TEXT,
-    request_sent                                BOOLEAN
+    request_note                                TEXT
 );
 
 ALTER TABLE adrc.tbl_recruitment_med_record

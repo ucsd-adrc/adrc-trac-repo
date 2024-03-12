@@ -1,43 +1,20 @@
 import React from 'react';
 import { useState, useMemo, useEffect } from "react";
-import { columns } from "./long-col/columns"
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from '@/components/ui/dropdown';
 import FormField from '@/components/ui/formfield';
-import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from '@/app/constants';
+import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, 
+  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP 
+} from '@/app/constants';
 import { 
   ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
 } from "@/app/constants";
-import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData } from "@/lib/types";
-import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
-import { ENDPOINTS } from "@/app/constants";
-
-
-type VisitData = {
-  adrcYear: string,
-  udsYear: string,
-  nurseExamDate: string,
-  nurse: string,
-  neuroDate: string,
-  mdName: string,
-  psychometryDate: string,
-  psychometrist: string,
-  biometricsDate: string,
-  biometrist: string,
-  ncradCollected: string,
-  mcradSent: string,
-  localLabSent: string,
-  note: string,
-  diagnosisCallMade: string,
-  diagnosisCallNote: string,
-  diagnosisLetterSent: string,
-  feedbackLetterSent: string,
-  appointmentLetterSent: string,
-  transportationProvided: string,
-  voucherOffered: string,
-  voucherNote: string,
-};
+import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
+import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
+import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { VisitsColumns } from "@/app/columns"
+import { PopupWindow } from "./LongPopupWin"
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -123,7 +100,6 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
-  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -196,36 +172,36 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         <div className="w-1/3 p-4 flex flex-row gap-10">
           <FormField
             inputType="text"
-            labelName="nia_status"
+            labelName="subject_referred_status_combo"
             labelPrompt="NIA STATUS:"
-            labelStyles="w-[4rem]"
+            labelStyles="w-[8rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["subject_referred_status_combo"]}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
 
           <FormField
             inputType="text"
-            labelName="nia_reason"
+            labelName="subject_referred_status_reason"
             labelPrompt="NIA REASON:"
-            labelStyles="w-[4rem]"
+            labelStyles="w-[8rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["subject_referred_status_reason"]}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
 
           <FormField
-            inputType="text"
-            labelName="nia_date"
+            inputType="date"
+            labelName="subject_referred_status_date"
             labelPrompt="NIA DATE:"
-            labelStyles="w-[4rem]"
+            labelStyles="w-[8rem]"
             inputStyles="w-full"
             className="flex-1 grid"
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["subject_referred_status_date"]}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -245,7 +221,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
           <FormField
             inputType="text"
-            labelName="subject_status_adrc_xfer"
+            labelName="subject_status_adrc_xfer_name"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
             inputStyles="w-full max-w-[7rem] border rounded"
@@ -361,7 +337,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           />
 
           <Dropdown
-            labelName='down_module_need'
+            labelName='downs_module_need'
             labelPrompt='DOWN&apos;s Module Needed:'
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
@@ -388,8 +364,7 @@ export function Longitudinal({
 }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
-    ENDPOINTS.subject_longitudinal,
-    () => {}
+    ENDPOINTS.subject_longitudinal
   )
 
   useEffect(() => {
@@ -404,40 +379,51 @@ export function Longitudinal({
 
         setSubjectLongitudinal(longitudinalInfo[0])
     })();
-    }, [setSubjectLongitudinal, subjectID]);
-  const [data, setData] = useState<VisitData[]>([]);
-  console.log(subjectLongitudinal)
+  }, [setSubjectLongitudinal, subjectID]);
+
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
   [staffList]
   )
 
-  const newRow: VisitData = {
-    adrcYear: '',
-    udsYear: '',
-    nurseExamDate: '',
-    nurse: "",
-    neuroDate: '',
-    mdName: '',
-    psychometryDate: '',
-    psychometrist: '',
-    biometricsDate: '',
-    biometrist: '',
-    ncradCollected: '',
-    mcradSent: '',
-    localLabSent: '',
-    note: '',
-    diagnosisCallMade: '',
-    diagnosisCallNote: '',
-    diagnosisLetterSent: '',
-    feedbackLetterSent: '',
-    appointmentLetterSent: '',
-    transportationProvided: '',
-    voucherOffered: '',
-    voucherNote: '',
-  };
+  const physicianIdSearchList = useMemo(() => 
+  staffList.filter(staff => staff.is_active)
+    .map(getRefPhysicianIdName)
+    .sort((a, b) => a.name >= b.name ? 1 : -1)
+    .reduce((acc: { [key: number]: string }, physician) => {
+      acc[physician.id] = physician.name
+      return acc
+    }, {0: ""}),
+  [staffList]
+  )
 
+  const visitsTableData = useTableData<VisitsData>(
+    subjectID,
+    ENDPOINTS.visits,
+    DefaultVisitsData
+  )
+
+  const comboTableNames = useMemo(() => ([
+    COMBOS.yes_no_na,
+    COMBOS.yes_no_maybe,
+    COMBOS.feedback_letter_send,
+    COMBOS.compensation_made,
+    COMBOS.coordinator_loc,
+    COMBOS.md_loc,
+    COMBOS.psych_loc,
+  ]), [])
+
+  const ENUM_COMBOS = useComboData(
+    comboTableNames,
+  )
+
+  const popupParams: { 
+    togglePopup?: (show: boolean) => void,
+    setLocalData?: (newRow: VisitsData) => void,
+    physicianDropdown: {[key: number] : string},
+    subjectID: number
+    } = {physicianDropdown: physicianIdSearchList, subjectID: subjectID}
 
   return (
     
@@ -480,7 +466,7 @@ export function Longitudinal({
 
           {/* Autopsy */}
           <Dropdown
-            labelName='autospy'
+            labelName='demographic_procedure_agree_consent_autopsy_signed'
             labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -491,7 +477,7 @@ export function Longitudinal({
 
           {/* MRI */}
           <Dropdown
-            labelName='mri'
+            labelName='demographic_procedure_agree_consent_imaging_signed'
             labelPrompt='MRI:'
             labelStyles="w-[3rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -502,7 +488,7 @@ export function Longitudinal({
 
           {/* LP */}
           <Dropdown
-            labelName='lp'
+            labelName='demographic_procedure_agree_lumbar_puncture_signed'
             labelPrompt='LP:'
             labelStyles="w-[2rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -524,15 +510,17 @@ export function Longitudinal({
       </div>
      
       <div className='flex'>
-        <DataTable<VisitData>
-          data={data}
-          columns={columns}
+        <DataTable<VisitsData>
+          initialData={visitsTableData}
+          columns={VisitsColumns({
+            ...ENUM_COMBOS,
+            physicianSearchList: physicianIdSearchList
+          })}
           editable={true}
-          setData={setData}
+          component={PopupWindow}
+          componentParams={popupParams}
         />
       </div>
-
-
     </div>
   );
 }
