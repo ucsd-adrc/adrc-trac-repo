@@ -7,8 +7,7 @@ INSERT INTO adrc.tbl_recruitment_med_record
     staff_id,
     request_date,
     response_date,
-    request_note,
-    request_sent
+    request_note
 )
 SELECT
     recruitment_med_record_request_rec_id   AS id,
@@ -19,7 +18,6 @@ SELECT
     recruitment_med_record_request_date     AS request_date,
     recruitment_med_record_response_date    AS response_date,
     recruitment_med_record_request_note     AS request_note,
-    recruitment_med_record_request_sent     AS request_sent
 FROM transfer.tbl_recruitment_med_record_request
 ORDER BY recruitment_med_record_request_rec_id;
 

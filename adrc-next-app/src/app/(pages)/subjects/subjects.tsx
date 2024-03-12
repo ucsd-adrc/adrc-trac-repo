@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
-import { PlaceholderComponent, ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -18,7 +18,7 @@ import { useIndexState } from "@/lib/hooks";
 import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
-import { Longitudinal } from "./Longitudinal";
+import { Longitudinal } from "./(longitudinal)/Longitudinal";
 
 
 
@@ -241,7 +241,7 @@ export function Subjects({
   const SUBJECT_TABS = {
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
     "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
-    "⚠ Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
+    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,

@@ -4,6 +4,7 @@ import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReact
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
+import React from "react";
 
 export default function DataTable<TData extends {id: number}>({
   initialData,
@@ -11,15 +12,20 @@ export default function DataTable<TData extends {id: number}>({
   endpoint,
   editable = false,
   paginated = false,
+  component,
+  componentParams,
 }: {
   initialData: TData[]
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
+  component?: React.FC<any>
+  componentParams?: any
 }) {
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
+  const [showPopup, setShowPopup] = useState(false);
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
@@ -153,11 +159,12 @@ export default function DataTable<TData extends {id: number}>({
           editable &&
           <button
             type='button'
-            onClick={() => setLocalData(localData.concat([{id: 0} as TData]))}
+            onClick={component ? () => setShowPopup(true): () => setLocalData(localData.concat([{id: 0} as TData]))} 
             className="border rounded p-1 px-4">
             +
           </button>
         }
+        {showPopup && component ? React.createElement(component, {...componentParams, togglePopup:(show:boolean) => setShowPopup(show), setLocalData:(newRow: TData) => setLocalData(localData.concat([newRow]))}): null}
       </div>
     </div>
   )

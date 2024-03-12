@@ -14,6 +14,7 @@ import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/f
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns"
+import { PopupWindow } from "./LongPopupWin"
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -99,12 +100,15 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+<<<<<<< HEAD:adrc-next-app/src/app/(pages)/subjects/Longitudinal.tsx
   const ComboTablenames = useMemo(() => [
     COMBOS.subject_referred_status
   ], [])
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames)
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
+=======
+>>>>>>> 5367061deaf2c310f88ef32177ca0b0d218bed06:adrc-next-app/src/app/(pages)/subjects/(longitudinal)/Longitudinal.tsx
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -186,10 +190,38 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
           <FormField
             inputType="text"
+<<<<<<< HEAD:adrc-next-app/src/app/(pages)/subjects/Longitudinal.tsx
             labelName="subject_referred_status_reason"
             labelPrompt="Long Reason"
             className="flex-1 grid gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_reason}
+=======
+            labelName="subject_referred_status_combo"
+            labelPrompt="NIA STATUS:"
+            labelStyles="w-[8rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+            defaultValue={subjectLongitudinal["subject_referred_status_combo"]}
+>>>>>>> 5367061deaf2c310f88ef32177ca0b0d218bed06:adrc-next-app/src/app/(pages)/subjects/(longitudinal)/Longitudinal.tsx
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+          />
+
+          <FormField
+<<<<<<< HEAD:adrc-next-app/src/app/(pages)/subjects/Longitudinal.tsx
+            inputType="date"
+            labelName="subject_referred_status_date"
+            labelPrompt="Long Date"
+            className="flex-1 grid gap-1"
+            defaultValue={subjectLongitudinal.subject_referred_status_date}
+=======
+            inputType="text"
+            labelName="subject_referred_status_reason"
+            labelPrompt="NIA REASON:"
+            labelStyles="w-[8rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+            defaultValue={subjectLongitudinal["subject_referred_status_reason"]}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -197,9 +229,12 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
           <FormField
             inputType="date"
             labelName="subject_referred_status_date"
-            labelPrompt="Long Date"
-            className="flex-1 grid gap-1"
-            defaultValue={subjectLongitudinal.subject_referred_status_date}
+            labelPrompt="NIA DATE:"
+            labelStyles="w-[8rem]"
+            inputStyles="w-full"
+            className="flex-1 grid"
+            defaultValue={subjectLongitudinal["subject_referred_status_date"]}
+>>>>>>> 5367061deaf2c310f88ef32177ca0b0d218bed06:adrc-next-app/src/app/(pages)/subjects/(longitudinal)/Longitudinal.tsx
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
@@ -219,7 +254,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
           <FormField
             inputType="text"
-            labelName="subject_status_adrc_xfer"
+            labelName="subject_status_adrc_xfer_name"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
             inputStyles="w-full max-w-[7rem] border rounded"
@@ -265,6 +300,15 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           defaultValue={""}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+        />
+
+      <Dropdown
+          labelName='visit_location'
+          labelPrompt='Visit Location:'
+          labelStyles="w-[7rem]"
+          defaultValue={""}
+          inputStyles="w-full text-clip overflow-hidden"
+          onChange={changeHandler}
         />
 
         <FormField
@@ -326,7 +370,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           />
 
           <Dropdown
-            labelName='down_module_need'
+            labelName='downs_module_need'
             labelPrompt='DOWN&apos;s Module Needed:'
             labelStyles="w-[4rem]"
             datalist={Object.values(ENUM_YES_NO)}
@@ -353,7 +397,11 @@ export function Longitudinal({
 }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
+<<<<<<< HEAD:adrc-next-app/src/app/(pages)/subjects/Longitudinal.tsx
     ENDPOINTS.subject_longitudinal,
+=======
+    ENDPOINTS.subject_longitudinal
+>>>>>>> 5367061deaf2c310f88ef32177ca0b0d218bed06:adrc-next-app/src/app/(pages)/subjects/(longitudinal)/Longitudinal.tsx
   )
 
   useEffect(() => {
@@ -369,6 +417,7 @@ export function Longitudinal({
         setSubjectLongitudinal(longitudinalInfo[0])
     })();
   }, [setSubjectLongitudinal, subjectID]);
+
 
   const physicianSearchList = useMemo(() => 
   staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
@@ -397,11 +446,21 @@ export function Longitudinal({
     COMBOS.yes_no_maybe,
     COMBOS.feedback_letter_send,
     COMBOS.compensation_made,
+    COMBOS.coordinator_loc,
+    COMBOS.md_loc,
+    COMBOS.psych_loc,
   ]), [])
 
   const ENUM_COMBOS = useComboData(
     comboTableNames,
   )
+
+  const popupParams: { 
+    togglePopup?: (show: boolean) => void,
+    setLocalData?: (newRow: VisitsData) => void,
+    physicianDropdown: {[key: number] : string},
+    subjectID: number
+    } = {physicianDropdown: physicianIdSearchList, subjectID: subjectID}
 
   return (
     
@@ -444,7 +503,7 @@ export function Longitudinal({
 
           {/* Autopsy */}
           <Dropdown
-            labelName='autospy'
+            labelName='demographic_procedure_agree_consent_autopsy_signed'
             labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -455,7 +514,7 @@ export function Longitudinal({
 
           {/* MRI */}
           <Dropdown
-            labelName='mri'
+            labelName='demographic_procedure_agree_consent_imaging_signed'
             labelPrompt='MRI:'
             labelStyles="w-[3rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -466,7 +525,7 @@ export function Longitudinal({
 
           {/* LP */}
           <Dropdown
-            labelName='lp'
+            labelName='demographic_procedure_agree_lumbar_puncture_signed'
             labelPrompt='LP:'
             labelStyles="w-[2rem]"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
@@ -495,10 +554,10 @@ export function Longitudinal({
             physicianSearchList: physicianIdSearchList
           })}
           editable={true}
+          component={PopupWindow}
+          componentParams={popupParams}
         />
       </div>
-
-
     </div>
   );
 }

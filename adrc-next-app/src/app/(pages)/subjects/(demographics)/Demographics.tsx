@@ -11,12 +11,14 @@ import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
 
-export function Demographics({ subjectID }: { subjectID: number }) {
-  const [subjectDemographicData, setSubjectDemData, changeHandler] =
-    useChangeHandler<SubjectDemographicsData>(
-      DefaultSubjectDemographics,
-      ENDPOINTS.subject_demographic
-    );
+export function Demographics({subjectID}: {
+  subjectID: number
+}
+) {
+  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
+    DefaultSubjectDemographics,
+    ENDPOINTS.subject_demographic
+  )
 
   useEffect(() => {
     (async () => {
@@ -46,12 +48,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames);
 
-  const age =
-    new Date().getFullYear() -
-    (subjectDemographicData.dob
-      ? new Date(subjectDemographicData.dob).getFullYear()
-      : new Date().getFullYear());
-
+  console.log(subjectDemographicData)
   return (
     <div className="my-5 lg:flex">
       <div className="lg:flex">
@@ -73,19 +70,18 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex grid-flow-row"
             />
             <FormField
-              inputType="text"
+              inputType="number"
               labelName="age"
-              labelPrompt="Age"
+              labelPrompt="Age:"
               labelStyles="w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm w-[3rem]"
-              defaultValue={age}
-              onChange={changeHandler}
+              defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
               className="flex grid-flow-row"
             />
             <Dropdown
-              labelName="gender"
-              labelPrompt="Gender"
+              labelName="demographic_gender"
+              labelPrompt="Gender:"
               labelStyles="w-fit text-sm pr-3"
               datalist={COMBO_ENUM_MAP.combo_demographic_gender}
               defaultValue={subjectDemographicData.demographic_gender}
@@ -204,8 +200,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             <div className="text-xs pl-4 pt-1 w-fit flex-1">
               To Note For Education Level:
               <br />
-              0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor's
-              degree, 18 Master's degree, 20 Doctorate
+              0-11 Less than HS, 12 HS or GED, 13-15 Some college, 16 Bachelor&apos;s
+              degree, 18 Master&apos;s degree, 20 Doctorate
             </div>
           </div>
 
