@@ -250,6 +250,22 @@ export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
+export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
+  phone_primary_mobile,
+} : {
+  phone_primary_mobile: boolean,
+}) => ({
+  "phone_primary_mobile": { label: "", checked: phone_primary_mobile },
+})
+
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
+  phone_alt_mobile,
+} : {
+  phone_alt_mobile: boolean,
+}) => ({
+  "phone_alt_mobile": { label: "", checked: phone_alt_mobile },
+})
+
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   subject_contact_email_blast,
 } : {

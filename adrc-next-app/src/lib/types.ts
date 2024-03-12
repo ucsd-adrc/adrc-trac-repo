@@ -328,9 +328,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: "",
+  phone_primary_mobile: false,
   phone_alt: "",
-  phone_alt_mobile: "",
+  phone_alt_mobile: false,
   comment: "",
 };
 export type ContactsData = typeof DefaultContactsData

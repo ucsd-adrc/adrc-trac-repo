@@ -4,7 +4,8 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { 
   CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP, CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, 
-  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, ENUM_CONTACTS_SALUTATION 
+  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, ENUM_CONTACTS_SALUTATION, 
+  CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE, CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE 
 } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import {
@@ -374,15 +375,16 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelStyles="w-[5rem]"
             defaultValue={currContacts["phone_primary"]}
           />
-          <Dropdown
-            labelName={"phone_primary_mobile"}
-            labelPrompt={"Phone Primary Mobile"}
-            defaultValue={currContacts["phone_primary_mobile"]}
-            datalist={ENUM_YES_NO}
-            onChange={changeHandler}
-            inputStyles="w-12 text-clip overflow-hidden"
-            labelStyles="w-[7rem]"
-          />
+          <FormField
+              inputType="checkbox"
+              labelName="phone_primary_mobile"
+              labelPrompt="Phone Primary Mobile"
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE({
+                phone_primary_mobile: currContacts.phone_primary_mobile,
+              })}
+              onChange={changeHandler}
+              inputStyles="w-fit"
+            />
         </div>
 
         <div id="ninth_row" className="flex flex-row space-x-3 w-full">
@@ -406,15 +408,16 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelStyles="w-[5rem]"
             defaultValue={currContacts["phone_alt"]}
           />
-          <Dropdown
-            labelName={"phone_alt_mobile"}
-            labelPrompt={"Phone Alt Mobile"}
-            defaultValue={currContacts["phone_alt_mobile"]}
-            datalist={ENUM_YES_NO}
-            onChange={changeHandler}
-            inputStyles="w-12 text-clip overflow-hidden"
-            labelStyles="w-[7rem]"
-          />
+          <FormField
+              inputType="checkbox"
+              labelName="phone_alt_mobile"
+              labelPrompt="Phone Alt Mobile"
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
+                phone_alt_mobile: currContacts.phone_alt_mobile,
+              })}
+              onChange={changeHandler}
+              inputStyles="w-fit"
+            />
         </div>
 
         <div id="tenth_row" className="flex flex-row space-x-3 w-full">
