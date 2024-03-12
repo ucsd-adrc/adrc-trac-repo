@@ -62,7 +62,7 @@ export const MAIN_PAGES = {
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
-  Administration: ADMIN_URL,
+  Administration: ADMIN_URL!,
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
