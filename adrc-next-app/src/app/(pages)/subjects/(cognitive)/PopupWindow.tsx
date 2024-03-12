@@ -33,6 +33,8 @@ export const PopupWindow:React.FC<{
   const handleSave = () => {
     setLocalData(newRow);
 
+    // add POST functionality here
+
     togglePopup(false);
   }
 
