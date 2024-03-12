@@ -14,11 +14,11 @@ type CognitiveData = {
   drs_date: string;
   drs: number;
   dx_date: string;
-  dx: number; // adrc diagnosis
+  dx: string; // adrc diagnosis
   cdr_date: string;
   cdr_glob: number; // CDR
   neuro_date: string;
-  neuro_dx: number; // clinical impression
+  neuro_dx: string; // clinical impression
   visit_date: string; // Date
   lm_date: string;
   lm_immediate_recall: number;
