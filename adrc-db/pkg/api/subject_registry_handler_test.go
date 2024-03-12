@@ -165,7 +165,28 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 			wantErr:  false,
 		},
 		{
-			name:     "[5 check invalid id] id:0 (consents_homebound => true): err no rows",
+			name:     "[5 exclude_all_date trigger set] id:1 (exclude_all_protocols => True)",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[5 exclude_all_date persistence] id:1 (exclude_all_protocols => False)",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(false)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(false), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[5 exclude_all_date persistence 2] id:1 (exclude_all_protocols => True)",
+			id:       1,
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[6 check invalid id] id:0 (consents_homebound => true): err no rows",
 			id:       0,
 			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
 			expected: map[string]interface{}{"consents_homebound": domain.Bool{}},
@@ -222,6 +243,13 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
+		// {
+		// 	name:     "[exclude_all trigger check] id:13557 (ExcludeProtocols => true): success",
+		// 	id:       13557,
+		// 	payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "first_name": "John", "last_name": "Doe"},
+		// 	expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": currDate},
+		// 	wantErr:  false,
+		// },
 	}
 
 	for _, tc := range tests {

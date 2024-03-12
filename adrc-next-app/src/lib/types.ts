@@ -4,31 +4,35 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { HTMLInputTypeAttribute, HTMLProps } from "react";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
-declare module '@tanstack/react-table' {
+declare module "@tanstack/react-table" {
   interface ColumnMeta<TData extends RowData, TValue> {
     inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
-    options?: { [key: number]: string};
+    options?: { [key: number]: string };
     byID?: boolean;
   }
 }
 
 // https://tanstack.com/table/v8/docs/api/core/table#meta
-declare module '@tanstack/react-table' {
+declare module "@tanstack/react-table" {
   interface TableMeta<TData extends RowData> {
-    revertLocalData: (rowIndex: number) => void
-    saveServerData: (rowIndex: number) => void
-    toggleRowEdit: (rowId: string) => void
-    updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void
-    endpoint?: ValueOf<typeof ENDPOINTS>
-    editedRows: {[key: string]: boolean}
-    serverData: TData[]
+    revertLocalData: (rowIndex: number) => void;
+    saveServerData: (rowIndex: number) => void;
+    toggleRowEdit: (rowId: string) => void;
+    updateLocalData: (
+      rowIndex: number,
+      columnId: string,
+      value: unknown
+    ) => void;
+    endpoint?: ValueOf<typeof ENDPOINTS>;
+    editedRows: { [key: string]: boolean };
+    serverData: TData[];
   }
 }
 
-export type ComboTableName = ValueOf<typeof COMBOS>
-export type ComboDataMap = Record<ComboTableName, ComboData[]>
-export type ComboEnumMap = Record<ComboTableName, string[]>
+export type ComboTableName = ValueOf<typeof COMBOS>;
+export type ComboDataMap = Record<ComboTableName, ComboData[]>;
+export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
   id: 1,
@@ -40,30 +44,27 @@ export const DefaultSubjectData = {
   adrcid: 0,
   initials: "",
 };
-export type SubjectData = typeof DefaultSubjectData
+export type SubjectData = typeof DefaultSubjectData;
 
 export const DefaultRecruitmentInfoData = {
-    id: 0,
-    create_date: "",
-    create_by: "",
-    subject_id: 1,
-    exclude_all_protocols: false,
-    exclude_all_date: "",
-    exclude_all_reason: "",
-    referral_source_combo: "",
-    referral_is_nonprof_combo: "",
-    facilitating_program_combo: "",
-    initial_contact_date: "",
-    referring_physician_name: "",
-    referral_comments: "",
-    comments: "",
-    med_record_packet_mailed_date_1: "",
-    med_record_packet_mailed_date_2: "",
-    med_record_signed_auth_receive_date: "",
-    med_record_permission_receive_date: "",
-    med_record_enrollment_status_send_date: "",
-}
-export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData
+  id: 0,
+  create_date: "",
+  create_by: "",
+  subject_id: 1,
+  referral_source_combo: "",
+  referral_is_nonprof_combo: "",
+  facilitating_program_combo: "",
+  initial_contact_date: "",
+  referring_physician_name: "",
+  referral_comments: "",
+  comments: "",
+  med_record_packet_mailed_date_1: "",
+  med_record_packet_mailed_date_2: "",
+  med_record_signed_auth_receive_date: "",
+  med_record_permission_receive_date: "",
+  med_record_enrollment_status_send_date: "",
+};
+export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData;
 
 export const DefaultMedRecordData = {
     id: 0,
@@ -105,8 +106,8 @@ export const DefaultSubjReferredData = {
   demographic_primary_language: "",
   last_dx: "",
   contact_dx: "",
-}
-export type SubjReferredData = typeof DefaultSubjReferredData
+};
+export type SubjReferredData = typeof DefaultSubjReferredData;
 
 export const DefaultLabMriData = {
   id: 0,
@@ -120,7 +121,7 @@ export const DefaultLabMriData = {
   combo_scanner_location: "",
   vmri_analyzed: "",
   notes: "",
-}
+};
 export type LabMriData = typeof DefaultLabMriData;
 
 export const DefaultLabLpData = {
@@ -140,7 +141,7 @@ export const DefaultLabLpData = {
   local_lab_send_date: "",
   notes: "",
   clinician: "",
-}
+};
 export type LabLpData = typeof DefaultLabLpData;
 
 export const DefaultLabPetData = {
@@ -154,7 +155,7 @@ export const DefaultLabPetData = {
   combo_scan_available: "",
   combo_scan_analyzed: "",
   notes: "",
-}
+};
 export type LabPetData = typeof DefaultLabPetData;
 
 export const DefaultLabPwvData = {
@@ -167,7 +168,7 @@ export const DefaultLabPwvData = {
   adrc_visit: "",
   status: "",
   notes: "",
-}
+};
 export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
@@ -177,8 +178,8 @@ export const DefaultProtocolData = {
   end_date: "",
   title: "",
   abbreviation: "",
-}
-export type ProtocolData = typeof DefaultProtocolData
+};
+export type ProtocolData = typeof DefaultProtocolData;
 
 export const DefaultProtocolInfoData = {
   id: 0,
@@ -228,8 +229,8 @@ export const DefaultProtocolInfoData = {
   require_brain_autopsy: false,
   require_other: false,
   require_other_note: "",
-}
-export type ProtocolInfoData = typeof DefaultProtocolInfoData
+};
+export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
 export const DefaultStaffData = {
   create_data: "",
@@ -267,8 +268,8 @@ export const DefaultStaffData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
-}
-export type StaffData = typeof DefaultStaffData
+};
+export type StaffData = typeof DefaultStaffData;
 
 export const DefaultMedicalData = {
   id: 0,
@@ -298,8 +299,8 @@ export const DefaultMedicalData = {
   ad_symptomatic_memo: "",
   ms_famhxad: "",
   adhx_comment: "",
-}
-export type MedicalData = typeof DefaultMedicalData
+};
+export type MedicalData = typeof DefaultMedicalData;
 
 export const DefaultContactsData = {
   id: 0,
@@ -334,7 +335,7 @@ export const DefaultContactsData = {
   preferred_phone: "",
   comment: "",
 };
-export type ContactsData = typeof DefaultContactsData
+export type ContactsData = typeof DefaultContactsData;
 
 export const DefaultSubjectDemographics = {
     id: 0,
@@ -365,53 +366,56 @@ export const DefaultSubjectDemographics = {
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectRegistry = {
-    id: 0,
-    naccid: "",
-    guid: "0",
-    ucsd_mrn: "",
-    subject_referred_status_combo: "",
-    enrollment_date: "",
-    subject_referred_status_date: "",
-    demographic_study_partner: "",
-    demographic_study_partner_adrc_id: 0,
-    demographic_consent_caregiver: "",
-    demographic_agree_consent_surrogate_signed: "",
-    surrogate_date: "",
-    consents_homebound: false,
-    demographic_access_to_transportation: true,
-    demographic_agree_to_release_address_to_driver: false,
-    demographic_agree_outside_contact: "",
-    demographic_procedure_agree_experimental_medication: "",
-    demographic_procedure_consent_autopsy: "",
-    demographic_procedure_consent_autopsy_eyes: "",
-    demographic_procedure_consent_autopsy_chord: "",
-    demographic_procedure_agree_consent_imaging: "",
-    demographic_procedure_agree_consent_imaging_con: "",
-    demographic_procedure_agree_consent_imaging_note: "",
-    demographic_procedure_agree_lumbar_puncture: "",
-    demographic_procedure_agree_lumbar_puncture_con: "",
-    demographic_procedure_agree_consent_lumbar_puncture_note: "",
-    demographic_procedure_agree_consent_amyloid_imaging: "",
-    demographic_procedure_agree_consent_amyloid_imaging_con: "",
-    demographic_procedure_agree_consent_pet_note: "",
-    demographic_procedure_agree_consent_saliva: "",
-    demographic_procedure_agree_consent_saliva_con: "",
-    demographic_procedure_agree_consent_saliva_note: "",
-    demographic_procedure_agree_consent_stool: "",
-    demographic_procedure_agree_consent_skin_punch: "",
-    demographic_procedure_agree_consent_tcd_pwv: "",
-    demographic_consent_comment: "",
-    dod: "",
-    time_died: "",
-    cause_of_death: "",
-    where_died: "",
-    autopsy: "",
-    autopsy_letter_date_sent: "",
-    sympathy_letter_date_sent: "",
-    demographic_procedure_agree_body_donation: "",
-    path_id: "",
-    non_adc_autopsy: false,
-    death_autopsy_notes: "",
+  id: 0,
+  exclude_all_protocols: false,
+  exclude_all_date: "",
+  exclude_all_reason: "",
+  naccid: "",
+  guid: "0",
+  ucsd_mrn: "",
+  subject_referred_status_combo: "",
+  enrollment_date: "",
+  subject_referred_status_date: "",
+  demographic_study_partner: "",
+  demographic_study_partner_adrc_id: 0,
+  demographic_consent_caregiver: "",
+  demographic_agree_consent_surrogate_signed: "",
+  surrogate_date: "",
+  consents_homebound: false,
+  demographic_access_to_transportation: true,
+  demographic_agree_to_release_address_to_driver: false,
+  demographic_agree_outside_contact: "",
+  demographic_procedure_agree_experimental_medication: "",
+  demographic_procedure_consent_autopsy: "",
+  demographic_procedure_consent_autopsy_eyes: "",
+  demographic_procedure_consent_autopsy_chord: "",
+  demographic_procedure_agree_consent_imaging: "",
+  demographic_procedure_agree_consent_imaging_con: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_lumbar_puncture: "",
+  demographic_procedure_agree_lumbar_puncture_con: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_amyloid_imaging: "",
+  demographic_procedure_agree_consent_amyloid_imaging_con: "",
+  demographic_procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_consent_saliva: "",
+  demographic_procedure_agree_consent_saliva_con: "",
+  demographic_procedure_agree_consent_saliva_note: "",
+  demographic_procedure_agree_consent_stool: "",
+  demographic_procedure_agree_consent_skin_punch: "",
+  demographic_procedure_agree_consent_tcd_pwv: "",
+  demographic_consent_comment: "",
+  dod: "",
+  time_died: "",
+  cause_of_death: "",
+  where_died: "",
+  autopsy: "",
+  autopsy_letter_date_sent: "",
+  sympathy_letter_date_sent: "",
+  demographic_procedure_agree_body_donation: "",
+  path_id: "",
+  non_adc_autopsy: false,
+  death_autopsy_notes: "",
 };
 
 export type SubjectRegistryData = typeof DefaultSubjectRegistry;
@@ -523,8 +527,8 @@ export const DefaultStaffInfoData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
-} 
-export type StaffInfoData = typeof DefaultStaffInfoData
+};
+export type StaffInfoData = typeof DefaultStaffInfoData;
 
 export const DefaultCognitiveData = {
   id: 0,
@@ -555,14 +559,14 @@ export const DefaultCognitiveData = {
   cog_comment: "",
   moca_mis: 0,
   t_moca: 0,
-}
+};
 export type CognitiveData = typeof DefaultCognitiveData
 
 export const DefaultComboData = {
   id: 0,
-  enum: ""
-}
-export type ComboData = typeof DefaultComboData
+  enum: "",
+};
+export type ComboData = typeof DefaultComboData;
 
 export const DefaultAutopsyReportData = {
   id: "",
@@ -583,26 +587,21 @@ export const DefaultAutopsyReportData = {
   address_street2: "",
   address_city: "",
   address_state: "",
-  address_zip: ""
-}
+  address_zip: "",
+};
 
-export type AutopsyReportData = typeof DefaultAutopsyReportData
+export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export type NamedData = {
-    first_name: string;
-    middle_name: string;
-    last_name: string;
-    credentials?: string;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  credentials?: string;
 };
 
 // TODO: remove after refactoring all usages to use definition in functions.ts
 export function getFullName(data: NamedData) {
-  return ([
-    data.first_name,
-    data.middle_name,
-    data.last_name
-  ] as string[])
-    .filter(a => a)
-    .join(' ')
+  return ([data.first_name, data.middle_name, data.last_name] as string[])
+    .filter((a) => a)
+    .join(" ");
 }
-

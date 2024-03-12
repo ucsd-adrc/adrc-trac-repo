@@ -9,12 +9,15 @@ import (
 var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
 SELECT
 	A.id,
+    B.exclude_all_protocols,
+    B.exclude_all_date,
+    B.exclude_all_reason,
 	A.naccid,
 	A.guid,
 	A.ucsd_mrn,
-	B.subject_referred_status_combo,
-	B.enrollment_date,
-	B.subject_referred_status_date,
+	C.subject_referred_status_combo,
+	C.enrollment_date,
+	C.subject_referred_status_date,
 	A.demographic_study_partner,
 	A.demographic_study_partner_adrcid,
 	A.demographic_consent_caregiver,
@@ -56,11 +59,12 @@ SELECT
 	A.death_autopsy_notes
 FROM 
 	%s AS A LEFT JOIN
-	%s AS B ON A.id = B.subject_id
+	%s AS B ON A.id = B.subject_id LEFT JOIN
+	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	B.protocol_id = 346
-%s`, subjectTablename, subjectReferredTablename, orderClause)
+	C.protocol_id = 346
+%s`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename, orderClause)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
@@ -106,6 +110,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
 		subjectTablename:         {"id", "id"},
 		subjectReferredTablename: {"subject_id", "id"},
+		recruitmentInfoTablename: {"subject_id", "id"},
 	})
 
 	subjectRegistry.ID = id

@@ -306,6 +306,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 }
                 inputStyles="text-sm border shadow-sm"
                 onChange={changeHandler}
+                className="flex "
               />
               <Dropdown
                 labelName="demographic_language_caregiver"
@@ -317,6 +318,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 }
                 inputStyles="w-[25rem] text-sm border shadow-sm"
                 onChange={changeHandler}
+                // className="flex flex-1 grid-flow-row"
               />
               <Dropdown
                 labelName="subject_contact_type"
@@ -326,6 +328,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 defaultValue={subjectDemographicData.subject_contact_type}
                 inputStyles="w-[25rem] text-sm border shadow-sm"
                 onChange={changeHandler}
+                // className="flex flex-1 grid-flow-row"
               />
             </div>
           </div>

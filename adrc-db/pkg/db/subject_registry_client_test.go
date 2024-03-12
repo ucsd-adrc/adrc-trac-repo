@@ -146,7 +146,28 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 			wantErr:         false,
 		},
 		{
-			name:            "[5 check invalid id] id:0 (consents_homebound: true): err no rows",
+			name:            "[5 exclude_all_date trigger set] id:1 (exclude_all_protocols => True)",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[5 exclude_all_date persistence] id:1 (exclude_all_protocols => False)",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewBool(false)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(false), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[5 exclude_all_date persistence 2] id:1 (exclude_all_protocols => True)",
+			id:              1,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "enrollment_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[6 check invalid id] id:0 (consents_homebound: true): err no rows",
 			id:              0,
 			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
 			expectedFields:  map[string]interface{}{"consents_homebound": domain.Bool{}},
@@ -198,6 +219,11 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 		{
 			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
 			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something"), FirstName: "John", LastName: "Doe"},
+			wantErr:         false,
+		},
+		{
+			name:            "New - ExcludeAll -> true",
+			subjectRegistry: domain.SubjectRegistry{ID: 13557, ExcludeAll: domain.NewBool(true)},
 			wantErr:         false,
 		},
 	}
