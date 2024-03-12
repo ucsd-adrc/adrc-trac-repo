@@ -94,7 +94,7 @@ SELECT
     src.subject_rec_id  AS subject_id,
     src.protocol_rec_id AS protocol_id,
     src."dateScanned"   AS scanned_date,
-    src.image_type      AS combo_pet_image_type,
+    src.image_type      AS combo_pet_image_type
     -- src.image_available AS combo_scan_available
 FROM transfer.tbl_subject_lab_amyloid AS src;
 SELECT SETVAL('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
