@@ -77,7 +77,6 @@ export const DefaultMedRecordData = {
     department: "",
     tel_primary: "",
     fax_primary: "",
-    request_sent: false,
     request_date: "",
     response_date: "",
     request_note: "",
@@ -340,6 +339,7 @@ export type ContactsData = typeof DefaultContactsData
 export const DefaultSubjectDemographics = {
     id: 0,
     dob: "",
+    age: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",
     demographic_marital_status_combo: "",
@@ -350,7 +350,7 @@ export const DefaultSubjectDemographics = {
     demographic_race_additional: "",
     hispanic: "",
     demographic_country_origin: "",
-    education_level: 0,
+    education_level: "",
     education_comment: "",
     demographic_language_1: "",
     demographic_language_1_degree: "",
@@ -362,7 +362,6 @@ export const DefaultSubjectDemographics = {
     demographic_language_caregiver: "",
     subject_contact_type: "",
 };
-
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
 export const DefaultSubjectRegistry = {
@@ -440,14 +439,15 @@ export const DefaultSubjectLongitudinal = {
 	subject_referred_status_date: "",
 	subject_status_adrc_xfer: {Bool:false, Valid:true},
 	subject_status_adrc_xfer_name: "",
-	// + SchedlingNotes
-	// + AdrcYear
-	// + VisitLocation
+	// + scheduling_notes
+  // + adrc_year
+  // + visit_location
 	visit_notes: "",
 	informant: "",
 	dual_language_testing_required: {Bool:false, Valid:true},
 	ftd_forms: "",
 	dlb_forms: "",
+  // + downs_module_needed
 };
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
@@ -459,10 +459,13 @@ export const DefaultVisitsData = {
 	uds_yr:0,
 	exam_date: "",
 	visit_coordinator: 0,
+  coordinator_location: "",
 	neuro_date: "",
 	visit_md: 0,
+  md_location: "",
 	psych_date: "",
 	visit_psychometrist: 0,
+  psychometrist_location: "",
 	biometrics_date: "", 
 	visit_biometrist: 0,
 	ncrad_date_collected: "",
