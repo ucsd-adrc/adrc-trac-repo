@@ -15,32 +15,24 @@ import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
 import { PrintButton } from "./PrintButton";
 
-export default function Registry({
-  subjectID,
-}: {
-  subjectID: number;
-}) {
-  const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
-    DefaultSubjectRegistry,
-    ENDPOINTS.subject_registry,
-  );
+export default function Registry({ subjectID }: { subjectID: number }) {
+  const [registryData, setRegistryData, changeHandler] =
+    useChangeHandler<SubjectRegistryData>(
+      DefaultSubjectRegistry,
+      ENDPOINTS.subject_registry
+    );
 
   useEffect(() => {
     (async () => {
-      const regInfo = await getDataByID(
-        subjectID,
-        ENDPOINTS.subject_registry,
-        {
-          ...DefaultSubjectRegistry,
-          subject_id: subjectID,
-        })
+      const regInfo = await getDataByID(subjectID, ENDPOINTS.subject_registry, {
+        ...DefaultSubjectRegistry,
+        subject_id: subjectID,
+      });
       setRegistryData(regInfo[0]);
     })();
   }, [setRegistryData, subjectID]);
 
-  const comboTableNames = useMemo(() => ([
-    COMBOS.subject_referred_status,
-  ]), []);
+  const comboTableNames = useMemo(() => [COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames);
 
   return (
@@ -48,32 +40,51 @@ export default function Registry({
       {/* NAACCR */}
       <div className="bg-white p-4 border border-black rounded-md">
         <div className="text-base font-bold">Registry Profile</div>
-        <div className="flex flex-row px-5 pt-3 pb-5 lg:gap-10 gap-3 flex-wrap">
-          <div className="flex flex-row ">
-            <FormField
-              inputType="checkbox"
-              labelName="recruitment_exclude_all_protocols"
-              labelPrompt="Exclude from ALL Studies"
-              labelStyles="bg-red-300 text-red-700 font-bold w-[fit] text-sm h-fit p-0.5"
-              inputStyles="text-sm"
-              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
-                exclude_all_protocols: registryData.exclude_all_protocols,
-              })}
-              key={registryData.exclude_all_protocols ? 0 : 1}
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
-            <FormField
-              inputType="date"
-              labelName="exclude_all_date"
-              labelPrompt="Date Excluded"
-              disabled
-              labelStyles="w-[fit] text-sm pr-3"
-              inputStyles="w-[16rem] text-sm border shadow-sm"
-              defaultValue={registryData.exclude_all_date}
-              onChange={changeHandler}
-              className="flex flex-row flex-1 grid-flow-row"
-            />
+        <div className="flex flex-row pt-3 pb-5 lg:gap-10 gap-3 flex-wrap">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-row ">
+              <FormField
+                inputType="checkbox"
+                labelName="recruitment_exclude_all_protocols"
+                labelPrompt="Exclude from ALL Studies"
+                labelStyles="bg-red-300 text-red-700 font-bold w-[fit] text-sm h-fit p-0.5"
+                inputStyles="text-sm"
+                checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
+                  exclude_all_protocols: registryData.exclude_all_protocols,
+                })}
+                key={registryData.exclude_all_protocols ? 0 : 1}
+                onChange={changeHandler}
+                className="flex flex-row flex-1 grid-flow-row"
+              />
+              <FormField
+                inputType="date"
+                labelName="exclude_all_date"
+                labelPrompt="Date Excluded"
+                disabled
+                labelStyles="w-[fit] text-sm pr-3"
+                inputStyles="w-[16rem] text-sm border shadow-sm"
+                defaultValue={registryData.exclude_all_date}
+                onChange={changeHandler}
+                className="flex flex-row flex-1 grid-flow-row"
+              />
+            </div>
+            <div className="flex justify-center items-center">
+              <FormField
+                inputType="checkbox"
+                labelName="status_of_registry_protocol"
+                labelPrompt=""
+                inputStyles="text-sm"
+                checkOptionsMap={CHECK_STATUS_REGISTRY_MAP({
+                  is_homebound: registryData.consents_homebound,
+                  is_notransportation:
+                    registryData.demographic_access_to_transportation,
+                  is_agree_to_release_address:
+                    registryData.demographic_agree_to_release_address_to_driver,
+                })}
+                className="gap-8 flex-row"
+                onChange={changeHandler}
+              />
+            </div>
           </div>
           <div className="flex-1 grid">
             <FormField
@@ -92,7 +103,7 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <FormField
             inputType="text"
             labelName="naccid"
@@ -128,7 +139,7 @@ export default function Registry({
         <hr />
 
         {/* Status */}
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="subject_referred_status_combo"
             labelPrompt="Status of Registry Protocol"
@@ -168,7 +179,7 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="demographic_study_partner"
             labelPrompt="Study Partner"
@@ -204,7 +215,7 @@ export default function Registry({
         <hr />
 
         <div className="flex flex-col gap-3">
-          <div className="flex flex-row lg:gap-10 gap-3 px-5 pt-5 flex-wrap">
+          <div className="flex flex-row lg:gap-10 gap-3 pt-5 flex-wrap">
             <Dropdown
               labelName="demographic_agree_consent_surrogate_signed"
               labelPrompt="Agree to Surrogate (signed)"
@@ -238,30 +249,13 @@ export default function Registry({
               className="flex flex-row flex-1 grid-flow-row"
             />
           </div>
-          <div className="flex justify-center">
-            <FormField
-              inputType="checkbox"
-              labelName="status_of_registry_protocol"
-              labelPrompt=""
-              inputStyles="text-sm"
-              checkOptionsMap={CHECK_STATUS_REGISTRY_MAP({
-                is_homebound: registryData.consents_homebound,
-                is_notransportation:
-                  registryData.demographic_access_to_transportation,
-                is_agree_to_release_address:
-                  registryData.demographic_agree_to_release_address_to_driver,
-              })}
-              className="gap-5 w-max  flex-row justify-center items-center"
-              onChange={changeHandler}
-            />
-          </div>
         </div>
       </div>
 
       {/* Agreement */}
       <div className="bg-white p-4 border border-black rounded-md">
         <div className="text-base font-bold">Agreements</div>
-        <div className="flex flex-row lg:gap-10 gap-3 px-5 pt-3 pb-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 pt-3 pb-5 flex-wrap">
           <Dropdown
             labelName="demographic_agree_outside_contact"
             labelPrompt="Agree to Outside Studies"
@@ -274,7 +268,7 @@ export default function Registry({
           />
           <Dropdown
             labelName="demographic_procedure_agree_experimental_medication"
-            labelPrompt="Agree to Exper Meds"
+            labelPrompt="Agree to Experimental Meds"
             labelStyles="w-fit text-sm pr-3"
             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
             defaultValue={
@@ -288,7 +282,17 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
+          <Dropdown
+            labelName="demographic_procedure_consent_autopsy"
+            labelPrompt="Agree to Brain Donation"
+            labelStyles="w-fit text-sm pr-3"
+            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            defaultValue={registryData.demographic_procedure_consent_autopsy}
+            inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
+            onChange={changeHandler}
+            className="flex flex-row flex-1 grid-flow-row"
+          />
           <Dropdown
             labelName="demographic_procedure_consent_autopsy_eyes "
             labelPrompt="Agree to Eye Donation"
@@ -313,21 +317,11 @@ export default function Registry({
             onChange={changeHandler}
             className="flex flex-row flex-1 grid-flow-row"
           />
-          <Dropdown
-            labelName="demographic_procedure_consent_autopsy"
-            labelPrompt="Agree to Autopsy"
-            labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-            defaultValue={registryData.demographic_procedure_consent_autopsy}
-            inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
-            onChange={changeHandler}
-            className="flex flex-row flex-1 grid-flow-row"
-          />
         </div>
 
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_imaging"
             labelPrompt="Agree to MRI Scan"
@@ -368,7 +362,7 @@ export default function Registry({
         </div>
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_lumbar_puncture"
             labelPrompt="Agree to LP Scan"
@@ -410,7 +404,7 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-10 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_amyloid_imaging"
             labelPrompt="Agree to PET Scan"
@@ -451,7 +445,7 @@ export default function Registry({
 
         <hr />
 
-        <div className="flex flex-row lg:gap-8 gap-3 p-5 flex-wrap">
+        <div className="flex flex-row lg:gap-8 gap-3 py-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_saliva"
             labelPrompt="Agree to Saliva"
@@ -466,7 +460,7 @@ export default function Registry({
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_saliva_con"
-            labelPrompt="SALV contraindiction"
+            labelPrompt="Saliva contraindiction"
             labelStyles="w-fit text-sm pr-3"
             datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
             defaultValue={
@@ -479,7 +473,7 @@ export default function Registry({
           <FormField
             inputType="text"
             labelName="demographic_procedure_agree_consent_saliva_note"
-            labelPrompt="SAL NOTE:"
+            labelPrompt="Saliva NOTE:"
             labelStyles="w-fit text-sm pr-3"
             inputStyles="border shadow-sm"
             defaultValue={
@@ -490,7 +484,7 @@ export default function Registry({
           />
         </div>
         <hr />
-        <div className="flex flex-row lg:gap-8 gap-3 px-5 pt-5 flex-wrap">
+        <div className="flex flex-row lg:gap-8 gap-3 pt-5 flex-wrap">
           <Dropdown
             labelName="demographic_procedure_agree_consent_stool"
             labelPrompt="Agree to Stool"
@@ -520,7 +514,7 @@ export default function Registry({
 
       <div className="bg-white p-4 border border-black rounded-md">
         <div className="text-base font-bold">Death</div>
-        <div className="flex flex-row lg:gap-10 gap-3 px-5 pt-3 flex-wrap">
+        <div className="flex flex-row lg:gap-10 gap-3 pt-3 flex-wrap">
           <div className="flex flex-col gap-3 flex-1">
             <FormField
               inputType="date"
@@ -622,7 +616,7 @@ export default function Registry({
           </div>
         </div>
 
-        <div className="flex flex-row lg:gap-8 gap-3 px-5 pt-5 flex-wrap">
+        <div className="flex flex-row lg:gap-8 gap-3 pt-5 flex-wrap">
           <FormField
             inputType="textarea"
             labelName="death_autopsy_notes"
