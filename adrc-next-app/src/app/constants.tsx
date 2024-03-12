@@ -1,8 +1,8 @@
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
 const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
-const ADMIN_URL = process.env.ADMIN_URL??"/administration"
 
 export const ENDPOINTS = {
   subjects: `${SERVER_URL}/subject`,
