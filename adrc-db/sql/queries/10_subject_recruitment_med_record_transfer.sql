@@ -17,7 +17,7 @@ SELECT
     staff_rec_id                            AS staff_id,
     recruitment_med_record_request_date     AS request_date,
     recruitment_med_record_response_date    AS response_date,
-    recruitment_med_record_request_note     AS request_note,
+    recruitment_med_record_request_note     AS request_note
 FROM transfer.tbl_recruitment_med_record_request
 ORDER BY recruitment_med_record_request_rec_id;
 
