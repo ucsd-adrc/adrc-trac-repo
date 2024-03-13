@@ -5,33 +5,6 @@ import { resolveParam } from "@/lib/utils";
 import { DefaultProtocolData, DefaultStaffData, DefaultSubjectData, ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { getData } from "@/lib/functions";
 
-type JsonResponse = {
-  data: ProtocolData[]
-}
-
-async function getProtocolData() {
-  // async fetch on protocols endpoint
-  const res = await fetch(
-    `${ENDPOINTS.protocols}`,
-    { cache: "no-cache" }
-  ).catch(err => console.log(err))
-
-  // log unsuccessful requests
-  if (!res?.ok) {
-    console.log(`Failed to fetch ${ENDPOINTS.protocols}: ${res?.status}`)
-    return [DefaultProtocolData]
-  }
-
-  // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const resp: Promise<JsonResponse> = await res?.json()
-
-  // retrieve data from response
-  const protocolList = (await resp)?.data
-
-  // return serversideprop (data)
-  return protocolList
-}
-
 // server-side component wrapper for the Subject page
 // - uses server caching and prerending for faster page loadup
 export default async function Wrapper({
