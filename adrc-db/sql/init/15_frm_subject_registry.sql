@@ -47,7 +47,7 @@ ADD COLUMN death_autopsy_notes                                         TEXT;
 ALTER TABLE adrc.tbl_subject_referred
 ADD COLUMN enrollment_date                                             DATE;
 
-CREATE OR REPLACE FUNCTION fn_set_enrollment_date()
+CREATE OR REPLACE FUNCTION adrc.fn_set_enrollment_date()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$ 
@@ -61,14 +61,14 @@ CREATE TRIGGER tgr_enrollment_date
 BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (NEW.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND NEW.enrollment_date IS NULL)
-EXECUTE FUNCTION fn_set_enrollment_date();
+EXECUTE FUNCTION adrc.fn_set_enrollment_date();
 
 ALTER TABLE adrc.tbl_recruitment
 ADD COLUMN exclude_all_protocols                    BOOLEAN,
 ADD COLUMN exclude_all_date                         DATE,
 ADD COLUMN exclude_all_reason                       TEXT;
 
-CREATE OR REPLACE FUNCTION fn_set_exclude_all_date()
+CREATE OR REPLACE FUNCTION adrc.fn_set_exclude_all_date()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
@@ -82,7 +82,7 @@ CREATE OR REPLACE TRIGGER tgr_exclude_all_date
 BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
 FOR EACH ROW
 WHEN (new.exclude_all_protocols AND new.exclude_all_date IS NULL)
-EXECUTE FUNCTION fn_set_exclude_all_date();
+EXECUTE FUNCTION adrc.fn_set_exclude_all_date();
 
 -- removal requested after initial TABLE definition
 -- ALTER TABLE adrc.tbl_subject
