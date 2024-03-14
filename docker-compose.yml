@@ -24,7 +24,9 @@ services:
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
+      # Location for Postgres init scripts
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
+      # Location for Postgres data
       - ./adrc-db/sql/data:/var/lib/postgresql/data
     healthcheck:
       test:
@@ -53,8 +55,6 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
-    networks:
-      - adrc-net
   web:
     container_name: "adrc-web"
     image: actri-adrc-web:0.7.0
@@ -64,8 +64,6 @@ services:
       - "${NEXT_PORT}:3000"
     depends_on:
      - api
-    networks:
-      - adrc-net
   dashboard:
     container_name: "adrc-pgadmin"
     image: dpage/pgadmin4:7.8
@@ -80,8 +78,6 @@ services:
     volumes:
       - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
       - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
-    networks:
-      - adrc-net
     healthcheck:
       test:
         [
