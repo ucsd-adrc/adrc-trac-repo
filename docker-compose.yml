@@ -25,8 +25,6 @@ services:
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
-    networks:
-      - adrc-net
     healthcheck:
       test:
         [
@@ -55,8 +53,6 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
-    networks:
-      - adrc-net
   web:
     container_name: "adrc-web"
     build:
@@ -65,8 +61,6 @@ services:
      - 3000:3000
     depends_on:
      - api
-    networks:
-      - adrc-net
   dashboard:
     container_name: "adrc-pgadmin"
     image: dpage/pgadmin4:7.8
@@ -81,8 +75,6 @@ services:
     volumes:
       - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
       - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
-    networks:
-      - adrc-net
     healthcheck:
       test:
         [
@@ -95,8 +87,3 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
-networks:
-  adrc-net:
-    external: true
-    name: adrc-net
