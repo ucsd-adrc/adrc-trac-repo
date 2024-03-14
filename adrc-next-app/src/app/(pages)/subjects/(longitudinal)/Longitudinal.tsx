@@ -100,6 +100,15 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+
+  const comboTableNames = useMemo(() => ([
+    COMBOS.center,
+  ]), [])
+
+  const ENUM_COMBOS = useComboData(
+    comboTableNames,
+  )
+
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
       {/* Mini Section */}
@@ -219,16 +228,15 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             onChange={changeHandler}
           />
 
-          <FormField
-            inputType="text"
-            labelName="subject_status_adrc_xfer_name"
+          <Dropdown
+            labelName='subject_status_adrc_xfer_name'
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
+            datalist={ENUM_COMBOS.combo_center}
+            defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
             inputStyles="w-full max-w-[7rem] border rounded"
             className="flex-1 grid"
-            defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
+            onChange={changeHandler}
           />
         </div>
 
