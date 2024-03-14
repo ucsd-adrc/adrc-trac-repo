@@ -75,7 +75,6 @@ services:
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     volumes:
       - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
-      - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
     healthcheck:
       test:
         [
