@@ -9,9 +9,6 @@ type RecruitmentInfo struct {
 	CreateDate                 NullDate   `json:"create_date" validate:"omitempty"`
 	CreateBy                   NullString `json:"create_by" validate:"omitempty"`
 	SubjectID                  int64      `json:"subject_id" validate:"required"`
-	ExcludeAll                 Bool       `json:"exclude_all_protocols"`
-	ExcludeProtocolsDate       NullDate   `json:"exclude_all_date" validate:"omitempty"`
-	ExcludeProtocolsReason     string     `json:"exclude_all_reason"`
 	ReferralSourceCombo        string     `json:"referral_source_combo" validate:"omitempty"`
 	ReferralIsNonProfCombo     string     `json:"referral_is_nonprof_combo"`
 	FacilitatingProgramIDCombo string     `json:"facilitating_program_combo" validate:"omitempty"`

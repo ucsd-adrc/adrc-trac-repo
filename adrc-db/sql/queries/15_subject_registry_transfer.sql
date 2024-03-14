@@ -2,10 +2,8 @@ UPDATE adrc.tbl_subject AS dest
 SET
     guid                                                        = "GUID",
     ucsd_mrn                                                    = "subject_demographic_UCSD_med_rec_number",
-    status_of_registry_protocol                                 = subject_demographic_consent_contact,
-    status_date                                                 = subject_demographic_consent_date,
     demographic_study_partner                                   = subject_demographic_study_partner,
-    demographic_study_partner_registry_id                       = "Informant",
+    demographic_study_partner_adrcid                            = "Informant",
     demographic_consent_caregiver                               = subject_demographic_consent_caregiver,
     demographic_agree_consent_surrogate_signed                  = subject_demographic_agree_consent_surrogate_signed,
     surrogate_date                                              = "Surrogate_Date",
@@ -44,5 +42,13 @@ SET
     death_autopsy_notes                                         = patient_type_notes
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
+
+UPDATE adrc.tbl_recruitment AS src
+SET
+    exclude_all_protocols                   = "ExcludeAll",
+    exclude_all_date                        = recruitment_excluded_all_protocols_date,
+    exclude_all_reason                      = recruitment_excluded_all_protocols_reason
+FROM transfer.tbl_recruitment AS A
+WHERE src.subject_id = A.subject_rec_id;
 
 SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));

@@ -22,9 +22,11 @@ INSERT INTO adrc.tbl_staff
     is_promatora,
     tel_primary,
     tel_primary_ext,
-    -- + tel_primary_note
+    tel_primary_note,
     fax_primary,
     fax_primary_note,
+    med_record_tel,
+    med_record_fax,
     email_primary,
     email_alternate,
     staff_url,
@@ -45,7 +47,7 @@ SELECT
     COALESCE(staff_lname, '')   AS last_name,
     staff_credential            AS credentials,
     D.enum                      AS staff_type_combo, 
-    staff_organization          AS organization,
+    A.staff_organization        AS organization,
     staff_department            AS department,
     staff_medical_group         AS medical_group, 
     outreach_speciality         AS outreach_speciality, 
@@ -59,9 +61,11 @@ SELECT
     staff_prom_ck               AS is_promatora,
     staff_tel_primary           AS tel_primary,
     staff_tel_primary_ext       AS tel_primary_ext, 
-    -- + tel_primary_note
+    staff_tel_primary_note      AS tel_primary_note,
     staff_tel_fax_primary       AS fax_primary,
     staff_tel_fax_primary_note  AS fax_primary_note,
+    E.mr_tel                    AS med_record_tel,
+    E.mr_fax                    AS med_record_fax,
     staff_email_primary         AS email_primary, 
     staff_email_alternate       AS email_alternate, 
     staff_url                   AS staff_url,  
@@ -80,6 +84,8 @@ LEFT JOIN adrc.combo_staff_location AS C
     AND B.location_room = C.room
 LEFT JOIN adrc.combo_staff_type AS D
     ON A.staff_type_rec_id = D.id
+LEFT JOIN transfer.tbl_medical_record AS E
+    ON A.staff_organization = E.staff_organization
 ORDER BY staff_rec_id;
 
 SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));

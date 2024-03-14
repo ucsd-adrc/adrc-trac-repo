@@ -1,7 +1,4 @@
 ALTER TABLE adrc.tbl_recruitment
-ADD COLUMN exclude_all_protocols                    BOOLEAN,
-ADD COLUMN exclude_all_date                         DATE,
-ADD COLUMN exclude_all_reason                       TEXT,
 ADD COLUMN referral_source_combo                    VARCHAR(255),
 ADD COLUMN referral_is_nonprof_combo                VARCHAR(255),
 ADD COLUMN facilitating_program_combo               VARCHAR(255),

@@ -4,18 +4,17 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
-export function getRefPhysicianName(data: StaffData) {
+export function getRefPhysicianName(data: NamedData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
 }
 
-export function getInvestigatorName(data: StaffData) {
-  return `${data.last_name}, ${data.first_name} ${data.credentials}`
+export function getRefPhysicianIdName(data: StaffData) {
+  return {id: data.id,
+          name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`}
 }
 
-export function getFullName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
+export function getClinicianName(data: NamedData) {
+  return `${data.last_name}, ${data.first_name} ${data.credentials}`
 }
 
 export function getInitials(data: NamedData) {
@@ -115,7 +114,28 @@ export async function getDataByID<Data>(
   return data
 }
 
-export function parseChange<Data extends { id: number }>(
+export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, isLocal = false) {
+    const { name, value, checked, type } = (event.target as HTMLInputElement)
+    const newVal = (() => {
+      switch (type) {
+        case 'checkbox':
+          return checked
+        case 'select-one':
+          return /^\d+$/.test(value) ? Number(value) : String(value)
+        case 'number':
+        case 'radio':
+          return Number(value)
+        case 'date':
+          return isLocal ? value : `${value}T00:00`
+        default:
+          return value
+      }
+    })()
+
+    return [ name, newVal ]
+}
+
+export function parseEvent<Data extends { id: number }>(
   currData: Data,
   event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
 ) {
@@ -130,23 +150,8 @@ export function parseChange<Data extends { id: number }>(
     }
 
     // otherwise, trigger on any Focus (blur) event
-    const { name, value, checked, type } = (event.target as HTMLInputElement)
+    const [name, newVal] = parseChange(event)
     const fieldname = (name as keyof Data)
-    const newVal = (() => {
-      switch (type) {
-        case 'checkbox':
-          return checked
-        case 'select-one':
-          return /^\d+$/.test(value) ? Number(value) : String(value)
-        case 'number':
-        case 'radio':
-          return Number(value)
-        case 'date':
-          return `${value}T00:00:00`
-        default:
-          return value
-      }
-    })()
 
     // require change to target to trigger update
     if (currData[fieldname] === newVal) {
@@ -167,7 +172,7 @@ export function generateChangeHandler<Data extends { id: number }>(
   tags?: string[]
 ): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
   return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    const [fieldname, newVal] = parseChange(currData, event) as [keyof Data, Data[keyof Data]]
+    const [fieldname, newVal] = parseEvent(currData, event) as [keyof Data, Data[keyof Data]]
     if (!fieldname) {
       return
     }

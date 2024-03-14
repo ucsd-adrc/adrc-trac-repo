@@ -2,7 +2,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { PhysicianData, columns } from "./columns";
 import { useEffect, useMemo, useState } from "react";
 import {
   ENUM_FACILITATING_PROGRAM,
@@ -11,9 +10,11 @@ import {
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
-import { DefaultMedRecordData, DefaultRecruitmentInfoData, RecruitmentInfoData, StaffData } from "@/lib/types";
+import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useTableData } from "@/lib/hooks";
+import { MedicalRecordsColumns } from "@/app/columns";
+
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -25,52 +26,35 @@ export function Recruitments({
 }: {
   staffList: StaffData[];
   subjectID: number;
-}) {
-  const [tableData, setTableData] = useState<PhysicianData[]>([]);
-
+  }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
-    () => {}
   )
 
   useEffect(() => {
-    (async () => {
-      const medRecords = await getDataByID(
-        subjectID, 
-        ENDPOINTS.med_records, 
-        {
-          ...DefaultMedRecordData, 
-          subject_id: subjectID
-        }) 
-      const recInfo = await getDataByID(
-        subjectID, 
-        ENDPOINTS.subject_recruitment, 
-        {
-          ...DefaultRecruitmentInfoData,
-          subject_id: subjectID
-        })
-      // convert from JSON results --> table data
-      const table_data: PhysicianData[] = medRecords.map((medrecord) => ({
-        physName: `${medrecord.first_name} ${medrecord.middle_name} ${medrecord.last_name}`,
-        org: medrecord.organization,
-        dept: medrecord.department,
-        phone: medrecord.tel_primary,
-        fax: medrecord.fax_primary,
-        sent: medrecord.request_sent,
-        reqDate: medrecord.request_date,
-        respDate: medrecord.response_date,
-        note: medrecord.request_note,
-      }));
-
-      setTableData(table_data);
-      setRecruitmentData(recInfo[0])
-    })();
+    getDataByID(
+      subjectID,
+      ENDPOINTS.subject_recruitment,
+      {
+        ...DefaultRecruitmentInfoData,
+        subject_id: subjectID
+      }
+    ).then(
+      recInfo => setRecruitmentData(recInfo[0])
+    )
   }, [setRecruitmentData, subjectID]);
 
-  const physicianSearchList = useMemo(() => 
-  staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
-  [staffList]
+
+  const tableData = useTableData<MedRecordData>(
+    subjectID,
+    ENDPOINTS.med_records,
+    DefaultMedRecordData
+  )
+
+  const physicianSearchList = useMemo(() =>
+    staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
+    [staffList]
   )
 
   const contactsBtn = <ContactsButton />;
@@ -83,16 +67,27 @@ export function Recruitments({
     </button>
   );
 
-  const faxSheetBtn = (
-    <button className="btn btn-padding self-end">Fax Sheet</button>
-  );
+  const downloadFaxSheet = () => {
 
-  const physicianTable = (
-    <DataTable<PhysicianData>
-      data={tableData}
-      columns={columns}
-      setData={setTableData} /*paginated={true}*/
-    />
+    const fileName = "2024-Template_Fax_Cover_Sheet.docx";
+
+    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+
+    const a = document.createElement("a");
+    a.href = filePath;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const faxSheetBtn = (
+    // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+    //   <button className="btn btn-padding self-end">Fax Sheet</button>
+    // </a>
+    <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
+    
+    
   );
 
   return (
@@ -104,41 +99,7 @@ export function Recruitments({
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Referral Source
         </div>
-        <div id="excludeInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
-          <div className="space-y-5 sm:space-y-0 sm:flex sm:items-center gap-5 justify-between">
-            <FormField
-              inputType="checkbox"
-              labelName="recruitment_exclude_all_protocols"
-              labelPrompt="Exclude from ALL Studies"
-              className="flex gap-3"
-              labelStyles="bg-red-300 text-red-700 font-bold"
-              inputStyles="flex-none"
-              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
-                exclude_all_protocols: recruitmentData.exclude_all_protocols,
-              })}
-              key={recruitmentData.exclude_all_protocols ? 0 : 1}
-              onChange={changeHandler}
-            />
-            <FormField
-              inputType="date"
-              labelName="exclude_all_date"
-              labelPrompt="Date Excluded"
-              defaultValue={recruitmentData.exclude_all_date}
-              onChange={changeHandler}
-            />
-          </div>
-          <FormField
-            inputType="textarea"
-            labelName="exclude_all_reason"
-            labelPrompt="Comments regarding Exclusion from ALL Studies"
-            className="flex-1 grid gap-1"
-            defaultValue={recruitmentData.exclude_all_reason}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-          />
-        </div>
-        <hr />
-        <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
+        <div id="initInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
               labelName="referral_source_combo"
@@ -274,7 +235,12 @@ export function Recruitments({
             />
           </div>
         </div>
-        {physicianTable}
+        <DataTable<MedRecordData>
+          initialData={tableData}
+          columns={MedicalRecordsColumns}
+          endpoint={ENDPOINTS.med_records}
+          editable
+        />
       </section>
     </div>
   );
