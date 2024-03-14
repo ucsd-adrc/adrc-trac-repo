@@ -225,10 +225,10 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName='subject_status_adrc_xfer_name'
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
+            className="flex-1 grid"
             datalist={COMBO_ENUM_MAP.combo_center}
             defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
-            inputStyles="w-full max-w-[7rem] border rounded"
-            className="flex-1 grid"
+            inputStyles="w-full border rounded"
             onChange={changeHandler}
           />
         </div>
