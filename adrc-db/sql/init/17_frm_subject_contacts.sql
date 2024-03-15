@@ -25,4 +25,4 @@ ADD COLUMN email_secondary                     VARCHAR(255),
 ADD COLUMN phone_primary                       VARCHAR(255),
 ADD COLUMN phone_primary_mobile                BOOLEAN,
 ADD COLUMN phone_alt                           VARCHAR(255),
-ADD COLUMN phone_alt_mobile                    BOOLEAN,
+ADD COLUMN phone_alt_mobile                    BOOLEAN

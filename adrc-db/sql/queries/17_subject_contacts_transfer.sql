@@ -26,7 +26,7 @@ SET
     phone_primary                       = src.subject_contact_phone_primary,
     phone_primary_mobile                = src.subject_contact_phone_primary_mobile,
     phone_alt                           = src.subject_contact_phone_alt,
-    phone_alt_mobile                    = src.subject_contact_phone_alt_mobile,
+    phone_alt_mobile                    = src.subject_contact_phone_alt_mobile
 
 FROM transfer.tbl_subject_contacts AS src
 WHERE dest.id = src.newcontactinfo_rec_id;
