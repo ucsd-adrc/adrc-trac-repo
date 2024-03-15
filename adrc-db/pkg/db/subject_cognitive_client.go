@@ -181,6 +181,8 @@ func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 	return subjectCogs, nil
 }
 
+// Internal readByID
+// Returns a single domain.SubjectCognitive
 func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive, error) {
 	subjectCognitive := domain.SubjectCognitive{}
 

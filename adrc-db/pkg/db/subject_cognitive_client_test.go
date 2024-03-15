@@ -123,21 +123,21 @@ func TestSubjectCognitiveClient_Update(t *testing.T) {
 			name:           "[3 text update check] id:1 (contact_dx => something something): success",
 			id:             1,
 			subjectCognitive: domain.SubjectCognitive{Contact_dx: domain.NewNullString("something something")},
-			expectedFields: map[string]interface{}{"procedure_agree_lumbar_puncture_con": domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"contact_dx": domain.NewNullString("something something")},
 			wantErr:        false,
 		},
 		{
 			name:           "[3 idempotency check] id:1 (contact_dx => something something): success",
 			id:             1,
 			subjectCognitive: domain.SubjectCognitive{Contact_dx: domain.NewNullString("something something")},
-			expectedFields: map[string]interface{}{"procedure_agree_lumbar_puncture_con": domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"contact_dx": domain.NewNullString("something something")},
 			wantErr:        false,
 		},
 		{
 			name:           "[3 cleanup \\ reset] id:1 (contact_dx => ''): success",
 			id:             1,
 			subjectCognitive: domain.SubjectCognitive{Contact_dx: domain.NewNullString("")},
-			expectedFields: map[string]interface{}{"procedure_agree_lumbar_puncture_con": domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"contact_dx": domain.NewNullString("")},
 			wantErr:        false,
 		},
 		{
@@ -196,8 +196,8 @@ func TestSubjectCognitiveClient_Create(t *testing.T) {
 			wantErr:        true,
 		},
 		{
-			name:           "Subject 1 - subjectmedical entry (valid - default\\blank)",
-			subjectCognitive: domain.SubjectCognitive{ID: 1},
+			name:           "Subject 101 - subjectcognitive entry (valid - default\\blank)",
+			subjectCognitive: domain.SubjectCognitive{ID: 101},
 			wantErr:        false,
 		},
 	}
