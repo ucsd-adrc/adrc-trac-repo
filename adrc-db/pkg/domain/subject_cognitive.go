@@ -108,6 +108,8 @@ type SubjectCognitiveAccessor interface {
 	ReadAll() ([]SubjectCognitive, error)
 	ReadRange(int64, int64) ([]SubjectCognitive, int64, error)
 	Create(subjectCog SubjectCognitive) (int64, error)
+    Update(id int64, subjectCognitive SubjectCognitive, fields []string) (SubjectCognitive, error)
+	DeleteByID(id int64) error
 	DeleteAll() error
 }
 

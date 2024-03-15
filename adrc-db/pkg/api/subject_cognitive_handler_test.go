@@ -86,8 +86,8 @@ func resetTableSubjectCognitive(s domain.SubjectCognitiveAccessor, t *testing.T)
 	}
 }
 
-func generateExpectedSubjectCognitiveBody(client domain.SubjectCognitiveAccessor, subjectID int64, t *testing.T) string {
-	subjectCognitive, err := client.ReadByID(subjectID)
+func generateExpectedSubjectCognitiveBody(client domain.SubjectCognitiveAccessor, id int64, t *testing.T) string {
+	subjectCognitive, err := client.ReadByID(id)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}

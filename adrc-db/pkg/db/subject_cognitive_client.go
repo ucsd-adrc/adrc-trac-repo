@@ -181,6 +181,14 @@ func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 	return subjectCogs, nil
 }
 
+func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive, error) {
+	subjectCognitive := domain.SubjectCognitive{}
+
+	err := client.DBClient.DB().Get(&subjectCognitive, subjectCognitiveQueryByID, id)
+
+	return subjectCognitive, err
+}
+
 // ReadRange implements domain.SubjectCognitiveAccessor.
 // Return a range of SubjectCognitives entries from table by offset and limit.
 // Return the total number of entries from table for pagination purposes.
@@ -221,4 +229,49 @@ func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAcc
 	return SubjectCognitiveClient{
 		DBClient: msc,
 	}
+}
+
+func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.SubjectCognitive, fields []string) (domain.SubjectCognitive, error) {
+	emptySubjectCognitive := domain.SubjectCognitive{}
+	oldSubjectCognitive, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update issue looking up by id [%d] %s", id, err)
+	}
+	if len(fields) == 0 {
+		return oldSubjectCognitive, err
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectCognitive, fields, map[string][]string{
+		subjectTablename:       []string{"id", "subject_id"},
+		subjectScreenTableName: []string{"id", "id"},
+	})
+
+	subjectCognitive.ID = id
+	if err != nil {
+		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectCognitive); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectCognitive, fmt.Errorf("UPDATE failure on subjectCognitive! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectCognitiveAccessor.
+// DeleteByID entry from SubjectCognitive table by ID.
+// Return error if deletion is unsuccessful.
+func (client SubjectCognitiveClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }
