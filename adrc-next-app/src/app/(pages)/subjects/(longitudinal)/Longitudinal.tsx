@@ -497,8 +497,10 @@ export function Longitudinal({
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
+          
         </div>
       </div>
+      
 
 
       
@@ -522,6 +524,11 @@ export function Longitudinal({
           componentParams={popupParams}
         />
       </div>
+      <section id="PrintButtons" className="flex p-1 gap-2 justify-start">
+      <button className="btn btn-padding self-end">Print A1 Addendum</button>
+      <button className="btn btn-padding self-end">Print DWS Report</button>
+      </section>
+      
     </div>
   );
 }
