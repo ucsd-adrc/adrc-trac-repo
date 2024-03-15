@@ -13,7 +13,6 @@ SET
     last_name                           = src.subject_contact_lname,
     facility_type                       = src.subject_contact_facility_type,
     salutation                          = src.subject_title_salutation,
-    salutation_2                        = src.subject_title_salutation_2,
     include_in_email_blasts             = src.include_in_email_blasts,
     organization_company                = src.subject_contact_organization_company,
     address_street1                     = src.subject_contact_address1_street1,
@@ -24,10 +23,10 @@ SET
     comment                             = src.subject_contact_comment,
     email_primary                       = src.subject_contact_email_primary,
     email_secondary                     = src.subject_contact_email_secondary,
-    tel_home                            = src.subject_contact_tel_home,
-    tel_work                            = src.subject_contact_tel_work,
-    tel_mobile                          = src.subject_contact_tel_mobile,
-    tel_other                           = src.subject_contact_tel_fax,
-    preferred_phone                     = src.subject_contact_preferred_phone
+    phone_primary                       = src.subject_contact_phone_primary,
+    phone_primary_mobile                = src.subject_contact_phone_primary_mobile,
+    phone_alt                           = src.subject_contact_phone_alt,
+    phone_alt_mobile                    = src.subject_contact_phone_alt_mobile
+
 FROM transfer.tbl_subject_contacts AS src
 WHERE dest.id = src.newcontactinfo_rec_id;

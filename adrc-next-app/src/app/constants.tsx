@@ -235,6 +235,22 @@ export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
+export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
+  phone_primary_mobile,
+} : {
+  phone_primary_mobile: boolean,
+}) => ({
+  "phone_primary_mobile": { label: "", checked: phone_primary_mobile },
+})
+
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
+  phone_alt_mobile,
+} : {
+  phone_alt_mobile: boolean,
+}) => ({
+  "phone_alt_mobile": { label: "", checked: phone_alt_mobile },
+})
+
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   subject_contact_email_blast,
 } : {
@@ -641,6 +657,14 @@ export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
 export const ENUM_VISITS_COMP_MADE = {
   0: 'Accepted',
   1: 'Rejected',
+}
+
+export const ENUM_CONTACTS_SALUTATION = {
+  0: '',
+  1: 'Mr.',
+  2: 'Mrs.',
+  3: 'Ms.',
+  4: 'Dr.',
 }
 
 export const ENUM_COORDINATOR_LOCATION = {
