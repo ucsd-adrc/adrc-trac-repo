@@ -5,15 +5,6 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 import React from "react";
 
 export default function DataTable<TData extends {id: number}>({
@@ -171,6 +162,15 @@ export default function DataTable<TData extends {id: number}>({
         }
         {
           editable &&
+          <button
+            type='button'
+            onClick={() => setShowPopup(true)} 
+            className="border rounded p-1 px-4">
+            +
+          </button>
+        }
+        { 
+          showPopup && 
           <PopUp 
             togglePopup={(show: boolean) => setShowPopup(show)} 
             setLocalData={(newRow: TData) => setLocalData(localData.concat([newRow]))}
