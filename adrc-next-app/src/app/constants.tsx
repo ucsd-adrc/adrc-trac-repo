@@ -1,13 +1,15 @@
-import { CellContext } from "@tanstack/react-table"
-import { Link } from "lucide-react"
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
+const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
+
 export const ENDPOINTS = {
-  subjects: `${BASE_URL}/subject`,
+  subjects: `${SERVER_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`,
+  protocols: `${SERVER_URL}/protocol`,
   protocol_info: `${BASE_URL}/protocol_info`,
-  staff: `${BASE_URL}/staff`,
+  staff: `${SERVER_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
   subject_demographic: `${BASE_URL}/subject_demographics`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
@@ -52,56 +54,8 @@ export const COMBOS = {
   coordinator_loc: 'combo_coordinator_location',
   md_loc: 'combo_md_location',
   psych_loc: 'combo_psych_location',
+  center: 'combo_center',
 } as const
-
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-
-export function PlaceholderComponent({ }: {}): React.JSX.Element {
-  return (
-    <section className="justify-center bg-slate-300 m-5">
-      <div className="text-center">Placeholder Component</div>
-    </section>
-  )
-}
-
-export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  return (<input
-    title={info.column.columnDef.header as string}
-    type='date'
-    defaultValue={info.getValue() as string}
-  />);
-}
-
-export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const link = info.getValue() as string
-  return <Link href={link ? link : "#"} className="flex btn border-gray-300 py-1">
-    👓
-  </Link>
-}
-
-export type SubjReferredData = {
-  id: number,
-  create_date: string,
-  create_by: string,
-  subject_id: number,
-  protocol_id: number,
-  protocol_title: string,
-  protocol_key: string,
-  subject_referred_status_id: number,
-  subject_referred_status_date: string,
-  subject_referred_status_reason: string,
-  subject_referred_status_comment: string,
-  first_name: string,
-  last_name: string,
-  regtry_id: number,
-  initial_contact_date: string,
-  recruitment_referral_source_id: number,
-  recruitment_referring_physician_name: string,
-  demographic_hispanic: string,
-  demographic_primary_language: string,
-  last_dx: string,
-  contact_dx: string,
-}
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -109,7 +63,7 @@ export const MAIN_PAGES = {
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
-  Administration: "/administration",
+  Administration: ADMIN_URL!,
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES

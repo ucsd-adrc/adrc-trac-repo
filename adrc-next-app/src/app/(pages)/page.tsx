@@ -30,9 +30,16 @@ export default function Home() {
                     : "flex-initial space-y-2"
                 }
               >
-                <Link href={link} className={commonClasses}>
-                  {tabName}
-                </Link>
+                {
+                  link === MAIN_PAGES.Administration ?  (
+                    <a title="admin login" target="_blank" rel="noreferrer noopener" href={link} className={commonClasses}>
+                      {tabName}
+                    </a> ) : (
+                    <Link href={link} className={commonClasses}>
+                      {tabName}
+                    </Link>
+                  )
+                }
               </div>
             );
           })}

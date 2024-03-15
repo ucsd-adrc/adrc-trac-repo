@@ -67,11 +67,26 @@ export function Recruitments({
     </button>
   );
 
+  const downloadFaxSheet = () => {
+
+    const fileName = "2024-Template_Fax_Cover_Sheet.docx";
+
+    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+
+    const a = document.createElement("a");
+    a.href = filePath;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
 
   const faxSheetBtn = (
-    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
-      <button className="btn btn-padding self-end">Fax Sheet</button>
-    </a>
+    // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+    //   <button className="btn btn-padding self-end">Fax Sheet</button>
+    // </a>
+    <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
+    
     
   );
 
@@ -84,42 +99,7 @@ export function Recruitments({
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Referral Source
         </div>
-        <div id="excludeInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
-          <div className="space-y-5 sm:space-y-0 sm:flex sm:items-center gap-5 justify-between">
-            <FormField
-              inputType="checkbox"
-              labelName="recruitment_exclude_all_protocols"
-              labelPrompt="Exclude from ALL Studies"
-              className="flex gap-3"
-              labelStyles="bg-red-300 text-red-700 font-bold"
-              inputStyles="flex-none"
-              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
-                exclude_all_protocols: recruitmentData.exclude_all_protocols,
-              })}
-              key={recruitmentData.exclude_all_protocols ? 0 : 1}
-              onChange={changeHandler}
-            />
-            <FormField
-              inputType="date"
-              labelName="exclude_all_date"
-              labelPrompt="Date Excluded"
-              disabled
-              defaultValue={recruitmentData.exclude_all_date}
-              onChange={changeHandler}
-            />
-          </div>
-          <FormField
-            inputType="textarea"
-            labelName="exclude_all_reason"
-            labelPrompt="Comments regarding Exclusion from ALL Studies"
-            className="flex-1 grid gap-1"
-            defaultValue={recruitmentData.exclude_all_reason}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-          />
-        </div>
-        <hr />
-        <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
+        <div id="initInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
               labelName="referral_source_combo"

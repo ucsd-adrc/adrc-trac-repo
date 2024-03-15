@@ -43,4 +43,12 @@ SET
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
+UPDATE adrc.tbl_recruitment AS src
+SET
+    exclude_all_protocols                   = "ExcludeAll",
+    exclude_all_date                        = recruitment_excluded_all_protocols_date,
+    exclude_all_reason                      = recruitment_excluded_all_protocols_reason
+FROM transfer.tbl_recruitment AS A
+WHERE src.subject_id = A.subject_rec_id;
+
 SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));

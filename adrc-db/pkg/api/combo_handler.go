@@ -60,6 +60,7 @@ var validComboTbl = []string{
 	"combo_staff_type",
 	"combo_usps_state_abbrev",
 	"combo_staff_location",
+	"combo_center",
 }
 
 const ComboTblRoute = "/combo"
