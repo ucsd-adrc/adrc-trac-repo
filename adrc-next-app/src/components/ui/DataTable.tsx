@@ -107,7 +107,7 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow key={row.id}>
+            <TableRow key={row.id + editedRows[row.id]}>
               {row.getVisibleCells().map(cell => (
                 <TableCell key={cell.id} className="py-1">
                   {flexRender(
