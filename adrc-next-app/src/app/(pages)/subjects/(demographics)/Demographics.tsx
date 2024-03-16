@@ -198,6 +198,10 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelStyles="w-fit text-sm"
                 inputStyles="w-[8rem] text-sm border shadow-sm"
                 defaultValue={subjectDemographicData.education_level}
+                onChange={(e) => {
+                  let tgt = (e.target as HTMLInputElement)
+                  tgt.value = (Math.max(0, Math.min(20, parseInt(tgt.value)))||0).toString()
+                }}
                 onKeyDown={changeHandler}
                 onBlur={changeHandler}
               />
