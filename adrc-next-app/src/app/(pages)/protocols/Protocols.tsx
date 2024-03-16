@@ -222,6 +222,7 @@ export default function Protocols({
   }, [currIndex, protocolList]);
 
   const PROTOCOL_TABS = {
+    "": () => <></>,
     "Protocol Info": () => (
       <ProtocolInfo
         staffList={staffList}
@@ -246,7 +247,7 @@ export default function Protocols({
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS>
-        defaultTab="Protocol Info"
+        defaultTab=""
         tabMappings={PROTOCOL_TABS}
         className="px-5"
         selectionClass="mt-5 p-5"
