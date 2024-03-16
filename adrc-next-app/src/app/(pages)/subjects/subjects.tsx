@@ -239,6 +239,7 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
+    "": () => <></>,
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
     "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
@@ -263,7 +264,7 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"⚠ Contacts"}
+        defaultTab={""}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
