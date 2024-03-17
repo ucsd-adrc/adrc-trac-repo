@@ -488,7 +488,7 @@ export function LabPetColumns({
 }
 
 export function LabPulseColumns({
-  protocol_list, combo_referred_status,
+  protocol_list,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPwvData>[] {
@@ -519,15 +519,6 @@ export function LabPulseColumns({
       meta: {
         inputType: 'number',
         inputStyles: 'w-10'
-      }
-    },
-    {
-      accessorKey: 'status',
-      header: 'Status',
-      cell: InputCell,
-      meta: {
-        inputType: 'select',
-        options: combo_referred_status
       }
     },
     {
