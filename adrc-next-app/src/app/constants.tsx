@@ -54,6 +54,7 @@ export const COMBOS = {
   coordinator_loc: 'combo_coordinator_location',
   md_loc: 'combo_md_location',
   psych_loc: 'combo_psych_location',
+  center: 'combo_center',
 } as const
 
 export const MAIN_PAGES = {
@@ -232,6 +233,22 @@ export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone: boolean,
 }) => ({
   "live_alone": { label: "", checked: subject_contact_live_alone },
+})
+
+export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
+  phone_primary_mobile,
+} : {
+  phone_primary_mobile: boolean,
+}) => ({
+  "phone_primary_mobile": { label: "", checked: phone_primary_mobile },
+})
+
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
+  phone_alt_mobile,
+} : {
+  phone_alt_mobile: boolean,
+}) => ({
+  "phone_alt_mobile": { label: "", checked: phone_alt_mobile },
 })
 
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
@@ -477,6 +494,15 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   9: 'Unknown',
 } as const
 
+export const ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES= {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'ADRC-like STUDIES ONLY',
+  9: 'Unknown',
+} as const
+
+
 export const REPORT_BUTTONS_SUBJECTS = {
   "Beata\'s Scheduling Query": "",
   "Algorithm": "",
@@ -631,6 +657,14 @@ export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
 export const ENUM_VISITS_COMP_MADE = {
   0: 'Accepted',
   1: 'Rejected',
+}
+
+export const ENUM_CONTACTS_SALUTATION = {
+  0: '',
+  1: 'Mr.',
+  2: 'Mrs.',
+  3: 'Ms.',
+  4: 'Dr.',
 }
 
 export const ENUM_COORDINATOR_LOCATION = {

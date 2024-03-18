@@ -6,6 +6,7 @@ import {
   ENDPOINTS,
   COMBOS,
   CHECK_OPTIONS_EXCLUDE_MAP,
+  ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES,
 } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect, useMemo } from "react";
@@ -260,7 +261,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_agree_outside_contact"
             labelPrompt="Agree to Outside Studies"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={Object.values(ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES)}
             defaultValue={registryData.demographic_agree_outside_contact}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
