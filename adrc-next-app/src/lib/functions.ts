@@ -34,6 +34,7 @@ export async function getData<Data>(
   // Prepare URL params
   const paramStr = params ? `?${new URLSearchParams(params)}` : ''
   const url = `${endpoint}${paramStr}`
+  const datalist = [defaultData]
 
   // async fetch
   // log network errs (next conditional handles return on failure)
@@ -45,13 +46,13 @@ export async function getData<Data>(
   // log no response
   if (!response) {
     console.log(`Failure: No response from ${url}`)
-    return [defaultData]
+    return datalist
   }
 
   // log unsuccessful requests
   if (!response.ok) {
     console.log(`Failed to fetch ${url} w/ status: ${response.status}`)
-    return [defaultData]
+    return datalist
   }
 
   // retrieve entire JSON response 
@@ -63,15 +64,10 @@ export async function getData<Data>(
   }> = await response.json();
 
   // retrieve data from response
-  const dataList = (await json).data;
+  datalist.concat((await json).data);
 
-  // check for empty list (return default otherwise)
-  if (!dataList.length) {
-    return [defaultData]
-  }
-  
   // return serverside prop (data)
-  return dataList
+  return datalist
 }
 
 // TODO: consolidate similar parts together
