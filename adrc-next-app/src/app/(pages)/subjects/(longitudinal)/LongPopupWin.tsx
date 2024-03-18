@@ -1,12 +1,9 @@
-import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DefaultVisitsData, VisitsData } from "@/lib/types"
 import { ENDPOINTS, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
   ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP,
   ENUM_COORDINATOR_LOCATION, ENUM_MD_LOCATION, ENUM_PSYCH_LOCATION } from "@/app/constants";
-import { parseEvent } from "@/lib/functions"
 
 export const PopupWindow:React.FC<{ 
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
