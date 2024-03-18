@@ -86,6 +86,7 @@ export function PopUp ({
   };
   const cancel = () => {
     // Close the popup 
+    setNewRow(DefaultVisits)
     togglePopup(false);
   };
     
