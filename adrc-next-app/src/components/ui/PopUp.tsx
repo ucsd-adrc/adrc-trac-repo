@@ -3,7 +3,17 @@ import { XMarkIcon } from "@heroicons/react/24/solid";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { parseEvent } from "@/lib/functions"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 import React from "react";
+import { DefaultVisitsData } from "@/lib/types";
 
 export function PopUp ({ 
     togglePopup, 
@@ -24,6 +34,7 @@ export function PopUp ({
   }) {
 
   type RData = typeof defaultData
+  const DefaultVisits = {...defaultData, subject_id: subjectID}
 
   const [newRow, setNewRow] = useState<RData>({...defaultData, subject_id: subjectID})
 
@@ -68,6 +79,8 @@ export function PopUp ({
         }
       })
 
+    setNewRow(DefaultVisits)
+
     // Close the popup 
     togglePopup(false);
   };
@@ -76,23 +89,39 @@ export function PopUp ({
     togglePopup(false);
   };
     
-
+  //
   return (
-    <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
-      <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
-        <button title="close" className="text-black rounded-3xl self-end" onClick={cancel}> <XMarkIcon className="h-8" /> </button>
-        <h2>Enter data for visit and push SUBMIT </h2>
+    <Dialog>
+      <DialogTrigger asChild>
+        <button
+          type='button'
+          //onClick={() => setShowPopup(true)} 
+          className="border rounded p-1 px-4">
+          +
+        </button>
+      </DialogTrigger>
+    
+      <DialogContent className="bg-[#DCD2B4] flex w-fit h-fit justify-center items-center">
+        <div className="w-fit flex flex-col items-center rounded-md p-4 space-y-5">
+          <DialogTrigger asChild>
+            <button title="close" className="text-black rounded-3xl self-end" onClick={cancel}> <XMarkIcon className="h-8" /> </button>
+          </DialogTrigger>
+          <h2>Enter data for visit and push SUBMIT</h2>
 
-        {component == null ?
-          <div>
-            <h4> *Customized Component Here* </h4>
-          </div>
-        : 
-        React.createElement(component, {changeHandler, newRow, ...componentParams})}
-        
-        <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
-        <button title="close" className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={component ? handleSave : cancel}> SUBMIT </button>
-      </div>
-    </div>
+          {component == null ?
+            <div>
+              <h4> *Customized Component Here* </h4>
+            </div>
+          : 
+          React.createElement(component, {changeHandler, newRow, ...componentParams})}
+          
+          <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
+          <DialogTrigger asChild>
+            <button title="close" className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={component ? handleSave : cancel}> SUBMIT </button>
+          </DialogTrigger>
+        </div>
+      </DialogContent>
+    
+    </Dialog>
   );
   }
