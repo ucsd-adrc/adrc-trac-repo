@@ -10,7 +10,7 @@ export function PopUp ({
     setLocalData,
     endpoint,
     defaultData,
-    subjectID, 
+    subjectID = 0, 
     component,
     componentParams
   } : { 
@@ -91,7 +91,7 @@ export function PopUp ({
         React.createElement(component, {changeHandler, newRow, ...componentParams})}
         
         <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
-        <button title="close" className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={component ? handleSave : cancel}> SUBMIT </button>
+        <button title="close" className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={handleSave}> SUBMIT </button>
       </div>
     </div>
   );
