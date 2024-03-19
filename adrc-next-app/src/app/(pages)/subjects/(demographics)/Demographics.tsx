@@ -95,7 +95,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_gender"
-              labelPrompt="Gender:"
+              labelPrompt="Sex at Birth:"
               labelStyles="w-fit text-sm pr-3"
               datalist={COMBO_ENUM_MAP.combo_demographic_gender}
               defaultValue={subjectDemographicData.demographic_gender}
@@ -219,11 +219,9 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 onBlur={changeHandler}
               />
             </div>
-            <div className="moca-anchor-element">
-              {
-                <InformationCircleIcon className="h-5 hover:moca-anchor-element" />
-              }
-              <Tooltip anchorSelect=".moca-anchor-element">
+            <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
+              {"i"}
+              <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
                 <div>
                   To Note For Education Level: <br />
                   0-11 Less than HS <br />
