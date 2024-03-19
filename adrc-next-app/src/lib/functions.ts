@@ -63,11 +63,8 @@ export async function getData<Data>(
     limit: number;
   }> = await response.json();
 
-  // retrieve data from response
-  datalist.concat((await json).data);
-
-  // return serverside prop (data)
-  return datalist
+  // append data from response and return
+  return datalist.concat((await json).data);
 }
 
 // TODO: consolidate similar parts together
