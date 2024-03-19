@@ -515,10 +515,13 @@ export default function Staff({
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffInfo">
-          <StaffInfo 
-            key={data.id}
-            staffId={data.id}
-          />
+          { data.id ?
+            <StaffInfo 
+              key={data.id}
+              staffId={data.id}
+            /> : 
+            <></>
+          }
         </section>
       </div>
     </main>
