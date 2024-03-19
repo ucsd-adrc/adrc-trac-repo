@@ -341,6 +341,7 @@ export const DefaultSubjectDemographics = {
     age: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",
+    demographic_gender_other: "",
     demographic_marital_status_combo: "",
     demographic_handedness: "",
     subject_occupation: "",

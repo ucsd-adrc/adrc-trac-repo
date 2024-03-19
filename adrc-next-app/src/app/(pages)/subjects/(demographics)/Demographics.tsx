@@ -89,6 +89,18 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             />
           </div>
           <div className="mb-4 flex flex-row gap-5 flex-wrap">
+            <FormField
+              inputType="text"
+              labelName="demographic_gender_other"
+              labelPrompt="Gender Other (If selected 'I use a different term'):"
+              labelStyles="w-fit text-sm pr-3"
+              inputStyles="w-[6.5rem] text-sm border shaow-sm"
+              defaultValue={subjectDemographicData.demographic_gender_other}
+              onBlur={changeHandler}
+              className="flex flex-1 grid-flow-row"
+            />
+          </div>
+          <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_marital_status_combo"
               labelPrompt="Marital Status"
