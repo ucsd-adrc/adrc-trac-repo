@@ -5,12 +5,8 @@ import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEven
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
 import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
+import { getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
-
-function getStaff(data: StaffData) {
-  return data.id ? `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` : '';
-}
 
 function SearchBar({
   staffList,
@@ -24,7 +20,7 @@ function SearchBar({
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {staffList.map((staff) => (
-          <option key={staff.id} value={getStaff(staff)} />
+          <option key={staff.id} value={getStaffSearchName(staff)} />
         ))}
       </datalist>
     ),
@@ -34,7 +30,7 @@ function SearchBar({
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
     const ind = staffList.findIndex((staff) =>
-      getStaff(staff)
+      getStaffSearchName(staff)
         .toLowerCase()
         .includes((event.target as HTMLInputElement).value.toLowerCase()),
     );
@@ -56,7 +52,7 @@ function SearchBar({
     if (
       event.type === "change" &&
       (event.target as HTMLInputElement).value !==
-        getStaff(staffList.at(ind) ?? DefaultStaffData)
+        getStaffSearchName(staffList.at(ind) ?? DefaultStaffData)
     ) {
       return;
     }

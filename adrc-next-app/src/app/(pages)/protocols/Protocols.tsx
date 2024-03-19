@@ -18,13 +18,9 @@ import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { generateChangeHandler } from "@/lib/functions";
+import { generateChangeHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
-
-function getProtocolName(data: { id: number; title: string }) {
-  return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
-}
 
 function Header({
   currIndex,
@@ -48,7 +44,7 @@ function Header({
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {protocolList.map((protocol) => (
-          <option key={protocol.id} value={getProtocolName(protocol)} />
+          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
         ))}
       </datalist>
     ),
@@ -58,7 +54,7 @@ function Header({
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
     const ind = protocolList.findIndex((protocol) =>
-      getProtocolName(protocol)
+      getProtocolSearchName(protocol)
         .toLowerCase()
         .includes((event.target as HTMLInputElement).value.toLowerCase()),
     );
@@ -80,7 +76,7 @@ function Header({
     if (
       event.type === "change" &&
       (event.target as HTMLInputElement).value !==
-        getProtocolName(protocolList.at(ind) ?? { id: -1, title: "" })
+        getProtocolSearchName(protocolList.at(ind) ?? { id: -1, title: "" })
     ) {
       return;
     }

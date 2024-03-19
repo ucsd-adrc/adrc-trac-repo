@@ -596,10 +596,3 @@ export type NamedData = {
   last_name: string;
   credentials?: string;
 };
-
-// TODO: remove after refactoring all usages to use definition in functions.ts
-export function getFullName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
-}

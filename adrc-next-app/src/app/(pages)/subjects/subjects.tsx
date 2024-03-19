@@ -13,9 +13,9 @@ import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
 import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { getInitials, generateChangeHandler, getSubjectSearchName } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
-import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
+import { StaffData, SubjectData, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
@@ -40,7 +40,7 @@ function Header({
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         subjectList.map(subject => {
-          const subjectName = getFullName(subject)
+          const subjectName = getSubjectSearchName(subject)
           return <option key={subjectName} value={subjectName} />
         })
       }
@@ -53,7 +53,7 @@ function Header({
   // handle search for SubjectName
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
-    const ind = subjectList.findIndex(subject => getFullName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
+    const ind = subjectList.findIndex(subject => getSubjectSearchName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
 
     // require at least one match
     if (ind == -1) {
@@ -66,7 +66,7 @@ function Header({
     }
 
     // require exact match if ChangeEvent
-    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getFullName(subjectList.at(ind)!)) {
+    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getSubjectSearchName(subjectList.at(ind)!)) {
       return
     }
 

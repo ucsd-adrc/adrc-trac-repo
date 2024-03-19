@@ -24,6 +24,20 @@ export function getInitials(data: NamedData) {
     .join("");
 }
 
+export function getSubjectSearchName(data: NamedData) {
+  return ([data.first_name, data.middle_name, data.last_name] as string[])
+    .filter((a) => a)
+    .join(" ");
+}
+
+export function getProtocolSearchName(data: { id: number; title: string }) {
+  return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
+}
+
+export function getStaffSearchName(data: StaffData) {
+  return data.id ? `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` : '';
+}
+
 // TODO: replace all one-off instances of getData 
 // TODO: consolidate similar parts together
 export async function getData<Data>(
