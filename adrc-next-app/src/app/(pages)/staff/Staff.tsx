@@ -9,7 +9,7 @@ import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
 
 function getStaff(data: StaffData) {
-  return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
+  return data.id ? `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` : '';
 }
 
 function SearchBar({
