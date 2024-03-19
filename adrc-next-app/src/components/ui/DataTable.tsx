@@ -1,12 +1,25 @@
 import { ENDPOINTS } from "@/app/constants";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  ColumnDef,
+  flexRender,
+  getCoreRowModel,
+  getPaginationRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
-import React from "react";
+import React, { HTMLProps } from "react";
 
-export default function DataTable<TData extends {id: number}>({
+export default function DataTable<TData extends { id: number }>({
   initialData,
   columns,
   endpoint,
@@ -14,17 +27,19 @@ export default function DataTable<TData extends {id: number}>({
   paginated = false,
   component,
   componentParams,
+  className,
 }: {
-  initialData: TData[]
-  columns: ColumnDef<TData, ValueOf<TData>>[]
-  endpoint?: ValueOf<typeof ENDPOINTS>
-  editable?: boolean
-  paginated?: boolean
-  component?: React.FC<any>
-  componentParams?: any
+  initialData: TData[];
+  columns: ColumnDef<TData, ValueOf<TData>>[];
+  endpoint?: ValueOf<typeof ENDPOINTS>;
+  editable?: boolean;
+  paginated?: boolean;
+  component?: React.FC<any>;
+  componentParams?: any;
+  className?: HTMLProps<HTMLElement>["className"];
 }) {
   // tracks edit toggle state for rows
-  const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
+  const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
 
   // separate states for tracking data (needed for proper saves and reverts)
@@ -36,15 +51,15 @@ export default function DataTable<TData extends {id: number}>({
   // Refresh data when initialData changes
   // - relies on encapsulating component to handle API calls for data refresh
   useEffect(() => {
-    setLocalData([...initialData])
-    setServerData([...initialData])
-  }, [initialData])
+    setLocalData([...initialData]);
+    setServerData([...initialData]);
+  }, [initialData]);
 
   // conditionally render the edit column if editability is enabled for Table
   const editColumn: ColumnDef<TData> = {
-    id: 'edit',
-    cell: EditCell
-  }
+    id: "edit",
+    cell: EditCell,
+  };
 
   // define tanstack react table instance
   // provide functions that the cells can use to handle edit actions
@@ -54,118 +69,141 @@ export default function DataTable<TData extends {id: number}>({
     getCoreRowModel: getCoreRowModel(),
     meta: {
       revertLocalData: (rowIndex) => {
-        setLocalData((old) => old.map<TData>((row, index) =>
-          index === rowIndex ? serverData![rowIndex] : row
-        ));
+        setLocalData((old) =>
+          old.map<TData>((row, index) =>
+            index === rowIndex ? serverData![rowIndex] : row
+          )
+        );
       },
       saveServerData: (rowIndex) => {
-        setServerData((old) => old.map<TData>((row, index) => 
-          index === rowIndex ? localData[rowIndex] : row
-        ))
+        setServerData((old) =>
+          old.map<TData>((row, index) =>
+            index === rowIndex ? localData[rowIndex] : row
+          )
+        );
       },
       toggleRowEdit: (rowId) => {
         setEditedRows((old) => ({
           ...old,
-          [rowId]: !old[rowId]
-        }))
+          [rowId]: !old[rowId],
+        }));
       },
       updateLocalData: (rowIndex, columnId, value) => {
-        setLocalData((old) => old.map((row, index) => {
-          if (index === rowIndex) {
-            return {
-              ...old[rowIndex],
-              [columnId]: value,
-            };
-          }
-          return row;
-        }))
+        setLocalData((old) =>
+          old.map((row, index) => {
+            if (index === rowIndex) {
+              return {
+                ...old[rowIndex],
+                [columnId]: value,
+              };
+            }
+            return row;
+          })
+        );
       },
       endpoint: endpoint,
       editedRows: editedRows,
-      serverData: serverData
+      serverData: serverData,
     },
-    getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
-  })
+    getPaginationRowModel: paginated ? getPaginationRowModel() : undefined,
+  });
 
   return (
-    <div className="rounded-md border bg-white w-full p-2 space-y-2">
+    <div
+      className={
+        className
+          ? className
+          : "rounded-md border bg-white w-full p-2 space-y-2"
+      }
+    >
       <Table>
         <TableHeader>
-          {table.getHeaderGroups().map(headerGroup => (
+          {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map(header => (
+              {headerGroup.headers.map((header) => (
                 <TableHead key={header.id}>
-                  {header.isPlaceholder ? null : flexRender(
-                    header.column.columnDef.header,
-                    header.getContext()
-                  )}
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
                 </TableHead>
-              ))
-              }
+              ))}
             </TableRow>
           ))}
         </TableHeader>
         <TableBody>
-          {table.getRowModel().rows.map(row => (
+          {table.getRowModel().rows.map((row) => (
             <TableRow key={row.id}>
-              {row.getVisibleCells().map(cell => (
+              {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id} className="py-1">
-                  {flexRender(
-                    cell.column.columnDef.cell,
-                    cell.getContext()
-                  )
-                  }
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </TableCell>
-              ))
-              }
+              ))}
             </TableRow>
           ))}
         </TableBody>
       </Table>
       <div className="flex gap-2 justify-end">
-        {
-          paginated && <>
+        {paginated && (
+          <>
             <button
-              type='button'
+              type="button"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.setPageIndex(0)}
-              className="border rounded p-1">
-              {'<<'}
+              className="border rounded p-1"
+            >
+              {"<<"}
             </button>
             <button
-              type='button'
+              type="button"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.previousPage()}
-              className="border rounded p-1">
-              {'< '}
+              className="border rounded p-1"
+            >
+              {"< "}
             </button>
             <button
-              type='button'
+              type="button"
               disabled={!table.getCanNextPage()}
               onClick={() => table.nextPage()}
-              className="border rounded p-1">
-              {' >'}
+              className="border rounded p-1"
+            >
+              {" >"}
             </button>
             <button
-              type='button'
+              type="button"
               disabled={!table.getCanNextPage()}
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-              className="border rounded p-1">
-              {'>>'}
+              className="border rounded p-1"
+            >
+              {">>"}
             </button>
           </>
-        }
-        {
-          editable &&
+        )}
+        {editable && (
           <button
-            type='button'
-            onClick={component ? () => setShowPopup(true): () => setLocalData(localData.concat([{id: 0} as TData]))} 
-            className="border rounded p-1 px-4">
+            type="button"
+            onClick={
+              component
+                ? () => setShowPopup(true)
+                : () => setLocalData(localData.concat([{ id: 0 } as TData]))
+            }
+            className="border rounded p-1 px-4"
+          >
             +
           </button>
-        }
-        {showPopup && component ? React.createElement(component, {...componentParams, togglePopup:(show:boolean) => setShowPopup(show), setLocalData:(newRow: TData) => setLocalData(localData.concat([newRow]))}): null}
+        )}
+        {showPopup && component
+          ? React.createElement(component, {
+              ...componentParams,
+              togglePopup: (show: boolean) => setShowPopup(show),
+              setLocalData: (newRow: TData) =>
+                setLocalData(localData.concat([newRow])),
+            })
+          : null}
       </div>
     </div>
-  )
+  );
 }
