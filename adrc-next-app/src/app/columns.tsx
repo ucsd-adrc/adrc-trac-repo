@@ -306,9 +306,10 @@ export function LabMriColumns({
 }
 
 export function LabLpColumns({
-  protocol_list, combo_yes_no,
+  protocol_list, combo_yes_no, clinician_list,
 }: {
   protocol_list: { [key: number]: string; };
+  clinician_list: { [key: number]: string; };
 } & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [
     {
@@ -380,7 +381,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ncrad_collected_date',
-      header: 'BioStac Collected',
+      header: 'NCRAD Collected',
       cell: InputCell,
       meta: {
         inputType: 'date'
@@ -388,7 +389,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ncrad_sent_date',
-      header: 'BioStac Sent',
+      header: 'NCRAD Sent',
       cell: InputCell,
       meta: {
         inputType: 'date'
@@ -405,13 +406,24 @@ export function LabLpColumns({
         inputType: 'date'
       }
     },
-    {
+    /*{
       accessorKey: 'clinician',
       header: 'Clinician',
       cell: InputCell,
       meta: {
         inputType: 'text'
       }
+    },*/
+    {
+      accessorKey: 'clinician',
+      header: 'Clinician',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: clinician_list,
+        byID: true,
+      },
     },
     {
       accessorKey: 'notes',
@@ -460,7 +472,7 @@ export function LabPetColumns({
     },
     {
       accessorKey: 'combo_scan_available',
-      header: 'Scanned',
+      header: 'Scan Available',
       cell: InputCell,
       meta: {
         inputType: 'select',
