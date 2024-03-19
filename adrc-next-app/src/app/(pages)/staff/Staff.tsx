@@ -173,6 +173,7 @@ const StaffInfo = ({
         </div>
         <div className="flex gap-3 flex-1 justify-end">
           <FormField
+            key={staffData.id}
             inputType="number"
             labelName="id"
             labelPrompt="Staff Rec ID"
