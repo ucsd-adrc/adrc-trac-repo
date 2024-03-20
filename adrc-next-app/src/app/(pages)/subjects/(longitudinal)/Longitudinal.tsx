@@ -420,11 +420,8 @@ export function Longitudinal({
   )
 
   const popupParams: { 
-    togglePopup?: (show: boolean) => void,
-    setLocalData?: (newRow: VisitsData) => void,
     physicianDropdown: {[key: number] : string},
-    subjectID: number
-    } = {physicianDropdown: physicianIdSearchList, subjectID: subjectID}
+    } = {physicianDropdown: physicianIdSearchList}
 
   return (
     
@@ -519,7 +516,10 @@ export function Longitudinal({
             ...ENUM_COMBOS,
             physicianSearchList: physicianIdSearchList
           })}
+          endpoint={ENDPOINTS.visits}
           editable={true}
+          defaultData={DefaultVisitsData}
+          subjectID={subjectID}
           component={PopupWindow}
           componentParams={popupParams}
         />

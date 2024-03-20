@@ -52,12 +52,6 @@ export function Cognitive({
     })()
   }, [subject_id]);
 
-  const popupParams: { 
-    togglePopup?: (show: boolean) => void,
-    setLocalData?: (newRow: CognitiveData) => void,
-    subject_id: number
-    } = {subject_id: subject_id}
-
 const updateData = (
   dataArray: { labelName: string; value: any }[],
   visitDate: string,
@@ -170,9 +164,11 @@ const updateData = (
         <DataTable<CognitiveData>
           initialData={data}
           columns={CognitiveColumns({})}
+          endpoint={ENDPOINTS.score_bbl}
           editable={true}
+          defaultData={DefaultCognitiveData}
+          subjectID={subject_id}
           component={PopupWindow}
-          componentParams={popupParams}
         />
 
         <div className="flex flex-col items-end mt-16 ml-2">
