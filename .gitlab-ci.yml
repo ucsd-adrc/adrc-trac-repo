@@ -6,7 +6,7 @@ stages:
 verify-vars:
   stage: pre
   script:
-    -echo "Registry Name is $CI_REGISTRY_IMAGES"
+    - echo "Registry Name is $CI_REGISTRY_IMAGES"
 
 #Go API Backend
 cloud-api-build:
