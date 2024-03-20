@@ -58,7 +58,22 @@ type scoreBblClient struct {
 }
 
 // Create implements domain.MedRecordAccessor.
-func (client scoreBblClient) Create(domain.ScoreBbl) (int64, error) {
+func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
+	// var id int64
+	// var subject_id int64
+
+	// tx := client.DBClient.DB().MustBegin()
+
+	// insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
+	
+	// if err != nil {
+	// 	return -1, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
+	// }
+
+	panic("unimplemented")
+}
+
+func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
 	panic("unimplemented")
 }
 

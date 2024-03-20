@@ -11,6 +11,7 @@ SELECT
 	A.id, 
 	A.create_date,
 	A.create_by, 
+	A.subject_id,
 	A.contact_memory_prob_onset_yr,
 	A.contact_dx,
 	A.contact_diagnosis_date,

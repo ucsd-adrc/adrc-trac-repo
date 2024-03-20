@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -196,6 +197,145 @@ func TestSubjectCognitiveHandler_GetSubjectCognitives(t *testing.T) {
 			}
 			h.GetSubjectCognitives(tc.rec, tc.req)
 			ValidateHandlerResponse(*tc.handlerTestCase, t)
+		})
+	}
+}
+
+func TestSubjectCognitiveHandler_PatchSubjectCognitive(t *testing.T) {
+	client := db.NewSubjectCognitiveClient(testMgr.dbClient)
+	handler := api.NewSubjectCognitiveHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 select-one update check] id:1 (contact_dx => No): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("No")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("No")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:1 (contact_dx => No): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("No")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("No")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:1 (contact_dx => Unknown): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("Unknown")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("Unknown")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 text update check] id:1 (contact_dx_source => something something): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx_source": domain.NewNullString("something something")},
+			expected: map[string]interface{}{"contact_dx_source": domain.NewNullString("something something")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:1 (contact_dx_source => something something): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx_source": domain.NewNullString("something something")},
+			expected: map[string]interface{}{"contact_dx_source": domain.NewNullString("something something")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:1 (contact_dx_source => ''): success",
+			id:       1,
+			payload:  map[string]interface{}{"contact_dx_source": domain.NewNullString("")},
+			expected: map[string]interface{}{"contact_dx_source": domain.NewNullString("")},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 check invalid id] id:0 (contact_dx => No): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("No")},
+			expected: map[string]interface{}{"contact_dx": nil},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectCognitiveRoute, "PATCH", tc.payload, params, t)
+			handler.PatchSubjectCognitive(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.SubjectCognitive](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
+func TestSubjectCognitiveHandler_PostSubjectCognitive(t *testing.T) {
+	client := db.NewSubjectCognitiveClient(testMgr.dbClient)
+	handler := api.NewSubjectCognitiveHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[select-one upload check] id:3 (contact_dx => No): success",
+			id:       3,
+			payload:  map[string]interface{}{"subject_id": 3, "contact_dx": domain.NewNullString("No")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:3 (contact_dx_source => something something): success",
+			id:       3,
+			payload:  map[string]interface{}{"subject_id": 3, "contact_dx_source": domain.NewNullString("something something")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"subject_id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectCognitiveRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject_screen"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostSubjectCognitive(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.SubjectCognitive](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
 		})
 	}
 }
