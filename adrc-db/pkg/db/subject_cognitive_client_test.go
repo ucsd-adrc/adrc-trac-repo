@@ -186,19 +186,19 @@ func TestSubjectCognitiveClient_Create(t *testing.T) {
 	subjectCognitiveClient := db.NewSubjectCognitiveClient(testMgr.dbClient)
 
 	tests := []struct {
-		name           string
-		subjectCognitive domain.SubjectCognitive
-		wantErr        bool
+		name           		string
+		subjectCognitive 	domain.SubjectCognitive
+		wantErr        		bool
 	}{
 		{
-			name:           "Empty subjectmedical entry (invalid - no subject_id)",
-			subjectCognitive: domain.SubjectCognitive{},
-			wantErr:        true,
+			name:           	"Empty subjectmedical entry (invalid - no subject_id)",
+			subjectCognitive: 	domain.SubjectCognitive{},
+			wantErr:        	true,
 		},
 		{
-			name:           "Subject 101 - subjectcognitive entry (valid - default\\blank)",
-			subjectCognitive: domain.SubjectCognitive{ID: 101},
-			wantErr:        false,
+			name:           	"Subject 101 - subjectcognitive entry (valid - default\\blank)",
+			subjectCognitive: 	domain.SubjectCognitive{ID: 101},
+			wantErr:        	false,
 		},
 	}
 	for _, tc := range tests {

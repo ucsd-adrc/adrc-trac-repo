@@ -57,7 +57,7 @@ type scoreBblClient struct {
 	DBClient domain.DBAccessor
 }
 
-// Create implements domain.MedRecordAccessor.
+// Create implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
 	// var id int64
 	// var subject_id int64
@@ -77,7 +77,7 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 	panic("unimplemented")
 }
 
-// Delete implements domain.MedRecordAccessor.
+// Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
 	panic("unimplemented")
 }

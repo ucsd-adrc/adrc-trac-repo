@@ -251,10 +251,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_cognitive
 	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
 
 		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
+
+		r.Patch("/{id}", subjectCognitiveHandler.PatchSubjectCognitive)
+
+		r.Post("/", subjectCognitiveHandler.PostSubjectCognitive)
 	})
 
 	// Route for endpoint: /score_bbl
