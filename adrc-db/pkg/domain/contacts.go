@@ -24,7 +24,6 @@ type Contacts struct {
 	Last_name                      NullString `json:"last_name" validate:"required"`
 	Facility_type                  NullString `json:"facility_type"`
 	Salutation                     NullString `json:"salutation"`
-	Salutation_2                   NullString `json:"salutation_2"`
 	Include_in_email_blasts        bool       `json:"include_in_email_blasts"`
 	Organization_company           NullString `json:"organization_company"`
 	Address_street1                NullString `json:"address_street1"`
@@ -35,11 +34,10 @@ type Contacts struct {
 	Comment                        NullString `json:"comment"`
 	Email_primary                  NullString `json:"email_primary" validate:"required"`
 	Email_secondary                NullString `json:"email_secondary"`
-	Tel_home                       NullString `json:"tel_home"`
-	Tel_work                       NullString `json:"tel_work"`
-	Tel_mobile                     NullString `json:"tel_mobile"`
-	Tel_other                      NullString `json:"tel_other"`
-	Preferred_phone                NullString `json:"preferred_phone" validate:"required"`
+	Phone_primary                  NullString `json:"phone_primary"`
+	phone_primary_mobile           bool       `json:"phone_primary_mobile"`
+	Phone_alt                 	   NullString `json:"phone_alt"`
+	phone_alt_mobile               bool       `json:"phone_alt_mobile"`
 }
 
 type ContactsAccessor interface {

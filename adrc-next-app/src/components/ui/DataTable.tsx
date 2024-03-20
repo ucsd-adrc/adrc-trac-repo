@@ -4,6 +4,7 @@ import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReact
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
+import { PopUp } from "./PopUp"
 import React from "react";
 
 export default function DataTable<TData extends {id: number}>({
@@ -12,6 +13,8 @@ export default function DataTable<TData extends {id: number}>({
   endpoint,
   editable = false,
   paginated = false,
+  defaultData,
+  subjectID,
   component,
   componentParams,
 }: {
@@ -20,6 +23,8 @@ export default function DataTable<TData extends {id: number}>({
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
   paginated?: boolean
+  defaultData?: TData
+  subjectID?: number
   component?: React.FC<any>
   componentParams?: any
 }) {
@@ -107,7 +112,7 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow key={row.id}>
+            <TableRow key={row.id + editedRows[row.id]}>
               {row.getVisibleCells().map(cell => (
                 <TableCell key={cell.id} className="py-1">
                   {flexRender(
@@ -159,12 +164,23 @@ export default function DataTable<TData extends {id: number}>({
           editable &&
           <button
             type='button'
-            onClick={component ? () => setShowPopup(true): () => setLocalData(localData.concat([{id: 0} as TData]))} 
+            onClick={() => setShowPopup(true)} 
             className="border rounded p-1 px-4">
             +
           </button>
         }
-        {showPopup && component ? React.createElement(component, {...componentParams, togglePopup:(show:boolean) => setShowPopup(show), setLocalData:(newRow: TData) => setLocalData(localData.concat([newRow]))}): null}
+        { 
+          showPopup && 
+          <PopUp 
+            togglePopup={(show: boolean) => setShowPopup(show)} 
+            setLocalData={(newRow: TData) => setLocalData(localData.concat([newRow]))}
+            endpoint={endpoint}
+            defaultData={defaultData}
+            subjectID={subjectID}
+            component={component}
+            componentParams={componentParams}
+          />
+        }
       </div>
     </div>
   )

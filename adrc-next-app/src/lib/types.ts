@@ -318,7 +318,6 @@ export const DefaultContactsData = {
   last_name: "",
   facility_type: "",
   salutation: "",
-  salutation_2: "",
   include_in_email_blasts: true,
   organization_company: "",
   address_street1: "",
@@ -328,11 +327,10 @@ export const DefaultContactsData = {
   address_zip: "",
   email_primary: "",
   email_secondary: "",
-  tel_home: "",
-  tel_work: "",
-  tel_mobile: "",
-  tel_other: "",
-  preferred_phone: "",
+  phone_primary: "",
+  phone_primary_mobile: false,
+  phone_alt: "",
+  phone_alt_mobile: false,
   comment: "",
 };
 export type ContactsData = typeof DefaultContactsData;
