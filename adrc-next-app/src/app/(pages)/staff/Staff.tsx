@@ -18,32 +18,23 @@ function SearchBar({
 }
 ) {
   const staffSearchList = useMemo(
-    () => staffList.slice(1),
-    [staffList]
-  )
-
-  const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
-        {
-          staffSearchList
-          .map((staff) => (
-            <option key={staff.id} value={getStaffSearchName(staff)} />
-          ))
-        }
+        {staffList.map((staff) => (
+          <option key={staff.id} value={getStaffSearchName(staff)} />
+        ))}
       </datalist>
     ),
-    [staffSearchList],
+    [staffList],
   );
 
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
-    const ind = staffSearchList
-      .findIndex((staff) =>
-        getStaffSearchName(staff)
-          .toLowerCase()
-          .includes((event.target as HTMLInputElement).value.toLowerCase()),
-      );
+    const ind = staffList.findIndex((staff) =>
+      getStaffSearchName(staff)
+        .toLowerCase()
+        .includes((event.target as HTMLInputElement).value.toLowerCase()),
+    );
 
     // require at least one match
     if (ind == -1) {
@@ -62,7 +53,7 @@ function SearchBar({
     if (
       event.type === "change" &&
       (event.target as HTMLInputElement).value !==
-        getStaffSearchName(staffSearchList.at(ind) ?? DefaultStaffData)
+        getStaffSearchName(staffList.at(ind) ?? DefaultStaffData)
     ) {
       return;
     }
@@ -80,11 +71,11 @@ function SearchBar({
         labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
-        datalistID={staffDataList.props.id}
+        datalistID={staffSearchList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
       />
-      {staffDataList}
+      {staffSearchList}
     </search>
   );
 }

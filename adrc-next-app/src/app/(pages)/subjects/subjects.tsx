@@ -36,38 +36,25 @@ function Header({
   setIndex: Dispatch<SetStateAction<number>>
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
-  const subjectSearchList = useMemo(
-    () => subjectList.slice(1),
-    [subjectList]
-  )
-
   // <datalist> used by <input> for searching by SubjectName
-  const subjectDataList = useMemo(() => (
+  const subjectSearchList = useMemo(() => (
     <datalist id="subjectSearchList" className="w-full absolute">
       {
-        subjectSearchList
-        .filter(subject => subject.id)
-        .map(subject => {
+        subjectList.map(subject => {
           const subjectName = getSubjectSearchName(subject)
           return <option key={subjectName} value={subjectName} />
         })
       }
     </datalist>),
-    [subjectSearchList]
+    [subjectList]
   )
 
-  console.log(subjectSearchList)
+  console.log(subjectList)
   
   // handle search for SubjectName
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
-    const ind = subjectSearchList
-      .filter(subject => subject.id)
-      .findIndex(subject =>
-        getSubjectSearchName(subject)
-          .toLowerCase()
-          .includes((event.target as HTMLInputElement).value.toLowerCase())
-      )
+    const ind = subjectList.findIndex(subject => getSubjectSearchName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
 
     // require at least one match
     if (ind == -1) {
@@ -80,7 +67,7 @@ function Header({
     }
 
     // require exact match if ChangeEvent
-    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getSubjectSearchName(subjectSearchList.at(ind)!)) {
+    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getSubjectSearchName(subjectList.at(ind)!)) {
       return
     }
 
@@ -92,7 +79,7 @@ function Header({
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
       const id = (event.target as HTMLInputElement).valueAsNumber
-      const ind = subjectSearchList.findIndex(subject => subject.id === id)
+      const ind = subjectList.findIndex(subject => subject.id === id)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -105,7 +92,7 @@ function Header({
         return
       }
 
-      const ind = subjectSearchList.findIndex(subject => subject.adrcid === adrcid)
+      const ind = subjectList.findIndex(subject => subject.adrcid === adrcid)
       if (ind != -1) {
         setIndex(ind)
       }
@@ -172,11 +159,11 @@ function Header({
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
-            datalistID={subjectDataList.props.id}
+            datalistID={subjectSearchList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
-          {subjectDataList}
+          {subjectSearchList}
         </div>
       </div>
       <div className="lg:col-span-2 flex">
