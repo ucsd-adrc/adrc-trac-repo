@@ -35,7 +35,7 @@ export function getProtocolSearchName(data: { id: number; title: string }) {
 }
 
 export function getStaffSearchName(data: StaffData) {
-  return data.id ? `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` : '';
+  return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
 // TODO: replace all one-off instances of getData 
