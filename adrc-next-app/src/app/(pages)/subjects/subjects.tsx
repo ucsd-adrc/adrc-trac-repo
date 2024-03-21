@@ -19,6 +19,7 @@ import { StaffData, SubjectData, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 
 
@@ -239,7 +240,7 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
-    "": () => <></>,
+    "": () => <DefaultTab/>,
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
     "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
@@ -267,7 +268,7 @@ export function Subjects({
         defaultTab={currSubject.id ? "⚠ Registry" : ""}
         tabMappings={SUBJECT_TABS}
         className="px-5"
-        selectionClass="px-5"
+        selectionClass="p-5"
       />
     </main>
   );

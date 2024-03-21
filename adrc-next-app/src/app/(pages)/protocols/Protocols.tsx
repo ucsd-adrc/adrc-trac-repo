@@ -21,6 +21,7 @@ import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function Header({
   currIndex,
@@ -218,7 +219,7 @@ export default function Protocols({
   }, [currIndex, protocolList]);
 
   const PROTOCOL_TABS = {
-    "": () => <></>,
+    "": () => <DefaultTab/>,
     "Protocol Info": () => (
       <ProtocolInfo
         staffList={staffList}

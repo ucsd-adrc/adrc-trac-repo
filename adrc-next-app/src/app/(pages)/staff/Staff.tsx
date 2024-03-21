@@ -7,6 +7,7 @@ import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_T
 import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
 import { getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function SearchBar({
   staffList,
@@ -517,7 +518,7 @@ export default function Staff({
               key={data.id}
               staffId={data.id}
             /> : 
-            <></>
+            <DefaultTab/>
           }
         </section>
       </div>
