@@ -40,25 +40,36 @@ function Header({
   ) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
-  // <datalist> used by <input> for searching by protocol title
   const protocolSearchList = useMemo(
+    () => protocolList.slice(1),
+    [protocolList]
+  )
+
+  // <datalist> used by <input> for searching by protocol title
+  const protocolDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
-        {protocolList.map((protocol) => (
-          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
-        ))}
+        {
+          protocolSearchList
+          .filter(protocol => protocol.id)
+          .map((protocol) => (
+            <option key={protocol.id} value={getProtocolSearchName(protocol)} />
+          ))
+        }
       </datalist>
     ),
-    [protocolList],
+    [protocolSearchList],
   );
   // handle search for protocol title
   const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
     // index of first match using a case-insensitive substring search
-    const ind = protocolList.findIndex((protocol) =>
-      getProtocolSearchName(protocol)
-        .toLowerCase()
-        .includes((event.target as HTMLInputElement).value.toLowerCase()),
-    );
+    const ind = protocolSearchList
+      .filter(protocol => protocol.id)
+      .findIndex((protocol) =>
+        getProtocolSearchName(protocol)
+          .toLowerCase()
+          .includes((event.target as HTMLInputElement).value.toLowerCase()),
+      );
 
     // require at least one match
     if (ind == -1) {
@@ -77,7 +88,7 @@ function Header({
     if (
       event.type === "change" &&
       (event.target as HTMLInputElement).value !==
-        getProtocolSearchName(protocolList.at(ind) ?? { id: -1, title: "" })
+        getProtocolSearchName(protocolSearchList.at(ind) ?? { id: -1, title: "" })
     ) {
       return;
     }
@@ -105,11 +116,11 @@ function Header({
             inputStyles="rounded-l-md w-full"
             className="w-full"
             placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
-            datalistID={protocolSearchList.props.id}
+            datalistID={protocolDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
-          {protocolSearchList}
+          {protocolDataList}
           <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
         </div>
       </div>
