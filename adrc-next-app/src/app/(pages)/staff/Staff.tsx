@@ -1,11 +1,11 @@
 'use client'
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
-import { getDataByID, getStaffSearchName } from "@/lib/functions";
+import { DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
+import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
@@ -17,7 +17,7 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
 }
 ) {
-  const staffSearchList = useMemo(
+  const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {staffList.map((staff) => (
@@ -28,41 +28,12 @@ function SearchBar({
     [staffList],
   );
 
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = staffList.findIndex((staff) =>
-      getStaffSearchName(staff)
-        .toLowerCase()
-        .includes((event.target as HTMLInputElement).value.toLowerCase()),
-    );
-
-    // require at least one match
-    if (ind == -1) {
-      return;
-    }
-
-    // require "Enter" if KeyboardEvent
-    if (
-      event.type === "keydown" &&
-      (event as React.KeyboardEvent).key !== "Enter"
-    ) {
-      return;
-    }
-
-    // require exact match if ChangeEvent
-    if (
-      event.type === "change" &&
-      (event.target as HTMLInputElement).value !==
-        getStaffSearchName(staffList.at(ind) ?? DefaultStaffData)
-    ) {
-      return;
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind);
-
-    (event.target as HTMLInputElement).value = "";
-  };
+  // handle search for staff name
+  const handleSearch = generateSearchHandler({
+    searchList: staffList,
+    searchNameResolver: getStaffSearchName,
+    setIndex: setIndex,
+  })
 
   return (
     <search className="flex-1">
@@ -71,11 +42,11 @@ function SearchBar({
         labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
-        datalistID={staffSearchList.props.id}
+        datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
       />
-      {staffSearchList}
+      {staffDataList}
     </search>
   );
 }

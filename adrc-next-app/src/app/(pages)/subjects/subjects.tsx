@@ -12,8 +12,8 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
-import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler, getSubjectSearchName } from "@/lib/functions";
+import { ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { getInitials, generateChangeHandler, getSubjectSearchName, generateSearchHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
 import { StaffData, SubjectData, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
@@ -37,7 +37,7 @@ function Header({
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
   // <datalist> used by <input> for searching by SubjectName
-  const subjectSearchList = useMemo(() => (
+  const subjectDataList = useMemo(() => (
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         subjectList.map(subject => {
@@ -51,29 +51,12 @@ function Header({
 
   console.log(subjectList)
   
-  // handle search for SubjectName
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = subjectList.findIndex(subject => getSubjectSearchName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
-
-    // require at least one match
-    if (ind == -1) {
-      return
-    }
-
-    // require "Enter" if KeyboardEvent
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
-    }
-
-    // require exact match if ChangeEvent
-    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getSubjectSearchName(subjectList.at(ind)!)) {
-      return
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind)
-  }
+  // handle search for subject name
+  const handleSearch = generateSearchHandler({
+    searchList: subjectList,
+    searchNameResolver: getSubjectSearchName,
+    setIndex: setIndex,
+  })
 
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
@@ -159,11 +142,11 @@ function Header({
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
-            datalistID={subjectSearchList.props.id}
+            datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
-          {subjectSearchList}
+          {subjectDataList}
         </div>
       </div>
       <div className="lg:col-span-2 flex">

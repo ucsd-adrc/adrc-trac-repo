@@ -1,7 +1,7 @@
 import { ENDPOINTS } from "@/app/constants";
 import { revalidateTag } from "next/cache";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction } from "react";
+import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
 export function getRefPhysicianName(data: NamedData) {
@@ -222,5 +222,39 @@ export function generateChangeHandler<Data extends { id: number }>(
       // map to data w/ changes to field + unique field updates (e.g. generated initials)
       return newData
     }))
+  }
+}
+
+export function generateSearchHandler<Data extends {id: number }>({
+  searchList,
+  searchNameResolver,
+  setIndex,
+}: {
+  searchList: Data[];
+  searchNameResolver: (data: Data) => string;
+  setIndex: Dispatch<SetStateAction<number>>,
+}) {
+  return (event: KeyboardEvent | ChangeEvent) => {
+    // Require "Enter" for KeyboardEvents
+    if (event.type === "keydown" && (event as KeyboardEvent).key !== "Enter") return;
+
+    // find index of first match using case-insensitive substring search
+    const val = (event.target as HTMLInputElement).value
+    const ind = searchList.findIndex(
+      (data) => searchNameResolver(data)
+        .toLowerCase()
+        .includes(val.toLowerCase())
+    )
+
+    // Require at least one match
+    if (ind === -1) return;
+
+    // Require EXACT match for ChangeEvent
+    if (event.type === "change" && val !== searchNameResolver(searchList[ind])) return;
+
+    // Perform search if not early terminated
+    setIndex(ind);
+
+    (event.target as HTMLInputElement).value = "";
   }
 }
