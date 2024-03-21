@@ -249,6 +249,9 @@ export function generateSearchHandler<Data extends {id: number }>({
     // Require at least one match
     if (ind === -1) return;
 
+    // Require non-blank matches
+    if (!val) return;
+
     // Require EXACT match for ChangeEvent
     if (event.type === "change" && val !== searchNameResolver(searchList[ind])) return;
 
