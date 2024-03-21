@@ -243,7 +243,7 @@ export default function Protocols({
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS>
-        defaultTab=""
+        defaultTab={currProtocol.id ? "Protocol Info" : ""}
         tabMappings={PROTOCOL_TABS}
         className="px-5"
         selectionClass="mt-5 p-5"

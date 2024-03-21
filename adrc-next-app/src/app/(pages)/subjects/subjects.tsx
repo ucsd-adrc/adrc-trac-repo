@@ -264,7 +264,7 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={""}
+        defaultTab={currSubject.id ? "⚠ Registry" : ""}
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="px-5"
