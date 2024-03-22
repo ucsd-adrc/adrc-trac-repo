@@ -90,3 +90,48 @@ func (client longitudinalClient) GetMaxID() (int64, error) {
 
 	return id, err
 }
+
+func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error) {
+	longitudinal := domain.Longitudinal{}
+
+	err := client.DBClient.DB().Get(&longitudinal, longitudinalQueryBySubjectID, id)
+
+	return longitudinal, err
+}
+
+func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudinal, fields []string) (domain.Longitudinal, error) {
+	emptyLongitudinal := domain.Longitudinal{}
+	oldLongitudinal, err := client.readByID(id)
+	if err != nil {
+		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update issue looking up by id [%d] %s", id, err)
+	}
+	if len(fields) == 0 {
+		return oldLongitudinal, err
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, longitudinal, fields, map[string][]string{
+		subjectTablename:         {"id", "id"},
+		subjectReferredTablename: {"subject_id", "id"},
+	})
+
+	longitudinal.ID = id
+	if err != nil {
+		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(longitudinal); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyLongitudinal, fmt.Errorf("UPDATE failure on longitudinal! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}

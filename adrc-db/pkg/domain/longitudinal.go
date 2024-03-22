@@ -45,6 +45,9 @@ type LongitudinalAccessor interface {
 
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+	Update(id int64, longitudinal Longitudinal, fields []string) (Longitudinal, error)
+	//Create(longitudinal Longitudinal) (int64, error)
+	//DeleteByID(id int64) error
 }
 
 func GetLongitudinalRenderer(longitudinal []Longitudinal) render.Renderer {
@@ -64,5 +67,12 @@ func PostLongitudinalRenderer(id int64) render.Renderer {
 func DeleteLongitudinalRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchLongitudinalRenderer(longitudinal Longitudinal) render.Renderer {
+	return &patchRenderer[Longitudinal]{
+		Data:           longitudinal,
+		HTTPStatusCode: 200,
 	}
 }
