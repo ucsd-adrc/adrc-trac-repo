@@ -149,7 +149,7 @@ func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBinding
 // Process multi table "INSERT"
 // Will only INSERT for one table, the rest should be simple UPDATEs
 // Return the ID of the newly inserted entry
-func GenerateMultiTableStatements(tx sqlx.Tx, data any, idBindings map[string][]string) (int64, error) {
+func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]string) (int64, error) {
 	structTypes := reflect.TypeOf(data)
 	structValues := reflect.ValueOf(data)
 

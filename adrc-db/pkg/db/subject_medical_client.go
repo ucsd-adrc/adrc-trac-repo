@@ -154,7 +154,7 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) (int64, error) {
 	tx := client.DBClient.DB().MustBegin()
 
-	id, err := GenerateMultiTableStatements(*tx, subjectMedical, map[string][]string{
+	id, err := ProcessMultiTableInsert(*tx, subjectMedical, map[string][]string{
 		subjectTablename:       {"id", "subject_id"},
 		subjectScreenTableName: {"id", "id"},
 	})
