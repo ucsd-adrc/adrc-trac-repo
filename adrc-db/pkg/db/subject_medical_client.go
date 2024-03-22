@@ -122,8 +122,8 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectMedical, fields, map[string][]string{
-		subjectTablename:       []string{"id", "subject_id"},
-		subjectScreenTableName: []string{"id", "id"},
+		subjectTablename:       {"id", "subject_id"},
+		subjectScreenTableName: {"id", "id"},
 	})
 
 	subjectMedical.ID = id
@@ -152,24 +152,14 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 // Return ID of subjectmedical inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectMedical)
+	id, err := GenerateMultiTableStatements(*tx, subjectMedical, map[string][]string{
+		subjectTablename:       {"id", "subject_id"},
+		subjectScreenTableName: {"id", "id"},
+	})
 	if err != nil {
-		return -1, fmt.Errorf("subjectMedicalClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectMedical); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectMedicalClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectMedicalClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectMedicalClient.Create commit transaction error: %s", commitErr)
+		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}
 
 	return id, nil
