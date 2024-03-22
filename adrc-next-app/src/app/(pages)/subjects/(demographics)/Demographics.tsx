@@ -44,7 +44,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
     ],
     []
   );
-  const COMBO_ENUM_MAP = useComboData(comboTableNames);
+  const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   console.log(subjectDemographicData);
   return (
