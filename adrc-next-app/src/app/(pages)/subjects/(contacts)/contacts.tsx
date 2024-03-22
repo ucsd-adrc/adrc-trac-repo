@@ -141,17 +141,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             inputStyles="w-fit"
             defaultValue={currContacts["contact_type"]}
           />
-          {state === "Subject" ? (
-            <FormField
-              inputType="checkbox"
-              labelName="live_alone"
-              labelPrompt="Live Alone?"
-              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
-                subject_contact_live_alone: currContacts.live_alone,
-              })}
-              onChange={changeHandler}
-              inputStyles="w-fit"
-            />
+          {state === "Subject" ? ( null 
           ) : (
             <div className="flex flex-row space-x-3 w-full">
               <Dropdown
@@ -161,16 +151,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
                 datalist={ENUM_CONTACT_RELATIONSHIP}
                 onChange={changeHandler}
                 inputStyles="w-full text-clip overflow-hidden"
-              />
-              <FormField
-                inputType="text"
-                labelName="relationship_duration"
-                labelPrompt="Duration"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-10"
-                labelStyles="w-[5rem]"
-                defaultValue={currContacts["relationship_duration"]}
               />
             </div>
           )}
@@ -265,18 +245,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               defaultValue={currContacts["last_name"]}
             />
           </div>
-        ) : (
-          <div id="forth_row" className="flex flex-row space-x-3 w-full">
-            <Dropdown
-              labelName={"facility_type"}
-              labelPrompt={"Type of Residence"}
-              defaultValue={currContacts["facility_type"]}
-              datalist={ENUM_CONTACT_FACILITY_TYPE}
-              onChange={changeHandler}
-              inputStyles="w-12 text-clip overflow-hidden"
-            />
-          </div>
-        )}
+        ) : ( null )}
 
         <div id="fith_row" className="flex flex-row space-x-3 w-full">
           <Dropdown
@@ -304,16 +273,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
         </div>
 
         <div id="sixth_row" className="flex flex-row space-x-3 w-full">
-          <FormField
-            inputType="text"
-            labelName="organization_company"
-            labelPrompt="Facility / Company"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-fit"
-            labelStyles="w-[7rem]"
-            defaultValue={currContacts["organization_company"]}
-          />
           <FormField
             inputType="text"
             labelName="email_primary"
