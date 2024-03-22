@@ -69,6 +69,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
           initialData={mriTableData}
+          endpoint={ENDPOINTS.subject_lab_mri}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -80,6 +81,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
           initialData={lpTableData}
+          endpoint={ENDPOINTS.subject_lab_lp}
           columns={LabLpColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -91,6 +93,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
           initialData={petTableData}
+          endpoint={ENDPOINTS.subject_lab_pet}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -102,6 +105,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
           initialData={pwvTableData}
+          endpoint={ENDPOINTS.subject_lab_pwv}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
