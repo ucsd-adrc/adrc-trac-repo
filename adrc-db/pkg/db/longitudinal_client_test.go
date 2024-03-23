@@ -154,3 +154,48 @@ func TestLongitudinalClient_Update(t *testing.T) {
 		})
 	}
 }
+
+func TestLongitudinalClient_Create(t *testing.T) {
+	longitudinalClient := db.NewLongitudinalClient(testMgr.dbClient)
+
+	tests := []struct {
+		name         string
+		longitudinal domain.Longitudinal
+		wantErr      bool
+	}{
+		{
+			name:         "Subject 1 - longitudinal entry (valid - default\\blank)",
+			longitudinal: domain.Longitudinal{Wants_diagnosis: domain.NewNullString("Yes"), FirstName: "Jonathan", LastName: "Joestar"},
+			wantErr:      false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := longitudinalClient.Create(tc.longitudinal)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := longitudinalClient.DeleteByID(got); err != nil {
+				t.Errorf("TestLongitudinalClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}

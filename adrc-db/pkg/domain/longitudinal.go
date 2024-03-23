@@ -8,6 +8,8 @@ import (
 
 type Longitudinal struct {
 	ID                                                 int64        `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName                                          string       `tbl:"tbl_subject" json:"first_name" validate:"required"`
+	LastName                                           string       `tbl:"tbl_subject" json:"last_name" validate:"required"`
 	Demographic_consent_version                        NullString   `tbl:"tbl_subject" json:"demographic_consent_version"`
 	Demographic_consent_version_date                   NullDate     `tbl:"tbl_subject" json:"demographic_consent_version_date" validate:"omitempty"`
 	Demographic_procedure_agree_consent_autopsy_signed NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed"`
@@ -46,8 +48,8 @@ type LongitudinalAccessor interface {
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 	Update(id int64, longitudinal Longitudinal, fields []string) (Longitudinal, error)
-	//Create(longitudinal Longitudinal) (int64, error)
-	//DeleteByID(id int64) error
+	Create(longitudinal Longitudinal) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetLongitudinalRenderer(longitudinal []Longitudinal) render.Renderer {

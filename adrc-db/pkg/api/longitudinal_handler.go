@@ -84,3 +84,23 @@ func (handler *LongitudinalHandler) PatchLongitudinal(w http.ResponseWriter, r *
 
 	render.Render(w, r, domain.PatchLongitudinalRenderer(resLongitudinal))
 }
+
+// Handle HTTP POST request for inserting a single longitudinal into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if longitudinal was successfully created.
+func (handler *LongitudinalHandler) PostLongitudinal(w http.ResponseWriter, r *http.Request) {
+	var longitudinal domain.Longitudinal
+
+	if errRender := ParsePayloadPOST[domain.Longitudinal](handler.validate, r, &longitudinal); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.longitudinalClient.Create(longitudinal)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostLongitudinalRenderer(id))
+}

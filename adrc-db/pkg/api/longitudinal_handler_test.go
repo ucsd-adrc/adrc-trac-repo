@@ -167,3 +167,70 @@ func TestLongitudinalHandler_PatchLongitudinal(t *testing.T) {
 		})
 	}
 }
+
+func TestLongitudinalHandler_PostLongitudinal(t *testing.T) {
+	client := db.NewLongitudinalClient(testMgr.dbClient)
+	handler := api.NewLongitudinalHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[date upload check] id:13557 (subject_referred_status_date => testDate): success",
+			id:       13557,
+			payload:  map[string]interface{}{"subject_referred_status_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}, "first_name": "Jim", "last_name": "James"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:13557 (wants_diagnosis => something something): success",
+			id:       13557,
+			payload:  map[string]interface{}{"wants_diagnosis": domain.NewNullString("something something"), "first_name": "Jim", "last_name": "James"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[bool upload check] id:13557 (subject_status_adrc_xfer => true): success",
+			id:       13557,
+			payload:  map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}, "first_name": "Jim", "last_name": "James"},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.LongitudinalRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostLongitudinal(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.Longitudinal](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
+		})
+	}
+}
