@@ -76,10 +76,10 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelName="age"
               labelPrompt="Age:"
               labelStyles="w-fit text-sm pr-3"
-              inputStyles="w-[6.5rem] text-sm border shaow-sm"
+              inputStyles="w-[4rem] text-sm border shadow-sm"
               defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
-              className="flex flex-1 grid-flow-row"
+              className="flex grid-flow-row"
             />
             <Dropdown
               labelName="demographic_sex_at_birth"
@@ -103,16 +103,19 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               inputStyles="w-24 text-clip overflow-hidden border shadow-sm text-sm"
               className="flex flex-1 grid-flow-row"
             />
-            {subjectDemographicData.demographic_gender == "I use a different term (SPECIFY)" && <FormField
-              inputType="text"
-              labelName="demographic_gender_other"
-              labelPrompt="Other:"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="w-[6.5rem] text-sm border shaow-sm"
-              defaultValue={subjectDemographicData.demographic_gender_other}
-              onBlur={changeHandler}
-              className="flex flex-1 grid-flow-row"
-            />}
+            {subjectDemographicData.demographic_gender ==
+              "I use a different term (SPECIFY)" && (
+              <FormField
+                inputType="text"
+                labelName="demographic_gender_other"
+                labelPrompt="Other:"
+                labelStyles="w-fit text-sm pr-3"
+                inputStyles="w-[6.5rem] text-sm border shaow-sm"
+                defaultValue={subjectDemographicData.demographic_gender_other}
+                onBlur={changeHandler}
+                className="flex flex-1 grid-flow-row"
+              />
+            )}
           </div>
           <div className="mb-4 flex flex-row gap-7 flex-wrap">
             <Dropdown
@@ -222,16 +225,26 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
               {"i"}
               <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
-                <div>
-                  To Note For Education Level: <br />
-                  0-11 Less than HS <br />
-                  12 HS or GED
-                  <br />
-                  13-15 Some college <br />
-                  16 Bachelor&apos;s degree
-                  <br />
-                  18 Master&apos;s degree <br />
-                  20 Doctorate
+                <div>To Note For Education Level:</div>
+                <div className="flex flex-row gap-3">
+                  <div className="text-right">
+                    0-11 <br />
+                    12
+                    <br />
+                    13-15 <br />
+                    16
+                    <br />
+                    18 <br />
+                    20
+                  </div>
+                  <div>
+                    Less than HS <br />
+                    HS or GED <br />
+                    Some college <br />
+                    Bachelor&apos;s degree <br />
+                    Master&apos;s degree <br />
+                    Doctorate
+                  </div>
                 </div>
               </Tooltip>
             </div>
