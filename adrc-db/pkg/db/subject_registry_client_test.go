@@ -217,23 +217,47 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
-			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something"), FirstName: "John", LastName: "Doe"},
-			wantErr:         false,
+			name:            "New - tbl_subject field (tbl_subject fields should ALWAYS be UPDATES)",
+			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something")},
+			wantErr:         true,
 		},
 		{
 			name:            "New - ExcludeAll -> true",
-			subjectRegistry: domain.SubjectRegistry{ID: 13557, ExcludeAll: domain.NewBool(true)},
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewBool(true)},
+			wantErr:         false,
+		},
+		{
+			name:            "New - SubjectReferredStatus -> ENROLLED\\CONSENTED",
+			subjectRegistry: domain.SubjectRegistry{Status: domain.NewNullString("ENROLLED/CONSENTED")},
 			wantErr:         false,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			// get the expected id
+			// first create an unbinded entry in tbl_subject
+			subjectClient := db.NewSubjectClient(testMgr.dbClient)
+			subjID, err := subjectClient.Create(domain.Subject{
+				CreateBy:  "tester",
+				FirstName: "SubjectRegistryClientCreate",
+				LastName:  "Test",
+			})
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			defer subjectClient.DeleteByID(subjID)
+
+			// get the expected id from the table to be inserted into
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			tblName, err := findInsertTable[domain.SubjectRegistry](tc.subjectRegistry)
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			if err := getNextID(&expectedId, tblName); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
+
+			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
+			tc.subjectRegistry.SubjectID = subjID
 			got, err := subjectRegistryClient.Create(tc.subjectRegistry)
 
 			if (err != nil) != tc.wantErr {
