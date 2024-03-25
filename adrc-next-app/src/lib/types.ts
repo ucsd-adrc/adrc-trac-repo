@@ -35,7 +35,7 @@ export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   first_name: "",
@@ -172,7 +172,7 @@ export const DefaultLabPwvData = {
 export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
-  id: 1,
+  id: 0,
   status_combo: "",
   start_date: "",
   end_date: "",
@@ -234,7 +234,7 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
 export const DefaultStaffData = {
   create_data: "",
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   is_active: false,
@@ -592,10 +592,3 @@ export type NamedData = {
   last_name: string;
   credentials?: string;
 };
-
-// TODO: remove after refactoring all usages to use definition in functions.ts
-export function getFullName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
-}
