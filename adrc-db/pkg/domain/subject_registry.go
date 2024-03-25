@@ -6,9 +6,9 @@ import (
 
 type SubjectRegistry struct {
 	SubjectID                                   int64      `tbl:"tbl_subject" json:"id" validate:"required"`
-	ExcludeAll                                  Bool       `tbl:"tbl_recruitment" json:"exclude_all_protocols"`
-	ExcludeProtocolsDate                        NullDate   `tbl:"tbl_recruitment" json:"exclude_all_date" validate:"omitempty"`
-	ExcludeProtocolsReason                      NullString `tbl:"tbl_recruitment" json:"exclude_all_reason"`
+	ExcludeAll                                  Bool       `tbl:"tbl_recruitment" json:"exclude_all_protocols" validate:"omitempty"`
+	ExcludeProtocolsDate                        NullDate   `tbl:"tbl_recruitment" json:"exclude_all_date" validate:"isdefault"`
+	ExcludeProtocolsReason                      NullString `tbl:"tbl_recruitment" json:"exclude_all_reason" validate:"omitempty"`
 	NACCID                                      NullString `tbl:"tbl_subject" json:"naccid" validate:"omitempty"`
 	GUID                                        NullString `tbl:"tbl_subject" json:"guid" validate:"omitempty"`
 	UCSDMRN                                     NullString `tbl:"tbl_subject" json:"ucsd_mrn" validate:"omitempty"`
