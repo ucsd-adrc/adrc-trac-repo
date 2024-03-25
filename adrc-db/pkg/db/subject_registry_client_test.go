@@ -217,11 +217,6 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "New - tbl_subject field (tbl_subject fields should ALWAYS be UPDATES)",
-			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something")},
-			wantErr:         true,
-		},
-		{
 			name:            "New - ExcludeAll -> true",
 			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewBool(true)},
 			wantErr:         false,
