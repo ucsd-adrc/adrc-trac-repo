@@ -138,24 +138,15 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 // Return ID of subjectRegistry inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
+	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
+		subjectTablename:         {"id", "id"},
+		recruitmentTableName:     {"subject_id", "id"},
+		subjectReferredTablename: {"subject_id", "id"},
+	})
 	if err != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
+		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
 	return id, nil
