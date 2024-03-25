@@ -141,8 +141,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             inputStyles="w-fit"
             defaultValue={currContacts["contact_type"]}
           />
-          {state === "Subject" ? ( null 
-          ) : (
+          {state !== "Subject" && (
             <div className="flex flex-row space-x-3 w-full">
               <Dropdown
                 labelName={"relationship_with_subject"}
@@ -152,7 +151,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
                 onChange={changeHandler}
                 inputStyles="w-full text-clip overflow-hidden"
               />
-            </div>
+            </div>  
           )}
 
         </div>
@@ -167,7 +166,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             inputStyles="w-12 text-clip overflow-hidden"
           />
 
-          {(state === "Informant" || state === "Next of Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") && (
             <FormField
               inputType="checkbox"
               labelName="live_with_subject"
@@ -178,7 +177,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               onChange={changeHandler}
               inputStyles="w-fit"
             />
-          ) : null}
+          )}
 
         </div>
 
@@ -191,7 +190,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
-          {(state === "Informant" || state === "Next of Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") && (
             <FormField
               inputType="checkbox"
               labelName="autopsy_contact"
@@ -202,7 +201,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               onChange={changeHandler}
               inputStyles="w-fit"
             />
-          ) : null}
+          )}
         </div>
 
         
@@ -245,7 +244,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               defaultValue={currContacts["last_name"]}
             />
           </div>
-        ) : ( null )}
+        ) : null}
 
         <div id="fith_row" className="flex flex-row space-x-3 w-full">
           <Dropdown
