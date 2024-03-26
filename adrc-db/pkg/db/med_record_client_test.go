@@ -74,8 +74,8 @@ func TestMedRecordClient_Update(t *testing.T) {
 		{
 			name:           "[1 cleanup \\ reset] id:1 (request_date => Unknown): success",
 			id:             1,
-			medRecord:      domain.MedRecord{RequestDate: domain.NullDate{}},
-			expectedFields: map[string]interface{}{"request_date": domain.NullDate{}},
+			medRecord:      domain.MedRecord{RequestDate: domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			expectedFields: map[string]interface{}{"request_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
 			wantErr:        false,
 		},
 		{
