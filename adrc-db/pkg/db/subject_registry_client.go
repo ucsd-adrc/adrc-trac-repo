@@ -113,7 +113,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 		recruitmentInfoTablename: {"subject_id", "id"},
 	})
 
-	subjectRegistry.SubjectID = id
+	subjectRegistry.ID = id
 	if err != nil {
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
 	}

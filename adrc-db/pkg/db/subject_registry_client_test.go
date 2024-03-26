@@ -252,7 +252,7 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 			}
 
 			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
-			tc.subjectRegistry.SubjectID = subjID
+			tc.subjectRegistry.ID = subjID
 			got, err := subjectRegistryClient.Create(tc.subjectRegistry)
 
 			if (err != nil) != tc.wantErr {

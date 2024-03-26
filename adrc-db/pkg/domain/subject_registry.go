@@ -5,7 +5,7 @@ import (
 )
 
 type SubjectRegistry struct {
-	SubjectID                                   int64      `tbl:"tbl_subject" json:"id" validate:"required"`
+	ID                                          int64      `tbl:"tbl_subject" json:"id" validate:"required"`
 	ExcludeAll                                  NullBool   `tbl:"tbl_recruitment" json:"exclude_all_protocols" validate:"omitempty"`
 	ExcludeProtocolsDate                        NullDate   `tbl:"tbl_recruitment" json:"exclude_all_date" validate:"isdefault"`
 	ExcludeProtocolsReason                      NullString `tbl:"tbl_recruitment" json:"exclude_all_reason" validate:"omitempty"`
