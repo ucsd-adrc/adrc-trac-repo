@@ -133,25 +133,14 @@ type SubjectCognitiveClient struct {
 }
 
 func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
-	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectCognitive)
+	id, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][]string{
+		subjectTablename:       {"id", "subject_id"},
+		subjectScreenTableName: {"id", "id"},
+	})
 	if err != nil {
-		return -1, fmt.Errorf("subjectCognitiveClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectCognitive); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectCognitiveClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectCognitiveClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectCognitiveClient.Create commit transaction error: %s", commitErr)
+		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}
 
 	return id, nil
@@ -246,8 +235,8 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectCognitive, fields, map[string][]string{
-		subjectTablename:       []string{"id", "subject_id"},
-		subjectScreenTableName: []string{"id", "id"},
+		subjectTablename:       {"id", "subject_id"},
+		subjectScreenTableName: {"id", "id"},
 	})
 
 	subjectCognitive.ID = id

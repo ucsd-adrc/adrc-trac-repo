@@ -197,8 +197,13 @@ func TestSubjectCognitiveClient_Create(t *testing.T) {
 		},
 		{
 			name:           	"Subject 101 - subjectcognitive entry (valid - default\\blank)",
-			subjectCognitive: 	domain.SubjectCognitive{ID: 101},
+			subjectCognitive: 	domain.SubjectCognitive{Subject_id: 101},
 			wantErr:        	false,
+		},
+		{
+			name: 				"Subject 500 - multi table insert (contact_dx -> 'asdf', mmse_comment -> 'comment')",
+			subjectCognitive:	domain.SubjectCognitive{Subject_id: 500, Contact_dx: domain.NewNullString("asdf"), Mmse_comment: domain.NewNullString("comment")},
+			wantErr: 			false,
 		},
 	}
 	for _, tc := range tests {
