@@ -7,27 +7,29 @@ import (
 )
 
 type MedRecord struct {
-	ID           int64     `json:"id" validate:"isdefault"`
-	CreateDate   time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy     string    `json:"create_by" validate:"omitempty"`
-	SubjectID    int64     `json:"subject_id" validate:"required"`
-	FirstName    string    `json:"first_name" validate:"required"`
-	MiddleName   string    `json:"middle_name"`
-	LastName     string    `json:"last_name" validate:"required"`
-	Credentials  string    `json:"credentials" validate:"omitempty"`
-	Organization string    `json:"organization"`
-	Department   string    `json:"department"`
-	TelPrimary   string    `json:"tel_primary"`
-	FaxPrimary   string    `json:"fax_primary"`
-	RequestDate  NullDate  `json:"request_date" validate:"omitempty"`
-	ResponseDate NullDate  `json:"response_date" validate:"omitempty"`
-	RequestNote  string    `json:"request_note"`
+	ID           int64     `tbl:"tbl_recruitment_med_record" json:"id" validate:"isdefault"`
+	CreateDate   time.Time `tbl:"tbl_recruitment_med_record" json:"create_date" validate:"omitempty"`
+	CreateBy     string    `tbl:"tbl_recruitment_med_record" json:"create_by" validate:"omitempty"`
+	SubjectID    int64     `tbl:"tbl_recruitment_med_record" json:"subject_id" validate:"required"`
+	StaffID      int64     `tbl:"tbl_recruitment_med_record" json:"staff_id" validate:"required"`
+	FirstName    string    `tbl:"tbl_staff" json:"first_name" validate:"required"`
+	MiddleName   string    `tbl:"tbl_staff" json:"middle_name"`
+	LastName     string    `tbl:"tbl_staff" json:"last_name" validate:"required"`
+	Credentials  string    `tbl:"tbl_staff" json:"credentials" validate:"omitempty"`
+	Organization string    `tbl:"tbl_staff" json:"organization"`
+	Department   string    `tbl:"tbl_staff" json:"department"`
+	TelPrimary   string    `tbl:"tbl_staff" json:"tel_primary"`
+	FaxPrimary   string    `tbl:"tbl_staff" json:"fax_primary"`
+	RequestDate  NullDate  `tbl:"tbl_recruitment_med_record" json:"request_date" validate:"omitempty"`
+	ResponseDate NullDate  `tbl:"tbl_recruitment_med_record" json:"response_date" validate:"omitempty"`
+	RequestNote  string    `tbl:"tbl_recruitment_med_record" json:"request_note"`
 }
 
 type MedRecordAccessor interface {
-	Create(MedRecord) (int64, error)
 	ReadBySubjectID(subjId int64) ([]MedRecord, error)
-	Delete(id int64) error
+	Update(id int64, medRecord MedRecord, fields []string) (MedRecord, error)
+	Create(medRecord MedRecord) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetRecordsRenderer(records []MedRecord) render.Renderer {
@@ -47,5 +49,12 @@ func PostRecordRenderer(id int64) render.Renderer {
 func DeleteRecordRenderer() render.Renderer {
 	return &deleteRenderer{
 		HTTPStatusCode: 204,
+	}
+}
+
+func PatchRecordRenderer(medRecord MedRecord) render.Renderer {
+	return &patchRenderer[MedRecord]{
+		Data:           medRecord,
+		HTTPStatusCode: 200,
 	}
 }

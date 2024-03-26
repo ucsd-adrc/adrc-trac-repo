@@ -8,7 +8,7 @@ import (
 
 const medrecordTablename = `tbl_recruitment_med_record`
 
-var medrecordQueryBySubjectID = fmt.Sprintf(`
+var medrecordQuerySelectClause = fmt.Sprintf(`
 SELECT
     A.id,
     A.create_date,
@@ -27,9 +27,19 @@ SELECT
     COALESCE(B.fax_primary, '')     AS fax_primary
 FROM        %s  AS A
 LEFT JOIN	%s  AS B ON A.staff_id=B.id
+`, medrecordTablename, staffTablename)
+
+var medrecordQueryBySubjectID = fmt.Sprintf(`
+%s
 WHERE       subject_id = $1
 ORDER BY    A.id
-`, medrecordTablename, staffTablename)
+`, medrecordQuerySelectClause)
+
+var medrecordQueryByID = fmt.Sprintf(`
+%s
+WHERE       A.id = $1
+ORDER BY    A.id
+`, medrecordQuerySelectClause)
 
 type medrecordClient struct {
 	DBClient domain.DBAccessor
@@ -41,8 +51,8 @@ func (client medrecordClient) Create(domain.MedRecord) (int64, error) {
 }
 
 // Delete implements domain.MedRecordAccessor.
-func (client medrecordClient) Delete(id int64) error {
-	panic("unimplemented")
+func (client medrecordClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, medrecordTablename)
 }
 
 // ReadBySubjectID implements domain.MedRecordAccessor.
@@ -61,4 +71,52 @@ func NewMedRecordClient(msc domain.DBAccessor) domain.MedRecordAccessor {
 	return medrecordClient{
 		DBClient: msc,
 	}
+}
+
+func (client medrecordClient) readByID(id int64) (domain.MedRecord, error) {
+	medRecord := domain.MedRecord{}
+
+	err := client.DBClient.DB().Get(&medRecord, medrecordQueryByID, id)
+
+	return medRecord, err
+}
+
+func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, fields []string) (domain.MedRecord, error) {
+	emptyMedRecord := domain.MedRecord{}
+	oldMedRecord, err := client.readByID(id)
+	if err != nil {
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update issue looking up by id [%d] %s", id, err)
+	}
+	if len(fields) == 0 {
+		return oldMedRecord, err
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+
+	updateStmts, err := GenerateUpdateStatements(*tx, medRecord, fields, map[string][]string{
+		staffTablename:     {"id", "staff_id"},
+		medrecordTablename: {"id", "id"},
+	})
+
+	medRecord.ID = id
+	medRecord.SubjectID = oldMedRecord.SubjectID
+	medRecord.StaffID = oldMedRecord.StaffID
+	if err != nil {
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(medRecord); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyMedRecord, fmt.Errorf("UPDATE failure on medRecord! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }
