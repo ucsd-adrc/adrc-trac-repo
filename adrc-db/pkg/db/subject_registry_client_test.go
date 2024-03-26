@@ -269,7 +269,7 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 			}
 
 			// cleanup afterwards
-			if err := subjectRegistryClient.DeleteByID(got); err != nil {
+			if err := testMgr.dbClient.DeleteByID(expectedId, tblName); err != nil {
 				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 

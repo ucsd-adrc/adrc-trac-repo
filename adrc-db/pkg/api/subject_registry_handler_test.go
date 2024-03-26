@@ -287,7 +287,7 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 			ValidateHandlerResponseV3[domain.SubjectRegistry](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
-			if err := client.DeleteByID(expectedId); err != nil {
+			if err := testMgr.dbClient.DeleteByID(expectedId, tblName); err != nil {
 				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
 			}
 		})
