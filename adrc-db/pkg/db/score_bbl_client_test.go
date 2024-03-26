@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 func TestScoreBblClient_ReadBySubjectID(t *testing.T) {
@@ -45,3 +46,49 @@ func TestScoreBblClient_ReadBySubjectID(t *testing.T) {
 		})
 	}
 }
+
+func TestScoreBblClient_Create(t *testing.T) {
+	scoreBblClient := db.NewScoreBblClient(testMgr.dbClient)
+
+	tests := []struct {
+		name            string
+		scoreBbl 		domain.ScoreBbl
+		wantErr         bool
+	}{
+		{
+			name:            	"Subject 1 - scoreBbl entry (cog_comment -> 'comment')",
+			scoreBbl: 			domain.ScoreBbl{Cog_comment: domain.NewNullString("comment")},
+			wantErr:         	false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := scoreBblClient.Create(tc.scoreBbl)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := scoreBblClient.Delete(got); err != nil {
+				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}
+

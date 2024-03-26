@@ -59,18 +59,18 @@ type scoreBblClient struct {
 
 // Create implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
-	// var id int64
-	// var subject_id int64
+	tx := client.DBClient.DB().MustBegin()
 
-	// tx := client.DBClient.DB().MustBegin()
+	id, err := ProcessMultiTableInsert(*tx, scoreBbl, map[string][]string{
+		scoreBblTablename:       {"id", "subject_id"},
+	})
+	if err != nil {
+		return -1, fmt.Errorf("scoreBbl.Create: %s", err)
+	}
 
-	// insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
-	
-	// if err != nil {
-	// 	return -1, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
-	// }
+	return id, nil
 
-	panic("unimplemented")
+	// panic("unimplemented")
 }
 
 func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
@@ -79,7 +79,9 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 
 // Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
-	panic("unimplemented")
+	return client.DBClient.DeleteByID(id, scoreBblTablename)
+
+	// panic("unimplemented")
 }
 
 // ReadBySubjectID implements domain.ScoreBblAccessor.
