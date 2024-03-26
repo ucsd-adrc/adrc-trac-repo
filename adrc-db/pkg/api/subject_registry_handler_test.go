@@ -233,28 +233,38 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
-		// {
-		// 	name:     "[exclude_all trigger check] id:13557 (ExcludeProtocols => true): success",
-		// 	id:       13557,
-		// 	payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "first_name": "John", "last_name": "Doe"},
-		// 	expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "exclude_all_date": currDate},
-		// 	wantErr:  false,
-		// },
+		{
+			name:    "[exclude_all trigger check] id:7026 (ExcludeProtocols => true): success",
+			payload: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "id": int64(7026)},
+			// expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			// first, create an unbound entry in tbl_subject
-			subjectClient := db.NewSubjectClient(testMgr.dbClient)
-			subjID, err := subjectClient.Create(domain.Subject{
-				CreateBy:  "tester",
-				FirstName: "SubjectRegistryHandlerPost",
-				LastName:  "Test",
-			})
-			if err != nil {
-				t.Fatalf("%s", err)
+			var subjID int64
+			// if not targetting a specific subject, create an unbound entry in tbl_subject
+			if _, exists := tc.payload["id"]; !exists {
+				var err error
+
+				subjectClient := db.NewSubjectClient(testMgr.dbClient)
+				subjID, err = subjectClient.Create(domain.Subject{
+					CreateBy:  "tester",
+					FirstName: "SubjectRegistryHandlerPost",
+					LastName:  "Test",
+				})
+				if err != nil {
+					t.Fatalf("%s", err)
+				}
+				defer subjectClient.DeleteByID(subjID)
+			} else {
+				subjID = tc.payload["id"].(int64)
+
+				// remove fields from non-secondary table before checking InsertTable
+				delete(tc.payload, "id")
 			}
-			defer subjectClient.DeleteByID(subjID)
 
 			// get expected id from the table to be inserted into
 			var expectedId int64
@@ -272,7 +282,7 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 
 			// Prepare request
 			params := map[string]string{
-				"id": fmt.Sprintf("%d", subjID),
+				"id": fmt.Sprintf("%d", tc.payload["id"]),
 			}
 			rec := httptest.NewRecorder()
 			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
