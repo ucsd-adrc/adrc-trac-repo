@@ -391,3 +391,21 @@ func isNotDefault(Data interface{}) bool {
 	// handle any other types
 	return dataValue.IsValid() && !dataValue.IsZero()
 }
+
+func findInsertTable[T any](got map[string]interface{}) (string, error) {
+	objTypes := reflect.TypeOf(*new(T))
+
+	tagTableMap := make(map[string]string)
+	for i := 0; i < objTypes.NumField(); i++ {
+		field := objTypes.Field(i)
+		tagTableMap[field.Tag.Get("json")] = field.Tag.Get("tbl")
+	}
+
+	for fieldName := range got {
+		if !reflect.ValueOf(got[fieldName]).IsZero() {
+			return tagTableMap[fieldName], nil
+		}
+	}
+
+	return "", fmt.Errorf("findTbl: no non-null to bind to")
+}
