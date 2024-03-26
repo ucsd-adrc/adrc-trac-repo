@@ -14,7 +14,7 @@ SELECT
     A.create_date,
     A.create_by,
     A.subject_id,
-    A.staff_id,
+    COALESCE(A.staff_id, 0)         AS staff_id,
     A.request_date                  AS request_date,
     A.response_date                 AS response_date,
     COALESCE(A.request_note, '')    AS request_note,
@@ -47,8 +47,28 @@ type medrecordClient struct {
 }
 
 // Create implements domain.MedRecordAccessor.
-func (client medrecordClient) Create(domain.MedRecord) (int64, error) {
-	panic("unimplemented")
+func (client medrecordClient) Create(medRecord domain.MedRecord) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, medRecord)
+	if err != nil {
+		return -1, fmt.Errorf("medrecordClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, medRecord); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("medrecordClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("medrecordClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("medrecordClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
 }
 
 // Delete implements domain.MedRecordAccessor.

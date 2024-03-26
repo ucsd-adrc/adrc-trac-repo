@@ -133,3 +133,58 @@ func TestMedRecordClient_Update(t *testing.T) {
 		})
 	}
 }
+
+func TestMedRecordClient_Create(t *testing.T) {
+	medRecordClient := db.NewMedRecordClient(testMgr.dbClient)
+
+	tests := []struct {
+		name      string
+		medRecord domain.MedRecord
+		wantErr   bool
+	}{
+		{
+			name:      "Empty medRecord entry (invalid - no subject_id)",
+			medRecord: domain.MedRecord{},
+			wantErr:   true,
+		},
+		{
+			name:      "Subject 1 - medRecord entry (valid - default\\blank)",
+			medRecord: domain.MedRecord{SubjectID: 1, StaffID: 1},
+			wantErr:   false,
+		},
+		{
+			name:      "New - RequestDate -> testDate",
+			medRecord: domain.MedRecord{SubjectID: 1, StaffID: 1, RequestDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:   false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_staff"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := medRecordClient.Create(tc.medRecord)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := medRecordClient.DeleteByID(got); err != nil {
+				t.Errorf("TestMedRecordClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}
