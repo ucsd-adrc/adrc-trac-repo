@@ -217,29 +217,19 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		id       int64
 		payload  map[string]interface{}
 		expected map[string]interface{}
 		wantErr  bool
 	}{
 		{
-			name:     "[bool upload check] id:13557 (consents_homebound => true): success",
-			id:       13557,
-			payload:  map[string]interface{}{"consents_homebound": true, "first_name": "John", "last_name": "Doe"},
+			name:     "[01 exclude_all trigger check] ExcludeAll -> True",
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:13557 (ucsd_mrn => some id): success",
-			id:       13557,
-			payload:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("some id"), "first_name": "John", "last_name": "Doe"},
-			expected: map[string]interface{}{},
-			wantErr:  false,
-		},
-		{
-			name:     "[date upload check] id:13557 (ucsd_mrn => some id): success",
-			id:       13557,
-			payload:  map[string]interface{}{"dod": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}, "first_name": "John", "last_name": "Doe"},
+			name:     "[02 subject_referred_status trigger check] SubjectReferredStatus -> ENROLLED\\CONSENTED",
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
@@ -254,19 +244,38 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			// Prepare request
-			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
+			// first, create an unbound entry in tbl_subject
+			subjectClient := db.NewSubjectClient(testMgr.dbClient)
+			subjID, err := subjectClient.Create(domain.Subject{
+				CreateBy:  "tester",
+				FirstName: "SubjectRegistryHandlerPost",
+				LastName:  "Test",
+			})
+			if err != nil {
+				t.Fatalf("%s", err)
 			}
-			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
+			defer subjectClient.DeleteByID(subjID)
 
-			// get expected id
+			// get expected id from the table to be inserted into
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			tblName, err := findInsertTable[domain.SubjectRegistry](tc.payload)
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			if err := getNextID(&expectedId, tblName); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			tc.expected["id"] = expectedId
+
+			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
+			tc.payload["id"] = subjID
+
+			// Prepare request
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", subjID),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
 
 			// Execute the request
 			handler.PostSubjectRegistry(rec, req)
