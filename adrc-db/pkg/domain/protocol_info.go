@@ -21,36 +21,36 @@ type ProtocolInfo struct {
 	EnrollmentStartDate        NullDate `json:"enrollment_start_date" validate:"omitempty"`
 	EnrollmentEndDate          NullDate `json:"enrollment_end_date" validate:"omitempty"`
 	AssignedSubjectsCount      int      `json:"assigned_subjects_count"`
-	AdrcEnrollIsNecessary      Bool     `json:"adrc_enroll_is_necessary"`
-	SubjectDxNormal            Bool     `json:"subject_dx_normal"`
-	SubjectDxMci               Bool     `json:"subject_dx_mci"`
-	SubjectDxAd                Bool     `json:"subject_dx_ad"`
-	SubjectDxDlb               Bool     `json:"subject_dx_dlb"`
-	SubjectDxPdd               Bool     `json:"subject_dx_pdd"`
-	SubjectDxFtd               Bool     `json:"subject_dx_ftd"`
-	SubjectDxPdmci             Bool     `json:"subject_dx_pdmci"`
-	SubjectDxPsp               Bool     `json:"subject_dx_psp"`
-	SubjectDxCbd               Bool     `json:"subject_dx_cbd"`
+	AdrcEnrollIsNecessary      NullBool `json:"adrc_enroll_is_necessary"`
+	SubjectDxNormal            NullBool `json:"subject_dx_normal"`
+	SubjectDxMci               NullBool `json:"subject_dx_mci"`
+	SubjectDxAd                NullBool `json:"subject_dx_ad"`
+	SubjectDxDlb               NullBool `json:"subject_dx_dlb"`
+	SubjectDxPdd               NullBool `json:"subject_dx_pdd"`
+	SubjectDxFtd               NullBool `json:"subject_dx_ftd"`
+	SubjectDxPdmci             NullBool `json:"subject_dx_pdmci"`
+	SubjectDxPsp               NullBool `json:"subject_dx_psp"`
+	SubjectDxCbd               NullBool `json:"subject_dx_cbd"`
 	SubjectAgeMin              int      `json:"subject_age_min"`
 	SubjectAgeMax              int      `json:"subject_age_max"`
 	SubjectMocaMin             int      `json:"subject_moca_min"`
 	SubjectMocaMax             int      `json:"subject_moca_max"`
 	SubjectMmseMin             int      `json:"subject_mmse_min"`
 	SubjectMmseMax             int      `json:"subject_mmse_max"`
-	SubjectLangEnglish         Bool     `json:"subject_lang_english"`
-	SubjectLangSpanish         Bool     `json:"subject_lang_spanish"`
-	SubjectLangBilingual       Bool     `json:"subject_lang_bilingual"`
+	SubjectLangEnglish         NullBool `json:"subject_lang_english"`
+	SubjectLangSpanish         NullBool `json:"subject_lang_spanish"`
+	SubjectLangBilingual       NullBool `json:"subject_lang_bilingual"`
 	ScannerTypeCombo           string   `json:"scanner_type_combo" validate:"omitempty"`
 	ScannerLocation            string   `json:"scanner_location"`
-	RequireBloodWork           Bool     `json:"require_blood_work"`
-	RequireMri                 Bool     `json:"require_mri"`
-	RequireNeuropsychTesting   Bool     `json:"require_neuropsych_testing"`
-	RequireLumbarPuncture      Bool     `json:"require_lumbar_puncture"`
-	RequirePetTau              Bool     `json:"require_pet_tau"`
-	RequirePetAmyloid          Bool     `json:"require_pet_amyloid"`
-	RequireSkinBiopsy          Bool     `json:"require_skin_biopsy"`
-	RequireBrainAutopsy        Bool     `json:"require_brain_autopsy"`
-	RequireOther               Bool     `json:"require_other"`
+	RequireBloodWork           NullBool `json:"require_blood_work"`
+	RequireMri                 NullBool `json:"require_mri"`
+	RequireNeuropsychTesting   NullBool `json:"require_neuropsych_testing"`
+	RequireLumbarPuncture      NullBool `json:"require_lumbar_puncture"`
+	RequirePetTau              NullBool `json:"require_pet_tau"`
+	RequirePetAmyloid          NullBool `json:"require_pet_amyloid"`
+	RequireSkinBiopsy          NullBool `json:"require_skin_biopsy"`
+	RequireBrainAutopsy        NullBool `json:"require_brain_autopsy"`
+	RequireOther               NullBool `json:"require_other"`
 	RequireOtherNote           string   `json:"require_other_note"`
 }
 
