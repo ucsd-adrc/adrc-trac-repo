@@ -64,7 +64,7 @@ FROM
 WHERE 
 	A.id = $1 AND
 	C.protocol_id = 346
-%s`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename, orderClause)
+`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
