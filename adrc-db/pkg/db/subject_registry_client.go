@@ -108,9 +108,9 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
-		recruitmentInfoTablename: {"subject_id", "id"},
+		subjectTablename:         {"id", "subject_id"},
+		subjectReferredTablename: {"subject_id", "subject_id"},
+		recruitmentInfoTablename: {"subject_id", "subject_id"},
 	})
 
 	subjectRegistry.ID = id
@@ -141,9 +141,9 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 	tx := client.DBClient.DB().MustBegin()
 
 	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		recruitmentTableName:     {"subject_id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
+		subjectTablename:         {"id", "subject_id"},
+		subjectReferredTablename: {"subject_id", "subject_id"},
+		recruitmentInfoTablename: {"subject_id", "subject_id"},
 	})
 	if err != nil {
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
