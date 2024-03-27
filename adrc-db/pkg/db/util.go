@@ -183,7 +183,7 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 		var isExisting bool
 		idBindVar := idBindings[tableName][0]
 		idBindVal := idBindings[tableName][1]
-		query := fmt.Sprintf(`SELECT COUNT(*) FROM %s WHERE %s=:%s`, tableName, idBindVar, idBindVal)
+		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s=:%s`, tableName, idBindVar, idBindVal)
 		stmt, err := tx.PrepareNamed(query)
 		if err != nil {
 			return -1, err
