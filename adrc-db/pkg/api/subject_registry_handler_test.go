@@ -235,7 +235,7 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 		},
 		{
 			name:    "[exclude_all trigger check] id:7026 (ExcludeProtocols => true): success",
-			payload: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "id": int64(7026)},
+			payload: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "subject_id": int64(7026)},
 			// expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
 			expected: map[string]interface{}{},
 			wantErr:  false,
@@ -260,10 +260,10 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 				}
 				defer subjectClient.DeleteByID(subjID)
 			} else {
-				subjID = tc.payload["id"].(int64)
+				subjID = tc.payload["subject_id"].(int64)
 
 				// remove fields from non-secondary table before checking InsertTable
-				delete(tc.payload, "id")
+				delete(tc.payload, "subject_id")
 			}
 
 			// get expected id from the table to be inserted into
@@ -278,7 +278,7 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 			tc.expected["id"] = expectedId
 
 			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
-			tc.payload["id"] = subjID
+			tc.payload["subject_id"] = subjID
 
 			// Prepare request
 			params := map[string]string{
