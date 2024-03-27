@@ -350,9 +350,12 @@ func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
 		}
 
 		// otherwise, retrieve json tag to build the flattened map {json: value}
-		jsonTag := fieldType.Tag.Get("json")
-		if jsonTag != "" {
-			flattened[jsonTag] = fieldValue.Interface()
+		fieldName := fieldType.Tag.Get("db")
+		if fieldName == "" {
+			fieldName = fieldType.Tag.Get("json")
+		}
+		if fieldName != "" {
+			flattened[fieldName] = fieldValue.Interface()
 		}
 	}
 }
