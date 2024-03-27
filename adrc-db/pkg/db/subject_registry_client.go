@@ -8,7 +8,7 @@ import (
 
 var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
 SELECT
-	A.id,
+	A.id AS subject_id,
     B.exclude_all_protocols,
     B.exclude_all_date,
     B.exclude_all_reason,
