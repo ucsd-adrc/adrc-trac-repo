@@ -154,20 +154,28 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 	structValues := reflect.ValueOf(data)
 
 	var (
-		tableFields = make(map[string][]string)
-		newID       int64
+		tableFields     = make(map[string][]string)
+		bindVarMappings = make(map[string]string)
+		newID           int64
 	)
 
 	for index := 0; index < structTypes.NumField(); index++ {
 		tags := structTypes.Field(index).Tag
-		dbTag := tags.Get("json")
+
+		fieldName := tags.Get("db")
+		if reflect.ValueOf(fieldName).IsZero() {
+			fieldName = tags.Get("json")
+		}
+		bindVarMappings[fieldName] = tags.Get("json")
+
 		tblTag := tags.Get("tbl")
 		valTag := tags.Get("validate")
+
 		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
 			continue
 		}
 		if tblTag != "" {
-			tableFields[tblTag] = append(tableFields[tblTag], dbTag)
+			tableFields[tblTag] = append(tableFields[tblTag], fieldName)
 		}
 	}
 
@@ -185,7 +193,15 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 		}
 
 		if isExisting {
-			query = CreateUpdateQuery(tableName, data, fields, idBindVal, idBindVar)
+			var setVars []string
+			for _, bindVar := range fields {
+				bindVal := bindVarMappings[bindVar]
+				setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVal))
+			}
+			setClause := strings.Join(setVars, ",")
+
+			query = fmt.Sprintf(`UPDATE %s SET %s WHERE %s=:%s`, tableName, setClause, idBindVar, idBindVal)
+
 			if _, err := tx.NamedExec(query, data); err != nil {
 				if rollbackErr := tx.Rollback(); rollbackErr != nil {
 					return -1, fmt.Errorf("MultiTable UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
