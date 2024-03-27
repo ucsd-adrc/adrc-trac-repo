@@ -116,6 +116,7 @@ export function useTableData<Data extends {id: number }>(
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
+  bySubjectID?: boolean,
 ): [
     Data,
     Dispatch<SetStateAction<Data>>,
@@ -138,7 +139,8 @@ export function useChangeHandler<Data extends { id: number }>(
     }
 
     // conditionally generate a POST/PATCH request
-    const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ''}`, {
+    const id = bySubjectID ? (data as unknown as {subject_id: number}).subject_id : data.id;
+    const request = new Request(`${endpoint}/${id !== 0 ? id : ''}`, {
       method: data.id ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json"
@@ -162,7 +164,7 @@ export function useChangeHandler<Data extends { id: number }>(
         ...(responseData as {data: Data}).data,
       }) : responseData.id ? setData({
         ...newData,
-        id: (responseData as {id: number}).id
+        id: bySubjectID ? id : (responseData as {id: number}).id
       }) : (
         console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
       ))
