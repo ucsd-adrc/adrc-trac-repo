@@ -66,7 +66,7 @@ export function Recruitments({
   const contactsBtn = <ContactsButton />;
 
   const previewReportBtn = (
-    <PDFDownloadLink document={<ParticipantReport data={data}/>} fileName="rpt_coversheet.pdf">
+    <PDFDownloadLink document={<ParticipantReport subject_id={subjectID}  data={data}/>} fileName="rpt_coversheet.pdf">
       <button className="btn btn-padding self-end">
         Participant
         <br />

@@ -25,7 +25,7 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
-  subject_demographic: `${BASE_URL}/subject_demographics`,
+  participant: `${BASE_URL}/participant`,
 } as const
 
 export const COMBOS = {
