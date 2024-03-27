@@ -8,7 +8,7 @@ import (
 
 var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
 SELECT
-	A.id,
+	A.id AS subject_id,
     B.exclude_all_protocols,
     B.exclude_all_date,
     B.exclude_all_reason,
@@ -64,7 +64,7 @@ FROM
 WHERE 
 	A.id = $1 AND
 	C.protocol_id = 346
-%s`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename, orderClause)
+`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
@@ -108,9 +108,9 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
-		recruitmentInfoTablename: {"subject_id", "id"},
+		subjectTablename:         {"id", "subject_id"},
+		subjectReferredTablename: {"subject_id", "subject_id"},
+		recruitmentInfoTablename: {"subject_id", "subject_id"},
 	})
 
 	subjectRegistry.ID = id
@@ -138,24 +138,15 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 // Return ID of subjectRegistry inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
+	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
+		subjectTablename:         {"id", "subject_id"},
+		subjectReferredTablename: {"subject_id", "subject_id"},
+		recruitmentInfoTablename: {"subject_id", "subject_id"},
+	})
 	if err != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
+		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
 	return id, nil

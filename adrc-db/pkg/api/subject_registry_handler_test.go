@@ -83,22 +83,22 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 		{
 			name:     "[1 bool update check] id:1 (consents_homebound => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
-			expected: map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 idempotency check] id:1 (consents_homebound => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
-			expected: map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 cleanup \\ reset] id:1 (consents_homebound => false): success",
 			id:       1,
-			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(false)},
-			expected: map[string]interface{}{"consents_homebound": domain.NewBool(false)},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewNullBool(false)},
+			expected: map[string]interface{}{"consents_homebound": domain.NewNullBool(false)},
 			wantErr:  false,
 		},
 		{
@@ -167,29 +167,29 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 		{
 			name:     "[5 exclude_all_date trigger set] id:1 (exclude_all_protocols => True)",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
-			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
 			name:     "[5 exclude_all_date persistence] id:1 (exclude_all_protocols => False)",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(false)},
-			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(false), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(false)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(false), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
 			name:     "[5 exclude_all_date persistence 2] id:1 (exclude_all_protocols => True)",
 			id:       1,
-			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true)},
-			expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
 			name:     "[6 check invalid id] id:0 (consents_homebound => true): err no rows",
 			id:       0,
-			payload:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
-			expected: map[string]interface{}{"consents_homebound": domain.Bool{}},
+			payload:  map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"consents_homebound": domain.NullBool{}},
 			wantErr:  true,
 		},
 	}
@@ -217,56 +217,75 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		id       int64
 		payload  map[string]interface{}
 		expected map[string]interface{}
 		wantErr  bool
 	}{
 		{
-			name:     "[bool upload check] id:13557 (consents_homebound => true): success",
-			id:       13557,
-			payload:  map[string]interface{}{"consents_homebound": true, "first_name": "John", "last_name": "Doe"},
+			name:     "[01 exclude_all trigger check] ExcludeAll -> True",
+			payload:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:13557 (ucsd_mrn => some id): success",
-			id:       13557,
-			payload:  map[string]interface{}{"ucsd_mrn": domain.NewNullString("some id"), "first_name": "John", "last_name": "Doe"},
+			name:     "[02 subject_referred_status trigger check] SubjectReferredStatus -> ENROLLED\\CONSENTED",
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[date upload check] id:13557 (ucsd_mrn => some id): success",
-			id:       13557,
-			payload:  map[string]interface{}{"dod": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}, "first_name": "John", "last_name": "Doe"},
+			name:    "[exclude_all trigger check] id:7026 (ExcludeProtocols => true): success",
+			payload: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "subject_id": int64(7026)},
+			// expected: map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true)},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
-		// {
-		// 	name:     "[exclude_all trigger check] id:13557 (ExcludeProtocols => true): success",
-		// 	id:       13557,
-		// 	payload:  map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "first_name": "John", "last_name": "Doe"},
-		// 	expected: map[string]interface{}{"exclude_all_protocols": domain.NewBool(true), "exclude_all_date": currDate},
-		// 	wantErr:  false,
-		// },
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			// Prepare request
-			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
-			}
-			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
+			var subjID int64
+			// if not targetting a specific subject, create an unbound entry in tbl_subject
+			if _, exists := tc.payload["id"]; !exists {
+				var err error
 
-			// get expected id
+				subjectClient := db.NewSubjectClient(testMgr.dbClient)
+				subjID, err = subjectClient.Create(domain.Subject{
+					CreateBy:  "tester",
+					FirstName: "SubjectRegistryHandlerPost",
+					LastName:  "Test",
+				})
+				if err != nil {
+					t.Fatalf("%s", err)
+				}
+				defer subjectClient.DeleteByID(subjID)
+			} else {
+				subjID = tc.payload["subject_id"].(int64)
+
+				// remove fields from non-secondary table before checking InsertTable
+				delete(tc.payload, "subject_id")
+			}
+
+			// get expected id from the table to be inserted into
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			tblName, err := findInsertTable[domain.SubjectRegistry](tc.payload)
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			if err := getNextID(&expectedId, tblName); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			tc.expected["id"] = expectedId
+
+			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
+			tc.payload["subject_id"] = subjID
+
+			// Prepare request
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.payload["id"]),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectRegistryRoute, "POST", tc.payload, params, t)
 
 			// Execute the request
 			handler.PostSubjectRegistry(rec, req)
@@ -278,7 +297,7 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 			ValidateHandlerResponseV3[domain.SubjectRegistry](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
-			if err := client.DeleteByID(expectedId); err != nil {
+			if err := testMgr.dbClient.DeleteByID(expectedId, tblName); err != nil {
 				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
 			}
 		})

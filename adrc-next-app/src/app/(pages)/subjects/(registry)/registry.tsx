@@ -20,7 +20,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] =
     useChangeHandler<SubjectRegistryData>(
       DefaultSubjectRegistry,
-      ENDPOINTS.subject_registry
+      ENDPOINTS.subject_registry,
+      true
     );
 
   useEffect(() => {
@@ -196,7 +197,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_study_partner_adrc_id"
             labelPrompt="Study Partner ADRCID"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.demographic_study_partner_adrc_id}
+            defaultValue={registryData.demographic_study_partner_adrcid}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-row flex-1 grid-flow-row"
