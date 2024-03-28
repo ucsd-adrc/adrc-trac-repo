@@ -125,7 +125,10 @@ export default function AutopsyReport({
 
         </View>
       
-        <Text style={styles.coverSheet}>Death information</Text>
+       
+      </View>
+
+      <Text style={styles.label}>Death information</Text>
         <View style={styles.box}>
 
         <View style={styles.row}>
@@ -154,8 +157,6 @@ export default function AutopsyReport({
           </View>    
 
         </View>
-      </View>
-
 
     </Page>
   </Document>
