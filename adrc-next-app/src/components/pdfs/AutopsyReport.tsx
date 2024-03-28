@@ -90,11 +90,6 @@ export default function AutopsyReport({
           </View>
 
         <View style={styles.row}>
-          <Text style={styles.label}>Date of Death:</Text>
-          <Text style={styles.inputBox}>{new Date(data.dod).toLocaleDateString()}</Text>
-        </View>
-
-        <View style={styles.row}>
           <Text style={styles.label}>Age of Death:</Text>
           <Text style={styles.inputBox}>{data.age}</Text>
         </View>
@@ -129,7 +124,39 @@ export default function AutopsyReport({
           <Text  style={styles.inputBox}>{data.address_zip}</Text>
 
         </View>
+      
+        <Text style={styles.coverSheet}>Death information</Text>
+        <View style={styles.box}>
+
+        <View style={styles.row}>
+            <Text style={styles.label}>Date of Death:</Text>
+            <Text style={styles.inputBox}>{new Date(data.dod).toLocaleDateString()}</Text>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Time of Death:</Text>
+            <Text style={styles.inputBox}>{data.time_died}</Text>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Cause of Death:</Text>
+            <Text style={styles.inputBox}>{data.cause_of_death}</Text>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Death Location:</Text>
+            <Text style={styles.inputBox}>{data.where_died}</Text>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Notes:</Text>
+            <Text style={styles.inputBox}>{data.death_autopsy_notes}</Text>
+          </View>    
+
+        </View>
       </View>
+
+
     </Page>
   </Document>
  );

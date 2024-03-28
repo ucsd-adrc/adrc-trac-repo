@@ -583,6 +583,10 @@ export const DefaultAutopsyReportData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  time_died: "",
+  cause_of_death: "",
+  where_died: "",
+  death_autopsy_notes: ""
 };
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
