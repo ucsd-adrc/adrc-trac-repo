@@ -406,14 +406,6 @@ export function LabLpColumns({
         inputType: 'date'
       }
     },
-    /*{
-      accessorKey: 'clinician',
-      header: 'Clinician',
-      cell: InputCell,
-      meta: {
-        inputType: 'text'
-      }
-    },*/
     {
       accessorKey: 'clinician',
       header: 'Clinician',
