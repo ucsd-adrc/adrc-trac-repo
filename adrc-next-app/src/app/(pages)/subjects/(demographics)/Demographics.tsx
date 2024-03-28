@@ -81,6 +81,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               onBlur={changeHandler}
               className="flex grid-flow-row"
             />
+          </div>
+          <div className="mb-4 flex grid-flow-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_sex_at_birth"
               labelPrompt="Sex at Birth:"
@@ -88,20 +90,18 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               datalist={COMBO_ENUM_MAP.combo_demographic_sex_at_birth}
               defaultValue={subjectDemographicData.demographic_sex_at_birth}
               onChange={changeHandler}
-              inputStyles="w-24 text-clip overflow-hidden border shadow-sm text-sm"
-              className="flex flex-1 grid-flow-row"
+              inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm text-sm"
+              className="flex flex-1 grid-flow-row basis-24"
             />
-          </div>
-          <div className="mb-4 flex flex-row gap-5 flex-wrap">
             <Dropdown
               labelName="demographic_gender"
-              labelPrompt="Sex at Birth:"
+              labelPrompt="Gender:"
               labelStyles="w-fit text-sm pr-3"
               datalist={COMBO_ENUM_MAP.combo_demographic_gender}
               defaultValue={subjectDemographicData.demographic_gender}
               onChange={changeHandler}
               inputStyles="w-24 text-clip overflow-hidden border shadow-sm text-sm"
-              className="flex flex-1 grid-flow-row"
+              className="flex flex-1 grid-flow-row basis-16"
             />
             {subjectDemographicData.demographic_gender ==
               "I use a different term (SPECIFY)" && (
@@ -117,6 +117,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               />
             )}
           </div>
+
           <div className="mb-4 flex flex-row gap-7 flex-wrap">
             <Dropdown
               labelName="demographic_marital_status_combo"
@@ -192,7 +193,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelName="hispanic"
               labelPrompt="Hispanic?"
               labelStyles="w-[7rem] text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
+              inputStyles="w-[9.5rem] text-sm text-clip overflow-hidden border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_yes_no_decline}
               defaultValue={subjectDemographicData.hispanic}
               onChange={changeHandler}
@@ -202,7 +203,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelName="demographic_country_origin"
               labelPrompt="If yes, origin:"
               labelStyles="w-[7rem] text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
+              inputStyles="w-[9.5rem] text-sm border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_country_origin}
               defaultValue={subjectDemographicData.demographic_country_origin}
               onChange={changeHandler}
