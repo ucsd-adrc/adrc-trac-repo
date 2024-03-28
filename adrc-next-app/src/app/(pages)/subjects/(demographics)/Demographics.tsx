@@ -90,7 +90,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               defaultValue={subjectDemographicData.demographic_sex_at_birth}
               onChange={changeHandler}
               inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm text-sm"
-              className="flex flex-1 grid-flow-row basis-24"
+              className={subjectDemographicData.demographic_gender ==
+                "I use a different term (SPECIFY)" ? "flex flex-1 grid-flow-row basis-24" : "flex flex-1 grid-flow-row basis-16 mr-2" }
             />
             <Dropdown
               labelName="demographic_gender"
