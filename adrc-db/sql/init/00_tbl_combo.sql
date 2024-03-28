@@ -411,7 +411,7 @@ INSERT INTO adrc.combo_demographic_sex_at_birth (enum)
 VALUES  ('Male'),
         ('Female'),
         ('Don''t know '),
-        ('Prefer NOT TO answer');
+        ('Prefer not to answer');
 
 CREATE TABLE adrc.combo_demographic_gender
 (
@@ -433,8 +433,9 @@ VALUES  ('Man'),
         ('Transgender woman'),
         ('Non-binary/genderqueer'),
         ('Two-Spirit (IF you are AIAN)'),
+        ('I use a different term (SPECIFY)'),
         ('Don''t know '),
-        ('Prefer NOT TO answer');
+        ('Prefer not to answer');
 
 CREATE TABLE adrc.combo_demographic_marital_status
 (

@@ -80,24 +80,24 @@ func TestContactsHandler_PatchContacts(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 bool update check] id:33 (live_alone => true): success",
+			name:     "[1 bool update check] id:33 (live_with_subject => true): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_alone": true},
-			expected: map[string]interface{}{"live_alone": true},
+			payload:  map[string]interface{}{"live_with_subject": domain.NewBool(true)},
+			expected: map[string]interface{}{"live_with_subject": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:33 (live_alone => true): success",
+			name:     "[1 idempotency check] id:33 (live_with_subject => true): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_alone": true},
-			expected: map[string]interface{}{"live_alone": true},
+			payload:  map[string]interface{}{"live_with_subject": domain.NewBool(true)},
+			expected: map[string]interface{}{"live_with_subject": domain.NewBool(true)},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 cleanup \\ reset] id:33 (live_alone => false): success",
+			name:     "[1 cleanup \\ reset] id:33 (live_with_subject => false): success",
 			id:       33,
-			payload:  map[string]interface{}{"live_alone": false},
-			expected: map[string]interface{}{"live_alone": false},
+			payload:  map[string]interface{}{"live_with_subject": domain.NewBool(false)},
+			expected: map[string]interface{}{"live_with_subject": domain.NewBool(false)},
 			wantErr:  false,
 		},
 		{
@@ -124,7 +124,7 @@ func TestContactsHandler_PatchContacts(t *testing.T) {
 		{
 			name:     "[3 check invalid id] id:0 (live_with_subject => true): err no rows",
 			id:       0,
-			payload:  map[string]interface{}{"live_with_subject": true},
+			payload:  map[string]interface{}{"live_with_subject": domain.NewBool(true)},
 			expected: map[string]interface{}{"live_with_subject": nil},
 			wantErr:  true,
 		},
@@ -161,14 +161,14 @@ func TestContactsHandler_PostContacts(t *testing.T) {
 		{
 			name:     "[bool upload check] id:3 (live_with_subject => true): success",
 			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "first_name": "Jonathan", "last_name": "Joestar", "email_primary": "jojo@gmail.com", "preferred_phone": "777", "live_with_subject": true},
+			payload:  map[string]interface{}{"subject_id": 3, "first_name": "Jonathan", "last_name": "Joestar", "email_primary": "jojo@gmail.com", "live_with_subject": true},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[text upload check] id:3 (is_mailing_address_combo => something something): success",
 			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "first_name": "Jonathan", "last_name": "Joestar", "email_primary": "jojo@gmail.com", "preferred_phone": "777", "is_mailing_address_combo": "something something"},
+			payload:  map[string]interface{}{"subject_id": 3, "first_name": "Jonathan", "last_name": "Joestar", "email_primary": "jojo@gmail.com", "is_mailing_address_combo": "something something"},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
