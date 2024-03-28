@@ -24,7 +24,7 @@ type SubjectReferred struct {
 	InitialContactDate     NullDate   `tbl:"tbl_recruitment" json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceCombo    NullString `tbl:"tbl_recruitment" json:"referral_source_combo" validate:"omitempty"`
 	ReferringPhysicianName NullString `tbl:"tbl_recruitment" json:"referring_physician_name"`
-	HispanicStatus         NullString `tbl:"tbl_subject" json:"demographic_hispanic"`
+	HispanicStatus         NullString `tbl:"tbl_subject" json:"hispanic"`
 	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
 	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
@@ -34,6 +34,8 @@ type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
 	Update(id int64, subjectReferred SubjectReferred, fields []string) (SubjectReferred, error)
+	Create(subjectReferred SubjectReferred) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetSubjectReferredRenderer(subjects []SubjectReferred) render.Renderer {

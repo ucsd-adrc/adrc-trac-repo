@@ -253,6 +253,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
 
 		r.Patch("/{id}", subjectReferredHandler.PatchSubjectReferred)
+
+		r.Post("/", subjectReferredHandler.PostSubjectReferred)
 	})
 
 	// Route for endpoint: /subject_cognitive

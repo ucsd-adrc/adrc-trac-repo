@@ -15,10 +15,10 @@ SELECT
 	A.create_by,
 	C.initial_contact_date              AS initial_contact_date,
 	A.subject_id                        AS subject_id,
-    A.protocol_id                       AS protocol_id,
-	B.adrcid                         	AS adrcid,
+  A.protocol_id                     	AS protocol_id,
+	B.adrcid                         		AS adrcid,
 	A.protocol_key                      AS protocol_key,
-	B.hispanic                          AS demographic_hispanic,
+	B.hispanic                          AS hispanic,
 	B.demographic_language_1            AS demographic_language_1,
 	B.first_name                        AS first_name,
 	B.last_name                         AS last_name,
@@ -29,14 +29,12 @@ SELECT
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	C.referral_source_combo             AS referral_source_combo,
-	C.referring_physician_name          AS referring_physician_name,
-	COALESCE(E.title, '')								AS title
+	C.referring_physician_name          AS referring_physician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
 LEFT JOIN   %s as D ON D.subject_id = B.id
-LEFT JOIN   %s as E ON E.id = A.protocol_id
-`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName, protocolTablename)
+`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName)
 
 var subjectReferredQueryByProtocolID = fmt.Sprintf(`
 %s
@@ -62,13 +60,15 @@ SELECT
 	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
 	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
 	COALESCE(B.referral_source_combo, '')           AS referral_source_combo,
-	COALESCE(C.title, '')                           AS protocol_title
+	COALESCE(C.title, '')                           AS title,
+	D.adrcid                         								AS adrcid
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.subject_id
 LEFT JOIN   %s as C ON A.protocol_id = C.id
+LEFT JOIN   %s as D ON A.subject_id = D.id
 WHERE       A.subject_id = $1
 ORDER BY    C.title
-`, subjectReferredTablename, recruitmentInfoTablename, protocolTablename)
+`, subjectReferredTablename, recruitmentInfoTablename, protocolTablename, subjectTablename)
 
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor
@@ -152,4 +152,39 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	}
 
 	return client.readByID(id)
+}
+
+// Create implements domain.subjectReferredAccessor.
+// Return ID of subjectReferred inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, subjectReferred)
+	if err != nil {
+		return -1, fmt.Errorf("subjectReferredClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, subjectReferred); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("subjectReferredClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("subjectReferredClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("subjectReferredClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// Need to test
+// DeleteByID implements domain.SubjectReferredAccessor.
+// DeleteByID entry from SubjectReferred table by ID.
+// Return error if deletion is unsuccessful.
+func (client subjectReferredClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectReferredTablename)
 }

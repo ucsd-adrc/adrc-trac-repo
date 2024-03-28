@@ -105,3 +105,23 @@ func (handler *SubjectReferredHandler) PatchSubjectReferred(w http.ResponseWrite
 
 	render.Render(w, r, domain.PatchSubjectReferredRenderer(resSubjectReferred))
 }
+
+// Handle HTTP POST request for inserting a single subjectReferred into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjectReferred was successfully created.
+func (handler *SubjectReferredHandler) PostSubjectReferred(w http.ResponseWriter, r *http.Request) {
+	var subjectReferred domain.SubjectReferred
+
+	if errRender := ParsePayloadPOST[domain.SubjectReferred](handler.validate, r, &subjectReferred); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.SubjectReferredClient.Create(subjectReferred)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectReferredRenderer(id))
+}

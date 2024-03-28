@@ -211,3 +211,53 @@ func TestSubjectReferredClient_Update(t *testing.T) {
 		})
 	}
 }
+
+func TestSubjectReferredClient_Create(t *testing.T) {
+	subjectReferredClient := db.NewSubjectReferredClient(testMgr.dbClient)
+
+	tests := []struct {
+		name            string
+		subjectReferred domain.SubjectReferred
+		wantErr         bool
+	}{
+		{
+			name:            "Empty subjectReferred entry (invalid - no subject_id)",
+			subjectReferred: domain.SubjectReferred{},
+			wantErr:         true,
+		},
+		{
+			name:            "Subject 1 - subjectReferred entry (valid - default\\blank)",
+			subjectReferred: domain.SubjectReferred{SubjectID: 1, FirstName: "joe", LastName: "jim"},
+			wantErr:         false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_recruitment"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectReferredClient.Create(tc.subjectReferred)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectReferredClient.DeleteByID(got); err != nil {
+				t.Errorf("TestSubjectReferredClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}
