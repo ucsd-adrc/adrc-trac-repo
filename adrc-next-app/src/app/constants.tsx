@@ -1,12 +1,17 @@
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
 
-const BASE_URL = process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_PROD_ENV_URL : "http://localhost:8080"
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
+const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
+
 export const ENDPOINTS = {
-  subjects: `${BASE_URL}/subject`,
+  subjects: `${SERVER_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
-  protocols: `${BASE_URL}/protocol`,
+  protocols: `${SERVER_URL}/protocol`,
   protocol_info: `${BASE_URL}/protocol_info`,
-  staff: `${BASE_URL}/staff`,
+  staff: `${SERVER_URL}/staff`,
   subject_referred: `${BASE_URL}/subject_referred`,
+  subject_demographic: `${BASE_URL}/subject_demographics`,
   subject_recruitment: `${BASE_URL}/subject_recruitment`,
   subject_medical: `${BASE_URL}/subject_medical`,
   subject_lab_mri: `${BASE_URL}/subject_lab_mri`,
@@ -19,6 +24,7 @@ export const ENDPOINTS = {
   subject_cognitive: `${BASE_URL}/subject_cognitive`,
   score_bbl: `${BASE_URL}/score_bbl`,
   subject_longitudinal: `${BASE_URL}/longitudinal`,
+  visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
 } as const
@@ -26,22 +32,30 @@ export const ENDPOINTS = {
 export const COMBOS = {
   referral_src: 'combo_referral_src',
   subject_referred_status: 'combo_referred_status',
-  //yes_no_empty: 'combo_yes_no_empty',
+  yes_no: 'combo_yes_no',
   scanner_availability: 'combo_scanner_availability',
   scanner_type: 'combo_scanner_type',
   scanner_location: 'combo_scanner_location',
   pet_image_type: 'combo_pet_image_type',
+  yes_no_maybe: 'combo_yes_no_maybe',
+  feedback_letter_send: 'combo_feedback_letter_sent',
+  yes_no_na: 'combo_yes_no_na',
+  compensation_made: 'combo_accepted_rejected',
+  sex_at_birth: 'combo_demographic_sex_at_birth',
+  gender: 'combo_demographic_gender',
+  marital: 'combo_demographic_marital_status',
+  handedness: 'combo_demographic_handedness',
+  yes_no_unknown: 'combo_yes_no_unknown',
+  race: 'combo_demographic_race',
+  yes_no_decline: 'combo_yes_no_decline',
+  country_origin: 'combo_demographic_country_origin',
+  language: 'combo_demographic_language',
+  language_degree: 'combo_demographic_language_degree',
+  coordinator_loc: 'combo_coordinator_location',
+  md_loc: 'combo_md_location',
+  psych_loc: 'combo_psych_location',
+  center: 'combo_center',
 } as const
-
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
-
-export function PlaceholderComponent({ }: {}): React.JSX.Element {
-  return (
-    <section className="justify-center bg-slate-300 m-5">
-      <div className="text-center">Placeholder Component</div>
-    </section>
-  )
-}
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -49,7 +63,7 @@ export const MAIN_PAGES = {
   Subjects: "/subjects",
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
-  Administration: "/administration",
+  Administration: ADMIN_URL!,
 } as const
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
@@ -114,6 +128,13 @@ export const ENUM_SCANNER_TYPE = {
   2: "3T"
 } as const
 
+export const ENUM_SCANNER_LOCATION = {
+  0: "",
+  1: "Keck",
+  2: "ACTRI",
+  3: "UCSD Health Outpatient MRI: Dickinson"
+} as const
+
 export const ENUM_FUNDING_SRC = {
   0: "",
   1: "ADCS",
@@ -152,6 +173,36 @@ export const ENUM_FUNDING_SRC = {
   34: "Vivoryon Therapeutics"
 } as const
 
+export const ENUM_COGNITIVE_SOURCE = {
+  0: "",
+  1: "Interviewer Impression",
+  2: "Memory Screening Day-General",
+  3: "Memory Screening Day-PD",
+  4: "Memory Screening Day-SMART",
+  5: "Memory Screening Day-Spanish", 
+  6: "Outside Medical Records"
+} as const
+
+export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
+  0: "",
+  1: "Prob AD",
+  2: "CBDG",
+  3: "Posterior Cortical Atrophy",
+  4: "FTD",
+  5: "LBD", 
+  6: "PD",
+  7: "PPA",
+  8: "Vascular Dementia",
+  9: "Dementia (unspecified)",
+  10: "MCI",
+  11: "Possible Decline",
+  12: "Likely Decline",
+  13: "Depression",
+  14: "Normal",
+  15: "Other",
+  16: "Downs Syndrome"
+} as const
+
 export const ENUM_PLACEHOLDER = {
   0: ""
 } as const
@@ -184,6 +235,22 @@ export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   "live_alone": { label: "", checked: subject_contact_live_alone },
 })
 
+export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
+  phone_primary_mobile,
+} : {
+  phone_primary_mobile: boolean,
+}) => ({
+  "phone_primary_mobile": { label: "", checked: phone_primary_mobile },
+})
+
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
+  phone_alt_mobile,
+} : {
+  phone_alt_mobile: boolean,
+}) => ({
+  "phone_alt_mobile": { label: "", checked: phone_alt_mobile },
+})
+
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   subject_contact_email_blast,
 } : {
@@ -213,7 +280,15 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 } : {
   dual_lang_testing_required: boolean,
 }) => ({
-  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+})
+
+export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
+  visit_transportation_provided,
+} : {
+  visit_transportation_provided: boolean,
+}) => ({
+  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
 })
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({
@@ -419,6 +494,15 @@ export const ENUM_COMBO_YES_NO_UNKNOWN = {
   9: 'Unknown',
 } as const
 
+export const ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES= {
+  0: '',
+  1: 'No',
+  2: 'Yes',
+  3: 'ADRC-like STUDIES ONLY',
+  9: 'Unknown',
+} as const
+
+
 export const REPORT_BUTTONS_SUBJECTS = {
   "Beata\'s Scheduling Query": "",
   "Algorithm": "",
@@ -463,7 +547,7 @@ const DefaultLocationInfo = {
 type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
-  0: DefaultLocationInfo,
+  0: {suite: '', room_no: '', description: '', sort_order: 0},
   1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
   2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
   3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
@@ -555,4 +639,59 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   1: 'Yes',
   3: 'Maybe',
   4: 'Unknown',
+}
+
+export const ENUM_COMBO_YES_NO_NA = {
+  0: 'No', 
+  1: 'Yes',
+  2: 'N/A',
+}
+
+export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
+  0: 'No',
+  1: 'Yes',
+  4: 'Unknown',
+  5: 'Ready',
+}
+
+export const ENUM_VISITS_COMP_MADE = {
+  0: 'Accepted',
+  1: 'Rejected',
+}
+
+export const ENUM_CONTACTS_SALUTATION = {
+  0: '',
+  1: 'Mr.',
+  2: 'Mrs.',
+  3: 'Ms.',
+  4: 'Dr.',
+}
+
+export const ENUM_COORDINATOR_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay Clinic (in-person)',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
+  6: 'Other',
+}
+
+export const ENUM_MD_LOCATION = {
+  0: 'La Jolla ADRC',
+  1: 'Home',
+  2: 'non-ADRC Facility',
+  3: 'South Bay B8 only',
+  4: 'South Bay NAS (Zoom)',
+  5: 'Other Remote Zoom',
+  6: 'No Neurology Exam / B8',
+}
+
+export const ENUM_PSYCH_LOCATION = {
+  0: 'La Jolla',
+  1: 'South Bay',
+  2: 'Home',
+  3: 'In person-other',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
 }

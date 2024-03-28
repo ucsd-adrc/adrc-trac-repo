@@ -4,7 +4,8 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { 
   CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP, CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, 
-  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP 
+  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, ENUM_CONTACTS_SALUTATION, 
+  CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE, CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE 
 } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import {
@@ -49,11 +50,6 @@ export function Contacts({
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
     ENDPOINTS.contacts,
-    (contact) => {
-      if (contact.contact_type == "") {
-        contact.contact_type = contactType
-      }
-    }
   )
 
   useEffect(() => {
@@ -283,29 +279,18 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
         )}
 
         <div id="fith_row" className="flex flex-row space-x-3 w-full">
-          <FormField
-            inputType="text"
-            labelName="salutation"
-            labelPrompt="Salutation"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-fit"
-            labelStyles="w-[7rem]"
+          <Dropdown
+            labelName={"salutation"}
+            labelPrompt={"Salutation"}
             defaultValue={currContacts["salutation"]}
+            datalist={ENUM_CONTACTS_SALUTATION}
+            onChange={changeHandler}
+            labelStyles="w-[7rem]"
+            inputStyles="w-12 text-clip overflow-hidden"
           />
         </div>
 
         <div id="sixth_row" className="flex flex-row space-x-3 w-full">
-          <FormField
-            inputType="text"
-            labelName="salutation_2"
-            labelPrompt="Salutation 2"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-full"
-            labelStyles="w-[7rem]"
-            defaultValue={currContacts["salutation_2"]}
-          />
           <FormField
             inputType="checkbox"
             labelName="include_in_email_blasts"
@@ -377,14 +362,24 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
           />
           <FormField
             inputType="text"
-            labelName="tel_home"
-            labelPrompt="Tel Home"
+            labelName="phone_primary"
+            labelPrompt="Phone Primary"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="w-fit"
             labelStyles="w-[5rem]"
-            defaultValue={currContacts["tel_home"]}
+            defaultValue={currContacts["phone_primary"]}
           />
+          <FormField
+              inputType="checkbox"
+              labelName="phone_primary_mobile"
+              labelPrompt="Phone Primary Mobile"
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE({
+                phone_primary_mobile: currContacts.phone_primary_mobile,
+              })}
+              onChange={changeHandler}
+              inputStyles="w-fit"
+            />
         </div>
 
         <div id="ninth_row" className="flex flex-row space-x-3 w-full">
@@ -400,14 +395,24 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
           />
           <FormField
             inputType="text"
-            labelName="tel_work"
-            labelPrompt="Tel Work"
+            labelName="phone_alt"
+            labelPrompt="Phone Alt"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="w-fit"
             labelStyles="w-[5rem]"
-            defaultValue={currContacts["tel_work"]}
+            defaultValue={currContacts["phone_alt"]}
           />
+          <FormField
+              inputType="checkbox"
+              labelName="phone_alt_mobile"
+              labelPrompt="Phone Alt Mobile"
+              checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
+                phone_alt_mobile: currContacts.phone_alt_mobile,
+              })}
+              onChange={changeHandler}
+              inputStyles="w-fit"
+            />
         </div>
 
         <div id="tenth_row" className="flex flex-row space-x-3 w-full">
@@ -430,24 +435,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelStyles="w-[2rem]"
             defaultValue={currContacts["address_zip"]}
           />
-          <FormField
-            inputType="text"
-            labelName="tel_mobile"
-            labelPrompt="Tel Mobile"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-fit"
-            labelStyles="w-[5rem]"
-            defaultValue={currContacts["tel_mobile"]}
-          />
-          <Dropdown
-            labelName={"preferred_phone"}
-            labelPrompt={"Preferred Phone:"}
-            defaultValue={currContacts["preferred_phone"]}
-            datalist={ENUM_CONTACT_PREF_PHONE}
-            onChange={changeHandler}
-            inputStyles="w-12 text-clip overflow-hidden"
-          />
         </div>
 
         <div id="eleventh_row" className="flex flex-row space-x-3 w-full">
@@ -460,16 +447,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             inputStyles="w-fit"
             labelStyles="w-[7rem]"
             defaultValue={currContacts["comment"]}
-          />
-          <FormField
-            inputType="text"
-            labelName="tel_other"
-            labelPrompt="Other Tel"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-fit"
-            labelStyles="w-[5rem]"
-            defaultValue={currContacts["tel_other"]}
           />
         </div>
 

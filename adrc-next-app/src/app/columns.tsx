@@ -2,7 +2,7 @@ import { InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
-import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData } from "@/lib/types";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
@@ -230,7 +230,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
 ]
 
 export function LabMriColumns({
-  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location,
+  protocol_list, combo_scanner_availability, combo_scanner_type, combo_scanner_location, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
@@ -247,7 +247,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_scan_available',
+      accessorKey: 'scan_available',
       header: 'Scanned',
       cell: InputCell,
       meta: {
@@ -256,7 +256,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_date_scanned',
+      accessorKey: 'scanned_date',
       header: 'Scan Date',
       cell: InputCell,
       meta: {
@@ -264,7 +264,7 @@ export function LabMriColumns({
       }
     },
     {
-      accessorKey: 'mri_scanner_type',
+      accessorKey: 'combo_scanner_type',
       header: 'Scan Type',
       cell: InputCell,
       meta: {
@@ -273,7 +273,7 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: 'mri_scanner_location',
+      accessorKey: 'combo_scanner_location',
       header: 'Scanner Location',
       cell: InputCell,
       meta: {
@@ -286,12 +286,16 @@ export function LabMriColumns({
       header: 'VMRI Analyzed',
       cell: InputCell,
       meta: {
+        inputType: 'select',
+        options: combo_yes_no
+      },
+      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }
+      }*/
     },
     {
-      accessorKey: 'mri_notes',
+      accessorKey: 'notes',
       header: 'Notes',
       cell: InputCell,
       meta: {
@@ -302,10 +306,10 @@ export function LabMriColumns({
 }
 
 export function LabLpColumns({
-  protocol_list,
+  protocol_list, combo_yes_no,
 }: {
   protocol_list: { [key: number]: string; };
-}): ColumnDef<LabLpData>[] {
+} & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [
     {
       accessorKey: 'protocol_id',
@@ -319,7 +323,7 @@ export function LabLpColumns({
       },
     },
     {
-      accessorKey: 'lp_date_scheduled',
+      accessorKey: 'scheduled_date',
       header: 'Date Scheduled',
       cell: InputCell,
       meta: {
@@ -327,7 +331,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_date_extracted',
+      accessorKey: 'extracted_date',
       header: 'Date Extracted',
       cell: InputCell,
       meta: {
@@ -335,7 +339,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_adrc_vis',
+      accessorKey: 'adrc_visit',
       header: 'ADRC Visit',
       cell: InputCell,
       meta: {
@@ -344,8 +348,8 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_cc_extracted',
-      header: 'CC Extracted',
+      accessorKey: 'ccs_extracted',
+      header: 'CC Extracted (99 = Unknown)',
       cell: InputCell,
       meta: {
         inputType: 'text',
@@ -353,7 +357,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_csfid',
+      accessorKey: 'csf_sid',
       header: 'CSF ID',
       cell: InputCell,
       meta: {
@@ -362,16 +366,20 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_analyzed',
+      accessorKey: 'analyzed',
       header: 'Analyzed',
       cell: InputCell,
       meta: {
+        inputType: 'select',
+        options: combo_yes_no
+      },
+      /*meta: {
         inputType: 'text',
         inputStyles: 'w-20'
-      }
+      }*/
     },
     {
-      accessorKey: 'lp_date_ncrad_collected',
+      accessorKey: 'ncrad_collected_date',
       header: 'BioStac Collected',
       cell: InputCell,
       meta: {
@@ -379,7 +387,7 @@ export function LabLpColumns({
       }
     },
     {
-      accessorKey: 'lp_date_ncrad_sent',
+      accessorKey: 'ncrad_sent_date',
       header: 'BioStac Sent',
       cell: InputCell,
       meta: {
@@ -390,16 +398,24 @@ export function LabLpColumns({
       }*/
     },
     {
-      accessorKey: 'lp_notes',
-      header: 'Notes',
+      accessorKey: 'local_lab_send_date',
+      header: 'Local Lab Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'clinician',
+      header: 'Clinician',
       cell: InputCell,
       meta: {
         inputType: 'text'
       }
     },
     {
-      accessorKey: 'lp_clinician',
-      header: 'Clinician',
+      accessorKey: 'notes',
+      header: 'Notes',
       cell: InputCell,
       meta: {
         inputType: 'text'
@@ -409,7 +425,7 @@ export function LabLpColumns({
 }
 
 export function LabPetColumns({
-  protocol_list, combo_pet_image_type, combo_scanner_availability,
+  protocol_list, combo_pet_image_type, combo_scanner_availability, combo_yes_no,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
@@ -426,7 +442,7 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_date_scanned',
+      accessorKey: 'scanned_date',
       header: 'Scan Date',
       cell: InputCell,
       meta: {
@@ -434,7 +450,7 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_image_type',
+      accessorKey: 'combo_pet_image_type',
       header: 'Scan Type',
       cell: InputCell,
       meta: {
@@ -443,12 +459,29 @@ export function LabPetColumns({
       }
     },
     {
-      accessorKey: 'pet_scan_available',
+      accessorKey: 'combo_scan_available',
       header: 'Scanned',
       cell: InputCell,
       meta: {
         inputType: 'select',
         options: combo_scanner_availability
+      }
+    },
+    {
+      accessorKey: 'combo_scan_analyzed',
+      header: 'Analyzed',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_yes_no
+      }
+    },
+    {
+      accessorKey: 'notes',
+      header: 'Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
       }
     },
   ]
@@ -472,7 +505,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_date',
+      accessorKey: 'test_date',
       header: 'Date',
       cell: InputCell,
       meta: {
@@ -480,7 +513,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_adrcvis',
+      accessorKey: 'adrc_visit',
       header: 'ADRC Visit',
       cell: InputCell,
       meta: {
@@ -489,7 +522,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_status',
+      accessorKey: 'status',
       header: 'Status',
       cell: InputCell,
       meta: {
@@ -498,7 +531,7 @@ export function LabPulseColumns({
       }
     },
     {
-      accessorKey: 'pwv_notes',
+      accessorKey: 'notes',
       header: 'Notes',
       cell: InputCell,
       meta: {
@@ -506,4 +539,231 @@ export function LabPulseColumns({
       }
     },
   ];
+}
+
+export function VisitsColumns({
+  physicianSearchList, 
+  combo_yes_no_na, 
+  combo_yes_no_maybe, 
+  combo_feedback_letter_sent, 
+  combo_accepted_rejected, 
+  combo_coordinator_location, 
+  combo_md_location,
+  combo_psych_location,
+} : {
+  physicianSearchList: {[key: number] : string}
+  combo_yes_no_na: string[]
+  combo_yes_no_maybe: string[]
+  combo_feedback_letter_sent: string[]
+  combo_accepted_rejected: string[]
+  combo_coordinator_location: string[]
+  combo_md_location: string[]
+  combo_psych_location: string[]
+} & ComboEnumMap): ColumnDef<VisitsData>[] {
+  return [
+    { accessorKey: 'yr_in_study', 
+      header: 'ADRC Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'uds_yr', 
+      header: 'UDS Year',
+      cell: InputCell,
+      meta: {
+        inputType: 'number',
+        inputStyles: 'w-10'
+      }
+    },
+    { accessorKey: 'exam_date', 
+      header: 'Coordinator Exam Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_coordinator', 
+      header: 'Coordinator' ,
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'coordinator_location', 
+      header: 'Coordinator Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_coordinator_location
+      }
+    },
+    { accessorKey: 'neuro_date', 
+      header: 'Neuro Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_md', 
+      header: 'MD Name',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'md_location', 
+      header: 'Neurology Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_md_location
+      }
+    },
+    { accessorKey: 'psych_date', 
+      header: 'Psychometry Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_psychometrist', 
+      header: 'Psychometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'psychometrist_location', 
+      header: 'Psychometry Visit Location',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_psych_location
+      }
+    },
+    { accessorKey: 'biometrics_date', 
+      header: 'Biometrics Date', 
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'visit_biometrist', 
+      header: 'Biometrist',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: physicianSearchList,
+        byID: true,
+      }
+    },
+    { accessorKey: 'ncrad_date_collected', 
+      header: 'NCRAD Collected',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'ncrad_date_sent', 
+      header: 'MCRAD Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'local_lab_date_sent', 
+      header: 'Local Lab Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    { accessorKey: 'notes', 
+      header: 'Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_call_made', 
+      header: 'Diagnosis Call Made',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'diagnosis_call_note', 
+      header: 'Diagnosis Call Note',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    { accessorKey: 'diagnosis_letter_sent', 
+      header: 'Diagnosis Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_na
+      },
+    },
+    { accessorKey: 'feedback_letter_sent', 
+      header: 'Feedback Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        options: combo_feedback_letter_sent
+      },
+    },
+    { accessorKey: 'apt_letter_sent', 
+      header: 'Appointment Letter Sent',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_yes_no_maybe
+      },
+    },
+    { accessorKey: 'visit_transportation_provided', 
+      header: 'Transportation Provided',
+      cell: InputCell,
+      meta: {
+        inputType: 'checkbox'
+      }
+    },
+    { accessorKey: 'compensation_made', 
+      header: 'Voucher Offered',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_accepted_rejected
+      },
+    },
+    { accessorKey: 'compensation_note', 
+      header: 'Voucher Note', 
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }  
+    },
+  ]
 }

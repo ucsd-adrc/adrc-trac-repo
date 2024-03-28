@@ -1,16 +1,13 @@
 'use client'
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
+import { DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
+import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState } from "@/lib/hooks";
-
-function getStaff(data: StaffData) {
-  return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
-}
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function SearchBar({
   staffList,
@@ -20,52 +17,23 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
 }
 ) {
-  const staffSearchList = useMemo(
+  const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {staffList.map((staff) => (
-          <option key={staff.id} value={getStaff(staff)} />
+          <option key={staff.id} value={getStaffSearchName(staff)} />
         ))}
       </datalist>
     ),
     [staffList],
   );
 
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = staffList.findIndex((staff) =>
-      getStaff(staff)
-        .toLowerCase()
-        .includes((event.target as HTMLInputElement).value.toLowerCase()),
-    );
-
-    // require at least one match
-    if (ind == -1) {
-      return;
-    }
-
-    // require "Enter" if KeyboardEvent
-    if (
-      event.type === "keydown" &&
-      (event as React.KeyboardEvent).key !== "Enter"
-    ) {
-      return;
-    }
-
-    // require exact match if ChangeEvent
-    if (
-      event.type === "change" &&
-      (event.target as HTMLInputElement).value !==
-        getStaff(staffList.at(ind) ?? DefaultStaffData)
-    ) {
-      return;
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind);
-
-    (event.target as HTMLInputElement).value = "";
-  };
+  // handle search for staff name
+  const handleSearch = generateSearchHandler({
+    searchList: staffList,
+    searchNameResolver: getStaffSearchName,
+    setIndex: setIndex,
+  })
 
   return (
     <search className="flex-1">
@@ -74,11 +42,11 @@ function SearchBar({
         labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
-        datalistID={staffSearchList.props.id}
+        datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
       />
-      {staffSearchList}
+      {staffDataList}
     </search>
   );
 }
@@ -116,7 +84,6 @@ const StaffInfo = ({
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
     DefaultStaffInfoData,
     ENDPOINTS.staff,
-    () => {}
   )
 
   useEffect(() => {
@@ -178,6 +145,7 @@ const StaffInfo = ({
         </div>
         <div className="flex gap-3 flex-1 justify-end">
           <FormField
+            key={staffData.id}
             inputType="number"
             labelName="id"
             labelPrompt="Staff Rec ID"
@@ -193,9 +161,8 @@ const StaffInfo = ({
             labelPrompt="Create Date"
             labelStyles="whitespace-nowrap"
             className="flex justify-between gap-3 lg:grid lg:gap-0"
-            defaultValue={staffData.create_date.substring(0, 10)}
+            defaultValue={staffData.create_date}
             onBlur={changeHandler}
-            onChange={changeHandler}
             onKeyDown={changeHandler}
           />
         </div>
@@ -517,10 +484,13 @@ export default function Staff({
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffInfo">
-          <StaffInfo 
-            key={data.id}
-            staffId={data.id}
-          />
+          { data.id ?
+            <StaffInfo 
+              key={data.id}
+              staffId={data.id}
+            /> : 
+            <DefaultTab/>
+          }
         </section>
       </div>
     </main>

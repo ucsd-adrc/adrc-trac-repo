@@ -70,13 +70,22 @@ func (s *SubjectLabHandler[T]) GetSubjectLabs(w http.ResponseWriter, r *http.Req
 		return
 	}
 
+	subjectLabPtr, err := s.SubjectLabClient.GetSubjectLabPtr(&subjectLabs[len(subjectLabs)-1])
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+	fmt.Printf("%d", subjectLabPtr.SubjectID)
+
 	if len(subjectLabs) != 0 {
-		lastEvalKey, err = s.SubjectLabClient.GetID((subjectLabs[len(subjectLabs)-1]))
+		//lastEvalKey, err = s.SubjectLabClient.GetID((subjectLabs[len(subjectLabs)-1]))
+		subjectLabPtr, err = s.SubjectLabClient.GetSubjectLabPtr(&subjectLabs[len(subjectLabs)-1])
 		if err != nil {
 			render.Render(w, r, ErrServerError(err))
 			return
 		}
 	}
+	lastEvalKey = subjectLabPtr.ID
 	render.Render(w, r, domain.GetSubjectLabRangeRenderer(subjectLabs, int64(len(subjectLabs)), lastEvalKey))
 }
 
@@ -89,7 +98,7 @@ func (s *SubjectLabHandler[T]) GetSubjectLab(w http.ResponseWriter, r *http.Requ
 
 	subjectLabID, err := strconv.Atoi(idParam)
 	if err != nil {
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectCognitiveIdUrlParam, idParam)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectLabIdUrlParam, idParam)))
 		return
 	}
 
@@ -104,4 +113,55 @@ func (s *SubjectLabHandler[T]) GetSubjectLab(w http.ResponseWriter, r *http.Requ
 	}
 
 	render.Render(w, r, domain.GetSubjectLabRenderer(subjectLab))
+}
+
+// Handle HTTP PATCH request for inserting a single subjectLab into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if subjectLab was successfully updated.
+func (handler *SubjectLabHandler[T]) PatchSubjectLab(w http.ResponseWriter, r *http.Request) {
+	var subjectlab T
+
+	idParam := chi.URLParam(r, subjectLabIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", subjectLabIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[T](handler.validate, r, &subjectlab)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectLab, err := handler.SubjectLabClient.Update(id, &subjectlab, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectLabRenderer(resSubjectLab))
+}
+
+// Handle HTTP POST request for inserting a single subjectLab into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjetcLab was successfully created.
+func (handler *SubjectLabHandler[T]) PostSubjectLab(w http.ResponseWriter, r *http.Request) {
+	var subjectlab T
+
+	if errRender := ParsePayloadPOST[T](handler.validate, r, &subjectlab); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.SubjectLabClient.Create(subjectlab)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectLabRenderer(id))
 }

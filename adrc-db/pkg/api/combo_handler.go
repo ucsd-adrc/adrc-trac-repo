@@ -48,6 +48,10 @@ var validComboTbl = []string{
 	"combo_feedback_letter_sent",
 	"combo_yes_no_maybe",
 	"combo_subject_consent_version",
+	"combo_accepted_rejected",
+	"combo_coordinator_location",
+	"combo_md_location",
+	"combo_psych_location",
 	"combo_yes_no_not_recommended",
 	"combo_yes_no_unknown_na",
 	"combo_agree_outside_contact",
@@ -56,6 +60,7 @@ var validComboTbl = []string{
 	"combo_staff_type",
 	"combo_usps_state_abbrev",
 	"combo_staff_location",
+	"combo_center",
 }
 
 const ComboTblRoute = "/combo"
