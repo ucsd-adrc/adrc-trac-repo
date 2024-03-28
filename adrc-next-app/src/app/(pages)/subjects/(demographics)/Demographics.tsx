@@ -41,6 +41,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
       COMBOS.country_origin,
       COMBOS.language,
       COMBOS.language_degree,
+      COMBOS.language_contact_type
     ],
     []
   );
@@ -214,7 +215,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             </div>
             <div className="flex w-fit">
               <FormField
-                inputType="number"
+                inputType="text"
                 labelName="education_level"
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"
@@ -346,7 +347,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelName="subject_contact_type"
                 labelPrompt="Language Info provided by:"
                 labelStyles="w-fit text-sm pr-3"
-                datalist={COMBO_ENUM_MAP.combo_demographic_language}
+                datalist={COMBO_ENUM_MAP.combo_subject_contact_type}
                 defaultValue={subjectDemographicData.subject_contact_type}
                 inputStyles="w-[25rem] text-sm border shadow-sm"
                 onChange={changeHandler}
