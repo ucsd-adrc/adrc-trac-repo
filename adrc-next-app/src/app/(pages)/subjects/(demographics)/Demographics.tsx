@@ -10,7 +10,6 @@ import {
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
-import { InformationCircleIcon } from "@heroicons/react/24/solid";
 
 import { Tooltip } from "react-tooltip";
 
