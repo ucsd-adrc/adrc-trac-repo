@@ -74,3 +74,34 @@ func (s *SubjectReferredHandler) GetSubjectReferred(w http.ResponseWriter, r *ht
 
 	render.Render(w, r, domain.GetSubjectReferredRenderer(SubjectReferred))
 }
+
+// Handle HTTP PATCH request for inserting a single subjectReferred into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if subjectReferred was successfully updated.
+func (handler *SubjectReferredHandler) PatchSubjectReferred(w http.ResponseWriter, r *http.Request) {
+	var subjectReferred domain.SubjectReferred
+
+	idParam := chi.URLParam(r, SubjectReferredIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectReferredIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.SubjectReferred](handler.validate, r, &subjectReferred)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectReferred, err := handler.SubjectReferredClient.Update(id, subjectReferred, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectReferredRenderer(resSubjectReferred))
+}

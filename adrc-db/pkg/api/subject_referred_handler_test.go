@@ -3,6 +3,7 @@ package api_test
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 
@@ -112,6 +113,85 @@ func TestSubjectReferredHandler_GetSubjectReferredBySubjectID(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			handler.GetSubjectReferred(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
+func TestSubjectReferredHandler_PatchSubjectReferred(t *testing.T) {
+	client := db.NewSubjectReferredClient(testMgr.dbClient)
+	handler := api.NewSubjectReferredHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 text update check] id:565 (last_dx => some): success",
+			id:       565,
+			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			expected: map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:565 (last_dx => some): success",
+			id:       565,
+			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			expected: map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:565 (last_dx => ''): success",
+			id:       565,
+			payload:  map[string]interface{}{"last_dx": domain.NewNullString("")},
+			expected: map[string]interface{}{"last_dx": domain.NewNullString("")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 date update check] id:565 (initial_contact_date => TestDate): success",
+			id:       565,
+			payload:  map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:565 (initial_contact_date => TestDate): success",
+			id:       565,
+			payload:  map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:565 (initial_contact_date => Null): success",
+			id:       565,
+			payload:  map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			expected: map[string]interface{}{"initial_contact_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 check invalid id] id:0 (last_dx => true): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			expected: map[string]interface{}{"last_dx": domain.NewNullString("")},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectReferredRoute, "PATCH", tc.payload, params, t)
+			handler.PatchSubjectReferred(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.SubjectReferred](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }

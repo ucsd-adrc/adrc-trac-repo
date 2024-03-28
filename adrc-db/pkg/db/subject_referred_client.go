@@ -8,7 +8,7 @@ import (
 
 const subjectReferredTablename = `tbl_subject_referred`
 
-var subjectReferredQueryByProtocolID = fmt.Sprintf(`
+var subjectReferredQuerySelectClause = fmt.Sprintf(`
 SELECT
 	A.id,
 	A.create_date,
@@ -29,14 +29,26 @@ SELECT
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	C.referral_source_combo             AS referral_source_combo,
-	C.referring_physician_name          AS referring_physician_name
+	C.referring_physician_name          AS referring_physician_name,
+	COALESCE(E.title, '')								AS title
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
 LEFT JOIN   %s as D ON D.subject_id = B.id
+LEFT JOIN   %s as E ON E.id = A.protocol_id
+`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName, protocolTablename)
+
+var subjectReferredQueryByProtocolID = fmt.Sprintf(`
+%s
 WHERE       protocol_id = $1
 ORDER BY    B.adrcid
-`, subjectReferredTablename, subjectTablename, recruitmentInfoTablename, subjectScreenTableName)
+`, subjectReferredQuerySelectClause)
+
+var subjectReferredQueryByID = fmt.Sprintf(`
+%s
+WHERE       A.id = $1
+ORDER BY    B.adrcid
+`, subjectReferredQuerySelectClause)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
 SELECT
@@ -90,4 +102,54 @@ func NewSubjectReferredClient(msc domain.DBAccessor) domain.SubjectReferredAcces
 	return subjectReferredClient{
 		DBClient: msc,
 	}
+}
+
+func (client subjectReferredClient) readByID(id int64) (domain.SubjectReferred, error) {
+	subjectReferred := domain.SubjectReferred{}
+
+	err := client.DBClient.DB().Get(&subjectReferred, subjectReferredQueryByID, id)
+
+	return subjectReferred, err
+}
+
+func (client subjectReferredClient) Update(id int64, subjectReferred domain.SubjectReferred, fields []string) (domain.SubjectReferred, error) {
+	emptySubjectReferred := domain.SubjectReferred{}
+	oldSubjectReferred, err := client.readByID(id)
+	if err != nil {
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update issue looking up by id [%d] %s", id, err)
+	}
+	if len(fields) == 0 {
+		return oldSubjectReferred, err
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, subjectReferred, fields, map[string][]string{
+		subjectReferredTablename: {"id", "id"},
+		subjectTablename:         {"id", "subject_id"},
+		recruitmentInfoTablename: {"subject_id", "subject_id"},
+		subjectScreenTableName:   {"subject_id", "subject_id"},
+		protocolTablename:        {"id", "protocol_id"},
+	})
+
+	subjectReferred.ID = id
+	subjectReferred.SubjectID = oldSubjectReferred.SubjectID
+	subjectReferred.ProtocolID = oldSubjectReferred.ProtocolID
+	if err != nil {
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(subjectReferred); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectReferred, fmt.Errorf("UPDATE failure on subjectReferred! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }
