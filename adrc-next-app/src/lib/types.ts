@@ -166,7 +166,6 @@ export const DefaultLabPwvData = {
   protocol_id: 0,
   test_date: "",
   adrc_visit: "",
-  status: "",
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;

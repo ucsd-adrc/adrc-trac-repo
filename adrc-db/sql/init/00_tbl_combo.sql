@@ -200,24 +200,9 @@ ALTER TABLE adrc.combo_scanner_location
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_scanner_location (id, enum)
-VALUES  (0, 'Keck Prisma'),
-        (1, 'Keck Prisma 3T'),
-        (2, 'Keck prisma'),
-        (3, 'Keck Ctr'),
-        (4, 'LJ Radiology'),
-        (5, 'Thru Dr Galasko'),
-        (6, 'ACTRI'),
-        (7, 'Keck Bldg.for FMRI'),
-        (8, 'Keck Bldg for FMRI'),
-        (9, 'UCSD Radiology'), 
-        (10, 'UCSD La Jolla'), 
-        (11, 'UCSD Radiology at La Jolla'), 
-        (12, 'BY Liz Murphy'), 
-        (13, 'LJR'), 
-        (14, 'Keck'), 
-        (15, 'La Jolla Radiology'), 
-        (16, 'a Jolla Radiology'), 
-        (17, 'Keck bldg for FMRI');
+VALUES  (1, 'Keck'),
+        (2, 'ACTRI'),
+        (3, 'UCSD Health Outpatient MRI: Dickinson');
 
 
 CREATE TABLE adrc.combo_scanner_availability
