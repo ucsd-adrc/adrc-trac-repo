@@ -509,19 +509,26 @@ export function Longitudinal({
         <RightSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
       </div>
      
-      {/* <div className='flex'>
-        <DataTable<VisitData>
-          initialData={data}
-          columns={columns}
+      <div className='flex'>
+        <DataTable<VisitsData>
+          initialData={visitsTableData}
+          columns={VisitsColumns({
+            ...ENUM_COMBOS,
+            physicianSearchList: physicianIdSearchList
+          })}
+          endpoint={ENDPOINTS.visits}
           editable={true}
           defaultData={DefaultVisitsData}
           subjectID={subjectID}
           component={PopupWindow}
           componentParams={popupParams}
         />
-      </div> */}
-
-
+      </div>
+      <section id="PrintButtons" className="flex p-1 gap-2 justify-start">
+      <button className="btn btn-padding self-end">Print A1 Addendum</button>
+      <button className="btn btn-padding self-end">Print DWS Report</button>
+      </section>
+      
     </div>
   );
 }
