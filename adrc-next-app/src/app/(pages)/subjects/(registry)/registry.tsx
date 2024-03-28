@@ -20,8 +20,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] =
     useChangeHandler<SubjectRegistryData>(
       DefaultSubjectRegistry,
-      ENDPOINTS.subject_registry,
-      true
+      ENDPOINTS.subject_registry
     );
 
   useEffect(() => {
