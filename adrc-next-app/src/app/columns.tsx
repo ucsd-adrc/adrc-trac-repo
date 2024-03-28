@@ -248,7 +248,7 @@ export function LabMriColumns({
     },
     {
       accessorKey: 'scan_available',
-      header: 'Scanned',
+      header: 'Scan Available',
       cell: InputCell,
       meta: {
         inputType: 'select',
