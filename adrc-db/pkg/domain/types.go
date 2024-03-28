@@ -176,7 +176,7 @@ func (ns *NullInt64) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &i); err != nil {
 		return err
 	}
-	ns.Valid = true
+	ns.Valid = (i != 0)
 	ns.Int64 = i
 	return nil
 }
