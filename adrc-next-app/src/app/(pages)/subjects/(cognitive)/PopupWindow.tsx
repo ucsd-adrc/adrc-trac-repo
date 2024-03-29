@@ -1,13 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CognitiveData, DefaultCognitiveData } from "@/lib/types";
 import { parseEvent } from "@/lib/functions"
+import Dropdown from "@/components/ui/dropdown";
+import { useComboData } from "@/lib/hooks";
+import { COMBOS } from "@/app/constants";
 
 export const PopupWindow:React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   newRow: CognitiveData
 }> = ({ changeHandler, newRow}) => {
+
+  const sourceDropdown = [
+    "ADRC longitudinal visit",
+    "Memory screening",
+    "Outside medical records ",
+    "Self-report/interviewer impression",
+    "Affiliated study",
+    "Annual registry refresh ",
+  ]
+
+  const comboTableNames = useMemo(() => [COMBOS.subject_referred_status], []); // UPDATE 
+  const COMBO_ENUM_MAP = useComboData(comboTableNames);
 
   return (
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
@@ -25,12 +40,14 @@ export const PopupWindow:React.FC<{
             />
           </div>
           <div id="source" className="flex-grow-2 space-y-1">
-            <FormField
-              inputType="text"
+            <Dropdown
               labelName="source_protocol"
               labelPrompt="Source"
+              datalist={sourceDropdown}
+              defaultValue={""}
+              inputStyles="w-[9rem] text-sm text-clip overflow-hidden border shadow-sm"
+              onChange={changeHandler}
               className="grid gap-1"
-              onBlur={changeHandler}
             />
           </div>
           <div id="comment" className="flex-grow-3 space-y-1">
