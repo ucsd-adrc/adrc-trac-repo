@@ -745,7 +745,7 @@ export function VisitsColumns({
       }
     },
     { accessorKey: 'compensation_made', 
-      header: 'Voucher Offered',
+      header: 'Compensation Made',
       cell: InputCell,
       meta: {
         inputType: 'select',
@@ -754,7 +754,7 @@ export function VisitsColumns({
       },
     },
     { accessorKey: 'compensation_note', 
-      header: 'Voucher Note', 
+      header: 'Compendation Note', 
       cell: InputCell,
       meta: {
         inputType: 'text'
