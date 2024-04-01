@@ -1,9 +1,9 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, ENUM_FUNDING_SRC, ENUM_SCANNER_TYPE, ENUM_SCANNER_LOCATION, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET } from "@/app/constants";
+import { COMBOS, CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET } from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName} from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 
 export function ProtocolInfo({
@@ -44,6 +44,14 @@ export function ProtocolInfo({
   }, {0: ""}),
     [staffList]
   )
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.funding_src,
+    COMBOS.scanner_type,
+    COMBOS.scanner_location,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
 
   return (
     <section className="space-y-10">
@@ -94,7 +102,7 @@ export function ProtocolInfo({
             labelPrompt="Funding Source"
             labelStyles="w-[8rem]"
             className="flex-1 flex gap-3 self-end"
-            datalist={Object.values(ENUM_FUNDING_SRC)}
+            datalist={COMBO_ENUM_MAP.combo_funding_src}
             defaultValue={protocolInfoData.funding_source_combo}
             onChange={changeHandler}
           />
@@ -357,7 +365,7 @@ export function ProtocolInfo({
               labelPrompt="Scanner Type"
               labelStyles="w-[8rem]"
               className="flex gap-1"
-              datalist={Object.values(ENUM_SCANNER_TYPE)}
+              datalist={COMBO_ENUM_MAP.combo_scanner_type}
               defaultValue={protocolInfoData.scanner_type_combo}
               onChange={changeHandler}
             />
@@ -365,7 +373,7 @@ export function ProtocolInfo({
               labelName="scanner_location"
               labelPrompt="Scanner Location"
               labelStyles="w-[10rem]"
-              datalist={Object.values(ENUM_SCANNER_LOCATION)}
+              datalist={COMBO_ENUM_MAP.combo_scanner_location}
               defaultValue={protocolInfoData.scanner_location}
               onChange={changeHandler}
             />
