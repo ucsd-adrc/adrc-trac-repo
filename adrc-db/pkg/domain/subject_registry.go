@@ -12,6 +12,7 @@ type SubjectRegistry struct {
 	NACCID                                      NullString `tbl:"tbl_subject" json:"naccid" validate:"omitempty"`
 	GUID                                        NullString `tbl:"tbl_subject" json:"guid" validate:"omitempty"`
 	UCSDMRN                                     NullString `tbl:"tbl_subject" json:"ucsd_mrn" validate:"omitempty"`
+	ProtocolID                                  int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status                                      NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
