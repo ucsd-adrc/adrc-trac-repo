@@ -55,6 +55,15 @@ export const COMBOS = {
   md_loc: 'combo_md_location',
   psych_loc: 'combo_psych_location',
   center: 'combo_center',
+  contact_relationship: 'combo_subject_contact_relationship',
+  state_abbrev: 'combo_usps_state_abbrev',
+  yes_no_med_hx: 'combo_yes_no_med_hx',
+  facilitating_program: 'combo_facilitating_program',
+  agree_outside_contact: 'combo_agree_outside_contact',
+  funding_src: 'combo_funding_src',
+  protocol_status: 'combo_protocol_status',
+  staff_type: 'combo_staff_type',
+  visits_comp_made: 'combo_accepted_rejected'
 } as const
 
 export const MAIN_PAGES = {
