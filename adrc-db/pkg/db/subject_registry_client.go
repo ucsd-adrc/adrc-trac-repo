@@ -107,28 +107,15 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
+
+	subjectRegistry.ID = id
+	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
 		subjectTablename:         {"id", "subject_id"},
 		subjectReferredTablename: {"subject_id", "subject_id"},
 		recruitmentInfoTablename: {"subject_id", "subject_id"},
 	})
-
-	subjectRegistry.ID = id
 	if err != nil {
-		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return emptySubjectRegistry, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
 
 	return client.readByID(id)
