@@ -63,7 +63,7 @@ FROM
 	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	C.protocol_id = 346
+	(C.subject_id IS NULL OR C.protocol_id = 346)
 `, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 type subjectRegistryClient struct {
