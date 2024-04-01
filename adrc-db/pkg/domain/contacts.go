@@ -13,20 +13,15 @@ type Contacts struct {
 	SubjectID                      int64      `json:"subject_id" validate:"required"`
 	Contact_type                   NullString `json:"contact_type"`
 	Relationship_with_subject      NullString `json:"relationship_with_subject"`
-	Relationship_duration          NullString `json:"relationship_duration"`
-	Live_alone                     bool       `json:"live_alone"`
-	Live_with_subject              bool       `json:"live_with_subject"`
+	Live_with_subject              Bool       `json:"live_with_subject"`
 	IsMailingAddressCombo          NullString `json:"is_mailing_address_combo"`
 	AgreeContactForSchedulingCombo NullString `json:"agree_contact_for_scheduling_combo"`
-	Autopsy_contact                bool       `json:"autopsy_contact"`
+	Autopsy_contact                Bool       `json:"autopsy_contact"`
 	First_name                     NullString `json:"first_name" validate:"required"`
 	Middle_name                    NullString `json:"middle_name"`
 	Last_name                      NullString `json:"last_name" validate:"required"`
-	Facility_type                  NullString `json:"facility_type"`
 	Salutation                     NullString `json:"salutation"`
-	Salutation_2                   NullString `json:"salutation_2"`
-	Include_in_email_blasts        bool       `json:"include_in_email_blasts"`
-	Organization_company           NullString `json:"organization_company"`
+	Include_in_email_blasts        Bool       `json:"include_in_email_blasts"`
 	Address_street1                NullString `json:"address_street1"`
 	Address_street2                NullString `json:"address_street2"`
 	Address_city                   NullString `json:"address_city"`
@@ -35,11 +30,10 @@ type Contacts struct {
 	Comment                        NullString `json:"comment"`
 	Email_primary                  NullString `json:"email_primary" validate:"required"`
 	Email_secondary                NullString `json:"email_secondary"`
-	Tel_home                       NullString `json:"tel_home"`
-	Tel_work                       NullString `json:"tel_work"`
-	Tel_mobile                     NullString `json:"tel_mobile"`
-	Tel_other                      NullString `json:"tel_other"`
-	Preferred_phone                NullString `json:"preferred_phone" validate:"required"`
+	Phone_primary                  NullString `json:"phone_primary"`
+	Phone_primary_mobile           Bool       `json:"phone_primary_mobile"`
+	Phone_alt                      NullString `json:"phone_alt"`
+	Phone_alt_mobile               Bool       `json:"phone_alt_mobile"`
 }
 
 type ContactsAccessor interface {

@@ -12,7 +12,8 @@ import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData
  * @returns mapping of combo tables to transformed data after making API call
  */
 export function useComboData(
-  tableNames: ComboTableName[]
+  tableNames: ComboTableName[], 
+  unsorted=false,
 ): ComboEnumMap {
   // memoized the derived initial mapping of tablenames to DefaultComboData
   const initData = useMemo(() => (
@@ -51,7 +52,10 @@ export function useComboData(
     const initialMap = {} as ComboEnumMap
 
     tableNames.forEach(tbl_combo => {
-      initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
+      const comboMapping = comboData[tbl_combo].map(entry => entry.enum)
+      initialMap[tbl_combo] = unsorted ? comboMapping : comboMapping.sort()
+
+      //initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
     })
 
     return initialMap

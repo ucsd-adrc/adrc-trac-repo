@@ -420,11 +420,8 @@ export function Longitudinal({
   )
 
   const popupParams: { 
-    togglePopup?: (show: boolean) => void,
-    setLocalData?: (newRow: VisitsData) => void,
     physicianDropdown: {[key: number] : string},
-    subjectID: number
-    } = {physicianDropdown: physicianIdSearchList, subjectID: subjectID}
+    } = {physicianDropdown: physicianIdSearchList}
 
   return (
     
@@ -497,8 +494,10 @@ export function Longitudinal({
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
+          
         </div>
       </div>
+      
 
 
       
@@ -517,11 +516,19 @@ export function Longitudinal({
             ...ENUM_COMBOS,
             physicianSearchList: physicianIdSearchList
           })}
+          endpoint={ENDPOINTS.visits}
           editable={true}
+          defaultData={DefaultVisitsData}
+          subjectID={subjectID}
           component={PopupWindow}
           componentParams={popupParams}
         />
       </div>
+      <section id="PrintButtons" className="flex p-1 gap-2 justify-start">
+      <button className="btn btn-padding self-end">Print A1 Addendum</button>
+      <button className="btn btn-padding self-end">Print DWS Report</button>
+      </section>
+      
     </div>
   );
 }

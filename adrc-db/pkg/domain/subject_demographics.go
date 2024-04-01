@@ -13,6 +13,7 @@ type SubjectDemographics struct {
 	Age                   NullInt64  `tbl:"tbl_subject" json:"age"`
 	SexAtBirth            NullString `tbl:"tbl_subject" json:"demographic_sex_at_birth"`
 	Gender                NullString `tbl:"tbl_subject" json:"demographic_gender"`
+	GenderOther           NullString `tbl:"tbl_subject" json:"demographic_gender_other"`
 	MaritalStatusCombo    NullString `tbl:"tbl_subject" json:"demographic_marital_status_combo"`
 	Handedness            NullString `tbl:"tbl_subject" json:"demographic_handedness"`
 	Occupation            NullString `tbl:"tbl_subject" json:"subject_occupation"`

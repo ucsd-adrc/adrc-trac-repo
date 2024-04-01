@@ -31,7 +31,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   return (
     <section>
       <ul className={className}>
-        {Object.keys(tabMappings).map((tab) => (
+        {Object.keys(tabMappings).filter(tab => tab).map((tab) => (
           <li
             key={tab}
             className={cn(tabClasses, (tab == currTab && currTabClass))}

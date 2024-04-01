@@ -319,6 +319,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_lab_mri
 	r.Route(SubjectLabMriRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectLabMriHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabMriHandler.GetSubjectLab)
@@ -329,6 +333,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 	// Route for endpoint: /subject_lab_lp
 	r.Route(SubjectLabLpRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectLabLpHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabLpHandler.GetSubjectLab)
@@ -339,6 +347,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 	// Route for endpoint: /subject_lab_pet
 	r.Route(SubjectLabPetRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectLabPetHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabPetHandler.GetSubjectLab)
@@ -349,6 +361,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 	// Route for endpoint: /subject_lab_pwv
 	r.Route(SubjectLabPwvRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", subjectLabPwvHandler.GetSubjectLabs)
 
 		r.Get("/{id}", subjectLabPwvHandler.GetSubjectLab)
