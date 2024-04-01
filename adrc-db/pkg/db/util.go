@@ -213,8 +213,9 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 				return -1, fmt.Errorf("MultiTable error. Second INSERT detected")
 			}
 
-			fieldList := strings.Join(fields, ",")
-			bindVarList := ":" + strings.Join(fields, ",:")
+			// ensure primary table's ID is included when INSERTing
+			fieldList := strings.Join(append(fields, idBindVar), ",")
+			bindVarList := ":" + strings.Join(append(fields, idBindVal), ",:")
 			query = fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
 
 			stmt, err = tx.PrepareNamed(query)
