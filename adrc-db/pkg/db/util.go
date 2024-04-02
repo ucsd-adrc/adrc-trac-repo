@@ -161,7 +161,7 @@ func generateWhereClause(idBindings [][]string) string {
 // Process multi table "INSERT"
 // Will only INSERT for one table, the rest should be simple UPDATEs
 // Return the ID of the newly inserted entry
-func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]string) (int64, error) {
+func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string) (int64, error) {
 	structTypes := reflect.TypeOf(data)
 	structValues := reflect.ValueOf(data)
 
@@ -193,9 +193,14 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 
 	for tableName, fields := range tableFields {
 		var isExisting bool
-		idBindVar := idBindings[tableName][0]
-		idBindVal := idBindings[tableName][1]
-		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s=:%s`, tableName, idBindVar, idBindVal)
+
+		idBinding := idBindings[tableName]
+		idBindVar := idBinding[0][0]
+		idBindVal := idBinding[0][1]
+
+		whereClause := generateWhereClause(idBindings[tableName])
+
+		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s`, tableName, whereClause)
 		stmt, err := tx.PrepareNamed(query)
 		if err != nil {
 			return -1, err
@@ -212,7 +217,7 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][]strin
 			}
 			setClause := strings.Join(setVars, ",")
 
-			query = fmt.Sprintf(`UPDATE %s SET %s WHERE %s=:%s`, tableName, setClause, idBindVar, idBindVal)
+			query = fmt.Sprintf(`UPDATE %s SET %s WHERE %s`, tableName, setClause, whereClause)
 
 			if _, err := tx.NamedExec(query, data); err != nil {
 				if rollbackErr := tx.Rollback(); rollbackErr != nil {
