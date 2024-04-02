@@ -12,21 +12,21 @@ type SubjectReferred struct {
 	CreateBy               string     `tbl:"tbl_subject_referred" json:"create_by" validate:"omitempty"`
 	SubjectID              int64      `tbl:"tbl_subject_referred" json:"subject_id" validate:"required"`
 	ProtocolID             NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
-	ProtocolTitle          string     `tbl:"tbl_protocol" json:"title"`
+	ProtocolTitle          string     `tbl:"tbl_protocol" json:"title" validate:"omitempty"`
 	ProtocolKey            NullString `tbl:"tbl_subject_referred" json:"protocol_key"`
 	StatusCombo            NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
 	StatusDate             NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
 	StatusReason           NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
 	StatusComment          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_comment"`
-	FirstName              string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
-	LastName               string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
-	AdrcId                 NullInt64  `tbl:"tbl_subject" json:"adrcid" validate:"omitempty"`
+	FirstName              string     `json:"first_name" validate:"required"`
+	LastName               string     `json:"last_name" validate:"required"`
+	AdrcId                 NullInt64  `json:"adrcid" validate:"omitempty"`
 	InitialContactDate     NullDate   `tbl:"tbl_recruitment" json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceCombo    NullString `tbl:"tbl_recruitment" json:"referral_source_combo" validate:"omitempty"`
 	ReferringPhysicianName NullString `tbl:"tbl_recruitment" json:"referring_physician_name"`
-	HispanicStatus         NullString `tbl:"tbl_subject" json:"hispanic"`
-	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
-	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
+	HispanicStatus         NullString `json:"hispanic"`
+	PrimaryLanguage        NullString `json:"demographic_language_1"`
+	LastDiagnosis          NullString `json:"last_dx"`
 	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
 }
 

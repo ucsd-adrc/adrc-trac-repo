@@ -86,8 +86,8 @@ export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,
-  create_date: "",
-  create_by: "",
+  //create_date: "",
+  //create_by: "",
   subject_id: 0,
   protocol_id: 0,
   title: "",
@@ -101,9 +101,9 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  recruitment_referring_physician_name: "",
+  referring_physician_name: "",
   hispanic: "",
-  demographic_primary_language: "",
+  demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
 };

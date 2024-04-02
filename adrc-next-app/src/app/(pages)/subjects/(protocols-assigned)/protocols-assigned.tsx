@@ -1,10 +1,10 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { DefaultSubjReferredData, SubjReferredData, SubjectData } from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
@@ -12,9 +12,11 @@ export function ADRCButton() {
 }
 
 export function ProtocolsAssigned({
-  subject_id
+  subject_id,
+  currSubject
 } : {
   subject_id: number
+  currSubject: SubjectData
 }) {
 
   const params = useMemo(() => ({ queryBy: 'subject' }), [])
@@ -35,6 +37,13 @@ export function ProtocolsAssigned({
     comboTableNames
   )
 
+  const [SubjReferredData, setSubjReferredData] = useState<any>()
+
+  useEffect(() => {
+    const {protocol_id:_, adrcid:__, title:___, ...DefaultSubjReferredDataNoProt} = DefaultSubjReferredData
+    setSubjReferredData({...DefaultSubjReferredDataNoProt, first_name: currSubject.first_name, last_name: currSubject.last_name})
+  }, [subject_id]);
+
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex gap-2 justify-end">
@@ -46,7 +55,9 @@ export function ProtocolsAssigned({
           editable
           columns={ProtocolAssignedColumns(ENUM_COMBOS)}
           initialData={tableData}
+          defaultData={SubjReferredData}
           endpoint={ENDPOINTS.subject_referred}
+          subjectID={subject_id}
         />
       </section>
     </div>

@@ -235,7 +235,7 @@ func TestSubjectReferredClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_recruitment"); err != nil {
+			if err := getNextID(&expectedId, "tbl_subject_referred"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := subjectReferredClient.Create(tc.subjectReferred)
