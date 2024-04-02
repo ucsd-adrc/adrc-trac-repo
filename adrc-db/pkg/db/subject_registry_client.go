@@ -125,7 +125,6 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	subjectRegistry.ID = id
 
 	if client.checkSubjectReferredUpdate(subjectRegistry) {
-		subjectRegistry.SubjectReferredID = id
 		subjectRegistry.ProtocolID = 346
 	}
 	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
