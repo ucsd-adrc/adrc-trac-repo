@@ -35,7 +35,7 @@ export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   first_name: "",
@@ -166,13 +166,12 @@ export const DefaultLabPwvData = {
   protocol_id: 0,
   test_date: "",
   adrc_visit: "",
-  status: "",
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
-  id: 1,
+  id: 0,
   status_combo: "",
   start_date: "",
   end_date: "",
@@ -234,7 +233,7 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
 export const DefaultStaffData = {
   create_data: "",
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   is_active: false,
@@ -307,8 +306,6 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
-  relationship_duration: "",
-  live_alone: false,
   live_with_subject: false,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
@@ -316,10 +313,8 @@ export const DefaultContactsData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  facility_type: "",
   salutation: "",
   include_in_email_blasts: true,
-  organization_company: "",
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -341,6 +336,7 @@ export const DefaultSubjectDemographics = {
     age: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",
+    demographic_gender_other: "",
     demographic_marital_status_combo: "",
     demographic_handedness: "",
     subject_occupation: "",
@@ -596,10 +592,3 @@ export type NamedData = {
   last_name: string;
   credentials?: string;
 };
-
-// TODO: remove after refactoring all usages to use definition in functions.ts
-export function getFullName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
-}

@@ -13,10 +13,10 @@ export default async function Wrapper({
   const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData)
   const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData)
 
-  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  const id= parseInt(resolveParam('id', searchParams) ?? '0')
   let index = protocolList.findIndex(protocol => protocol.id === id)
-  if (index == -1 && id != 1 ) {
-    redirect(`${MAIN_PAGES.Protocols}?id=1`)
+  if (index == -1) {
+    redirect(MAIN_PAGES.Protocols)
   }
 
   return <Protocols
