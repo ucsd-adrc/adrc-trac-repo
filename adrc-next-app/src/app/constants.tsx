@@ -55,6 +55,7 @@ export const COMBOS = {
   md_loc: 'combo_md_location',
   psych_loc: 'combo_psych_location',
   center: 'combo_center',
+  source_protocol: 'combo_source_protocol',
 } as const
 
 export const MAIN_PAGES = {
