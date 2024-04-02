@@ -146,6 +146,18 @@ func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBinding
 	return statements, nil
 }
 
+// helper to generate "WHERE" clause
+func generateWhereClause(idBindings [][]string) string {
+	whereVars := []string{}
+
+	for _, idBinding := range idBindings {
+		idBindVar, idBindVal := idBinding[0], idBinding[1]
+		whereVars = append(whereVars, fmt.Sprintf("%s=:%s", idBindVar, idBindVal))
+	}
+
+	return strings.Join(whereVars, " AND ")
+}
+
 // Process multi table "INSERT"
 // Will only INSERT for one table, the rest should be simple UPDATEs
 // Return the ID of the newly inserted entry
