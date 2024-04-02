@@ -109,6 +109,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	tx := client.DBClient.DB().MustBegin()
 
 	subjectRegistry.ID = id
+	subjectRegistry.SubjectReferredID = id
 	subjectRegistry.ProtocolID = 346
 	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
 		subjectTablename:         {"id", "subject_id"},
