@@ -187,6 +187,11 @@ func TestSubjectMedicalClient_Create(t *testing.T) {
 			subjectmedical: domain.SubjectMedical{SubjectID: 1},
 			wantErr:        false,
 		},
+		{
+			name:           "Subject 4 - multitable insert (procedure_agree_lumbar_puncture_con => 'something')",
+			subjectmedical: domain.SubjectMedical{SubjectID: 4, LumbarCon: domain.NewNullString("something")},
+			wantErr:        false,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

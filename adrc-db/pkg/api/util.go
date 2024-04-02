@@ -322,7 +322,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Patch("/{id}", subjectRegistryHandler.PatchSubjectRegistry)
 
-		r.Post("/", subjectRegistryHandler.PostSubjectRegistry)
+		r.Post("/{id}", subjectRegistryHandler.PostSubjectRegistry)
 	})
 
 	// Route for endpoint: /subject_lab_mri

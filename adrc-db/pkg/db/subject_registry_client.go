@@ -2,13 +2,14 @@ package db
 
 import (
 	"fmt"
+	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
 var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
 SELECT
-	A.id,
+	A.id AS subject_id,
     B.exclude_all_protocols,
     B.exclude_all_date,
     B.exclude_all_reason,
@@ -63,8 +64,8 @@ FROM
 	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	C.protocol_id = 346
-%s`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename, orderClause)
+	(C.subject_id IS NULL OR C.protocol_id = 346)
+`, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
@@ -96,6 +97,19 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 	return registry, err
 }
 
+func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry domain.SubjectRegistry) bool {
+	fieldTypes := reflect.TypeOf(subjectRegistry)
+	fieldVals := reflect.ValueOf(subjectRegistry)
+
+	for i := 0; i < fieldTypes.NumField(); i++ {
+		if (fieldTypes.Field(i).Tag.Get("tbl") == subjectReferredTablename) && !(fieldVals.Field(i).IsZero()) {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
 	emptySubjectRegistry := domain.SubjectRegistry{}
 	oldSubjectRegistry, err := client.readByID(id)
@@ -107,28 +121,19 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
-		recruitmentInfoTablename: {"subject_id", "id"},
-	})
 
 	subjectRegistry.ID = id
+
+	if client.checkSubjectReferredUpdate(subjectRegistry) {
+		subjectRegistry.ProtocolID = 346
+	}
+	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+		subjectTablename:         {{"id", "subject_id"}},
+		subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+	})
 	if err != nil {
-		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return emptySubjectRegistry, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
 
 	return client.readByID(id)
@@ -138,24 +143,15 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 // Return ID of subjectRegistry inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectRegistry)
+	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+		subjectTablename:         {{"id", "subject_id"}},
+		subjectReferredTablename: {{"subject_id", "subject_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+	})
 	if err != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectRegistryClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectRegistryClient.Create commit transaction error: %s", commitErr)
+		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
 	return id, nil
