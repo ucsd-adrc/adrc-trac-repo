@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
@@ -96,6 +97,19 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 	return registry, err
 }
 
+func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry domain.SubjectRegistry) bool {
+	fieldTypes := reflect.TypeOf(subjectRegistry)
+	fieldVals := reflect.ValueOf(subjectRegistry)
+
+	for i := 0; i < fieldTypes.NumField(); i++ {
+		if (fieldTypes.Field(i).Tag.Get("tbl") == subjectReferredTablename) && !(fieldVals.Field(i).IsZero()) {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
 	emptySubjectRegistry := domain.SubjectRegistry{}
 	oldSubjectRegistry, err := client.readByID(id)
@@ -109,8 +123,11 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	tx := client.DBClient.DB().MustBegin()
 
 	subjectRegistry.ID = id
-	subjectRegistry.SubjectReferredID = id
-	subjectRegistry.ProtocolID = 346
+
+	if client.checkSubjectReferredUpdate(subjectRegistry) {
+		subjectRegistry.SubjectReferredID = id
+		subjectRegistry.ProtocolID = 346
+	}
 	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
 		subjectTablename:         {"id", "subject_id"},
 		subjectReferredTablename: {"subject_id", "subject_id"},
