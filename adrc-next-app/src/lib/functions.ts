@@ -128,7 +128,10 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
         case 'checkbox':
           return checked
         case 'select-one':
-          return /^\d+$/.test(value) ? Number(value) : String(value)
+          if (/^\d+$/.test(value)) {
+            return Number(value) > 0 ? Number(value) : null
+          }
+          return String(value)
         case 'number':
         case 'radio':
           return Number(value)
