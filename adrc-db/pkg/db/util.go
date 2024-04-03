@@ -161,7 +161,7 @@ func generateWhereClause(idBindings [][]string) string {
 // Process multi table "INSERT"
 // Will only INSERT for one table, the rest should be simple UPDATEs
 // Return the ID of the newly inserted entry
-func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string) (int64, error) {
+func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string, isPrimaryTable bool) (int64, error) {
 	structTypes := reflect.TypeOf(data)
 	structValues := reflect.ValueOf(data)
 
@@ -230,9 +230,15 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 				return -1, fmt.Errorf("MultiTable error. Second INSERT detected")
 			}
 
+			fieldList := strings.Join(fields, ",")
+			bindVarList := ":" + strings.Join(fields, ",:")
+
 			// ensure primary table's ID is included when INSERTing
-			fieldList := strings.Join(append(fields, idBindVar), ",")
-			bindVarList := ":" + strings.Join(append(fields, idBindVal), ",:")
+			if isPrimaryTable {
+				fieldList += fmt.Sprintf(",%s", idBindVar)
+				bindVarList += fmt.Sprintf(",:%s", idBindVal)
+			}
+
 			query = fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
 
 			stmt, err = tx.PrepareNamed(query)

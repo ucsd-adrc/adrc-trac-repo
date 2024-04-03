@@ -157,7 +157,7 @@ func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) 
 	id, err := ProcessMultiTableInsert(*tx, subjectMedical, map[string][][]string{
 		subjectTablename:       {{"id", "subject_id"}},
 		subjectScreenTableName: {{"id", "id"}},
-	})
+	}, false)
 	if err != nil {
 		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}
