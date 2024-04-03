@@ -35,7 +35,8 @@ SELECT
 	demographic_language_3_degree,
 	demographic_language_testing,
 	demographic_language_caregiver,
-	subject_contact_type
+	subject_contact_type,
+	agreements_last_reviewed
 `
 
 var subjectDemographicsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectDemographicsSelectClause, subjectTablename, orderClause)

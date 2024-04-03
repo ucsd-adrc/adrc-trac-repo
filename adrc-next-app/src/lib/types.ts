@@ -357,7 +357,7 @@ export const DefaultSubjectDemographics = {
     demographic_language_testing: "",
     demographic_language_caregiver: "",
     subject_contact_type: "",
-    agreements_last_reviewd: "",
+    agreements_last_reviewed: "",
 };
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 

@@ -241,11 +241,11 @@ export function Demographics({ subjectID }: { subjectID: number }) {
           <div className="mb-4 flex flex-row flex-wrap items-center">
             <FormField
               inputType="date"
-              labelName="agreements_last_reviewd"
+              labelName="agreements_last_reviewed"
               labelPrompt="Agreements last reviewd:"
               labelStyles="w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.agreements_last_reviewd}
+              defaultValue={subjectDemographicData.agreements_last_reviewed}
               onKeyDown={changeHandler}
               onBlur={changeHandler}
               className="flex flex-1 grid-flow-row"
