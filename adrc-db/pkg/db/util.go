@@ -161,14 +161,14 @@ func generateWhereClause(idBindings [][]string) string {
 // Process multi table "INSERT"
 // Will only INSERT for one table, the rest should be simple UPDATEs
 // Return the ID of the newly inserted entry
-func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string, isPrimaryTable bool) (int64, error) {
+func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string, isPrimaryTable bool) (map[string]int64, error) {
 	structTypes := reflect.TypeOf(data)
 	structValues := reflect.ValueOf(data)
 
 	var (
 		tableFields     = make(map[string][]string)
 		bindVarMappings = make(map[string]string)
-		newID           int64
+		newIDMap        = make(map[string]int64)
 	)
 
 	for index := 0; index < structTypes.NumField(); index++ {
@@ -203,10 +203,10 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s`, tableName, whereClause)
 		stmt, err := tx.PrepareNamed(query)
 		if err != nil {
-			return -1, err
+			return nil, err
 		}
 		if err := stmt.Get(&isExisting, data); err != nil {
-			return -1, err
+			return nil, err
 		}
 
 		if isExisting {
@@ -221,15 +221,11 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 
 			if _, err := tx.NamedExec(query, data); err != nil {
 				if rollbackErr := tx.Rollback(); rollbackErr != nil {
-					return -1, fmt.Errorf("MultiTable UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+					return nil, fmt.Errorf("MultiTable UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 				}
-				return -1, fmt.Errorf("MultiTable UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+				return nil, fmt.Errorf("MultiTable UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 			}
 		} else {
-			if newID != 0 {
-				return -1, fmt.Errorf("MultiTable error. Second INSERT detected")
-			}
-
 			fieldList := strings.Join(fields, ",")
 			bindVarList := ":" + strings.Join(fields, ",:")
 
@@ -243,23 +239,26 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 
 			stmt, err = tx.PrepareNamed(query)
 			if err != nil {
-				return -1, err
+				return nil, err
 			}
 
+			var newID int64
 			if err := stmt.Get(&newID, data); err != nil {
 				if rollbackErr := tx.Rollback(); rollbackErr != nil {
-					return -1, fmt.Errorf("MultiTable INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+					return nil, fmt.Errorf("MultiTable INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 				}
-				return -1, fmt.Errorf("MultiTable INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+				return nil, fmt.Errorf("MultiTable INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 			}
+
+			newIDMap[tableName] = newID
 		}
 	}
 
 	if err := tx.Commit(); err != nil {
-		return -1, fmt.Errorf("MultiTable COMMIT error: %s", err)
+		return nil, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
 
-	return newID, nil
+	return newIDMap, nil
 }
 
 // Initialize PgSqlClient to be used by main executable

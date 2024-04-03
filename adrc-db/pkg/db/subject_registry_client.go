@@ -145,7 +145,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
 	tx := client.DBClient.DB().MustBegin()
 
-	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+	newIDMap, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
 		subjectTablename:         {{"id", "subject_id"}},
 		subjectReferredTablename: {{"subject_id", "subject_id"}},
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
@@ -154,7 +154,11 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
-	return id, nil
+	var newID int64
+	for tbl := range newIDMap {
+		newID = newIDMap[tbl]
+	}
+	return newID, nil
 }
 
 // Need to test
