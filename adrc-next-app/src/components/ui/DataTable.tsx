@@ -1,6 +1,6 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { ColumnDef, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
@@ -90,7 +90,14 @@ export default function DataTable<TData extends {id: number}>({
       serverData: serverData
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
+    getSortedRowModel: getSortedRowModel(),
   })
+
+  const resolveSortHeaderTitle = (nextSortOrder : false | SortDirection) => {
+    if (nextSortOrder === 'asc') return 'Sort ascending'
+    if (nextSortOrder === 'desc') return 'Sort descending'
+    return 'Clear sort'
+  }
 
   return (
     <div className="rounded-md border bg-white w-full p-2 space-y-2">
@@ -100,9 +107,17 @@ export default function DataTable<TData extends {id: number}>({
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map(header => (
                 <TableHead key={header.id}>
-                  {header.isPlaceholder ? null : flexRender(
-                    header.column.columnDef.header,
-                    header.getContext()
+                  {header.isPlaceholder ? null : (
+                    <div
+                      className={header.column.getCanSort() ? 'cursor-pointer select-none' : ''}
+                      onClick={header.column.getToggleSortingHandler()}
+                      title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getNextSortingOrder()) : undefined}
+                    >
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                    </div>
                   )}
                 </TableHead>
               ))
