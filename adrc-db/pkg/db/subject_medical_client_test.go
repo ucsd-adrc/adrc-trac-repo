@@ -183,8 +183,8 @@ func TestSubjectMedicalClient_Create(t *testing.T) {
 			wantErr:        true,
 		},
 		{
-			name:           "Subject 1 - subjectmedical entry (valid - default\\blank)",
-			subjectmedical: domain.SubjectMedical{SubjectID: 1},
+			name:           "Subject 5 - subjectmedical entry (valid - default\\blank)",
+			subjectmedical: domain.SubjectMedical{SubjectID: 5},
 			wantErr:        false,
 		},
 		{
