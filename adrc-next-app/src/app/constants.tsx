@@ -66,6 +66,8 @@ export const COMBOS = {
   visits_comp_made: 'combo_accepted_rejected',
   salutation: 'combo_salutation',
   staff_location: 'combo_staff_location',
+  language_contact_type: 'combo_subject_contact_type',
+  source_protocol: 'combo_source_protocol',
 } as const
 
 export const MAIN_PAGES = {

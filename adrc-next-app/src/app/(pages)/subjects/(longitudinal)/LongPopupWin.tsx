@@ -110,13 +110,13 @@ export const PopupWindow:React.FC<{
       datalist: []
     },
     {
-      labelPrompt: "Voucher Offered",
+      labelPrompt: "Compensation Made",
       labelName: "compensation_made",
       inputType: "dropdown",
       datalist: ENUM_COMBOS.combo_accepted_rejected
     },
     {
-      labelPrompt: "Voucher Note",
+      labelPrompt: "Compensation Note",
       labelName: "compensation_note",
       inputType: "textarea",
       datalist: []
