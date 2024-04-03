@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp"
 import React from "react";
+import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
 
 export default function DataTable<TData extends {id: number}>({
   initialData,
@@ -99,6 +100,13 @@ export default function DataTable<TData extends {id: number}>({
     return 'Clear sort'
   }
 
+  const resolveSortIcon = (currSortOrder: false | SortDirection) => {
+    const className = 'bg-white h-6 rounded-r-md pr-1'
+    if (currSortOrder === 'asc') return <BarsArrowUpIcon className={className}/>
+    if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
+    return null
+  }
+
   return (
     <div className="rounded-md border bg-white w-full p-2 space-y-2">
       <Table>
@@ -113,10 +121,13 @@ export default function DataTable<TData extends {id: number}>({
                       onClick={header.column.getToggleSortingHandler()}
                       title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getNextSortingOrder()) : undefined}
                     >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
+                      <span className="inline-flex gap-4 items-center">
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext()
+                        )}
+                        {resolveSortIcon(header.column.getIsSorted())}
+                      </span>
                     </div>
                   )}
                 </TableHead>
