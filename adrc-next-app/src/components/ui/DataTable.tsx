@@ -95,16 +95,14 @@ export default function DataTable<TData extends {id: number}>({
   })
 
   const resolveSortHeaderTitle = (nextSortOrder : false | SortDirection) => {
-    if (nextSortOrder === 'asc') return 'Sort ascending'
-    if (nextSortOrder === 'desc') return 'Sort descending'
-    return 'Clear sort'
+    if (nextSortOrder === 'asc') return 'Sorted ascending'
+    if (nextSortOrder === 'desc') return 'Sorted descending'
   }
 
   const resolveSortIcon = (currSortOrder: false | SortDirection) => {
     const className = 'bg-white h-6 rounded-r-md pr-1'
     if (currSortOrder === 'asc') return <BarsArrowUpIcon className={className}/>
     if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
-    return null
   }
 
   return (
@@ -119,7 +117,7 @@ export default function DataTable<TData extends {id: number}>({
                     <div
                       className={header.column.getCanSort() ? 'cursor-pointer select-none' : ''}
                       onClick={header.column.getToggleSortingHandler()}
-                      title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getNextSortingOrder()) : undefined}
+                      title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getIsSorted()) : undefined}
                     >
                       <span className="inline-flex gap-4 items-center">
                         {flexRender(
