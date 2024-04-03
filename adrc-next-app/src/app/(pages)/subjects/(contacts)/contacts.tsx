@@ -1,20 +1,16 @@
 'use client'
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { 
   CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP, CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, 
-  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, ENUM_CONTACTS_SALUTATION, 
+  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, 
   CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE, CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE 
 } from "@/app/constants";
-import { ENDPOINTS } from "@/app/constants";
-import {
-  ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE,
-  ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE
-} from "@/app/constants";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useComboDataState } from "@/lib/hooks";
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
@@ -82,7 +78,6 @@ export function Contacts({
     })();
   }, [setContactsData, subjectID, reload]);
 
-
   return (
     <div className="p-20 space-y-5">
       <div className="flex space-x-5">
@@ -126,6 +121,20 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
     color = "bg-purple-200"
   }
   // fixed top-0 left-0 w-1/2 h-full z-50 overflow-y-auto
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.contact_relationship,
+    COMBOS.yes_no,
+    COMBOS.yes_no_unknown,
+    COMBOS.salutation,
+    COMBOS.state_abbrev,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+  const COMBO_STATE_ABBREV_MAP = useComboDataState(ComboTablenames, true)
+
+  //console.log(COMBO_ENUM_MAP.combo_usps_state_abbrev)
+
   return (
     <div className="w-full h-full flex">
       {(reload) && (
@@ -147,7 +156,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
                 labelName={"relationship_with_subject"}
                 labelPrompt={"Relationship"}
                 defaultValue={currContacts["relationship_with_subject"]}
-                datalist={ENUM_CONTACT_RELATIONSHIP}
+                datalist={COMBO_ENUM_MAP.combo_subject_contact_relationship}
                 onChange={changeHandler}
                 inputStyles="w-full text-clip overflow-hidden"
               />
@@ -161,7 +170,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"is_mailing_address_combo"}
             labelPrompt={"Send ADRC Mail Here"}
             defaultValue={currContacts.is_mailing_address_combo}
-            datalist={ENUM_YES_NO}
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
@@ -186,7 +195,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"agree_contact_for_scheduling_combo"}
             labelPrompt={"Contact This Person For Scheduling?"}
             defaultValue={currContacts.agree_contact_for_scheduling_combo}
-            datalist={ENUM_COMBO_YES_NO_UNKNOWN}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
@@ -251,7 +260,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"salutation"}
             labelPrompt={"Salutation"}
             defaultValue={currContacts["salutation"]}
-            datalist={ENUM_CONTACTS_SALUTATION}
+            datalist={COMBO_ENUM_MAP.combo_salutation}
             onChange={changeHandler}
             labelStyles="w-[7rem]"
             inputStyles="w-12 text-clip overflow-hidden"
@@ -378,7 +387,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"address_state"}
             labelPrompt={"State"}
             defaultValue={currContacts["address_state"]}
-            datalist={ENUM_STATES_ABBREV}
+            datalist={COMBO_STATE_ABBREV_MAP.combo_usps_state_abbrev}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
             labelStyles="w-[7rem]"

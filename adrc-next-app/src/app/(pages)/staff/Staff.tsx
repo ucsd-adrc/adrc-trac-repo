@@ -3,10 +3,10 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import { DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
-import { useChangeHandler, useIndexState } from "@/lib/hooks";
+import { useChangeHandler, useIndexState, useComboData, useComboDataStaffLocation, useComboDataState } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function SearchBar({
@@ -101,6 +101,17 @@ const StaffInfo = ({
   }, [staffId, setStaffData])
 
   console.log(staffData)
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.staff_type,
+    COMBOS.staff_location,
+    COMBOS.state_abbrev
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+  const COMBO_STAFF_LOCATION_MAP = useComboDataStaffLocation(ComboTablenames, true)
+  const COMBO_STATE_ABBREV_MAP = useComboDataState(ComboTablenames, true)
+
   return (
     <div className="space-y-5">
       <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
@@ -176,7 +187,7 @@ const StaffInfo = ({
                 labelName="staff_type_combo"
                 labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
-                datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
+                datalist={COMBO_ENUM_MAP.combo_staff_type}
                 defaultValue={staffData.staff_type_combo}
                 onChange={changeHandler}
               />
@@ -221,7 +232,8 @@ const StaffInfo = ({
                   labelName="staff_location_id"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
-                  datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  //datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  datalist={COMBO_STAFF_LOCATION_MAP.combo_staff_location}
                   byID
                   defaultValue={staffData.staff_location_id}
                   onChange={changeHandler}
@@ -412,7 +424,7 @@ const StaffInfo = ({
                 labelName="address1_state"
                 labelPrompt="State"
                 inputStyles="w-16"
-                datalist={ENUM_STATES_ABBREV}
+                datalist={COMBO_STATE_ABBREV_MAP.combo_usps_state_abbrev}
                 defaultValue={staffData.address1_state}
                 onChange={changeHandler}
               />

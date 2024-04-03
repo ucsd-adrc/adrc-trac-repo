@@ -63,7 +63,9 @@ export const COMBOS = {
   funding_src: 'combo_funding_src',
   protocol_status: 'combo_protocol_status',
   staff_type: 'combo_staff_type',
-  visits_comp_made: 'combo_accepted_rejected'
+  visits_comp_made: 'combo_accepted_rejected',
+  salutation: 'combo_salutation',
+  staff_location: 'combo_staff_location',
 } as const
 
 export const MAIN_PAGES = {
