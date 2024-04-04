@@ -20,17 +20,19 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] =
     useChangeHandler<SubjectRegistryData>(
       DefaultSubjectRegistry,
-      ENDPOINTS.subject_registry,
-      true
+      ENDPOINTS.subject_registry
     );
 
   useEffect(() => {
     (async () => {
       const regInfo = await getDataByID(subjectID, ENDPOINTS.subject_registry, {
         ...DefaultSubjectRegistry,
-        subject_id: subjectID,
+        id: subjectID,
       });
-      setRegistryData(regInfo[0]);
+      setRegistryData({
+        ...regInfo[0],
+        id: (regInfo[0] as unknown as {subject_id: number}).subject_id
+      });
     })();
   }, [setRegistryData, subjectID]);
 

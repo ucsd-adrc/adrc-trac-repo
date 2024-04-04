@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
@@ -63,7 +64,7 @@ FROM
 	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	C.protocol_id = 346
+	(C.subject_id IS NULL OR C.protocol_id = 346)
 `, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 type subjectRegistryClient struct {
@@ -96,6 +97,19 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 	return registry, err
 }
 
+func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry domain.SubjectRegistry) bool {
+	fieldTypes := reflect.TypeOf(subjectRegistry)
+	fieldVals := reflect.ValueOf(subjectRegistry)
+
+	for i := 0; i < fieldTypes.NumField(); i++ {
+		if (fieldTypes.Field(i).Tag.Get("tbl") == subjectReferredTablename) && !(fieldVals.Field(i).IsZero()) {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
 	emptySubjectRegistry := domain.SubjectRegistry{}
 	oldSubjectRegistry, err := client.readByID(id)
@@ -107,28 +121,19 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectRegistry, fields, map[string][]string{
-		subjectTablename:         {"id", "subject_id"},
-		subjectReferredTablename: {"subject_id", "subject_id"},
-		recruitmentInfoTablename: {"subject_id", "subject_id"},
-	})
 
 	subjectRegistry.ID = id
+
+	if client.checkSubjectReferredUpdate(subjectRegistry) {
+		subjectRegistry.ProtocolID = 346
+	}
+	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+		subjectTablename:         {{"id", "subject_id"}},
+		subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+	}, true)
 	if err != nil {
-		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(subjectRegistry); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return emptySubjectRegistry, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
 
 	return client.readByID(id)
@@ -140,16 +145,20 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
 	tx := client.DBClient.DB().MustBegin()
 
-	id, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][]string{
-		subjectTablename:         {"id", "subject_id"},
-		subjectReferredTablename: {"subject_id", "subject_id"},
-		recruitmentInfoTablename: {"subject_id", "subject_id"},
-	})
+	newIDMap, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+		subjectTablename:         {{"id", "subject_id"}},
+		subjectReferredTablename: {{"subject_id", "subject_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+	}, true)
 	if err != nil {
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
-	return id, nil
+	var newID int64
+	for tbl := range newIDMap {
+		newID = newIDMap[tbl]
+	}
+	return newID, nil
 }
 
 // Need to test
