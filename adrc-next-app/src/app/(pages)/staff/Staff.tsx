@@ -104,10 +104,7 @@ const StaffInfo = ({
 
   const ComboTablenames = useMemo(() => [
     COMBOS.staff_type,
-    COMBOS.staff_location,
-    COMBOS.state_abbrev
   ], [])
-
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
 
   const staffLocationEnumMapper = useCallback(
