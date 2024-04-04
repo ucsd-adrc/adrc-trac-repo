@@ -4,7 +4,7 @@ import Dropdown from "@/components/ui/dropdown";
 import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
-import { ComboDataStaffLocation, ComboDataState, DefaultComboDataStaffLocation, DefaultComboDataState, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
+import { ComboStaffLocationData, ComboStateAbbrevData, DefaultComboStaffLocationData, DefaultComboStateAbbrevData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
@@ -111,22 +111,22 @@ const StaffInfo = ({
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
 
   const staffLocationEnumMapper = useCallback(
-    ({ suite, room }: ComboDataStaffLocation) => `${suite} ${room}`,
+    ({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`,
     []
   )
   const COMBO_STAFF_LOCATION_ENUM = useCustomComboData({
     tableName: COMBOS.staff_location,
-    defaultComboData: DefaultComboDataStaffLocation,
+    defaultComboData: DefaultComboStaffLocationData,
     comboMapperCallback: staffLocationEnumMapper,
   })
 
   const stateAbbrevEnumMapper = useCallback(
-    ({ abbrev }: ComboDataState) => `${abbrev}`,
+    ({ abbrev }: ComboStateAbbrevData) => `${abbrev}`,
     []
   )
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData({
     tableName: COMBOS.state_abbrev,
-    defaultComboData: DefaultComboDataState,
+    defaultComboData: DefaultComboStateAbbrevData,
     comboMapperCallback: stateAbbrevEnumMapper,
   })
 
