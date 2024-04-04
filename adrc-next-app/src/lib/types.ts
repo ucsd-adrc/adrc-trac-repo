@@ -563,6 +563,22 @@ export const DefaultComboData = {
 };
 export type ComboData = typeof DefaultComboData;
 
+export const DefaultComboStateAbbrevData = {
+  id: 0,
+  state: "",
+  abbrev: "",
+};
+export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
+
+export const DefaultComboStaffLocationData = {
+  id: 0,
+  suite: "",
+  room: "",
+  description: "",
+  sort_order: "",
+};
+export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
+
 export const DefaultAutopsyReportData = {
   id: "",
   adrcid: "",
