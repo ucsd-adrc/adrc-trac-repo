@@ -3,7 +3,7 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData, ComboDataState, ComboDataStateMap, DefaultComboDataState, ComboDataStaffLocation, ComboDataStaffLocationMap, DefaultComboDataStaffLocation } from "./types";
+import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -103,120 +103,6 @@ export function useCustomComboData<T>({
   }, [defaultComboData, tableName, comboMapperCallback, sorted])
 
   return comboData
-}
-
-/**
- * Custom hook that handles data retrieval and transformation for combo options
- * 
- * @param tableNames - combo table names to retrieve data for
- * @returns mapping of combo tables to transformed data after making API call
- */
-export function useComboDataState(
-  tableNames: ComboTableName[], 
-  unsorted=false,
-): ComboEnumMap {
-  // memoized the derived initial mapping of tablenames to DefaultComboData
-  const initData = useMemo(() => (
-    tableNames.reduce<ComboDataStateMap>((initMap, tbl_name) => {
-      initMap[tbl_name] = [DefaultComboDataState]
-      return initMap
-    }, {} as ComboDataStateMap)
-  ), [tableNames])
-
-  // maintain state for combo data retrieved from API call
-  // maps comboTableNames to their API responses
-  const [comboData, setComboData] = useState<ComboDataStateMap>(initData)
-
-  // Fetch combo data when the list of comboTables to grab data changes
-  // Promise.all executes the async commands in parallel
-  // - generate list of fetches to perform
-  // - setComboData once all fetches have responses
-  useEffect(() => {
-    const fetches = tableNames.map(tbl_combo => (
-      getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboDataState)
-    ))
-
-    function handleResponses (responses: ComboDataState[][]) {
-      const newComboData = {} as ComboDataStateMap
-      tableNames.forEach((tbl_combo, idx) => {
-        newComboData[tbl_combo] = responses[idx]
-      })
-      setComboData(newComboData)
-    }
-
-    Promise.all(fetches).then(handleResponses)
-  }, [tableNames])
-
-  // memoize the mapping of responses to values
-  const ENUM_COMBOS = useMemo<ComboEnumMap>(() => {
-    const initialMap = {} as ComboEnumMap
-
-    tableNames.forEach(tbl_combo => {
-      const comboMapping = comboData[tbl_combo].map(entry => entry.abbrev)
-      initialMap[tbl_combo] = unsorted ? comboMapping : comboMapping.sort()
-    })
-
-    return initialMap
-  },[comboData, tableNames])
-
-  return ENUM_COMBOS
-}
-
-/**
- * Custom hook that handles data retrieval and transformation for combo options
- * 
- * @param tableNames - combo table names to retrieve data for
- * @returns mapping of combo tables to transformed data after making API call
- */
-export function useComboDataStaffLocation(
-  tableNames: ComboTableName[], 
-  unsorted=false,
-): ComboEnumMap {
-  // memoized the derived initial mapping of tablenames to DefaultComboData
-  const initData = useMemo(() => (
-    tableNames.reduce<ComboDataStaffLocationMap>((initMap, tbl_name) => {
-      initMap[tbl_name] = [DefaultComboDataStaffLocation]
-      return initMap
-    }, {} as ComboDataStaffLocationMap)
-  ), [tableNames])
-
-  // maintain state for combo data retrieved from API call
-  // maps comboTableNames to their API responses
-  const [comboData, setComboData] = useState<ComboDataStaffLocationMap>(initData)
-
-  // Fetch combo data when the list of comboTables to grab data changes
-  // Promise.all executes the async commands in parallel
-  // - generate list of fetches to perform
-  // - setComboData once all fetches have responses
-  useEffect(() => {
-    const fetches = tableNames.map(tbl_combo => (
-      getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboDataStaffLocation)
-    ))
-
-    function handleResponses (responses: ComboDataStaffLocation[][]) {
-      const newComboData = {} as ComboDataStaffLocationMap
-      tableNames.forEach((tbl_combo, idx) => {
-        newComboData[tbl_combo] = responses[idx]
-      })
-      setComboData(newComboData)
-    }
-
-    Promise.all(fetches).then(handleResponses)
-  }, [tableNames])
-
-  // memoize the mapping of responses to values
-  const ENUM_COMBOS = useMemo<ComboEnumMap>(() => {
-    const initialMap = {} as ComboEnumMap
-
-    tableNames.forEach(tbl_combo => {
-      const comboMapping = comboData[tbl_combo].map(entry => entry.suite + " " + entry.room)
-      initialMap[tbl_combo] = unsorted ? comboMapping : comboMapping.sort()
-    })
-
-    return initialMap
-  },[comboData, tableNames])
-
-  return ENUM_COMBOS
 }
 
 /**

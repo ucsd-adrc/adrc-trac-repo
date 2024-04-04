@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import { ComboDataStaffLocation, ComboDataState, DefaultComboDataStaffLocation, DefaultComboDataState, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
-import { useChangeHandler, useIndexState, useComboData, useComboDataStaffLocation, useComboDataState, useCustomComboData } from "@/lib/hooks";
+import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function SearchBar({

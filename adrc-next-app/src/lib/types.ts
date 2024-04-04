@@ -34,9 +34,6 @@ export type ComboTableName = ValueOf<typeof COMBOS>;
 export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
-export type ComboDataStateMap = Record<ComboTableName, ComboDataState[]>;
-export type ComboDataStaffLocationMap = Record<ComboTableName, ComboDataStaffLocation[]>;
-
 export const DefaultSubjectData = {
   id: 0,
   create_date: "",
