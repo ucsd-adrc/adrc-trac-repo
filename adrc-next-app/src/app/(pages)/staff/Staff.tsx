@@ -111,7 +111,7 @@ const StaffInfo = ({
     ({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`,
     []
   )
-  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData({
+  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
     tableName: COMBOS.staff_location,
     defaultComboData: DefaultComboStaffLocationData,
     comboMapperCallback: staffLocationEnumMapper,
@@ -121,7 +121,7 @@ const StaffInfo = ({
     ({ abbrev }: ComboStateAbbrevData) => `${abbrev}`,
     []
   )
-  const COMBO_STATE_ABBREV_ENUM = useCustomComboData({
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
     tableName: COMBOS.state_abbrev,
     defaultComboData: DefaultComboStateAbbrevData,
     comboMapperCallback: stateAbbrevEnumMapper,
