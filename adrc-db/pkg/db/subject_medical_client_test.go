@@ -183,8 +183,13 @@ func TestSubjectMedicalClient_Create(t *testing.T) {
 			wantErr:        true,
 		},
 		{
-			name:           "Subject 1 - subjectmedical entry (valid - default\\blank)",
-			subjectmedical: domain.SubjectMedical{SubjectID: 1},
+			name:           "Subject 5 - subjectmedical entry (valid - default\\blank)",
+			subjectmedical: domain.SubjectMedical{SubjectID: 5},
+			wantErr:        false,
+		},
+		{
+			name:           "Subject 4 - multitable insert (procedure_agree_lumbar_puncture_con => 'something')",
+			subjectmedical: domain.SubjectMedical{SubjectID: 4, LumbarCon: domain.NewNullString("something")},
 			wantErr:        false,
 		},
 	}

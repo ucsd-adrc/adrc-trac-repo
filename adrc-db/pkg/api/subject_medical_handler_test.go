@@ -159,16 +159,22 @@ func TestSubjectMedicalHandler_PostSubjectMedical(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[select-one upload check] id:3 (ms_stroke => No): success",
-			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke": domain.NewNullString("No")},
+			name:     "[select-one upload check] subject_id:5 (ms_stroke => No): success",
+			id:       5,
+			payload:  map[string]interface{}{"subject_id": 5, "ms_stroke": domain.NewNullString("No")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:3 (ms_stroke_memo => something something): success",
-			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "ms_stroke_memo": domain.NewNullString("something something")},
+			name:     "[text upload check] subject_id:5 (ms_stroke_memo => something something): success",
+			id:       5,
+			payload:  map[string]interface{}{"subject_id": 5, "ms_stroke_memo": domain.NewNullString("something something")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[multitable insert check] subject_id:4 (procedure_agree_lumbar_puncture_con => 'something')",
+			payload:  map[string]interface{}{"subject_id": 4, "procedure_agree_lumbar_puncture_con": domain.NewNullString("something")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
