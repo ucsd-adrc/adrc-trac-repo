@@ -235,6 +235,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       </div>
       
+      <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
@@ -246,6 +247,9 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
+        <div className="opacity-0 hover:opacity-100 absolute inset-0 top-20 flex justify-center items-center">Only add scheduling relevant notes</div>
+      </div>
+      
     </div>
   );
 };
