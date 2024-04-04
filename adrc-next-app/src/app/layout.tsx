@@ -22,7 +22,7 @@ export default function RootLayout({
       <body className={inter.className}> 
         <Titlebar />
         {/* TODO: form separated from background + borders */}
-        <div className="4xl:container !max-w-screen-3xl !px-0 bg-pearl">
+        <div className="4xl:container !max-w-screen-3xl !px-0">
           {children}
         </div>
         <Toaster
