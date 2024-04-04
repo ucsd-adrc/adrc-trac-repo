@@ -28,7 +28,7 @@ SELECT
 	A.subject_referred_status_date      AS subject_referred_status_date,
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
-	C.referral_source_combo             AS referral_source_combo,
+	A.referral_source_combo             AS referral_source_combo,
 	C.referring_physician_name          AS referring_physician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
@@ -60,16 +60,15 @@ SELECT
 	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
 	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
 	COALESCE(A.protocol_key, '')										AS protocol_key,
-	COALESCE(B.referral_source_combo, '')           AS referral_source_combo,
-	COALESCE(C.title, '')                           AS title,
-	D.adrcid                         								AS adrcid
+	COALESCE(A.referral_source_combo, '')           AS referral_source_combo,
+	COALESCE(B.title, '')                           AS title,
+	C.adrcid                         								AS adrcid
 FROM        %s as A
-LEFT JOIN   %s as B ON A.subject_id = B.subject_id
-LEFT JOIN   %s as C ON A.protocol_id = C.id
-LEFT JOIN   %s as D ON A.subject_id = D.id
+LEFT JOIN   %s as B ON A.protocol_id = B.id
+LEFT JOIN   %s as C ON A.subject_id = C.id
 WHERE       A.subject_id = $1
-ORDER BY    C.title
-`, subjectReferredTablename, recruitmentInfoTablename, protocolTablename, subjectTablename)
+ORDER BY    B.title
+`, subjectReferredTablename, protocolTablename, subjectTablename)
 
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor
