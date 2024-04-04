@@ -24,27 +24,66 @@ import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
-export function SubjectInfoButton({ onClick, isSubjectActive }: { onClick: () => void, isSubjectActive: boolean }) {
+export function SubjectInfoButton({
+  onClick,
+  isSubjectActive,
+}: {
+  onClick: () => void;
+  isSubjectActive: boolean;
+}) {
   return (
-    <button className={isSubjectActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-blue-500 bg-blue-500" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-blue-500"} onClick={onClick}>
+    <button
+      className={
+        isSubjectActive
+          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-blue-500 bg-blue-500"
+          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-blue-500"
+      }
+      onClick={onClick}
+    >
       {" "}
       Subject{" "}
     </button>
   );
 }
 
-export function InformantInfoButton({ onClick, isInformantActive }: { onClick: () => void, isInformantActive: boolean }) {
+export function InformantInfoButton({
+  onClick,
+  isInformantActive,
+}: {
+  onClick: () => void;
+  isInformantActive: boolean;
+}) {
   return (
-    <button className={isInformantActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-orange bg-orange" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-orange"} onClick={onClick}>
+    <button
+      className={
+        isInformantActive
+          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-orange bg-orange"
+          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-orange"
+      }
+      onClick={onClick}
+    >
       {" "}
       Informant{" "}
     </button>
   );
 }
 
-export function KinInfoButton({ onClick, isKinActive }: { onClick: () => void, isKinActive: boolean }) {
+export function KinInfoButton({
+  onClick,
+  isKinActive,
+}: {
+  onClick: () => void;
+  isKinActive: boolean;
+}) {
   return (
-    <button className={isKinActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-purple-500 bg-purple-500" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-purple-500"} onClick={onClick}>
+    <button
+      className={
+        isKinActive
+          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-purple-500 bg-purple-500"
+          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-purple-500"
+      }
+      onClick={onClick}
+    >
       {" "}
       Autopsy Contact{" "}
     </button>
@@ -79,10 +118,11 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
   const [reload, setReload] = useState(true);
-  const [isSubjectActive, setIsSubjectActive] = useState(contactType == "Subject");
+  const [isSubjectActive, setIsSubjectActive] = useState(
+    contactType == "Subject"
+  );
   const [isInformantActive, setIsInformantActive] = useState(false);
   const [isKinActive, setIsKinActive] = useState(false);
-
 
   console.log("subject:", isSubjectActive);
   console.log("informant:", isInformantActive);
@@ -124,13 +164,22 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     <div className="my-5 space-y-5">
       <div className="flex space-x-5">
         <div>
-          <SubjectInfoButton onClick={() => togglePopup("Subject")} isSubjectActive={isSubjectActive} />
+          <SubjectInfoButton
+            onClick={() => togglePopup("Subject")}
+            isSubjectActive={isSubjectActive}
+          />
         </div>
         <div>
-          <InformantInfoButton onClick={() => togglePopup("Informant")} isInformantActive={isInformantActive}/>
+          <InformantInfoButton
+            onClick={() => togglePopup("Informant")}
+            isInformantActive={isInformantActive}
+          />
         </div>
         <div>
-          <KinInfoButton onClick={() => togglePopup("Next of Kin")} isKinActive={isKinActive}/>
+          <KinInfoButton
+            onClick={() => togglePopup("Next of Kin")}
+            isKinActive={isKinActive}
+          />
         </div>
       </div>
       {showPopup && contactType && (
@@ -207,7 +256,10 @@ export function PopupWindow({
             )}
           </div>
 
-          <div id="second_row" className="flex flex-row space-x-7 w-full gap-5 flex-wrap">
+          <div
+            id="second_row"
+            className="flex flex-row space-x-7 w-full gap-5 flex-wrap"
+          >
             <div className="flex flex-row gap-4">
               <Dropdown
                 labelName={"is_mailing_address_combo"}
@@ -418,7 +470,10 @@ export function PopupWindow({
             />
           </div>
 
-          <div id="eighth_row" className="flex flex-row gap-8 flex-wrap justify-content">
+          <div
+            id="eighth_row"
+            className="flex flex-row gap-8 flex-wrap justify-content"
+          >
             <div className="flex gap-3 flex-row">
               <FormField
                 inputType="text"
@@ -471,7 +526,10 @@ export function PopupWindow({
             </div>
           </div>
 
-          <div id="eleventh_row" className="flex flex-row space-x-3 w-full pt-2">
+          <div
+            id="eleventh_row"
+            className="flex flex-row space-x-3 w-full pt-2"
+          >
             <FormField
               inputType="text"
               labelName="comment"
@@ -485,13 +543,15 @@ export function PopupWindow({
             />
           </div>
 
+          <div className="flex justify-center items-center mb-4">
             <button
-              className="bg-black text-white flex justify-center  rounded-3xl tn btn-padding w-1/3 h-1/6"
+              className="bg-black text-white flex justify-center rounded-3xl tn btn-padding w-1/3"
               onClick={() => togglePopup("Close")}
             >
               {" "}
               CLOSE{" "}
             </button>
+          </div>
         </div>
       )}
     </div>
