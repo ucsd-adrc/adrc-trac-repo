@@ -86,8 +86,6 @@ export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,
-  //create_date: "",
-  //create_by: "",
   subject_id: 0,
   protocol_id: 0,
   title: "",

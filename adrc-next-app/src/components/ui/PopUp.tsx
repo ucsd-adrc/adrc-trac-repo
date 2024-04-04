@@ -68,7 +68,7 @@ export function PopUp ({
       })
       .then(res_data => {
         if (res_data) {
-          setLocalData({...newRow, ...res_data})
+          setLocalData({...newRow, id: res_data.id})
         } else {
           setLocalData(newRow)
         }

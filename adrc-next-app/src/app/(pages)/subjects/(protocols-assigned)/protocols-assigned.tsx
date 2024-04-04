@@ -42,7 +42,7 @@ export function ProtocolsAssigned({
   useEffect(() => {
     const {protocol_id:_, adrcid:__, title:___, ...DefaultSubjReferredDataNoProt} = DefaultSubjReferredData
     setSubjReferredData({...DefaultSubjReferredDataNoProt, first_name: currSubject.first_name, last_name: currSubject.last_name})
-  }, [subject_id]);
+  }, [setSubjReferredData, subject_id]);
 
   return (
     <div className="m-5 space-y-5">

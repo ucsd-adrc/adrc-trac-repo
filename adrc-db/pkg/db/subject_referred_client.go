@@ -59,6 +59,7 @@ SELECT
 	COALESCE(A.subject_referred_status_combo, '')   AS subject_referred_status_combo,
 	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
 	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
+	COALESCE(A.protocol_key, '')										AS protocol_key,
 	COALESCE(B.referral_source_combo, '')           AS referral_source_combo,
 	COALESCE(C.title, '')                           AS title,
 	D.adrcid                         								AS adrcid
@@ -123,18 +124,32 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	updateStmts, err := GenerateUpdateStatements(*tx, subjectReferred, fields, map[string][]string{
+	/*updateStmts, err := GenerateUpdateStatements(*tx, subjectReferred, fields, map[string][]string{
 		subjectReferredTablename: {"id", "id"},
 		subjectTablename:         {"id", "subject_id"},
 		recruitmentInfoTablename: {"subject_id", "subject_id"},
 		subjectScreenTableName:   {"subject_id", "subject_id"},
 		protocolTablename:        {"id", "protocol_id"},
-	})
+	})*/
 
 	subjectReferred.ID = id
 	subjectReferred.SubjectID = oldSubjectReferred.SubjectID
 	subjectReferred.ProtocolID = oldSubjectReferred.ProtocolID
+
+	_, err = ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
+		subjectReferredTablename: {{"id", "id"}},
+		subjectTablename:         {{"id", "subject_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+		subjectScreenTableName:   {{"subject_id", "subject_id"}},
+		protocolTablename:        {{"id", "protocol_id"}},
+	}, true)
 	if err != nil {
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update: %s", err)
+	}
+
+	return client.readByID(id)
+
+	/*if err != nil {
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update GenerateInsertStatements error: %s", err)
 	}
 
@@ -151,17 +166,31 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 		return emptySubjectReferred, fmt.Errorf("UPDATE failure on subjectReferred! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	return client.readByID(id)
+	return client.readByID(id)*/
 }
 
 // Create implements domain.subjectReferredAccessor.
 // Return ID of subjectReferred inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
-	var id int64
+	//var id int64
+	//var id_main int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, subjectReferred)
+	newIDMap, err := ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
+		subjectReferredTablename: {{"id", "id"}},
+		subjectTablename:         {{"id", "subject_id"}},
+		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
+		subjectScreenTableName:   {{"subject_id", "subject_id"}},
+		protocolTablename:        {{"id", "protocol_id"}},
+	}, false)
+	if err != nil {
+		return -1, fmt.Errorf("subjectReferredClient.Create: %s", err)
+	}
+
+	return newIDMap[subjectReferredTablename], nil
+
+	/*insertStmts, err := GenerateInsertStatements(*tx, subjectReferred)
 	if err != nil {
 		return -1, fmt.Errorf("subjectReferredClient.Create GenerateInsertStatements error: %s", err)
 	}
@@ -173,12 +202,15 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 			}
 			return -1, fmt.Errorf("subjectReferredClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
+		if strings.Contains(namedStmt.QueryString, subjectReferredTablename) {
+			id_main = id
+		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
 		return -1, fmt.Errorf("subjectReferredClient.Create commit transaction error: %s", commitErr)
 	}
 
-	return id, nil
+	return id_main, nil*/
 }
 
 // Need to test
