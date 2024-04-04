@@ -92,6 +92,11 @@ export default function DataTable<TData extends {id: number}>({
     },
     getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
+    initialState: {
+      pagination: {
+        pageSize: 10
+      }
+    }
   })
 
   const resolveSortHeaderTitle = (nextSortOrder : false | SortDirection) => {
