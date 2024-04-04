@@ -12,10 +12,10 @@ export default async function Wrapper({
 }) {
   const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData)
 
-  const id= parseInt(resolveParam('id', searchParams) ?? '1')
+  const id= parseInt(resolveParam('id', searchParams) ?? '0')
   let index = staffList.findIndex(staff => staff.id === id)
-  if (index == -1 && id != 1 ) {
-    redirect(`${MAIN_PAGES["Professional Contacts"]}?id=1`)
+  if (index == -1) {
+    redirect(MAIN_PAGES["Professional Contacts"])
   }
 
   return <Staff

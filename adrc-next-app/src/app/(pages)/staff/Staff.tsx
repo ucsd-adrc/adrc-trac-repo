@@ -1,16 +1,13 @@
 'use client'
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEvent, ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { DefaultStaffData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
-import { useChangeHandler, useIndexState } from "@/lib/hooks";
-
-function getStaff(data: StaffData) {
-  return data.id + ") " + data.last_name + ", " + data.first_name + " " + data.middle_name + " " + data.credentials;
-}
+import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
+import { ComboStaffLocationData, ComboStateAbbrevData, DefaultComboStaffLocationData, DefaultComboStateAbbrevData, DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
+import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
+import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function SearchBar({
   staffList,
@@ -20,52 +17,23 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
 }
 ) {
-  const staffSearchList = useMemo(
+  const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {staffList.map((staff) => (
-          <option key={staff.id} value={getStaff(staff)} />
+          <option key={staff.id} value={getStaffSearchName(staff)} />
         ))}
       </datalist>
     ),
     [staffList],
   );
 
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = staffList.findIndex((staff) =>
-      getStaff(staff)
-        .toLowerCase()
-        .includes((event.target as HTMLInputElement).value.toLowerCase()),
-    );
-
-    // require at least one match
-    if (ind == -1) {
-      return;
-    }
-
-    // require "Enter" if KeyboardEvent
-    if (
-      event.type === "keydown" &&
-      (event as React.KeyboardEvent).key !== "Enter"
-    ) {
-      return;
-    }
-
-    // require exact match if ChangeEvent
-    if (
-      event.type === "change" &&
-      (event.target as HTMLInputElement).value !==
-        getStaff(staffList.at(ind) ?? DefaultStaffData)
-    ) {
-      return;
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind);
-
-    (event.target as HTMLInputElement).value = "";
-  };
+  // handle search for staff name
+  const handleSearch = generateSearchHandler({
+    searchList: staffList,
+    searchNameResolver: getStaffSearchName,
+    setIndex: setIndex,
+  })
 
   return (
     <search className="flex-1">
@@ -74,11 +42,11 @@ function SearchBar({
         labelPrompt="Search"
         labelStyles="font-bold"
         inputType="text"
-        datalistID={staffSearchList.props.id}
+        datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
       />
-      {staffSearchList}
+      {staffDataList}
     </search>
   );
 }
@@ -133,6 +101,32 @@ const StaffInfo = ({
   }, [staffId, setStaffData])
 
   console.log(staffData)
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.staff_type,
+  ], [])
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+
+  const staffLocationEnumMapper = useCallback(
+    ({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`,
+    []
+  )
+  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
+    tableName: COMBOS.staff_location,
+    defaultComboData: DefaultComboStaffLocationData,
+    comboMapperCallback: staffLocationEnumMapper,
+  })
+
+  const stateAbbrevEnumMapper = useCallback(
+    ({ abbrev }: ComboStateAbbrevData) => `${abbrev}`,
+    []
+  )
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  })
+
   return (
     <div className="space-y-5">
       <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
@@ -177,6 +171,7 @@ const StaffInfo = ({
         </div>
         <div className="flex gap-3 flex-1 justify-end">
           <FormField
+            key={staffData.id}
             inputType="number"
             labelName="id"
             labelPrompt="Staff Rec ID"
@@ -207,7 +202,7 @@ const StaffInfo = ({
                 labelName="staff_type_combo"
                 labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
-                datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
+                datalist={COMBO_ENUM_MAP.combo_staff_type}
                 defaultValue={staffData.staff_type_combo}
                 onChange={changeHandler}
               />
@@ -252,7 +247,8 @@ const StaffInfo = ({
                   labelName="staff_location_id"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
-                  datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  //datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  datalist={COMBO_STAFF_LOCATION_ENUM}
                   byID
                   defaultValue={staffData.staff_location_id}
                   onChange={changeHandler}
@@ -443,7 +439,7 @@ const StaffInfo = ({
                 labelName="address1_state"
                 labelPrompt="State"
                 inputStyles="w-16"
-                datalist={ENUM_STATES_ABBREV}
+                datalist={COMBO_STATE_ABBREV_ENUM}
                 defaultValue={staffData.address1_state}
                 onChange={changeHandler}
               />
@@ -515,10 +511,13 @@ export default function Staff({
           <ADRCPhoneListButton className="flex-initial" />
         </section>
         <section id="staffInfo">
-          <StaffInfo 
-            key={data.id}
-            staffId={data.id}
-          />
+          { data.id ?
+            <StaffInfo 
+              key={data.id}
+              staffId={data.id}
+            /> : 
+            <DefaultTab/>
+          }
         </section>
       </div>
     </main>

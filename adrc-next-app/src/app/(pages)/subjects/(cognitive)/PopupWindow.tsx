@@ -1,13 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CognitiveData, DefaultCognitiveData } from "@/lib/types";
 import { parseEvent } from "@/lib/functions"
+import Dropdown from "@/components/ui/dropdown";
+import { useComboData } from "@/lib/hooks";
+import { COMBOS } from "@/app/constants";
 
 export const PopupWindow:React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   newRow: CognitiveData
 }> = ({ changeHandler, newRow}) => {
+
+  const comboTableNames = useMemo(() => [COMBOS.source_protocol], []);
+  const COMBO_ENUM_MAP = useComboData(comboTableNames);
+  const renderComment = newRow.source_protocol === "Outside medical records" 
+                        || newRow.source_protocol === "Self-report/interviewer impression" 
+                        || newRow.source_protocol === "Affiliated study";
 
   return (
       <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
@@ -25,23 +34,28 @@ export const PopupWindow:React.FC<{
             />
           </div>
           <div id="source" className="flex-grow-2 space-y-1">
-            <FormField
-              inputType="text"
+            <Dropdown
               labelName="source_protocol"
               labelPrompt="Source"
+              datalist={COMBO_ENUM_MAP.combo_source_protocol}
+              defaultValue={newRow.source_protocol}
+              inputStyles="w-[9rem] text-sm text-clip border shadow-sm"
+              onChange={changeHandler}
               className="grid gap-1"
-              onBlur={changeHandler}
             />
           </div>
-          <div id="comment" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="cog_comment"
-              labelPrompt="Comment"
-              className="grid gap-1"
-              onBlur={changeHandler}
-            />
-          </div>
+          { renderComment && 
+            <div id="comment" className="flex-grow-3 space-y-1">
+              <FormField
+                inputType="text"
+                labelName="cog_comment"
+                labelPrompt="Comment"
+                className="grid gap-1"
+                onBlur={changeHandler}
+              />
+            </div>
+          }
+          
           <div className="flex-grow-3 space-y-1">
             <p>Adrc Row:</p>
             <input

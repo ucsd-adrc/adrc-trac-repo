@@ -2,11 +2,9 @@ import Dropdown from "@/components/ui/dropdown";
 import {
   CHECK_STATUS_REGISTRY_MAP,
   CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP,
-  ENUM_COMBO_YES_NO_UNKNOWN,
   ENDPOINTS,
   COMBOS,
   CHECK_OPTIONS_EXCLUDE_MAP,
-  ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES,
 } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
 import { useEffect, useMemo } from "react";
@@ -36,8 +34,13 @@ export default function Registry({ subjectID }: { subjectID: number }) {
     })();
   }, [setRegistryData, subjectID]);
 
-  const comboTableNames = useMemo(() => [COMBOS.subject_referred_status], []);
-  const COMBO_ENUM_MAP = useComboData(comboTableNames);
+  const comboTableNames = useMemo(() => [
+    COMBOS.subject_referred_status,
+    COMBOS.yes_no_unknown,
+    COMBOS.agree_outside_contact,
+  ], []);
+
+  const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   return (
     <div className="py-5 flex gap-2 flex-col" key={registryData.id}>
@@ -188,7 +191,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_study_partner"
             labelPrompt="Study Partner"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_study_partner}
             inputStyles="w-[9rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
@@ -208,7 +211,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_study_partner"
             labelPrompt="Study Partner is caregiver and agrees to contact for caregiver study"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_study_partner}
             inputStyles="w-[9rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
@@ -224,7 +227,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelName="demographic_agree_consent_surrogate_signed"
               labelPrompt="Agree to Surrogate (signed)"
               labelStyles="w-fit text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+              datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
               defaultValue={
                 registryData.demographic_agree_consent_surrogate_signed
               }
@@ -264,7 +267,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_agree_outside_contact"
             labelPrompt="Agree to Outside Studies"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES)}
+            datalist={COMBO_ENUM_MAP.combo_agree_outside_contact}
             defaultValue={registryData.demographic_agree_outside_contact}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
@@ -274,7 +277,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_experimental_medication"
             labelPrompt="Agree to Experimental Meds"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_experimental_medication
             }
@@ -291,7 +294,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_consent_autopsy"
             labelPrompt="Agree to Brain Donation"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_consent_autopsy}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
@@ -301,7 +304,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_consent_autopsy_eyes "
             labelPrompt="Agree to Eye Donation"
             labelStyles="w-fit] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_consent_autopsy_eyes
             }
@@ -313,7 +316,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_consent_autopsy_chord"
             labelPrompt="Agree to Cord Donation"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_consent_autopsy_chord
             }
@@ -330,7 +333,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_imaging"
             labelPrompt="Agree to MRI Scan"
             labelStyles="w-[9rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_imaging
             }
@@ -343,7 +346,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_imaging_con"
             labelPrompt="MRI contraindication"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_imaging_con
             }
@@ -371,7 +374,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_lumbar_puncture"
             labelPrompt="Agree to LP Scan"
             labelStyles="w-[9rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_lumbar_puncture
             }
@@ -384,7 +387,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_lumbar_puncture_con"
             labelPrompt="LP contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_lumbar_puncture_con
             }
@@ -413,7 +416,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_amyloid_imaging"
             labelPrompt="Agree to PET Scan"
             labelStyles="w-[9rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_amyloid_imaging
             }
@@ -425,7 +428,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_amyloid_imaging_con"
             labelPrompt="PET contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_amyloid_imaging_con
             }
@@ -454,7 +457,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_saliva"
             labelPrompt="Agree to Saliva"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_saliva
             }
@@ -466,7 +469,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_saliva_con"
             labelPrompt="Saliva contraindiction"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_saliva_con
             }
@@ -493,7 +496,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_stool"
             labelPrompt="Agree to Stool"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_stool
             }
@@ -505,7 +508,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_tcd_pwv"
             labelPrompt="Agree to PWV"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={
               registryData.demographic_procedure_agree_consent_tcd_pwv
             }
@@ -535,7 +538,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelName="autopsy"
               labelPrompt="Autopsy Done"
               labelStyles="w-fit text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+              datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
               defaultValue={registryData.autopsy}
               inputStyles="w-[9.3rem] text-clip overflow-hidden border shadow-sm"
               onChange={changeHandler}
@@ -577,7 +580,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelName="demographic_procedure_agree_body_donation"
               labelPrompt="Body Donation Interest"
               labelStyles="w-[8rem] text-sm"
-              datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+              datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
               defaultValue={
                 registryData.demographic_procedure_agree_body_donation
               }

@@ -3,16 +3,19 @@ import React from 'react';
 import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns"
-import { DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData } from '@/lib/types';
+import { DefaultLabMriData, LabMriData, DefaultLabLpData, LabLpData, DefaultLabPetData, LabPetData, DefaultLabPwvData, LabPwvData, ProtocolData, StaffData } from '@/lib/types';
+import { getRefPhysicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS} from "@/app/constants";
 import { useTableData, useComboData } from '@/lib/hooks';
 
 export function Lab_Testing({
   subject_id,
   protocolList,
+  staffList,
 } : {
   subject_id: number
   protocolList: ProtocolData[]
+  staffList: StaffData[]
 }) {
 
   const mriTableData = useTableData<LabMriData>(
@@ -50,6 +53,11 @@ export function Lab_Testing({
     [protocolList]
   )
 
+  const physicianSearchList = useMemo(() =>
+    staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
+    [staffList]
+  )
+
   const comboTableNames = useMemo(() => ([
     COMBOS.scanner_availability,
     COMBOS.scanner_type,
@@ -69,6 +77,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabMriData>
           initialData={mriTableData}
+          endpoint={ENDPOINTS.subject_lab_mri}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -80,9 +89,11 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabLpData>
           initialData={lpTableData}
+          endpoint={ENDPOINTS.subject_lab_lp}
           columns={LabLpColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList
+            protocol_list: protocolSearchList,
+            clinician_list: physicianSearchList
           })}
           editable={true}
         />
@@ -91,6 +102,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPetData>
           initialData={petTableData}
+          endpoint={ENDPOINTS.subject_lab_pet}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
@@ -102,6 +114,7 @@ export function Lab_Testing({
       <div className='flex border border-black rounded-md shadow-md'>
         <DataTable<LabPwvData>
           initialData={pwvTableData}
+          endpoint={ENDPOINTS.subject_lab_pwv}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
