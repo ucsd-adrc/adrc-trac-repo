@@ -129,22 +129,22 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 		{
 			name:           "[1 bool update check] id:1 (adrc_enroll_is_necessary => True): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewBool(true)},
-			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
+			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 idempotency check] id:1 (adrc_enroll_is_necessary => True): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewBool(true)},
-			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
+			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 cleanup \\ reset] id:1 (adrc_enroll_is_necessary => False): success",
 			id:             1,
-			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewBool(false)},
-			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(false)},
+			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewNullBool(false)},
+			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(false)},
 			wantErr:        false,
 		},
 		{
@@ -213,7 +213,7 @@ func TestProtocolInfoClient_Update(t *testing.T) {
 		{
 			name:           "[5 check invalid id] id:0 (adrc_enroll_is_necessary => True): err no rows",
 			id:             0,
-			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewBool(true)},
+			protocolInfo:   domain.ProtocolInfo{AdrcEnrollIsNecessary: domain.NewNullBool(true)},
 			expectedFields: map[string]interface{}{"adrc_enroll_is_necessary": nil},
 			wantErr:        true,
 		},

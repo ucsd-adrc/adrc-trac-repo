@@ -375,7 +375,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_id: 0,
+  demographic_study_partner_adrcid: 0,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",

@@ -27,9 +27,12 @@ export default function Registry({ subjectID }: { subjectID: number }) {
     (async () => {
       const regInfo = await getDataByID(subjectID, ENDPOINTS.subject_registry, {
         ...DefaultSubjectRegistry,
-        subject_id: subjectID,
+        id: subjectID,
       });
-      setRegistryData(regInfo[0]);
+      setRegistryData({
+        ...regInfo[0],
+        id: (regInfo[0] as unknown as {subject_id: number}).subject_id
+      });
     })();
   }, [setRegistryData, subjectID]);
 
@@ -196,7 +199,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_study_partner_adrc_id"
             labelPrompt="Study Partner ADRCID"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.demographic_study_partner_adrc_id}
+            defaultValue={registryData.demographic_study_partner_adrcid}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-row flex-1 grid-flow-row"
