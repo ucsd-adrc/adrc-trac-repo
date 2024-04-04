@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { 
@@ -8,9 +8,9 @@ import {
   CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE, CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE 
 } from "@/app/constants";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { DefaultContactsData, ContactsData } from "@/lib/types";
+import { DefaultContactsData, ContactsData, DefaultComboStateAbbrevData, ComboStateAbbrevData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler, useComboData, useComboDataState } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
@@ -131,7 +131,16 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
   ], [])
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
-  const COMBO_STATE_ABBREV_MAP = useComboDataState(ComboTablenames, true)
+
+  const stateAbbrevEnumMapper = useCallback(
+    ({ abbrev }: ComboStateAbbrevData) => `${abbrev}`,
+    []
+  )
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  })
 
   //console.log(COMBO_ENUM_MAP.combo_usps_state_abbrev)
 
@@ -387,7 +396,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"address_state"}
             labelPrompt={"State"}
             defaultValue={currContacts["address_state"]}
-            datalist={COMBO_STATE_ABBREV_MAP.combo_usps_state_abbrev}
+            datalist={COMBO_STATE_ABBREV_ENUM}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
             labelStyles="w-[7rem]"
