@@ -127,7 +127,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
     COMBOS.yes_no,
     COMBOS.yes_no_unknown,
     COMBOS.salutation,
-    COMBOS.state_abbrev,
   ], [])
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
