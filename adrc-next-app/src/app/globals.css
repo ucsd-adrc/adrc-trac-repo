@@ -77,4 +77,12 @@
   .btn:disabled {
     @apply bg-gray-100 text-opacity-25 cursor-not-allowed
   }
+
+  .btn-contacts {
+    @apply flex justify-center border border-black rounded-lg
+  }
+
+  .btn-contacts:hover, .btn:focus .btn:active {
+    @apply bg-orange
+  }
 }

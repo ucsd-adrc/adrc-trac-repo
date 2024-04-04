@@ -24,27 +24,27 @@ import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
-export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
+export function SubjectInfoButton({ onClick, isSubjectActive }: { onClick: () => void, isSubjectActive: boolean }) {
   return (
-    <button className="btn btn-padding" onClick={onClick}>
+    <button className={isSubjectActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-blue-500 bg-blue-500" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-blue-500"} onClick={onClick}>
       {" "}
       Subject{" "}
     </button>
   );
 }
 
-export function InformantInfoButton({ onClick }: { onClick: () => void }) {
+export function InformantInfoButton({ onClick, isInformantActive }: { onClick: () => void, isInformantActive: boolean }) {
   return (
-    <button className="btn btn-padding" onClick={onClick}>
+    <button className={isInformantActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-orange bg-orange" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-orange"} onClick={onClick}>
       {" "}
       Informant{" "}
     </button>
   );
 }
 
-export function KinInfoButton({ onClick }: { onClick: () => void }) {
+export function KinInfoButton({ onClick, isKinActive }: { onClick: () => void, isKinActive: boolean }) {
   return (
-    <button className="btn btn-padding" onClick={onClick}>
+    <button className={isKinActive ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-purple-500 bg-purple-500" : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-purple-500"} onClick={onClick}>
       {" "}
       Autopsy Contact{" "}
     </button>
@@ -58,12 +58,35 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     } else {
       setShowPopup(true);
       setContactType(state);
+      if (state == "Subject") {
+        setIsSubjectActive(true);
+        setIsInformantActive(false);
+        setIsKinActive(false);
+      }
+      if (state == "Informant") {
+        setIsSubjectActive(false);
+        setIsInformantActive(true);
+        setIsKinActive(false);
+      }
+      if (state == "Next of Kin") {
+        setIsSubjectActive(false);
+        setIsInformantActive(false);
+        setIsKinActive(true);
+      }
     }
     setReload(false);
   };
   const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
   const [reload, setReload] = useState(true);
+  const [isSubjectActive, setIsSubjectActive] = useState(contactType == "Subject");
+  const [isInformantActive, setIsInformantActive] = useState(false);
+  const [isKinActive, setIsKinActive] = useState(false);
+
+
+  console.log("subject:", isSubjectActive);
+  console.log("informant:", isInformantActive);
+  console.log("kin:", isKinActive);
 
   const [contactsData, setContactsData, changeHandler] =
     useChangeHandler<ContactsData>(DefaultContactsData, ENDPOINTS.contacts);
@@ -101,13 +124,13 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     <div className="my-5 space-y-5">
       <div className="flex space-x-5">
         <div>
-          <SubjectInfoButton onClick={() => togglePopup("Subject")} />
+          <SubjectInfoButton onClick={() => togglePopup("Subject")} isSubjectActive={isSubjectActive} />
         </div>
         <div>
-          <InformantInfoButton onClick={() => togglePopup("Informant")} />
+          <InformantInfoButton onClick={() => togglePopup("Informant")} isInformantActive={isInformantActive}/>
         </div>
         <div>
-          <KinInfoButton onClick={() => togglePopup("Next of Kin")} />
+          <KinInfoButton onClick={() => togglePopup("Next of Kin")} isKinActive={isKinActive}/>
         </div>
       </div>
       {showPopup && contactType && (
@@ -168,7 +191,7 @@ export function PopupWindow({
               onKeyDown={changeHandler}
               inputStyles="w-fit border shadow-sm text-sm"
               defaultValue={currContacts["contact_type"]}
-              className="w-1/2 flex "
+              className="w-1/2 flex"
             />
             {state !== "Subject" && (
               <Dropdown
@@ -184,8 +207,8 @@ export function PopupWindow({
             )}
           </div>
 
-          <div id="second_row" className="flex flex-row space-x-7 w-full gap-5">
-            <div className="flex flex-row w-5/12 gap-4">
+          <div id="second_row" className="flex flex-row space-x-7 w-full gap-5 flex-wrap">
+            <div className="flex flex-row gap-4">
               <Dropdown
                 labelName={"is_mailing_address_combo"}
                 labelPrompt={"Send ADRC Mail Here"}
@@ -211,10 +234,11 @@ export function PopupWindow({
                   )}
                   onChange={changeHandler}
                   inputStyles="w-fit text-sm"
+                  className="flex flex-1"
                 />
               )}
             </div>
-            <div className="flex flex-row w-1/2 gap-4">
+            <div className="flex flex-row gap-4">
               <Dropdown
                 labelName={"agree_contact_for_scheduling_combo"}
                 labelPrompt={"Contact This Person For Scheduling?"}
@@ -236,10 +260,11 @@ export function PopupWindow({
                   })}
                   onChange={changeHandler}
                   inputStyles="w-fit text-sm"
+                  className="flex flex-1"
                 />
               )}
             </div>
-            <div className="flex flex-row w-1/3 gap-4">
+            <div className="flex flex-row gap-4">
               <Dropdown
                 labelName={"salutation"}
                 labelPrompt={"Salutation"}
@@ -261,6 +286,7 @@ export function PopupWindow({
                 })}
                 onChange={changeHandler}
                 inputStyles="w-full text-sm"
+                className="flex flex-1"
               />
             </div>
           </div>
@@ -268,7 +294,7 @@ export function PopupWindow({
           {(state === "Informant" || state === "Next of Kin") && (
             <div id="name_row" className="flex flex-row w-full items-center">
               <div className="w-fit text-sm pr-3"> Name </div>
-              <div className="flex flex-row shrink-0 gap-1">
+              <div className="flex flex-row gap-1">
                 <FormField
                   inputType="text"
                   labelName="first_name"
@@ -309,7 +335,7 @@ export function PopupWindow({
             </div>
           )}
 
-          <div id="sixth_row" className="flex flex-row space-x-3 w-full gap-5">
+          <div id="sixth_row" className="flex flex-row w-full gap-5 flex-wrap">
             <FormField
               inputType="text"
               labelName="email_primary"
@@ -317,8 +343,9 @@ export function PopupWindow({
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit  text-sm"
+              labelStyles="w-fit text-sm pr-3"
               defaultValue={currContacts["email_primary"]}
+              className="flex flex-1"
             />
             <FormField
               inputType="text"
@@ -327,14 +354,15 @@ export function PopupWindow({
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
+              labelStyles="w-fit text-sm pr-3"
               defaultValue={currContacts["email_secondary"]}
+              className="flex flex-1"
             />
           </div>
 
           <div
             id="seventh_row"
-            className="flex flex-row space-x-3 w-full gap-5"
+            className="flex flex-row w-full gap-5 flex-wrap"
           >
             <FormField
               inputType="text"
@@ -343,8 +371,9 @@ export function PopupWindow({
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
+              labelStyles="w-fit text-sm pr-3"
               defaultValue={currContacts["address_street1"]}
+              className="flex flex-1"
             />
             <FormField
               inputType="text"
@@ -353,8 +382,9 @@ export function PopupWindow({
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
+              labelStyles="w-fit text-sm pr-3"
               defaultValue={currContacts["address_street2"]}
+              className="flex flex-1"
             />
             <FormField
               inputType="text"
@@ -363,8 +393,9 @@ export function PopupWindow({
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
+              labelStyles="w-fit text-sm pr-3"
               defaultValue={currContacts["address_city"]}
+              className="flex flex-1"
             />
             <Dropdown
               labelName={"address_state"}
@@ -387,8 +418,8 @@ export function PopupWindow({
             />
           </div>
 
-          <div id="eighth_row" className="flex flex-row space-x-3 w-full gap-5">
-            <div className="flex w-1/2 gap-3 flex-row">
+          <div id="eighth_row" className="flex flex-row gap-8 flex-wrap justify-content">
+            <div className="flex gap-3 flex-row">
               <FormField
                 inputType="text"
                 labelName="phone_primary"
@@ -396,8 +427,9 @@ export function PopupWindow({
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
                 inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-fit text-sm"
+                labelStyles="w-fit text-sm pr-3"
                 defaultValue={currContacts["phone_primary"]}
+                className="flex flex-1"
               />
               <FormField
                 inputType="checkbox"
@@ -409,9 +441,10 @@ export function PopupWindow({
                 })}
                 onChange={changeHandler}
                 inputStyles="w-fit text-sm"
+                className="flex flex-1"
               />
             </div>
-            <div className="flex w-1/2 gap-3 flex-row">
+            <div className="flex gap-3 flex-row">
               <FormField
                 inputType="text"
                 labelName="phone_alt"
@@ -419,8 +452,9 @@ export function PopupWindow({
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
                 inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-[5rem] text-sm"
+                labelStyles="w-fit text-sm pr-3"
                 defaultValue={currContacts["phone_alt"]}
+                className="flex flex-1"
               />
               <FormField
                 inputType="checkbox"
@@ -432,6 +466,7 @@ export function PopupWindow({
                 })}
                 onChange={changeHandler}
                 inputStyles="w-fit text-sm"
+                className="flex flex-1"
               />
             </div>
           </div>

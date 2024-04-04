@@ -26,6 +26,7 @@ module.exports = {
         charcoal: "#30576b",
         gunmetal: "#1f3845",
         "light-cyan": "#d1eaf0",
+        "orange": "#FFA500"
       },
       flexGrow: {
         2: "2",
