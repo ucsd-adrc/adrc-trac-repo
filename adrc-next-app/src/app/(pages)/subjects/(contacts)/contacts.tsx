@@ -244,7 +244,7 @@ export function PopupWindow({
                   : "w-fit border shadow-sm text-sm mr-3"
               }
               defaultValue={currContacts["contact_type"]}
-              className="w-1/2 flex"
+              className="flex flex-1"
             />
             {state !== "Subject" && (
               <Dropdown
@@ -261,7 +261,7 @@ export function PopupWindow({
           </div>
 
           <div id="second_row" className="flex flex-row gap-5 flex-wrap">
-            <div className="flex flex-1 gap-5">
+            <div className="flex flex-1 gap-3">
               <Dropdown
                 labelName={"is_mailing_address_combo"}
                 labelPrompt={"Send ADRC Mail Here"}
@@ -290,7 +290,7 @@ export function PopupWindow({
                 />
               )}
             </div>
-            <div className="flex flex-1 gap-4">
+            <div className="flex flex-1 gap-3 mr-5">
               <Dropdown
                 labelName={"agree_contact_for_scheduling_combo"}
                 labelPrompt={"Contact This Person For Scheduling?"}
@@ -344,8 +344,10 @@ export function PopupWindow({
             )}
           </div>
 
+          <hr />
+
           {(state === "Informant" || state === "Next of Kin") && (
-            <div id="name_row" className="flex flex-row gap-5 flex-wrap">
+            <div id="third_row" className="flex flex-row gap-5 flex-wrap">
               <div className="flex flex-1 gap-2">
                 <FormField
                   inputType="text"
@@ -412,7 +414,7 @@ export function PopupWindow({
             </div>
           )}
 
-          <div id="sixth_row" className="flex flex-row w-full gap-5 flex-wrap">
+          <div id="fourth_row" className="flex flex-row w-full gap-5 flex-wrap">
             <FormField
               inputType="text"
               labelName="email_primary"
@@ -437,10 +439,7 @@ export function PopupWindow({
             />
           </div>
 
-          <div
-            id="seventh_row"
-            className="flex flex-row w-full gap-5 flex-wrap"
-          >
+          <div id="fifth_row" className="flex flex-row w-full gap-5 flex-wrap">
             <FormField
               inputType="text"
               labelName="address_street1"
@@ -463,7 +462,7 @@ export function PopupWindow({
               defaultValue={currContacts["address_street2"]}
               className="flex flex-1"
             />
-            <FormField
+            {/* <FormField
               inputType="text"
               labelName="address_city"
               labelPrompt="City"
@@ -492,10 +491,42 @@ export function PopupWindow({
               inputStyles="w-12 text-sm border shadow-sm"
               labelStyles="w-fit text-sm"
               defaultValue={currContacts["address_zip"]}
-            />
+            /> */}
           </div>
 
-          <div id="eighth_row" className="flex flex-row gap-8 flex-wrap">
+          <div id="_row" className="flex flex-row gap-8 flex-wrap">
+            <div className="flex flex-1 gap-3 flex-row">
+              <FormField
+                inputType="text"
+                labelName="address_city"
+                labelPrompt="City"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-fit text-sm border shadow-sm"
+                labelStyles="w-[4rem] text-sm pr-3"
+                defaultValue={currContacts["address_city"]}
+                className="flex flex-1"
+              />
+              <Dropdown
+                labelName={"address_state"}
+                labelPrompt={"State"}
+                defaultValue={currContacts["address_state"]}
+                datalist={ENUM_STATES_ABBREV}
+                onChange={changeHandler}
+                inputStyles="w-12 text-clip overflow-hidden text-sm border shadow-sm"
+                labelStyles="w-fit text-sm"
+              />
+              <FormField
+                inputType="number"
+                labelName="address_zip"
+                labelPrompt="Zip"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-[4rem] text-sm border shadow-sm"
+                labelStyles="w-fit text-sm"
+                defaultValue={currContacts["address_zip"]}
+              />
+            </div>
             <div className="flex flex-1 gap-3 flex-row">
               <FormField
                 inputType="text"
@@ -546,10 +577,60 @@ export function PopupWindow({
             </div>
           </div>
 
-          <div
-            id="eleventh_row"
-            className="flex flex-row space-x-3 w-full pt-2"
-          >
+          {/* <div id="sixth_row" className="flex flex-row gap-8 flex-wrap">
+            <div className="flex flex-1 gap-3 flex-row">
+              <FormField
+                inputType="text"
+                labelName="phone_primary"
+                labelPrompt="Phone Primary"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-fit text-sm border shadow-sm"
+                labelStyles="w-fit text-sm pr-3"
+                defaultValue={currContacts["phone_primary"]}
+                className="flex flex-1"
+              />
+              <FormField
+                inputType="checkbox"
+                labelName="phone_primary_mobile"
+                labelPrompt="Phone Primary Mobile"
+                labelStyles="w-[7rem] text-sm"
+                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE({
+                  phone_primary_mobile: currContacts.phone_primary_mobile,
+                })}
+                onChange={changeHandler}
+                inputStyles="w-fit text-sm"
+              />
+            </div>
+            <div className="flex flex-1 gap-3 flex-row">
+              <FormField
+                inputType="text"
+                labelName="phone_alt"
+                labelPrompt="Phone Alt"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-fit text-sm border shadow-sm"
+                labelStyles="w-fit text-sm pr-3"
+                defaultValue={currContacts["phone_alt"]}
+                className="flex flex-1"
+              />
+              <FormField
+                inputType="checkbox"
+                labelName="phone_alt_mobile"
+                labelPrompt="Phone Alt Mobile"
+                labelStyles="w-[4rem] text-sm"
+                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
+                  phone_alt_mobile: currContacts.phone_alt_mobile,
+                })}
+                onChange={changeHandler}
+                inputStyles="w-fit text-sm"
+              />
+            </div>
+          </div> */}
+
+          <hr />
+
+          <div id="seventh_row" className="flex flex-row space-x-3 w-full pt-2">
             <FormField
               inputType="text"
               labelName="comment"
