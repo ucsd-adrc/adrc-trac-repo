@@ -119,7 +119,7 @@ export function ProtocolAssignedColumns({
 }: ComboEnumMap): ColumnDef<SubjReferredData>[] {
   return [
     {
-      accessorKey: 'protocol_title',
+      accessorKey: 'title',
       header: 'Protocol',
       cell: InputCell,
       meta: {
