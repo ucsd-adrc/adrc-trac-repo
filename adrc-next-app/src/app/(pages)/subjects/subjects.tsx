@@ -231,7 +231,7 @@ export function Subjects({
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,
     "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
-    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} key={currSubject.id}/>,
+    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} protocolList={protocollist} key={currSubject.id}/>,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;

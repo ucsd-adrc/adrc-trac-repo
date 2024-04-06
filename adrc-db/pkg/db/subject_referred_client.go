@@ -123,17 +123,9 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	/*updateStmts, err := GenerateUpdateStatements(*tx, subjectReferred, fields, map[string][]string{
-		subjectReferredTablename: {"id", "id"},
-		subjectTablename:         {"id", "subject_id"},
-		recruitmentInfoTablename: {"subject_id", "subject_id"},
-		subjectScreenTableName:   {"subject_id", "subject_id"},
-		protocolTablename:        {"id", "protocol_id"},
-	})*/
 
 	subjectReferred.ID = id
 	subjectReferred.SubjectID = oldSubjectReferred.SubjectID
-	subjectReferred.ProtocolID = oldSubjectReferred.ProtocolID
 
 	_, err = ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
 		subjectReferredTablename: {{"id", "id"}},
@@ -147,33 +139,12 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	}
 
 	return client.readByID(id)
-
-	/*if err != nil {
-		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(subjectReferred); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return emptySubjectReferred, fmt.Errorf("UPDATE failure on subjectReferred! Unable to complete transactions, error: %s", commitErr)
-	}
-
-	return client.readByID(id)*/
 }
 
 // Create implements domain.subjectReferredAccessor.
 // Return ID of subjectReferred inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
-	//var id int64
-	//var id_main int64
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
@@ -188,28 +159,6 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 	}
 
 	return newIDMap[subjectReferredTablename], nil
-
-	/*insertStmts, err := GenerateInsertStatements(*tx, subjectReferred)
-	if err != nil {
-		return -1, fmt.Errorf("subjectReferredClient.Create GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, subjectReferred); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectReferredClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("subjectReferredClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-		if strings.Contains(namedStmt.QueryString, subjectReferredTablename) {
-			id_main = id
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectReferredClient.Create commit transaction error: %s", commitErr)
-	}
-
-	return id_main, nil*/
 }
 
 // Need to test

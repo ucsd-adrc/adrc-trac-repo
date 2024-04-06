@@ -4,7 +4,7 @@ import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData, SubjectData } from "@/lib/types";
+import { DefaultSubjReferredData, SubjReferredData, SubjectData, ProtocolData } from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
@@ -13,10 +13,12 @@ export function ADRCButton() {
 
 export function ProtocolsAssigned({
   subject_id,
-  currSubject
+  currSubject,
+  protocolList
 } : {
   subject_id: number
   currSubject: SubjectData
+  protocolList: ProtocolData[]
 }) {
 
   const params = useMemo(() => ({ queryBy: 'subject' }), [])
@@ -26,6 +28,14 @@ export function ProtocolsAssigned({
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
     params
+  )
+
+  const protocolTitleSearchList = useMemo(() => 
+  protocolList.reduce((acc: { [key: number]: string }, protocol) => {
+      acc[protocol.id] = protocol.title
+      return acc
+    }, {0: ""}),
+  [protocolList]
   )
 
   const comboTableNames = useMemo(() => ([
@@ -40,7 +50,7 @@ export function ProtocolsAssigned({
   const [SubjReferredData, setSubjReferredData] = useState<any>()
 
   useEffect(() => {
-    const {protocol_id:_, adrcid:__, title:___, ...DefaultSubjReferredDataNoProt} = DefaultSubjReferredData
+    const {adrcid:__, title:___, ...DefaultSubjReferredDataNoProt} = DefaultSubjReferredData
     setSubjReferredData({...DefaultSubjReferredDataNoProt, first_name: currSubject.first_name, last_name: currSubject.last_name})
   }, [setSubjReferredData, subject_id]);
 
@@ -53,7 +63,7 @@ export function ProtocolsAssigned({
       <section id="protoAssignTable">
         <DataTable<SubjReferredData>
           editable
-          columns={ProtocolAssignedColumns(ENUM_COMBOS)}
+          columns={ProtocolAssignedColumns({protocolTitleSearchList, ...ENUM_COMBOS})}
           initialData={tableData}
           defaultData={SubjReferredData}
           endpoint={ENDPOINTS.subject_referred}

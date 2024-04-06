@@ -114,16 +114,22 @@ export function ProtocolSubjectColumns({
 }
 
 export function ProtocolAssignedColumns({
+  protocolTitleSearchList,
   combo_referral_src, 
   combo_referred_status
-}: ComboEnumMap): ColumnDef<SubjReferredData>[] {
+}: {
+  protocolTitleSearchList: {[key: number] : string}
+} & ComboEnumMap): ColumnDef<SubjReferredData>[] {
   return [
     {
-      accessorKey: 'title',
+      accessorKey: 'protocol_id',
       header: 'Protocol',
       cell: InputCell,
       meta: {
-        inputType: 'text'
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocolTitleSearchList,
+        byID: true,
       }
     },
     {
