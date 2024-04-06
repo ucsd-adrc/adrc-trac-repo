@@ -124,7 +124,7 @@ export default function DataTable<TData extends {id: number}>({
                       onClick={header.column.getToggleSortingHandler()}
                       title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getIsSorted()) : undefined}
                     >
-                      <span className="inline-flex gap-4 items-center">
+                      <span className="flex gap-4 items-center">
                         {flexRender(
                           header.column.columnDef.header,
                           header.getContext()
@@ -143,7 +143,7 @@ export default function DataTable<TData extends {id: number}>({
           {table.getRowModel().rows.map(row => (
             <TableRow key={row.id + editedRows[row.id]}>
               {row.getVisibleCells().map(cell => (
-                <TableCell key={cell.id} className="py-1">
+                <TableCell key={cell.id} className="py-1 whitespace-nowrap">
                   {flexRender(
                     cell.column.columnDef.cell,
                     cell.getContext()
