@@ -58,7 +58,7 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
   };
 
   return (
-    <div className="flex gap-5"> {
+    <div className="flex gap-5 justify-end"> {
       editedRows[row.id] ? (<>
         <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
           <CheckCircleIcon className="h-5 hover:text-green-500" />
