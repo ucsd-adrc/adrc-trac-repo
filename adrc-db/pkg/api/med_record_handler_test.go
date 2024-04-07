@@ -185,7 +185,7 @@ func TestMedRecordHandler_PostMedRecord(t *testing.T) {
 
 			// get expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_staff"); err != nil {
+			if err := getNextID(&expectedId, "tbl_recruitment_med_record"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			tc.expected["id"] = expectedId

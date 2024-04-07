@@ -162,7 +162,7 @@ func TestMedRecordClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_staff"); err != nil {
+			if err := getNextID(&expectedId, "tbl_recruitment_med_record"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := medRecordClient.Create(tc.medRecord)

@@ -48,27 +48,17 @@ type medrecordClient struct {
 
 // Create implements domain.MedRecordAccessor.
 func (client medrecordClient) Create(medRecord domain.MedRecord) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, medRecord)
+	newIDMap, err := ProcessMultiTableInsert(*tx, medRecord, map[string][][]string{
+		staffTablename:     {{"id", "staff_id"}},
+		medrecordTablename: {{"id", "id"}},
+	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("medrecordClient.Create GenerateInsertStatements error: %s", err)
+		return -1, fmt.Errorf("medrecordClient.Create: %s", err)
 	}
 
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, medRecord); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("medrecordClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("medrecordClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("medrecordClient.Create commit transaction error: %s", commitErr)
-	}
-
-	return id, nil
+	return newIDMap[medrecordTablename], nil
 }
 
 // Delete implements domain.MedRecordAccessor.
@@ -114,29 +104,16 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 
 	tx := client.DBClient.DB().MustBegin()
 
-	updateStmts, err := GenerateUpdateStatements(*tx, medRecord, fields, map[string][]string{
-		staffTablename:     {"id", "staff_id"},
-		medrecordTablename: {"id", "id"},
-	})
-
 	medRecord.ID = id
 	medRecord.SubjectID = oldMedRecord.SubjectID
 	medRecord.StaffID = oldMedRecord.StaffID
+
+	_, err = ProcessMultiTableInsert(*tx, medRecord, map[string][][]string{
+		staffTablename:     {{"id", "staff_id"}},
+		medrecordTablename: {{"id", "id"}},
+	}, false)
 	if err != nil {
-		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
-	}
-
-	for _, namedStmt := range updateStmts {
-		if _, err := namedStmt.Exec(medRecord); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return emptyMedRecord, fmt.Errorf("UPDATE failure on medRecord! Unable to complete transactions, error: %s", commitErr)
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update: %s", err)
 	}
 
 	return client.readByID(id)
