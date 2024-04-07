@@ -104,16 +104,29 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 
 	tx := client.DBClient.DB().MustBegin()
 
+	updateStmts, err := GenerateUpdateStatements(*tx, medRecord, fields, map[string][]string{
+		staffTablename:     {"id", "staff_id"},
+		medrecordTablename: {"id", "id"},
+	})
+
 	medRecord.ID = id
 	medRecord.SubjectID = oldMedRecord.SubjectID
 	medRecord.StaffID = oldMedRecord.StaffID
-
-	_, err = ProcessMultiTableInsert(*tx, medRecord, map[string][][]string{
-		staffTablename:     {{"id", "staff_id"}},
-		medrecordTablename: {{"id", "id"}},
-	}, false)
 	if err != nil {
-		return emptyMedRecord, fmt.Errorf("medrecordClient.Update: %s", err)
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(medRecord); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyMedRecord, fmt.Errorf("UPDATE failure on medRecord! Unable to complete transactions, error: %s", commitErr)
 	}
 
 	return client.readByID(id)
