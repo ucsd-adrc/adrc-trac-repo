@@ -1,6 +1,6 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
+import { ColumnDef, PaginationState, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 import { EditCell } from "./Cells";
@@ -13,7 +13,7 @@ export default function DataTable<TData extends {id: number}>({
   columns,
   endpoint,
   editable = false,
-  paginated = false,
+  pageSize = 10,
   defaultData,
   subjectID,
   component,
@@ -23,7 +23,7 @@ export default function DataTable<TData extends {id: number}>({
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
-  paginated?: boolean
+  pageSize?: number
   defaultData?: TData
   subjectID?: number
   component?: React.FC<any>
@@ -90,11 +90,11 @@ export default function DataTable<TData extends {id: number}>({
       editedRows: editedRows,
       serverData: serverData
     },
-    getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
+    getPaginationRowModel: pageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
     initialState: {
       pagination: {
-        pageSize: 10
+        pageSize: pageSize
       }
     }
   })
@@ -158,7 +158,7 @@ export default function DataTable<TData extends {id: number}>({
       </Table>
       <div className="flex gap-3 justify-end">
         {
-          pagination && <div className="border rounded">
+          Boolean(pageSize) && <div className="border rounded">
             <button
               type='button'
               title="first"
