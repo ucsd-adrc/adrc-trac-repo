@@ -104,6 +104,7 @@ export default function DataTable<TData extends {id: number}>({
     }
   })
 
+  // resolve sort headers and icons
   const resolveSortHeaderTitle = (nextSortOrder : false | SortDirection) => {
     if (nextSortOrder === 'asc') return 'Sorted ascending'
     if (nextSortOrder === 'desc') return 'Sorted descending'
@@ -115,18 +116,19 @@ export default function DataTable<TData extends {id: number}>({
     if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
   }
 
+  // extract options and table info to const since they're re-used a lot
+  const pageOptions = [5, 10, 25, 50, 75, 100]
   const currentRows = table.getRowModel().rows
+  const {pageIndex, pageSize} = table.getState().pagination
+
+  // use ref to dynamically set minHeight for consistent table UI sizing
   const rowRef = useRef<HTMLTableRowElement>(null)
   const [rowHeight, setRowHeight] = useState(0);
-
   useEffect(() => {
     if (rowRef.current) {
       setRowHeight(rowRef.current.offsetHeight)
     }
   }, [currentRows.length])
-
-  const {pageIndex, pageSize} = table.getState().pagination
-  const pageOptions = [5, 10, 25, 50, 75, 100]
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
