@@ -241,13 +241,13 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
         labelPrompt="Scheduling impacted by co-enrollment in other studies:"
         labelStyles="w-[26rem]"
-        inputStyles="w-full max-w-[25rem] p-1"
+        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" placeholder='Only add scheduling relevant notes'
         className="flex-1 grid"
         defaultValue={""}
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
-        <div className="opacity-0 hover:opacity-100 absolute inset-0 top-20 flex justify-center items-center">Only add scheduling relevant notes</div>
+        {/* <div className="opacity-0 border-solid border-2 border-black hover:opacity-100 absolute inset-0 top-20 flex justify-center items-center">Only add scheduling relevant notes</div> */}
       </div>
       
     </div>
