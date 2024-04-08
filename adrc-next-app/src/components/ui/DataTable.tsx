@@ -187,7 +187,10 @@ export default function DataTable<TData extends {id: number}>({
                 </option>
               ))}
             </select>
-            <div className="border rounded">
+            <div className="border rounded flex">
+              <div className="px-4 py-1 border-r-2">
+                <b>{pageIndex * pageSize + 1} - {pageIndex * pageSize + table.getRowModel().rows.length}</b> of {localData.length}
+              </div>
               <button
                 type='button'
                 title="first"
