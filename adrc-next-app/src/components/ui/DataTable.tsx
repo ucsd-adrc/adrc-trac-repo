@@ -115,7 +115,7 @@ export default function DataTable<TData extends {id: number}>({
     if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
   }
 
-  const rowModel = table.getRowModel()
+  const currentRows = table.getRowModel().rows
   const rowRef = useRef<HTMLTableRowElement>(null)
   const [rowHeight, setRowHeight] = useState(0);
 
@@ -123,11 +123,14 @@ export default function DataTable<TData extends {id: number}>({
     if (rowRef.current) {
       setRowHeight(rowRef.current.offsetHeight)
     }
-  }, [rowModel.rows.length])
+  }, [currentRows.length])
+
+  const {pageIndex, pageSize} = table.getState().pagination
+  const pageOptions = [5, 10, 25, 50, 75, 100]
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
-    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${(table.getState().pagination.pageSize) * rowHeight + 48 + 34 + 35 + 16}px`}}>
+    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px`}}>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
@@ -178,18 +181,18 @@ export default function DataTable<TData extends {id: number}>({
             <select 
               title="page size" 
               className="border rounded p-1"
-              value={table.getState().pagination.pageSize}
+              value={pageSize}
               onChange={(e) => table.setPageSize(Number(e.target.value))}
             >
-              {[5, 10, 25, 50, 75, 100].map(pagesize => (
-                <option value={pagesize} key={pagesize}>
-                  {pagesize} per page
+              {pageOptions.map(pageOption => (
+                <option value={pageOption} key={pageOption}>
+                  {pageOption} per page
                 </option>
               ))}
             </select>
             <div className="border rounded flex">
               <div className="px-4 py-1 border-r-2">
-                <b>{pageIndex * pageSize + 1} - {pageIndex * pageSize + table.getRowModel().rows.length}</b> of {localData.length}
+                <b>{pageIndex * pageSize + 1} - {pageIndex * pageSize + currentRows.length}</b> of {localData.length}
               </div>
               <button
                 type='button'
