@@ -127,7 +127,7 @@ export default function DataTable<TData extends {id: number}>({
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
-    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${(table.getState().pagination.pageSize) * rowHeight + 48 + 34 + 35}px`}}>
+    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${(table.getState().pagination.pageSize) * rowHeight + 48 + 34 + 35 + 16}px`}}>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
