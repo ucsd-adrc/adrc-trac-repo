@@ -83,22 +83,22 @@ func TestProtocolInfoHandler_Patch(t *testing.T) {
 		{
 			name:     "[1 bool update check] id:1 (adrc_enroll_is_necessary => True): success",
 			id:       1,
-			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
-			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
+			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 idempotency check] id:1 (adrc_enroll_is_necessary => True): success",
 			id:       1,
-			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
-			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
+			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[1 cleanup \\ reset] id:1 (adrc_enroll_is_necessary => False): success",
 			id:       1,
-			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(false)},
-			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(false)},
+			payload:  map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(false)},
+			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(false)},
 			wantErr:  false,
 		},
 		{
@@ -182,7 +182,7 @@ func TestProtocolInfoHandler_Patch(t *testing.T) {
 			name:     "[7 bool int conv check] id:1 (adrc_enroll_is_necessary => 1): success",
 			id:       1,
 			payload:  map[string]interface{}{"adrc_enroll_is_necessary": 1},
-			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewBool(true)},
+			expected: map[string]interface{}{"adrc_enroll_is_necessary": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 	}
