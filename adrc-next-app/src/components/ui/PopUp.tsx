@@ -4,6 +4,7 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { parseEvent } from "@/lib/functions"
 import React from "react";
+import { list } from "postcss";
 
 export function PopUp ({ 
     togglePopup, 
@@ -27,22 +28,36 @@ export function PopUp ({
 
   const [newRow, setNewRow] = useState<RData>({...defaultData, subject_id: subjectID})
 
-  const changeHandler = (
+  function withRangeCheck(range: [number, number]): (
+    changeHandler: (event: React.ChangeEvent<HTMLInputElement>) => void
+  ) => (event: React.ChangeEvent<HTMLInputElement>) => void {
+    return (changeHandler) => (event) => {
+      const value = Number(event.target.value);
+      if (value >= range[0] && value <= range[1]) {
+        changeHandler(event);
+      }
+    };
+  }
+  
+  // changeHandler with rangecheck
+  const changeHandler = withRangeCheck([0, 30])((
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
   ) => {
     const [fieldname, newVal] = parseEvent(newRow, event) as [keyof RData, RData[keyof RData]]
+    console.log(fieldname, newVal)
     if (!fieldname) {
       return
     }
-
+  
     // use spread operator to deep copy, modifying the changed field
     const newData = {
       ...newRow,
       [fieldname]: newVal,
     }
-
+  
     setNewRow(newData)
-  }
+  });
+  
   
 
   const handleSave = () => {
