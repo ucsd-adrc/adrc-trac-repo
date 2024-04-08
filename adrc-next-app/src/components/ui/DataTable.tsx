@@ -181,7 +181,7 @@ export default function DataTable<TData extends {id: number}>({
               value={table.getState().pagination.pageSize}
               onChange={(e) => table.setPageSize(Number(e.target.value))}
             >
-              {[10, 25, 50, 75, 100].map(pagesize => (
+              {[5, 10, 25, 50, 75, 100].map(pagesize => (
                 <option value={pagesize} key={pagesize}>
                   {pagesize} per page
                 </option>
