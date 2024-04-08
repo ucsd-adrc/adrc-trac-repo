@@ -124,22 +124,22 @@ func TestLongitudinalHandler_PatchLongitudinal(t *testing.T) {
 		{
 			name:     "[3 bool update check] id:1 (subject_status_adrc_xfer => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
-			expected: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
+			payload:  map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[3 idempotency check] id:1 (subject_status_adrc_xfer => true): success",
 			id:       1,
-			payload:  map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
-			expected: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
+			payload:  map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
+			expected: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
 			wantErr:  false,
 		},
 		{
 			name:     "[3 cleanup \\ reset] id:1 (subject_status_adrc_xfer => null): success",
 			id:       1,
-			payload:  map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Valid: false}},
-			expected: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Valid: false}},
+			payload:  map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(false)},
+			expected: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(false)},
 			wantErr:  false,
 		},
 		{
@@ -187,16 +187,16 @@ func TestLongitudinalHandler_PostLongitudinal(t *testing.T) {
 			wantErr:  false,
 		},
 		{
-			name:     "[text upload check] id:13557 (wants_diagnosis => something something): success",
+			name:     "[text upload check] id:13557 (subject_referred_status_reason => something something): success",
 			id:       13557,
-			payload:  map[string]interface{}{"wants_diagnosis": domain.NewNullString("something something"), "first_name": "Jim", "last_name": "James"},
+			payload:  map[string]interface{}{"subject_referred_status_reason": domain.NewNullString("something something"), "first_name": "Jam", "last_name": "James"},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[bool upload check] id:13557 (subject_status_adrc_xfer => true): success",
 			id:       13557,
-			payload:  map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}, "first_name": "Jim", "last_name": "James"},
+			payload:  map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true), "first_name": "Jom", "last_name": "James"},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
@@ -213,7 +213,7 @@ func TestLongitudinalHandler_PostLongitudinal(t *testing.T) {
 
 			// get expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			if err := getNextID(&expectedId, "tbl_subject_referred"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			tc.expected["id"] = expectedId

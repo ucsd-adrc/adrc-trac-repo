@@ -215,7 +215,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             labelName="subject_status_adrc_xfer"
             labelPrompt=""
             checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-              transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
+              transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
             })}
             className="grid gap-5 w-max -mt-3"
             onChange={changeHandler}
@@ -291,7 +291,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
         />
 
         <FormField
-          inputType="text"
+          inputType="number"
           labelName="informant"
           labelPrompt="Study partner ADRC#:"
           labelStyles="w-[7rem]"
@@ -306,7 +306,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           labelName="dual_language_testing_required"
           labelPrompt=""
           checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
-            dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"]["Bool"],
+            dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"],
           })}
           onChange={changeHandler}
         />

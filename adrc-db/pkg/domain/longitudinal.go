@@ -1,44 +1,42 @@
 package domain
 
 import (
-	"database/sql"
-
 	"github.com/go-chi/render"
 )
 
 type Longitudinal struct {
-	ID                                                 int64        `tbl:"tbl_subject" json:"id" validate:"isdefault"`
-	FirstName                                          string       `tbl:"tbl_subject" json:"first_name" validate:"required"`
-	LastName                                           string       `tbl:"tbl_subject" json:"last_name" validate:"required"`
-	Demographic_consent_version                        NullString   `tbl:"tbl_subject" json:"demographic_consent_version"`
-	Demographic_consent_version_date                   NullDate     `tbl:"tbl_subject" json:"demographic_consent_version_date" validate:"omitempty"`
-	Demographic_procedure_agree_consent_autopsy_signed NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed"`
-	Demographic_procedure_agree_consent_imaging_signed NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_signed"`
-	Demographic_procedure_agree_lumbar_puncture_signed NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
-	Wants_diagnosis                                    NullString   `tbl:"tbl_subject" json:"wants_diagnosis"`
-	Wants_neuropsych                                   NullString   `tbl:"tbl_subject" json:"wants_neuropsych"`
-	Feedback_to                                        NullString   `tbl:"tbl_subject" json:"feedback_to"`
-	Feedback_by_email                                  NullString   `tbl:"tbl_subject" json:"feedback_by_email"`
-	Release_records_signed                             NullString   `tbl:"tbl_subject" json:"release_records_signed"`
-	Release_records_physician                          NullString   `tbl:"tbl_subject" json:"release_records_physician"`
-	Anniversary_mo                                     NullString   `tbl:"tbl_subject" json:"anniversary_mo"`
-	Anniversary_day                                    NullString   `tbl:"tbl_subject" json:"anniversary_day"`
-	Anniversary_yr                                     NullString   `tbl:"tbl_subject" json:"anniversary_yr"`
-	Next_appointment_mo                                NullString   `tbl:"tbl_subject" json:"next_appointment_mo"`
-	Next_appointment_yr                                NullString   `tbl:"tbl_subject" json:"next_appointment_yr"`
-	NiaStatus                                          NullString   `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
-	NiaStatusReason                                    NullString   `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
-	NiaStatusDate                                      NullDate     `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
-	Subject_status_adrc_xfer                           sql.NullBool `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
-	Subject_status_adrc_xfer_name                      NullString   `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
+	ID                                                 int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName                                          string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
+	LastName                                           string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
+	Demographic_consent_version                        NullString `tbl:"tbl_subject" json:"demographic_consent_version"`
+	Demographic_consent_version_date                   NullDate   `tbl:"tbl_subject" json:"demographic_consent_version_date" validate:"omitempty"`
+	Demographic_procedure_agree_consent_autopsy_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed"`
+	Demographic_procedure_agree_consent_imaging_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_signed"`
+	Demographic_procedure_agree_lumbar_puncture_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
+	Wants_diagnosis                                    NullString `tbl:"tbl_subject" json:"wants_diagnosis"`
+	Wants_neuropsych                                   NullString `tbl:"tbl_subject" json:"wants_neuropsych"`
+	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
+	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
+	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
+	Release_records_physician                          NullString `tbl:"tbl_subject" json:"release_records_physician"`
+	Anniversary_mo                                     NullString `tbl:"tbl_subject" json:"anniversary_mo"`
+	Anniversary_day                                    NullString `tbl:"tbl_subject" json:"anniversary_day"`
+	Anniversary_yr                                     NullString `tbl:"tbl_subject" json:"anniversary_yr"`
+	Next_appointment_mo                                NullString `tbl:"tbl_subject" json:"next_appointment_mo"`
+	Next_appointment_yr                                NullString `tbl:"tbl_subject" json:"next_appointment_yr"`
+	NiaStatus                                          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
+	NiaStatusReason                                    NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
+	NiaStatusDate                                      NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
+	Subject_status_adrc_xfer                           NullBool   `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
+	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
 	// + SchedlingNotes
 	// + AdrcYear
 	// + VisitLocation
-	Visit_notes                    NullString   `tbl:"tbl_subject" json:"visit_notes"`
-	Informant                      NullInt64    `tbl:"tbl_subject" json:"informant"`
-	Dual_language_testing_required sql.NullBool `tbl:"tbl_subject" json:"dual_language_testing_required"`
-	Ftd_forms                      NullString   `tbl:"tbl_subject" json:"ftd_forms"`
-	Dlb_forms                      NullString   `tbl:"tbl_subject" json:"dlb_forms"`
+	Visit_notes                    NullString `tbl:"tbl_subject" json:"visit_notes"`
+	Informant                      NullInt64  `tbl:"tbl_subject" json:"informant"`
+	Dual_language_testing_required NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
+	Ftd_forms                      NullString `tbl:"tbl_subject" json:"ftd_forms"`
+	Dlb_forms                      NullString `tbl:"tbl_subject" json:"dlb_forms"`
 	// + DownsModuleNeeded
 }
 

@@ -280,7 +280,7 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 } : {
   dual_lang_testing_required: boolean,
 }) => ({
-  "dual_lang_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
 })
 
 export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({

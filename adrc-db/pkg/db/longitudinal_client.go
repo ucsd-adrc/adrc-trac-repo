@@ -140,32 +140,22 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 // Return ID of Longitudinal inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	insertStmts, err := GenerateInsertStatements(*tx, longitudinal)
+	newIDMap, err := ProcessMultiTableInsert(*tx, longitudinal, map[string][][]string{
+		subjectTablename:         {{"id", "id"}},
+		subjectReferredTablename: {{"subject_id", "id"}},
+	}, true)
 	if err != nil {
-		return -1, fmt.Errorf("longitudinalClient.Create GenerateInsertStatements error: %s", err)
+		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
 
-	for _, namedStmt := range insertStmts {
-		if err := namedStmt.Get(&id, longitudinal); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("longitudinalClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return -1, fmt.Errorf("longitudinalClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-		}
-	}
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("longitudinalClient.Create commit transaction error: %s", commitErr)
-	}
-
-	return id, nil
+	return newIDMap[subjectReferredTablename], nil
 }
 
 // DeleteByID implements domain.LongitudinalAccessor.
 // DeleteByID entry from Longitudinal table by ID.
 // Return error if deletion is unsuccessful.
 func (client longitudinalClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectTablename)
+	return client.DBClient.DeleteByID(id, subjectReferredTablename)
 }

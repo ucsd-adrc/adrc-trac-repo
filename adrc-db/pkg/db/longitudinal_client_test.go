@@ -102,22 +102,22 @@ func TestLongitudinalClient_Update(t *testing.T) {
 		{
 			name:           "[3 bool update check] id:1 (subject_status_adrc_xfer => true): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: sql.NullBool{Bool: true, Valid: true}},
-			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
+			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[3 idempotency check] id:1 (subject_status_adrc_xfer => true): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: sql.NullBool{Bool: true, Valid: true}},
-			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Bool: true, Valid: true}},
+			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[3 cleanup \\ reset] id:1 (subject_status_adrc_xfer => null): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: sql.NullBool{Valid: false}},
-			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": sql.NullBool{Valid: false}},
+			longitudinal:   domain.Longitudinal{Subject_status_adrc_xfer: domain.NewNullBool(false)},
+			expectedFields: map[string]interface{}{"subject_status_adrc_xfer": domain.NewNullBool(false)},
 			wantErr:        false,
 		},
 		{
@@ -165,7 +165,7 @@ func TestLongitudinalClient_Create(t *testing.T) {
 	}{
 		{
 			name:         "Subject 1 - longitudinal entry (valid - default\\blank)",
-			longitudinal: domain.Longitudinal{Wants_diagnosis: domain.NewNullString("Yes"), FirstName: "Jonathan", LastName: "Joestar"},
+			longitudinal: domain.Longitudinal{NiaStatusReason: domain.NewNullString("Yes"), FirstName: "Jonathan", LastName: "Joestar"},
 			wantErr:      false,
 		},
 	}
@@ -173,7 +173,7 @@ func TestLongitudinalClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			if err := getNextID(&expectedId, "tbl_subject_referred"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := longitudinalClient.Create(tc.longitudinal)

@@ -439,14 +439,14 @@ export const DefaultSubjectLongitudinal = {
 	subject_referred_status_combo: "",
 	subject_referred_status_reason: "",
 	subject_referred_status_date: "",
-	subject_status_adrc_xfer: {Bool:false, Valid:true},
+	subject_status_adrc_xfer: false,
 	subject_status_adrc_xfer_name: "",
 	// + scheduling_notes
   // + adrc_year
   // + visit_location
 	visit_notes: "",
 	informant: "",
-	dual_language_testing_required: {Bool:false, Valid:true},
+	dual_language_testing_required: false,
 	ftd_forms: "",
 	dlb_forms: "",
   // + downs_module_needed
