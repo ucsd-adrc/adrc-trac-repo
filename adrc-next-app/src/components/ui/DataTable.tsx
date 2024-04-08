@@ -111,7 +111,7 @@ export default function DataTable<TData extends {id: number}>({
   }
 
   return (
-    <div className="rounded-md border bg-white w-full p-2 space-y-2">
+    <div className="rounded-md border bg-white w-full p-2 space-y-5">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
@@ -156,45 +156,50 @@ export default function DataTable<TData extends {id: number}>({
           ))}
         </TableBody>
       </Table>
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-3 justify-end">
         {
-          paginated && <>
+          pagination && <div className="border rounded">
             <button
               type='button'
+              title="first"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.setPageIndex(0)}
-              className="border rounded p-1">
+              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
               {'<<'}
             </button>
             <button
               type='button'
+              title="previous"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.previousPage()}
-              className="border rounded p-1">
+              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
               {'< '}
             </button>
             <button
               type='button'
+              title="next"
               disabled={!table.getCanNextPage()}
               onClick={() => table.nextPage()}
-              className="border rounded p-1">
+              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
               {' >'}
             </button>
             <button
               type='button'
+              title="last"
               disabled={!table.getCanNextPage()}
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-              className="border rounded p-1">
+              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
               {'>>'}
             </button>
-          </>
+          </div>
         }
         {
           editable &&
           <button
             type='button'
+            title="add row"
             onClick={() => setShowPopup(true)} 
-            className="border rounded p-1 px-4">
+            className="border rounded p-1 px-4 hover:bg-slate-50">
             +
           </button>
         }
