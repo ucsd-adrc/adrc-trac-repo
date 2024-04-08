@@ -60,15 +60,15 @@ SELECT
 	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
 	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
 	COALESCE(A.protocol_key, '')										AS protocol_key,
-	COALESCE(A.referral_source_combo, '')           AS referral_source_combo,
-	COALESCE(B.title, '')                           AS title,
-	C.adrcid                         								AS adrcid
+	COALESCE(A.referral_source_combo, '')           AS referral_source_combo,				
+	C.adrcid                         								AS adrcid,
+	C.first_name                        						AS first_name,
+	C.last_name                         						AS last_name
 FROM        %s as A
-LEFT JOIN   %s as B ON A.protocol_id = B.id
 LEFT JOIN   %s as C ON A.subject_id = C.id
 WHERE       A.subject_id = $1
-ORDER BY    B.title
-`, subjectReferredTablename, protocolTablename, subjectTablename)
+ORDER BY    A.protocol_id
+`, subjectReferredTablename, subjectTablename)
 
 type subjectReferredClient struct {
 	DBClient domain.DBAccessor

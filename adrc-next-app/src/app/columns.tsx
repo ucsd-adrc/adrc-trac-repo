@@ -2,7 +2,7 @@ import { InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES } from "./constants";
-import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData } from "@/lib/types";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData, ProtoAssignedData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
@@ -119,7 +119,7 @@ export function ProtocolAssignedColumns({
   combo_referred_status
 }: {
   protocolTitleSearchList: {[key: number] : string}
-} & ComboEnumMap): ColumnDef<SubjReferredData>[] {
+} & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
   return [
     {
       accessorKey: 'protocol_id',

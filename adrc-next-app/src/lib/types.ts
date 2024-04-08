@@ -107,6 +107,9 @@ export const DefaultSubjReferredData = {
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
+export const {title:_, ...DefaultProtoAssignedData} = DefaultSubjReferredData
+export type ProtoAssignedData = typeof DefaultProtoAssignedData
+
 export const DefaultLabMriData = {
   id: 0,
   create_date: "",

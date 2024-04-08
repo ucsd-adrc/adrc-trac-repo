@@ -4,7 +4,7 @@ import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from '@/app/columns';
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData, SubjectData, ProtocolData } from "@/lib/types";
+import { DefaultSubjReferredData, SubjReferredData, SubjectData, ProtocolData, DefaultProtoAssignedData, ProtoAssignedData } from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
@@ -23,10 +23,10 @@ export function ProtocolsAssigned({
 
   const params = useMemo(() => ({ queryBy: 'subject' }), [])
 
-  const tableData = useTableData<SubjReferredData>(
+  const tableData = useTableData<ProtoAssignedData>(
     subject_id,
     ENDPOINTS.subject_referred,
-    DefaultSubjReferredData,
+    DefaultProtoAssignedData,
     params
   )
 
@@ -47,12 +47,11 @@ export function ProtocolsAssigned({
     comboTableNames
   )
 
-  const [SubjReferredData, setSubjReferredData] = useState<any>()
+  const [ProtocolAssignedData, setProtocolAssignedData] = useState<ProtoAssignedData>()
 
   useEffect(() => {
-    const {adrcid:__, title:___, ...DefaultSubjReferredDataNoProt} = DefaultSubjReferredData
-    setSubjReferredData({...DefaultSubjReferredDataNoProt, first_name: currSubject.first_name, last_name: currSubject.last_name})
-  }, [setSubjReferredData, subject_id]);
+    setProtocolAssignedData({...DefaultProtoAssignedData, first_name: currSubject.first_name, last_name: currSubject.last_name})
+  }, [setProtocolAssignedData, subject_id]);
 
   return (
     <div className="m-5 space-y-5">
@@ -61,11 +60,11 @@ export function ProtocolsAssigned({
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<SubjReferredData>
+        <DataTable<ProtoAssignedData>
           editable
           columns={ProtocolAssignedColumns({protocolTitleSearchList, ...ENUM_COMBOS})}
           initialData={tableData}
-          defaultData={SubjReferredData}
+          defaultData={ProtocolAssignedData}
           endpoint={ENDPOINTS.subject_referred}
           subjectID={subject_id}
         />
