@@ -133,7 +133,7 @@ export default function DataTable<TData extends {id: number}>({
           {table.getHeaderGroups().map(headerGroup => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map(header => (
-                <TableHead key={header.id}>
+                <TableHead key={header.id} className="py-1 whitespace-nowrap">
                   {header.isPlaceholder ? null : (
                     <div
                       className={header.column.getCanSort() ? 'cursor-pointer select-none' : ''}
