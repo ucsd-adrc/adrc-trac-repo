@@ -2,7 +2,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ColumnDef, PaginationState, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp"
 import React from "react";
@@ -115,8 +115,19 @@ export default function DataTable<TData extends {id: number}>({
     if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
   }
 
+  const rowModel = table.getRowModel()
+  const rowRef = useRef<HTMLTableRowElement>(null)
+  const [rowHeight, setRowHeight] = useState(0);
+
+  useEffect(() => {
+    if (rowRef.current) {
+      setRowHeight(rowRef.current.offsetHeight)
+    }
+  }, [rowModel.rows.length])
+
   return (
-    <div className="rounded-md border bg-white w-full p-2 space-y-5">
+    // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
+    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${(table.getState().pagination.pageSize) * rowHeight + 48 + 34 + 35}px`}}>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
@@ -146,7 +157,7 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow key={row.id + editedRows[row.id]}>
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id]}>
               {row.getVisibleCells().map(cell => (
                 <TableCell key={cell.id} className="py-1 whitespace-nowrap">
                   {flexRender(
