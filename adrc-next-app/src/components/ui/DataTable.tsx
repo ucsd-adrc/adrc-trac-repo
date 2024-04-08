@@ -13,7 +13,7 @@ export default function DataTable<TData extends {id: number}>({
   columns,
   endpoint,
   editable = false,
-  pageSize = 10,
+  initialPageSize = 10,
   defaultData,
   subjectID,
   component,
@@ -23,12 +23,18 @@ export default function DataTable<TData extends {id: number}>({
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
-  pageSize?: number
+  initialPageSize?: number
   defaultData?: TData
   subjectID?: number
   component?: React.FC<any>
   componentParams?: any
 }) {
+  // tracks pagination state
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: initialPageSize
+  })
+
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
   const [showPopup, setShowPopup] = useState(false);
@@ -90,12 +96,11 @@ export default function DataTable<TData extends {id: number}>({
       editedRows: editedRows,
       serverData: serverData
     },
-    getPaginationRowModel: pageSize ? (getPaginationRowModel()) : (undefined),
+    getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
-    initialState: {
-      pagination: {
-        pageSize: pageSize
-      }
+    onPaginationChange: setPagination,
+    state: {
+      pagination: pagination,
     }
   })
 
@@ -158,40 +163,53 @@ export default function DataTable<TData extends {id: number}>({
       </Table>
       <div className="flex gap-3 justify-end">
         {
-          Boolean(pageSize) && <div className="border rounded">
-            <button
-              type='button'
-              title="first"
-              disabled={!table.getCanPreviousPage()}
-              onClick={() => table.setPageIndex(0)}
-              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
-              {'<<'}
-            </button>
-            <button
-              type='button'
-              title="previous"
-              disabled={!table.getCanPreviousPage()}
-              onClick={() => table.previousPage()}
-              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
-              {'< '}
-            </button>
-            <button
-              type='button'
-              title="next"
-              disabled={!table.getCanNextPage()}
-              onClick={() => table.nextPage()}
-              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
-              {' >'}
-            </button>
-            <button
-              type='button'
-              title="last"
-              disabled={!table.getCanNextPage()}
-              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-              className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
-              {'>>'}
-            </button>
-          </div>
+          Boolean(initialPageSize) && <>
+            <select 
+              title="page size" 
+              className="border rounded p-1"
+              onChange={(e) => table.setPageSize(Number(e.target.value))}
+            >
+              {[10, 25, 50, 75, 100].map(pagesize => (
+                <option value={pagesize} key={pagesize}>
+                  {pagesize} per page
+                </option>
+              ))}
+            </select>
+            <div className="border rounded">
+              <button
+                type='button'
+                title="first"
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.setPageIndex(0)}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'<<'}
+              </button>
+              <button
+                type='button'
+                title="previous"
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.previousPage()}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'< '}
+              </button>
+              <button
+                type='button'
+                title="next"
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.nextPage()}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {' >'}
+              </button>
+              <button
+                type='button'
+                title="last"
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'>>'}
+              </button>
+            </div>
+          </>
         }
         {
           editable &&
