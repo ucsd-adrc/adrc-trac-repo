@@ -167,6 +167,7 @@ export default function DataTable<TData extends {id: number}>({
             <select 
               title="page size" 
               className="border rounded p-1"
+              value={table.getState().pagination.pageSize}
               onChange={(e) => table.setPageSize(Number(e.target.value))}
             >
               {[10, 25, 50, 75, 100].map(pagesize => (
