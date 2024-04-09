@@ -180,7 +180,7 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow ref={rowRef} key={row.id + editedRows[row.id]}>
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id]} className="hover:bg-slate-200">
               {row.getVisibleCells().map(cell => (
                 <TableCell key={cell.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(cell.column)}}>
                   {flexRender(
