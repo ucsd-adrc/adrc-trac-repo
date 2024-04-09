@@ -125,3 +125,20 @@ func (handler *SubjectReferredHandler) PostSubjectReferred(w http.ResponseWriter
 
 	render.Render(w, r, domain.PostSubjectReferredRenderer(id))
 }
+
+func (handler *SubjectReferredHandler) DeleteSubjectReferred(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, SubjectReferredIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectReferredIdUrlParam, idParam)))
+		return
+	}
+
+	if err := handler.SubjectReferredClient.DeleteByID(id); err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.DeleteSubjectReferredRenderer())
+}
