@@ -138,7 +138,8 @@ export function ProtocolAssignedColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_referral_src
+        options: combo_referral_src,
+        inputStyles: dropdownStyle
       }
     },
     {
@@ -155,7 +156,8 @@ export function ProtocolAssignedColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_referred_status
+        options: combo_referred_status,
+        inputStyles: dropdownStyle
       }
     },
     {
