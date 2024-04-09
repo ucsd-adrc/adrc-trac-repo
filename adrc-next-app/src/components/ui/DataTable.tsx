@@ -1,8 +1,8 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, PaginationState, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
+import { Column, ColumnDef, PaginationState, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp"
 import React from "react";
@@ -99,6 +99,11 @@ export default function DataTable<TData extends {id: number}>({
     getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
     onPaginationChange: setPagination,
+    initialState: {
+      columnPinning: {
+        right: ['edit']
+      },
+    },
     state: {
       pagination: pagination,
     }
@@ -130,6 +135,19 @@ export default function DataTable<TData extends {id: number}>({
     }
   }, [currentRows.length])
 
+  // handle column pinning using CSS sticky positioning
+  const getCommonPinningStyles = (column: Column<TData>): CSSProperties => {
+    const isPinned = column.getIsPinned()
+    return {
+      position: isPinned ? 'sticky' : 'relative',
+      left: isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
+      right: isPinned === 'right' ? `${column.getStart('right')}px`: undefined,
+      width: column.getSize(),
+      zIndex: isPinned ? 1 : 0,
+      background: isPinned ? 'white' : ''
+    }
+  }
+
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px`}}>
@@ -138,7 +156,7 @@ export default function DataTable<TData extends {id: number}>({
           {table.getHeaderGroups().map(headerGroup => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map(header => (
-                <TableHead key={header.id} className="py-1 whitespace-nowrap">
+                <TableHead key={header.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(header.column)}}>
                   {header.isPlaceholder ? null : (
                     <div
                       className={header.column.getCanSort() ? 'cursor-pointer select-none' : ''}
@@ -162,9 +180,9 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow ref={rowRef} key={row.id + editedRows[row.id]}>
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id]} className="hover:bg-slate-200">
               {row.getVisibleCells().map(cell => (
-                <TableCell key={cell.id} className="py-1 whitespace-nowrap">
+                <TableCell key={cell.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(cell.column)}}>
                   {flexRender(
                     cell.column.columnDef.cell,
                     cell.getContext()

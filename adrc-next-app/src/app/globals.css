@@ -51,6 +51,9 @@
     -webkit-appearance: none;
     margin: 0;
   }
+  input:disabled {
+    @apply bg-white text-gray-500
+  }
 }
 
 @layer components {
