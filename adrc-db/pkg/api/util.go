@@ -220,6 +220,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Post("/", medrecordHandler.PostMedRecord)
 
 		r.Patch("/{id}", medrecordHandler.PatchMedRecord)
+
+		r.Delete("/{id}", medrecordHandler.DeleteMedRecord)
 	})
 
 	// Route for endpoint: /staff
