@@ -143,7 +143,6 @@ export default function DataTable<TData extends {id: number}>({
       left: isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
       right: isPinned === 'right' ? `${column.getStart('right')}px`: undefined,
       width: column.getSize(),
-      opacity: isPinned ? 0.95 : 1,
       zIndex: isPinned ? 1 : 0,
       background: isPinned ? 'white' : ''
     }
