@@ -14,7 +14,6 @@ SELECT
 	create_date                                     AS create_date,
 	create_by                                       AS create_by,
     subject_id                                      AS subject_id,
-    COALESCE(referral_source_combo, '')             AS referral_source_combo,
     COALESCE(referral_is_nonprof_combo, '')         AS referral_is_nonprof_combo,
     COALESCE(facilitating_program_combo, '')        AS facilitating_program_combo,
     initial_contact_date                            AS initial_contact_date,

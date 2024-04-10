@@ -23,7 +23,8 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
         return
       }
 
-      const payload = JSON.stringify(data)
+      const {id:_, ...datafields} = data
+      const payload = JSON.stringify(datafields)
 
       const promise = fetch(`${endpoint}/${data.id}`, {
         method: "PATCH",
