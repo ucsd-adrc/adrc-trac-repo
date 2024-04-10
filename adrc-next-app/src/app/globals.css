@@ -54,6 +54,9 @@
   input:disabled {
     @apply bg-white text-gray-500
   }
+  input:invalid {
+    @apply border-2 border-red-500 bg-red-200
+  }
 }
 
 @layer components {

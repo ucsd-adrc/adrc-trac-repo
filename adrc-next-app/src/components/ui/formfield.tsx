@@ -17,6 +17,7 @@ export default function FormField({
   disabled = false,
   datalistID,
   placeholder,
+  pattern,
   onBlur,
   onKeyDown,
   onChange
@@ -36,6 +37,7 @@ export default function FormField({
   disabled?: boolean;
   datalistID?: string;
   placeholder?: string;
+  pattern?: string;
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
@@ -118,6 +120,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          pattern={pattern}
           disabled={disabled}
         />
       )}
