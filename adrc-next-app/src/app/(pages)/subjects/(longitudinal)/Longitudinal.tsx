@@ -12,6 +12,7 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns"
 import { PopupWindow } from "./LongPopupWin"
+import { Tooltip } from 'react-tooltip';
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -113,7 +114,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
 
   return (
-    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
+    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md space-y-3">
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -238,7 +239,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       </div>
       
-      <div className='w-fit h-fit relative'>
+      {/* <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
@@ -250,9 +251,29 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
-        {/* <div className="opacity-0 border-solid border-2 border-black hover:opacity-100 absolute inset-0 top-20 flex justify-center items-center">Only add scheduling relevant notes</div> */}
+      </div> */}
+
+      <div className="mb-4 flex flex-row space-x-3 items-center ">
+        <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
+          {"i"}
+          <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
+            <div>Only add scheduling relevant notes</div>
+          </Tooltip>
+        </div>
+        <div className="flex w-fit pr-3">
+          <FormField
+          inputType="textarea"
+          labelName="scheduling_impacted_by_coenrollment_in_other_studies"
+          labelPrompt="Scheduling impacted by co-enrollment in other studies:"
+          labelStyles="w-[26rem]"
+          inputStyles="w-full max-w-[25rem] p-1"
+          className="flex-1 grid"
+          defaultValue={""}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+          />  
+        </div>
       </div>
-      
     </div>
   );
 };
