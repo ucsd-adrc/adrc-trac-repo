@@ -1,18 +1,19 @@
 import { ENDPOINTS } from "@/app/constants";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
+import { Column, ColumnDef, PaginationState, SortDirection, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { useEffect, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp"
 import React from "react";
+import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
 
 export default function DataTable<TData extends {id: number}>({
   initialData,
   columns,
   endpoint,
   editable = false,
-  paginated = false,
+  initialPageSize = 10,
   defaultData,
   subjectID,
   component,
@@ -22,12 +23,18 @@ export default function DataTable<TData extends {id: number}>({
   columns: ColumnDef<TData, ValueOf<TData>>[]
   endpoint?: ValueOf<typeof ENDPOINTS>
   editable?: boolean
-  paginated?: boolean
+  initialPageSize?: number
   defaultData?: TData
   subjectID?: number
   component?: React.FC<any>
   componentParams?: any
 }) {
+  // tracks pagination state
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: initialPageSize
+  })
+
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{[key: string]: boolean}>({});
   const [showPopup, setShowPopup] = useState(false);
@@ -89,20 +96,81 @@ export default function DataTable<TData extends {id: number}>({
       editedRows: editedRows,
       serverData: serverData
     },
-    getPaginationRowModel: paginated ? (getPaginationRowModel()) : (undefined),
+    getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
+    getSortedRowModel: getSortedRowModel(),
+    onPaginationChange: setPagination,
+    initialState: {
+      columnPinning: {
+        right: ['edit']
+      },
+    },
+    state: {
+      pagination: pagination,
+    }
   })
 
+  // resolve sort headers and icons
+  const resolveSortHeaderTitle = (nextSortOrder : false | SortDirection) => {
+    if (nextSortOrder === 'asc') return 'Sorted ascending'
+    if (nextSortOrder === 'desc') return 'Sorted descending'
+  }
+
+  const resolveSortIcon = (currSortOrder: false | SortDirection) => {
+    const className = 'bg-white h-6 rounded-r-md pr-1'
+    if (currSortOrder === 'asc') return <BarsArrowUpIcon className={className}/>
+    if (currSortOrder === 'desc') return <BarsArrowDownIcon className={className}/>
+  }
+
+  // extract options and table info to const since they're re-used a lot
+  const pageOptions = [5, 10, 25, 50, 75, 100]
+  const currentRows = table.getRowModel().rows
+  const {pageIndex, pageSize} = table.getState().pagination
+
+  // use ref to dynamically set minHeight for consistent table UI sizing
+  const rowRef = useRef<HTMLTableRowElement>(null)
+  const [rowHeight, setRowHeight] = useState(0);
+  useEffect(() => {
+    if (rowRef.current) {
+      setRowHeight(rowRef.current.offsetHeight)
+    }
+  }, [currentRows.length])
+
+  // handle column pinning using CSS sticky positioning
+  const getCommonPinningStyles = (column: Column<TData>): CSSProperties => {
+    const isPinned = column.getIsPinned()
+    return {
+      position: isPinned ? 'sticky' : 'relative',
+      left: isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
+      right: isPinned === 'right' ? `${column.getStart('right')}px`: undefined,
+      width: column.getSize(),
+      zIndex: isPinned ? 1 : 0,
+      background: isPinned ? 'white' : ''
+    }
+  }
+
   return (
-    <div className="rounded-md border bg-white w-full p-2 space-y-2">
+    // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
+    <div className="rounded-md border bg-white w-full p-2 flex flex-col justify-between" style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px`}}>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map(header => (
-                <TableHead key={header.id}>
-                  {header.isPlaceholder ? null : flexRender(
-                    header.column.columnDef.header,
-                    header.getContext()
+                <TableHead key={header.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(header.column)}}>
+                  {header.isPlaceholder ? null : (
+                    <div
+                      className={header.column.getCanSort() ? 'cursor-pointer select-none' : ''}
+                      onClick={header.column.getToggleSortingHandler()}
+                      title={header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getIsSorted()) : undefined}
+                    >
+                      <span className="flex gap-4 items-center">
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext()
+                        )}
+                        {resolveSortIcon(header.column.getIsSorted())}
+                      </span>
+                    </div>
                   )}
                 </TableHead>
               ))
@@ -112,9 +180,9 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow key={row.id + editedRows[row.id]}>
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id]} className="hover:bg-slate-200">
               {row.getVisibleCells().map(cell => (
-                <TableCell key={cell.id} className="py-1">
+                <TableCell key={cell.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(cell.column)}}>
                   {flexRender(
                     cell.column.columnDef.cell,
                     cell.getContext()
@@ -127,45 +195,67 @@ export default function DataTable<TData extends {id: number}>({
           ))}
         </TableBody>
       </Table>
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-3 justify-end">
         {
-          paginated && <>
-            <button
-              type='button'
-              disabled={!table.getCanPreviousPage()}
-              onClick={() => table.setPageIndex(0)}
-              className="border rounded p-1">
-              {'<<'}
-            </button>
-            <button
-              type='button'
-              disabled={!table.getCanPreviousPage()}
-              onClick={() => table.previousPage()}
-              className="border rounded p-1">
-              {'< '}
-            </button>
-            <button
-              type='button'
-              disabled={!table.getCanNextPage()}
-              onClick={() => table.nextPage()}
-              className="border rounded p-1">
-              {' >'}
-            </button>
-            <button
-              type='button'
-              disabled={!table.getCanNextPage()}
-              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-              className="border rounded p-1">
-              {'>>'}
-            </button>
+          Boolean(initialPageSize) && <>
+            <select 
+              title="page size" 
+              className="border rounded p-1"
+              value={pageSize}
+              onChange={(e) => table.setPageSize(Number(e.target.value))}
+            >
+              {pageOptions.map(pageOption => (
+                <option value={pageOption} key={pageOption}>
+                  {pageOption} per page
+                </option>
+              ))}
+            </select>
+            <div className="border rounded flex">
+              <div className="px-4 py-1 border-r-2">
+                <b>{pageIndex * pageSize + 1} - {pageIndex * pageSize + currentRows.length}</b> of {localData.length}
+              </div>
+              <button
+                type='button'
+                title="first"
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.setPageIndex(0)}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'<<'}
+              </button>
+              <button
+                type='button'
+                title="previous"
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.previousPage()}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'< '}
+              </button>
+              <button
+                type='button'
+                title="next"
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.nextPage()}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {' >'}
+              </button>
+              <button
+                type='button'
+                title="last"
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50">
+                {'>>'}
+              </button>
+            </div>
           </>
         }
         {
           editable &&
           <button
             type='button'
+            title="add row"
             onClick={() => setShowPopup(true)} 
-            className="border rounded p-1 px-4">
+            className="border rounded p-1 px-4 hover:bg-slate-50">
             +
           </button>
         }

@@ -21,7 +21,8 @@ ADD COLUMN demographic_language_3                                      VARCHAR(2
 ADD COLUMN demographic_language_3_degree                               VARCHAR(255),
 ADD COLUMN demographic_language_testing                                VARCHAR(255),
 ADD COLUMN demographic_language_caregiver                              VARCHAR(255),
-ADD COLUMN subject_contact_type                                        VARCHAR(255);
+ADD COLUMN subject_contact_type                                        VARCHAR(255),
+ADD COLUMN agreements_last_reviewed                                    DATE;
 
 -- removal requested after initial TABLE definition
 -- ADD COLUMN education_potential                                         VARCHAR(255);

@@ -1,9 +1,9 @@
 'use client'
 import DataTable from "@/components/ui/DataTable";
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { ProtocolSubjectColumns } from "@/app/columns";
-import { useTableData } from "@/lib/hooks";
+import { useTableData, useComboData } from "@/lib/hooks";
 import { useMemo } from "react";
 
 export function ProtocolSubjects({
@@ -19,12 +19,21 @@ export function ProtocolSubjects({
     params
   )
 
+  const comboTableNames = useMemo(() => ([
+    COMBOS.referral_src,
+    COMBOS.subject_referred_status,
+  ]), []);
+
+  const ENUM_COMBOS = useComboData(
+    comboTableNames
+  )
+
   return (
     <section>
       <DataTable<SubjReferredData> 
         editable
         initialData={tableData} 
-        columns={ProtocolSubjectColumns}
+        columns={ProtocolSubjectColumns(ENUM_COMBOS)}
         endpoint={ENDPOINTS.subject_referred}
       />
     </section>

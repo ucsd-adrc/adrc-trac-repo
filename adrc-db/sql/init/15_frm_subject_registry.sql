@@ -58,7 +58,7 @@ END;
 $$;
 
 CREATE TRIGGER tgr_enrollment_date
-BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+BEFORE INSERT OR UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (NEW.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND NEW.enrollment_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_enrollment_date();
