@@ -28,6 +28,9 @@ type Autopsy struct {
 	CauseOfDeath        NullString `json:"cause_of_death" validate:"omitempty"`
 	WhereDied           NullString `json:"where_died" validate:"omitempty"`
 	DeathAutopsyNotes   NullString `json:"death_autopsy_notes" validate:"omitempty"`
+	PatientType         NullString `json:"patient_type"`
+	PatientTypeNotes    NullString `json:"patient_type_notes"`
+	MortuaryPlans       NullString `json:"mortuary_plans"`
 }
 
 type AutopsyAccessor interface {

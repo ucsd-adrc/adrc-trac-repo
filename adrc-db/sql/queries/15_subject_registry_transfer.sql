@@ -40,6 +40,10 @@ SET
     path_id                                                     = "PATHID",
     non_adc_autopsy                                             = private_pay,
     death_autopsy_notes                                         = patient_type_notes
+    patient_type                                                = patient_type
+    patient_type_notes                                          = patient_type_notes
+    mortuary_plans                                              = mortuary_plans
+    
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 

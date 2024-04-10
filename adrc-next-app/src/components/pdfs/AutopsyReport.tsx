@@ -153,7 +153,9 @@ export default function AutopsyReport({
 
           <View style={styles.row}>
             <Text style={styles.label}>Notes:</Text>
-            <Text style={styles.inputBox}>{data.death_autopsy_notes}</Text>
+            <Text style={styles.inputBox}>
+              {`${data.patient_type} ${data.patient_type_notes} ${data.mortuary_plans}`}
+            </Text>
           </View>    
 
         </View>
