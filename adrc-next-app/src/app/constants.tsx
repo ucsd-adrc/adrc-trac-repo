@@ -68,6 +68,7 @@ export const COMBOS = {
   staff_location: 'combo_staff_location',
   language_contact_type: 'combo_subject_contact_type',
   source_protocol: 'combo_source_protocol',
+  subject_language: 'combo_subject_language',
 } as const
 
 export const MAIN_PAGES = {
