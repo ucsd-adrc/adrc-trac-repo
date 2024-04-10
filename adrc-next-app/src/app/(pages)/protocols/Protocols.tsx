@@ -16,9 +16,9 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
-import { useIndexState } from "@/lib/hooks";
+import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
@@ -57,6 +57,12 @@ function Header({
     searchNameResolver: getProtocolSearchName,
     setIndex: setIndex,
   })
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.protocol_status,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
 
   return (
     <section
@@ -123,7 +129,7 @@ function Header({
           labelStyles="w-[12rem]"
           className="flex gap-3"
           inputStyles="w-0"
-          datalist={Object.values(ENUM_PROTOCOL_STATUS)}
+          datalist={COMBO_ENUM_MAP.combo_protocol_status}
           defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />

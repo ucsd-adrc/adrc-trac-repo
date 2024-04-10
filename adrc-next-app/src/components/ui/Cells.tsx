@@ -58,20 +58,20 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
   };
 
   return (
-    <div className="flex gap-5"> {
+    <div className="flex justify-end"> {
       editedRows[row.id] ? (<>
-        <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
-          <CheckCircleIcon className="h-5 hover:text-green-500" />
+        <button className="px-3 border hover:text-green-500" aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+          <CheckCircleIcon className="h-5" />
         </button>
-        <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
-          <XCircleIcon className="h-5 hover:text-red-500" />
+        <button className="px-3 border hover:text-red-500" aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+          <XCircleIcon className="h-5" />
         </button>
       </>) : (<>
-        <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
-          <PencilSquareIcon className="h-5 hover:text-green-500" />
+        <button className="px-3 border hover:text-green-500" aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+          <PencilSquareIcon className="h-5" />
         </button>
-        <button aria-label="Delete" name='delete' type="button">
-          <TrashIcon className="h-5 hover:text-red-500" />
+        <button className="px-3 border hover:text-red-500" aria-label="Delete" name='delete' type="button">
+          <TrashIcon className="h-5" />
         </button>
       </>)
     }

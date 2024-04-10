@@ -356,6 +356,7 @@ export const DefaultSubjectDemographics = {
     demographic_language_testing: "",
     demographic_language_caregiver: "",
     subject_contact_type: "",
+    agreements_last_reviewed: "",
 };
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
@@ -371,7 +372,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_id: 0,
+  demographic_study_partner_adrcid: 0,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -561,6 +562,22 @@ export const DefaultComboData = {
   enum: "",
 };
 export type ComboData = typeof DefaultComboData;
+
+export const DefaultComboStateAbbrevData = {
+  id: 0,
+  state: "",
+  abbrev: "",
+};
+export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
+
+export const DefaultComboStaffLocationData = {
+  id: 0,
+  suite: "",
+  room: "",
+  description: "",
+  sort_order: "",
+};
+export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: "",

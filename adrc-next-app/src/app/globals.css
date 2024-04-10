@@ -28,7 +28,7 @@
 
 @layer base {
   html {
-    @apply bg-dark-pearl;
+    @apply bg-pearl;
     overflow-y: scroll;
   }
   h1 {
@@ -50,6 +50,9 @@
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+  input:disabled {
+    @apply bg-white text-gray-500
   }
 }
 
