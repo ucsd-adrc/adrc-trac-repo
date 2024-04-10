@@ -218,8 +218,9 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"
                 inputStyles="w-[8rem] text-sm border shadow-sm"
+                pattern="\b[0-9]|1[0-9]|20\b"
                 defaultValue={subjectDemographicData.education_level}
-                onChange={generateChangeValidator({min: 0, max: 20})}
+                onBlur={generateChangeValidator({min: 0, max: 20})}
               />
             </div>
             <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
@@ -249,17 +250,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               </Tooltip>
             </div>
           </div>
-            <div className="mb-4 flex w-fit pr-3">
-              <FormField
-                inputType="text"
-                labelName="education_level"
-                labelPrompt="Education Level (year):"
-                labelStyles="w-fit text-sm"
-                pattern="[0-20]"
-                inputStyles="w-[8rem] text-sm border shadow-sm"
-                defaultValue={subjectDemographicData.education_level}
-              />
-            </div>
           <div className="flex flex-row flex-wrap items-center">
             <FormField
               inputType="text"
