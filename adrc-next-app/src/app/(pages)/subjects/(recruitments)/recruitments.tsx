@@ -30,7 +30,6 @@ export function Recruitments({
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
   )
-  const [ medrecordData, setMedrecordData ] = useState<any>()
 
   useEffect(() => {
     getDataByID(
@@ -43,10 +42,6 @@ export function Recruitments({
     ).then(
       recInfo => setRecruitmentData(recInfo[0])
     )
-
-    // for temp popup
-    const {first_name, middle_name, last_name, credentials, organization, department, tel_primary, fax_primary, ...medRecordDataNoStaff} = DefaultMedRecordData
-    setMedrecordData(medRecordDataNoStaff)
   }, [setRecruitmentData, subjectID]);
 
 
@@ -269,7 +264,7 @@ export function Recruitments({
           columns={MedicalRecordsColumns}
           endpoint={ENDPOINTS.med_records}
           editable
-          defaultData={medrecordData}
+          defaultData={DefaultMedRecordData}
           subjectID={subjectID}
           component={PopupWindow}
           componentParams={popupParams}

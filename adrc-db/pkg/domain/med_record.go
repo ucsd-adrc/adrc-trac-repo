@@ -12,14 +12,14 @@ type MedRecord struct {
 	CreateBy     string    `tbl:"tbl_recruitment_med_record" json:"create_by" validate:"omitempty"`
 	SubjectID    int64     `tbl:"tbl_recruitment_med_record" json:"subject_id" validate:"required"`
 	StaffID      int64     `tbl:"tbl_recruitment_med_record" json:"staff_id" validate:"required"`
-	FirstName    string    `tbl:"tbl_staff" json:"first_name" validate:"required"`
-	MiddleName   string    `tbl:"tbl_staff" json:"middle_name"`
-	LastName     string    `tbl:"tbl_staff" json:"last_name" validate:"required"`
+	FirstName    string    `tbl:"tbl_staff" json:"first_name" validate:"omitempty"`
+	MiddleName   string    `tbl:"tbl_staff" json:"middle_name" validate:"omitempty"`
+	LastName     string    `tbl:"tbl_staff" json:"last_name" validate:"omitempty"`
 	Credentials  string    `tbl:"tbl_staff" json:"credentials" validate:"omitempty"`
-	Organization string    `tbl:"tbl_staff" json:"organization"`
-	Department   string    `tbl:"tbl_staff" json:"department"`
-	TelPrimary   string    `tbl:"tbl_staff" json:"tel_primary"`
-	FaxPrimary   string    `tbl:"tbl_staff" json:"fax_primary"`
+	Organization string    `tbl:"tbl_staff" json:"organization" validate:"omitempty"`
+	Department   string    `tbl:"tbl_staff" json:"department" validate:"omitempty"`
+	TelPrimary   string    `tbl:"tbl_staff" json:"tel_primary" validate:"omitempty"`
+	FaxPrimary   string    `tbl:"tbl_staff" json:"fax_primary" validate:"omitempty"`
 	RequestDate  NullDate  `tbl:"tbl_recruitment_med_record" json:"request_date" validate:"omitempty"`
 	ResponseDate NullDate  `tbl:"tbl_recruitment_med_record" json:"response_date" validate:"omitempty"`
 	RequestNote  string    `tbl:"tbl_recruitment_med_record" json:"request_note"`

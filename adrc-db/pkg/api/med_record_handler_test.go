@@ -161,7 +161,7 @@ func TestMedRecordHandler_PostMedRecord(t *testing.T) {
 		{
 			name:     "[text upload check] id:2 (tel_primary => something): success",
 			id:       2,
-			payload:  map[string]interface{}{"subject_id": 2, "staff_id": 1, "tel_primary": "something", "first_name": "John", "last_name": "Doe"},
+			payload:  map[string]interface{}{"subject_id": 2, "staff_id": 1, "tel_primary": "something"},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
