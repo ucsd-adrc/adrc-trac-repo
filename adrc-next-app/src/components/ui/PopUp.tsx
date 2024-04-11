@@ -28,19 +28,7 @@ export function PopUp ({
 
   const [newRow, setNewRow] = useState<RData>({...defaultData, subject_id: subjectID})
 
-  function withRangeCheck(range: [number, number]): (
-    changeHandler: (event: React.ChangeEvent<HTMLInputElement>) => void
-  ) => (event: React.ChangeEvent<HTMLInputElement>) => void {
-    return (changeHandler) => (event) => {
-      const value = Number(event.target.value);
-      if (value >= range[0] && value <= range[1]) {
-        changeHandler(event);
-      }
-    };
-  }
-  
-  // changeHandler with rangecheck
-  const changeHandler = withRangeCheck([0, 30])((
+  const changeHandler = (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
   ) => {
     const [fieldname, newVal] = parseEvent(newRow, event) as [keyof RData, RData[keyof RData]]
@@ -56,7 +44,7 @@ export function PopUp ({
     }
   
     setNewRow(newData)
-  });
+  };
   
   
 

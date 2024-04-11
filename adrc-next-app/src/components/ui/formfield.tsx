@@ -1,3 +1,5 @@
+import { RANGE_CHECKS } from "@/app/constants";
+import { generateChangeValidator } from "@/lib/functions";
 import { cn } from "@/lib/utils";
 import React, { ChangeEventHandler, FocusEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
 
@@ -15,11 +17,13 @@ export default function FormField({
   readOnly = false,
   flipped = false,
   disabled = false,
+  pattern,
   datalistID,
   placeholder,
   onBlur,
   onKeyDown,
-  onChange
+  onChange,
+  activeValidation
 }: {
   labelName: string;
   labelPrompt: string;
@@ -34,11 +38,13 @@ export default function FormField({
   readOnly?: boolean;
   flipped?: boolean;
   disabled?: boolean;
+  pattern?: string;
   datalistID?: string;
   placeholder?: string;
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
+  activeValidation?: boolean 
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -91,6 +97,25 @@ export default function FormField({
     );
   }
 
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // Invoke onBlur handler if provided
+    if (onBlur) {
+      onBlur(e);
+    }
+    if (activeValidation) {
+      const tgt = e.target as HTMLInputElement;
+      const curr = Number(tgt.value);
+      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
+      const min = range.min;
+      const max = range.max;
+
+      if (curr < min || curr > max) {
+        // Clear the input value if it's out of range
+        tgt.value = "";
+      }
+    }
+  };
+
   return (
     <label className={className ? className : "flex justify-between gap-3 "}>
       <div className={labelStyles}> {labelPrompt}</div>
@@ -115,9 +140,10 @@ export default function FormField({
           className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
           defaultValue={inputType === 'date' ?  (defaultValue as string).replace(/T\d\d(:\d\d)*$/, '') : defaultValue}
           placeholder={placeholder}
-          onBlur={onBlur}
+          onBlur={handleBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          pattern={pattern}
           disabled={disabled}
         />
       )}

@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CognitiveData, DefaultCognitiveData } from "@/lib/types";
-import { parseEvent } from "@/lib/functions"
+import { generateChangeValidator, parseEvent } from "@/lib/functions"
 import Dropdown from "@/components/ui/dropdown";
 import { useComboData } from "@/lib/hooks";
-import { COMBOS } from "@/app/constants";
+import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";
 
 export const PopupWindow:React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
@@ -138,7 +138,9 @@ export const PopupWindow:React.FC<{
               labelName="mmse"
               labelPrompt=""
               labelStyles="w-[0rem]"
+              pattern={REG_CHECKS.mmse}
               onBlur={changeHandler}
+              activeValidation={true}
             />
           </div>
 
@@ -155,7 +157,9 @@ export const PopupWindow:React.FC<{
               labelName="moca"
               labelPrompt=""
               labelStyles="w-[0rem]"
+              pattern={REG_CHECKS.moca}
               onBlur={changeHandler}
+              activeValidation={true}
             />
           </div>
 
@@ -165,7 +169,9 @@ export const PopupWindow:React.FC<{
               labelName="moca_mis"
               labelPrompt="MoCA MIS"
               labelStyles="w-[23rem]"
+              pattern={REG_CHECKS.moca_mis}
               onBlur={changeHandler}
+              activeValidation={true}
             />
           </div>
 
@@ -175,7 +181,9 @@ export const PopupWindow:React.FC<{
               labelName="t_moca"
               labelPrompt="T-MoCA"
               labelStyles="w-[23rem]"
+              pattern={REG_CHECKS.t_moca}
               onBlur={changeHandler}
+              activeValidation={true}
             />
           </div>
 

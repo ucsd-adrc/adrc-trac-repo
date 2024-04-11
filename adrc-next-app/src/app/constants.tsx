@@ -697,3 +697,17 @@ export const ENUM_PSYCH_LOCATION = {
   4: 'Remote Telephone',
   5: 'Remote Zoom',
 }
+
+export const RANGE_CHECKS = {
+  't_moca': {min: 0, max: 22},
+  'moca_mis': {min: 0, max: 15},
+  'mmse': {min: 0, max: 30},
+  'moca': {min: 0, max: 30},
+}
+
+export const REG_CHECKS = {
+  't_moca': '^(0?([0-9]|1[0-9]|2[0-2]))$',
+  'moca_mis': '^(1[0-5]|[0-9])$',
+  'mmse': '(30|[12]?[0-9]|0)',
+  'moca': '(30|[12]?[0-9]|0)',
+  }
