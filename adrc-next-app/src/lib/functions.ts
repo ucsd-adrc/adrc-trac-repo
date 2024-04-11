@@ -4,21 +4,6 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
-export function generateChangeValidator({
-  min,
-  max,
-}: {
-  min: number,
-  max: number,
-}) {
-  return (e: React.FocusEvent<HTMLInputElement>) => {
-    const tgt = e.target
-    const curr = Number(tgt.value)
-    if (curr < min) tgt.value = ""
-    if (curr > max) tgt.value = ""
-  }
-}
-
 export function getRefPhysicianName(data: NamedData) {
     return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
 }

@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import FormField from "@/components/ui/formfield";
-import { XMarkIcon } from "@heroicons/react/24/solid";
-import { CognitiveData, DefaultCognitiveData } from "@/lib/types";
-import { generateChangeValidator, parseEvent } from "@/lib/functions"
+import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
 import { useComboData } from "@/lib/hooks";
-import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";
+import { COMBOS, REG_CHECKS } from "@/app/constants";
+import React from "react";
 
 export const PopupWindow:React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void

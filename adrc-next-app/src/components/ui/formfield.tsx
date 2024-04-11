@@ -1,5 +1,4 @@
 import { RANGE_CHECKS } from "@/app/constants";
-import { generateChangeValidator } from "@/lib/functions";
 import { cn } from "@/lib/utils";
 import React, { ChangeEventHandler, FocusEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
 
@@ -109,7 +108,7 @@ export default function FormField({
       const min = range.min;
       const max = range.max;
 
-      if (curr < min || curr > max) {
+      if (curr < min || curr > max || Number.isNaN(curr)) {
         // Clear the input value if it's out of range
         tgt.value = "";
       }

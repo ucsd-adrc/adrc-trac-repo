@@ -4,7 +4,6 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { parseEvent } from "@/lib/functions"
 import React from "react";
-import { list } from "postcss";
 
 export function PopUp ({ 
     togglePopup, 
@@ -32,7 +31,6 @@ export function PopUp ({
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
   ) => {
     const [fieldname, newVal] = parseEvent(newRow, event) as [keyof RData, RData[keyof RData]]
-    console.log(fieldname, newVal)
     if (!fieldname) {
       return
     }
