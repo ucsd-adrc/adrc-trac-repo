@@ -12,7 +12,8 @@ import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData
  * @returns mapping of combo tables to transformed data after making API call
  */
 export function useComboData(
-  tableNames: ComboTableName[]
+  tableNames: ComboTableName[], 
+  unsorted=false,
 ): ComboEnumMap {
   // memoized the derived initial mapping of tablenames to DefaultComboData
   const initData = useMemo(() => (
@@ -51,13 +52,57 @@ export function useComboData(
     const initialMap = {} as ComboEnumMap
 
     tableNames.forEach(tbl_combo => {
-      initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
+      const comboMapping = comboData[tbl_combo].map(entry => entry.enum)
+      initialMap[tbl_combo] = unsorted ? comboMapping : comboMapping.sort()
+
+      //initialMap[tbl_combo] = comboData[tbl_combo].map(entry => entry.enum).sort()
     })
 
     return initialMap
   },[comboData, tableNames])
 
   return ENUM_COMBOS
+}
+
+
+/**
+ * Custom generic hook that handles data retrieval and transformation for combo options
+ * with unconventional data type structure
+ * 
+ * @template T custom ComboData type (ComboState, ComboStaffLocation, etc.)
+ * @param tableName - combo table name to retrieve data for
+ * @param defaultComboData - default data for custom type
+ * @param comboMapperCallback - callback for mapping custom data type -> string
+ * @param unsorted - optionally opt out of sorting mapped data
+ * @returns fetched data, mapped to an enum, and sorted if needed
+ */
+export function useCustomComboData<T>({
+  tableName,
+  defaultComboData,
+  comboMapperCallback,
+  sorted = false,
+} : {
+  tableName: ComboTableName,
+  defaultComboData: T,
+  comboMapperCallback: (data: T) => string,
+  sorted?: boolean,
+}
+): string[] {
+  // maintain state for combo data retrieved from API call
+  // - mapped to enum
+  // - sorted if needed
+  const [comboData, setComboData] = useState<string[]>([])
+
+  // Fetch combo data async and then setState after response has been received
+  useEffect(() => {
+    getDataByID(tableName, ENDPOINTS.combo, defaultComboData)
+      .then((newComboData) => {
+        const comboEnum = newComboData.map(comboMapperCallback)
+        setComboData(sorted ? comboEnum.sort() : comboEnum)
+      })
+  }, [defaultComboData, tableName, comboMapperCallback, sorted])
+
+  return comboData
 }
 
 /**
