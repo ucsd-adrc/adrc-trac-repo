@@ -86,11 +86,9 @@ export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  protocol_title: "",
+  title: "",
   protocol_key: "",
   subject_referred_status_combo: "",
   subject_referred_status_date: "",
@@ -101,13 +99,16 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  recruitment_referring_physician_name: "",
-  demographic_hispanic: "",
-  demographic_primary_language: "",
+  referring_physician_name: "",
+  hispanic: "",
+  demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
+
+export const {title:_, ...DefaultProtoAssignedData} = DefaultSubjReferredData
+export type ProtoAssignedData = typeof DefaultProtoAssignedData
 
 export const DefaultLabMriData = {
   id: 0,
@@ -213,9 +214,7 @@ export const DefaultProtocolInfoData = {
   subject_moca_max: 0,
   subject_mmse_min: 0,
   subject_mmse_max: 0,
-  subject_lang_english: false,
-  subject_lang_spanish: false,
-  subject_lang_bilingual: false,
+  combo_subject_language: "",
   scanner_type_combo: "",
   scanner_location: "",
   require_blood_work: false,

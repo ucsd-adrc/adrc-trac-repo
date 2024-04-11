@@ -18,6 +18,14 @@ export function ProtocolInfo({
     ENDPOINTS.protocol_info,
   )
 
+  const comboTables = useMemo(() => ([
+    COMBOS.subject_language,
+  ]), []);
+  
+  const ENUM_COMBOS = useComboData(
+    comboTables
+  )
+
   useEffect(() => {
     (async () => {
       const protoInfo = await getDataByID<ProtocolInfoData>(
@@ -332,16 +340,14 @@ export function ProtocolInfo({
               />
             </div>
           </div>
-          <FormField
-            inputType="checkbox"
-            labelName="language"
+          <Dropdown
+            labelName="combo_subject_language"
             labelPrompt="Language"
             labelStyles="w-[6rem]"
-            checkOptionsMap={CHECK_OPTIONS_LANGUAGE_MAP({
-              subject_lang_english: protocolInfoData.subject_lang_english,
-              subject_lang_spanish: protocolInfoData.subject_lang_spanish,
-              subject_lang_bilingual: protocolInfoData.subject_lang_bilingual,
-            })}
+            inputStyles="w-fit overflow-ellipsis"
+            className="flex gap-3 w-fit"
+            datalist={ENUM_COMBOS.combo_subject_language}
+            defaultValue={protocolInfoData.combo_subject_language}
             onChange={changeHandler}
           />
         </div>
