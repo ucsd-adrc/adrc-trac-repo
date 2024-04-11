@@ -12,6 +12,7 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns"
 import { PopupWindow } from "./LongPopupWin"
+import { Tooltip } from 'react-tooltip';
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -113,7 +114,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
 
   return (
-    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
+    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md space-y-3">
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -238,17 +239,20 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       </div>
       
+      <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
-        labelPrompt="Scheduling impacted by co-enrollment in other studies:"
+        labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
         labelStyles="w-[26rem]"
-        inputStyles="w-full max-w-[25rem] p-1"
+        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" 
+        placeholder='Only add scheduling relevant notes'
         className="flex-1 grid"
         defaultValue={""}
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
+      </div>
     </div>
   );
 };
