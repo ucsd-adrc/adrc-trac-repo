@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import { COMBOS } from "@/app/constants";
+import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import {
@@ -8,7 +8,7 @@ import {
   SubjectDemographicsData,
 } from "@/lib/types";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
-import { getDataByID } from "@/lib/functions";
+import { generateRangeValidator, getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
 
 export function Demographics({ subjectID }: { subjectID: number }) {
@@ -215,11 +215,13 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             </div>
             <div className="flex w-fit">
               <FormField
-                inputType="text"
+                inputType="number"
                 labelName="education_level"
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"
                 inputStyles="w-[8rem] text-sm border shadow-sm"
+                range={RANGE_CHECKS['education_level']}
+                activeValidation
                 defaultValue={subjectDemographicData.education_level}
                 onKeyDown={changeHandler}
                 onBlur={changeHandler}

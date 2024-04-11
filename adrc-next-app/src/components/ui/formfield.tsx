@@ -1,5 +1,5 @@
 import { RANGE_CHECKS } from "@/app/constants";
-import { generateChangeValidator } from "@/lib/functions";
+import { generateRangeValidator } from "@/lib/functions";
 import { cn } from "@/lib/utils";
 import React, { ChangeEventHandler, FocusEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
 
@@ -23,7 +23,9 @@ export default function FormField({
   onBlur,
   onKeyDown,
   onChange,
-  activeValidation
+  activeValidation,
+  activeValidator,
+  range = {min: -Infinity, max: Infinity},
 }: {
   labelName: string;
   labelPrompt: string;
@@ -44,7 +46,9 @@ export default function FormField({
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
-  activeValidation?: boolean 
+  activeValidation?: boolean;
+  activeValidator?: FocusEventHandler;
+  range?: {min: number, max: number};
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -97,24 +101,23 @@ export default function FormField({
     );
   }
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+  const {min, max} = range
+  const handleBlur = activeValidator ?? ((e: React.FocusEvent<HTMLInputElement>) => {
+    if (activeValidation) {
+      const tgt = e.target as HTMLInputElement;
+      const curr = Number(tgt.value);
+
+      if (curr < min || curr > max) {
+        tgt.value = defaultValue
+        return
+      }
+    }
+
     // Invoke onBlur handler if provided
     if (onBlur) {
       onBlur(e);
     }
-    if (activeValidation) {
-      const tgt = e.target as HTMLInputElement;
-      const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
-      const min = range.min;
-      const max = range.max;
-
-      if (curr < min || curr > max) {
-        // Clear the input value if it's out of range
-        tgt.value = "";
-      }
-    }
-  };
+  });
 
   return (
     <label className={className ? className : "flex justify-between gap-3 "}>
@@ -144,6 +147,8 @@ export default function FormField({
           onChange={onChange}
           onKeyDown={onKeyDown}
           pattern={pattern}
+          min={min}
+          max={max}
           disabled={disabled}
         />
       )}

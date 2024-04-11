@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CognitiveData, DefaultCognitiveData } from "@/lib/types";
-import { generateChangeValidator, parseEvent } from "@/lib/functions"
+import { generateRangeValidator, parseEvent } from "@/lib/functions"
 import Dropdown from "@/components/ui/dropdown";
 import { useComboData } from "@/lib/hooks";
 import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";

@@ -1,21 +1,20 @@
 import { ENDPOINTS } from "@/app/constants";
 import { revalidateTag } from "next/cache";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { ChangeEvent, FocusEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
-export function generateChangeValidator({
+export function generateRangeValidator({
   min,
   max,
 }: {
   min: number,
   max: number,
 }) {
-  return (e: React.FocusEvent<HTMLInputElement>) => {
+  return (e: FocusEvent<HTMLInputElement>) => {
     const tgt = e.target
     const curr = Number(tgt.value)
-    if (curr < min) tgt.value = ""
-    if (curr > max) tgt.value = ""
+    if (curr < min || curr < max) e.preventDefault()
   }
 }
 
