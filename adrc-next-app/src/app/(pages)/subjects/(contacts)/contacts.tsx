@@ -124,10 +124,6 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const [isInformantActive, setIsInformantActive] = useState(false);
   const [isKinActive, setIsKinActive] = useState(false);
 
-  console.log("subject:", isSubjectActive);
-  console.log("informant:", isInformantActive);
-  console.log("kin:", isKinActive);
-
   const [contactsData, setContactsData, changeHandler] =
     useChangeHandler<ContactsData>(DefaultContactsData, ENDPOINTS.contacts);
 
@@ -223,438 +219,328 @@ export function PopupWindow({
   }, [subjectID]);
 
   return (
-    <div className="w-full h-full flex">
-      {reload && (
-        <div
-          className={
-            "w-full flex flex-col rounded-md p-4 space-y-5 border border-black bg-white"
-          }
-        >
-          <div id="first_row" className="flex flex-row gap-5">
-            <FormField
-              inputType="text"
-              labelName="contact_type"
-              labelPrompt="Contact Type"
-              labelStyles="text-sm pr-3"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles={
-                state !== "Subject"
-                  ? "w-fit border shadow-sm text-sm"
-                  : "w-fit border shadow-sm text-sm mr-3"
+    <div className="flex flex-col gap-5">
+      <div className="flex">
+        {reload && (
+          <div className="lg:flex flex-wrap w-full">
+            <div
+              className={
+                "lg:w-1/2 lg:mr-1 flex-1 rounded-md p-4 space-y-5 border border-black bg-white"
               }
-              defaultValue={currContacts["contact_type"]}
-              className="flex flex-1"
-            />
-            {state !== "Subject" && (
-              <Dropdown
-                labelName={"relationship_with_subject"}
-                labelPrompt={"Relationship"}
-                labelStyles="text-sm pr-3"
-                defaultValue={currContacts["relationship_with_subject"]}
-                datalist={ENUM_CONTACT_RELATIONSHIP}
-                onChange={changeHandler}
-                inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
-                className="w-1/2 flex"
-              />
-            )}
-          </div>
-
-          <div id="second_row" className="flex flex-row gap-5 flex-wrap">
-            <div className="flex flex-1 gap-3">
-              <Dropdown
-                labelName={"is_mailing_address_combo"}
-                labelPrompt={"Send ADRC Mail Here"}
-                labelStyles="text-sm pr-3"
-                defaultValue={currContacts.is_mailing_address_combo}
-                datalist={ENUM_YES_NO}
-                onChange={changeHandler}
-                inputStyles="text-clip overflow-hidden border shadow-sm text-sm"
-                className="flex flex-1"
-              />
-
-              {(state === "Informant" || state === "Next of Kin") && (
-                <FormField
-                  inputType="checkbox"
-                  labelName="live_with_subject"
-                  labelPrompt="Check if living with subject"
-                  labelStyles="w-[6rem] text-sm"
-                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP(
-                    {
-                      subject_contact_live_with_subject:
-                        currContacts.live_with_subject,
-                    }
-                  )}
-                  onChange={changeHandler}
-                  inputStyles="w-fit text-sm"
-                />
-              )}
-            </div>
-            <div className="flex flex-1 gap-3 mr-5">
-              <Dropdown
-                labelName={"agree_contact_for_scheduling_combo"}
-                labelPrompt={"Contact This Person For Scheduling?"}
-                labelStyles="text-sm pr-3"
-                defaultValue={currContacts.agree_contact_for_scheduling_combo}
-                datalist={ENUM_COMBO_YES_NO_UNKNOWN}
-                onChange={changeHandler}
-                inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
-                className="flex flex-1 "
-              />
-              {(state === "Informant" || state === "Next of Kin") && (
-                <FormField
-                  inputType="checkbox"
-                  labelName="autopsy_contact"
-                  labelPrompt="Autopsy Contact"
-                  labelStyles="text-sm w-[4rem]"
-                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP({
-                    autopsy_contact: currContacts.autopsy_contact,
-                  })}
-                  onChange={changeHandler}
-                  inputStyles="w-fit text-sm"
-                />
-              )}
-            </div>
-            {state == "Subject" && (
-              <div className="flex flex-row gap-4">
-                <Dropdown
-                  labelName={"salutation"}
-                  labelPrompt={"Salutation"}
-                  defaultValue={currContacts["salutation"]}
-                  datalist={ENUM_CONTACTS_SALUTATION}
-                  onChange={changeHandler}
-                  labelStyles="w-fit text-sm pr-3"
-                  inputStyles="w-fit text-clip overflow-hidden text-sm border shadow-sm"
-                  className="flex-1 flex"
-                />
-                <FormField
-                  inputType="checkbox"
-                  labelName="include_in_email_blasts"
-                  labelPrompt="email blast OK?"
-                  labelStyles="text-sm w-[7rem]"
-                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
-                    subject_contact_email_blast:
-                      currContacts.include_in_email_blasts,
-                  })}
-                  onChange={changeHandler}
-                  inputStyles="text-sm"
-                  className="flex flex-1 gap-2"
-                />
-              </div>
-            )}
-          </div>
-
-          <hr />
-
-          {(state === "Informant" || state === "Next of Kin") && (
-            <div id="third_row" className="flex flex-row gap-5 flex-wrap">
-              <div className="flex flex-1 gap-2">
-                <FormField
-                  inputType="text"
-                  labelName="first_name"
-                  labelPrompt="Name"
-                  placeholder="First"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  className="flex flex-1"
-                  inputStyles="w-fit text-sm border shadow-sm"
-                  labelStyles="w-[4rem] text-sm pr-3"
-                  defaultValue={currContacts["first_name"]}
-                />
-                <FormField
-                  inputType="text"
-                  labelName="middle_name"
-                  labelPrompt=""
-                  placeholder="Middle"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  className="flex flex-1"
-                  inputStyles="w-fit text-sm border shadow-sm"
-                  labelStyles="text-sm"
-                  defaultValue={currContacts["middle_name"]}
-                />
-                <FormField
-                  inputType="text"
-                  labelName="last_name"
-                  labelPrompt=""
-                  placeholder="Last"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  className="flex flex-1"
-                  inputStyles="text-sm border shadow-sm"
-                  labelStyles="text-sm"
-                  defaultValue={currContacts["last_name"]}
-                />
-              </div>
-              <div className="flex gap-3">
-                <Dropdown
-                  labelName={"salutation"}
-                  labelPrompt={"Salutation"}
-                  defaultValue={currContacts["salutation"]}
-                  datalist={ENUM_CONTACTS_SALUTATION}
-                  onChange={changeHandler}
-                  labelStyles="w-fit text-sm pr-3"
-                  inputStyles="w-fit text-clip overflow-hidden text-sm border shadow-sm"
-                  className="flex-1 flex"
-                />
-                <FormField
-                  inputType="checkbox"
-                  labelName="include_in_email_blasts"
-                  labelPrompt="email blast OK?"
-                  labelStyles="text-sm w-[7rem]"
-                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
-                    subject_contact_email_blast:
-                      currContacts.include_in_email_blasts,
-                  })}
-                  onChange={changeHandler}
-                  inputStyles="text-sm"
-                  className="flex flex-1 gap-2"
-                />
-              </div>
-            </div>
-          )}
-
-          <div id="fourth_row" className="flex flex-row w-full gap-5 flex-wrap">
-            <FormField
-              inputType="text"
-              labelName="email_primary"
-              labelPrompt="Email 1"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-[4rem] text-sm pr-3"
-              defaultValue={currContacts["email_primary"]}
-              className="flex flex-1"
-            />
-            <FormField
-              inputType="text"
-              labelName="email_secondary"
-              labelPrompt="Email 2"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm pr-3"
-              defaultValue={currContacts["email_secondary"]}
-              className="flex flex-1"
-            />
-          </div>
-
-          <div id="fifth_row" className="flex flex-row w-full gap-5 flex-wrap">
-            <FormField
-              inputType="text"
-              labelName="address_street1"
-              labelPrompt="Street 1"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-[4rem] text-sm pr-3"
-              defaultValue={currContacts["address_street1"]}
-              className="flex flex-1"
-            />
-            <FormField
-              inputType="text"
-              labelName="address_street2"
-              labelPrompt="Street 2"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm pr-3"
-              defaultValue={currContacts["address_street2"]}
-              className="flex flex-1"
-            />
-            {/* <FormField
-              inputType="text"
-              labelName="address_city"
-              labelPrompt="City"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-fit text-sm border shadow-sm"
-              labelStyles="w-fit text-sm pr-3"
-              defaultValue={currContacts["address_city"]}
-              className="flex flex-1"
-            />
-            <Dropdown
-              labelName={"address_state"}
-              labelPrompt={"State"}
-              defaultValue={currContacts["address_state"]}
-              datalist={ENUM_STATES_ABBREV}
-              onChange={changeHandler}
-              inputStyles="w-12 text-clip overflow-hidden text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
-            />
-            <FormField
-              inputType="number"
-              labelName="address_zip"
-              labelPrompt="Zip"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-12 text-sm border shadow-sm"
-              labelStyles="w-fit text-sm"
-              defaultValue={currContacts["address_zip"]}
-            /> */}
-          </div>
-
-          <div id="_row" className="flex flex-row gap-8 flex-wrap">
-            <div className="flex flex-1 gap-3 flex-row">
-              <FormField
-                inputType="text"
-                labelName="address_city"
-                labelPrompt="City"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-[4rem] text-sm pr-3"
-                defaultValue={currContacts["address_city"]}
-                className="flex flex-1"
-              />
-              <Dropdown
-                labelName={"address_state"}
-                labelPrompt={"State"}
-                defaultValue={currContacts["address_state"]}
-                datalist={ENUM_STATES_ABBREV}
-                onChange={changeHandler}
-                inputStyles="w-12 text-clip overflow-hidden text-sm border shadow-sm"
-                labelStyles="w-fit text-sm"
-              />
-              <FormField
-                inputType="number"
-                labelName="address_zip"
-                labelPrompt="Zip"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-[4rem] text-sm border shadow-sm"
-                labelStyles="w-fit text-sm"
-                defaultValue={currContacts["address_zip"]}
-              />
-            </div>
-            <div className="flex flex-1 gap-3 flex-row">
-              <FormField
-                inputType="text"
-                labelName="phone_primary"
-                labelPrompt="Phone Primary"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-fit text-sm pr-3"
-                defaultValue={currContacts["phone_primary"]}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="checkbox"
-                labelName="phone_primary_mobile"
-                labelPrompt="Phone Primary Mobile"
-                labelStyles="w-[7rem] text-sm"
-                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE({
-                  phone_primary_mobile: currContacts.phone_primary_mobile,
-                })}
-                onChange={changeHandler}
-                inputStyles="w-fit text-sm"
-              />
-            </div>
-            <div className="flex flex-1 gap-3 flex-row">
-              <FormField
-                inputType="text"
-                labelName="phone_alt"
-                labelPrompt="Phone Alt"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-fit text-sm pr-3"
-                defaultValue={currContacts["phone_alt"]}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="checkbox"
-                labelName="phone_alt_mobile"
-                labelPrompt="Phone Alt Mobile"
-                labelStyles="w-[4rem] text-sm"
-                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
-                  phone_alt_mobile: currContacts.phone_alt_mobile,
-                })}
-                onChange={changeHandler}
-                inputStyles="w-fit text-sm"
-              />
-            </div>
-          </div>
-
-          {/* <div id="sixth_row" className="flex flex-row gap-8 flex-wrap">
-            <div className="flex flex-1 gap-3 flex-row">
-              <FormField
-                inputType="text"
-                labelName="phone_primary"
-                labelPrompt="Phone Primary"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-fit text-sm pr-3"
-                defaultValue={currContacts["phone_primary"]}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="checkbox"
-                labelName="phone_primary_mobile"
-                labelPrompt="Phone Primary Mobile"
-                labelStyles="w-[7rem] text-sm"
-                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE({
-                  phone_primary_mobile: currContacts.phone_primary_mobile,
-                })}
-                onChange={changeHandler}
-                inputStyles="w-fit text-sm"
-              />
-            </div>
-            <div className="flex flex-1 gap-3 flex-row">
-              <FormField
-                inputType="text"
-                labelName="phone_alt"
-                labelPrompt="Phone Alt"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-fit text-sm border shadow-sm"
-                labelStyles="w-fit text-sm pr-3"
-                defaultValue={currContacts["phone_alt"]}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="checkbox"
-                labelName="phone_alt_mobile"
-                labelPrompt="Phone Alt Mobile"
-                labelStyles="w-[4rem] text-sm"
-                checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
-                  phone_alt_mobile: currContacts.phone_alt_mobile,
-                })}
-                onChange={changeHandler}
-                inputStyles="w-fit text-sm"
-              />
-            </div>
-          </div> */}
-
-          <hr />
-
-          <div id="seventh_row" className="flex flex-row space-x-3 w-full pt-2">
-            <FormField
-              inputType="text"
-              labelName="comment"
-              labelPrompt="Comment"
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              inputStyles="w-full text-sm border shadow-sm"
-              labelStyles="w-fit text-sm pr-3"
-              defaultValue={currContacts["comment"]}
-              className="flex flex-1"
-            />
-          </div>
-
-          <div className="flex justify-center items-center mb-4">
-            <button
-              className="bg-black text-white flex justify-center rounded-3xl tn btn-padding w-1/3"
-              onClick={() => togglePopup("Close")}
             >
-              {" "}
-              CLOSE{" "}
-            </button>
+              <div id="first_row" className="flex flex-col gap-5">
+                <div className="flex flex-col gap-5">
+                  <FormField
+                    inputType="text"
+                    labelName="contact_type"
+                    labelPrompt="Contact Type"
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-fit border shadow-sm text-sm"
+                    defaultValue={currContacts["contact_type"]}
+                    className="flex flex-1"
+                  />
+                  {state !== "Subject" && (
+                    <Dropdown
+                      labelName={"relationship_with_subject"}
+                      labelPrompt={"Relationship"}
+                      labelStyles="w-[7rem] text-sm pr-3"
+                      defaultValue={currContacts["relationship_with_subject"]}
+                      datalist={ENUM_CONTACT_RELATIONSHIP}
+                      onChange={changeHandler}
+                      inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
+                      className="flex flex-1"
+                    />
+                  )}
+                </div>
+                <div id="second_row" className="flex flex-row gap-3 flex-wrap">
+                  <Dropdown
+                    labelName={"is_mailing_address_combo"}
+                    labelPrompt={"Send ADRC Mail Here"}
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    defaultValue={currContacts.is_mailing_address_combo}
+                    datalist={ENUM_YES_NO}
+                    onChange={changeHandler}
+                    inputStyles="text-clip overflow-hidden border shadow-sm text-sm"
+                    className="flex flex-1"
+                  />
+
+                  {(state === "Informant" || state === "Next of Kin") && (
+                    <FormField
+                      inputType="checkbox"
+                      labelName="live_with_subject"
+                      labelPrompt="Check if living with subject"
+                      labelStyles="w-[6rem] text-sm"
+                      checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP(
+                        {
+                          subject_contact_live_with_subject:
+                            currContacts.live_with_subject,
+                        }
+                      )}
+                      onChange={changeHandler}
+                      inputStyles="w-fit text-sm"
+                    />
+                  )}
+                </div>
+                <div className="flex gap-3">
+                  <Dropdown
+                    labelName={"agree_contact_for_scheduling_combo"}
+                    labelPrompt={"Contact This Person For Scheduling?"}
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    defaultValue={
+                      currContacts.agree_contact_for_scheduling_combo
+                    }
+                    datalist={ENUM_COMBO_YES_NO_UNKNOWN}
+                    onChange={changeHandler}
+                    inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
+                    className="flex flex-1 "
+                  />
+                  {(state === "Informant" || state === "Next of Kin") && (
+                    <FormField
+                      inputType="checkbox"
+                      labelName="autopsy_contact"
+                      labelPrompt="Autopsy Contact"
+                      labelStyles="text-sm w-[4rem]"
+                      checkOptionsMap={CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP({
+                        autopsy_contact: currContacts.autopsy_contact,
+                      })}
+                      onChange={changeHandler}
+                      inputStyles="w-fit text-sm mr-8"
+                    />
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-5">
+                <FormField
+                  inputType="text"
+                  labelName="comment"
+                  labelPrompt="Comment"
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  inputStyles="w-full text-sm border shadow-sm"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  defaultValue={currContacts["comment"]}
+                  className="flex flex-1"
+                />
+              </div>
+            </div>
+
+            <div
+              className={
+                "lg:w-1/2 lg:ml-1 -lg:mt-2 flex-1 flex-col rounded-md p-4 space-y-5 border border-black bg-white"
+              }
+            >
+              <div className="flex flex-row gap-3">
+                <Dropdown
+                  labelName={"salutation"}
+                  labelPrompt={"Salutation"}
+                  defaultValue={currContacts["salutation"]}
+                  datalist={ENUM_CONTACTS_SALUTATION}
+                  onChange={changeHandler}
+                  labelStyles="w-[5rem] text-sm pr-3"
+                  inputStyles="w-fit text-clip overflow-hidden text-sm border shadow-sm"
+                  className="flex-1 flex"
+                />
+              </div>
+              {(state === "Informant" || state === "Next of Kin") && (
+                <div id="third_row" className="flex flex-row flex-wrap">
+                  <div className="flex text-sm w-[5rem]">Name</div>
+                  <div className="flex flex-row flex-1 gap-2 flex-wrap">
+                    <FormField
+                      inputType="text"
+                      labelName="first_name"
+                      labelPrompt=""
+                      placeholder="First"
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      className="flex flex-1"
+                      inputStyles="w-fit text-sm border shadow-sm"
+                      labelStyles="text-sm"
+                      defaultValue={currContacts["first_name"]}
+                    />
+                    <FormField
+                      inputType="text"
+                      labelName="middle_name"
+                      labelPrompt=""
+                      placeholder="Middle"
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      className="flex flex-1"
+                      inputStyles="w-fit text-sm border shadow-sm"
+                      labelStyles="text-sm"
+                      defaultValue={currContacts["middle_name"]}
+                    />
+                    <FormField
+                      inputType="text"
+                      labelName="last_name"
+                      labelPrompt=""
+                      placeholder="Last"
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      className="flex flex-1"
+                      inputStyles="text-sm border shadow-sm"
+                      labelStyles="text-sm"
+                      defaultValue={currContacts["last_name"]}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div id="fifth_row" className="flex flex-row flex-wrap">
+                <div className="flex text-sm w-[5rem]">Address</div>
+                <div className="flex flex-row flex-1 gap-2 flex-wrap">
+                <FormField
+                  inputType="text"
+                  labelName="address_street1"
+                    labelPrompt=""
+                    placeholder="Street 1"
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  inputStyles="w-fit text-sm border shadow-sm"
+                    labelStyles="text-sm"
+                  defaultValue={currContacts["address_street1"]}
+                  className="flex flex-1"
+                />
+                <FormField
+                  inputType="text"
+                  labelName="address_street2"
+                    labelPrompt=""
+                    placeholder="Street 2"
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  inputStyles="w-fit text-sm border shadow-sm"
+                    labelStyles="w-fit text-sm"
+                  defaultValue={currContacts["address_street2"]}
+                  className="flex flex-1"
+                />
+                  <FormField
+                    inputType="text"
+                    labelName="address_city"
+                    labelPrompt=""
+                    placeholder="City"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-[6rem] text-sm border shadow-sm"
+                    labelStyles="text-sm"
+                    defaultValue={currContacts["address_city"]}
+                    className="flex flex-1"
+                  />
+                  <Dropdown
+                    labelName={"address_state"}
+                    labelPrompt={""}
+                    defaultValue={currContacts["address_state"]}
+                    datalist={ENUM_STATES_ABBREV}
+                    onChange={changeHandler}
+                    inputStyles="w-14 text-clip overflow-hidden text-sm border shadow-sm"
+                    labelStyles="text-sm"
+                    className="gap-0"
+                    placeholder="State"
+                  />
+                  <FormField
+                    inputType="number"
+                    labelName="address_zip"
+                    labelPrompt=""
+                    placeholder="Zip"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-[4rem] text-sm border shadow-sm"
+                    labelStyles="w-fit text-sm"
+                    defaultValue={currContacts["address_zip"]}
+                    className="gap-0"
+                  />
+                </div>
+              </div>
+
+              <div
+                id="fourth_row"
+                className="flex flex-row w-full gap-3 flex-wrap"
+              >
+                <FormField
+                  inputType="text"
+                  labelName="email_primary"
+                  labelPrompt="Email 1"
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  inputStyles="w-[10rem] text-sm border shadow-sm pr-1"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  defaultValue={currContacts["email_primary"]}
+                  className="flex flex-1"
+                />
+                <FormField
+                  inputType="checkbox"
+                  labelName="include_in_email_blasts"
+                  labelPrompt="Email blast OK?"
+                  labelStyles="text-sm w-[7rem]"
+                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
+                    subject_contact_email_blast:
+                      currContacts.include_in_email_blasts,
+                  })}
+                  onChange={changeHandler}
+                  inputStyles="text-sm pr-12"
+                  className="gap-0"
+                />
+              </div>
+
+              <div id="_row" className="flex flex-row gap-5 flex-wrap">
+                <div className="flex flex-1 gap-3 flex-row">
+                  <FormField
+                    inputType="text"
+                    labelName="phone_primary"
+                    labelPrompt="Phone Primary"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-fit text-sm border shadow-sm"
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    defaultValue={currContacts["phone_primary"]}
+                    className="flex flex-1"
+                  />
+                  <FormField
+                    inputType="checkbox"
+                    labelName="phone_primary_mobile"
+                    labelPrompt="Phone Primary Mobile"
+                    labelStyles="w-[10rem] text-sm"
+                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE(
+                      {
+                        phone_primary_mobile: currContacts.phone_primary_mobile,
+                      }
+                    )}
+                    onChange={changeHandler}
+                    inputStyles="w-fit text-sm"
+                    className="gap-0"
+                  />
+                </div>
+                <div className="flex flex-1 gap-3 flex-row">
+                  <FormField
+                    inputType="text"
+                    labelName="phone_alt"
+                    labelPrompt="Phone Alt"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-fit text-sm border shadow-sm"
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    defaultValue={currContacts["phone_alt"]}
+                    className="flex flex-1"
+                  />
+                  <FormField
+                    inputType="checkbox"
+                    labelName="phone_alt_mobile"
+                    labelPrompt="Phone Alt Mobile"
+                    labelStyles="w-[8rem] text-sm"
+                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
+                      phone_alt_mobile: currContacts.phone_alt_mobile,
+                    })}
+                    onChange={changeHandler}
+                    inputStyles="w-fit text-sm mr-8"
+                    className="gap-0"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

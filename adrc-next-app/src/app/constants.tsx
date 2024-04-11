@@ -426,7 +426,7 @@ export const LANGUAGES = [
 export type Language = typeof LANGUAGES[number]
 
 export const ENUM_STATES_ABBREV = {
-  0: '',
+  0: 'State',
   1: 'AL',
   2: 'AK',
   3: 'AZ',
