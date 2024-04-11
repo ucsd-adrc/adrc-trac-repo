@@ -239,40 +239,19 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       </div>
       
-      {/* <div className='w-fit h-fit relative'>
+      <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
-        labelPrompt="Scheduling impacted by co-enrollment in other studies:"
+        labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
         labelStyles="w-[26rem]"
-        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" placeholder='Only add scheduling relevant notes'
+        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" 
+        placeholder='Only add scheduling relevant notes'
         className="flex-1 grid"
         defaultValue={""}
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
-      </div> */}
-
-      <div className="mb-4 flex flex-row space-x-3 items-center ">
-        <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
-          {"i"}
-          <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
-            <div>Only add scheduling relevant notes</div>
-          </Tooltip>
-        </div>
-        <div className="flex w-fit pr-3">
-          <FormField
-          inputType="textarea"
-          labelName="scheduling_impacted_by_coenrollment_in_other_studies"
-          labelPrompt="Scheduling impacted by co-enrollment in other studies:"
-          labelStyles="w-[26rem]"
-          inputStyles="w-full max-w-[25rem] p-1"
-          className="flex-1 grid"
-          defaultValue={""}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-          />  
-        </div>
       </div>
     </div>
   );
