@@ -360,16 +360,22 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
 })
 
-export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU = ({
   require_pet_tau,
-  require_pet_amyloid,
 }: {
   require_pet_tau: boolean,
-  require_pet_amyloid: boolean,
 }) => ({
   "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
+})
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID = ({
+  require_pet_amyloid,
+}: {
+  require_pet_amyloid: boolean,
+}) => ({
   "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
 })
+
 
 export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_blood_work,
