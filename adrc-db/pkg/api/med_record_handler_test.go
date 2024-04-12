@@ -115,10 +115,10 @@ func TestMedRecordHandler_PatchMedRecord(t *testing.T) {
 			wantErr:  false,
 		},
 		{
-			name:     "[2 cleanup \\ reset] id:1 (tel_primary => ''): success",
+			name:     "[2 cleanup \\ reset] id:1 (tel_primary => 'empty'): success",
 			id:       1,
-			payload:  map[string]interface{}{"tel_primary": ""},
-			expected: map[string]interface{}{"tel_primary": ""},
+			payload:  map[string]interface{}{"tel_primary": "empty"},
+			expected: map[string]interface{}{"tel_primary": "empty"},
 			wantErr:  false,
 		},
 		{

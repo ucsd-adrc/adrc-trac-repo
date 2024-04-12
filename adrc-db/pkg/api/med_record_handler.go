@@ -97,13 +97,13 @@ func (handler *MedRecordHandler) PostMedRecord(w http.ResponseWriter, r *http.Re
 		return
 	}
 
-	id, err := handler.medrecordClient.Create(medRecord)
+	resMedRecord, err := handler.medrecordClient.Create(medRecord)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PostRecordRenderer(id))
+	render.Render(w, r, domain.PostRecordRenderer(resMedRecord))
 }
 
 func (handler *MedRecordHandler) DeleteMedRecord(w http.ResponseWriter, r *http.Request) {

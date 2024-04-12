@@ -28,7 +28,7 @@ type MedRecord struct {
 type MedRecordAccessor interface {
 	ReadBySubjectID(subjId int64) ([]MedRecord, error)
 	Update(id int64, medRecord MedRecord, fields []string) (MedRecord, error)
-	Create(medRecord MedRecord) (int64, error)
+	Create(medRecord MedRecord) (MedRecord, error)
 	DeleteByID(id int64) error
 }
 
@@ -39,9 +39,9 @@ func GetRecordsRenderer(records []MedRecord) render.Renderer {
 	}
 }
 
-func PostRecordRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostRecordRenderer(medRecord MedRecord) render.Renderer {
+	return &patchRenderer[MedRecord]{
+		Data:           medRecord,
 		HTTPStatusCode: 201,
 	}
 }

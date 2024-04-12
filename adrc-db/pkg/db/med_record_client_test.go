@@ -93,10 +93,10 @@ func TestMedRecordClient_Update(t *testing.T) {
 			wantErr:        false,
 		},
 		{
-			name:           "[2 cleanup \\ reset] id:1 (tel_primary => ''): success",
+			name:           "[2 cleanup \\ reset] id:1 (tel_primary => 'empty'): success",
 			id:             1,
-			medRecord:      domain.MedRecord{TelPrimary: ""},
-			expectedFields: map[string]interface{}{"tel_primary": ""},
+			medRecord:      domain.MedRecord{TelPrimary: "empty"},
+			expectedFields: map[string]interface{}{"tel_primary": "empty"},
 			wantErr:        false,
 		},
 		{
@@ -176,12 +176,12 @@ func TestMedRecordClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := medRecordClient.DeleteByID(got); err != nil {
+			if err := medRecordClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestMedRecordClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 

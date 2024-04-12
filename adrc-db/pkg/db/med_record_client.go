@@ -47,7 +47,9 @@ type medrecordClient struct {
 }
 
 // Create implements domain.MedRecordAccessor.
-func (client medrecordClient) Create(medRecord domain.MedRecord) (int64, error) {
+func (client medrecordClient) Create(medRecord domain.MedRecord) (domain.MedRecord, error) {
+	emptyMedRecord := domain.MedRecord{}
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, medRecord, map[string][][]string{
@@ -55,10 +57,12 @@ func (client medrecordClient) Create(medRecord domain.MedRecord) (int64, error) 
 		medrecordTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("medrecordClient.Create: %s", err)
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Create: %s", err)
 	}
 
-	return newIDMap[medrecordTablename], nil
+	id := newIDMap[medrecordTablename]
+
+	return client.readByID(id)
 }
 
 // Delete implements domain.MedRecordAccessor.
