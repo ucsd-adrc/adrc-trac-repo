@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
+import Navigator from "@/components/ui/navigator";
+
 import {
   CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP,
-  CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP,
   CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP,
   CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP,
   ENUM_CONTACTS_SALUTATION,
@@ -16,113 +17,15 @@ import {
   ENUM_STATES_ABBREV,
   ENUM_YES_NO,
   ENUM_COMBO_YES_NO_UNKNOWN,
-  ENUM_CONTACT_PREF_PHONE,
   ENUM_CONTACT_RELATIONSHIP,
-  ENUM_CONTACT_FACILITY_TYPE,
 } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
-export function SubjectInfoButton({
-  onClick,
-  isSubjectActive,
-}: {
-  onClick: () => void;
-  isSubjectActive: boolean;
-}) {
-  return (
-    <button
-      className={
-        isSubjectActive
-          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-blue-200 bg-blue-200"
-          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-blue-200"
-      }
-      onClick={onClick}
-    >
-      {" "}
-      Subject{" "}
-    </button>
-  );
-}
-
-export function InformantInfoButton({
-  onClick,
-  isInformantActive,
-}: {
-  onClick: () => void;
-  isInformantActive: boolean;
-}) {
-  return (
-    <button
-      className={
-        isInformantActive
-          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-green-100 bg-green-100"
-          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-green-100"
-      }
-      onClick={onClick}
-    >
-      {" "}
-      Informant{" "}
-    </button>
-  );
-}
-
-export function KinInfoButton({
-  onClick,
-  isKinActive,
-}: {
-  onClick: () => void;
-  isKinActive: boolean;
-}) {
-  return (
-    <button
-      className={
-        isKinActive
-          ? "flex justify-center border border-black rounded-lg py-2 px-5 hover:bg-purple-200 bg-purple-200"
-          : "flex justify-center border border-black rounded-lg bg-gray-100 py-2 px-5 hover:bg-purple-200"
-      }
-      onClick={onClick}
-    >
-      {" "}
-      Autopsy Contact{" "}
-    </button>
-  );
-}
-
 export function Contacts({ subjectID }: { subjectID: number }) {
-  const togglePopup = (state: string) => {
-    if (state === "Close") {
-      setShowPopup(false);
-    } else {
-      setShowPopup(true);
-      setContactType(state);
-      if (state == "Subject") {
-        setIsSubjectActive(true);
-        setIsInformantActive(false);
-        setIsKinActive(false);
-      }
-      if (state == "Informant") {
-        setIsSubjectActive(false);
-        setIsInformantActive(true);
-        setIsKinActive(false);
-      }
-      if (state == "Next of Kin") {
-        setIsSubjectActive(false);
-        setIsInformantActive(false);
-        setIsKinActive(true);
-      }
-    }
-    setReload(false);
-  };
-  const [showPopup, setShowPopup] = useState(true);
   const [contactType, setContactType] = useState("Subject");
   const [reload, setReload] = useState(true);
-  const [isSubjectActive, setIsSubjectActive] = useState(
-    contactType == "Subject"
-  );
-  const [isInformantActive, setIsInformantActive] = useState(false);
-  const [isKinActive, setIsKinActive] = useState(false);
 
   const [contactsData, setContactsData, changeHandler] =
     useChangeHandler<ContactsData>(DefaultContactsData, ENDPOINTS.contacts);
@@ -156,39 +59,50 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     })();
   }, [setContactsData, subjectID, reload]);
 
+  const CONTACT_TABS = {
+    Subject: () => (
+      <PopupWindow
+        SetReload={setReload}
+        subjectID={subjectID}
+        reload={reload}
+        state={"Subject"}
+        currContacts={contactsData}
+        changeHandler={changeHandler}
+      />
+    ),
+    Informant: () => (
+      <PopupWindow
+        SetReload={setReload}
+        subjectID={subjectID}
+        reload={reload}
+        state={"Informant"}
+        currContacts={contactsData}
+        changeHandler={changeHandler}
+      />
+    ),
+    "Autospy Contact": () => (
+      <PopupWindow
+        SetReload={setReload}
+        subjectID={subjectID}
+        reload={reload}
+        state={"Next of Kin"}
+        currContacts={contactsData}
+        changeHandler={changeHandler}
+      />
+    ),
+  } as const;
+  type ALLOWED_CONTACTS_TABS = keyof typeof CONTACT_TABS;
+
   return (
     <div className="my-5 space-y-5">
-      <div className="flex space-x-5">
-        <div>
-          <SubjectInfoButton
-            onClick={() => togglePopup("Subject")}
-            isSubjectActive={isSubjectActive}
-          />
-        </div>
-        <div>
-          <InformantInfoButton
-            onClick={() => togglePopup("Informant")}
-            isInformantActive={isInformantActive}
-          />
-        </div>
-        <div>
-          <KinInfoButton
-            onClick={() => togglePopup("Next of Kin")}
-            isKinActive={isKinActive}
-          />
-        </div>
-      </div>
-      {showPopup && contactType && (
-        <PopupWindow
-          SetReload={setReload}
-          subjectID={subjectID}
-          reload={reload}
-          togglePopup={togglePopup}
-          state={contactType}
-          currContacts={contactsData}
-          changeHandler={changeHandler}
-        />
-      )}
+      <Navigator<ALLOWED_CONTACTS_TABS>
+        defaultTab={"Subject"}
+        tabMappings={CONTACT_TABS}
+        className="px-5 w-full bg-transparent"
+        selectionClass=""
+        setReload={setReload}
+        isContactsTab
+      />
     </div>
   );
 }
@@ -198,7 +112,6 @@ export function PopupWindow({
   subjectID,
   reload,
   currContacts,
-  togglePopup,
   state,
   changeHandler,
 }: {
@@ -206,7 +119,6 @@ export function PopupWindow({
   subjectID: number;
   reload: boolean;
   currContacts: ContactsData;
-  togglePopup: (state: string) => void;
   state: string;
   changeHandler?: (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
@@ -219,8 +131,8 @@ export function PopupWindow({
   }, [subjectID]);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex">
+    <div className="flex flex-col gap-5 w-full">
+      <div className="flex w-full">
         {reload && (
           <div className="lg:flex flex-wrap w-full border border-black bg-white rounded-md p-4">
             <div
@@ -444,7 +356,7 @@ export function PopupWindow({
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                     inputStyles="w-fit border shadow-sm text-sm"
-                    defaultValue={currContacts["contact_type"]}
+                    defaultValue={state}
                     className="flex flex-1"
                   />
                   {state !== "Subject" && (
