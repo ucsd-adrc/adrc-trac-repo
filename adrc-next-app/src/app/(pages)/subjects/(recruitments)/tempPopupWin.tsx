@@ -7,11 +7,6 @@ export const PopupWindow:React.FC<{
   newRow: MedRecordData
   physicianDropdown: {[key: number] : string},
   }> = ({ changeHandler, newRow, physicianDropdown }) => {
-
-    const changeHandlerEdit = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-      changeHandler(event)
-    }
-
     return (
 
     <Dropdown
@@ -21,7 +16,7 @@ export const PopupWindow:React.FC<{
       datalist={physicianDropdown}
       defaultValue={(newRow as any)['staff_id']}
       inputStyles="w-40 text-clip overflow-hidden"
-      onChange={changeHandlerEdit}
+      onChange={changeHandler}
       byID
     />
     )
