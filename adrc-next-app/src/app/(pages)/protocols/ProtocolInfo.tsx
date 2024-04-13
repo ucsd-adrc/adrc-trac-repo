@@ -356,16 +356,18 @@ export function ProtocolInfo({
         <h2>Study Procedures to be performed (check all that apply)</h2>
         <div className="border border-blue-700 p-5 space-y-5">
           <div className="flex flex-row gap-5">
-          <div className="flex gap-1">
-              <input
-                type="checkbox"
-                name="require_mri"
-                id="mriProcedure"
-                defaultChecked={protocolInfoData.require_mri}
-                onChange={changeHandler}
-              />
-              <label htmlFor="mriProcedure">MRI</label>
-            </div>
+            <FormField
+              inputType="checkbox"
+              labelName="reqRow1"
+              labelPrompt=""
+              labelStyles="hidden"
+              checkOptionsMap={{
+                'require_mri': {
+                  label: 'MRI',
+                  checked: protocolInfoData.require_mri,
+                }
+              }}
+            />
             <Dropdown
               labelName="scanner_type_combo"
               labelPrompt="Scanner Type"
