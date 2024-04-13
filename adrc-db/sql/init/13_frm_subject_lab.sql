@@ -291,6 +291,8 @@ BEGIN
     IF NEW.protocol_id = 277 THEN
         PERFORM adrc.UPDATE_LAB_PWV_STATUS(NEW.subject_id, NEW.protocol_id, CURRENT_DATE);
     END IF;
+
+    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
