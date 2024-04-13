@@ -122,12 +122,14 @@ BEGIN
             protocol_id,
             scan_available,
             combo_scanner_type,
+            scanned_date,
             combo_scanner_location
         ) VALUES (
             param_subject_id,
             param_protocol_id,
             'Yes',
             param_combo_scanner_type,
+            param_scanned_date,
             param_combo_scanner_location
         );
     END IF;
