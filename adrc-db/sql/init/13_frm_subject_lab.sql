@@ -102,3 +102,113 @@ ALTER TABLE adrc.tbl_subject_lab_pwv
 
 ALTER TABLE adrc.tbl_subject_lab_amyloid
     OWNER TO "adrc-admin";
+
+CREATE OR REPLACE FUNCTION UPDATE_LAB_MRI_STATUS(
+    param_subject_id DOUBLE PRECISION,
+    param_protocol_id DOUBLE PRECISION,
+    param_combo_scanner_type VARCHAR(255),
+    param_combo_scanner_location VARCHAR(255),
+    param_scanned_date DATE
+) RETURNS VOID AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM tbl_subject_lab_mri
+        WHERE 
+            protocol_id = param_protocol_id AND
+            subject_id = param_subject_id
+    ) THEN
+        INSERT INTO tbl_subject_lab_mri (
+            subject_id,
+            protocol_id,
+            scan_available,
+            combo_scanner_type,
+            combo_scanner_location,
+        ) VALUES (
+            param_subject_id,
+            param_protocol_id,
+            'Yes',
+            param_combo_scanner_type,
+            param_combo_scanner_location
+        );
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION UPDATE_LAB_PET_STATUS(
+    param_subject_id DOUBLE PRECISION,
+    param_protocol_id DOUBLE PRECISION,
+    param_combo_scanner_type VARCHAR(255),
+    param_combo_scanner_location VARCHAR(255),
+    param_scanned_date DATE
+) RETURNS VOID AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM tbl_subject_lab_amyloid
+        WHERE 
+            protocol_id = param_protocol_id AND
+            subject_id = param_subject_id
+    ) THEN
+        INSERT INTO tbl_subject_lab_amyloid (
+            subject_id,
+            protocol_id,
+            scanned_date
+        ) VALUES (
+            param_subject_id,
+            param_protocol_id,
+            param_scanned_date
+        );
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION UPDATE_LAB_LP_STATUS(
+    param_subject_id DOUBLE PRECISION,
+    param_protocol_id DOUBLE PRECISION,
+    param_extracted_date DATE
+) RETURNS VOID AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM tbl_subject_lab_lp
+        WHERE 
+            protocol_id = param_protocol_id AND
+            subject_id = param_subject_id
+    ) THEN
+        INSERT INTO tbl_subject_lab_lp (
+            subject_id,
+            protocol_id,
+            css_extracted,
+            extracted_date
+        ) VALUES (
+            param_subject_id,
+            param_protocol_id,
+            99,
+            param_extracted_date
+        );
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION UPDATE_LAB_PWV_STATUS(
+    param_subject_id DOUBLE PRECISION,
+    param_protocol_id DOUBLE PRECISION,
+    param_test_date DATE
+) RETURNS VOID AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM tbl_subject_lab_pwv
+        WHERE 
+            protocol_id = param_protocol_id AND
+            subject_id = param_subject_id
+    ) THEN
+        INSERT INTO tbl_subject_lab_pwv (
+            subject_id,
+            protocol_id,
+            test_date
+        ) VALUES (
+            param_subject_id,
+            param_protocol_id,
+            param_test_date
+        );
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
