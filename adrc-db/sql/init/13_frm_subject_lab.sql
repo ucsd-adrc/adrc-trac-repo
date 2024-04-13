@@ -103,7 +103,7 @@ ALTER TABLE adrc.tbl_subject_lab_pwv
 ALTER TABLE adrc.tbl_subject_lab_amyloid
     OWNER TO "adrc-admin";
 
-CREATE OR REPLACE FUNCTION UPDATE_LAB_MRI_STATUS(
+CREATE OR REPLACE FUNCTION adrc.UPDATE_LAB_MRI_STATUS(
     param_subject_id DOUBLE PRECISION,
     param_protocol_id DOUBLE PRECISION,
     param_combo_scanner_type VARCHAR(255),
@@ -112,7 +112,7 @@ CREATE OR REPLACE FUNCTION UPDATE_LAB_MRI_STATUS(
 ) RETURNS VOID AS $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM tbl_subject_lab_mri
+        SELECT 1 FROM adrc.tbl_subject_lab_mri
         WHERE 
             protocol_id = param_protocol_id AND
             subject_id = param_subject_id
@@ -136,7 +136,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION UPDATE_LAB_PET_STATUS(
+CREATE OR REPLACE FUNCTION adrc.UPDATE_LAB_PET_STATUS(
     param_subject_id DOUBLE PRECISION,
     param_protocol_id DOUBLE PRECISION,
     param_combo_scanner_type VARCHAR(255),
@@ -145,7 +145,7 @@ CREATE OR REPLACE FUNCTION UPDATE_LAB_PET_STATUS(
 ) RETURNS VOID AS $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM tbl_subject_lab_amyloid
+        SELECT 1 FROM adrc.tbl_subject_lab_amyloid
         WHERE 
             protocol_id = param_protocol_id AND
             subject_id = param_subject_id
@@ -163,14 +163,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION UPDATE_LAB_LP_STATUS(
+CREATE OR REPLACE FUNCTION adrc.UPDATE_LAB_LP_STATUS(
     param_subject_id DOUBLE PRECISION,
     param_protocol_id DOUBLE PRECISION,
     param_extracted_date DATE
 ) RETURNS VOID AS $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM tbl_subject_lab_lp
+        SELECT 1 FROM adrc.tbl_subject_lab_lp
         WHERE 
             protocol_id = param_protocol_id AND
             subject_id = param_subject_id
@@ -190,14 +190,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION UPDATE_LAB_PWV_STATUS(
+CREATE OR REPLACE FUNCTION adrc.UPDATE_LAB_PWV_STATUS(
     param_subject_id DOUBLE PRECISION,
     param_protocol_id DOUBLE PRECISION,
     param_test_date DATE
 ) RETURNS VOID AS $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM tbl_subject_lab_pwv
+        SELECT 1 FROM adrc.tbl_subject_lab_pwv
         WHERE 
             protocol_id = param_protocol_id AND
             subject_id = param_subject_id
@@ -228,19 +228,19 @@ BEGIN
     -- insert template record into MRI table if none exist
     -- imply scanner_type and scanner_location from this protocol
     SELECT
-        require_mri,
+        A.require_mri,
         scanner_type_combo,
         scanner_location
     INTO
         require_mri,
         combo_scanner_type,
         combo_scanner_location
-    FROM tbl_protocol
+    FROM adrc.tbl_protocol AS A
     WHERE
-        protocol_id = NEW.protocol_id AND 
-        require_mri;
+        A.id = NEW.protocol_id AND 
+        A.require_mri;
     IF require_mri THEN
-        PERFORM UPDATE_LAB_MRI_STATUS(
+        PERFORM adrc.UPDATE_LAB_MRI_STATUS(
             NEW.subject_id, 
             NEW.protocol_id, 
             combo_scanner_type, 
@@ -251,17 +251,17 @@ BEGIN
 
     -- insert template record into PET table if none exist
     SELECT
-        require_pet_amyloid,
-        require_pet_tau
+        A.require_pet_amyloid,
+        A.require_pet_tau
     INTO
         require_pet_amyloid,
         require_pet_tau
-    FROM tbl_protocol
+    FROM adrc.tbl_protocol AS A
     WHERE
-        protocol_id = NEW.protocol_id AND
-        require_pet_amyloid OR require_pet_tau;
+        A.id = NEW.protocol_id AND
+        A.require_pet_amyloid OR A.require_pet_tau;
     IF (require_pet_amyloid OR require_pet_tau) THEN
-        PERFORM UPDATE_LAB_PET_STATUS(
+        PERFORM adrc.UPDATE_LAB_PET_STATUS(
             NEW.subject_id, 
             NEW.protocol_id, 
             '', 
@@ -272,15 +272,15 @@ BEGIN
     
     -- insert template record into LP table if none exist
     SELECT
-        require_lumbar_puncture
+        A.require_lumbar_puncture
     INTO
         require_lumbar_puncture
-    FROM tbl_protocol
+    FROM adrc.tbl_protocol AS A
     WHERE
-        protocol_id = NEW.protocol_id AND
-        require_lumbar_puncture;
+        A.id = NEW.protocol_id AND
+        A.require_lumbar_puncture;
     IF require_lumbar_puncture THEN
-        PERFORM UPDATE_LAB_LP_STATUS(
+        PERFORM adrc.UPDATE_LAB_LP_STATUS(
             NEW.subject_id, 
             NEW.protocol_id, 
             CURRENT_DATE
@@ -289,7 +289,7 @@ BEGIN
 
     -- insert template record into PWV table if none exist
     IF NEW.protocol_id = 277 THEN
-        PERFORM UPDATE_LAB_PWV_STATUS(NEW.subject_id, NEW.protocol_id, CURRENT_DATE);
+        PERFORM adrc.UPDATE_LAB_PWV_STATUS(NEW.subject_id, NEW.protocol_id, CURRENT_DATE);
     END IF;
 END;
 $$ LANGUAGE plpgsql;
