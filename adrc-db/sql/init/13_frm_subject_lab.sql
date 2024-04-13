@@ -122,7 +122,7 @@ BEGIN
             protocol_id,
             scan_available,
             combo_scanner_type,
-            combo_scanner_location,
+            combo_scanner_location
         ) VALUES (
             param_subject_id,
             param_protocol_id,
