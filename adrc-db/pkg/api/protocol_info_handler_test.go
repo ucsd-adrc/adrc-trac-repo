@@ -36,6 +36,12 @@ func TestProtocolInfoHandler_Get(t *testing.T) {
 			wantErr:  false,
 		},
 		{
+			name:     "GET by id 27",
+			id:       27,
+			expected: map[string]interface{}{"id": 27, "require_mri": domain.NewNullBool(true)},
+			wantErr:  false,
+		},
+		{
 			name:     "GET by id 2",
 			id:       2,
 			expected: map[string]interface{}{"id": 2},

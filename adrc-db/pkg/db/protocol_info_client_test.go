@@ -31,6 +31,12 @@ func TestProtocolInfoClient_ReadByID(t *testing.T) {
 			wantErr:        false,
 		},
 		{
+			name:           "GET by id 27",
+			id:             27,
+			expectedFields: map[string]interface{}{"id": 27, "require_mri": domain.NewNullBool(true)},
+			wantErr:        false,
+		},
+		{
 			name:           "GET by id 2 (non-exist)",
 			id:             0,
 			expectedFields: map[string]interface{}{"id": 0},
