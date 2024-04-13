@@ -212,3 +212,88 @@ BEGIN
     END IF;
 END;
 $$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION adrc.fn_check_and_insert_procedure_records()
+RETURNS TRIGGER AS $$
+DECLARE
+    combo_scanner_type VARCHAR(255);
+    combo_scanner_location VARCHAR(255);
+    require_mri BOOLEAN;
+    require_pet_amyloid BOOLEAN;
+    require_pet_tau BOOLEAN;
+    require_lumbar_puncture BOOLEAN;
+BEGIN
+    -- insert template record into MRI table if none exist
+    -- imply scanner_type and scanner_location from this protocol
+    SELECT
+        require_mri,
+        scanner_type_combo,
+        scanner_location
+    INTO
+        require_mri,
+        combo_scanner_type,
+        combo_scanner_location
+    FROM tbl_protocol
+    WHERE
+        protocol_id = NEW.protocol_id AND 
+        require_mri;
+    IF require_mri THEN
+        PERFORM UPDATE_LAB_MRI_STATUS(
+            NEW.subject_id, 
+            NEW.protocol_id, 
+            combo_scanner_type, 
+            combo_scanner_location,
+            CURRENT_DATE
+        );
+    END IF;
+
+    -- insert template record into PET table if none exist
+    SELECT
+        require_pet_amyloid,
+        require_pet_tau
+    INTO
+        require_pet_amyloid,
+        require_pet_tau
+    FROM tbl_protocol
+    WHERE
+        protocol_id = NEW.protocol_id AND
+        require_pet_amyloid OR require_pet_tau;
+    IF (require_pet_amyloid OR require_pet_tau) THEN
+        PERFORM UPDATE_LAB_PET_STATUS(
+            NEW.subject_id, 
+            NEW.protocol_id, 
+            '', 
+            '', 
+            CURRENT_DATE
+        );
+    END IF;
+    
+    -- insert template record into LP table if none exist
+    SELECT
+        require_lumbar_puncture
+    INTO
+        require_lumbar_puncture
+    FROM tbl_protocol
+    WHERE
+        protocol_id = NEW.protocol_id AND
+        require_lumbar_puncture;
+    IF require_lumbar_puncture THEN
+        PERFORM UPDATE_LAB_LP_STATUS(
+            NEW.subject_id, 
+            NEW.protocol_id, 
+            CURRENT_DATE
+        );
+    END IF;
+
+    -- insert template record into PWV table if none exist
+    IF NEW.protocol_id = 277 THEN
+        PERFORM UPDATE_LAB_PWV_STATUS(NEW.subject_id, NEW.protocol_id, CURRENT_DATE);
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER tgr_subject_referred_status
+AFTER UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (NEW.subject_referred_status_combo IN ('ENROLLED/CONSENTED', 'POST-CONSENT-COMPLETED'))
+EXECUTE FUNCTION adrc.fn_check_and_insert_procedure_records();
