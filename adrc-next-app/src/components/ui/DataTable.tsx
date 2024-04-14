@@ -98,6 +98,7 @@ export default function DataTable<TData extends {id: number}>({
     },
     getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
+    autoResetPageIndex: false,
     onPaginationChange: setPagination,
     initialState: {
       columnPinning: {
