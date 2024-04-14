@@ -12,7 +12,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   currTabClass,
   selectionClass,
   setReload,
-  isContactsTab
+  isContactsTab,
 }: {
   defaultTab: ALLOWED_TABS;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
@@ -42,7 +42,9 @@ export default function Navigator<ALLOWED_TABS extends string>({
   currTabClass = cn(
     currTabClass,
     "border-b-pearl",
-    isContactsTab ? "bg-white" : "bg-pearl"
+    isContactsTab
+      ? "bg-white border border-black border-b-1 border-t-1 border-l-1 border-r-1 border-b-white z-20"
+      : "bg-pearl"
   );
 
   return (

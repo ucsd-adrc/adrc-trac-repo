@@ -134,25 +134,63 @@ export function PopupWindow({
     <div className="flex flex-col gap-5 w-full">
       <div className="flex w-full">
         {reload && (
-          <div className="lg:flex flex-wrap w-full border border-black bg-white rounded-md p-4">
+          <div className="lg:flex flex-wrap w-full border border-black bg-white rounded-md p-4 z-0 -mt-1">
             <div
               className={"lg:w-1/2 lg:mr-5 -lg:mt-2 flex-1 flex-col space-y-5 "}
             >
-              <div className="flex flex-row gap-3">
+              <div className="flex flex-col gap-5">
+                <FormField
+                  inputType="text"
+                  labelName="contact_type"
+                  labelPrompt="Contact Type"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  inputStyles="w-fit border shadow-sm text-sm"
+                  defaultValue={state}
+                  className="flex flex-1"
+                  disabled
+                />
+                {/* {state !== "Subject" && (
+                    <Dropdown
+                      labelName={"relationship_with_subject"}
+                      labelPrompt={"Relationship"}
+                      labelStyles="w-[7rem] text-sm pr-3"
+                      defaultValue={currContacts["relationship_with_subject"]}
+                      datalist={ENUM_CONTACT_RELATIONSHIP}
+                      onChange={changeHandler}
+                      inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
+                      className="flex flex-1"
+                    />
+                  )} */}
+              </div>
+              <div className="flex flex-row gap-5 flex-wrap">
                 <Dropdown
                   labelName={"salutation"}
                   labelPrompt={"Salutation"}
                   defaultValue={currContacts["salutation"]}
                   datalist={ENUM_CONTACTS_SALUTATION}
                   onChange={changeHandler}
-                  labelStyles="w-[5rem] text-sm pr-3"
+                  labelStyles="w-[7rem] text-sm pr-3"
                   inputStyles="w-fit text-clip overflow-hidden text-sm border shadow-sm"
                   className="flex-1 flex"
                 />
+                {state !== "Subject" && (
+                  <Dropdown
+                    labelName={"relationship_with_subject"}
+                    labelPrompt={"Relationship"}
+                    labelStyles="w-[6rem] text-sm pr-3"
+                    defaultValue={currContacts["relationship_with_subject"]}
+                    datalist={ENUM_CONTACT_RELATIONSHIP}
+                    onChange={changeHandler}
+                    inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
+                    className="flex flex-1"
+                  />
+                )}
               </div>
               {(state === "Informant" || state === "Next of Kin") && (
                 <div id="third_row" className="flex flex-row flex-wrap">
-                  <div className="flex text-sm w-[5rem]">Name</div>
+                  <div className="flex text-sm w-[7rem]">Name</div>
                   <div className="flex flex-row flex-1 gap-2 flex-wrap">
                     <FormField
                       inputType="text"
@@ -195,7 +233,7 @@ export function PopupWindow({
               )}
 
               <div id="fifth_row" className="flex flex-row flex-wrap">
-                <div className="flex text-sm w-[5rem]">Address</div>
+                <div className="flex text-sm w-[7rem]">Address</div>
                 <div className="flex flex-row flex-1 gap-2 flex-wrap">
                   <FormField
                     inputType="text"
@@ -259,6 +297,37 @@ export function PopupWindow({
                 </div>
               </div>
 
+              <div id="second_row" className="flex flex-row gap-3 flex-wrap">
+                <Dropdown
+                  labelName={"is_mailing_address_combo"}
+                  labelPrompt={"Send ADRC Mail Here"}
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  defaultValue={currContacts.is_mailing_address_combo}
+                  datalist={ENUM_YES_NO}
+                  onChange={changeHandler}
+                  inputStyles="text-clip overflow-hidden border shadow-sm text-sm"
+                  className="flex flex-1"
+                />
+
+                {(state === "Informant" || state === "Next of Kin") && (
+                  <FormField
+                    inputType="checkbox"
+                    labelName="live_with_subject"
+                    labelPrompt="Check if living with subject"
+                    labelStyles="w-[10rem] text-sm"
+                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP(
+                      {
+                        subject_contact_live_with_subject:
+                          currContacts.live_with_subject,
+                      }
+                    )}
+                    onChange={changeHandler}
+                    inputStyles="w-fit text-sm"
+                    className="gap-0"
+                  />
+                )}
+              </div>
+
               <div
                 id="fourth_row"
                 className="flex flex-row w-full gap-3 flex-wrap"
@@ -289,7 +358,7 @@ export function PopupWindow({
                 />
               </div>
 
-              <div id="_row" className="flex flex-row gap-5 flex-wrap">
+              <div id="_row" className="flex flex-col gap-5 flex-wrap">
                 <div className="flex flex-1 gap-3 flex-row">
                   <FormField
                     inputType="text"
@@ -342,67 +411,7 @@ export function PopupWindow({
                     className="gap-0"
                   />
                 </div>
-              </div>
-            </div>
-            <div className="-lg:hidden border-l border-black h-full py-4"></div>
-            <div className={"lg:w-1/2 lg:ml-5 -lg:mt-5 flex-1 space-y-5 "}>
-              <div id="first_row" className="flex flex-col gap-5">
-                <div className="flex flex-col gap-5">
-                  <FormField
-                    inputType="text"
-                    labelName="contact_type"
-                    labelPrompt="Contact Type"
-                    labelStyles="w-[7rem] text-sm pr-3"
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
-                    inputStyles="w-fit border shadow-sm text-sm"
-                    defaultValue={state}
-                    className="flex flex-1"
-                  />
-                  {state !== "Subject" && (
-                    <Dropdown
-                      labelName={"relationship_with_subject"}
-                      labelPrompt={"Relationship"}
-                      labelStyles="w-[7rem] text-sm pr-3"
-                      defaultValue={currContacts["relationship_with_subject"]}
-                      datalist={ENUM_CONTACT_RELATIONSHIP}
-                      onChange={changeHandler}
-                      inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
-                      className="flex flex-1"
-                    />
-                  )}
-                </div>
-                <div id="second_row" className="flex flex-row gap-3 flex-wrap">
-                  <Dropdown
-                    labelName={"is_mailing_address_combo"}
-                    labelPrompt={"Send ADRC Mail Here"}
-                    labelStyles="w-[7rem] text-sm pr-3"
-                    defaultValue={currContacts.is_mailing_address_combo}
-                    datalist={ENUM_YES_NO}
-                    onChange={changeHandler}
-                    inputStyles="text-clip overflow-hidden border shadow-sm text-sm"
-                    className="flex flex-1"
-                  />
-
-                  {(state === "Informant" || state === "Next of Kin") && (
-                    <FormField
-                      inputType="checkbox"
-                      labelName="live_with_subject"
-                      labelPrompt="Check if living with subject"
-                      labelStyles="w-[10rem] text-sm"
-                      checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP(
-                        {
-                          subject_contact_live_with_subject:
-                            currContacts.live_with_subject,
-                        }
-                      )}
-                      onChange={changeHandler}
-                      inputStyles="w-fit text-sm"
-                      className="gap-0"
-                    />
-                  )}
-                </div>
-                <div className="flex gap-3">
+                <div className="flex flex-1 flex-row gap-3">
                   <Dropdown
                     labelName={"agree_contact_for_scheduling_combo"}
                     labelPrompt={"Contact This Person For Scheduling?"}
@@ -412,7 +421,7 @@ export function PopupWindow({
                     }
                     datalist={ENUM_COMBO_YES_NO_UNKNOWN}
                     onChange={changeHandler}
-                    inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
+                    inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
                     className="flex flex-1 "
                   />
                   {(state === "Informant" || state === "Next of Kin") && (
@@ -430,22 +439,25 @@ export function PopupWindow({
                     />
                   )}
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-5">
-                <FormField
-                  inputType="text"
-                  labelName="comment"
-                  labelPrompt="Comment"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  inputStyles="w-full text-sm border shadow-sm"
-                  labelStyles="w-[7rem] text-sm pr-3"
-                  defaultValue={currContacts["comment"]}
-                  className="flex flex-1"
-                />
+                <div className="flex flex-col">
+                  <FormField
+                    inputType="text"
+                    labelName="comment"
+                    labelPrompt="Comment"
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    inputStyles="w-full text-sm border shadow-sm"
+                    labelStyles="w-[7rem] text-sm pr-3"
+                    defaultValue={currContacts["comment"]}
+                    className="flex flex-1"
+                  />
+                </div>
               </div>
             </div>
+            {/* <div className="-lg:hidden border-l border-black h-full py-4"></div>
+            <div className={"lg:w-1/2 lg:ml-5 -lg:mt-5 flex-1 space-y-5 "}>
+              <div id="first_row" className="flex flex-col gap-5"></div>
+            </div> */}
           </div>
         )}
       </div>
