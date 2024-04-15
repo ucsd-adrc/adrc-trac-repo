@@ -92,6 +92,13 @@ export default function DataTable<TData extends {id: number}>({
           return row;
         }))
       },
+      deleteRow: (rowIndex) => {
+        const filteredLocalData = localData.filter((_, index) => index !== rowIndex)
+        setLocalData(filteredLocalData)
+
+        const filteredServerData = serverData.filter((_, index) => index !== rowIndex)
+        setServerData(filteredServerData)
+      },
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData
