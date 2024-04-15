@@ -404,6 +404,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Patch("/{id}", longitudinalHandler.PatchLongitudinal)
 
 		r.Post("/", longitudinalHandler.PostLongitudinal)
+
+		r.Delete("/{id}", longitudinalHandler.DeleteLongitudinal)
 	})
 
 	// Route for endpoint: /autopsy

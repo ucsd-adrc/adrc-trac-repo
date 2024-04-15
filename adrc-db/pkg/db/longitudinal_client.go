@@ -53,6 +53,14 @@ SELECT MAX(id)
 FROM %s
 `, subjectTablename)
 
+var longitudinalDelQuery = fmt.Sprintf(`
+SELECT id
+FROM %s
+WHERE
+		subject_id = $1 AND
+		protocol_id = 55
+`, subjectReferredTablename)
+
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
 }
@@ -157,5 +165,16 @@ func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64
 // DeleteByID entry from Longitudinal table by ID.
 // Return error if deletion is unsuccessful.
 func (client longitudinalClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectReferredTablename)
+}
+
+func (client longitudinalClient) DeleteBySubjectID(subjID int64) error {
+	var id int64
+
+	err := client.DBClient.DB().Get(&id, longitudinalDelQuery, subjID)
+	if err != nil {
+		return fmt.Errorf("longitudinalClient issue looking up tbl_referred by subject id: %s", err)
+	}
+
 	return client.DBClient.DeleteByID(id, subjectReferredTablename)
 }

@@ -104,3 +104,20 @@ func (handler *LongitudinalHandler) PostLongitudinal(w http.ResponseWriter, r *h
 
 	render.Render(w, r, domain.PostLongitudinalRenderer(id))
 }
+
+func (handler *LongitudinalHandler) DeleteLongitudinal(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, longitudinalIdUrlParam)
+
+	subjID, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", longitudinalIdUrlParam, idParam)))
+		return
+	}
+
+	if err := handler.longitudinalClient.DeleteBySubjectID(subjID); err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.DeleteRecordRenderer())
+}

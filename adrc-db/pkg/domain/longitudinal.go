@@ -48,6 +48,7 @@ type LongitudinalAccessor interface {
 	Update(id int64, longitudinal Longitudinal, fields []string) (Longitudinal, error)
 	Create(longitudinal Longitudinal) (int64, error)
 	DeleteByID(id int64) error
+	DeleteBySubjectID(subjID int64) error
 }
 
 func GetLongitudinalRenderer(longitudinal []Longitudinal) render.Renderer {
