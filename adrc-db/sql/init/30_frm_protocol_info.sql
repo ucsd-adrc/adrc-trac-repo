@@ -32,9 +32,7 @@ ADD COLUMN subject_moca_max            INTEGER,
 ADD COLUMN subject_mmse_min            INTEGER,
 ADD COLUMN subject_mmse_max            INTEGER,
 
-ADD COLUMN subject_lang_english        BOOLEAN,
-ADD COLUMN subject_lang_spanish        BOOLEAN,
-ADD COLUMN subject_lang_bilingual      BOOLEAN,
+ADD COLUMN combo_subject_language      VARCHAR(255),
 
 -- study_procedure section
 ADD COLUMN scanner_type_combo          VARCHAR(255),

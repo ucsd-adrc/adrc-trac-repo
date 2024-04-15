@@ -1,20 +1,16 @@
 'use client'
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { 
   CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP, CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP, 
-  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, ENUM_CONTACTS_SALUTATION, 
+  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP, CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP, 
   CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE, CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE 
 } from "@/app/constants";
-import { ENDPOINTS } from "@/app/constants";
-import {
-  ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_PREF_PHONE,
-  ENUM_CONTACT_RELATIONSHIP, ENUM_CONTACT_FACILITY_TYPE
-} from "@/app/constants";
-import { DefaultContactsData, ContactsData } from "@/lib/types";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { DefaultContactsData, ContactsData, DefaultComboStateAbbrevData, ComboStateAbbrevData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 
 export function SubjectInfoButton({ onClick }: { onClick: () => void }) {
   return <button className="btn btn-padding" onClick={onClick}> Subject </button>;
@@ -82,7 +78,6 @@ export function Contacts({
     })();
   }, [setContactsData, subjectID, reload]);
 
-
   return (
     <div className="p-20 space-y-5">
       <div className="flex space-x-5">
@@ -126,9 +121,31 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
     color = "bg-purple-200"
   }
   // fixed top-0 left-0 w-1/2 h-full z-50 overflow-y-auto
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.contact_relationship,
+    COMBOS.yes_no,
+    COMBOS.yes_no_unknown,
+    COMBOS.salutation,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+
+  const stateAbbrevEnumMapper = useCallback(
+    ({ abbrev }: ComboStateAbbrevData) => `${abbrev}`,
+    []
+  )
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  })
+
+  //console.log(COMBO_ENUM_MAP.combo_usps_state_abbrev)
+
   return (
     <div className="w-full h-full flex">
-      {(reload) ? (
+      {(reload) && (
       <div className={"w-fit flex flex-col items-center rounded-md p-4 space-y-5 " + color}>
 
         <div id="first_row" className="flex flex-row space-x-3 w-full">
@@ -141,38 +158,17 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             inputStyles="w-fit"
             defaultValue={currContacts["contact_type"]}
           />
-          {state === "Subject" ? (
-            <FormField
-              inputType="checkbox"
-              labelName="live_alone"
-              labelPrompt="Live Alone?"
-              checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
-                subject_contact_live_alone: currContacts.live_alone,
-              })}
-              onChange={changeHandler}
-              inputStyles="w-fit"
-            />
-          ) : (
+          {state !== "Subject" && (
             <div className="flex flex-row space-x-3 w-full">
               <Dropdown
                 labelName={"relationship_with_subject"}
                 labelPrompt={"Relationship"}
                 defaultValue={currContacts["relationship_with_subject"]}
-                datalist={ENUM_CONTACT_RELATIONSHIP}
+                datalist={COMBO_ENUM_MAP.combo_subject_contact_relationship}
                 onChange={changeHandler}
                 inputStyles="w-full text-clip overflow-hidden"
               />
-              <FormField
-                inputType="text"
-                labelName="relationship_duration"
-                labelPrompt="Duration"
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                inputStyles="w-10"
-                labelStyles="w-[5rem]"
-                defaultValue={currContacts["relationship_duration"]}
-              />
-            </div>
+            </div>  
           )}
 
         </div>
@@ -182,12 +178,12 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"is_mailing_address_combo"}
             labelPrompt={"Send ADRC Mail Here"}
             defaultValue={currContacts.is_mailing_address_combo}
-            datalist={ENUM_YES_NO}
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
 
-          {(state === "Informant" || state === "Next of Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") && (
             <FormField
               inputType="checkbox"
               labelName="live_with_subject"
@@ -198,7 +194,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               onChange={changeHandler}
               inputStyles="w-fit"
             />
-          ) : null}
+          )}
 
         </div>
 
@@ -207,11 +203,11 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"agree_contact_for_scheduling_combo"}
             labelPrompt={"Contact This Person For Scheduling?"}
             defaultValue={currContacts.agree_contact_for_scheduling_combo}
-            datalist={ENUM_COMBO_YES_NO_UNKNOWN}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
           />
-          {(state === "Informant" || state === "Next of Kin") ? (
+          {(state === "Informant" || state === "Next of Kin") && (
             <FormField
               inputType="checkbox"
               labelName="autopsy_contact"
@@ -222,11 +218,11 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               onChange={changeHandler}
               inputStyles="w-fit"
             />
-          ) : null}
+          )}
         </div>
 
         
-        {(state === "Informant" || state === "Next of Kin") ? (
+        {(state === "Informant" || state === "Next of Kin") && (
           <div id="name_row" className="flex flex-row space-x-3 w-full items-end">
             <p className="w-[7rem] shrink-0"> Name </p>
             <div className="flex flex-row space-x-3 shrink-0">
@@ -265,17 +261,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               defaultValue={currContacts["last_name"]}
             />
           </div>
-        ) : (
-          <div id="forth_row" className="flex flex-row space-x-3 w-full">
-            <Dropdown
-              labelName={"facility_type"}
-              labelPrompt={"Type of Residence"}
-              defaultValue={currContacts["facility_type"]}
-              datalist={ENUM_CONTACT_FACILITY_TYPE}
-              onChange={changeHandler}
-              inputStyles="w-12 text-clip overflow-hidden"
-            />
-          </div>
         )}
 
         <div id="fith_row" className="flex flex-row space-x-3 w-full">
@@ -283,7 +268,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"salutation"}
             labelPrompt={"Salutation"}
             defaultValue={currContacts["salutation"]}
-            datalist={ENUM_CONTACTS_SALUTATION}
+            datalist={COMBO_ENUM_MAP.combo_salutation}
             onChange={changeHandler}
             labelStyles="w-[7rem]"
             inputStyles="w-12 text-clip overflow-hidden"
@@ -304,16 +289,6 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
         </div>
 
         <div id="sixth_row" className="flex flex-row space-x-3 w-full">
-          <FormField
-            inputType="text"
-            labelName="organization_company"
-            labelPrompt="Facility / Company"
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            inputStyles="w-fit"
-            labelStyles="w-[7rem]"
-            defaultValue={currContacts["organization_company"]}
-          />
           <FormField
             inputType="text"
             labelName="email_primary"
@@ -420,7 +395,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
             labelName={"address_state"}
             labelPrompt={"State"}
             defaultValue={currContacts["address_state"]}
-            datalist={ENUM_STATES_ABBREV}
+            datalist={COMBO_STATE_ABBREV_ENUM}
             onChange={changeHandler}
             inputStyles="w-12 text-clip overflow-hidden"
             labelStyles="w-[7rem]"
@@ -453,7 +428,7 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
 
         <button className="bg-black text-white rounded-3xl tn btn-padding w-1/3 h-1/6" onClick={() => togglePopup("Close")}> CLOSE </button>
       </div>
-      ) : null}
+      )}
     </div>
   );
 }

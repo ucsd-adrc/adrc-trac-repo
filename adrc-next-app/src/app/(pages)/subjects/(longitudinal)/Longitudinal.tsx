@@ -3,18 +3,16 @@ import { useState, useMemo, useEffect } from "react";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from '@/components/ui/dropdown';
 import FormField from '@/components/ui/formfield';
-import { ENUM_YES_NO, CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, 
+import { CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, 
   CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP 
 } from '@/app/constants';
-import { 
-  ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE
-} from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns"
 import { PopupWindow } from "./LongPopupWin"
+import { Tooltip } from 'react-tooltip';
 
 
 function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
@@ -22,6 +20,12 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   physicianSearchList: string[]
 }) {
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.yes_no_maybe,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
   return (
 <div className="min-w-min w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
 
@@ -29,7 +33,7 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
     labelName='wants_diagnosis'
     labelPrompt='Subject wants to know Dx:'
     labelStyles="w-1/2 text-base pr-2"
-    datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
     defaultValue={subjectLongitudinal["wants_diagnosis"]}
     inputStyles="p-1 w-1/2 h-8"
     onChange={changeHandler}
@@ -40,7 +44,7 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
     labelName='wants_neuropsych'
     labelPrompt='Subject wants to know Psyc:'
     labelStyles="w-1/2 text-base pr-2"
-    datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
     defaultValue={subjectLongitudinal["wants_neuropsych"]}
     inputStyles="p-1 w-1/2 h-8"
     onChange={changeHandler}
@@ -63,7 +67,7 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
     labelName='feedback_by_email'
     labelPrompt='Subject feedback by e-mail:'
     labelStyles="w-1/2 text-base pr-2"
-    datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
     defaultValue={subjectLongitudinal["feedback_by_email"]}
     inputStyles="p-1 w-1/2 h-8"
     onChange={changeHandler}
@@ -74,7 +78,7 @@ function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} :
     labelName='release_records_signed'
     labelPrompt='ADRC records/summary report to physician:'
     labelStyles="w-1/2 text-base pr-2"
-    datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
     defaultValue={subjectLongitudinal["release_records_signed"]}
     inputStyles="p-1 w-1/2 h-8"
     onChange={changeHandler}
@@ -110,7 +114,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
 
   return (
-    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md">
+    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md space-y-3">
       {/* Mini Section */}
       <div className="flex mb-4">
         <div className="w-1/2 pr-2">
@@ -235,17 +239,20 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
       </div>
       
+      <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
         labelName="scheduling_impacted_by_coenrollment_in_other_studies"
-        labelPrompt="Scheduling impacted by co-enrollment in other studies:"
+        labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
         labelStyles="w-[26rem]"
-        inputStyles="w-full max-w-[25rem] p-1"
+        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" 
+        placeholder='Only add scheduling relevant notes'
         className="flex-1 grid"
         defaultValue={""}
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
+      </div>
     </div>
   );
 };
@@ -255,6 +262,13 @@ function RightSection({subjectLongitudinal, changeHandler} : {
   subjectLongitudinal: SubjectLongitudinal
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
+
+  const ComboTablenames = useMemo(() => [
+    COMBOS.yes_no,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+
   return (
     <div className="min-w-min w-1/3 p-4 border border-black rounded-md shadow-md">
       
@@ -319,7 +333,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelName='ftd_forms'
             labelPrompt='FTD Module Needed:'
             labelStyles="w-[4rem]"
-            datalist={Object.values(ENUM_YES_NO)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={subjectLongitudinal["ftd_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
@@ -330,7 +344,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelName='dlb_forms'
             labelPrompt='DLB Module Needed:'
             labelStyles="w-[4rem]"
-            datalist={Object.values(ENUM_YES_NO)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={subjectLongitudinal["dlb_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
@@ -341,7 +355,7 @@ function RightSection({subjectLongitudinal, changeHandler} : {
             labelName='downs_module_need'
             labelPrompt='DOWN&apos;s Module Needed:'
             labelStyles="w-[4rem]"
-            datalist={Object.values(ENUM_YES_NO)}
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={""}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
@@ -413,10 +427,11 @@ export function Longitudinal({
     COMBOS.coordinator_loc,
     COMBOS.md_loc,
     COMBOS.psych_loc,
+    COMBOS.visits_comp_made,
   ]), [])
 
   const ENUM_COMBOS = useComboData(
-    comboTableNames,
+    comboTableNames, true
   )
 
   const popupParams: { 
@@ -435,7 +450,7 @@ export function Longitudinal({
             labelName='demographic_consent_version'
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
-            datalist={Object.values(ENUM_CONSENT_VERS)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
@@ -467,7 +482,7 @@ export function Longitudinal({
             labelName='demographic_procedure_agree_consent_autopsy_signed'
             labelPrompt='Autopsy:'
             labelStyles="w-[5rem]"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
@@ -478,7 +493,7 @@ export function Longitudinal({
             labelName='demographic_procedure_agree_consent_imaging_signed'
             labelPrompt='MRI:'
             labelStyles="w-[3rem]"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
@@ -489,7 +504,7 @@ export function Longitudinal({
             labelName='demographic_procedure_agree_lumbar_puncture_signed'
             labelPrompt='LP:'
             labelStyles="w-[2rem]"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
