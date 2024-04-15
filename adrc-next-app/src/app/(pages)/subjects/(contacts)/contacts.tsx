@@ -146,6 +146,8 @@ export function PopupWindow({ SetReload, subjectID, reload, currContacts, toggle
               inputType="checkbox"
               labelName="live_alone"
               labelPrompt="Live Alone?"
+              labelStyles="text-sm"
+
               checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP({
                 subject_contact_live_alone: currContacts.live_alone,
               })}

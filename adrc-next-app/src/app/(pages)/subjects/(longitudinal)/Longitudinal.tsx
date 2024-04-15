@@ -187,7 +187,9 @@ export function Longitudinal({
       </div>
 
       <div className="lg:flex flex-row flex-wrap w-full">
-        <div className="lg:w-1/3 lg:mr-2 bg-white p-4 flex-1 rounded border border-black mb-2 w-full">
+        <div className="lg:w-1/3 lg:mr-2 bg-white p-4 flex-1 flex-col rounded border border-black mb-2 w-full">
+          <div className="font-bold text-base mb-3">Feedback Preferences</div>
+
           <div className="flex flex-col lg:gap-9 -lg:gap-5">
             <Dropdown
               labelName="wants_diagnosis"
@@ -253,7 +255,9 @@ export function Longitudinal({
           </div>
         </div>
 
-        <div className="lg:w-1/3 lg:mr-2 bg-white p-4 rounded border border-black mb-2">
+        <div className="lg:w-1/3 lg:mr-2 flex flex-col bg-white p-4 rounded border border-black mb-2">
+          <div className="font-bold text-base mb-3">Scheduling Details</div>
+
           {/* Mini Section */}
           <div className="flex flex-row gap-3">
             <div className="text-sm font-bold ">Anniversary:</div>
@@ -293,7 +297,7 @@ export function Longitudinal({
               />
             </div>
           </div>
-          <div className="mt-5 flex flex-row gap-3">
+          <div className="my-5 flex flex-row gap-3">
             <div className="text-sm font-bold ">Next Appointment:</div>
             <div className="flex flex-1 flex-row gap-5 flex-wrap">
               <FormField
@@ -320,72 +324,34 @@ export function Longitudinal({
               />
             </div>
           </div>
-          <div className="flex justify-center items-center mb-4 mt-3">
+          {/* <div className="flex justify-center items-center mb-4 mt-3">
             <button className="bg-blue-500 text-white p-1 mt-2 ">
               Calculate Next Appointment
             </button>
-          </div>
+          </div> */}
 
           <hr />
 
-          <div className="mt-5 flex flex-col gap-5">
-            <div className="flex flex-col gap-5">
-              <Dropdown
-                labelName="subject_referred_status_combo"
-                labelPrompt="Long Status"
-                labelStyles="w-[7rem] text-sm pr-3"
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal.subject_referred_status_combo}
-                datalist={COMBO_ENUM_MAP.combo_referred_status}
-                onChange={changeHandler}
-                className="flex flex-1"
-              />
-
-              <FormField
-                inputType="text"
-                labelName="subject_referred_status_reason"
-                labelPrompt="Long Reason"
-                labelStyles="w-[7rem] text-sm pr-3"
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={
-                  subjectLongitudinal.subject_referred_status_reason
-                }
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-
-              <FormField
-                inputType="date"
-                labelName="subject_referred_status_date"
-                labelPrompt="Long Date"
-                labelStyles="w-[7rem] text-sm pr-3"
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal.subject_referred_status_date}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-            </div>
-            <div className="flex flex-row gap-5">
+          <div className="flex flex-col">
+            <div className="my-5 flex flex-1 flex-col gap-5">
               <FormField
                 inputType="checkbox"
                 labelName="subject_status_adrc_xfer"
                 labelPrompt=""
-                labelStyles=" h-[fit] text-sm"
-                inputStyles="w-[fit] text-sm "
+                labelStyles="text-sm"
+                inputStyles="text-sm "
                 checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
                   transfered_to_diff_adrc:
                     subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
                 })}
                 onChange={changeHandler}
-                className=" -gap-5 flex-1"
+                className="flex -gap-5 -mb-2"
               />
               <Dropdown
                 labelName="subject_status_adrc_xfer_name"
                 labelPrompt="CENTER:"
-                labelStyles="w-[7rem] text-sm pr-3"
-                inputStyles="w-[13rem] text-sm border shadow-sm"
+                labelStyles="w-[5rem] text-sm"
+                inputStyles="text-sm border shadow-sm"
                 datalist={COMBO_ENUM_MAP.combo_center}
                 defaultValue={
                   subjectLongitudinal["subject_status_adrc_xfer_name"]
@@ -393,14 +359,13 @@ export function Longitudinal({
                 onChange={changeHandler}
                 className="flex flex-1"
               />
-            </div>
-            <div className="flex flex-1">
+
               <FormField
                 inputType="textarea"
                 labelName="scheduling_impacted_by_coenrollment_in_other_studies"
                 labelPrompt="Scheduling impacted by co-enrollment in other studies:"
                 labelStyles="w-[10rem] text-sm pr-3"
-                inputStyles="text-sm border shadow-sm"
+                inputStyles="text-sm border shadow-sm lg:min-h-[10rem]"
                 defaultValue={""}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
