@@ -428,6 +428,7 @@ export function Longitudinal({
     COMBOS.md_loc,
     COMBOS.psych_loc,
     COMBOS.visits_comp_made,
+    COMBOS.consent_version,
   ]), [])
 
   const ENUM_COMBOS = useComboData(
@@ -450,7 +451,7 @@ export function Longitudinal({
             labelName='demographic_consent_version'
             labelPrompt='Longitude Consent Version'
             labelStyles="w-[14rem]"
-            datalist={ENUM_COMBOS.combo_yes_no_maybe}
+            datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
