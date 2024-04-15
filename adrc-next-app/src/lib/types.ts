@@ -86,11 +86,9 @@ export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  protocol_title: "",
+  title: "",
   protocol_key: "",
   subject_referred_status_combo: "",
   subject_referred_status_date: "",
@@ -101,13 +99,16 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  recruitment_referring_physician_name: "",
-  demographic_hispanic: "",
-  demographic_primary_language: "",
+  referring_physician_name: "",
+  hispanic: "",
+  demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
+
+export const {title:_, ...DefaultProtoAssignedData} = DefaultSubjReferredData
+export type ProtoAssignedData = typeof DefaultProtoAssignedData
 
 export const DefaultLabMriData = {
   id: 0,
@@ -166,7 +167,6 @@ export const DefaultLabPwvData = {
   protocol_id: 0,
   test_date: "",
   adrc_visit: "",
-  status: "",
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
@@ -214,9 +214,7 @@ export const DefaultProtocolInfoData = {
   subject_moca_max: 0,
   subject_mmse_min: 0,
   subject_mmse_max: 0,
-  subject_lang_english: false,
-  subject_lang_spanish: false,
-  subject_lang_bilingual: false,
+  combo_subject_language: "",
   scanner_type_combo: "",
   scanner_location: "",
   require_blood_work: false,
@@ -357,6 +355,7 @@ export const DefaultSubjectDemographics = {
     demographic_language_testing: "",
     demographic_language_caregiver: "",
     subject_contact_type: "",
+    agreements_last_reviewed: "",
 };
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
@@ -372,7 +371,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_id: 0,
+  demographic_study_partner_adrcid: 0,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -562,6 +561,22 @@ export const DefaultComboData = {
   enum: "",
 };
 export type ComboData = typeof DefaultComboData;
+
+export const DefaultComboStateAbbrevData = {
+  id: 0,
+  state: "",
+  abbrev: "",
+};
+export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
+
+export const DefaultComboStaffLocationData = {
+  id: 0,
+  suite: "",
+  room: "",
+  description: "",
+  sort_order: "",
+};
+export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: "",

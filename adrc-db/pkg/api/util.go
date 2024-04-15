@@ -246,7 +246,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_referred
 	r.Route(SubjectReferredRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
+
+		r.Patch("/{id}", subjectReferredHandler.PatchSubjectReferred)
+
+		r.Post("/", subjectReferredHandler.PostSubjectReferred)
+
+		r.Delete("/{id}", subjectReferredHandler.DeleteSubjectReferred)
 	})
 
 	// Route for endpoint: /subject_cognitive
@@ -314,7 +324,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Patch("/{id}", subjectRegistryHandler.PatchSubjectRegistry)
 
-		r.Post("/", subjectRegistryHandler.PostSubjectRegistry)
+		r.Post("/{id}", subjectRegistryHandler.PostSubjectRegistry)
 	})
 
 	// Route for endpoint: /subject_lab_mri

@@ -29,15 +29,13 @@ SET
     subject_mmse_min                    = mmse_min,
     subject_mmse_max                    = mmse_max,
 
-    -- attempt TO transcribe existing multiple switches for language INTO a combo TABLE:
-    -- CASE 
-    --     WHEN src.english_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'English Only')
-    --     WHEN src.spanish_only = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Spanish Only')
-    --     WHEN src.english_and_spanish = 0x01 THEN (SELECT id FROM adrc.combo_subject_language WHERE enum = 'Bilingual (English + Spanish)')
-    -- END AS subject_language_id,
-    subject_lang_english        = english_only,
-    subject_lang_spanish        = spanish_only,
-    subject_lang_bilingual      = english_and_spanish,
+    -- transcribe BOOL switches for language into a combo value instead (bilingualcy taking precidence during conflicts)
+    combo_subject_language = CASE
+        WHEN src.english_and_spanish OR (src.spanish_only AND src.english_only) THEN 'Bilingual (English + Spanish)'
+        WHEN src.spanish_only THEN 'Spanish Only'
+        WHEN src.english_only THEN 'English Only'
+    END,
+
     scanner_type_combo          = "scannerType",
     scanner_location            = "scannerLocation",
     require_blood_work          = require_blood,

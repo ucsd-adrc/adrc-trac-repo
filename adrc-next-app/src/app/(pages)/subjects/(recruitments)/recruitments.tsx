@@ -4,15 +4,13 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ENUM_FACILITATING_PROGRAM,
-  ENUM_REFERRAL_SRC,
-  ENUM_YES_NO,
+  COMBOS,
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler, useTableData } from "@/lib/hooks";
+import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 
 
@@ -90,6 +88,14 @@ export function Recruitments({
     
   );
 
+  const ComboTablenames = useMemo(() => [
+    COMBOS.referral_src,
+    COMBOS.yes_no,
+    COMBOS.facilitating_program,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
+  
   return (
     <div className="space-y-10 my-10" key={recruitmentData.id}>
       <section
@@ -106,7 +112,7 @@ export function Recruitments({
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
-              datalist={Object.values(ENUM_REFERRAL_SRC)}
+              datalist={COMBO_ENUM_MAP.combo_referral_src}
               defaultValue={recruitmentData.referral_source_combo}
               onChange={changeHandler}
             />
@@ -115,7 +121,7 @@ export function Recruitments({
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
-              datalist={Object.values(ENUM_YES_NO)}
+              datalist={COMBO_ENUM_MAP.combo_yes_no}
               defaultValue={recruitmentData.referral_is_nonprof_combo}
               onChange={changeHandler}
             />
@@ -124,7 +130,7 @@ export function Recruitments({
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
-              datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
+              datalist={COMBO_ENUM_MAP.combo_facilitating_program}
               defaultValue={recruitmentData.facilitating_program_combo}
               onChange={changeHandler}
             />

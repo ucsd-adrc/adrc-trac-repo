@@ -104,3 +104,19 @@ func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
 		}
 	}
 }
+
+func findInsertTable[T any](obj T) (string, error) {
+	objTypes := reflect.TypeOf(obj)
+	objVals := reflect.ValueOf(obj)
+
+	for i := 0; i < objTypes.NumField(); i++ {
+		field := objTypes.Field(i)
+		value := objVals.Field(i)
+
+		if !value.IsZero() {
+			return field.Tag.Get("tbl"), nil
+		}
+	}
+
+	return "", fmt.Errorf("findTbl: no non-null to bind to")
+}
