@@ -102,3 +102,24 @@ ALTER TABLE adrc.tbl_subject_lab_pwv
 
 ALTER TABLE adrc.tbl_subject_lab_amyloid
     OWNER TO "adrc-admin";
+
+CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_protocol_id
+AFTER UPDATE OF protocol_id ON adrc.tbl_subject_lab_mri
+EXECUTE FUNCTION adrc.UPDATE_PROTOCOL_STATUS(
+    NEW.subject_id, 
+    NEW.protocol_id, 
+    'POST-CONSENT-COMPLETED',
+    CURRENT_DATE
+);
+
+CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_scanned_date
+AFTER UPDATE OF scanned_date ON adrc.tbl_subject_lab_mri
+IF NEW.scanned_date IS NOT NULL THEN
+    NEW.scan_available = 'Yes'
+    EXECUTE FUNCTION adrc.UPDATE_PROTOCOL_STATUS(
+        NEW.subject_id, 
+        NEW.protocol_id, 
+        'POST-CONSENT-COMPLETED',
+        CURRENT_DATE
+    );
+END IF;
