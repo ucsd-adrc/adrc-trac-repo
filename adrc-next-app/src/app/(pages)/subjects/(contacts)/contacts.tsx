@@ -310,20 +310,15 @@ export function PopupWindow({
                 />
 
                 {(state === "Informant" || state === "Next of Kin") && (
-                  <FormField
-                    inputType="checkbox"
+                  <Dropdown
                     labelName="live_with_subject"
                     labelPrompt="Check if living with subject"
-                    labelStyles="w-[10rem] text-sm"
-                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP(
-                      {
-                        subject_contact_live_with_subject:
-                          currContacts.live_with_subject,
-                      }
-                    )}
+                    labelStyles="w-[8rem] text-sm pr-3"
+                    datalist={Object.values(ENUM_YES_NO)}
+                    defaultValue={currContacts["live_with_subject"]}
                     onChange={changeHandler}
-                    inputStyles="w-fit text-sm"
-                    className="gap-0"
+                    inputStyles="w-fit text-sm border border-sm border-shadow"
+                    className="flex flex-2"
                   />
                 )}
               </div>
@@ -343,18 +338,21 @@ export function PopupWindow({
                   defaultValue={currContacts["email_primary"]}
                   className="flex flex-1"
                 />
-                <FormField
-                  inputType="checkbox"
+                <Dropdown
+                  // inputType="checkbox"
                   labelName="include_in_email_blasts"
                   labelPrompt="Email blast OK?"
-                  labelStyles="text-sm w-[10rem]"
-                  checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
-                    subject_contact_email_blast:
-                      currContacts.include_in_email_blasts,
-                  })}
+                  labelStyles="text-sm w-[8rem]"
+                  // checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
+                  //   subject_contact_email_blast:
+                  //     currContacts.include_in_email_blasts,
+                  // })}
+                  datalist={Object.values(ENUM_YES_NO)}
                   onChange={changeHandler}
-                  inputStyles="text-sm"
-                  className="gap-0"
+                  inputStyles="text-sm border border-sm border-shadow"
+                  className="flex flex-2"
+                  defaultValue={currContacts["include_in_email_blasts"]}
+                  byID
                 />
               </div>
 
@@ -371,19 +369,15 @@ export function PopupWindow({
                     defaultValue={currContacts["phone_primary"]}
                     className="flex flex-1"
                   />
-                  <FormField
-                    inputType="checkbox"
+                  <Dropdown
                     labelName="phone_primary_mobile"
                     labelPrompt="Phone Primary Mobile"
-                    labelStyles="w-[10rem] text-sm"
-                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE(
-                      {
-                        phone_primary_mobile: currContacts.phone_primary_mobile,
-                      }
-                    )}
+                    labelStyles="w-[8rem] text-sm"
+                    datalist={Object.values(ENUM_YES_NO)}
+                    defaultValue={currContacts["phone_primary_mobile"]}
                     onChange={changeHandler}
-                    inputStyles="w-fit text-sm"
-                    className="gap-0"
+                    inputStyles="w-fit text-sm border border-sm border-shadow"
+                    className="flex flex-2"
                   />
                 </div>
                 <div className="flex flex-1 gap-3 flex-row">
@@ -398,17 +392,15 @@ export function PopupWindow({
                     defaultValue={currContacts["phone_alt"]}
                     className="flex flex-1"
                   />
-                  <FormField
-                    inputType="checkbox"
+                  <Dropdown
                     labelName="phone_alt_mobile"
                     labelPrompt="Phone Alt Mobile"
-                    labelStyles="w-[10rem] text-sm"
-                    checkOptionsMap={CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE({
-                      phone_alt_mobile: currContacts.phone_alt_mobile,
-                    })}
+                    labelStyles="w-[8rem] text-sm"
+                    defaultValue={currContacts["phone_alt_mobile"]}
+                    datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
-                    inputStyles="w-fit text-sm"
-                    className="gap-0"
+                    inputStyles="w-fit text-sm border border-sm border-shadow"
+                    className="flex flex-2"
                   />
                 </div>
                 <div className="flex flex-1 flex-row gap-3">
@@ -425,17 +417,15 @@ export function PopupWindow({
                     className="flex flex-1 "
                   />
                   {(state === "Informant" || state === "Next of Kin") && (
-                    <FormField
-                      inputType="checkbox"
+                    <Dropdown
                       labelName="autopsy_contact"
                       labelPrompt="Autopsy Contact"
-                      labelStyles="text-sm w-[10rem]"
-                      checkOptionsMap={CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP({
-                        autopsy_contact: currContacts.autopsy_contact,
-                      })}
+                      labelStyles="text-sm w-[8rem]"
+                      datalist={Object.values(ENUM_YES_NO)}
+                      defaultValue={currContacts["autopsy_contact"]}
                       onChange={changeHandler}
-                      inputStyles="w-fit text-sm"
-                      className="gap-0"
+                      inputStyles="w-fit text-sm border border-sm border-shadow"
+                      className="flex flex-2"
                     />
                   )}
                 </div>

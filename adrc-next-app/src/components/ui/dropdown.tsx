@@ -20,7 +20,7 @@ export default function Dropdown({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   datalist?: { [key: number]: string };
   placeholder?: string;
-  defaultValue?: string | number | readonly string[];
+  defaultValue?: string | number | readonly string[] | boolean;
   byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
@@ -40,7 +40,7 @@ export default function Dropdown({
           (defaultValue == "State" || defaultValue == "" ? "text-gray-400" : "")
         }
         placeholder={placeholder}
-        value={byID ? Number(defaultValue as string) : defaultValue}
+        value={byID ? (typeof defaultValue === 'boolean' ? (defaultValue ? 'true' : 'false') : Number(defaultValue as string)) : defaultValue}
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => (
