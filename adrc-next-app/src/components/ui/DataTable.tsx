@@ -92,12 +92,20 @@ export default function DataTable<TData extends {id: number}>({
           return row;
         }))
       },
+      deleteRow: (rowIndex) => {
+        const filteredLocalData = localData.filter((_, index) => index !== rowIndex)
+        setLocalData(filteredLocalData)
+
+        const filteredServerData = serverData.filter((_, index) => index !== rowIndex)
+        setServerData(filteredServerData)
+      },
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData
     },
     getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
+    autoResetPageIndex: false,
     onPaginationChange: setPagination,
     initialState: {
       columnPinning: {
@@ -180,7 +188,7 @@ export default function DataTable<TData extends {id: number}>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map(row => (
-            <TableRow ref={rowRef} key={row.id + editedRows[row.id]} className="hover:bg-slate-200">
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
               {row.getVisibleCells().map(cell => (
                 <TableCell key={cell.id} className="py-1 whitespace-nowrap" style={{...getCommonPinningStyles(cell.column)}}>
                   {flexRender(
