@@ -67,7 +67,6 @@ CREATE TABLE adrc.tbl_subject_lab_pwv (
             ON DELETE CASCADE, 
     test_date                           DATE,
     adrc_visit                          VARCHAR(255),
-    status                          VARCHAR(255),
     notes                               VARCHAR(255)
 );
 CREATE TABLE adrc.tbl_subject_lab_amyloid (

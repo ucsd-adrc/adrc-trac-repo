@@ -68,7 +68,6 @@ INSERT INTO adrc.tbl_subject_lab_pwv
     protocol_id,
     test_date,
     adrc_visit,
-    status,
     notes
 )
 SELECT
@@ -77,7 +76,6 @@ SELECT
     src.protocol_rec_id AS protocol_id,
     src.datepwv         AS test_date,
     src."ADRCvis"       AS adrc_visit,
-    src.status          AS status,
     src."Notes"         AS notes
 FROM transfer.tbl_subject_lab_pwv AS src;
 SELECT SETVAL('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));

@@ -1,7 +1,7 @@
 import { ENDPOINTS } from "@/app/constants";
 import { revalidateTag } from "next/cache";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { Dispatch, SetStateAction } from "react";
+import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
 export function getRefPhysicianName(data: NamedData) {
@@ -24,6 +24,20 @@ export function getInitials(data: NamedData) {
     .join("");
 }
 
+export function getSubjectSearchName(data: NamedData) {
+  return ([data.first_name, data.middle_name, data.last_name] as string[])
+    .filter((a) => a)
+    .join(" ");
+}
+
+export function getProtocolSearchName(data: { id: number; title: string }) {
+  return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
+}
+
+export function getStaffSearchName(data: StaffData) {
+  return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
+}
+
 // TODO: replace all one-off instances of getData 
 // TODO: consolidate similar parts together
 export async function getData<Data>(
@@ -34,6 +48,7 @@ export async function getData<Data>(
   // Prepare URL params
   const paramStr = params ? `?${new URLSearchParams(params)}` : ''
   const url = `${endpoint}${paramStr}`
+  const datalist = [defaultData]
 
   // async fetch
   // log network errs (next conditional handles return on failure)
@@ -45,13 +60,13 @@ export async function getData<Data>(
   // log no response
   if (!response) {
     console.log(`Failure: No response from ${url}`)
-    return [defaultData]
+    return datalist
   }
 
   // log unsuccessful requests
   if (!response.ok) {
     console.log(`Failed to fetch ${url} w/ status: ${response.status}`)
-    return [defaultData]
+    return datalist
   }
 
   // retrieve entire JSON response 
@@ -62,16 +77,8 @@ export async function getData<Data>(
     limit: number;
   }> = await response.json();
 
-  // retrieve data from response
-  const dataList = (await json).data;
-
-  // check for empty list (return default otherwise)
-  if (!dataList.length) {
-    return [defaultData]
-  }
-  
-  // return serverside prop (data)
-  return dataList
+  // append data from response and return
+  return datalist.concat((await json).data);
 }
 
 // TODO: consolidate similar parts together
@@ -121,7 +128,10 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
         case 'checkbox':
           return checked
         case 'select-one':
-          return /^\d+$/.test(value) ? Number(value) : String(value)
+          if (/^\d+$/.test(value)) {
+            return Number(value) > 0 ? Number(value) : null
+          }
+          return String(value)
         case 'number':
         case 'radio':
           return Number(value)
@@ -215,5 +225,42 @@ export function generateChangeHandler<Data extends { id: number }>(
       // map to data w/ changes to field + unique field updates (e.g. generated initials)
       return newData
     }))
+  }
+}
+
+export function generateSearchHandler<Data extends {id: number }>({
+  searchList,
+  searchNameResolver,
+  setIndex,
+}: {
+  searchList: Data[];
+  searchNameResolver: (data: Data) => string;
+  setIndex: Dispatch<SetStateAction<number>>,
+}) {
+  return (event: KeyboardEvent | ChangeEvent) => {
+    // Require "Enter" for KeyboardEvents
+    if (event.type === "keydown" && (event as KeyboardEvent).key !== "Enter") return;
+
+    // find index of first match using case-insensitive substring search
+    const val = (event.target as HTMLInputElement).value
+    const ind = searchList.findIndex(
+      (data) => searchNameResolver(data)
+        .toLowerCase()
+        .includes(val.toLowerCase())
+    )
+
+    // Require at least one match
+    if (ind === -1) return;
+
+    // Require non-blank matches
+    if (!val) return;
+
+    // Require EXACT match for ChangeEvent
+    if (event.type === "change" && val !== searchNameResolver(searchList[ind])) return;
+
+    // Perform search if not early terminated
+    setIndex(ind);
+
+    (event.target as HTMLInputElement).value = "";
   }
 }

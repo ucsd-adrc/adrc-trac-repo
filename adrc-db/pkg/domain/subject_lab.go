@@ -49,7 +49,6 @@ type SubjectLabPwv struct {
 	SubjectLab
 	TestDate  NullDate   `tbl:"tbl_subject_lab_pwv" json:"test_date"  validate:"omitempty"`
 	ADRCVisit NullString `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
-	Status    NullString `tbl:"tbl_subject_lab_pwv" json:"status"`
 	Notes     NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
 }
 

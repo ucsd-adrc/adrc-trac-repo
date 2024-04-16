@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"reflect"
 	"testing"
@@ -199,4 +200,41 @@ func TestStaffHandler_GetAllStaff(t *testing.T) {
 	// 		ValidateHandlerResponse(tc, t)
 	// 	})
 	// }
+}
+
+func TestStaffHandler_PatchRecruitmentInfo(t *testing.T) {
+	client := db.NewStaffClient(testMgr.dbClient)
+	handler := api.NewStaffHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[5 null int conv check] id:1 (staff_location_id => null): success",
+			id:       1,
+			payload:  map[string]interface{}{"staff_location_id": nil},
+			expected: map[string]interface{}{"staff_location_id": domain.NewNullInt64(0)},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.StaffRoute, "PATCH", tc.payload, params, t)
+			handler.PatchStaff(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.Staff](res, tc.expected, tc.wantErr, t)
+		})
+	}
 }

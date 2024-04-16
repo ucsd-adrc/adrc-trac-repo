@@ -12,13 +12,14 @@ import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical} from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
-import { ChangeEvent, ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
-import { getInitials, generateChangeHandler } from "@/lib/functions";
+import { ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import { getInitials, generateChangeHandler, getSubjectSearchName, generateSearchHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
-import { StaffData, SubjectData, getFullName, ProtocolData } from "@/lib/types";
+import { StaffData, SubjectData, ProtocolData } from "@/lib/types";
 import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 
 
@@ -36,11 +37,11 @@ function Header({
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
 }) {
   // <datalist> used by <input> for searching by SubjectName
-  const subjectSearchList = useMemo(() => (
+  const subjectDataList = useMemo(() => (
     <datalist id="subjectSearchList" className="w-full absolute">
       {
         subjectList.map(subject => {
-          const subjectName = getFullName(subject)
+          const subjectName = getSubjectSearchName(subject)
           return <option key={subjectName} value={subjectName} />
         })
       }
@@ -50,29 +51,12 @@ function Header({
 
   console.log(subjectList)
   
-  // handle search for SubjectName
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = subjectList.findIndex(subject => getFullName(subject).toLowerCase().includes((event.target as HTMLInputElement).value.toLowerCase()))
-
-    // require at least one match
-    if (ind == -1) {
-      return
-    }
-
-    // require "Enter" if KeyboardEvent
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return
-    }
-
-    // require exact match if ChangeEvent
-    if (event.type === 'change' && (event.target as HTMLInputElement).value !== getFullName(subjectList.at(ind)!)) {
-      return
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind)
-  }
+  // handle search for subject name
+  const handleSearch = generateSearchHandler({
+    searchList: subjectList,
+    searchNameResolver: getSubjectSearchName,
+    setIndex: setIndex,
+  })
 
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
@@ -158,11 +142,11 @@ function Header({
             labelPrompt="Search"
             labelStyles="w-16 text-right pr-2"
             className="flex gap-1"
-            datalistID={subjectSearchList.props.id}
+            datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
-          {subjectSearchList}
+          {subjectDataList}
         </div>
       </div>
       <div className="lg:col-span-2 flex">
@@ -239,14 +223,15 @@ export function Subjects({
   }, [currIndex, subjectList])
 
   const SUBJECT_TABS = {
+    "": () => <DefaultTab/>,
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
     "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
     "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
     "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
     "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,
-    "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} />,
-    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} />,
+    "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
+    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} protocolList={protocollist} key={currSubject.id}/>,
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
@@ -263,10 +248,10 @@ export function Subjects({
       />
       {/* TODO: make the tabs more intuitive */}
       <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={"⚠ Contacts"}
+        defaultTab={currSubject.id ? "⚠ Registry" : ""}
         tabMappings={SUBJECT_TABS}
         className="px-5"
-        selectionClass="px-5"
+        selectionClass="p-5"
       />
     </main>
   );

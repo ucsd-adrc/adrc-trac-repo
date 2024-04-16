@@ -1,124 +1,135 @@
 import { InputCell, LinkCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { MAIN_PAGES, ENUM_REFERRED_STATUS, ENUM_REFERRAL_SRC } from "./constants";
-import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData } from "@/lib/types";
+import { MAIN_PAGES } from "./constants";
+import { ComboEnumMap, LabLpData, LabMriData, LabPetData, LabPwvData, MedRecordData, SubjReferredData, VisitsData, ProtoAssignedData } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
 const dropdownStyle = 'w-32 overflow-ellipsis'
 
-export const ProtocolSubjectColumns: ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] = [
-  {
-    accessorKey: 'initial_contact_date',
-    header: 'Initial Contact',
-    cell: InputCell,
-    meta: {
-      inputType: 'date'
-    }
-  },
-  {
-    accessorKey: 'subject_id',
-    header: 'Subject ID #',
-  },
-  {
-    accessorKey: 'adrcid',
-    header: 'ADRC ID #',
-  },
-  {
-    accessorKey: 'protocol_key',
-    header: 'Protocol Subject ID',
-  },
-  {
-    accessorKey: 'demographic_hispanic',
-    header: 'Hispanic',
-  },
-  {
-    accessorKey: 'demographic_primary_language',
-    header: 'Language',
-  },
-  {
-    accessorKey: 'first_name',
-    header: 'First Name',
-  },
-  {
-    accessorKey: 'last_name',
-    header: 'Last Name',
-  },
-  {
-    accessorKey: 'link',
-    accessorFn: ({subject_id}) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-    header: 'Link to Subject',
-    cell: LinkCell
-  },
-  {
-    accessorKey: 'last_dx',
-    header: 'Clinical Impression',
-  },
-  {
-    accessorKey: 'subject_referred_status_combo',
-    header: 'Status',
-    cell: InputCell,
-    meta: {
-      inputType: 'select',
-      inputStyles: dropdownStyle,
-      options: ENUM_REFERRED_STATUS
-    },
-  },
-  {
-    accessorKey: 'subject_referred_status_date',
-    header: 'Status Date',
-    cell: InputCell,
-    meta: {
-      inputType: 'date'
-    },
-  },
-  {
-    accessorKey: 'subject_referred_status_reason',
-    header: 'Status Reason',
-    cell: InputCell,
-    meta: {
-      inputType: 'text'
-    }
-  },
-  {
-    accessorKey: 'subject_referred_status_comment',
-    header: 'Status Comment',
-    cell: InputCell,
-    meta: {
-      inputType: 'text'
-    }
-  },
-  {
-    accessorKey: 'referral_source_combo',
-    header: 'Referral Source',
-    cell: InputCell,
-    meta: {
-      inputType: 'select',
-      inputStyles: dropdownStyle,
-      options: ENUM_REFERRAL_SRC
-    }
-  },
-  {
-    accessorKey: 'referring_physician_name',
-    header: 'Referring Physician',
-    cell: InputCell,
-    meta: {
-      inputType: 'text'
-    }
-  },
-]
-
-export function ProtocolAssignedColumns({
+export function ProtocolSubjectColumns({
   combo_referral_src, 
   combo_referred_status
-}: ComboEnumMap): ColumnDef<SubjReferredData>[] {
+}: ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
   return [
     {
-      accessorKey: 'protocol_title',
-      header: 'Protocol',
+      accessorKey: 'initial_contact_date',
+      header: 'Initial Contact',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      }
+    },
+    {
+      accessorKey: 'subject_id',
+      header: 'Subject ID #',
+    },
+    {
+      accessorKey: 'adrcid',
+      header: 'ADRC ID #',
+    },
+    {
+      accessorKey: 'protocol_key',
+      header: 'Protocol Subject ID',
+    },
+    {
+      accessorKey: 'demographic_hispanic',
+      header: 'Hispanic',
+    },
+    {
+      accessorKey: 'demographic_primary_language',
+      header: 'Language',
+    },
+    {
+      accessorKey: 'first_name',
+      header: 'First Name',
+    },
+    {
+      accessorKey: 'last_name',
+      header: 'Last Name',
+    },
+    {
+      accessorKey: 'link',
+      accessorFn: ({subject_id}) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+      header: 'Link to Subject',
+      cell: LinkCell
+    },
+    {
+      accessorKey: 'last_dx',
+      header: 'Clinical Impression',
+    },
+    {
+      accessorKey: 'subject_referred_status_combo',
+      header: 'Status',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_referred_status
+      },
+    },
+    {
+      accessorKey: 'subject_referred_status_date',
+      header: 'Status Date',
+      cell: InputCell,
+      meta: {
+        inputType: 'date'
+      },
+    },
+    {
+      accessorKey: 'subject_referred_status_reason',
+      header: 'Status Reason',
       cell: InputCell,
       meta: {
         inputType: 'text'
+      }
+    },
+    {
+      accessorKey: 'subject_referred_status_comment',
+      header: 'Status Comment',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+    {
+      accessorKey: 'referral_source_combo',
+      header: 'Referral Source',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: combo_referral_src
+      }
+    },
+    {
+      accessorKey: 'referring_physician_name',
+      header: 'Referring Physician',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
+  ];
+}
+
+export function ProtocolAssignedColumns({
+  protocolTitleSearchList,
+  combo_referral_src, 
+  combo_referred_status
+}: {
+  protocolTitleSearchList: {[key: number] : string}
+} & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
+  return [
+    {
+      accessorKey: 'protocol_id',
+      header: 'Protocol',
+      cell: InputCell,
+      meta: {
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: protocolTitleSearchList,
+        byID: true,
       }
     },
     {
@@ -133,7 +144,8 @@ export function ProtocolAssignedColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_referral_src
+        options: combo_referral_src,
+        inputStyles: dropdownStyle
       }
     },
     {
@@ -150,7 +162,8 @@ export function ProtocolAssignedColumns({
       cell: InputCell,
       meta: {
         inputType: 'select',
-        options: combo_referred_status
+        options: combo_referred_status,
+        inputStyles: dropdownStyle
       }
     },
     {
@@ -248,7 +261,7 @@ export function LabMriColumns({
     },
     {
       accessorKey: 'scan_available',
-      header: 'Scanned',
+      header: 'Scan Available',
       cell: InputCell,
       meta: {
         inputType: 'select',
@@ -306,9 +319,10 @@ export function LabMriColumns({
 }
 
 export function LabLpColumns({
-  protocol_list, combo_yes_no,
+  protocol_list, combo_yes_no, clinician_list,
 }: {
   protocol_list: { [key: number]: string; };
+  clinician_list: { [key: number]: string; };
 } & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [
     {
@@ -380,7 +394,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ncrad_collected_date',
-      header: 'BioStac Collected',
+      header: 'NCRAD Collected',
       cell: InputCell,
       meta: {
         inputType: 'date'
@@ -388,7 +402,7 @@ export function LabLpColumns({
     },
     {
       accessorKey: 'ncrad_sent_date',
-      header: 'BioStac Sent',
+      header: 'NCRAD Sent',
       cell: InputCell,
       meta: {
         inputType: 'date'
@@ -410,8 +424,11 @@ export function LabLpColumns({
       header: 'Clinician',
       cell: InputCell,
       meta: {
-        inputType: 'text'
-      }
+        inputType: 'select',
+        inputStyles: dropdownStyle,
+        options: clinician_list,
+        byID: true,
+      },
     },
     {
       accessorKey: 'notes',
@@ -460,7 +477,7 @@ export function LabPetColumns({
     },
     {
       accessorKey: 'combo_scan_available',
-      header: 'Scanned',
+      header: 'Scan Available',
       cell: InputCell,
       meta: {
         inputType: 'select',
@@ -488,7 +505,7 @@ export function LabPetColumns({
 }
 
 export function LabPulseColumns({
-  protocol_list, combo_referred_status,
+  protocol_list,
 }: {
   protocol_list: {[key: number]: string}
 } & ComboEnumMap): ColumnDef<LabPwvData>[] {
@@ -519,15 +536,6 @@ export function LabPulseColumns({
       meta: {
         inputType: 'number',
         inputStyles: 'w-10'
-      }
-    },
-    {
-      accessorKey: 'status',
-      header: 'Status',
-      cell: InputCell,
-      meta: {
-        inputType: 'select',
-        options: combo_referred_status
       }
     },
     {
@@ -750,7 +758,7 @@ export function VisitsColumns({
       }
     },
     { accessorKey: 'compensation_made', 
-      header: 'Voucher Offered',
+      header: 'Compensation Made',
       cell: InputCell,
       meta: {
         inputType: 'select',
@@ -759,7 +767,7 @@ export function VisitsColumns({
       },
     },
     { accessorKey: 'compensation_note', 
-      header: 'Voucher Note', 
+      header: 'Compendation Note', 
       cell: InputCell,
       meta: {
         inputType: 'text'

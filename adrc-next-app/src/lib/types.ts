@@ -24,6 +24,7 @@ declare module "@tanstack/react-table" {
       columnId: string,
       value: unknown
     ) => void;
+    deleteRow: (rowIndex: number) => void
     endpoint?: ValueOf<typeof ENDPOINTS>;
     editedRows: { [key: string]: boolean };
     serverData: TData[];
@@ -35,7 +36,7 @@ export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   first_name: "",
@@ -86,11 +87,9 @@ export type MedRecordData = typeof DefaultMedRecordData
 
 export const DefaultSubjReferredData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
-  protocol_title: "",
+  title: "",
   protocol_key: "",
   subject_referred_status_combo: "",
   subject_referred_status_date: "",
@@ -101,13 +100,16 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  recruitment_referring_physician_name: "",
-  demographic_hispanic: "",
-  demographic_primary_language: "",
+  referring_physician_name: "",
+  hispanic: "",
+  demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
+
+export const {title:_, ...DefaultProtoAssignedData} = DefaultSubjReferredData
+export type ProtoAssignedData = typeof DefaultProtoAssignedData
 
 export const DefaultLabMriData = {
   id: 0,
@@ -166,13 +168,12 @@ export const DefaultLabPwvData = {
   protocol_id: 0,
   test_date: "",
   adrc_visit: "",
-  status: "",
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
 
 export const DefaultProtocolData = {
-  id: 1,
+  id: 0,
   status_combo: "",
   start_date: "",
   end_date: "",
@@ -214,9 +215,7 @@ export const DefaultProtocolInfoData = {
   subject_moca_max: 0,
   subject_mmse_min: 0,
   subject_mmse_max: 0,
-  subject_lang_english: false,
-  subject_lang_spanish: false,
-  subject_lang_bilingual: false,
+  combo_subject_language: "",
   scanner_type_combo: "",
   scanner_location: "",
   require_blood_work: false,
@@ -234,7 +233,7 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
 export const DefaultStaffData = {
   create_data: "",
-  id: 1,
+  id: 0,
   create_date: "",
   create_by: "",
   is_active: false,
@@ -307,8 +306,6 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
-  relationship_duration: "",
-  live_alone: false,
   live_with_subject: false,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
@@ -316,10 +313,8 @@ export const DefaultContactsData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  facility_type: "",
   salutation: "",
   include_in_email_blasts: true,
-  organization_company: "",
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -341,6 +336,7 @@ export const DefaultSubjectDemographics = {
     age: "",
     demographic_sex_at_birth: "",
     demographic_gender: "",
+    demographic_gender_other: "",
     demographic_marital_status_combo: "",
     demographic_handedness: "",
     subject_occupation: "",
@@ -360,6 +356,7 @@ export const DefaultSubjectDemographics = {
     demographic_language_testing: "",
     demographic_language_caregiver: "",
     subject_contact_type: "",
+    agreements_last_reviewed: "",
 };
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
@@ -375,7 +372,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_id: 0,
+  demographic_study_partner_adrcid: 0,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -566,6 +563,22 @@ export const DefaultComboData = {
 };
 export type ComboData = typeof DefaultComboData;
 
+export const DefaultComboStateAbbrevData = {
+  id: 0,
+  state: "",
+  abbrev: "",
+};
+export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
+
+export const DefaultComboStaffLocationData = {
+  id: 0,
+  suite: "",
+  room: "",
+  description: "",
+  sort_order: "",
+};
+export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
+
 export const DefaultAutopsyReportData = {
   id: "",
   adrcid: "",
@@ -596,10 +609,3 @@ export type NamedData = {
   last_name: string;
   credentials?: string;
 };
-
-// TODO: remove after refactoring all usages to use definition in functions.ts
-export function getFullName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
-}
