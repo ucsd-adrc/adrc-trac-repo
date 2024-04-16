@@ -29,15 +29,13 @@ type Longitudinal struct {
 	NiaStatusDate                                      NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
 	Subject_status_adrc_xfer                           NullBool   `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
 	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
-	// + SchedlingNotes
-	// + AdrcYear
-	// + VisitLocation
-	Visit_notes                    NullString `tbl:"tbl_subject" json:"visit_notes"`
-	Informant                      NullInt64  `tbl:"tbl_subject" json:"informant"`
-	Dual_language_testing_required NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
-	Ftd_forms                      NullString `tbl:"tbl_subject" json:"ftd_forms"`
-	Dlb_forms                      NullString `tbl:"tbl_subject" json:"dlb_forms"`
-	// + DownsModuleNeeded
+	SchedulingNotes                                    NullString `tbl:"tbl_subject" json:"scheduling_notes"`
+	Visit_notes                                        NullString `tbl:"tbl_subject" json:"visit_notes"`
+	Informant                                          NullInt64  `tbl:"tbl_subject" json:"informant"`
+	Dual_language_testing_required                     NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
+	Ftd_forms                                          NullString `tbl:"tbl_subject" json:"ftd_forms"`
+	Dlb_forms                                          NullString `tbl:"tbl_subject" json:"dlb_forms"`
+	DownsModuleNeeded                                  NullString `tbl:"tbl_subject" json:"downs_module_needed"`
 }
 
 type LongitudinalAccessor interface {

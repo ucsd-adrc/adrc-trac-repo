@@ -111,7 +111,6 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
   ], [])
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames)
-  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
 
   return (
     <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md space-y-3">
@@ -242,13 +241,13 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
       <div className='w-fit h-fit relative'>
       <FormField
         inputType="textarea"
-        labelName="scheduling_impacted_by_coenrollment_in_other_studies"
+        labelName="scheduling_notes"
         labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
         labelStyles="w-[26rem]"
         inputStyles="w-full placeholder:italic max-w-[25rem] p-1" 
         placeholder='Only add scheduling relevant notes'
         className="flex-1 grid"
-        defaultValue={""}
+        defaultValue={subjectLongitudinal["scheduling_notes"]}
         onBlur={changeHandler}
         onKeyDown={changeHandler}
       />
@@ -273,25 +272,6 @@ function RightSection({subjectLongitudinal, changeHandler} : {
     <div className="min-w-min w-1/3 p-4 border border-black rounded-md shadow-md">
       
       <div className="flex flex-col justify-start items-start space-y-5">
-        <FormField
-          inputType="text"
-          labelName="adrc_year"
-          labelPrompt="ADRC Year:"
-          labelStyles="w-[7rem]"
-          inputStyles="w-full"
-          defaultValue={""}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-
-      <Dropdown
-          labelName='visit_location'
-          labelPrompt='Visit Location:'
-          labelStyles="w-[7rem]"
-          defaultValue={""}
-          inputStyles="w-full text-clip overflow-hidden"
-          onChange={changeHandler}
-        />
 
         <FormField
           inputType="textarea"
@@ -352,11 +332,11 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           />
 
           <Dropdown
-            labelName='downs_module_need'
+            labelName='downs_module_needed'
             labelPrompt='DOWN&apos;s Module Needed:'
             labelStyles="w-[4rem]"
             datalist={COMBO_ENUM_MAP.combo_yes_no}
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["downs_module_needed"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="flex-1 grid"
             onChange={changeHandler}

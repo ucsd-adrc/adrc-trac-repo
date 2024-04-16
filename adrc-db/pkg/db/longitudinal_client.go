@@ -30,11 +30,13 @@ SELECT
     B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
+		A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
-    A.dlb_forms
+    A.dlb_forms,
+		A.downs_module_needed
 FROM
     %s AS A LEFT JOIN
     %s AS B ON A.id = B.subject_id
