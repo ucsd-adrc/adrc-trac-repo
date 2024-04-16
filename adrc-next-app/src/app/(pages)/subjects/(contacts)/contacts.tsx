@@ -339,20 +339,14 @@ export function PopupWindow({
                   className="flex flex-1"
                 />
                 <Dropdown
-                  // inputType="checkbox"
                   labelName="include_in_email_blasts"
                   labelPrompt="Email blast OK?"
                   labelStyles="text-sm w-[8rem]"
-                  // checkOptionsMap={CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP({
-                  //   subject_contact_email_blast:
-                  //     currContacts.include_in_email_blasts,
-                  // })}
                   datalist={Object.values(ENUM_YES_NO)}
                   onChange={changeHandler}
                   inputStyles="text-sm border border-sm border-shadow"
                   className="flex flex-2"
                   defaultValue={currContacts["include_in_email_blasts"]}
-                  byID
                 />
               </div>
 

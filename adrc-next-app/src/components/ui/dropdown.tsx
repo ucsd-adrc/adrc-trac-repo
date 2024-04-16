@@ -24,6 +24,7 @@ export default function Dropdown({
   byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
+  console.log("defaultValue:", defaultValue);
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -40,7 +41,15 @@ export default function Dropdown({
           (defaultValue == "State" || defaultValue == "" ? "text-gray-400" : "")
         }
         placeholder={placeholder}
-        value={byID ? (typeof defaultValue === 'boolean' ? (defaultValue ? 'true' : 'false') : Number(defaultValue as string)) : defaultValue}
+        value={
+          byID
+            ? Number(defaultValue as string)
+            : typeof defaultValue === "boolean"
+            ? defaultValue
+              ? 1
+              : 0
+            : defaultValue
+        }
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => (
