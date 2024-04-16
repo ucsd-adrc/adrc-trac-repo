@@ -8,7 +8,7 @@ import { toast } from "sonner";
 export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData, deleteRow } = table.options.meta!;
   const data = row.original
   const rowNo = row.index + 1
 
@@ -23,7 +23,8 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
         return
       }
 
-      const payload = JSON.stringify(data)
+      const {id:_, ...datafields} = data
+      const payload = JSON.stringify(datafields)
 
       const promise = fetch(`${endpoint}/${data.id}`, {
         method: "PATCH",
@@ -55,23 +56,44 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
       toggleRowEdit(row.id);
       toast.info(`Reverting changes to row ${rowNo}`)
     }
+
+    if (e.currentTarget.name === 'delete') {
+      const promise = fetch(`${endpoint}/${data.id}`, {
+        method: "DELETE",
+      }).catch(err => {
+        console.log("Received unexpected error while executint DELETE request:", err)
+      }).then(res => {
+        if (!res?.ok) {
+          throw `Failed to delete row ${rowNo}`
+        } else {
+          deleteRow(row.index);
+          return `Sucessfully deleted row ${rowNo}`
+        }
+      })
+
+      toast.promise(promise, {
+        loading: 'Deleting...',
+        success: (msg) => msg,
+        error: (msg) => msg
+      })
+    }
   };
 
   return (
-    <div className="flex gap-5"> {
+    <div className="flex justify-end"> {
       editedRows[row.id] ? (<>
-        <button aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
-          <CheckCircleIcon className="h-5 hover:text-green-500" />
+        <button className="px-3 border hover:text-green-500" aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
+          <CheckCircleIcon className="h-5" />
         </button>
-        <button aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
-          <XCircleIcon className="h-5 hover:text-red-500" />
+        <button className="px-3 border hover:text-red-500" aria-label="Cancel" name='cancel' onClick={handleEditEvent}>
+          <XCircleIcon className="h-5" />
         </button>
       </>) : (<>
-        <button aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
-          <PencilSquareIcon className="h-5 hover:text-green-500" />
+        <button className="px-3 border hover:text-green-500" aria-label="Edit" name='edit' type="button" onClick={handleEditEvent}>
+          <PencilSquareIcon className="h-5" />
         </button>
-        <button aria-label="Delete" name='delete' type="button">
-          <TrashIcon className="h-5 hover:text-red-500" />
+        <button className="px-3 border hover:text-red-500" aria-label="Delete" name='delete' type="button" onClick={handleEditEvent}>
+          <TrashIcon className="h-5" />
         </button>
       </>)
     }

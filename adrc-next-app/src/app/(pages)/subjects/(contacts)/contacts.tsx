@@ -21,7 +21,7 @@ import {
 } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Subject");

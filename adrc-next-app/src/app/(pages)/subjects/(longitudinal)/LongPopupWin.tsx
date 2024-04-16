@@ -1,15 +1,30 @@
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
+import { useMemo } from "react"
 import { DefaultVisitsData, VisitsData } from "@/lib/types"
-import { ENDPOINTS, ENUM_COMBO_FEEDBACK_LETTER_SENT, ENUM_COMBO_YES_NO_MAYBE, 
-  ENUM_COMBO_YES_NO_NA, ENUM_VISITS_COMP_MADE, CHECK_OPTIONS_TRANSPORTATION_MAP,
-  ENUM_COORDINATOR_LOCATION, ENUM_MD_LOCATION, ENUM_PSYCH_LOCATION } from "@/app/constants";
+import { COMBOS, CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants"
+import { useComboData } from "@/lib/hooks";
 
-export const PopupWindow:React.FC<{ 
+export const PopupWindow:React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
   newRow: VisitsData
   physicianDropdown: {[key: number] : string},
   }> = ({ changeHandler, newRow, physicianDropdown }) => {
+
+    const comboTableNames = useMemo(() => ([
+      COMBOS.yes_no_na,
+      COMBOS.yes_no_maybe,
+      COMBOS.feedback_letter_send,
+      COMBOS.compensation_made,
+      COMBOS.coordinator_loc,
+      COMBOS.md_loc,
+      COMBOS.psych_loc,
+      COMBOS.visits_comp_made,
+    ]), [])
+  
+    const ENUM_COMBOS = useComboData(
+      comboTableNames, true
+    )
     
   const formFields1 = [
     {
@@ -17,21 +32,21 @@ export const PopupWindow:React.FC<{
       labelName1: "exam_date",
       labelName2: "visit_coordinator",
       labelName3: "coordinator_location",
-      datalist: ENUM_COORDINATOR_LOCATION
+      datalist: ENUM_COMBOS.combo_coordinator_location
     },
     {
       labelPrompt: "MD",
       labelName1: "neuro_date",
       labelName2: "visit_md",
       labelName3: "md_location",
-      datalist: ENUM_MD_LOCATION
+      datalist: ENUM_COMBOS.combo_md_location
     },
     {
       labelPrompt: "Psychometrist",
       labelName1: "psych_date",
       labelName2: "visit_psychometrist",
       labelName3: "psychometrist_location",
-      datalist: ENUM_PSYCH_LOCATION
+      datalist: ENUM_COMBOS.combo_psych_location
     },
     {
       labelPrompt: "Biometrist",
@@ -62,7 +77,7 @@ export const PopupWindow:React.FC<{
       labelPrompt: "Diagnosis Call Made",
       labelName: "diagnosis_call_made",
       inputType: "dropdown",
-      datalist: ENUM_COMBO_YES_NO_NA
+      datalist: ENUM_COMBOS.combo_yes_no_na
     },
     {
       labelPrompt: "Diagnosis Call Note",
@@ -74,19 +89,19 @@ export const PopupWindow:React.FC<{
       labelPrompt: "Diagnosis Letter Sent",
       labelName: "diagnosis_letter_sent",
       inputType: "dropdown",
-      datalist: ENUM_COMBO_YES_NO_NA
+      datalist: ENUM_COMBOS.combo_yes_no_na
     },
     {
       labelPrompt: "Feedback Letter Sent",
       labelName: "feedback_letter_sent",
       inputType: "dropdown",
-      datalist: ENUM_COMBO_FEEDBACK_LETTER_SENT
+      datalist: ENUM_COMBOS.combo_feedback_letter_sent
     },
     {
       labelPrompt: "Appointment Letter Sent",
       labelName: "apt_letter_sent",
       inputType: "dropdown",
-      datalist: ENUM_COMBO_YES_NO_MAYBE
+      datalist: ENUM_COMBOS.combo_yes_no_maybe
     },
     {
       labelPrompt: "Transportation Provided",
@@ -98,7 +113,7 @@ export const PopupWindow:React.FC<{
       labelPrompt: "Compensation Made",
       labelName: "compensation_made",
       inputType: "dropdown",
-      datalist: ENUM_VISITS_COMP_MADE
+      datalist: ENUM_COMBOS.combo_accepted_rejected
     },
     {
       labelPrompt: "Compensation Note",

@@ -82,6 +82,7 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
+          initialPageSize={5}
           editable={true}
         />
       </div>
@@ -95,6 +96,7 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
             clinician_list: physicianSearchList
           })}
+          initialPageSize={5}
           editable={true}
         />
       </div>
@@ -107,6 +109,7 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
+          initialPageSize={5}
           editable={true}
         />
       </div>
@@ -119,6 +122,7 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList
           })}
+          initialPageSize={5}
           editable={true}
         />
       </div>
