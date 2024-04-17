@@ -611,7 +611,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               />
               <FormField
                 inputType="checkbox"
-                labelName="non_adc_autopsy"
+                labelName="is_non_adc_autopsy"
                 labelPrompt=""
                 inputStyles="text-sm"
                 checkOptionsMap={CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP({
