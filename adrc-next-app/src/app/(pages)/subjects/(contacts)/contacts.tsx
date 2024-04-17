@@ -315,7 +315,7 @@ export function PopupWindow({
                     labelPrompt="Check if living with subject"
                     labelStyles="w-[8rem] text-sm pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={currContacts["live_with_subject"]}
+                    defaultValue={Number(currContacts["live_with_subject"])}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
                     className="flex flex-2"
@@ -346,7 +346,8 @@ export function PopupWindow({
                   onChange={changeHandler}
                   inputStyles="text-sm border border-sm border-shadow"
                   className="flex flex-2"
-                  defaultValue={currContacts["include_in_email_blasts"]}
+                  defaultValue={Number(currContacts["include_in_email_blasts"])}
+                  byID
                 />
               </div>
 
@@ -368,7 +369,7 @@ export function PopupWindow({
                     labelPrompt="Phone Primary Mobile"
                     labelStyles="w-[8rem] text-sm"
                     datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={currContacts["phone_primary_mobile"]}
+                    defaultValue={Number(currContacts["phone_primary_mobile"])}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
                     className="flex flex-2"
@@ -390,7 +391,7 @@ export function PopupWindow({
                     labelName="phone_alt_mobile"
                     labelPrompt="Phone Alt Mobile"
                     labelStyles="w-[8rem] text-sm"
-                    defaultValue={currContacts["phone_alt_mobile"]}
+                    defaultValue={Number(currContacts["phone_alt_mobile"])}
                     datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
@@ -416,7 +417,7 @@ export function PopupWindow({
                       labelPrompt="Autopsy Contact"
                       labelStyles="text-sm w-[8rem]"
                       datalist={Object.values(ENUM_YES_NO)}
-                      defaultValue={currContacts["autopsy_contact"]}
+                      defaultValue={Number(currContacts["autopsy_contact"])}
                       onChange={changeHandler}
                       inputStyles="w-fit text-sm border border-sm border-shadow"
                       className="flex flex-2"

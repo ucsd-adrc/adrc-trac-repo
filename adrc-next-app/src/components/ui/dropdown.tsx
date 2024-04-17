@@ -20,11 +20,10 @@ export default function Dropdown({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   datalist?: { [key: number]: string };
   placeholder?: string;
-  defaultValue?: string | number | readonly string[] | boolean;
+  defaultValue?: string | number | readonly string[];
   byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
-  console.log("defaultValue:", defaultValue);
   return (
     <div className={className ? className : "flex gap-3 justify-between"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -41,15 +40,7 @@ export default function Dropdown({
           (defaultValue == "State" || defaultValue == "" ? "text-gray-400" : "")
         }
         placeholder={placeholder}
-        value={
-          byID
-            ? Number(defaultValue as string)
-            : typeof defaultValue === "boolean"
-            ? defaultValue
-              ? 1
-              : 0
-            : defaultValue
-        }
+        value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => (
