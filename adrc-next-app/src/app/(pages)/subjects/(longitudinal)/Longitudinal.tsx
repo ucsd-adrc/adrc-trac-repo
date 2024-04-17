@@ -326,11 +326,6 @@ export function Longitudinal({
               />
             </div>
           </div>
-          {/* <div className="flex justify-center items-center mb-4 mt-3">
-            <button className="bg-blue-500 text-white p-1 mt-2 ">
-              Calculate Next Appointment
-            </button>
-          </div> */}
 
           <hr />
 
