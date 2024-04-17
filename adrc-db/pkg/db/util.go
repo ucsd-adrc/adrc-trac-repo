@@ -270,7 +270,7 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	port, err := strconv.Atoi(os.Getenv("POSTGRES_PORT"))
 	if err != nil {
-		log.Fatal("Invalid port supplied, expected a number value")
+		log.Fatal("InitializePGSqlClient - Invalid port supplied, expected a number value")
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_HOST"), port)
 
@@ -286,16 +286,15 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	pgClient, err := pgclient.NewPgDBClient(dsn)
 
 	if err != nil {
-		fmt.Printf("err: %s", err)
-		log.Fatal("Failed to connect to database")
+		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
 	}
 
 	pingErr := pgClient.Ping()
 	if pingErr != nil {
-		log.Fatal(pingErr)
+		log.Fatal("InitializePGSqlClient - Failed to ping database with err:", pingErr)
 	}
 
-	log.Println("Connected!")
+	log.Println("InitializePGSqlClient - Connected!")
 
 	return pgClient
 }

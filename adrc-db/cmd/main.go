@@ -23,10 +23,10 @@ func main() {
 
 	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
 	if err != nil {
-		log.Fatal("Invalid APP port supplied, expected a number value")
+		log.Fatal("main - Invalid APP port supplied, expected a number value")
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 
-	fmt.Printf("Starting ADRC-DB Service on http://%s\n", addr)
+	log.Printf("main - Starting ADRC-DB Service on http://%s\n", addr)
 	log.Fatal(http.ListenAndServe(addr, router))
 }
