@@ -5,12 +5,7 @@ import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
 import {
-  CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP,
-  CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP,
-  CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP,
   ENUM_CONTACTS_SALUTATION,
-  CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE,
-  CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE,
 } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import {
@@ -21,7 +16,7 @@ import {
 } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
+import { useChangeHandler } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Subject");
@@ -151,18 +146,6 @@ export function PopupWindow({
                   className="flex flex-1"
                   disabled
                 />
-                {/* {state !== "Subject" && (
-                    <Dropdown
-                      labelName={"relationship_with_subject"}
-                      labelPrompt={"Relationship"}
-                      labelStyles="w-[7rem] text-sm pr-3"
-                      defaultValue={currContacts["relationship_with_subject"]}
-                      datalist={ENUM_CONTACT_RELATIONSHIP}
-                      onChange={changeHandler}
-                      inputStyles="w-fit text-clip overflow-hidden border shadow-sm text-sm"
-                      className="flex flex-1"
-                    />
-                  )} */}
               </div>
               <div className="flex flex-row gap-5 flex-wrap">
                 <Dropdown
@@ -443,10 +426,6 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
-            {/* <div className="-lg:hidden border-l border-black h-full py-4"></div>
-            <div className={"lg:w-1/2 lg:ml-5 -lg:mt-5 flex-1 space-y-5 "}>
-              <div id="first_row" className="flex flex-col gap-5"></div>
-            </div> */}
           </div>
         )}
       </div>
