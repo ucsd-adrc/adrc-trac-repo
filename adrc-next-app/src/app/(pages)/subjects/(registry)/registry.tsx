@@ -473,7 +473,7 @@ export default function Registry({
                             <div className="flex items-center">
                                 <FormField
                                     inputType="checkbox"
-                                    labelName="non_adc_autopsy"
+                                    labelName="is_non_adc_autopsy"
                                     labelPrompt=""
                                     inputStyles=""
                                     checkOptionsMap={CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP({
