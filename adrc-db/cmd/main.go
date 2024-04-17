@@ -27,6 +27,6 @@ func main() {
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 
-	log.Printf("main - Starting ADRC-DB Service on http://%s\n", addr)
+	log.Printf("main - Starting ADRC backend API Service on http://%s\n", addr)
 	log.Fatal(http.ListenAndServe(addr, router))
 }
