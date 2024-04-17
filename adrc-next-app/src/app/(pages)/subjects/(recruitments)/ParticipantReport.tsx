@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     useEffect(() => {
       (async () => {
         const ParticpantInfo = await getDataByID(
-          subject_id,
+          101,
           ENDPOINTS.participant,
           DefaultParticipantReportData
         );
@@ -111,8 +111,14 @@ const styles = StyleSheet.create({
     }, [setParticpantData, subject_id]);
 
     const age = calculateAgeOfDeath(ParticpantData.dob, ParticpantData.dod);
-    const isSubjectContact = ParticpantData.contact_type === 'subject';
-    const isInformatContact = ParticpantData.contact_type === 'informat';
+    const isSubjectContact = ParticpantData.contact_type == 'Subject';
+    const isInformatContact = ParticpantData.contact_type == 'Informant';
+
+    console.log(ParticpantData.contact_type);
+
+    console.log(isSubjectContact);
+    console.log(isInformatContact);
+
     return (
       <Document>
         <Page size="A4" style={styles.page}>
