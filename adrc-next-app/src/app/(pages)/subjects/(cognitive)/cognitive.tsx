@@ -1,43 +1,23 @@
 'use client'
 import React, { useState, useEffect } from "react";
-import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import {PopupWindow} from "./PopupWindow"; // Assuming PopupWindow is in the same directory
-import { columns } from "./cog-column/columns";
-import {Popup} from './Popup';
+import { PopupWindow } from "./PopupWindow"; // Assuming PopupWindow is in the same directory
+import { CognitiveColumns } from "./cog-column/columns";
+import { Popup } from './Popup';
 import { getDataByID } from "@/lib/functions";
 import { ENDPOINTS, MAIN_PAGES} from "@/app/constants";
 import { DefaultCognitiveData, CognitiveData } from "@/lib/types";
-
-interface AddRowButtonProps {
-  onClick: () => void;
-}
-
-export function AddRowButton({ onClick }: AddRowButtonProps) {
-  const handleClick = () => {
-    // Call the provided onClick handler
-    onClick();
-
-  };
-
-  return (
-    <button className="bg-black text-white btn btn-padding self-end" onClick={handleClick}>
-      Add a new row
-    </button>
-  );
-}
 
 export function Cognitive({
   subject_id
 } : {
   subject_id: number
 }) {
-  const [showPopup, setShowPopup] = useState(false);
+
   const [showPopup_display, setShowPopup_display] = useState(false);
   const [data, setData] = useState<CognitiveData[]>([]);
   const [ardcVisitNumber, setArdcVisitNumber] = useState<number>(0);  
   const [PopupIndex, setPopupIndex] = useState<number>(0);
-  const [arraySize, setArraySize] = useState<number>(0);
 
   const togglePopup_display = () => {
     setShowPopup_display(!showPopup_display);
@@ -45,10 +25,6 @@ export function Cognitive({
 
   const toggle_Index = (index: number) => {
     setPopupIndex(index);
-  };
-
-  const togglePopup = () => {
-    setShowPopup(!showPopup);
   };
 
   useEffect(() => {
@@ -75,37 +51,6 @@ export function Cognitive({
       setData(table_data)
     })()
   }, [subject_id]);
-
-  type CognitiveData = {
-    id: number;
-    subject_id: number;
-    yr_in_study: string; // adrc visit number; should this be a number???
-    mmse_date: string;
-    mmse: number;
-    moca_date: string;
-    moca: number;
-    drs_date: string;
-    drs: number;
-    dx_date: string;
-    dx: number; // adrc diagnosis
-    cdr_date: string;
-    cdr_glob: number; // CDR
-    neuro_date: string;
-    neuro_dx: number; // clinical impression
-    visit_date: string; // Date
-    lm_date: string;
-    lm_immediate_recall: number;
-    lm_delayed_recall: number;
-    cs_date: string;
-    cs_immediate_recall: number;
-    cs_delayed_recall: number;
-    source_protocol: string;
-    subjective_complaint_date: string;
-    subjective_complaint: string;
-    cog_comment: string;
-    moca_mis: number;
-    t_moca: number;
-  };
 
 const updateData = (
   dataArray: { labelName: string; value: any }[],
@@ -190,9 +135,6 @@ const updateData = (
       }
     });
 
-    console.log(updatedData);
-
-    setArraySize(updatedData.length);
     return updatedData;
   });
   };
@@ -213,10 +155,6 @@ const updateData = (
     ));
   };
 
-  const tableColumns = columns({
-    dropdowns: ['1', '2', '3', '4']
-  })
-
   return (
     <div className="p-20 space-y-5">
       <div className="flex justify-center">
@@ -225,8 +163,12 @@ const updateData = (
       <div className="flex flex-col md:flex-row ">
         <DataTable<CognitiveData>
           initialData={data}
-          columns={tableColumns}
+          columns={CognitiveColumns({})}
+          endpoint={ENDPOINTS.score_bbl}
           editable={true}
+          defaultData={DefaultCognitiveData}
+          subjectID={subject_id}
+          component={PopupWindow}
         />
 
         <div className="flex flex-col items-end mt-16 ml-2">
@@ -238,8 +180,6 @@ const updateData = (
           <button className="bg-black text-white btn btn-padding self-end ">
             Push to hide non-ADRC
           </button>
-          <AddRowButton onClick={togglePopup} />
-          {showPopup && <PopupWindow togglePopup={togglePopup} updateData={updateData} Array_size={arraySize+1}/>}
           {showPopup_display && <Popup rowData={data[PopupIndex]} togglePopup_display={togglePopup_display} updateData={updateData} PopupIndex={PopupIndex}/>}
         </div>
       </div>

@@ -48,7 +48,7 @@ func TestMain(m *testing.M) {
 }
 
 var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
-var currDate, err = time.Parse(time.DateOnly, time.Now().Format(time.DateOnly))
+var currDate, _ = time.Parse(time.DateOnly, time.Now().UTC().Format(time.DateOnly))
 
 func GenerateExpectedGetBody[T any](client domain.ClientAccessor[T], id int64, t *testing.T) string {
 	data, err := client.ReadByID(id)
@@ -350,9 +350,12 @@ func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
 		}
 
 		// otherwise, retrieve json tag to build the flattened map {json: value}
-		jsonTag := fieldType.Tag.Get("json")
-		if jsonTag != "" {
-			flattened[jsonTag] = fieldValue.Interface()
+		fieldName := fieldType.Tag.Get("db")
+		if fieldName == "" {
+			fieldName = fieldType.Tag.Get("json")
+		}
+		if fieldName != "" {
+			flattened[fieldName] = fieldValue.Interface()
 		}
 	}
 }
@@ -390,4 +393,22 @@ func isNotDefault(Data interface{}) bool {
 
 	// handle any other types
 	return dataValue.IsValid() && !dataValue.IsZero()
+}
+
+func findInsertTable[T any](got map[string]interface{}) (string, error) {
+	objTypes := reflect.TypeOf(*new(T))
+
+	tagTableMap := make(map[string]string)
+	for i := 0; i < objTypes.NumField(); i++ {
+		field := objTypes.Field(i)
+		tagTableMap[field.Tag.Get("json")] = field.Tag.Get("tbl")
+	}
+
+	for fieldName := range got {
+		if !reflect.ValueOf(got[fieldName]).IsZero() {
+			return tagTableMap[fieldName], nil
+		}
+	}
+
+	return "", fmt.Errorf("findTbl: no non-null to bind to")
 }

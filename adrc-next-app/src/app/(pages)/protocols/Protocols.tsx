@@ -3,7 +3,6 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import Navigator from "@/components/ui/navigator";
 import {
-  ChangeEvent,
   ChangeEventHandler,
   Dispatch,
   HTMLProps,
@@ -17,14 +16,11 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
-import { generateChangeHandler } from "@/lib/functions";
-import { useIndexState } from "@/lib/hooks";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
+import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
-
-function getProtocolName(data: { id: number; title: string }) {
-  return ([data.id, data.title] as string[]).filter((a) => a).join(") ");
-}
+import { DefaultTab } from "@/components/ui/DefaultTab";
 
 function Header({
   currIndex,
@@ -44,52 +40,29 @@ function Header({
   className?: HTMLProps<HTMLElement>["className"];
 }) {
   // <datalist> used by <input> for searching by protocol title
-  const protocolSearchList = useMemo(
+  const protocolDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="w-full absolute">
         {protocolList.map((protocol) => (
-          <option key={protocol.id} value={getProtocolName(protocol)} />
+          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
         ))}
       </datalist>
     ),
     [protocolList],
   );
+
   // handle search for protocol title
-  const handleSearch = (event: React.KeyboardEvent | ChangeEvent) => {
-    // index of first match using a case-insensitive substring search
-    const ind = protocolList.findIndex((protocol) =>
-      getProtocolName(protocol)
-        .toLowerCase()
-        .includes((event.target as HTMLInputElement).value.toLowerCase()),
-    );
+  const handleSearch = generateSearchHandler({
+    searchList: protocolList,
+    searchNameResolver: getProtocolSearchName,
+    setIndex: setIndex,
+  })
 
-    // require at least one match
-    if (ind == -1) {
-      return;
-    }
+  const ComboTablenames = useMemo(() => [
+    COMBOS.protocol_status,
+  ], [])
 
-    // require "Enter" if KeyboardEvent
-    if (
-      event.type === "keydown" &&
-      (event as React.KeyboardEvent).key !== "Enter"
-    ) {
-      return;
-    }
-
-    // require exact match if ChangeEvent
-    if (
-      event.type === "change" &&
-      (event.target as HTMLInputElement).value !==
-        getProtocolName(protocolList.at(ind) ?? { id: -1, title: "" })
-    ) {
-      return;
-    }
-
-    // perform search if passed all requirements
-    setIndex(ind);
-
-    (event.target as HTMLInputElement).value = "";
-  };
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
 
   return (
     <section
@@ -108,11 +81,11 @@ function Header({
             inputStyles="rounded-l-md w-full"
             className="w-full"
             placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
-            datalistID={protocolSearchList.props.id}
+            datalistID={protocolDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
-          {protocolSearchList}
+          {protocolDataList}
           <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
         </div>
       </div>
@@ -156,7 +129,7 @@ function Header({
           labelStyles="w-[12rem]"
           className="flex gap-3"
           inputStyles="w-0"
-          datalist={Object.values(ENUM_PROTOCOL_STATUS)}
+          datalist={COMBO_ENUM_MAP.combo_protocol_status}
           defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
@@ -222,6 +195,7 @@ export default function Protocols({
   }, [currIndex, protocolList]);
 
   const PROTOCOL_TABS = {
+    "": () => <DefaultTab/>,
     "Protocol Info": () => (
       <ProtocolInfo
         staffList={staffList}
@@ -246,7 +220,7 @@ export default function Protocols({
         changeHandler={handleChange}
       />
       <Navigator<ALLOWED_PROTOCOL_TABS>
-        defaultTab="Protocol Info"
+        defaultTab={currProtocol.id ? "Protocol Info" : ""}
         tabMappings={PROTOCOL_TABS}
         className="px-5"
         selectionClass="mt-5 p-5"

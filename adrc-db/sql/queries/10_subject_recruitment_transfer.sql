@@ -1,9 +1,5 @@
 UPDATE adrc.tbl_recruitment AS src
 SET
-    exclude_all_protocols                   = "ExcludeAll",
-    exclude_all_date                        = recruitment_excluded_all_protocols_date,
-    exclude_all_reason                      = recruitment_excluded_all_protocols_reason,
-    referral_source_combo                   = recruitment_referral_source,
     referral_is_nonprof_combo               = recruitment_referral_nonprof,
     facilitating_program_combo              = "facilitatingProgram",
     initial_contact_date                    = date_initial_contact,

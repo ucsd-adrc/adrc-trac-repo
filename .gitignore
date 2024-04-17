@@ -1,5 +1,5 @@
 # misc system files
 .DS_Store
-
+adrc-db/sql/data
 # editor configs ignored
 .idea

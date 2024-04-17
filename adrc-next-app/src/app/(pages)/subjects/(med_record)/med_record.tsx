@@ -2,14 +2,13 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import {
-  ENUM_COMBO_YES_NO_UNKNOWN_MED_HX,
-  ENUM_COMBO_YES_NO_UNKNOWN,
+  COMBOS,
 } from "@/app/constants";
 import { MedicalData, DefaultMedicalData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { ENDPOINTS } from "@/app/constants";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 export function Medical({ subject_id }: { subject_id: number }) {
   const [SubjectMedicalData, setSubjectMedicalData, changeHandler] =
@@ -72,6 +71,13 @@ export function Medical({ subject_id }: { subject_id: number }) {
     // Add more dropdown fields here
   ];
 
+  const ComboTablenames = useMemo(() => [
+    COMBOS.yes_no_med_hx,
+    COMBOS.yes_no_unknown,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+
   return (
     <main className="sm:overflow-auto min-w-[640px]">
       <div className="my-5 lg:flex rounded">
@@ -92,7 +98,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName={field.labelName}
                   labelPrompt={field.labelPrompt}
                   labelStyles="w-[12rem] text-sm"
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN_MED_HX)}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_med_hx}
                   defaultValue={(SubjectMedicalData as any)[field.labelName]}
                   onChange={changeHandler}
                   inputStyles="w-52 text-clip overflow-hidden text-sm border shadow-sm"
@@ -133,7 +139,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     labelName="ad_disease_modifying"
                     labelPrompt="Disease Modifying"
                     labelStyles="w-[16rem] text-sm "
-                    datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     defaultValue={SubjectMedicalData["ad_disease_modifying"]}
                     onChange={changeHandler}
                     inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
@@ -160,7 +166,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     labelName="ad_symptomatic"
                     labelPrompt="Symptomatic"
                     labelStyles="w-[16rem] text-sm "
-                    datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     defaultValue={SubjectMedicalData["ad_symptomatic"]}
                     onChange={changeHandler}
                     inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
@@ -198,7 +204,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_lumbar_puncture_con"
                   labelPrompt="LP Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                   defaultValue={
                     SubjectMedicalData["procedure_agree_lumbar_puncture_con"]
                   }
@@ -226,7 +232,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_consent_imaging_con"
                   labelPrompt="MRI Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                   defaultValue={
                     SubjectMedicalData["procedure_agree_consent_imaging_con"]
                   }
@@ -252,7 +258,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_consent_amyloid_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                   defaultValue={
                     SubjectMedicalData[
                       "procedure_agree_consent_amyloid_imaging_con"
@@ -287,7 +293,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 labelName="ms_famhxad"
                 labelPrompt="Family Hx of AD or Dementia?"
                 labelStyles="w-[16rem] text-sm "
-                datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                 defaultValue={SubjectMedicalData["ms_famhxad"]}
                 onChange={changeHandler}
                 inputStyles="text-clip overflow-hidden text-sm border shadow-sm"

@@ -33,7 +33,7 @@ func TestMain(m *testing.M) {
 }
 
 var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
-var currDate, err = time.Parse(time.DateOnly, time.Now().Format(time.DateOnly))
+var currDate, _ = time.Parse(time.DateOnly, time.Now().UTC().Format(time.DateOnly))
 
 func min[T int64 | uint | int](a, b T) T {
 	if a < b {
@@ -103,4 +103,20 @@ func flattenStruct(v reflect.Value, flattened map[string]interface{}) {
 			flattened[jsonTag] = fieldValue.Interface()
 		}
 	}
+}
+
+func findInsertTable[T any](obj T) (string, error) {
+	objTypes := reflect.TypeOf(obj)
+	objVals := reflect.ValueOf(obj)
+
+	for i := 0; i < objTypes.NumField(); i++ {
+		field := objTypes.Field(i)
+		value := objVals.Field(i)
+
+		if !value.IsZero() {
+			return field.Tag.Get("tbl"), nil
+		}
+	}
+
+	return "", fmt.Errorf("findTbl: no non-null to bind to")
 }

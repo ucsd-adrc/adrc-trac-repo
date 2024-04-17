@@ -4,15 +4,13 @@ import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ENUM_FACILITATING_PROGRAM,
-  ENUM_REFERRAL_SRC,
-  ENUM_YES_NO,
+  COMBOS,
   ENDPOINTS,
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { useChangeHandler, useTableData } from "@/lib/hooks";
+import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import ParticipantReport from "./ParticipantReport"
@@ -66,6 +64,19 @@ export function Recruitments({
   const contactsBtn = <ContactsButton />;
 
 
+  const downloadFaxSheet = () => {
+
+    const fileName = "2024-Template_Fax_Cover_Sheet.docx";
+
+    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+
+    const a = document.createElement("a");
+    a.href = filePath;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
 
 
   const previewReportBtn = (
@@ -83,12 +94,22 @@ export function Recruitments({
  
 
   const faxSheetBtn = (
-    <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
-      <button className="btn btn-padding self-end">Fax Sheet</button>
-    </a>
+    // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
+    //   <button className="btn btn-padding self-end">Fax Sheet</button>
+    // </a>
+    <button className="btn btn-padding self-end" onClick={downloadFaxSheet}>Fax Sheet</button>
+    
     
   );
 
+  const ComboTablenames = useMemo(() => [
+    COMBOS.referral_src,
+    COMBOS.yes_no,
+    COMBOS.facilitating_program,
+  ], [])
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
+  
   return (
     <div className="space-y-10 my-10" key={recruitmentData.id}>
       <section
@@ -98,49 +119,14 @@ export function Recruitments({
         <div className="bg-charcoal text-white font-semibold text-center -mx-5">
           Referral Source
         </div>
-        <div id="excludeInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
-          <div className="space-y-5 sm:space-y-0 sm:flex sm:items-center gap-5 justify-between">
-            <FormField
-              inputType="checkbox"
-              labelName="recruitment_exclude_all_protocols"
-              labelPrompt="Exclude from ALL Studies"
-              className="flex gap-3"
-              labelStyles="bg-red-300 text-red-700 font-bold"
-              inputStyles="flex-none"
-              checkOptionsMap={CHECK_OPTIONS_EXCLUDE_MAP({
-                exclude_all_protocols: recruitmentData.exclude_all_protocols,
-              })}
-              key={recruitmentData.exclude_all_protocols ? 0 : 1}
-              onChange={changeHandler}
-            />
-            <FormField
-              inputType="date"
-              labelName="exclude_all_date"
-              labelPrompt="Date Excluded"
-              disabled
-              defaultValue={recruitmentData.exclude_all_date}
-              onChange={changeHandler}
-            />
-          </div>
-          <FormField
-            inputType="textarea"
-            labelName="exclude_all_reason"
-            labelPrompt="Comments regarding Exclusion from ALL Studies"
-            className="flex-1 grid gap-1"
-            defaultValue={recruitmentData.exclude_all_reason}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-          />
-        </div>
-        <hr />
-        <div id="initInfo" className="space-y-3 lg:space-y-0 lg:flex gap-5">
+        <div id="initInfo" className="space-y-5 lg:space-y-0 lg:flex gap-5">
           <div className="flex-1 space-y-3 lg:w-2/3">
             <Dropdown
               labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
               className="grid gap-3 lg:flex lg:justify-between"
-              datalist={Object.values(ENUM_REFERRAL_SRC)}
+              datalist={COMBO_ENUM_MAP.combo_referral_src}
               defaultValue={recruitmentData.referral_source_combo}
               onChange={changeHandler}
             />
@@ -149,7 +135,7 @@ export function Recruitments({
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
-              datalist={Object.values(ENUM_YES_NO)}
+              datalist={COMBO_ENUM_MAP.combo_yes_no}
               defaultValue={recruitmentData.referral_is_nonprof_combo}
               onChange={changeHandler}
             />
@@ -158,7 +144,7 @@ export function Recruitments({
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
               className="grid gap-3 lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[37rem]"
-              datalist={Object.values(ENUM_FACILITATING_PROGRAM)}
+              datalist={COMBO_ENUM_MAP.combo_facilitating_program}
               defaultValue={recruitmentData.facilitating_program_combo}
               onChange={changeHandler}
             />

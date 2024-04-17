@@ -64,22 +64,22 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 		{
 			name:            "[1 bool update check] id:1 (consents_homebound => true): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
-			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewNullBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 idempotency check] id:1 (consents_homebound => true): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
-			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(true)},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewNullBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewNullBool(true)},
 			wantErr:         false,
 		},
 		{
 			name:            "[1 cleanup \\ reset] id:1 (consents_homebound => false): success",
 			id:              1,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(false)},
-			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewBool(false)},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewNullBool(false)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NewNullBool(false)},
 			wantErr:         false,
 		},
 		{
@@ -125,31 +125,52 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 			wantErr:         false,
 		},
 		{
-			name:            "[4 enrollment_date trigger set] id:1 (subject_referred_status_combo => 'ENROLLED/CONSENTED')",
-			id:              1,
+			name:            "[4 enrollment_date trigger set] id:7026 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:              7026,
 			subjectRegistry: domain.SubjectRegistry{Status: domain.NewNullString("ENROLLED/CONSENTED")},
 			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "enrollment_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[4 enrollment_date persistence] id:1 (subject_referred_status_combo => 'NA')",
-			id:              1,
+			name:            "[4 enrollment_date persistence] id:7026 (subject_referred_status_combo => 'NA')",
+			id:              7026,
 			subjectRegistry: domain.SubjectRegistry{Status: domain.NewNullString("NA")},
 			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "enrollment_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[4 enrollment_date persistence 2] id:1 (subject_referred_status_combo => 'ENROLLED/CONSENTED')",
-			id:              1,
+			name:            "[4 enrollment_date persistence 2] id:7026 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:              7026,
 			subjectRegistry: domain.SubjectRegistry{Status: domain.NewNullString("ENROLLED/CONSENTED")},
 			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "enrollment_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
 			wantErr:         false,
 		},
 		{
-			name:            "[5 check invalid id] id:0 (consents_homebound: true): err no rows",
+			name:            "[5 exclude_all_date trigger set] id:4 (exclude_all_protocols => True)",
+			id:              4,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewNullBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[5 exclude_all_date persistence] id:4 (exclude_all_protocols => False)",
+			id:              4,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewNullBool(false)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(false), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[5 exclude_all_date persistence 2] id:4 (exclude_all_protocols => True)",
+			id:              4,
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewNullBool(true)},
+			expectedFields:  map[string]interface{}{"exclude_all_protocols": domain.NewNullBool(true), "exclude_all_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[6 check invalid id] id:0 (consents_homebound: true): err no rows",
 			id:              0,
-			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewBool(true)},
-			expectedFields:  map[string]interface{}{"consents_homebound": domain.Bool{}},
+			subjectRegistry: domain.SubjectRegistry{ConsentHomebound: domain.NewNullBool(true)},
+			expectedFields:  map[string]interface{}{"consents_homebound": domain.NullBool{}},
 			wantErr:         true,
 		},
 		// {
@@ -196,18 +217,42 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            "Subject 1 - subjectRegistry entry (valid - default\\blank)",
-			subjectRegistry: domain.SubjectRegistry{UCSDMRN: domain.NewNullString("something"), FirstName: "John", LastName: "Doe"},
+			name:            "New - ExcludeAll -> true",
+			subjectRegistry: domain.SubjectRegistry{ExcludeAll: domain.NewNullBool(true)},
+			wantErr:         false,
+		},
+		{
+			name:            "New - SubjectReferredStatus -> ENROLLED\\CONSENTED",
+			subjectRegistry: domain.SubjectRegistry{Status: domain.NewNullString("ENROLLED/CONSENTED")},
 			wantErr:         false,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			// get the expected id
+			// first create an unbinded entry in tbl_subject
+			subjectClient := db.NewSubjectClient(testMgr.dbClient)
+			subjID, err := subjectClient.Create(domain.Subject{
+				CreateBy:  "tester",
+				FirstName: "SubjectRegistryClientCreate",
+				LastName:  "Test",
+			})
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			defer subjectClient.DeleteByID(subjID)
+
+			// get the expected id from the table to be inserted into
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			tblName, err := findInsertTable[domain.SubjectRegistry](tc.subjectRegistry)
+			if err != nil {
+				t.Fatalf("%s", err)
+			}
+			if err := getNextID(&expectedId, tblName); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
+
+			// set SubjectID to properly test Creation in tbl_recruitment / tbl_subject_referred
+			tc.subjectRegistry.ID = subjID
 			got, err := subjectRegistryClient.Create(tc.subjectRegistry)
 
 			if (err != nil) != tc.wantErr {
@@ -224,7 +269,7 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 			}
 
 			// cleanup afterwards
-			if err := subjectRegistryClient.DeleteByID(got); err != nil {
+			if err := testMgr.dbClient.DeleteByID(expectedId, tblName); err != nil {
 				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
