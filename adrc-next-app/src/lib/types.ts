@@ -69,8 +69,8 @@ export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData;
 
 export const DefaultMedRecordData = {
     id: 0,
-    create_date: "",
-    create_by: "",
+    subject_id: 0,
+    staff_id: 0,
     first_name: "",
     middle_name: "",
     last_name: "",

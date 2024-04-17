@@ -9,9 +9,10 @@ import {
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import { DefaultMedRecordData, DefaultRecruitmentInfoData, MedRecordData, RecruitmentInfoData, StaffData } from "@/lib/types";
-import { getDataByID, getRefPhysicianName } from "@/lib/functions";
+import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
+import { PopupWindow } from "./tempPopupWin";
 
 
 export function ContactsButton() {
@@ -54,6 +55,23 @@ export function Recruitments({
     staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
     [staffList]
   )
+
+  // for temp popup
+  const physicianIdSearchList = useMemo(() => 
+    staffList.filter(staff => staff.is_active)
+      .map(getRefPhysicianIdName)
+      .sort((a, b) => a.name >= b.name ? 1 : -1)
+      .reduce((acc: { [key: number]: string }, physician) => {
+        acc[physician.id] = physician.name
+        return acc
+      }, {0: ""}),
+    [staffList]
+  )
+
+  // for temp popup
+  const popupParams: { 
+    physicianDropdown: {[key: number] : string},
+    } = {physicianDropdown: physicianIdSearchList}
 
   const contactsBtn = <ContactsButton />;
 
@@ -246,6 +264,10 @@ export function Recruitments({
           columns={MedicalRecordsColumns}
           endpoint={ENDPOINTS.med_records}
           editable
+          defaultData={DefaultMedRecordData}
+          subjectID={subjectID}
+          component={PopupWindow}
+          componentParams={popupParams}
         />
       </section>
     </div>
