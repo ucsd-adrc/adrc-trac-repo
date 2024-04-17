@@ -25,6 +25,13 @@ services:
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
+    #   - ./adrc-db/postgresql.conf:/etc/postgresql/postgresql.conf
+    command: [
+      "postgres",
+      "-c", "logging_collector=on",
+      "-c", "log_statement=all",
+      "-c", "log_destination=stderr",
+    ]
     healthcheck:
       test:
         [
