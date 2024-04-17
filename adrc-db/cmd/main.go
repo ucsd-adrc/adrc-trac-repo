@@ -24,7 +24,7 @@ func main() {
 	env_port := os.Getenv("APP_PORT")
 	port, err := strconv.Atoi(env_port)
 	if err != nil {
-		log.Fatal("main - Invalid APP_PORT read from ENV, expected a number value but received ", env_port)
+		log.Fatal("main - Invalid APP_PORT read from ENV, expected a number value but received:", env_port)
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 

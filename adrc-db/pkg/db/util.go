@@ -268,9 +268,10 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 // Return PgSqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
-	port, err := strconv.Atoi(os.Getenv("POSTGRES_PORT"))
+	env_port := os.Getenv("POSTGRES_PORT")
+	port, err := strconv.Atoi(os.Getenv(env_port))
 	if err != nil {
-		log.Fatal("InitializePGSqlClient - Invalid port supplied, expected a number value")
+		log.Fatal("InitializePGSqlClient - Invalid POSTGRES_PORT read from ENV, expected a number value but received:", env_port)
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_HOST"), port)
 
