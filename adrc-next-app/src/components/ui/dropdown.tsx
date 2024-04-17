@@ -37,7 +37,10 @@ export default function Dropdown({
           " " +
           (inputStyles ? inputStyles : "") +
           " " +
-          (defaultValue == "State" || defaultValue == "" ? "text-gray-400" : "")
+          ((defaultValue == "" && placeholder == "State") ||
+          (defaultValue == "State" && placeholder == "State")
+            ? "text-gray-400"
+            : "")
         }
         placeholder={placeholder}
         value={byID ? Number(defaultValue as string) : defaultValue}

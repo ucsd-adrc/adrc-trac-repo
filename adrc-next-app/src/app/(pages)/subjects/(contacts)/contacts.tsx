@@ -319,6 +319,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
                     className="flex flex-2"
+                    byID
                   />
                 )}
               </div>
@@ -373,6 +374,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
                     className="flex flex-2"
+                    byID
                   />
                 </div>
                 <div className="flex flex-1 gap-3 flex-row">
@@ -396,6 +398,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
                     className="flex flex-2"
+                    byID
                   />
                 </div>
                 <div className="flex flex-1 flex-row gap-3">
@@ -421,6 +424,7 @@ export function PopupWindow({
                       onChange={changeHandler}
                       inputStyles="w-fit text-sm border border-sm border-shadow"
                       className="flex flex-2"
+                      byID
                     />
                   )}
                 </div>

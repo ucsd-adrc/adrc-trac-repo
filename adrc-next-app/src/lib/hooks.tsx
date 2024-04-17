@@ -202,7 +202,7 @@ export function useChangeHandler<Data extends { id: number }>(
         }
         return res?.json()
       })
-      .then((responseData) => responseData.data ? setData({
+      .then((responseData) => !responseData?.data ? setData({
         ...newData,
         ...(responseData as {data: Data}).data,
       }) : responseData.id ? setData({
