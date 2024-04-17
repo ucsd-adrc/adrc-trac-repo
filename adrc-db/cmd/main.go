@@ -21,9 +21,10 @@ func main() {
 	validate := api.InitializeValidator()
 	router := api.InitializeRouter(pgClient, validate)
 
-	port, err := strconv.Atoi(os.Getenv("APP_PORT"))
+	env_port := os.Getenv("APP_PORT")
+	port, err := strconv.Atoi(env_port)
 	if err != nil {
-		log.Fatal("main - Invalid APP port supplied, expected a number value")
+		log.Fatal("main - Invalid APP_PORT read from ENV, expected a number value but received ", env_port)
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("APP_HOST"), port)
 
