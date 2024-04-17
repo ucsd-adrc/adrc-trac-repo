@@ -4,9 +4,7 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
-import {
-  ENUM_CONTACTS_SALUTATION,
-} from "@/app/constants";
+import { ENUM_CONTACTS_SALUTATION } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import {
   ENUM_STATES_ABBREV,
@@ -307,10 +305,7 @@ export function PopupWindow({
                 )}
               </div>
 
-              <div
-                
-                className="flex flex-row w-full gap-3 flex-wrap"
-              >
+              <div className="flex flex-row w-full gap-3 flex-wrap">
                 <FormField
                   inputType="text"
                   labelName="email_primary"
