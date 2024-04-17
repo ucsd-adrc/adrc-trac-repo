@@ -172,7 +172,7 @@ export function PopupWindow({
                 )}
               </div>
               {(state === "Informant" || state === "Next of Kin") && (
-                <div id="third_row" className="flex flex-row flex-wrap">
+                <div className="flex flex-row flex-wrap">
                   <div className="flex text-sm w-[7rem]">Name</div>
                   <div className="flex flex-row flex-1 gap-2 flex-wrap">
                     <FormField
@@ -215,7 +215,7 @@ export function PopupWindow({
                 </div>
               )}
 
-              <div id="fifth_row" className="flex flex-row flex-wrap">
+              <div className="flex flex-row flex-wrap">
                 <div className="flex text-sm w-[7rem]">Address</div>
                 <div className="flex flex-row flex-1 gap-2 flex-wrap">
                   <FormField
@@ -280,7 +280,7 @@ export function PopupWindow({
                 </div>
               </div>
 
-              <div id="second_row" className="flex flex-row gap-3 flex-wrap">
+              <div className="flex flex-row gap-3 flex-wrap">
                 <Dropdown
                   labelName={"is_mailing_address_combo"}
                   labelPrompt={"Send ADRC Mail Here"}
@@ -308,7 +308,7 @@ export function PopupWindow({
               </div>
 
               <div
-                id="fourth_row"
+                
                 className="flex flex-row w-full gap-3 flex-wrap"
               >
                 <FormField
@@ -335,7 +335,7 @@ export function PopupWindow({
                 />
               </div>
 
-              <div id="_row" className="flex flex-col gap-5 flex-wrap">
+              <div className="flex flex-col gap-5 flex-wrap">
                 <div className="flex flex-1 gap-3 flex-row">
                   <FormField
                     inputType="text"
