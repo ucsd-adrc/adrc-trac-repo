@@ -65,16 +65,22 @@ export function Recruitments({
 
   const contactsBtn = <ContactsButton />;
 
+
+
+
   const previewReportBtn = (
+    <div className="preview-report-btn-container self-end">
     <PDFDownloadLink document={<ParticipantReport subject_id={subjectID}  data={data}/>} fileName="rpt_coversheet.pdf">
       <button className="btn btn-padding self-end">
         Participant
         <br />
         summary sheet
       </button>
-    </PDFDownloadLink>
-  );
+      </PDFDownloadLink>
+    </div>
 
+  );
+ 
 
   const faxSheetBtn = (
     <a href="/2024-Template_Fax_Cover_Sheet.docx" download="faxSheet" target="_blank">
