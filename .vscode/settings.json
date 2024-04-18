@@ -17,6 +17,11 @@
   "go.testEnvFile": "${workspaceFolder}/.env",
   "[html]": {
     "editor.detectIndentation": false
-},
-"editor.detectIndentation": true,
+  },
+  "[typescript][typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true
+  },
+  "editor.detectIndentation": true,
 }

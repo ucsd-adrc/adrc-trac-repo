@@ -1,125 +1,123 @@
-import React from 'react';
+import React from "react";
 import { useState, useMemo, useEffect } from "react";
 import DataTable from "@/components/ui/DataTable";
-import Dropdown from '@/components/ui/dropdown';
-import FormField from '@/components/ui/formfield';
-import { CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP, 
-  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP 
-} from '@/app/constants';
+import Dropdown from "@/components/ui/dropdown";
+import FormField from "@/components/ui/formfield";
+import {
+  CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
+  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
+} from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { VisitsColumns } from "@/app/columns"
-import { PopupWindow } from "./LongPopupWin"
-import { Tooltip } from 'react-tooltip';
+import { VisitsColumns } from "@/app/columns";
+import { PopupWindow } from "./LongPopupWin";
+import { Tooltip } from "react-tooltip";
 
-
-function LeftSection({subjectLongitudinal, changeHandler, physicianSearchList} : {
-  subjectLongitudinal: SubjectLongitudinal
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
-  physicianSearchList: string[]
+function LeftSection({
+  subjectLongitudinal,
+  changeHandler,
+  physicianSearchList,
+}: {
+  subjectLongitudinal: SubjectLongitudinal;
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  physicianSearchList: string[];
 }) {
+  const ComboTablenames = useMemo(() => [COMBOS.yes_no_maybe], []);
 
-  const ComboTablenames = useMemo(() => [
-    COMBOS.yes_no_maybe,
-  ], [])
-
-  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
   return (
-<div className="min-w-min w-1/3 p-2 py-5 flex flex-row flex-wrap border border-black rounded-md shadow-md space-y-5">
+    <div className="flex w-1/3 min-w-min flex-row flex-wrap space-y-5 rounded-md border border-black p-2 py-5 shadow-md">
+      <Dropdown
+        labelName="wants_diagnosis"
+        labelPrompt="Subject wants to know Dx:"
+        labelStyles="w-1/2 text-base pr-2"
+        datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
+        defaultValue={subjectLongitudinal["wants_diagnosis"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onChange={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
 
-  <Dropdown
-    labelName='wants_diagnosis'
-    labelPrompt='Subject wants to know Dx:'
-    labelStyles="w-1/2 text-base pr-2"
-    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
-    defaultValue={subjectLongitudinal["wants_diagnosis"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onChange={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
+      <Dropdown
+        labelName="wants_neuropsych"
+        labelPrompt="Subject wants to know Psyc:"
+        labelStyles="w-1/2 text-base pr-2"
+        datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
+        defaultValue={subjectLongitudinal["wants_neuropsych"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onChange={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
 
-  <Dropdown
-    labelName='wants_neuropsych'
-    labelPrompt='Subject wants to know Psyc:'
-    labelStyles="w-1/2 text-base pr-2"
-    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
-    defaultValue={subjectLongitudinal["wants_neuropsych"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onChange={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
+      <FormField
+        inputType="text"
+        labelName="feedback_to"
+        labelPrompt="Subject feedback to:"
+        labelStyles="w-1/2 text-base pr-2"
+        defaultValue={subjectLongitudinal["feedback_to"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onBlur={changeHandler}
+        onKeyDown={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
 
-  <FormField
-    inputType="text"
-    labelName="feedback_to"
-    labelPrompt="Subject feedback to:"
-    labelStyles="w-1/2 text-base pr-2"
-    defaultValue={subjectLongitudinal["feedback_to"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onBlur={changeHandler}
-    onKeyDown={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
+      <Dropdown
+        labelName="feedback_by_email"
+        labelPrompt="Subject feedback by e-mail:"
+        labelStyles="w-1/2 text-base pr-2"
+        datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
+        defaultValue={subjectLongitudinal["feedback_by_email"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onChange={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
 
-  <Dropdown
-    labelName='feedback_by_email'
-    labelPrompt='Subject feedback by e-mail:'
-    labelStyles="w-1/2 text-base pr-2"
-    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
-    defaultValue={subjectLongitudinal["feedback_by_email"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onChange={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
+      <Dropdown
+        labelName="release_records_signed"
+        labelPrompt="ADRC records/summary report to physician:"
+        labelStyles="w-1/2 text-base pr-2"
+        datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
+        defaultValue={subjectLongitudinal["release_records_signed"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onChange={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
 
-  <Dropdown
-    labelName='release_records_signed'
-    labelPrompt='ADRC records/summary report to physician:'
-    labelStyles="w-1/2 text-base pr-2"
-    datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
-    defaultValue={subjectLongitudinal["release_records_signed"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onChange={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
-
-  <Dropdown
-    labelName='release_records_physician'
-    labelPrompt='Physician authorized to receive records/summary report:'
-    labelStyles="w-1/2 text-base pr-2"
-    datalist={physicianSearchList}
-    defaultValue={subjectLongitudinal["release_records_physician"]}
-    inputStyles="p-1 w-1/2 h-8"
-    onChange={changeHandler}
-    className="mb-1 flex flex-row items-center w-full"
-  />
-</div>
-
+      <Dropdown
+        labelName="release_records_physician"
+        labelPrompt="Physician authorized to receive records/summary report:"
+        labelStyles="w-1/2 text-base pr-2"
+        datalist={physicianSearchList}
+        defaultValue={subjectLongitudinal["release_records_physician"]}
+        inputStyles="p-1 w-1/2 h-8"
+        onChange={changeHandler}
+        className="mb-1 flex w-full flex-row items-center"
+      />
+    </div>
   );
-};
+}
 
-function MiddleSection({subjectLongitudinal, changeHandler} : {
-  subjectLongitudinal: SubjectLongitudinal
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+function MiddleSection({
+  subjectLongitudinal,
+  changeHandler,
+}: {
+  subjectLongitudinal: SubjectLongitudinal;
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
 }) {
-  
-  const ComboTablenames = useMemo(() => [
-    COMBOS.subject_referred_status,
-    COMBOS.center,
-  ], [])
+  const ComboTablenames = useMemo(() => [COMBOS.subject_referred_status, COMBOS.center], []);
 
-  const COMBO_ENUM_MAP = useComboData(ComboTablenames)
-  console.log(typeof(subjectLongitudinal["subject_status_adrc_xfer"]))
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+  console.log(typeof subjectLongitudinal["subject_status_adrc_xfer"]);
 
   return (
-    <div className="min-w-min w-1/3 p-2 pt-5 border border-black rounded-md shadow-md space-y-3">
+    <div className="w-1/3 min-w-min space-y-3 rounded-md border border-black p-2 pt-5 shadow-md">
       {/* Mini Section */}
-      <div className="flex mb-4">
+      <div className="mb-4 flex">
         <div className="w-1/2 pr-2">
           <label>Anniversary:</label>
-          <div className=" flex flex-col justify-start items-start space-y-5">
+          <div className=" flex flex-col items-start justify-start space-y-5">
             <FormField
               inputType="text"
               labelName="anniversary_mo"
@@ -155,7 +153,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
 
         <div className="w-1/2 pl-2">
           <label>Next Appointment:</label>
-          <div className="flex flex-col justify-start items-start space-y-5">
+          <div className="flex flex-col items-start justify-start space-y-5">
             <FormField
               inputType="text"
               labelName="next_appointment_mo"
@@ -177,16 +175,16 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
               onKeyDown={changeHandler}
             />
           </div>
-          <button className="bg-blue-500 text-white p-1 mt-2">Calculate Next Appointment</button>
+          <button className="mt-2 bg-blue-500 p-1 text-white">Calculate Next Appointment</button>
         </div>
       </div>
 
-      <div className="border border-black rounded-md shadow-md">
-        <div className="p-4 flex flex-row gap-3">
+      <div className="rounded-md border border-black shadow-md">
+        <div className="flex flex-row gap-3 p-4">
           <Dropdown
             labelName="subject_referred_status_combo"
             labelPrompt="Long Status"
-            className="flex-1 grid gap-1"
+            className="grid flex-1 gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_combo}
             datalist={COMBO_ENUM_MAP.combo_referred_status}
             onChange={changeHandler}
@@ -196,7 +194,7 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             inputType="text"
             labelName="subject_referred_status_reason"
             labelPrompt="Long Reason"
-            className="flex-1 grid gap-1"
+            className="grid flex-1 gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_reason}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
@@ -206,14 +204,14 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             inputType="date"
             labelName="subject_referred_status_date"
             labelPrompt="Long Date"
-            className="flex-1 grid gap-1"
+            className="grid flex-1 gap-1"
             defaultValue={subjectLongitudinal.subject_referred_status_date}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
         </div>
 
-        <div className="mb-4 p-4 flex flex-row gap-5">
+        <div className="mb-4 flex flex-row gap-5 p-4">
           <FormField
             inputType="checkbox"
             labelName="subject_status_adrc_xfer"
@@ -221,58 +219,55 @@ function MiddleSection({subjectLongitudinal, changeHandler} : {
             checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
               transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
             })}
-            className="grid gap-5 w-max -mt-3"
+            className="-mt-3 grid w-max gap-5"
             onChange={changeHandler}
           />
 
           <Dropdown
-            labelName='subject_status_adrc_xfer_name'
+            labelName="subject_status_adrc_xfer_name"
             labelPrompt="CENTER:"
             labelStyles="w-[4rem]"
-            className="flex-1 grid"
+            className="grid flex-1"
             datalist={COMBO_ENUM_MAP.combo_center}
             defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
             inputStyles="w-full border rounded"
             onChange={changeHandler}
           />
         </div>
-
       </div>
-      
-      <div className='w-fit h-fit relative'>
-      <FormField
-        inputType="textarea"
-        labelName="scheduling_impacted_by_coenrollment_in_other_studies"
-        labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
-        labelStyles="w-[26rem]"
-        inputStyles="w-full placeholder:italic max-w-[25rem] p-1" 
-        placeholder='Only add scheduling relevant notes'
-        className="flex-1 grid"
-        defaultValue={""}
-        onBlur={changeHandler}
-        onKeyDown={changeHandler}
-      />
+
+      <div className="relative h-fit w-fit">
+        <FormField
+          inputType="textarea"
+          labelName="scheduling_impacted_by_coenrollment_in_other_studies"
+          labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
+          labelStyles="w-[26rem]"
+          inputStyles="w-full placeholder:italic max-w-[25rem] p-1"
+          placeholder="Only add scheduling relevant notes"
+          className="grid flex-1"
+          defaultValue={""}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
       </div>
     </div>
   );
-};
+}
 
-
-function RightSection({subjectLongitudinal, changeHandler} : {
-  subjectLongitudinal: SubjectLongitudinal
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+function RightSection({
+  subjectLongitudinal,
+  changeHandler,
+}: {
+  subjectLongitudinal: SubjectLongitudinal;
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
 }) {
+  const ComboTablenames = useMemo(() => [COMBOS.yes_no], []);
 
-  const ComboTablenames = useMemo(() => [
-    COMBOS.yes_no,
-  ], [])
-
-  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true)
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
   return (
-    <div className="min-w-min w-1/3 p-4 border border-black rounded-md shadow-md">
-      
-      <div className="flex flex-col justify-start items-start space-y-5">
+    <div className="w-1/3 min-w-min rounded-md border border-black p-4 shadow-md">
+      <div className="flex flex-col items-start justify-start space-y-5">
         <FormField
           inputType="text"
           labelName="adrc_year"
@@ -284,9 +279,9 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           onKeyDown={changeHandler}
         />
 
-      <Dropdown
-          labelName='visit_location'
-          labelPrompt='Visit Location:'
+        <Dropdown
+          labelName="visit_location"
+          labelPrompt="Visit Location:"
           labelStyles="w-[7rem]"
           defaultValue={""}
           inputStyles="w-full text-clip overflow-hidden"
@@ -324,138 +319,129 @@ function RightSection({subjectLongitudinal, changeHandler} : {
           })}
           onChange={changeHandler}
         />
-
       </div>
 
-      <div className="border border-black rounded-md shadow-md">
-        <div className="w-1/3 p-4 flex flex-row gap-12">
+      <div className="rounded-md border border-black shadow-md">
+        <div className="flex w-1/3 flex-row gap-12 p-4">
           <Dropdown
-            labelName='ftd_forms'
-            labelPrompt='FTD Module Needed:'
+            labelName="ftd_forms"
+            labelPrompt="FTD Module Needed:"
             labelStyles="w-[4rem]"
             datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={subjectLongitudinal["ftd_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
-            className="flex-1 grid"
+            className="grid flex-1"
             onChange={changeHandler}
           />
 
           <Dropdown
-            labelName='dlb_forms'
-            labelPrompt='DLB Module Needed:'
+            labelName="dlb_forms"
+            labelPrompt="DLB Module Needed:"
             labelStyles="w-[4rem]"
             datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={subjectLongitudinal["dlb_forms"]}
             inputStyles="w-full text-clip overflow-hidden"
-            className="flex-1 grid"
+            className="grid flex-1"
             onChange={changeHandler}
           />
 
           <Dropdown
-            labelName='downs_module_need'
-            labelPrompt='DOWN&apos;s Module Needed:'
+            labelName="downs_module_need"
+            labelPrompt="DOWN's Module Needed:"
             labelStyles="w-[4rem]"
             datalist={COMBO_ENUM_MAP.combo_yes_no}
             defaultValue={""}
             inputStyles="w-full text-clip overflow-hidden"
-            className="flex-1 grid"
+            className="grid flex-1"
             onChange={changeHandler}
           />
-
         </div>
-
       </div>
-
     </div>
   );
-};
+}
 
-export function Longitudinal({
-  staffList,
-  subjectID,
-}: {
-  staffList: StaffData[],
-  subjectID: number,
-}) {
+export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
     ENDPOINTS.subject_longitudinal,
-  )
+  );
 
   useEffect(() => {
     (async () => {
-        const longitudinalInfo = await getDataByID(
-        subjectID, 
-        ENDPOINTS.subject_longitudinal, 
-        {
-            ...DefaultSubjectLongitudinal,
-            id: subjectID
-        })
+      const longitudinalInfo = await getDataByID(subjectID, ENDPOINTS.subject_longitudinal, {
+        ...DefaultSubjectLongitudinal,
+        id: subjectID,
+      });
 
-        setSubjectLongitudinal(longitudinalInfo[0])
+      setSubjectLongitudinal(longitudinalInfo[0]);
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
+  const physicianSearchList = useMemo(
+    () =>
+      staffList
+        .filter((staff) => staff.is_active)
+        .map(getRefPhysicianName)
+        .sort(),
+    [staffList],
+  );
 
-  const physicianSearchList = useMemo(() => 
-  staffList.filter(staff => staff.is_active).map(getRefPhysicianName).sort(),
-  [staffList]
-  )
+  const physicianIdSearchList = useMemo(
+    () =>
+      staffList
+        .filter((staff) => staff.is_active)
+        .map(getRefPhysicianIdName)
+        .sort((a, b) => (a.name >= b.name ? 1 : -1))
+        .reduce(
+          (acc: { [key: number]: string }, physician) => {
+            acc[physician.id] = physician.name;
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [staffList],
+  );
 
-  const physicianIdSearchList = useMemo(() => 
-  staffList.filter(staff => staff.is_active)
-    .map(getRefPhysicianIdName)
-    .sort((a, b) => a.name >= b.name ? 1 : -1)
-    .reduce((acc: { [key: number]: string }, physician) => {
-      acc[physician.id] = physician.name
-      return acc
-    }, {0: ""}),
-  [staffList]
-  )
+  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData);
 
-  const visitsTableData = useTableData<VisitsData>(
-    subjectID,
-    ENDPOINTS.visits,
-    DefaultVisitsData
-  )
+  const comboTableNames = useMemo(
+    () => [
+      COMBOS.yes_no_na,
+      COMBOS.yes_no_maybe,
+      COMBOS.feedback_letter_send,
+      COMBOS.compensation_made,
+      COMBOS.coordinator_loc,
+      COMBOS.md_loc,
+      COMBOS.psych_loc,
+      COMBOS.visits_comp_made,
+    ],
+    [],
+  );
 
-  const comboTableNames = useMemo(() => ([
-    COMBOS.yes_no_na,
-    COMBOS.yes_no_maybe,
-    COMBOS.feedback_letter_send,
-    COMBOS.compensation_made,
-    COMBOS.coordinator_loc,
-    COMBOS.md_loc,
-    COMBOS.psych_loc,
-    COMBOS.visits_comp_made,
-  ]), [])
+  const ENUM_COMBOS = useComboData(comboTableNames, true);
 
-  const ENUM_COMBOS = useComboData(
-    comboTableNames, true
-  )
-
-  const popupParams: { 
-    physicianDropdown: {[key: number] : string},
-    } = {physicianDropdown: physicianIdSearchList}
+  const popupParams: {
+    physicianDropdown: { [key: number]: string };
+  } = { physicianDropdown: physicianIdSearchList };
 
   return (
-    
     <div className="p-4">
-      <h1 className="font-bold mb-4 flex flex-col items-center justify-center">Longitudinal Tab</h1>
+      <h1 className="mb-4 flex flex-col items-center justify-center font-bold">Longitudinal Tab</h1>
 
-      <div className="flex flex-col gap-5 w-3/5">
+      <div className="flex w-3/5 flex-col gap-5">
         {/* Longitud Consent Version and Signed Date */}
-        <div className='flex flex-row items-center justify-start gap-10'>
+        <div className="flex flex-row items-center justify-start gap-10">
           <Dropdown
-            labelName='demographic_consent_version'
-            labelPrompt='Longitude Consent Version'
+            labelName="demographic_consent_version"
+            labelPrompt="Longitude Consent Version"
             labelStyles="w-[14rem]"
             datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
-          <div className="flex flex-row justify-start items-center">
+          <div className="flex flex-row items-center justify-start">
             <FormField
               inputType="date"
               labelName="demographic_consent_version_date"
@@ -463,24 +449,21 @@ export function Longitudinal({
               labelStyles="w-max"
               defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
               onChange={changeHandler}
-              />
-          </div> 
+            />
+          </div>
         </div>
-
 
         {/* Signed Consent, Autopsy, MRI, LP */}
         <div className="flex flex-row gap-10">
           {/* Signed Consent */}
           <div className="w-full md:w-1/6">
-            <label className="w-full md:w-1/3 lg:w-1/3 text-base mb-2 md:mb-0">Signed Consent:</label>
+            <label className="mb-2 w-full text-base md:mb-0 md:w-1/3 lg:w-1/3">Signed Consent:</label>
           </div>
-            
-          
 
           {/* Autopsy */}
           <Dropdown
-            labelName='demographic_procedure_agree_consent_autopsy_signed'
-            labelPrompt='Autopsy:'
+            labelName="demographic_procedure_agree_consent_autopsy_signed"
+            labelPrompt="Autopsy:"
             labelStyles="w-[5rem]"
             datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
@@ -490,8 +473,8 @@ export function Longitudinal({
 
           {/* MRI */}
           <Dropdown
-            labelName='demographic_procedure_agree_consent_imaging_signed'
-            labelPrompt='MRI:'
+            labelName="demographic_procedure_agree_consent_imaging_signed"
+            labelPrompt="MRI:"
             labelStyles="w-[3rem]"
             datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
@@ -501,35 +484,33 @@ export function Longitudinal({
 
           {/* LP */}
           <Dropdown
-            labelName='demographic_procedure_agree_lumbar_puncture_signed'
-            labelPrompt='LP:'
+            labelName="demographic_procedure_agree_lumbar_puncture_signed"
+            labelPrompt="LP:"
             labelStyles="w-[2rem]"
             datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
           />
-          
         </div>
       </div>
-      
 
-
-      
-       
-      
-      <div className='flex p-1'>
-        <LeftSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler} physicianSearchList={physicianSearchList}/>
-        <MiddleSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
-        <RightSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler}/>
+      <div className="flex p-1">
+        <LeftSection
+          subjectLongitudinal={subjectLongitudinal}
+          changeHandler={changeHandler}
+          physicianSearchList={physicianSearchList}
+        />
+        <MiddleSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler} />
+        <RightSection subjectLongitudinal={subjectLongitudinal} changeHandler={changeHandler} />
       </div>
-     
-      <div className='flex'>
+
+      <div className="flex">
         <DataTable<VisitsData>
           initialData={visitsTableData}
           columns={VisitsColumns({
             ...ENUM_COMBOS,
-            physicianSearchList: physicianIdSearchList
+            physicianSearchList: physicianIdSearchList,
           })}
           endpoint={ENDPOINTS.visits}
           editable={true}
@@ -539,11 +520,10 @@ export function Longitudinal({
           componentParams={popupParams}
         />
       </div>
-      <section id="PrintButtons" className="flex p-1 gap-2 justify-start">
-      <button className="btn btn-padding self-end">Print A1 Addendum</button>
-      <button className="btn btn-padding self-end">Print DWS Report</button>
+      <section id="PrintButtons" className="flex justify-start gap-2 p-1">
+        <button className="btn btn-padding self-end">Print A1 Addendum</button>
+        <button className="btn btn-padding self-end">Print DWS Report</button>
       </section>
-      
     </div>
   );
 }

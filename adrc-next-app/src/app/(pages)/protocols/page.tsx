@@ -6,22 +6,18 @@ import { DefaultProtocolData, DefaultStaffData, ProtocolData, StaffData } from "
 import { getData } from "@/lib/functions";
 
 export default async function Wrapper({
-  searchParams
-} : {
-  searchParams: { [key: string]: string | string[] | undefined }
+  searchParams,
+}: {
+  searchParams: { [key: string]: string | string[] | undefined };
 }) {
-  const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData)
-  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData)
+  const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData);
+  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
 
-  const id= parseInt(resolveParam('id', searchParams) ?? '0')
-  let index = protocolList.findIndex(protocol => protocol.id === id)
+  const id = parseInt(resolveParam("id", searchParams) ?? "0");
+  let index = protocolList.findIndex((protocol) => protocol.id === id);
   if (index == -1) {
-    redirect(MAIN_PAGES.Protocols)
+    redirect(MAIN_PAGES.Protocols);
   }
 
-  return <Protocols
-    initialIndex={index}
-    protocollist={protocolList} 
-    staffList = { staffList }
-  />
+  return <Protocols initialIndex={index} protocollist={protocolList} staffList={staffList} />;
 }
