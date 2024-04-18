@@ -19,7 +19,7 @@ BEGIN
             protocol_id = param_protocol_id AND
             subject_id = param_subject_id
     ) THEN
-        INSERT INTO tbl_subject_referred (
+        INSERT INTO adrc.tbl_subject_referred (
             subject_id,
             protocol_id,
             subject_referred_status_combo,
