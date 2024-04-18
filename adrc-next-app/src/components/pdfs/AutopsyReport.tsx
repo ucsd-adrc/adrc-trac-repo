@@ -1,75 +1,68 @@
 // MyPdfReport.tsx
-import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { AutopsyReportData } from "@/lib/types";
 
 const styles = StyleSheet.create({
   page: {
-    flexDirection: 'column',
-    backgroundColor: '#E4E4E4',
+    flexDirection: "column",
+    backgroundColor: "#E4E4E4",
     padding: 20,
   },
   coverSheet: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 20,
   },
   box: {
     borderWidth: 1,
-    borderColor: 'black',
-    borderStyle: 'solid',
+    borderColor: "black",
+    borderStyle: "solid",
     padding: 10,
     marginBottom: 10,
   },
   label: {
-    fontWeight: 'bold',
-    fontSize: 12, 
+    fontWeight: "bold",
+    fontSize: 12,
     marginBottom: 5,
   },
   row: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 5,
   },
   inputBox: {
     borderWidth: 1,
-    borderColor: 'black',
-    borderStyle: 'solid',
+    borderColor: "black",
+    borderStyle: "solid",
     padding: 5,
     flex: 1,
-    fontSize: 10, 
+    fontSize: 10,
     marginLeft: 10,
   },
   date: {
-    position: 'absolute',
+    position: "absolute",
     top: 20,
     right: 20,
     fontSize: 10,
   },
 });
 
-
-
-export default function AutopsyReport({ 
-  data
-}: {
-  data: AutopsyReportData
-}) {  
+export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
   const currentDate = new Date();
 
   return (
-  <Document>
-    <Page size="A4" style={styles.page}>
-
-       {/*Date*/}
-      <Text style={{ position: 'absolute', top: 10, right: 10, fontSize: 10 }}>
+    <Document>
+      <Page size="A4" style={styles.page}>
+        {/*Date*/}
+        <Text style={{ position: "absolute", top: 10, right: 10, fontSize: 10 }}>
           {currentDate.toLocaleDateString()}
-      </Text>
+        </Text>
 
-      {/* Cover Sheet */}
-      <Text style={styles.coverSheet}>Autopsy Report: Cover Sheet</Text>
+        {/* Cover Sheet */}
+        <Text style={styles.coverSheet}>Autopsy Report: Cover Sheet</Text>
 
-      <Text style={styles.label}>Demographics</Text>
-      <View style={styles.box}>
+        <Text style={styles.label}>Demographics</Text>
+        <View style={styles.box}>
           <View style={styles.row}>
             <Text style={styles.label}>Register ID:</Text>
             <Text style={styles.inputBox}>{data.adrcid}</Text>
