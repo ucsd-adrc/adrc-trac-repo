@@ -1,8 +1,8 @@
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7"
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
 
-const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL 
-const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL??BASE_URL
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL ?? BASE_URL;
 
 export const ENDPOINTS = {
   subjects: `${SERVER_URL}/subject`,
@@ -27,50 +27,50 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
-} as const
+} as const;
 
 export const COMBOS = {
-  referral_src: 'combo_referral_src',
-  subject_referred_status: 'combo_referred_status',
-  yes_no: 'combo_yes_no',
-  scanner_availability: 'combo_scanner_availability',
-  scanner_type: 'combo_scanner_type',
-  scanner_location: 'combo_scanner_location',
-  pet_image_type: 'combo_pet_image_type',
-  yes_no_maybe: 'combo_yes_no_maybe',
-  feedback_letter_send: 'combo_feedback_letter_sent',
-  yes_no_na: 'combo_yes_no_na',
-  compensation_made: 'combo_accepted_rejected',
-  sex_at_birth: 'combo_demographic_sex_at_birth',
-  gender: 'combo_demographic_gender',
-  marital: 'combo_demographic_marital_status',
-  handedness: 'combo_demographic_handedness',
-  yes_no_unknown: 'combo_yes_no_unknown',
-  race: 'combo_demographic_race',
-  yes_no_decline: 'combo_yes_no_decline',
-  country_origin: 'combo_demographic_country_origin',
-  language: 'combo_demographic_language',
-  language_degree: 'combo_demographic_language_degree',
-  coordinator_loc: 'combo_coordinator_location',
-  md_loc: 'combo_md_location',
-  psych_loc: 'combo_psych_location',
-  center: 'combo_center',
-  contact_relationship: 'combo_subject_contact_relationship',
-  state_abbrev: 'combo_usps_state_abbrev',
-  yes_no_med_hx: 'combo_yes_no_med_hx',
-  facilitating_program: 'combo_facilitating_program',
-  agree_outside_contact: 'combo_agree_outside_contact',
-  funding_src: 'combo_funding_src',
-  protocol_status: 'combo_protocol_status',
-  staff_type: 'combo_staff_type',
-  visits_comp_made: 'combo_accepted_rejected',
-  salutation: 'combo_salutation',
-  staff_location: 'combo_staff_location',
-  language_contact_type: 'combo_subject_contact_type',
-  source_protocol: 'combo_source_protocol',
-  subject_language: 'combo_subject_language',
-  consent_version: 'combo_subject_consent_version',
-} as const
+  referral_src: "combo_referral_src",
+  subject_referred_status: "combo_referred_status",
+  yes_no: "combo_yes_no",
+  scanner_availability: "combo_scanner_availability",
+  scanner_type: "combo_scanner_type",
+  scanner_location: "combo_scanner_location",
+  pet_image_type: "combo_pet_image_type",
+  yes_no_maybe: "combo_yes_no_maybe",
+  feedback_letter_send: "combo_feedback_letter_sent",
+  yes_no_na: "combo_yes_no_na",
+  compensation_made: "combo_accepted_rejected",
+  sex_at_birth: "combo_demographic_sex_at_birth",
+  gender: "combo_demographic_gender",
+  marital: "combo_demographic_marital_status",
+  handedness: "combo_demographic_handedness",
+  yes_no_unknown: "combo_yes_no_unknown",
+  race: "combo_demographic_race",
+  yes_no_decline: "combo_yes_no_decline",
+  country_origin: "combo_demographic_country_origin",
+  language: "combo_demographic_language",
+  language_degree: "combo_demographic_language_degree",
+  coordinator_loc: "combo_coordinator_location",
+  md_loc: "combo_md_location",
+  psych_loc: "combo_psych_location",
+  center: "combo_center",
+  contact_relationship: "combo_subject_contact_relationship",
+  state_abbrev: "combo_usps_state_abbrev",
+  yes_no_med_hx: "combo_yes_no_med_hx",
+  facilitating_program: "combo_facilitating_program",
+  agree_outside_contact: "combo_agree_outside_contact",
+  funding_src: "combo_funding_src",
+  protocol_status: "combo_protocol_status",
+  staff_type: "combo_staff_type",
+  visits_comp_made: "combo_accepted_rejected",
+  salutation: "combo_salutation",
+  staff_location: "combo_staff_location",
+  language_contact_type: "combo_subject_contact_type",
+  source_protocol: "combo_source_protocol",
+  subject_language: "combo_subject_language",
+  consent_version: "combo_subject_consent_version",
+} as const;
 
 export const MAIN_PAGES = {
   Home: "/",
@@ -79,15 +79,15 @@ export const MAIN_PAGES = {
   "Professional Contacts": "/staff",
   "Subject Reports": "/subject-reports",
   Administration: ADMIN_URL!,
-} as const
+} as const;
 
-export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES
+export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 
 export const ENUM_YES_NO = {
   0: "",
   1: "Yes",
-  2: "No"
-} as const
+  2: "No",
+} as const;
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
@@ -101,7 +101,7 @@ export const ENUM_REFERRED_STATUS = {
   8: "Completed",
   9: "Scheduled",
   10: "ScreenFail",
-} as const
+} as const;
 
 export const ENUM_REFERRAL_SRC = {
   0: "",
@@ -115,8 +115,8 @@ export const ENUM_REFERRAL_SRC = {
   8: "Other Research Study",
   9: "Refresh Outreach",
   10: "Other",
-  11: "Resource Referral Request"
-} as const
+  11: "Resource Referral Request",
+} as const;
 
 export const ENUM_FACILITATING_PROGRAM = {
   0: "",
@@ -127,28 +127,28 @@ export const ENUM_FACILITATING_PROGRAM = {
   5: "Memory Screening - Off Site",
   6: "SMART",
   7: "MAP",
-  8: "UCSD Memory Clinic"
-} as const
+  8: "UCSD Memory Clinic",
+} as const;
 
 export const ENUM_PROTOCOL_STATUS = {
   0: "",
   1: "Active",
   2: "Closed",
-  3: "Pending"
-} as const
+  3: "Pending",
+} as const;
 
 export const ENUM_SCANNER_TYPE = {
   0: "",
   1: "1.5",
-  2: "3T"
-} as const
+  2: "3T",
+} as const;
 
 export const ENUM_SCANNER_LOCATION = {
   0: "",
   1: "Keck",
   2: "ACTRI",
-  3: "UCSD Health Outpatient MRI: Dickinson"
-} as const
+  3: "UCSD Health Outpatient MRI: Dickinson",
+} as const;
 
 export const ENUM_FUNDING_SRC = {
   0: "",
@@ -185,8 +185,8 @@ export const ENUM_FUNDING_SRC = {
   31: "VA Merit",
   32: "VERASCI",
   33: "Veterans Affairs",
-  34: "Vivoryon Therapeutics"
-} as const
+  34: "Vivoryon Therapeutics",
+} as const;
 
 export const ENUM_COGNITIVE_SOURCE = {
   0: "",
@@ -194,9 +194,9 @@ export const ENUM_COGNITIVE_SOURCE = {
   2: "Memory Screening Day-General",
   3: "Memory Screening Day-PD",
   4: "Memory Screening Day-SMART",
-  5: "Memory Screening Day-Spanish", 
-  6: "Outside Medical Records"
-} as const
+  5: "Memory Screening Day-Spanish",
+  6: "Outside Medical Records",
+} as const;
 
 export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   0: "",
@@ -204,7 +204,7 @@ export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   2: "CBDG",
   3: "Posterior Cortical Atrophy",
   4: "FTD",
-  5: "LBD", 
+  5: "LBD",
   6: "PD",
   7: "PPA",
   8: "Vascular Dementia",
@@ -215,104 +215,91 @@ export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   13: "Depression",
   14: "Normal",
   15: "Other",
-  16: "Downs Syndrome"
-} as const
+  16: "Downs Syndrome",
+} as const;
 
 export const ENUM_PLACEHOLDER = {
-  0: ""
-} as const
+  0: "",
+} as const;
 
 export const RADIO_ADRC_ENROLL_IS_NECESSARY_MAP = ({
   adrc_enroll_is_necessary,
 }: {
-  adrc_enroll_is_necessary: boolean
-}
-) => ({
-  "adrc_enroll_is_necessary": [
+  adrc_enroll_is_necessary: boolean;
+}) => ({
+  adrc_enroll_is_necessary: [
     { label: "Yes", value: 1, checked: adrc_enroll_is_necessary },
     { label: "No", value: 0, checked: !adrc_enroll_is_necessary },
   ],
-})
+});
 
 export const CHECK_OPTIONS_CONTACTS_LIVE_WITH_SUBJECT_MAP = ({
   subject_contact_live_with_subject,
-} : {
-  subject_contact_live_with_subject: boolean,
+}: {
+  subject_contact_live_with_subject: boolean;
 }) => ({
-  "live_with_subject": { label: "", checked: subject_contact_live_with_subject },
-})
+  live_with_subject: { label: "", checked: subject_contact_live_with_subject },
+});
 
 export const CHECK_OPTIONS_CONTACTS_LIVE_ALONE_MAP = ({
   subject_contact_live_alone,
-} : {
-  subject_contact_live_alone: boolean,
+}: {
+  subject_contact_live_alone: boolean;
 }) => ({
-  "live_alone": { label: "", checked: subject_contact_live_alone },
-})
+  live_alone: { label: "", checked: subject_contact_live_alone },
+});
 
 export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
   phone_primary_mobile,
-} : {
-  phone_primary_mobile: boolean,
+}: {
+  phone_primary_mobile: boolean;
 }) => ({
-  "phone_primary_mobile": { label: "", checked: phone_primary_mobile },
-})
+  phone_primary_mobile: { label: "", checked: phone_primary_mobile },
+});
 
-export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
-  phone_alt_mobile,
-} : {
-  phone_alt_mobile: boolean,
-}) => ({
-  "phone_alt_mobile": { label: "", checked: phone_alt_mobile },
-})
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({ phone_alt_mobile }: { phone_alt_mobile: boolean }) => ({
+  phone_alt_mobile: { label: "", checked: phone_alt_mobile },
+});
 
 export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   subject_contact_email_blast,
-} : {
-  subject_contact_email_blast: boolean,
+}: {
+  subject_contact_email_blast: boolean;
 }) => ({
-  "include_in_email_blasts": { label: "", checked: subject_contact_email_blast },
-})
+  include_in_email_blasts: { label: "", checked: subject_contact_email_blast },
+});
 
-export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
-  autopsy_contact,
-} : {
-  autopsy_contact: boolean,
-}) => ({
-  "autopsy_contact": { label: "", checked: autopsy_contact },
-})
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({ autopsy_contact }: { autopsy_contact: boolean }) => ({
+  autopsy_contact: { label: "", checked: autopsy_contact },
+});
 
 export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
   transfered_to_diff_adrc,
-} : {
-  transfered_to_diff_adrc: boolean,
+}: {
+  transfered_to_diff_adrc: boolean;
 }) => ({
-  "subject_status_adrc_xfer": { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
-})
+  subject_status_adrc_xfer: { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
+});
 
 export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
   dual_lang_testing_required,
-} : {
-  dual_lang_testing_required: boolean,
+}: {
+  dual_lang_testing_required: boolean;
 }) => ({
-  "dual_language_testing_required": { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
-})
+  dual_language_testing_required: { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+});
 
 export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
   visit_transportation_provided,
-} : {
-  visit_transportation_provided: boolean,
-}) => ({
-  "visit_transportation_provided": { label: "", checked: visit_transportation_provided },
-})
-
-export const CHECK_OPTIONS_EXCLUDE_MAP = ({
-  exclude_all_protocols,
 }: {
-  exclude_all_protocols: boolean
+  visit_transportation_provided: boolean;
 }) => ({
-  "exclude_all_protocols": { label: "", checked: exclude_all_protocols}
-})
+  visit_transportation_provided: { label: "", checked: visit_transportation_provided },
+});
+
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({ exclude_all_protocols }: { exclude_all_protocols: boolean }) => ({
+  exclude_all_protocols: { label: "", checked: exclude_all_protocols },
+});
 
 export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_normal,
@@ -325,52 +312,51 @@ export const CHECK_OPTIONS_DIAGNOSIS_MAP = ({
   subject_dx_psp,
   subject_dx_cbd,
 }: {
-  subject_dx_normal: boolean,
-  subject_dx_mci: boolean,
-  subject_dx_ad: boolean,
-  subject_dx_dlb: boolean,
-  subject_dx_pdd: boolean,
-  subject_dx_ftd: boolean,
-  subject_dx_pdmci: boolean,
-  subject_dx_psp: boolean,
-  subject_dx_cbd: boolean,
+  subject_dx_normal: boolean;
+  subject_dx_mci: boolean;
+  subject_dx_ad: boolean;
+  subject_dx_dlb: boolean;
+  subject_dx_pdd: boolean;
+  subject_dx_ftd: boolean;
+  subject_dx_pdmci: boolean;
+  subject_dx_psp: boolean;
+  subject_dx_cbd: boolean;
 }) => ({
-  "subject_dx_normal": { label: "Normal Control", checked: subject_dx_normal },
-  "subject_dx_mci": { label: "MCI", checked: subject_dx_mci },
-  "subject_dx_ad": { label: "AD", checked: subject_dx_ad },
-  "subject_dx_dlb": { label: "DLB", checked: subject_dx_dlb },
-  "subject_dx_pdd": { label: "PDD", checked: subject_dx_pdd },
-  "subject_dx_ftd": { label: "FTD", checked: subject_dx_ftd },
-  "subject_dx_pdmci": { label: "PDMCI", checked: subject_dx_pdmci },
-  "subject_dx_psp": { label: "PSP", checked: subject_dx_psp },
-  "subject_dx_cbd": { label: "CBD", checked: subject_dx_cbd },
-})
+  subject_dx_normal: { label: "Normal Control", checked: subject_dx_normal },
+  subject_dx_mci: { label: "MCI", checked: subject_dx_mci },
+  subject_dx_ad: { label: "AD", checked: subject_dx_ad },
+  subject_dx_dlb: { label: "DLB", checked: subject_dx_dlb },
+  subject_dx_pdd: { label: "PDD", checked: subject_dx_pdd },
+  subject_dx_ftd: { label: "FTD", checked: subject_dx_ftd },
+  subject_dx_pdmci: { label: "PDMCI", checked: subject_dx_pdmci },
+  subject_dx_psp: { label: "PSP", checked: subject_dx_psp },
+  subject_dx_cbd: { label: "CBD", checked: subject_dx_cbd },
+});
 
 export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   subject_lang_english,
   subject_lang_spanish,
   subject_lang_bilingual,
 }: {
-  subject_lang_english: boolean,
-  subject_lang_spanish: boolean,
-  subject_lang_bilingual: boolean,
-}
-) => ({
-  "subject_lang_english": { label: "English Only", checked: subject_lang_english },
-  "subject_lang_spanish": { label: "Spanish Only", checked: subject_lang_spanish },
-  "subject_lang_bilingual": { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
-})
+  subject_lang_english: boolean;
+  subject_lang_spanish: boolean;
+  subject_lang_bilingual: boolean;
+}) => ({
+  subject_lang_english: { label: "English Only", checked: subject_lang_english },
+  subject_lang_spanish: { label: "Spanish Only", checked: subject_lang_spanish },
+  subject_lang_bilingual: { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
+});
 
 export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
   require_pet_tau,
   require_pet_amyloid,
 }: {
-  require_pet_tau: boolean,
-  require_pet_amyloid: boolean,
+  require_pet_tau: boolean;
+  require_pet_amyloid: boolean;
 }) => ({
-  "require_pet_tau": { label: "PET Imaging Tau", checked: require_pet_tau },
-  "require_pet_amyloid": { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
-})
+  require_pet_tau: { label: "PET Imaging Tau", checked: require_pet_tau },
+  require_pet_amyloid: { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+});
 
 export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_blood_work,
@@ -378,16 +364,16 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_lumbar_puncture,
   require_skin_biopsy,
 }: {
-  require_blood_work: boolean,
-  require_neuropsych_testing: boolean,
-  require_lumbar_puncture: boolean,
-  require_skin_biopsy: boolean,
+  require_blood_work: boolean;
+  require_neuropsych_testing: boolean;
+  require_lumbar_puncture: boolean;
+  require_skin_biopsy: boolean;
 }) => ({
-  "require_blood_work": { label: "Blood Work", checked: require_blood_work },
-  "require_neuropsych_testing": { label: "Neuropsych Testing", checked: require_neuropsych_testing },
-  "require_lumbar_puncture": { label: "Lumbar Puncture", checked: require_lumbar_puncture },
-  "require_skin_biopsy": { label: "Skin Biopsy", checked: require_skin_biopsy },
-})
+  require_blood_work: { label: "Blood Work", checked: require_blood_work },
+  require_neuropsych_testing: { label: "Neuropsych Testing", checked: require_neuropsych_testing },
+  require_lumbar_puncture: { label: "Lumbar Puncture", checked: require_lumbar_puncture },
+  require_skin_biopsy: { label: "Skin Biopsy", checked: require_skin_biopsy },
+});
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
@@ -396,137 +382,132 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_from_adrc,
   is_promotora,
 }: {
-  is_active: boolean,
-  has_physician: boolean,
-  is_from_ucsd: boolean,
-  is_from_adrc: boolean,
-  is_promotora: boolean,
+  is_active: boolean;
+  has_physician: boolean;
+  is_from_ucsd: boolean;
+  is_from_adrc: boolean;
+  is_promotora: boolean;
 }) => ({
-  "is_active": { label: "Active", checked: is_active },
-  "has_physician": { label: "Physician", checked: has_physician },
-  "is_from_ucsd": { label: "UCSD", checked: is_from_ucsd },
-  "is_from_adrc": { label: "ADRC", checked: is_from_adrc },
-  "is_promatora": { label: "Promotora", checked: is_promotora },
-})
+  is_active: { label: "Active", checked: is_active },
+  has_physician: { label: "Physician", checked: has_physician },
+  is_from_ucsd: { label: "UCSD", checked: is_from_ucsd },
+  is_from_adrc: { label: "ADRC", checked: is_from_adrc },
+  is_promatora: { label: "Promotora", checked: is_promotora },
+});
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
   is_homebound,
   is_notransportation,
   is_agree_to_release_address,
 }: {
-  is_homebound: boolean,
-  is_notransportation: boolean,
-  is_agree_to_release_address: boolean,
+  is_homebound: boolean;
+  is_notransportation: boolean;
+  is_agree_to_release_address: boolean;
 }) => ({
-  "is_homebound": { label: "Homebound", checked: is_homebound },
-  "is_notransportation": { label: "No Transportation", checked: is_notransportation },
-  "is_agree_to_release_address": { label: "Agree to release address to driver", checked: is_agree_to_release_address },
-})
+  is_homebound: { label: "Homebound", checked: is_homebound },
+  is_notransportation: { label: "No Transportation", checked: is_notransportation },
+  is_agree_to_release_address: { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+});
 
 export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
   is_non_adc_autopsy,
 }: {
-  is_non_adc_autopsy: boolean,
+  is_non_adc_autopsy: boolean;
 }) => ({
-  "is_non_adc_autopsy": { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
-})
+  is_non_adc_autopsy: { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
+});
 
-export const LANGUAGES = [
-  "English",
-  "Spanish",
-  "Bilingual"
-] as const
+export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
 
-export type Language = typeof LANGUAGES[number]
+export type Language = (typeof LANGUAGES)[number];
 
 export const ENUM_STATES_ABBREV = {
-  0: '',
-  1: 'AL',
-  2: 'AK',
-  3: 'AZ',
-  4: 'AR',
-  5: 'CA',
-  6: 'CO',
-  7: 'CT',
-  8: 'DE',
-  9: 'FL',
-  10: 'GA',
-  11: 'HI',
-  12: 'ID',
-  13: 'IL',
-  14: 'IN',
-  15: 'IA',
-  16: 'KS',
-  17: 'KY',
-  18: 'LA',
-  19: 'ME',
-  20: 'MD',
-  21: 'MA',
-  22: 'MI',
-  23: 'MN',
-  24: 'MS',
-  25: 'MO',
-  26: 'MT',
-  27: 'NE',
-  28: 'NV',
-  29: 'NH',
-  30: 'NJ',
-  31: 'NM',
-  32: 'NY',
-  33: 'NC',
-  34: 'ND',
-  35: 'OH',
-  36: 'OK',
-  37: 'OR',
-  38: 'PA',
-  39: 'RI',
-  40: 'SC',
-  41: 'SD',
-  42: 'TN',
-  43: 'TX',
-  44: 'UT',
-  45: 'VT',
-  46: 'VA',
-  47: 'WA',
-  48: 'WV',
-  49: 'WI',
-  50: 'WY',
-}
+  0: "",
+  1: "AL",
+  2: "AK",
+  3: "AZ",
+  4: "AR",
+  5: "CA",
+  6: "CO",
+  7: "CT",
+  8: "DE",
+  9: "FL",
+  10: "GA",
+  11: "HI",
+  12: "ID",
+  13: "IL",
+  14: "IN",
+  15: "IA",
+  16: "KS",
+  17: "KY",
+  18: "LA",
+  19: "ME",
+  20: "MD",
+  21: "MA",
+  22: "MI",
+  23: "MN",
+  24: "MS",
+  25: "MO",
+  26: "MT",
+  27: "NE",
+  28: "NV",
+  29: "NH",
+  30: "NJ",
+  31: "NM",
+  32: "NY",
+  33: "NC",
+  34: "ND",
+  35: "OH",
+  36: "OK",
+  37: "OR",
+  38: "PA",
+  39: "RI",
+  40: "SC",
+  41: "SD",
+  42: "TN",
+  43: "TX",
+  44: "UT",
+  45: "VT",
+  46: "VA",
+  47: "WA",
+  48: "WV",
+  49: "WI",
+  50: "WY",
+};
 
 export const ENUM_COMBO_YES_NO_UNKNOWN_MED_HX = {
-  0: '',
-  1: 'No',
-  2: 'Yes',
-  3: 'Yes, within past year',
-  4: 'Yes, more than year ago',
-  9: 'Unknown',
-} as const
+  0: "",
+  1: "No",
+  2: "Yes",
+  3: "Yes, within past year",
+  4: "Yes, more than year ago",
+  9: "Unknown",
+} as const;
 
 export const ENUM_COMBO_YES_NO_UNKNOWN = {
-  0: '',
-  1: 'No',
-  2: 'Yes',
-  9: 'Unknown',
-} as const
+  0: "",
+  1: "No",
+  2: "Yes",
+  9: "Unknown",
+} as const;
 
-export const ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES= {
-  0: '',
-  1: 'No',
-  2: 'Yes',
-  3: 'ADRC-like STUDIES ONLY',
-  9: 'Unknown',
-} as const
-
+export const ENUM_COMBO_AGREE_TO_OUTSIDE_STUDIES = {
+  0: "",
+  1: "No",
+  2: "Yes",
+  3: "ADRC-like STUDIES ONLY",
+  9: "Unknown",
+} as const;
 
 export const REPORT_BUTTONS_SUBJECTS = {
-  "Beata\'s Scheduling Query": "",
-  "Algorithm": "",
+  "Beata's Scheduling Query": "",
+  Algorithm: "",
   "Autopsy Consents": "",
   "LP List": "",
   "MRI List": "",
   "PET List": "",
   "Neuros not at SDSC": "",
-} as const
+} as const;
 
 export const REPORT_BUTTONS_MAILING = {
   "Mailing List English Labels": "",
@@ -538,8 +519,8 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": "",
   "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": "",
   "Email List \n Professional Contacts": "",
-  "tbl_subject_contacts_list": "",
- } as const
+  tbl_subject_contacts_list: "",
+} as const;
 
 export const ENUM_COMBO_STAFF_TYPE = {
   1: "Unknown",
@@ -550,163 +531,163 @@ export const ENUM_COMBO_STAFF_TYPE = {
   6: "Consultant",
   7: "Promotora",
   8: "Community Partner",
-  9: "ADRC-related P.I"
-} as const
+  9: "ADRC-related P.I",
+} as const;
 
 const DefaultLocationInfo = {
-  suite: '',
-  room_no: '',
-  description: '',
-  sort_order: 0
-}
+  suite: "",
+  room_no: "",
+  description: "",
+  sort_order: 0,
+};
 type LocationInfo = typeof DefaultLocationInfo;
 
-export const ENUM_COMBO_LOCATION: {[key: number]: LocationInfo} = {
-  0: {suite: '', room_no: '', description: '', sort_order: 0},
-  1: {suite: 'C129', room_no: 'Reception', description: 'Front Desk', sort_order: 0},
-  2: {suite: 'C129', room_no: '200', description: 'Social Work', sort_order: 0},
-  3: {suite: 'C129', room_no: '201', description: 'Clinical Trial', sort_order: 0},
-  4: {suite: 'C129', room_no: '202', description: 'Psychometry', sort_order: 0},
-  5: {suite: 'C129', room_no: '203', description: 'Psychometry', sort_order:0},
-  6: {suite: 'C129', room_no: '204', description: 'Psychometry', sort_order:0},
-  7: {suite: 'C129', room_no: '205', description: 'Exam Room', sort_order:0},
-  8: {suite: 'C129', room_no: '206', description: 'Exam Room', sort_order:0},
-  9: {suite: 'C129', room_no: '207', description: 'IT Server Room', sort_order:0},
-  10: {suite: 'C129', room_no: '208', description: '', sort_order:0},
-  11: {suite: 'C129', room_no: '209', description: '', sort_order:0},
-  12: {suite: 'C129', room_no: '210', description: '', sort_order:0},
-  13: {suite: 'C129', room_no: '211', description: 'Exam Room', sort_order:0},
-  14: {suite: 'C129', room_no: '212', description: 'File Room #1', sort_order:0},
-  15: {suite: 'C129', room_no: '213', description: 'Exam Room', sort_order:0},
-  16: {suite: 'C129', room_no: '214', description: '', sort_order:0},
-  17: {suite: 'C129', room_no: '215', description: 'File Room #2', sort_order:0},
-  18: {suite: 'C129', room_no: '216', description: 'Lab #1', sort_order:0},
-  19: {suite: 'C129', room_no: '217', description: 'Exam Room', sort_order:0},
-  20: {suite: 'C129', room_no: '218', description: 'Conference Room', sort_order:0},
-  21: {suite: 'C129', room_no: '219', description: 'Social Work', sort_order:0},
-  22: {suite: 'C129', room_no: '220', description: 'Storage', sort_order:0},
-  23: {suite: 'C129', room_no: '221', description: '', sort_order:0},
-  24: {suite: 'C129', room_no: '222', description: '', sort_order:0},
-  25: {suite: 'C129', room_no: '300', description: '', sort_order:0},
-  26: {suite: 'C129', room_no: '301', description: '', sort_order:0},
-  27: {suite: 'C129', room_no: '302', description: '', sort_order:0},
-  28: {suite: 'C129', room_no: '303', description: '', sort_order:0},
-  29: {suite: 'C129', room_no: '304', description: '', sort_order:0},
-  30: {suite: 'C129', room_no: '305', description: '', sort_order:0},
-  31: {suite: 'C129', room_no: 'P #1', description: 'Public - Kitchen', sort_order:0},
-  32: {suite: 'C129', room_no: 'P #2', description: 'Public - Near 210', sort_order:0},
-  33: {suite: 'C129', room_no: 'P #3', description: '(closed) Public - Near 300', sort_order:0},
-  34: {suite: 'C129', room_no: 'P #4', description: 'Public - Near 216', sort_order:0},
-  35: {suite: 'C119', room_no: '101', description: '', sort_order:0},
-  36: {suite: 'C119', room_no: '102', description: '', sort_order:0},
-  37: {suite: 'C119', room_no: '103', description: '', sort_order:0},
-  38: {suite: 'C119', room_no: '104', description: '', sort_order:0},
-  39: {suite: 'C119', room_no: '105', description: '', sort_order:0},
-  40: {suite: 'C119', room_no: 'P #1', description: 'Public - Common Area', sort_order:0},
-  41: {suite: 'B109', room_no: '101', description: 'Conference Room', sort_order:0},
-  42: {suite: 'B109', room_no: '102', description: '', sort_order:0},
-  43: {suite: 'B109', room_no: '103', description: '', sort_order:0},
-  44: {suite: 'B109', room_no: '104', description: '', sort_order:0},
-  45: {suite: 'B109', room_no: '105', description: '', sort_order:0},
-  46: {suite: 'B109', room_no: '106', description: '', sort_order:0},
-  47: {suite: 'Home', room_no: 'Home', description: 'Home', sort_order:0},
-  48: {suite: 'C129', room_no: 'L #1', description: 'Lobby - Front Entrance', sort_order:0},
-  50: {suite: 'C212', room_no: 'HML', description: 'HML', sort_order: 0}
+export const ENUM_COMBO_LOCATION: { [key: number]: LocationInfo } = {
+  0: { suite: "", room_no: "", description: "", sort_order: 0 },
+  1: { suite: "C129", room_no: "Reception", description: "Front Desk", sort_order: 0 },
+  2: { suite: "C129", room_no: "200", description: "Social Work", sort_order: 0 },
+  3: { suite: "C129", room_no: "201", description: "Clinical Trial", sort_order: 0 },
+  4: { suite: "C129", room_no: "202", description: "Psychometry", sort_order: 0 },
+  5: { suite: "C129", room_no: "203", description: "Psychometry", sort_order: 0 },
+  6: { suite: "C129", room_no: "204", description: "Psychometry", sort_order: 0 },
+  7: { suite: "C129", room_no: "205", description: "Exam Room", sort_order: 0 },
+  8: { suite: "C129", room_no: "206", description: "Exam Room", sort_order: 0 },
+  9: { suite: "C129", room_no: "207", description: "IT Server Room", sort_order: 0 },
+  10: { suite: "C129", room_no: "208", description: "", sort_order: 0 },
+  11: { suite: "C129", room_no: "209", description: "", sort_order: 0 },
+  12: { suite: "C129", room_no: "210", description: "", sort_order: 0 },
+  13: { suite: "C129", room_no: "211", description: "Exam Room", sort_order: 0 },
+  14: { suite: "C129", room_no: "212", description: "File Room #1", sort_order: 0 },
+  15: { suite: "C129", room_no: "213", description: "Exam Room", sort_order: 0 },
+  16: { suite: "C129", room_no: "214", description: "", sort_order: 0 },
+  17: { suite: "C129", room_no: "215", description: "File Room #2", sort_order: 0 },
+  18: { suite: "C129", room_no: "216", description: "Lab #1", sort_order: 0 },
+  19: { suite: "C129", room_no: "217", description: "Exam Room", sort_order: 0 },
+  20: { suite: "C129", room_no: "218", description: "Conference Room", sort_order: 0 },
+  21: { suite: "C129", room_no: "219", description: "Social Work", sort_order: 0 },
+  22: { suite: "C129", room_no: "220", description: "Storage", sort_order: 0 },
+  23: { suite: "C129", room_no: "221", description: "", sort_order: 0 },
+  24: { suite: "C129", room_no: "222", description: "", sort_order: 0 },
+  25: { suite: "C129", room_no: "300", description: "", sort_order: 0 },
+  26: { suite: "C129", room_no: "301", description: "", sort_order: 0 },
+  27: { suite: "C129", room_no: "302", description: "", sort_order: 0 },
+  28: { suite: "C129", room_no: "303", description: "", sort_order: 0 },
+  29: { suite: "C129", room_no: "304", description: "", sort_order: 0 },
+  30: { suite: "C129", room_no: "305", description: "", sort_order: 0 },
+  31: { suite: "C129", room_no: "P #1", description: "Public - Kitchen", sort_order: 0 },
+  32: { suite: "C129", room_no: "P #2", description: "Public - Near 210", sort_order: 0 },
+  33: { suite: "C129", room_no: "P #3", description: "(closed) Public - Near 300", sort_order: 0 },
+  34: { suite: "C129", room_no: "P #4", description: "Public - Near 216", sort_order: 0 },
+  35: { suite: "C119", room_no: "101", description: "", sort_order: 0 },
+  36: { suite: "C119", room_no: "102", description: "", sort_order: 0 },
+  37: { suite: "C119", room_no: "103", description: "", sort_order: 0 },
+  38: { suite: "C119", room_no: "104", description: "", sort_order: 0 },
+  39: { suite: "C119", room_no: "105", description: "", sort_order: 0 },
+  40: { suite: "C119", room_no: "P #1", description: "Public - Common Area", sort_order: 0 },
+  41: { suite: "B109", room_no: "101", description: "Conference Room", sort_order: 0 },
+  42: { suite: "B109", room_no: "102", description: "", sort_order: 0 },
+  43: { suite: "B109", room_no: "103", description: "", sort_order: 0 },
+  44: { suite: "B109", room_no: "104", description: "", sort_order: 0 },
+  45: { suite: "B109", room_no: "105", description: "", sort_order: 0 },
+  46: { suite: "B109", room_no: "106", description: "", sort_order: 0 },
+  47: { suite: "Home", room_no: "Home", description: "Home", sort_order: 0 },
+  48: { suite: "C129", room_no: "L #1", description: "Lobby - Front Entrance", sort_order: 0 },
+  50: { suite: "C212", room_no: "HML", description: "HML", sort_order: 0 },
 } as const;
 export const ENUM_CONTACT_PREF_PHONE = {
-  0: '',
-  1: 'Home',
-  2: 'Work',
-  3: 'Mobile',
-  4: 'Other',
-} as const
+  0: "",
+  1: "Home",
+  2: "Work",
+  3: "Mobile",
+  4: "Other",
+} as const;
 
 export const ENUM_CONTACT_RELATIONSHIP = {
-  0: '',
-  1: 'Partner',
-  2: 'Sibling',
-  3: 'Other NON RELATIVE',
-  4: 'Child',
-  5: 'Other relative',
-  6: 'Ex-spouse',
-  7: 'Parent',
-  8: 'Spouse',
-  9: 'In-law',
-} as const
+  0: "",
+  1: "Partner",
+  2: "Sibling",
+  3: "Other NON RELATIVE",
+  4: "Child",
+  5: "Other relative",
+  6: "Ex-spouse",
+  7: "Parent",
+  8: "Spouse",
+  9: "In-law",
+} as const;
 
 export const ENUM_CONTACT_FACILITY_TYPE = {
-  0: '',
-  1: 'Independent Living',
-  2: 'Assisted Living',
-  3: 'SNF',
-} as const
+  0: "",
+  1: "Independent Living",
+  2: "Assisted Living",
+  3: "SNF",
+} as const;
 
 export const ENUM_CONSENT_VERS = {
-  1: 'HRPP 08001 2 Version 0',
-  2: 'HRPP 08001 2 Version 1 (April 2016)',
-  5: 'HRPP 08001 2 Version 2 (September 2016)',
-  6: 'HRPP 08001 2 Version 3 (March 2017)',
-  7: 'HRPP 1 70957 V1 (June 2017)',
-} as const
+  1: "HRPP 08001 2 Version 0",
+  2: "HRPP 08001 2 Version 1 (April 2016)",
+  5: "HRPP 08001 2 Version 2 (September 2016)",
+  6: "HRPP 08001 2 Version 3 (March 2017)",
+  7: "HRPP 1 70957 V1 (June 2017)",
+} as const;
 
 export const ENUM_COMBO_YES_NO_MAYBE = {
-  0: 'No',
-  1: 'Yes',
-  3: 'Maybe',
-  4: 'Unknown',
-}
+  0: "No",
+  1: "Yes",
+  3: "Maybe",
+  4: "Unknown",
+};
 
 export const ENUM_COMBO_YES_NO_NA = {
-  0: 'No', 
-  1: 'Yes',
-  2: 'N/A',
-}
+  0: "No",
+  1: "Yes",
+  2: "N/A",
+};
 
 export const ENUM_COMBO_FEEDBACK_LETTER_SENT = {
-  0: 'No',
-  1: 'Yes',
-  4: 'Unknown',
-  5: 'Ready',
-}
+  0: "No",
+  1: "Yes",
+  4: "Unknown",
+  5: "Ready",
+};
 
 export const ENUM_VISITS_COMP_MADE = {
-  0: 'Accepted',
-  1: 'Rejected',
-}
+  0: "Accepted",
+  1: "Rejected",
+};
 
 export const ENUM_CONTACTS_SALUTATION = {
-  0: '',
-  1: 'Mr.',
-  2: 'Mrs.',
-  3: 'Ms.',
-  4: 'Dr.',
-}
+  0: "",
+  1: "Mr.",
+  2: "Mrs.",
+  3: "Ms.",
+  4: "Dr.",
+};
 
 export const ENUM_COORDINATOR_LOCATION = {
-  0: 'La Jolla ADRC',
-  1: 'Home',
-  2: 'non-ADRC Facility',
-  3: 'South Bay Clinic (in-person)',
-  4: 'Remote Telephone',
-  5: 'Remote Zoom',
-  6: 'Other',
-}
+  0: "La Jolla ADRC",
+  1: "Home",
+  2: "non-ADRC Facility",
+  3: "South Bay Clinic (in-person)",
+  4: "Remote Telephone",
+  5: "Remote Zoom",
+  6: "Other",
+};
 
 export const ENUM_MD_LOCATION = {
-  0: 'La Jolla ADRC',
-  1: 'Home',
-  2: 'non-ADRC Facility',
-  3: 'South Bay B8 only',
-  4: 'South Bay NAS (Zoom)',
-  5: 'Other Remote Zoom',
-  6: 'No Neurology Exam / B8',
-}
+  0: "La Jolla ADRC",
+  1: "Home",
+  2: "non-ADRC Facility",
+  3: "South Bay B8 only",
+  4: "South Bay NAS (Zoom)",
+  5: "Other Remote Zoom",
+  6: "No Neurology Exam / B8",
+};
 
 export const ENUM_PSYCH_LOCATION = {
-  0: 'La Jolla',
-  1: 'South Bay',
-  2: 'Home',
-  3: 'In person-other',
-  4: 'Remote Telephone',
-  5: 'Remote Zoom',
-}
+  0: "La Jolla",
+  1: "South Bay",
+  2: "Home",
+  3: "In person-other",
+  4: "Remote Telephone",
+  5: "Remote Zoom",
+};

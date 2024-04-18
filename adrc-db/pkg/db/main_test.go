@@ -32,7 +32,7 @@ func TestMain(m *testing.M) {
 	os.Exit(exit)
 }
 
-var testDate = time.Date(2023, 5, 18, 0, 0, 0, 0, time.UTC)
+var testDate = time.Date(2023, 5, 17, 0, 0, 0, 0, time.UTC)
 var currDate, _ = time.Parse(time.DateOnly, time.Now().UTC().Format(time.DateOnly))
 
 func min[T int64 | uint | int](a, b T) T {
