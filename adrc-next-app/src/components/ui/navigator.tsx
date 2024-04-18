@@ -70,9 +70,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
             </li>
           ))}
       </ul>
-      <div className={selectionClass}>
-        {tabMappings[currTab as ALLOWED_TABS]()}
-      </div>
+      <div className={selectionClass}>{tabMappings[currTab as ALLOWED_TABS]()}</div>
     </section>
   );
 }

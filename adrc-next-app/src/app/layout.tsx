@@ -8,30 +8,17 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "ADRC DBS",
-  description:
-    "Web interface front for the Shiley-Marcos Alzheimer's Disease Research Center Database System",
+  description: "Web interface front for the Shiley-Marcos Alzheimer's Disease Research Center Database System",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}> 
+      <body className={inter.className}>
         <Titlebar />
         {/* TODO: form separated from background + borders */}
-        <div className="4xl:container !max-w-screen-3xl !px-0">
-          {children}
-        </div>
-        <Toaster
-          richColors
-          visibleToasts={9}
-          closeButton
-          position="top-right"
-          pauseWhenPageIsHidden
-        />
+        <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+        <Toaster richColors visibleToasts={9} closeButton position="top-right" pauseWhenPageIsHidden />
       </body>
     </html>
   );
