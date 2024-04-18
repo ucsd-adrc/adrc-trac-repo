@@ -84,10 +84,10 @@ export const MAIN_PAGES = {
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 
 export const ENUM_YES_NO = {
-  0: "",
+  0: "No",
   1: "Yes",
-  2: "No",
-} as const;
+  2: ""
+} as const
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
