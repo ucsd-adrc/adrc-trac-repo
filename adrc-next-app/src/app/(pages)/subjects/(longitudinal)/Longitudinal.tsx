@@ -268,26 +268,6 @@ function RightSection({
     <div className="w-1/3 min-w-min rounded-md border border-black p-4 shadow-md">
       <div className="flex flex-col items-start justify-start space-y-5">
         <FormField
-          inputType="text"
-          labelName="adrc_year"
-          labelPrompt="ADRC Year:"
-          labelStyles="w-[7rem]"
-          inputStyles="w-full"
-          defaultValue={""}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-
-        <Dropdown
-          labelName="visit_location"
-          labelPrompt="Visit Location:"
-          labelStyles="w-[7rem]"
-          defaultValue={""}
-          inputStyles="w-full text-clip overflow-hidden"
-          onChange={changeHandler}
-        />
-
-        <FormField
           inputType="textarea"
           labelName="visit_notes"
           labelPrompt="Visit Notes:"
