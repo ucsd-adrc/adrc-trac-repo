@@ -217,19 +217,17 @@ export function useChangeHandler<Data extends { id: number }>(
         return res?.json();
       })
       .then((responseData) =>
-        !responseData?.data
+        responseData.data
           ? setData({
               ...newData,
-              ...(responseData as { data: Data })?.data,
+              ...(responseData as { data: Data }).data,
             })
           : responseData.id
-          ? setData({
-              ...newData,
-              id: (responseData as { id: number }).id,
-            })
-          : console.error(
-              `unexpected responseData format: ${JSON.stringify(responseData)}`
-            )
+            ? setData({
+                ...newData,
+                id: (responseData as { id: number }).id,
+              })
+            : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`),
       );
   };
 

@@ -6,20 +6,17 @@ import { redirect } from "next/navigation";
 import { getData } from "@/lib/functions";
 
 export default async function Wrapper({
-  searchParams
-} : {
-  searchParams: { [key: string]: string | string[] | undefined }
+  searchParams,
+}: {
+  searchParams: { [key: string]: string | string[] | undefined };
 }) {
-  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData)
+  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
 
-  const id= parseInt(resolveParam('id', searchParams) ?? '0')
-  let index = staffList.findIndex(staff => staff.id === id)
+  const id = parseInt(resolveParam("id", searchParams) ?? "0");
+  let index = staffList.findIndex((staff) => staff.id === id);
   if (index == -1) {
-    redirect(MAIN_PAGES["Professional Contacts"])
+    redirect(MAIN_PAGES["Professional Contacts"]);
   }
 
-  return <Staff
-    initialIndex={index}
-    stafflist = {staffList}
-  />
+  return <Staff initialIndex={index} stafflist={staffList} />;
 }

@@ -219,11 +219,8 @@ export default function DataTable<TData extends { id: number }>({
                           : undefined
                       }
                     >
-                      <span className="flex gap-4 items-center">
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
+                      <span className="flex items-center gap-4">
+                        {flexRender(header.column.columnDef.header, header.getContext())}
                         {resolveSortIcon(header.column.getIsSorted())}
                       </span>
                     </div>

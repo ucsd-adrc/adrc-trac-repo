@@ -1,5 +1,6 @@
 UPDATE adrc.tbl_recruitment AS src
 SET
+    referral_source_combo                   = recruitment_referral_source,
     referral_is_nonprof_combo               = recruitment_referral_nonprof,
     facilitating_program_combo              = "facilitatingProgram",
     initial_contact_date                    = date_initial_contact,
