@@ -1,5 +1,4 @@
-export const QUALTRICS_URL =
-  "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
+export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
 
 const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -257,11 +256,7 @@ export const CHECK_OPTIONS_CONTACTS_PHONE_PRIMARY_MOBILE = ({
   phone_primary_mobile: { label: "", checked: phone_primary_mobile },
 });
 
-export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({
-  phone_alt_mobile,
-}: {
-  phone_alt_mobile: boolean;
-}) => ({
+export const CHECK_OPTIONS_CONTACTS_PHONE_ALT_MOBILE = ({ phone_alt_mobile }: { phone_alt_mobile: boolean }) => ({
   phone_alt_mobile: { label: "", checked: phone_alt_mobile },
 });
 
@@ -273,11 +268,7 @@ export const CHECK_OPTIONS_CONTACTS_EMAIL_BLAST_MAP = ({
   include_in_email_blasts: { label: "", checked: subject_contact_email_blast },
 });
 
-export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({
-  autopsy_contact,
-}: {
-  autopsy_contact: boolean;
-}) => ({
+export const CHECK_OPTIONS_CONTACTS_AUTOPSY_MAP = ({ autopsy_contact }: { autopsy_contact: boolean }) => ({
   autopsy_contact: { label: "", checked: autopsy_contact },
 });
 
@@ -314,11 +305,7 @@ export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
   },
 });
 
-export const CHECK_OPTIONS_EXCLUDE_MAP = ({
-  exclude_all_protocols,
-}: {
-  exclude_all_protocols: boolean;
-}) => ({
+export const CHECK_OPTIONS_EXCLUDE_MAP = ({ exclude_all_protocols }: { exclude_all_protocols: boolean }) => ({
   exclude_all_protocols: { label: "", checked: exclude_all_protocols },
 });
 
@@ -565,8 +552,7 @@ export const REPORT_BUTTONS_MAILING = {
   "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": "",
   "Email List \n consent_contact=Yes": "",
   "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": "",
-  "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No":
-    "",
+  "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": "",
   "Email List \n Professional Contacts": "",
   tbl_subject_contacts_list: "",
 } as const;

@@ -2,7 +2,14 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import { DefaultProtocolData, DefaultStaffData, DefaultSubjectData, ProtocolData, StaffData, SubjectData } from "@/lib/types";
+import {
+  DefaultProtocolData,
+  DefaultStaffData,
+  DefaultSubjectData,
+  ProtocolData,
+  StaffData,
+  SubjectData,
+} from "@/lib/types";
 import { getData } from "@/lib/functions";
 
 // server-side component wrapper for the Subject page
@@ -22,12 +29,5 @@ export default async function Wrapper({
     redirect(MAIN_PAGES.Subjects);
   }
 
-  return (
-    <Subjects
-      initialIndex={index}
-      subjectlist={subjectList}
-      stafflist={staffList}
-      protocollist={protocolList}
-    />
-  );
+  return <Subjects initialIndex={index} subjectlist={subjectList} stafflist={staffList} protocollist={protocolList} />;
 }

@@ -3,10 +3,7 @@ import React, { useEffect, useMemo } from "react";
 import { COMBOS } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
-import {
-  DefaultSubjectDemographics,
-  SubjectDemographicsData,
-} from "@/lib/types";
+import { DefaultSubjectDemographics, SubjectDemographicsData } from "@/lib/types";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
@@ -14,19 +11,14 @@ import FormField from "@/components/ui/formfield";
 import { Tooltip } from "react-tooltip";
 
 export function Demographics({ subjectID }: { subjectID: number }) {
-  const [subjectDemographicData, setSubjectDemData, changeHandler] =
-    useChangeHandler<SubjectDemographicsData>(
-      DefaultSubjectDemographics,
-      ENDPOINTS.subject_demographic
-    );
+  const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
+    DefaultSubjectDemographics,
+    ENDPOINTS.subject_demographic,
+  );
 
   useEffect(() => {
     (async () => {
-      const subjectDem = await getDataByID(
-        subjectID,
-        ENDPOINTS.subject_demographic,
-        DefaultSubjectDemographics
-      );
+      const subjectDem = await getDataByID(subjectID, ENDPOINTS.subject_demographic, DefaultSubjectDemographics);
       setSubjectDemData(subjectDem[0]);
     })();
   }, [setSubjectDemData, subjectID]);
@@ -43,22 +35,19 @@ export function Demographics({ subjectID }: { subjectID: number }) {
       COMBOS.country_origin,
       COMBOS.language,
       COMBOS.language_degree,
-      COMBOS.language_contact_type
+      COMBOS.language_contact_type,
     ],
-    []
+    [],
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   console.log(subjectDemographicData);
   return (
     <div className="my-5 lg:flex">
-      <div className="lg:flex w-full">
-        <div
-          id="General Demographics"
-          className="bg-white p-4 flex-1 lg:w-1/2 rounded border border-black lg:mr-1"
-        >
-          <div className="font-bold text-base mb-3">General Demographics</div>
-          <div className="mb-4 flex flex-row gap-5 flex-wrap">
+      <div className="w-full lg:flex">
+        <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
+          <div className="mb-3 text-base font-bold">General Demographics</div>
+          <div className="mb-4 flex flex-row flex-wrap gap-5">
             <FormField
               inputType="date"
               labelName="dob"
@@ -81,7 +70,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex grid-flow-row"
             />
           </div>
-          <div className="mb-4 flex grid-flow-row gap-5 flex-wrap">
+          <div className="mb-4 flex grid-flow-row flex-wrap gap-5">
             <Dropdown
               labelName="demographic_sex_at_birth"
               labelPrompt="Sex at Birth:"
@@ -90,8 +79,11 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               defaultValue={subjectDemographicData.demographic_sex_at_birth}
               onChange={changeHandler}
               inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm text-sm"
-              className={subjectDemographicData.demographic_gender ==
-                "I use a different term (SPECIFY)" ? "flex flex-1 grid-flow-row basis-24" : "flex flex-1 grid-flow-row basis-16 mr-2" }
+              className={
+                subjectDemographicData.demographic_gender == "I use a different term (SPECIFY)"
+                  ? "flex flex-1 basis-24 grid-flow-row"
+                  : "mr-2 flex flex-1 basis-16 grid-flow-row"
+              }
             />
             <Dropdown
               labelName="demographic_gender"
@@ -101,10 +93,9 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               defaultValue={subjectDemographicData.demographic_gender}
               onChange={changeHandler}
               inputStyles="w-24 text-clip overflow-hidden border shadow-sm text-sm"
-              className="flex flex-1 grid-flow-row basis-16"
+              className="flex flex-1 basis-16 grid-flow-row"
             />
-            {subjectDemographicData.demographic_gender ==
-              "I use a different term (SPECIFY)" && (
+            {subjectDemographicData.demographic_gender == "I use a different term (SPECIFY)" && (
               <FormField
                 inputType="text"
                 labelName="demographic_gender_other"
@@ -118,15 +109,13 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             )}
           </div>
 
-          <div className="mb-4 flex flex-row gap-7 flex-wrap">
+          <div className="mb-4 flex flex-row flex-wrap gap-7">
             <Dropdown
               labelName="demographic_marital_status_combo"
               labelPrompt="Marital Status"
               labelStyles="w-[7rem] text-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_marital_status}
-              defaultValue={
-                subjectDemographicData.demographic_marital_status_combo
-              }
+              defaultValue={subjectDemographicData.demographic_marital_status_combo}
               onChange={changeHandler}
               inputStyles="w-[3rem] text-sm text-clip overflow-hidden border shadow-sm"
               className="flex flex-1 grid-flow-row"
@@ -142,7 +131,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-          <div className="mb-4 flex flex-row gap-7 flex-wrap">
+          <div className="mb-4 flex flex-row flex-wrap gap-7">
             <FormField
               inputType="text"
               labelName="subject_occupation"
@@ -165,7 +154,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-          <div className="mb-4 flex flex-row gap-7 flex-wrap">
+          <div className="mb-4 flex flex-row flex-wrap gap-7">
             <Dropdown
               labelName="demographic_race"
               labelPrompt="Race"
@@ -188,7 +177,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1 grid-flow-row"
             />
           </div>
-          <div className="mb-4 flex flex-row gap-7 flex-wrap">
+          <div className="mb-4 flex flex-row flex-wrap gap-7">
             <Dropdown
               labelName="hispanic"
               labelPrompt="Hispanic?"
@@ -223,7 +212,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 onBlur={changeHandler}
               />
             </div>
-            <div className="moca-anchor-element text-xs font-semibold border border-black rounded-full h-4 w-4 justify-center items-center flex">
+            <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">
               {"i"}
               <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
                 <div>To Note For Education Level:</div>
@@ -279,10 +268,10 @@ export function Demographics({ subjectID }: { subjectID: number }) {
         </div>
 
         <div className="lg:w-1/2">
-          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1 h-full">
-            <h2 className="font-bold text-base mb-3">Language Information</h2>
+          <div className="h-full rounded border border-black bg-white p-4 lg:ml-1 -lg:mt-2">
+            <h2 className="mb-3 text-base font-bold">Language Information</h2>
             <div className="flex flex-col gap-5">
-              <div className=" flex flex-row gap-7 flex-wrap">
+              <div className=" flex flex-row flex-wrap gap-7">
                 <Dropdown
                   labelName="demographic_language_1"
                   labelPrompt="Language of Proficiency:"
@@ -298,15 +287,13 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   labelPrompt="Degree of Proficiency:"
                   labelStyles="w-fit text-sm pr-3"
                   datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                  defaultValue={
-                    subjectDemographicData.demographic_language_1_degree
-                  }
+                  defaultValue={subjectDemographicData.demographic_language_1_degree}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
               </div>
-              <div className=" flex flex-row gap-7 flex-wrap">
+              <div className=" flex flex-row flex-wrap gap-7">
                 <Dropdown
                   labelName="demographic_language_2"
                   labelPrompt="Other Language Known #2:"
@@ -322,15 +309,13 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   labelPrompt="Degree of Proficiency:"
                   labelStyles="w-fit text-sm pr-3"
                   datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                  defaultValue={
-                    subjectDemographicData.demographic_language_2_degree
-                  }
+                  defaultValue={subjectDemographicData.demographic_language_2_degree}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
               </div>
-              <div className="mb-5 flex flex-row gap-7 flex-wrap">
+              <div className="mb-5 flex flex-row flex-wrap gap-7">
                 <Dropdown
                   labelName="demographic_language_3"
                   labelPrompt="Other Language Known #3:"
@@ -346,24 +331,20 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                   labelPrompt="Degree of Proficiency:"
                   labelStyles="w-fit text-sm pr-3"
                   datalist={COMBO_ENUM_MAP.combo_demographic_language_degree}
-                  defaultValue={
-                    subjectDemographicData.demographic_language_3_degree
-                  }
+                  defaultValue={subjectDemographicData.demographic_language_3_degree}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
               </div>
             </div>
-            <div className="mb-4 flex flex-1 flex-col gap-8 flex-wrap">
+            <div className="mb-4 flex flex-1 flex-col flex-wrap gap-8">
               <Dropdown
                 labelName="demographic_language_testing"
                 labelPrompt="Language of Testing:"
                 labelStyles="w-fit text-sm pr-3"
                 datalist={COMBO_ENUM_MAP.combo_demographic_language}
-                defaultValue={
-                  subjectDemographicData.demographic_language_testing
-                }
+                defaultValue={subjectDemographicData.demographic_language_testing}
                 inputStyles="text-sm border shadow-sm"
                 onChange={changeHandler}
                 className="flex "
@@ -373,9 +354,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Language of Informant:"
                 labelStyles="w-fit text-sm pr-3"
                 datalist={COMBO_ENUM_MAP.combo_demographic_language}
-                defaultValue={
-                  subjectDemographicData.demographic_language_caregiver
-                }
+                defaultValue={subjectDemographicData.demographic_language_caregiver}
                 inputStyles="w-[25rem] text-sm border shadow-sm"
                 onChange={changeHandler}
                 // className="flex flex-1 grid-flow-row"

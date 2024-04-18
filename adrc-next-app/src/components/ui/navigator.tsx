@@ -36,7 +36,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   tabClasses = cn(
     "flex-1 p-1 px-2 border  border-black  hover:bg-light-cyan min-w-0 max-w-min",
     tabClasses,
-    isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0"
+    isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
   className = cn("flex bg-charcoal", className ? className : " ");
   currTabClass = cn(
@@ -44,7 +44,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
     "border-b-pearl",
     isContactsTab
       ? "bg-white border border-black border-b-1 border-t-1 border-l-1 border-r-1 border-b-white z-20"
-      : "bg-pearl"
+      : "bg-pearl",
   );
 
   return (
@@ -53,10 +53,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
         {Object.keys(tabMappings)
           .filter((tab) => tab)
           .map((tab) => (
-            <li
-              key={tab}
-              className={cn(tabClasses, tab == currTab && currTabClass)}
-            >
+            <li key={tab} className={cn(tabClasses, tab == currTab && currTabClass)}>
               <button
                 title={tab}
                 type="button"
@@ -70,9 +67,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
             </li>
           ))}
       </ul>
-      <div className={selectionClass}>
-        {tabMappings[currTab as ALLOWED_TABS]()}
-      </div>
+      <div className={selectionClass}>{tabMappings[currTab as ALLOWED_TABS]()}</div>
     </section>
   );
 }
