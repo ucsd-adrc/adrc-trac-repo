@@ -103,23 +103,43 @@ ALTER TABLE adrc.tbl_subject_lab_pwv
 ALTER TABLE adrc.tbl_subject_lab_amyloid
     OWNER TO "adrc-admin";
 
-CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_protocol_id
-AFTER UPDATE OF protocol_id ON adrc.tbl_subject_lab_mri
-EXECUTE FUNCTION adrc.UPDATE_PROTOCOL_STATUS(
-    NEW.subject_id, 
-    NEW.protocol_id, 
-    'POST-CONSENT-COMPLETED',
-    CURRENT_DATE
-);
-
-CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_scanned_date
-AFTER UPDATE OF scanned_date ON adrc.tbl_subject_lab_mri
-IF NEW.scanned_date IS NOT NULL THEN
-    NEW.scan_available = 'Yes'
-    EXECUTE FUNCTION adrc.UPDATE_PROTOCOL_STATUS(
+CREATE OR REPLACE FUNCTION adrc.fn_set_mri_protocol_id()
+RETURNS TRIGGER
+AS $$
+BEGIN
+    PERFORM adrc.UPDATE_PROTOCOL_STATUS(
         NEW.subject_id, 
         NEW.protocol_id, 
-        'POST-CONSENT-COMPLETED',
+        'ENROLLED/CONSENTED',
         CURRENT_DATE
     );
-END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_protocol_id
+AFTER INSERT OR UPDATE OF protocol_id ON adrc.tbl_subject_lab_mri
+FOR EACH ROW
+EXECUTE FUNCTION adrc.fn_set_mri_protocol_id();
+
+CREATE OR REPLACE FUNCTION adrc.fn_set_scanned_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.scan_available = 'Yes';
+    PERFORM adrc.UPDATE_PROTOCOL_STATUS(
+        NEW.subject_id, 
+        NEW.protocol_id, 
+        'ENROLLED/CONSENTED',
+        CURRENT_DATE
+    );
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_subject_lab_mri_scanned_date
+AFTER INSERT OR UPDATE OF scanned_date ON adrc.tbl_subject_lab_mri
+FOR EACH ROW
+WHEN (NEW.scanned_date IS NOT NULL)
+EXECUTE FUNCTION adrc.fn_set_scanned_date();
