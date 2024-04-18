@@ -6,12 +6,7 @@ import Navigator from "@/components/ui/navigator";
 
 import { ENUM_CONTACTS_SALUTATION } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
-import {
-  ENUM_STATES_ABBREV,
-  ENUM_YES_NO,
-  ENUM_COMBO_YES_NO_UNKNOWN,
-  ENUM_CONTACT_RELATIONSHIP,
-} from "@/app/constants";
+import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
@@ -20,8 +15,10 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Subject");
   const [reload, setReload] = useState(true);
 
-  const [contactsData, setContactsData, changeHandler] =
-    useChangeHandler<ContactsData>(DefaultContactsData, ENDPOINTS.contacts);
+  const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
+    DefaultContactsData,
+    ENDPOINTS.contacts,
+  );
 
   useEffect(() => {
     (async () => {
@@ -91,7 +88,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       <Navigator<ALLOWED_CONTACTS_TABS>
         defaultTab={"Subject"}
         tabMappings={CONTACT_TABS}
-        className="px-5 w-full bg-transparent"
+        className="w-full bg-transparent px-5"
         selectionClass=""
         setReload={setReload}
         isContactsTab
@@ -113,9 +110,7 @@ export function PopupWindow({
   reload: boolean;
   currContacts: ContactsData;
   state: string;
-  changeHandler?: (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
-  ) => void;
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
 }) {
   useEffect(() => {
     (async () => {
@@ -124,13 +119,11 @@ export function PopupWindow({
   }, [subjectID]);
 
   return (
-    <div className="flex flex-col gap-5 w-full">
+    <div className="flex w-full flex-col gap-5">
       <div className="flex w-full">
         {reload && (
-          <div className="lg:flex flex-wrap w-full border border-black bg-white rounded-md p-4 z-0 -mt-1">
-            <div
-              className={"lg:w-1/2 lg:mr-5 -lg:mt-2 flex-1 flex-col space-y-5 "}
-            >
+          <div className="z-0 -mt-1 w-full flex-wrap rounded-md border border-black bg-white p-4 lg:flex">
+            <div className={"flex-1 flex-col space-y-5 lg:mr-5 lg:w-1/2 -lg:mt-2 "}>
               <div className="flex flex-col gap-5">
                 <FormField
                   inputType="text"
@@ -145,7 +138,7 @@ export function PopupWindow({
                   disabled
                 />
               </div>
-              <div className="flex flex-row gap-5 flex-wrap">
+              <div className="flex flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName={"salutation"}
                   labelPrompt={"Salutation"}
@@ -154,7 +147,7 @@ export function PopupWindow({
                   onChange={changeHandler}
                   labelStyles="w-[7rem] text-sm pr-3"
                   inputStyles="w-fit text-clip overflow-hidden text-sm border shadow-sm"
-                  className="flex-1 flex"
+                  className="flex flex-1"
                 />
                 {state !== "Subject" && (
                   <Dropdown
@@ -171,8 +164,8 @@ export function PopupWindow({
               </div>
               {(state === "Informant" || state === "Next of Kin") && (
                 <div className="flex flex-row flex-wrap">
-                  <div className="flex text-sm w-[7rem]">Name</div>
-                  <div className="flex flex-row flex-1 gap-2 flex-wrap">
+                  <div className="flex w-[7rem] text-sm">Name</div>
+                  <div className="flex flex-1 flex-row flex-wrap gap-2">
                     <FormField
                       inputType="text"
                       labelName="first_name"
@@ -214,8 +207,8 @@ export function PopupWindow({
               )}
 
               <div className="flex flex-row flex-wrap">
-                <div className="flex text-sm w-[7rem]">Address</div>
-                <div className="flex flex-row flex-1 gap-2 flex-wrap">
+                <div className="flex w-[7rem] text-sm">Address</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-2">
                   <FormField
                     inputType="text"
                     labelName="address_street1"
@@ -278,7 +271,7 @@ export function PopupWindow({
                 </div>
               </div>
 
-              <div className="flex flex-row gap-3 flex-wrap">
+              <div className="flex flex-row flex-wrap gap-3">
                 <Dropdown
                   labelName={"is_mailing_address_combo"}
                   labelPrompt={"Send ADRC Mail Here"}
@@ -299,13 +292,13 @@ export function PopupWindow({
                     defaultValue={Number(currContacts["live_with_subject"])}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
-                    className="flex flex-2"
+                    className="flex-2 flex"
                     byID
                   />
                 )}
               </div>
 
-              <div className="flex flex-row w-full gap-3 flex-wrap">
+              <div className="flex w-full flex-row flex-wrap gap-3">
                 <FormField
                   inputType="text"
                   labelName="email_primary"
@@ -324,14 +317,14 @@ export function PopupWindow({
                   datalist={Object.values(ENUM_YES_NO)}
                   onChange={changeHandler}
                   inputStyles="text-sm border border-sm border-shadow"
-                  className="flex flex-2"
+                  className="flex-2 flex"
                   defaultValue={Number(currContacts["include_in_email_blasts"])}
                   byID
                 />
               </div>
 
-              <div className="flex flex-col gap-5 flex-wrap">
-                <div className="flex flex-1 gap-3 flex-row">
+              <div className="flex flex-col flex-wrap gap-5">
+                <div className="flex flex-1 flex-row gap-3">
                   <FormField
                     inputType="text"
                     labelName="phone_primary"
@@ -351,11 +344,11 @@ export function PopupWindow({
                     defaultValue={Number(currContacts["phone_primary_mobile"])}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
-                    className="flex flex-2"
+                    className="flex-2 flex"
                     byID
                   />
                 </div>
-                <div className="flex flex-1 gap-3 flex-row">
+                <div className="flex flex-1 flex-row gap-3">
                   <FormField
                     inputType="text"
                     labelName="phone_alt"
@@ -375,7 +368,7 @@ export function PopupWindow({
                     datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
                     inputStyles="w-fit text-sm border border-sm border-shadow"
-                    className="flex flex-2"
+                    className="flex-2 flex"
                     byID
                   />
                 </div>
@@ -384,9 +377,7 @@ export function PopupWindow({
                     labelName={"agree_contact_for_scheduling_combo"}
                     labelPrompt={"Contact This Person For Scheduling?"}
                     labelStyles="w-[7rem] text-sm pr-3"
-                    defaultValue={
-                      currContacts.agree_contact_for_scheduling_combo
-                    }
+                    defaultValue={currContacts.agree_contact_for_scheduling_combo}
                     datalist={ENUM_COMBO_YES_NO_UNKNOWN}
                     onChange={changeHandler}
                     inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
@@ -401,7 +392,7 @@ export function PopupWindow({
                       defaultValue={Number(currContacts["autopsy_contact"])}
                       onChange={changeHandler}
                       inputStyles="w-fit text-sm border border-sm border-shadow"
-                      className="flex flex-2"
+                      className="flex-2 flex"
                       byID
                     />
                   )}
