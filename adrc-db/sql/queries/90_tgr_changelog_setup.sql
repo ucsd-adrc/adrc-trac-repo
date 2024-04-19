@@ -12,7 +12,7 @@ BEGIN
             -- Create insert trigger for each column
             EXECUTE format('
                 CREATE TRIGGER tgr_log_insert_%1$s_%2$s
-                BEFORE INSERT ON adrc.%1$s
+                BEFORE INSERT OF %3$I ON adrc.%1$I
                 FOR EACH ROW
                 EXECUTE FUNCTION adrc.fn_log_insert_changes(%3$L);
             ', table_record.table_name, field_counter, col_name);
@@ -20,7 +20,7 @@ BEGIN
             -- Create delete trigger for each column
             EXECUTE format('
                 CREATE TRIGGER tgr_log_delete_%1$s_%2$s
-                BEFORE DELETE ON adrc.%1$s
+                BEFORE DELETE OF %3$I ON adrc.%1$I
                 FOR EACH ROW
                 EXECUTE FUNCTION adrc.fn_log_delete_changes(%3$L);
             ', table_record.table_name, field_counter, col_name);
@@ -28,7 +28,7 @@ BEGIN
             -- Create update trigger for each column
             EXECUTE format('
                 CREATE TRIGGER tgr_log_update_%1$s_%2$s
-                BEFORE UPDATE ON adrc.%1$s
+                BEFORE UPDATE OF %3$I ON adrc.%1$I
                 FOR EACH ROW
                 EXECUTE FUNCTION adrc.fn_log_update_changes(%3$L);
             ', table_record.table_name, field_counter, col_name);
