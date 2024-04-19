@@ -21,35 +21,37 @@ export default function Navigator<ALLOWED_TABS extends string>({
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
-  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs); 
-  
+  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs);
+
   // extend classes w/ passed in params using tailwind merge
-  tabClasses = cn("flex-1 p-1 px-2 border border-l-0 border-black bg-white hover:bg-light-cyan min-w-0 max-w-min", tabClasses)
-  className = cn("flex bg-charcoal", className)
-  currTabClass = cn(currTabClass, "bg-pearl border-b-pearl")
+  tabClasses = cn(
+    "flex-1 p-1 px-2 border border-l-0 border-black bg-white hover:bg-light-cyan min-w-0 max-w-min",
+    tabClasses,
+  );
+  className = cn("flex bg-charcoal", className);
+  currTabClass = cn(currTabClass, "bg-pearl border-b-pearl");
 
   return (
     <section>
       <ul className={className}>
-        {Object.keys(tabMappings).filter(tab => tab).map((tab) => (
-          <li
-            key={tab}
-            className={cn(tabClasses, (tab == currTab && currTabClass))}
-          >
-            <button
-              title={tab}
-              type="button"
-              className="w-full truncate"
-              onClick={() => { setCurrTab(tab) }}
-            >
-              {tab}
-            </button>
-          </li>
-        ))}
+        {Object.keys(tabMappings)
+          .filter((tab) => tab)
+          .map((tab) => (
+            <li key={tab} className={cn(tabClasses, tab == currTab && currTabClass)}>
+              <button
+                title={tab}
+                type="button"
+                className="w-full truncate"
+                onClick={() => {
+                  setCurrTab(tab);
+                }}
+              >
+                {tab}
+              </button>
+            </li>
+          ))}
       </ul>
-      <div className={selectionClass}>
-        {tabMappings[currTab as ALLOWED_TABS]()}
-      </div>
+      <div className={selectionClass}>{tabMappings[currTab as ALLOWED_TABS]()}</div>
     </section>
   );
 }
