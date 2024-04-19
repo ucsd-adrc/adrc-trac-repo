@@ -190,6 +190,14 @@ export function ProtocolAssignedColumns({
         inputType: 'text'
       }
     },
+    {
+      accessorKey: 'refnotes',
+      header: 'Recruitment/Enrollment Process Notes',
+      cell: InputCell,
+      meta: {
+        inputType: 'text'
+      }
+    },
   ];
 }
 
