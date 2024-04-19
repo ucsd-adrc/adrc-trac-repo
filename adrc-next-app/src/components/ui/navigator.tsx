@@ -3,6 +3,7 @@
 import { Dispatch, HTMLProps, SetStateAction } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
+import { DefaultTab } from "./DefaultTab";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
@@ -13,6 +14,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass,
   setReload,
   isContactsTab,
+  id,
 }: {
   defaultTab: ALLOWED_TABS;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
@@ -22,6 +24,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass?: HTMLProps<HTMLElement>["className"];
   setReload?: Dispatch<SetStateAction<boolean>>;
   isContactsTab?: boolean;
+  id?: number;
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
@@ -67,7 +70,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
             </li>
           ))}
       </ul>
-      <div className={selectionClass}>{tabMappings[currTab as ALLOWED_TABS]()}</div>
+      <div className={selectionClass}>{id ? tabMappings[currTab as ALLOWED_TABS]() : <DefaultTab />}</div>
     </section>
   );
 }
