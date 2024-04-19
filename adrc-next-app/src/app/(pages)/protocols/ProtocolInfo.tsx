@@ -427,6 +427,16 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
+            <div className="flex gap-1">
+              <input
+                type="checkbox"
+                name="require_pwv"
+                id="pwvProcedure"
+                defaultChecked={protocolInfoData.require_pwv}
+                onChange={changeHandler}
+              />
+              <label htmlFor="pwvProcedure">PWV</label>
+            </div>
           </div>
         </div>
       </div>
