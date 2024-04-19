@@ -256,12 +256,18 @@ export function Subjects({
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={currSubject.id ? "⚠ Registry" : ""}
-        tabMappings={SUBJECT_TABS}
-        className="px-5"
-        selectionClass="p-5"
-      />
+      {currSubject.id !== 0 ? (
+        <Navigator<ALLOWED_SUBJECT_TABS>
+          defaultTab={currSubject.id ? "⚠ Registry" : ""}
+          tabMappings={SUBJECT_TABS}
+          className="px-5"
+          selectionClass="p-5"
+        />
+      ) : (
+        <div className="p-5">
+          <DefaultTab />
+        </div>
+      )}
     </main>
   );
 }
