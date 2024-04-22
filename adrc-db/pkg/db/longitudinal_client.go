@@ -30,11 +30,13 @@ SELECT
     B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
+		A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
-    A.dlb_forms
+    A.dlb_forms,
+		A.downs_module_needed
 FROM
     %s AS A LEFT JOIN
     %s AS B ON A.id = B.subject_id
@@ -52,6 +54,14 @@ var longitudinalQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
 `, subjectTablename)
+
+var longitudinalDelQuery = fmt.Sprintf(`
+SELECT id
+FROM %s
+WHERE
+		subject_id = $1 AND
+		protocol_id = 55
+`, subjectReferredTablename)
 
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
@@ -89,4 +99,84 @@ func (client longitudinalClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, longitudinalQueryMaxID)
 
 	return id, err
+}
+
+func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error) {
+	longitudinal := domain.Longitudinal{}
+
+	err := client.DBClient.DB().Get(&longitudinal, longitudinalQueryBySubjectID, id)
+
+	return longitudinal, err
+}
+
+func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudinal, fields []string) (domain.Longitudinal, error) {
+	emptyLongitudinal := domain.Longitudinal{}
+	oldLongitudinal, err := client.readByID(id)
+	if err != nil {
+		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update issue looking up by id [%d] %s", id, err)
+	}
+	if len(fields) == 0 {
+		return oldLongitudinal, err
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	updateStmts, err := GenerateUpdateStatements(*tx, longitudinal, fields, map[string][]string{
+		subjectTablename:         {"id", "id"},
+		subjectReferredTablename: {"subject_id", "id"},
+	})
+
+	longitudinal.ID = id
+	if err != nil {
+		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range updateStmts {
+		if _, err := namedStmt.Exec(longitudinal); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyLongitudinal, fmt.Errorf("UPDATE failure on longitudinal! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
+}
+
+// Create implements domain.LongitudinalAccessor.
+// Return ID of Longitudinal inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64, error) {
+	tx := client.DBClient.DB().MustBegin()
+
+	newIDMap, err := ProcessMultiTableInsert(*tx, longitudinal, map[string][][]string{
+		subjectTablename:         {{"id", "id"}},
+		subjectReferredTablename: {{"subject_id", "id"}},
+	}, true)
+	if err != nil {
+		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
+	}
+
+	return newIDMap[subjectReferredTablename], nil
+}
+
+// DeleteByID implements domain.LongitudinalAccessor.
+// DeleteByID entry from Longitudinal table by ID.
+// Return error if deletion is unsuccessful.
+func (client longitudinalClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, subjectReferredTablename)
+}
+
+func (client longitudinalClient) DeleteBySubjectID(subjID int64) error {
+	var id int64
+
+	err := client.DBClient.DB().Get(&id, longitudinalDelQuery, subjID)
+	if err != nil {
+		return fmt.Errorf("longitudinalClient issue looking up tbl_referred by subject id: %s", err)
+	}
+
+	return client.DBClient.DeleteByID(id, subjectReferredTablename)
 }

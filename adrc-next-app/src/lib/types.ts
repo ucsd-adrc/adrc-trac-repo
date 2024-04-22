@@ -19,12 +19,8 @@ declare module "@tanstack/react-table" {
     revertLocalData: (rowIndex: number) => void;
     saveServerData: (rowIndex: number) => void;
     toggleRowEdit: (rowId: string) => void;
-    updateLocalData: (
-      rowIndex: number,
-      columnId: string,
-      value: unknown
-    ) => void;
-    deleteRow: (rowIndex: number) => void
+    updateLocalData: (rowIndex: number, columnId: string, value: unknown) => void;
+    deleteRow: (rowIndex: number) => void;
     endpoint?: ValueOf<typeof ENDPOINTS>;
     editedRows: { [key: string]: boolean };
     serverData: TData[];
@@ -68,22 +64,22 @@ export const DefaultRecruitmentInfoData = {
 export type RecruitmentInfoData = typeof DefaultRecruitmentInfoData;
 
 export const DefaultMedRecordData = {
-    id: 0,
-    create_date: "",
-    create_by: "",
-    first_name: "",
-    middle_name: "",
-    last_name: "",
-    credentials: "",
-    organization: "",
-    department: "",
-    tel_primary: "",
-    fax_primary: "",
-    request_date: "",
-    response_date: "",
-    request_note: "",
-}
-export type MedRecordData = typeof DefaultMedRecordData
+  id: 0,
+  subject_id: 0,
+  staff_id: 0,
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  credentials: "",
+  organization: "",
+  department: "",
+  tel_primary: "",
+  fax_primary: "",
+  request_date: "",
+  response_date: "",
+  request_note: "",
+};
+export type MedRecordData = typeof DefaultMedRecordData;
 
 export const DefaultSubjReferredData = {
   id: 0,
@@ -109,8 +105,8 @@ export const DefaultSubjReferredData = {
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
-export const {title:_, ...DefaultProtoAssignedData} = DefaultSubjReferredData
-export type ProtoAssignedData = typeof DefaultProtoAssignedData
+export const { title: _, ...DefaultProtoAssignedData } = DefaultSubjReferredData;
+export type ProtoAssignedData = typeof DefaultProtoAssignedData;
 
 export const DefaultLabMriData = {
   id: 0,
@@ -332,32 +328,32 @@ export const DefaultContactsData = {
 export type ContactsData = typeof DefaultContactsData;
 
 export const DefaultSubjectDemographics = {
-    id: 0,
-    dob: "",
-    age: "",
-    demographic_sex_at_birth: "",
-    demographic_gender: "",
-    demographic_gender_other: "",
-    demographic_marital_status_combo: "",
-    demographic_handedness: "",
-    subject_occupation: "",
-    veteran: "",
-    demographic_race: "",
-    demographic_race_additional: "",
-    hispanic: "",
-    demographic_country_origin: "",
-    education_level: "",
-    education_comment: "",
-    demographic_language_1: "",
-    demographic_language_1_degree: "",
-    demographic_language_2: "",
-    demographic_language_2_degree: "",
-    demographic_language_3: "",
-    demographic_language_3_degree: "",
-    demographic_language_testing: "",
-    demographic_language_caregiver: "",
-    subject_contact_type: "",
-    agreements_last_reviewed: "",
+  id: 0,
+  dob: "",
+  age: "",
+  demographic_sex_at_birth: "",
+  demographic_gender: "",
+  demographic_gender_other: "",
+  demographic_marital_status_combo: "",
+  demographic_handedness: "",
+  subject_occupation: "",
+  veteran: "",
+  demographic_race: "",
+  demographic_race_additional: "",
+  hispanic: "",
+  demographic_country_origin: "",
+  education_level: "",
+  education_comment: "",
+  demographic_language_1: "",
+  demographic_language_1_degree: "",
+  demographic_language_2: "",
+  demographic_language_2_degree: "",
+  demographic_language_3: "",
+  demographic_language_3_degree: "",
+  demographic_language_testing: "",
+  demographic_language_caregiver: "",
+  subject_contact_type: "",
+  agreements_last_reviewed: "",
 };
 export type SubjectDemographicsData = typeof DefaultSubjectDemographics;
 
@@ -418,36 +414,34 @@ export type SubjectRegistryData = typeof DefaultSubjectRegistry;
 
 export const DefaultSubjectLongitudinal = {
   id: 0,
-	demographic_consent_version: "",
-	demographic_consent_version_date: "",
-	demographic_procedure_agree_consent_autopsy_signed: "",
-	demographic_procedure_agree_consent_imaging_signed: "",
-	demographic_procedure_agree_lumbar_puncture_signed: "",
-	wants_diagnosis: "",
-	wants_neuropsych: "",
-	feedback_to: "",
-	feedback_by_email: "",
-	release_records_signed: "",
-	release_records_physician: "",
-	anniversary_mo: "",
-	anniversary_day: "",
-	anniversary_yr: "",
-	next_appointment_mo: "",
-	next_appointment_yr: "",
-	subject_referred_status_combo: "",
-	subject_referred_status_reason: "",
-	subject_referred_status_date: "",
-	subject_status_adrc_xfer: {Bool:false, Valid:true},
-	subject_status_adrc_xfer_name: "",
-	// + scheduling_notes
-  // + adrc_year
-  // + visit_location
-	visit_notes: "",
-	informant: "",
-	dual_language_testing_required: {Bool:false, Valid:true},
-	ftd_forms: "",
-	dlb_forms: "",
-  // + downs_module_needed
+  demographic_consent_version: "",
+  demographic_consent_version_date: "",
+  demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_imaging_signed: "",
+  demographic_procedure_agree_lumbar_puncture_signed: "",
+  wants_diagnosis: "",
+  wants_neuropsych: "",
+  feedback_to: "",
+  feedback_by_email: "",
+  release_records_signed: "",
+  release_records_physician: "",
+  anniversary_mo: "",
+  anniversary_day: "",
+  anniversary_yr: "",
+  next_appointment_mo: "",
+  next_appointment_yr: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_reason: "",
+  subject_referred_status_date: "",
+  subject_status_adrc_xfer: false,
+  subject_status_adrc_xfer_name: "",
+  scheduling_notes: "",
+  visit_notes: "",
+  informant: "",
+  dual_language_testing_required: false,
+  ftd_forms: "",
+  dlb_forms: "",
+  downs_module_needed: "",
 };
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
@@ -455,31 +449,31 @@ export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 export const DefaultVisitsData = {
   id: 0,
   subject_id: 0,
-	yr_in_study: 0,
-	uds_yr:0,
-	exam_date: "",
-	visit_coordinator: 0,
+  yr_in_study: 0,
+  uds_yr: 0,
+  exam_date: "",
+  visit_coordinator: 0,
   coordinator_location: "",
-	neuro_date: "",
-	visit_md: 0,
+  neuro_date: "",
+  visit_md: 0,
   md_location: "",
-	psych_date: "",
-	visit_psychometrist: 0,
+  psych_date: "",
+  visit_psychometrist: 0,
   psychometrist_location: "",
-	biometrics_date: "", 
-	visit_biometrist: 0,
-	ncrad_date_collected: "",
-	ncrad_date_sent: "",
-	local_lab_date_sent: "",
-	notes: "",
-	diagnosis_call_made: "",
-	diagnosis_call_note: "",
-	diagnosis_letter_sent: "",
-	feedback_letter_sent: "",
-	apt_letter_sent: "",
-	visit_transportation_provided: false,
-	compensation_made: "",
-	compensation_note: "",
+  biometrics_date: "",
+  visit_biometrist: 0,
+  ncrad_date_collected: "",
+  ncrad_date_sent: "",
+  local_lab_date_sent: "",
+  notes: "",
+  diagnosis_call_made: "",
+  diagnosis_call_note: "",
+  diagnosis_letter_sent: "",
+  feedback_letter_sent: "",
+  apt_letter_sent: "",
+  visit_transportation_provided: false,
+  compensation_made: "",
+  compensation_note: "",
 };
 
 export type VisitsData = typeof DefaultVisitsData;
@@ -556,7 +550,7 @@ export const DefaultCognitiveData = {
   moca_mis: 0,
   t_moca: 0,
 };
-export type CognitiveData = typeof DefaultCognitiveData
+export type CognitiveData = typeof DefaultCognitiveData;
 
 export const DefaultComboData = {
   id: 0,
