@@ -61,12 +61,12 @@ SELECT
 	COALESCE(A.subject_referred_status_comment, '') 						AS subject_referred_status_comment,
 	COALESCE(A.protocol_key, '')																AS protocol_key,
 	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,				
-	C.adrcid                         														AS adrcid,
-	C.first_name                        												AS first_name,
-	C.last_name                         												AS last_name,
+	B.adrcid                         														AS adrcid,
+	B.first_name                        												AS first_name,
+	B.last_name                         												AS last_name,
 	COALESCE(A.refnotes, '') 																		AS refnotes
 FROM        %s as A
-LEFT JOIN   %s as C ON A.subject_id = C.id
+LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       A.subject_id = $1
 ORDER BY    A.protocol_id
 `, subjectReferredTablename, subjectTablename)
