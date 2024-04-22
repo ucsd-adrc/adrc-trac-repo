@@ -403,9 +403,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /longitudinal
 	r.Route(LongitudinalRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+
+		r.Patch("/{id}", longitudinalHandler.PatchLongitudinal)
+
+		r.Post("/", longitudinalHandler.PostLongitudinal)
+
+		r.Delete("/{id}", longitudinalHandler.DeleteLongitudinal)
 	})
 
 	// Route for endpoint: /autopsy

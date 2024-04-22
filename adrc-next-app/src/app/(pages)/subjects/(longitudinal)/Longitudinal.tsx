@@ -8,7 +8,7 @@ import {
   CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
   CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
 } from "@/app/constants";
-import { ENUM_CONSENT_VERS, ENUM_COMBO_YES_NO_MAYBE } from "@/app/constants";
+import { ENUM_COMBO_YES_NO_MAYBE } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
@@ -69,6 +69,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       COMBOS.coordinator_loc,
       COMBOS.md_loc,
       COMBOS.psych_loc,
+      COMBOS.visits_comp_made,
+      COMBOS.consent_version,
     ],
     [],
   );
@@ -94,7 +96,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_consent_version"
             labelPrompt="Longitude Consent Version"
             labelStyles="w-fit text-sm pr-3"
-            datalist={Object.values(ENUM_CONSENT_VERS)}
+            datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
             onChange={changeHandler}
@@ -348,7 +350,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               inputStyles="text-sm"
               labelPrompt=""
               checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
-                dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"]["Bool"],
+                dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"],
               })}
               onChange={changeHandler}
               className="gap-0"
@@ -398,7 +400,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 labelStyles="text-sm"
                 inputStyles="text-sm "
                 checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-                  transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
+                  transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
                 })}
                 onChange={changeHandler}
                 className="-gap-5 -mb-2 flex"

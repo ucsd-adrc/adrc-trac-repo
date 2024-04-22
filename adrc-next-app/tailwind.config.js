@@ -17,8 +17,7 @@ module.exports = {
     extend: {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
         "dark-pearl": "#C8C29E",
@@ -34,7 +33,7 @@ module.exports = {
       screens: {
         "3xl": "1792px",
         "4xl": "2048px",
-        "-lg": {max: '1023px'},
+        "-lg": { max: "1023px" },
       },
     },
   },
