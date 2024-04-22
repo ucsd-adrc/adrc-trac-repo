@@ -313,8 +313,8 @@ export function PopupWindow({
 
             <div className="flex w-full flex-row flex-wrap">
               <div className="w-[7rem] text-sm">Contact</div>
-              <div className="flex flex-1 flex-row flex-wrap gap-10">
-                <div className="flex flex-1 flex-col gap-3">
+              <div className="flex flex-1 flex-col flex-wrap gap-5">
+                <div className="flex w-1/2 flex-1 flex-row gap-3">
                   <FormField
                     inputType="text"
                     labelName="email_primary"
@@ -338,7 +338,7 @@ export function PopupWindow({
                     byID
                   />
                 </div>
-                <div className="flex flex-1 flex-col gap-3">
+                <div className="flex w-1/2 flex-1 flex-row gap-3">
                   <FormField
                     inputType="text"
                     labelName="phone_primary"
@@ -362,7 +362,7 @@ export function PopupWindow({
                     byID
                   />
                 </div>
-                <div className="flex flex-1 flex-col gap-3">
+                <div className="w-1/2 flex flex-1 flex-row gap-3">
                   <FormField
                     inputType="text"
                     labelName="phone_alt"
