@@ -29,8 +29,8 @@ BEGIN
     FOR col_name IN SELECT column_name FROM information_schema.columns WHERE table_schema = TG_TABLE_SCHEMA AND table_name = TG_TABLE_NAME LOOP
         -- Insert into log table only if old and new values are different
         IF old_data ->> col_name IS DISTINCT FROM new_data ->> col_name THEN
-            INSERT INTO adrc.tbl_changelog (username, id, tablename, fieldname, old_value, new_value)
-            VALUES (current_user, NEW.id, TG_TABLE_NAME, col_name, old_data ->> col_name, new_data ->> col_name);
+            INSERT INTO adrc.tbl_changelog (username, id, tablename, fieldname, operation, old_value, new_value)
+            VALUES (current_user, NEW.id, TG_TABLE_NAME, col_name, LEFT(TG_OP, 1), old_data ->> col_name, new_data ->> col_name);
         END IF;
     END LOOP;
 
