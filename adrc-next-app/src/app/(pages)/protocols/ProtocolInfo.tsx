@@ -11,6 +11,7 @@ import {
   CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
   CHECK_OPTIONS_PROCEDURES_MAP_PWV,
   CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
+  CHECK_OPTIONS_PROCEDURES_MAP_MRI,
 } from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
@@ -343,16 +344,18 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
         <h2>Study Procedures to be performed (check all that apply)</h2>
         <div className="space-y-5 border border-blue-700 p-5">
           <div className="flex flex-row gap-5">
-            <div className="flex gap-1">
-              <input
-                type="checkbox"
-                name="require_mri"
-                id="mriProcedure"
-                defaultChecked={protocolInfoData.require_mri}
-                onChange={changeHandler}
-              />
-              <label htmlFor="mriProcedure">MRI</label>
-            </div>
+            <FormField
+              inputType="checkbox"
+              labelName="require_mri"
+              labelPrompt=""
+              labelStyles="hidden"
+              className="flex gap-1"
+              inputStyles="md:col-span-1"
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_MRI({
+                require_mri: protocolInfoData.require_mri,
+              })}
+              onChange={changeHandler}
+            />
             <Dropdown
               labelName="scanner_type_combo"
               labelPrompt="Scanner Type"

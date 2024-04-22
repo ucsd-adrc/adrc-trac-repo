@@ -375,6 +375,10 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_skin_biopsy: { label: "Skin Biopsy", checked: require_skin_biopsy },
 });
 
+export const CHECK_OPTIONS_PROCEDURES_MAP_MRI = ({ require_mri }: { require_mri: boolean }) => ({
+  require_mri: { label: "MRI", checked: require_mri },
+});
+
 export const CHECK_OPTIONS_PROCEDURES_MAP_BRAIN = ({ require_brain_autopsy }: { require_brain_autopsy: boolean }) => ({
   require_brain_autopsy: { label: "Brain Autopsy", checked: require_brain_autopsy },
 });
