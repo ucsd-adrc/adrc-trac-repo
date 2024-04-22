@@ -375,6 +375,18 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_skin_biopsy: { label: "Skin Biopsy", checked: require_skin_biopsy },
 });
 
+export const CHECK_OPTIONS_PROCEDURES_MAP_BRAIN = ({ require_brain_autopsy }: { require_brain_autopsy: boolean }) => ({
+  require_brain_autopsy: { label: "Brain Autopsy", checked: require_brain_autopsy },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_PWV = ({ require_pwv }: { require_pwv: boolean }) => ({
+  require_pwv: { label: "PWV", checked: require_pwv },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_OTHER = ({ require_other }: { require_other: boolean }) => ({
+  require_other: { label: "Other", checked: require_other },
+});
+
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
   has_physician,

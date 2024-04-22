@@ -8,6 +8,9 @@ import {
   ENDPOINTS,
   RADIO_ADRC_ENROLL_IS_NECESSARY_MAP,
   CHECK_OPTIONS_PROCEDURES_MAP_PET,
+  CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
+  CHECK_OPTIONS_PROCEDURES_MAP_PWV,
+  CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
 } from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
@@ -397,26 +400,39 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             onChange={changeHandler}
           />
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            <div className="flex gap-1">
-              <input
-                type="checkbox"
-                name="require_brain_autopsy"
-                id="brainAutopsyProcedure"
-                defaultChecked={protocolInfoData.require_brain_autopsy}
-                onChange={changeHandler}
-              />
-              <label htmlFor="brainAutopsyProcedure">Brain Autopsy</label>
-            </div>
-            <div className="flex gap-1">
-              <input
-                type="checkbox"
-                name="require_other"
-                id="otherProcedure"
-                defaultChecked={protocolInfoData.require_other}
-                onChange={changeHandler}
-              />
-              <label htmlFor="otherProcedure">Other</label>
-            </div>
+            <FormField
+              inputType="checkbox"
+              labelName="require_brain_autopsy"
+              labelPrompt=""
+              labelStyles="hidden"
+              inputStyles="md:col-span-1"
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_BRAIN({
+                require_brain_autopsy: protocolInfoData.require_brain_autopsy,
+              })}
+              onChange={changeHandler}
+            />
+            <FormField
+              inputType="checkbox"
+              labelName="require_pwv"
+              labelPrompt=""
+              labelStyles="hidden"
+              inputStyles="md:col-span-1"
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PWV({
+                require_pwv: protocolInfoData.require_pwv,
+              })}
+              onChange={changeHandler}
+            />
+            <FormField
+              inputType="checkbox"
+              labelName="require_other"
+              labelPrompt=""
+              labelStyles="hidden"
+              inputStyles="md:col-span-1"
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_OTHER({
+                require_other: protocolInfoData.require_other,
+              })}
+              onChange={changeHandler}
+            />
             <input
               title="otherProcedureInput"
               type="text"
@@ -427,16 +443,6 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               onBlur={changeHandler}
               onKeyDown={changeHandler}
             />
-            <div className="flex gap-1">
-              <input
-                type="checkbox"
-                name="require_pwv"
-                id="pwvProcedure"
-                defaultChecked={protocolInfoData.require_pwv}
-                onChange={changeHandler}
-              />
-              <label htmlFor="pwvProcedure">PWV</label>
-            </div>
           </div>
         </div>
       </div>
