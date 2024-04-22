@@ -17,12 +17,10 @@ ADD COLUMN next_appointment_mo                                 VARCHAR(255),
 ADD COLUMN next_appointment_yr                                 VARCHAR(255),
 ADD COLUMN subject_status_adrc_xfer                            BOOLEAN,
 ADD COLUMN subject_status_adrc_xfer_name                       VARCHAR(255),
--- + scheduling_notes
--- + adrc_year
--- + visit_location
+ADD COLUMN scheduling_notes                                    VARCHAR(255),
 ADD COLUMN visit_notes                                         TEXT,
 ADD COLUMN informant                                           INTEGER,
 ADD COLUMN dual_language_testing_required                      BOOLEAN,
 ADD COLUMN ftd_forms                                           VARCHAR(255),
-ADD COLUMN dlb_forms                                           VARCHAR(255);
--- + downs_module_needed
+ADD COLUMN dlb_forms                                           VARCHAR(255),
+ADD COLUMN downs_module_needed                                 VARCHAR(255);

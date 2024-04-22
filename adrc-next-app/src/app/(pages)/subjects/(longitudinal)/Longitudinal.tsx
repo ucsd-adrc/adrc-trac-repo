@@ -108,7 +108,6 @@ function MiddleSection({
   const ComboTablenames = useMemo(() => [COMBOS.subject_referred_status, COMBOS.center], []);
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
-  console.log(typeof subjectLongitudinal["subject_status_adrc_xfer"]);
 
   return (
     <div className="w-1/3 min-w-min space-y-3 rounded-md border border-black p-2 pt-5 shadow-md">
@@ -216,7 +215,7 @@ function MiddleSection({
             labelName="subject_status_adrc_xfer"
             labelPrompt=""
             checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-              transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"]["Bool"],
+              transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
             })}
             className="-mt-3 grid w-max gap-5"
             onChange={changeHandler}
@@ -238,13 +237,13 @@ function MiddleSection({
       <div className="relative h-fit w-fit">
         <FormField
           inputType="textarea"
-          labelName="scheduling_impacted_by_coenrollment_in_other_studies"
+          labelName="scheduling_notes"
           labelPrompt="Scheduling impacted by co-enrollment in other studies (only add scheduling relevant notes):"
           labelStyles="w-[26rem]"
           inputStyles="w-full placeholder:italic max-w-[25rem] p-1"
           placeholder="Only add scheduling relevant notes"
           className="grid flex-1"
-          defaultValue={""}
+          defaultValue={subjectLongitudinal["scheduling_notes"]}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -268,26 +267,6 @@ function RightSection({
     <div className="w-1/3 min-w-min rounded-md border border-black p-4 shadow-md">
       <div className="flex flex-col items-start justify-start space-y-5">
         <FormField
-          inputType="text"
-          labelName="adrc_year"
-          labelPrompt="ADRC Year:"
-          labelStyles="w-[7rem]"
-          inputStyles="w-full"
-          defaultValue={""}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-
-        <Dropdown
-          labelName="visit_location"
-          labelPrompt="Visit Location:"
-          labelStyles="w-[7rem]"
-          defaultValue={""}
-          inputStyles="w-full text-clip overflow-hidden"
-          onChange={changeHandler}
-        />
-
-        <FormField
           inputType="textarea"
           labelName="visit_notes"
           labelPrompt="Visit Notes:"
@@ -299,7 +278,7 @@ function RightSection({
         />
 
         <FormField
-          inputType="text"
+          inputType="number"
           labelName="informant"
           labelPrompt="Study partner ADRC#:"
           labelStyles="w-[7rem]"
@@ -314,7 +293,7 @@ function RightSection({
           labelName="dual_language_testing_required"
           labelPrompt=""
           checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
-            dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"]["Bool"],
+            dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"],
           })}
           onChange={changeHandler}
         />
@@ -345,11 +324,11 @@ function RightSection({
           />
 
           <Dropdown
-            labelName="downs_module_need"
+            labelName="downs_module_needed"
             labelPrompt="DOWN's Module Needed:"
             labelStyles="w-[4rem]"
             datalist={COMBO_ENUM_MAP.combo_yes_no}
-            defaultValue={""}
+            defaultValue={subjectLongitudinal["downs_module_needed"]}
             inputStyles="w-full text-clip overflow-hidden"
             className="grid flex-1"
             onChange={changeHandler}
@@ -414,6 +393,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       COMBOS.md_loc,
       COMBOS.psych_loc,
       COMBOS.visits_comp_made,
+      COMBOS.consent_version,
     ],
     [],
   );
@@ -435,7 +415,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_consent_version"
             labelPrompt="Longitude Consent Version"
             labelStyles="w-[14rem]"
-            datalist={ENUM_COMBOS.combo_yes_no_maybe}
+            datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[9rem] text-clip overflow-hidden"
             onChange={changeHandler}
