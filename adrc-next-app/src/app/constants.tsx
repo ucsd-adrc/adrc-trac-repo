@@ -277,7 +277,7 @@ export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
 }: {
   transfered_to_diff_adrc: boolean;
 }) => ({
-  subject_status_adrc_xfer: { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
+  subject_status_adrc_xfer: { label: "Affiliated with a different ADRC?", checked: transfered_to_diff_adrc },
 });
 
 export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
