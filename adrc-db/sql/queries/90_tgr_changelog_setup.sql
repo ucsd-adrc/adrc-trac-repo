@@ -9,7 +9,7 @@ BEGIN
     FOR table_record IN SELECT table_name FROM information_schema.tables WHERE table_schema = 'adrc' AND table_type = 'BASE TABLE' LOOP
         EXECUTE format('
             CREATE OR REPLACE TRIGGER tgr_log_changes_%I
-            AFTER UPDATE ON adrc.%I
+            AFTER UPDATE OR INSERT ON adrc.%I
             FOR EACH ROW
             EXECUTE FUNCTION adrc.fn_log_changes()
         ', table_record.table_name, table_record.table_name);
