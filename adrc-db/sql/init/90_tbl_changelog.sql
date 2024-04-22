@@ -14,7 +14,7 @@ CREATE TABLE adrc.tbl_changelog (
 ALTER TABLE adrc.tbl_changelog OWNER TO "adrc-admin";
 
 -- Function for logging update operations
-CREATE OR REPLACE FUNCTION adrc.fn_log_update_changes()
+CREATE OR REPLACE FUNCTION adrc.fn_log_changes()
 RETURNS TRIGGER AS
 $$
 BEGIN
