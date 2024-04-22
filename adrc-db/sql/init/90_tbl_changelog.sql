@@ -2,13 +2,13 @@
 CREATE TABLE adrc.tbl_changelog (
     log_id SERIAL PRIMARY KEY,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    username VARCHAR(100),
+    username VARCHAR(255),
     id INTEGER,
-    tablename VARCHAR(100),
-    fieldname VARCHAR(100),
+    tablename VARCHAR(255),
+    fieldname VARCHAR(255),
     operation CHAR(1) NOT NULL,
-    old_value TEXT,
-    new_value TEXT
+    old_value VARCHAR(255),
+    new_value VARCHAR(255)
 );
 
 ALTER TABLE adrc.tbl_changelog OWNER TO "adrc-admin";
