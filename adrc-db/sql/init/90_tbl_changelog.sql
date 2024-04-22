@@ -17,6 +17,10 @@ ALTER TABLE adrc.tbl_changelog OWNER TO "adrc-admin";
 CREATE OR REPLACE FUNCTION adrc.fn_log_changes()
 RETURNS TRIGGER AS
 $$
+DECLARE
+    old_data JSONB;
+    new_data JSONB;
+    col_name VARCHAR(255);
 BEGIN
     old_data = to_jsonb(OLD);
     new_data = to_jsonb(NEW);
