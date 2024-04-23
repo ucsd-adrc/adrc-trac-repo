@@ -19,11 +19,12 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { CSSProperties, HTMLProps, useEffect, useRef, useState } from "react";
+import { CSSProperties, HTMLProps, useContext, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
+import { EditContext } from "@/app/layout";
 
 export default function DataTable<TData extends { id: number }>({
   initialData,
@@ -57,6 +58,10 @@ export default function DataTable<TData extends { id: number }>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
+
+  // update global context w/ edit state
+  const { setIsEditting } = useContext(EditContext);
+  setIsEditting(Object.values(editedRows).some((isEditting) => isEditting));
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
