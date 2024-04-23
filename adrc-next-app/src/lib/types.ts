@@ -101,7 +101,6 @@ export const DefaultSubjReferredData = {
   demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
-  refnotes: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 

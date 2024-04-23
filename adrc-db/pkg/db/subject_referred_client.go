@@ -63,8 +63,7 @@ SELECT
 	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,				
 	B.adrcid                         														AS adrcid,
 	B.first_name                        												AS first_name,
-	B.last_name                         												AS last_name,
-	COALESCE(A.refnotes, '') 																		AS refnotes
+	B.last_name                         												AS last_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       A.subject_id = $1
