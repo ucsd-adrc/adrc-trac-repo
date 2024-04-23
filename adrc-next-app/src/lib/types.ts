@@ -594,10 +594,10 @@ export const DefaultAutopsyReportData = {
   address_street2: "",
   address_city: "",
   address_state: "",
-  address_zip: ""
-}
+  address_zip: "",
+};
 
-export type AutopsyReportData = typeof DefaultAutopsyReportData
+export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {
   id: "",
@@ -607,55 +607,55 @@ export const DefaultParticipantReportData = {
   middle_name: "",
   last_name: "",
   dob: "",
-  dod:"",
+  dod: "",
   age: "",
   education_level: "",
-  hispanic:"",
+  hispanic: "",
   demographic_country_origin: "",
   demographic_language_testing: "",
-  referral_source_combo:"",
+  referral_source_combo: "",
   referral_is_nonprof_combo: "",
-  initial_contact_date:"",
-  facilitating_program_combo:"",
-  referring_physician_name:"",
-  referral_comments:"",
-  comments:"",
-  contact_type:"",
-  email_primary:"",
-  email_secondary:"",
-  tel_home:"",
-  tel_work:"",
-  tel_mobile:"",
-  preferred_phone:"",
-  ms_stroke:"",
-  ms_stroke_memo:"",
-  ms_cancer:"",
-  ms_cancer_memo:"",
-  ms_diabetes_insulindep:"",
-  ms_headtraum_wloss:"",
-  ms_trauma_comment:"",
-  ms_psychiatric_dx:"",
-  ms_psychiatric_dx_memo:"",
-  ms_dementia_dx:"",
-  ms_dementia_dx_memo:"",
-  ms_mci_dx:"",
-  ms_mci_dx_memo:"",
-  ad_disease_modifying:"",
-  ad_disease_modifying_memo:"",
-  ad_symptomatic:"",
-  ad_symptomatic_memo:"",
-  ms_famhxad:"",
-  adhx_comment:"",
-  demographic_procedure_agree_consent_imaging_note:"",
-  demographic_procedure_agree_consent_lumbar_puncture_note:"",
-  demographic_procedure_agree_consent_pet_note:"",
-  demographic_procedure_agree_consent_amyloid_imaging_con:"",
-  demographic_procedure_agree_lumbar_puncture_con:"",
-  demographic_procedure_agree_consent_imaging_con:"",
-  demographic_procedure_agree_consent_autopsy_signed:"",
-  demographic_procedure_agree_consent_amyloid_imaging:"",
-  demographic_procedure_agree_consent_imaging:"",
-  demographic_procedure_agree_lumbar_puncture:"",
+  initial_contact_date: "",
+  facilitating_program_combo: "",
+  referring_physician_name: "",
+  referral_comments: "",
+  comments: "",
+  contact_type: "",
+  email_primary: "",
+  email_secondary: "",
+  tel_home: "",
+  tel_work: "",
+  tel_mobile: "",
+  preferred_phone: "",
+  ms_stroke: "",
+  ms_stroke_memo: "",
+  ms_cancer: "",
+  ms_cancer_memo: "",
+  ms_diabetes_insulindep: "",
+  ms_headtraum_wloss: "",
+  ms_trauma_comment: "",
+  ms_psychiatric_dx: "",
+  ms_psychiatric_dx_memo: "",
+  ms_dementia_dx: "",
+  ms_dementia_dx_memo: "",
+  ms_mci_dx: "",
+  ms_mci_dx_memo: "",
+  ad_disease_modifying: "",
+  ad_disease_modifying_memo: "",
+  ad_symptomatic: "",
+  ad_symptomatic_memo: "",
+  ms_famhxad: "",
+  adhx_comment: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_consent_amyloid_imaging_con: "",
+  demographic_procedure_agree_lumbar_puncture_con: "",
+  demographic_procedure_agree_consent_imaging_con: "",
+  demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_amyloid_imaging: "",
+  demographic_procedure_agree_consent_imaging: "",
+  demographic_procedure_agree_lumbar_puncture: "",
   visit_date: "",
   lm_date: "",
   lm_immediate_recall: 0,
@@ -674,11 +674,9 @@ export const DefaultParticipantReportData = {
   cdr_glob: 0,
   drs: 0,
   adrc_visit: 0,
-}
+};
 
 export type ParticipantReportData = typeof DefaultParticipantReportData;
-
-
 
 export const DefaultSubjectDemographic = {
   id: 1,
@@ -707,16 +705,6 @@ export const DefaultSubjectDemographic = {
 };
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
-
-
-export type NamedData = {
-    first_name: string;
-    middle_name: string;
-    last_name: string;
-    credentials?: string;
-};
-
-export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export type NamedData = {
   first_name: string;

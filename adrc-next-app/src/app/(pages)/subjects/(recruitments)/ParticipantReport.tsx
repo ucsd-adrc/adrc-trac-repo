@@ -1,189 +1,167 @@
-import React, { useEffect, useState } from 'react';
-import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import React, { useEffect, useState } from "react";
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { ENDPOINTS } from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
 import { DefaultSubjectData, SubjectData } from "@/lib/types";
 import { DefaultContactsData, ContactsData } from "@/lib/types";
-import { DefaultParticipantReportData, ParticipantReportData } from '@/lib/types';
+import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 
 const styles = StyleSheet.create({
-    page: {
-      flexDirection: 'column',
-      backgroundColor: '#E4E4E4',
-      padding: 20,
-    },
-    coverSheet: {
-      textAlign: 'center',
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 20,
-    },
-    box: {
-      borderWidth: 1,
-      borderColor: 'black',
-      borderStyle: 'solid',
-      padding: 10,
-      marginBottom: 10,
-    },
-    label: {
-      fontWeight: 'bold',
-      fontSize: 12, 
-      marginBottom: 5,
-    },
-    label_ex: {
-      fontWeight: 1200,
-      fontSize: 12, 
-      marginBottom: 5,
-    },
-    row: {
-      flexDirection: 'row',
-      marginBottom: 5,
-    },
-    inputBox: {
-      borderWidth: 1,
-      borderColor: 'black',
-      borderStyle: 'solid',
-      flex: 1,
-      padding: 5,
-      fontSize: 10, 
-      marginLeft: 10,
-    },
-    inputBox_fixed: {
-      borderWidth: 1,
-      borderColor: 'black',
-      borderStyle: 'solid',
-      width: 80,
-      padding: 5,
-      fontSize: 10, 
-      marginLeft: 10,
-    },
-    smallerLabel: {
-      fontSize: 10,
-      marginRight: 5,
-    },
-  });
+  page: {
+    flexDirection: "column",
+    backgroundColor: "#E4E4E4",
+    padding: 20,
+  },
+  coverSheet: {
+    textAlign: "center",
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  box: {
+    borderWidth: 1,
+    borderColor: "black",
+    borderStyle: "solid",
+    padding: 10,
+    marginBottom: 10,
+  },
+  label: {
+    fontWeight: "bold",
+    fontSize: 12,
+    marginBottom: 5,
+  },
+  label_ex: {
+    fontWeight: 1200,
+    fontSize: 12,
+    marginBottom: 5,
+  },
+  row: {
+    flexDirection: "row",
+    marginBottom: 5,
+  },
+  inputBox: {
+    borderWidth: 1,
+    borderColor: "black",
+    borderStyle: "solid",
+    flex: 1,
+    padding: 5,
+    fontSize: 10,
+    marginLeft: 10,
+  },
+  inputBox_fixed: {
+    borderWidth: 1,
+    borderColor: "black",
+    borderStyle: "solid",
+    width: 80,
+    padding: 5,
+    fontSize: 10,
+    marginLeft: 10,
+  },
+  smallerLabel: {
+    fontSize: 10,
+    marginRight: 5,
+  },
+});
 
-  function calculateAgeOfDeath(dob: string, dod: string): number | string {
-    if (!dob || !dod) {
-      // Either dob or dod is not provided, cannot calculate age of death
-      return "";
-    }
-  
-    const birthDate = new Date(dob);
-    const deathDate = new Date(dod);
-  
-    // Calculate the difference in years
-    const ageOfDeath = deathDate.getFullYear() - birthDate.getFullYear();
-  
-    // Check if the birthday has occurred for the current year
-    const hasBirthdayOccurred = deathDate.getMonth() > birthDate.getMonth() || 
-                                (deathDate.getMonth() === birthDate.getMonth() && deathDate.getDate() >= birthDate.getDate());
-  
-    // Adjust age if the birthday has not occurred yet
-    const finalAgeOfDeath = hasBirthdayOccurred ? ageOfDeath : ageOfDeath - 1;
-  
-    return finalAgeOfDeath;
+function calculateAgeOfDeath(dob: string, dod: string): number | string {
+  if (!dob || !dod) {
+    // Either dob or dod is not provided, cannot calculate age of death
+    return "";
   }
 
+  const birthDate = new Date(dob);
+  const deathDate = new Date(dod);
 
-  export default function ParticipantReport({ 
-    subject_id,
-    data
-  }: {
-    data: ParticipantReportData
-    subject_id: number;
-  }) {     
-  
+  // Calculate the difference in years
+  const ageOfDeath = deathDate.getFullYear() - birthDate.getFullYear();
 
-    
+  // Check if the birthday has occurred for the current year
+  const hasBirthdayOccurred =
+    deathDate.getMonth() > birthDate.getMonth() ||
+    (deathDate.getMonth() === birthDate.getMonth() && deathDate.getDate() >= birthDate.getDate());
 
-    const [ParticpantData, setParticpantData] = useState<ParticipantReportData>(DefaultParticipantReportData);
-    useEffect(() => {
-      (async () => {
-        const ParticpantInfo = await getDataByID(
-          101,
-          ENDPOINTS.participant,
-          DefaultParticipantReportData
-        );
-    
-        setParticpantData(ParticpantInfo[0]);
-      })();
-    }, [setParticpantData, subject_id]);
+  // Adjust age if the birthday has not occurred yet
+  const finalAgeOfDeath = hasBirthdayOccurred ? ageOfDeath : ageOfDeath - 1;
 
-    const age = calculateAgeOfDeath(ParticpantData.dob, ParticpantData.dod);
-    const isSubjectContact = ParticpantData.contact_type == 'Subject';
-    const isInformatContact = ParticpantData.contact_type == 'Informant';
+  return finalAgeOfDeath;
+}
 
-    console.log(ParticpantData.contact_type);
+export default function ParticipantReport({ subject_id, data }: { data: ParticipantReportData; subject_id: number }) {
+  const [ParticpantData, setParticpantData] = useState<ParticipantReportData>(DefaultParticipantReportData);
+  useEffect(() => {
+    (async () => {
+      const ParticpantInfo = await getDataByID(101, ENDPOINTS.participant, DefaultParticipantReportData);
 
-    console.log(isSubjectContact);
-    console.log(isInformatContact);
+      setParticpantData(ParticpantInfo[0]);
+    })();
+  }, [setParticpantData, subject_id]);
 
-    return (
-      <Document>
-        <Page size="A4" style={styles.page}>
+  const age = calculateAgeOfDeath(ParticpantData.dob, ParticpantData.dod);
+  const isSubjectContact = ParticpantData.contact_type == "Subject";
+  const isInformatContact = ParticpantData.contact_type == "Informant";
+
+  return (
+    <Document>
+      <Page size="A4" style={styles.page}>
         <Text style={styles.coverSheet}>Participant Data: Cover Sheet</Text>
-          {/* Demographics Section */}
-          <Text style={styles.label_ex}>Demographics</Text>
-          <View style={styles.box}>
-          
+        {/* Demographics Section */}
+        <Text style={styles.label_ex}>Demographics</Text>
+        <View style={styles.box}>
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Subject ID:</Text>
             <View style={styles.inputBox}>
-              <Text >{ParticpantData.id}</Text>
+              <Text>{ParticpantData.id}</Text>
             </View>
             <Text style={styles.smallerLabel}>First Name:</Text>
             <View style={styles.inputBox}>
-              <Text >{ParticpantData.first_name}</Text>
+              <Text>{ParticpantData.first_name}</Text>
             </View>
             <Text style={styles.smallerLabel}>Middle Name:</Text>
             <View style={styles.inputBox}>
-              <Text >{ParticpantData.middle_name}</Text>
+              <Text>{ParticpantData.middle_name}</Text>
             </View>
             <Text style={styles.smallerLabel}>Last Name:</Text>
             <View style={styles.inputBox}>
-              <Text >{ParticpantData.last_name}</Text>
+              <Text>{ParticpantData.last_name}</Text>
             </View>
           </View>
           <View style={styles.row}>
-          <Text style={styles.smallerLabel}>ADRC ID:</Text>
+            <Text style={styles.smallerLabel}>ADRC ID:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{ParticpantData.adrcid}</Text>
+              <Text>{ParticpantData.adrcid}</Text>
             </View>
             <Text style={styles.smallerLabel}>Date of Birth:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{new Date(ParticpantData.dob).toLocaleDateString()}</Text>
+              <Text>{new Date(ParticpantData.dob).toLocaleDateString()}</Text>
             </View>
             <Text style={styles.smallerLabel}>Age:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{age}</Text>
+              <Text>{age}</Text>
             </View>
           </View>
 
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Hispanic? If yes, origin:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{ParticpantData.hispanic}</Text>
+              <Text>{ParticpantData.hispanic}</Text>
             </View>
             <Text style={styles.smallerLabel}>Origin:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{ParticpantData.demographic_country_origin}</Text>
+              <Text>{ParticpantData.demographic_country_origin}</Text>
             </View>
           </View>
 
-
-          <View style={styles.row}>            
-          <Text style={styles.smallerLabel}>Education:</Text>
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>Education:</Text>
             <View style={styles.inputBox_fixed}>
               <Text>{ParticpantData.education_level}</Text>
             </View>
             <Text style={styles.smallerLabel}>Language of Testing:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{ParticpantData.demographic_language_testing}</Text>
+              <Text>{ParticpantData.demographic_language_testing}</Text>
             </View>
           </View>
         </View>
-  
 
         {/* Recruitment Section */}
         <Text style={styles.label_ex}>Recruitment</Text>
@@ -203,7 +181,7 @@ const styles = StyleSheet.create({
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Initial Date Contact:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text >{ParticpantData.initial_contact_date}</Text>
+              <Text>{ParticpantData.initial_contact_date}</Text>
             </View>
           </View>
           <View style={styles.row}>
@@ -233,48 +211,47 @@ const styles = StyleSheet.create({
             </View>
           </View>
         </View>
-          
+
         {/* Contacts Section */}
         <Text style={styles.label_ex}>Contacts</Text>
         <View style={styles.box}>
-
           {/* Subjects Section */}
           <Text style={styles.label_ex}>Contact-Subject</Text>
           <View style={styles.box}>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Initial Contact Date:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isInformatContact ? '' : ParticpantData.initial_contact_date}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.initial_contact_date}</Text>
               </View>
               <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isInformatContact ? '' : ParticpantData.contact_type}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.contact_type}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isInformatContact ? '' : ParticpantData.tel_home}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.tel_home}</Text>
               </View>
               <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isInformatContact ? '' : ParticpantData.tel_work}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.tel_work}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Follow ups Mobil Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isInformatContact ? '' : ParticpantData.tel_mobile}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.tel_mobile}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Subject Email 1:</Text>
               <View style={styles.inputBox}>
-                <Text>{isInformatContact ? '' : ParticpantData.email_primary}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.email_primary}</Text>
               </View>
               <Text style={styles.smallerLabel}>Subject Email 2:</Text>
               <View style={styles.inputBox}>
-                <Text>{isInformatContact ? '' : ParticpantData.email_secondary}</Text>
+                <Text>{isInformatContact ? "" : ParticpantData.email_secondary}</Text>
               </View>
             </View>
           </View>
@@ -285,43 +262,42 @@ const styles = StyleSheet.create({
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Initial Contact Date:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isSubjectContact ? '' : ParticpantData.initial_contact_date}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.initial_contact_date}</Text>
               </View>
               <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isSubjectContact ? '' : ParticpantData.contact_type}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.contact_type}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isSubjectContact ? '' : ParticpantData.tel_home}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.tel_home}</Text>
               </View>
               <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isSubjectContact ? '' : ParticpantData.tel_work}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.tel_work}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Follow ups Mobil Phone #:</Text>
               <View style={styles.inputBox_fixed}>
-                <Text>{isSubjectContact ? '' : ParticpantData.tel_mobile}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.tel_mobile}</Text>
               </View>
             </View>
             <View style={styles.row}>
               <Text style={styles.smallerLabel}>Informant Email 1:</Text>
               <View style={styles.inputBox}>
-                <Text>{isSubjectContact ? '' : ParticpantData.email_primary}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.email_primary}</Text>
               </View>
               <Text style={styles.smallerLabel}>Informant Email 2:</Text>
               <View style={styles.inputBox}>
-                <Text>{isSubjectContact ? '' : ParticpantData.email_secondary}</Text>
+                <Text>{isSubjectContact ? "" : ParticpantData.email_secondary}</Text>
               </View>
             </View>
           </View>
-
         </View>
-        
+
         {/* Cognitive Hx*/}
         <Text style={styles.label_ex}>Medical Hx</Text>
         <View style={styles.box}>
@@ -417,12 +393,11 @@ const styles = StyleSheet.create({
               <Text>{ParticpantData.cog_comment}</Text>
             </View>
           </View>
-        </View> 
+        </View>
 
         {/* Medical History Section */}
         <Text style={styles.label_ex}>Medical Hx</Text>
-        <View style={styles.box}>    
-
+        <View style={styles.box}>
           {/* Header Row */}
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Condition</Text>
@@ -442,21 +417,19 @@ const styles = StyleSheet.create({
               <Text>{ParticpantData.ms_stroke_memo}</Text>
             </View>
           </View>
-            
-            {/* Cancer */}
-            <View style={styles.row}>
-              <Text style={styles.smallerLabel}>{/* Condition: */} Cancer</Text>
-              <View style={styles.inputBox_fixed}>
-                {/* Yes/No for Cancer */}
-                <Text>{ParticpantData.ms_cancer}</Text>
-              </View>
-              <View style={styles.inputBox}>
-                {/* Year for Cancer */}
-                <Text>{ParticpantData.ms_cancer_memo}</Text>
-              </View>
-            </View>         
-          
-          
+
+          {/* Cancer */}
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Cancer</Text>
+            <View style={styles.inputBox_fixed}>
+              {/* Yes/No for Cancer */}
+              <Text>{ParticpantData.ms_cancer}</Text>
+            </View>
+            <View style={styles.inputBox}>
+              {/* Year for Cancer */}
+              <Text>{ParticpantData.ms_cancer_memo}</Text>
+            </View>
+          </View>
 
           {/* Insulin Dependent Diabetes */}
           <View style={styles.row}>
@@ -464,67 +437,65 @@ const styles = StyleSheet.create({
             <View style={styles.inputBox_fixed}>
               {/* Yes/No for Insulin Dependent Diabetes */}
               <Text>{ParticpantData.ms_diabetes_insulindep}</Text>
-            </View>            
+            </View>
           </View>
-        
-            {/* Head Trauma */}
-            <View style={styles.row}>
-              <Text style={styles.smallerLabel}>{/* Condition: */} Head Trauma</Text>
-              <View style={styles.inputBox_fixed}>
-                {/* Yes/No for Head Trauma */}
-                <Text>{ParticpantData.ms_headtraum_wloss}</Text>
-              </View>
-              <View style={styles.inputBox}>
-                {/* Year for Head Trauma */}
-                <Text>{ParticpantData.ms_trauma_comment}</Text>
-              </View>
-            </View>
 
-            {/* Psychiatric */}
-            <View style={styles.row}>
-              <Text style={styles.smallerLabel}>{/* Condition: */} Psychiatric</Text>
-              <View style={styles.inputBox_fixed}>
-                {/* Yes/No for Psychiatric */}
-                <Text>{ParticpantData.ms_psychiatric_dx}</Text>
-              </View>
-              <View style={styles.inputBox}>
-                {/* Year for Psychiatric */}
-                <Text>{ParticpantData.ms_psychiatric_dx_memo}</Text>
-              </View>
+          {/* Head Trauma */}
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Head Trauma</Text>
+            <View style={styles.inputBox_fixed}>
+              {/* Yes/No for Head Trauma */}
+              <Text>{ParticpantData.ms_headtraum_wloss}</Text>
             </View>
-          
-            {/* Dementia */}
-            <View style={styles.row}>
-              <Text style={styles.smallerLabel}>{/* Condition: */} Dementia</Text>
-              <View style={styles.inputBox_fixed}>
-                {/* Yes/No for Dementia */}
-                <Text>{ParticpantData.ms_dementia_dx}</Text>
-              </View>
-              <View style={styles.inputBox}>
-                {/* Year for Dementia */}
-                <Text>{ParticpantData.ms_dementia_dx_memo}</Text>
-              </View>
+            <View style={styles.inputBox}>
+              {/* Year for Head Trauma */}
+              <Text>{ParticpantData.ms_trauma_comment}</Text>
             </View>
-
-            {/* MCI */}
-            <View style={styles.row}>
-              <Text style={styles.smallerLabel}>{/* Condition: */} MCI</Text>
-              <View style={styles.inputBox_fixed}>
-                {/* Yes/No for MCI */}
-                <Text>{ParticpantData.ms_mci_dx}</Text>
-              </View>
-              <View style={styles.inputBox}>
-                {/* Year for MCI */}
-                <Text>{ParticpantData.ms_mci_dx_memo}</Text>
-              </View>
-            </View>
-
           </View>
+
+          {/* Psychiatric */}
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Psychiatric</Text>
+            <View style={styles.inputBox_fixed}>
+              {/* Yes/No for Psychiatric */}
+              <Text>{ParticpantData.ms_psychiatric_dx}</Text>
+            </View>
+            <View style={styles.inputBox}>
+              {/* Year for Psychiatric */}
+              <Text>{ParticpantData.ms_psychiatric_dx_memo}</Text>
+            </View>
+          </View>
+
+          {/* Dementia */}
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Condition: */} Dementia</Text>
+            <View style={styles.inputBox_fixed}>
+              {/* Yes/No for Dementia */}
+              <Text>{ParticpantData.ms_dementia_dx}</Text>
+            </View>
+            <View style={styles.inputBox}>
+              {/* Year for Dementia */}
+              <Text>{ParticpantData.ms_dementia_dx_memo}</Text>
+            </View>
+          </View>
+
+          {/* MCI */}
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Condition: */} MCI</Text>
+            <View style={styles.inputBox_fixed}>
+              {/* Yes/No for MCI */}
+              <Text>{ParticpantData.ms_mci_dx}</Text>
+            </View>
+            <View style={styles.inputBox}>
+              {/* Year for MCI */}
+              <Text>{ParticpantData.ms_mci_dx_memo}</Text>
+            </View>
+          </View>
+        </View>
 
         {/* Treatments */}
         <Text style={styles.label}>Treatments</Text>
-        <View style={styles.box}>          
-
+        <View style={styles.box}>
           {/* Header Row */}
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Treatment</Text>
@@ -532,12 +503,11 @@ const styles = StyleSheet.create({
             <Text style={styles.smallerLabel}>Details</Text>
           </View>
 
-
           <View>
             {/* Disease modifying */}
-            
+
             <View style={styles.row}>
-            <Text style={styles.smallerLabel}>{/* Treatment: */} Disease modifying</Text>
+              <Text style={styles.smallerLabel}>{/* Treatment: */} Disease modifying</Text>
               <View style={styles.inputBox}>
                 {/* Family Hx of Dementia */}
                 <Text>{ParticpantData.ad_disease_modifying}</Text>
@@ -546,15 +516,14 @@ const styles = StyleSheet.create({
                 {/* Family Hx of PD */}
                 <Text>{ParticpantData.ad_disease_modifying_memo}</Text>
               </View>
-            </View>        
+            </View>
           </View>
-          
 
           <View>
             {/* Symptomatic */}
-           
+
             <View style={styles.row}>
-            <Text style={styles.smallerLabel}>{/* Treatment: */}Symptomatic</Text>
+              <Text style={styles.smallerLabel}>{/* Treatment: */}Symptomatic</Text>
               <View style={styles.inputBox}>
                 {/* Family Hx of Dementia */}
                 <Text>{ParticpantData.ad_symptomatic}</Text>
@@ -563,10 +532,8 @@ const styles = StyleSheet.create({
                 {/* Family Hx of PD */}
                 <Text>{ParticpantData.ad_symptomatic_memo}</Text>
               </View>
-            </View>        
-         </View>
-
-
+            </View>
+          </View>
 
           {/* Family Hx */}
           <Text style={styles.label}>Family Hx</Text>
@@ -582,104 +549,88 @@ const styles = StyleSheet.create({
                 {/* Family Hx of PD */}
                 <Text>{ParticpantData.adhx_comment}</Text>
               </View>
-            </View>        
-         </View>
+            </View>
+          </View>
+        </View>
 
-        </View> 
-        
         {/* Medical History Section */}
-      <Text style={styles.label_ex}>Consents</Text>
-      <View style={styles.box}> 
-        {/* Consents */}
-        
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} Agree MRI </Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_imaging}</Text>
-              </View>
+        <Text style={styles.label_ex}>Consents</Text>
+        <View style={styles.box}>
+          {/* Consents */}
 
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} Agree MRI </Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_imaging}</Text>
             </View>
+          </View>
 
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} MRI Contraindication</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_imaging_con}</Text>
-              </View>
-
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} MRI Contraindication</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_imaging_con}</Text>
             </View>
-         
-        
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} MRI NOTE</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_imaging_note}</Text>
-              </View>
-               
-        </View>  
+          </View>
 
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} Agree to LP </Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_lumbar_puncture}</Text>
-              </View>
-               
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} MRI NOTE</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_imaging_note}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} Agree to LP </Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_lumbar_puncture}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} LP Contraindication</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_lumbar_puncture_con}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} LP NOTE</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_lumbar_puncture_note}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} Agree to PET Scan</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} PET Contraindication</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging_con}</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.smallerLabel}>{/* Consents: */} PET NOTE</Text>
+            <View style={styles.inputBox}>
+              {/* Family Hx of Dementia */}
+              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_note}</Text>
+            </View>
+          </View>
         </View>
-
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} LP Contraindication</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_lumbar_puncture_con}</Text>
-              </View>
-               
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} LP NOTE</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_lumbar_puncture_note}</Text>
-              </View>
-               
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} Agree to PET Scan</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging}</Text>
-              </View>
-               
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} PET Contraindication</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging_con}</Text>
-              </View>
-               
-        </View>
-
-
-        <View style={styles.row}>
-          <Text style={styles.smallerLabel}>{/* Consents: */} PET NOTE</Text>
-              <View style={styles.inputBox}>
-                {/* Family Hx of Dementia */}
-                <Text>{ParticpantData.demographic_procedure_agree_consent_pet_note}</Text>
-              </View>
-               
-        </View>
-      </View>
-
-        </Page>
-      </Document>
-    );
-  };
-  
-
-
+      </Page>
+    </Document>
+  );
+}
