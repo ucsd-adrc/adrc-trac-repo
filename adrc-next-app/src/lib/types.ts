@@ -224,6 +224,7 @@ export const DefaultProtocolInfoData = {
   require_brain_autopsy: false,
   require_other: false,
   require_other_note: "",
+  require_pwv: false,
 };
 export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 

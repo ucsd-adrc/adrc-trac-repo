@@ -50,6 +50,7 @@ type ProtocolInfo struct {
 	RequireBrainAutopsy        NullBool  `json:"require_brain_autopsy"`
 	RequireOther               NullBool  `json:"require_other"`
 	RequireOtherNote           string    `json:"require_other_note"`
+	RequirePwv                 NullBool  `json:"require_pwv"`
 }
 
 type ProtocolInfoAccessor interface {
