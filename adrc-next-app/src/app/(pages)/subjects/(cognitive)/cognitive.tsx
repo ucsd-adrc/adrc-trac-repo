@@ -143,6 +143,7 @@ const updateData = (
     togglePopup_display();
     toggle_Index(index);
   };
+
   const generateEditButtons = () => {
     return data.map((row, index) => (
       <button 
@@ -169,11 +170,12 @@ const updateData = (
           defaultData={DefaultCognitiveData}
           subjectID={subject_id}
           component={PopupWindow}
+          usePopup={true}
         />
 
-        <div className="flex flex-col items-end mt-16 ml-2">
+        {/* <div className="flex flex-col items-end mt-16 ml-2">
           {generateEditButtons()}
-        </div>
+        </div> */}
       </div>
       <div className="flex justify-center">
         <div className="flex space-x-4">

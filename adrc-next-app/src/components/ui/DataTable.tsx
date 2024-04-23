@@ -18,6 +18,7 @@ export default function DataTable<TData extends {id: number}>({
   subjectID,
   component,
   componentParams,
+  usePopup
 }: {
   initialData: TData[]
   columns: ColumnDef<TData, ValueOf<TData>>[]
@@ -28,6 +29,7 @@ export default function DataTable<TData extends {id: number}>({
   subjectID?: number
   component?: React.FC<any>
   componentParams?: any
+  usePopup?: boolean
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -44,6 +46,9 @@ export default function DataTable<TData extends {id: number}>({
   // * serverData - tracks state of ColumnData within the database
   const [localData, setLocalData] = useState<TData[]>([]);
   const [serverData, setServerData] = useState<TData[]>([]);
+  console.log(localData)
+  console.log(serverData)  
+  console.log(editedRows)
 
   // Refresh data when initialData changes
   // - relies on encapsulating component to handle API calls for data refresh
@@ -76,6 +81,9 @@ export default function DataTable<TData extends {id: number}>({
         ))
       },
       toggleRowEdit: (rowId) => {
+        if (usePopup){
+          setShowPopup(true)
+        }
         setEditedRows((old) => ({
           ...old,
           [rowId]: !old[rowId]
@@ -94,7 +102,8 @@ export default function DataTable<TData extends {id: number}>({
       },
       endpoint: endpoint,
       editedRows: editedRows,
-      serverData: serverData
+      serverData: serverData,
+      popUpMode: showPopup
     },
     getPaginationRowModel: initialPageSize ? (getPaginationRowModel()) : (undefined),
     getSortedRowModel: getSortedRowModel(),
@@ -147,6 +156,25 @@ export default function DataTable<TData extends {id: number}>({
       background: isPinned ? 'white' : ''
     }
   }
+
+  const handleSetLocalData = (newRow: TData) => {
+    console.log('newRow.id:', newRow.id)
+    console.log(editedRows[newRow.id])
+    console.log(newRow)
+    if (editedRows[newRow.id]) {
+      const updatedData = localData.map((row) => {
+        if (row.id === newRow.id) {
+          return { ...newRow }; 
+        }
+        return row; // Return unchanged row
+      });
+      console.log('updated data:', updatedData)
+      editedRows[newRow.id] = false
+      setLocalData(updatedData); // Update localData with the modified array
+    } else {
+      setLocalData(localData.concat([newRow])); // Add newRow to localData
+    }
+  };
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
@@ -263,7 +291,7 @@ export default function DataTable<TData extends {id: number}>({
           showPopup && 
           <PopUp 
             togglePopup={(show: boolean) => setShowPopup(show)} 
-            setLocalData={(newRow: TData) => setLocalData(localData.concat([newRow]))}
+            setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}

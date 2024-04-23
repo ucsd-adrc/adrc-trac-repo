@@ -1,18 +1,21 @@
+import { Popup } from "@/app/(pages)/subjects/(cognitive)/Popup";
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
 import Link from "next/link";
 import { ChangeEvent, MouseEvent, useState } from "react";
 import { toast } from "sonner";
+import { PopUp } from "./PopUp";
 
 export const EditCell = <TData extends RowData & {id: number}, TValue>({
   row, table
 }: CellContext<TData, TValue>) => {
-  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
+  const { endpoint, editedRows, serverData, popUpMode, toggleRowEdit, saveServerData, revertLocalData } = table.options.meta!;
   const data = row.original
   const rowNo = row.index + 1
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
+    console.log(e.currentTarget.name)
     if (e.currentTarget.name === 'edit') {
       toggleRowEdit(row.id);
     }
@@ -60,7 +63,7 @@ export const EditCell = <TData extends RowData & {id: number}, TValue>({
 
   return (
     <div className="flex justify-end"> {
-      editedRows[row.id] ? (<>
+      (editedRows[row.id] && popUpMode) ? (<>
         <button className="px-3 border hover:text-green-500" aria-label="Save" name='save' type="button" onClick={handleEditEvent}>
           <CheckCircleIcon className="h-5" />
         </button>

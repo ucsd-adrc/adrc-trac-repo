@@ -47,7 +47,7 @@ export function PopUp ({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    const request = new Request(`${endpoint}/`, {
+    const request = new Request(`${endpoint}/${newRow.subject_id}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -67,6 +67,7 @@ export function PopUp ({
         return res ? res.json() : null
       })
       .then(res_data => {
+        console.log(newRow)
         if (res_data) {
           setLocalData({...newRow, id: res_data.id})
         } else {
