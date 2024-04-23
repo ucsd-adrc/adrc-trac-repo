@@ -53,3 +53,71 @@ func (handler *LongitudinalHandler) GetLongitudinals(w http.ResponseWriter, r *h
 
 	render.Render(w, r, domain.GetLongitudinalRenderer(longitudinals))
 }
+
+// Handle HTTP PATCH request for inserting a single longitudinal into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if longitudinal was successfully updated.
+func (handler *LongitudinalHandler) PatchLongitudinal(w http.ResponseWriter, r *http.Request) {
+	var longitudinal domain.Longitudinal
+
+	idParam := chi.URLParam(r, longitudinalIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", longitudinalIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.Longitudinal](handler.validate, r, &longitudinal)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resLongitudinal, err := handler.longitudinalClient.Update(id, longitudinal, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchLongitudinalRenderer(resLongitudinal))
+}
+
+// Handle HTTP POST request for inserting a single longitudinal into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if longitudinal was successfully created.
+func (handler *LongitudinalHandler) PostLongitudinal(w http.ResponseWriter, r *http.Request) {
+	var longitudinal domain.Longitudinal
+
+	if errRender := ParsePayloadPOST[domain.Longitudinal](handler.validate, r, &longitudinal); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.longitudinalClient.Create(longitudinal)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostLongitudinalRenderer(id))
+}
+
+func (handler *LongitudinalHandler) DeleteLongitudinal(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, longitudinalIdUrlParam)
+
+	subjID, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", longitudinalIdUrlParam, idParam)))
+		return
+	}
+
+	if err := handler.longitudinalClient.DeleteBySubjectID(subjID); err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.DeleteRecordRenderer())
+}

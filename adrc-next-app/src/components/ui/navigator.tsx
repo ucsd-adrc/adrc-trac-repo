@@ -1,8 +1,9 @@
 "use client";
 
-import { HTMLProps } from "react";
+import { Dispatch, HTMLProps, SetStateAction } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
+import { DefaultTab } from "./DefaultTab";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
@@ -11,6 +12,9 @@ export default function Navigator<ALLOWED_TABS extends string>({
   tabClasses,
   currTabClass,
   selectionClass,
+  setReload,
+  isContactsTab,
+  id,
 }: {
   defaultTab: ALLOWED_TABS;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
@@ -18,38 +22,55 @@ export default function Navigator<ALLOWED_TABS extends string>({
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
+  setReload?: Dispatch<SetStateAction<boolean>>;
+  isContactsTab?: boolean;
+  id?: number;
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
-  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs); 
-  
+  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs);
+
+  const setTab = (tab: string) => {
+    setCurrTab(tab);
+    setReload && setReload(false);
+  };
+
   // extend classes w/ passed in params using tailwind merge
-  tabClasses = cn("flex-1 p-1 px-2 border border-l-0 border-black bg-white hover:bg-light-cyan min-w-0 max-w-min", tabClasses)
-  className = cn("flex bg-charcoal", className)
-  currTabClass = cn(currTabClass, "bg-pearl border-b-pearl")
+  tabClasses = cn(
+    "flex-1 p-1 px-2 border  border-black  hover:bg-light-cyan min-w-0 max-w-min",
+    tabClasses,
+    isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
+  );
+  className = cn("flex bg-charcoal", className ? className : " ");
+  currTabClass = cn(
+    currTabClass,
+    "border-b-pearl",
+    isContactsTab
+      ? "bg-white border border-black border-b-1 border-t-1 border-l-1 border-r-1 border-b-white z-20"
+      : "bg-pearl",
+  );
 
   return (
     <section>
       <ul className={className}>
-        {Object.keys(tabMappings).filter(tab => tab).map((tab) => (
-          <li
-            key={tab}
-            className={cn(tabClasses, (tab == currTab && currTabClass))}
-          >
-            <button
-              title={tab}
-              type="button"
-              className="w-full truncate"
-              onClick={() => { setCurrTab(tab) }}
-            >
-              {tab}
-            </button>
-          </li>
-        ))}
+        {Object.keys(tabMappings)
+          .filter((tab) => tab)
+          .map((tab) => (
+            <li key={tab} className={cn(tabClasses, tab == currTab && currTabClass)}>
+              <button
+                title={tab}
+                type="button"
+                className="w-full truncate"
+                onClick={() => {
+                  setTab(tab);
+                }}
+              >
+                {tab}
+              </button>
+            </li>
+          ))}
       </ul>
-      <div className={selectionClass}>
-        {tabMappings[currTab as ALLOWED_TABS]()}
-      </div>
+      <div className={selectionClass}>{id ? tabMappings[currTab as ALLOWED_TABS]() : <DefaultTab />}</div>
     </section>
   );
 }

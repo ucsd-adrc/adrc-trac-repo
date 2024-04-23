@@ -688,7 +688,8 @@ ALTER TABLE adrc.combo_yes_no
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_yes_no (enum)
-VALUES  ('Yes'),
+VALUES  (''),
+        ('Yes'),
         ('No');
 
 
