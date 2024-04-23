@@ -1,33 +1,25 @@
 "use client";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import {
-  ENUM_COMBO_YES_NO_UNKNOWN_MED_HX,
-  ENUM_COMBO_YES_NO_UNKNOWN,
-} from "@/app/constants";
+import { COMBOS } from "@/app/constants";
 import { MedicalData, DefaultMedicalData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { ENDPOINTS } from "@/app/constants";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 export function Medical({ subject_id }: { subject_id: number }) {
-  const [SubjectMedicalData, setSubjectMedicalData, changeHandler] =
-    useChangeHandler<MedicalData>(
-      DefaultMedicalData,
-      ENDPOINTS.subject_medical,
-    );
+  const [SubjectMedicalData, setSubjectMedicalData, changeHandler] = useChangeHandler<MedicalData>(
+    DefaultMedicalData,
+    ENDPOINTS.subject_medical,
+  );
 
   useEffect(() => {
     (async () => {
-      const medicalInfo = await getDataByID(
-        subject_id,
-        ENDPOINTS.subject_medical,
-        {
-          ...DefaultMedicalData,
-          subject_id: subject_id,
-        }
-      );
+      const medicalInfo = await getDataByID(subject_id, ENDPOINTS.subject_medical, {
+        ...DefaultMedicalData,
+        subject_id: subject_id,
+      });
 
       setSubjectMedicalData(medicalInfo[0]);
     })();
@@ -72,14 +64,15 @@ export function Medical({ subject_id }: { subject_id: number }) {
     // Add more dropdown fields here
   ];
 
+  const ComboTablenames = useMemo(() => [COMBOS.yes_no_med_hx, COMBOS.yes_no_unknown], []);
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
+
   return (
-    <main className="sm:overflow-auto min-w-[640px]">
-      <div className="my-5 lg:flex rounded">
-        <div
-          id="Left Condition Block"
-          className="bg-white p-4  flex-1 lg:w-1/2 rounded border border-black lg:mr-1"
-        >
-          <div className="flex flex-row gap-3 mb-3">
+    <main className="min-w-[640px] sm:overflow-auto">
+      <div className="my-5 rounded lg:flex">
+        <div id="Left Condition Block" className="flex-1 rounded  border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
+          <div className="mb-3 flex flex-row gap-3">
             <div className="w-[12rem] text-base font-bold">Condition</div>
             <div className="w-[15rem] text-base font-bold">Yes/No</div>
             <div className=" text-base font-bold ">Details</div>
@@ -92,23 +85,19 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName={field.labelName}
                   labelPrompt={field.labelPrompt}
                   labelStyles="w-[12rem] text-sm"
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN_MED_HX)}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_med_hx}
                   defaultValue={(SubjectMedicalData as any)[field.labelName]}
                   onChange={changeHandler}
                   inputStyles="w-52 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 {field.defaultValue !== "" ? (
                   <FormField
-                    className="flex-1 grid"
+                    className="grid flex-1"
                     inputType="text"
                     labelName={field.defaultValue}
                     labelPrompt=""
                     labelStyles="w-[1rem] text-sm"
-                    defaultValue={
-                      SubjectMedicalData[
-                        field.defaultValue as keyof typeof SubjectMedicalData
-                      ]
-                    }
+                    defaultValue={SubjectMedicalData[field.defaultValue as keyof typeof SubjectMedicalData]}
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                     inputStyles="text-sm border shadow-sm"
@@ -120,8 +109,8 @@ export function Medical({ subject_id }: { subject_id: number }) {
         </div>
 
         <div className="lg:w-1/2">
-          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1 lg:mb-2">
-            <div className="flex flex-row gap-3 mb-3">
+          <div className="rounded border border-black bg-white p-4 lg:mb-2 lg:ml-1 -lg:mt-2">
+            <div className="mb-3 flex flex-row gap-3">
               <div className="w-[16rem] text-base font-bold ">Treatment</div>
               <div className=" w-[8rem] text-base font-bold ">Yes/No</div>
               <div className="text-base font-bold ">Details</div>
@@ -133,26 +122,24 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     labelName="ad_disease_modifying"
                     labelPrompt="Disease Modifying"
                     labelStyles="w-[16rem] text-sm "
-                    datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     defaultValue={SubjectMedicalData["ad_disease_modifying"]}
                     onChange={changeHandler}
                     inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                   />
                   <FormField
-                    className="flex-1 grid"
+                    className="grid flex-1"
                     inputType="text"
                     labelName="ad_disease_modifying_memo"
                     labelPrompt=""
                     labelStyles="w-[1rem]"
-                    defaultValue={
-                      SubjectMedicalData["ad_disease_modifying_memo"]
-                    }
+                    defaultValue={SubjectMedicalData["ad_disease_modifying_memo"]}
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                     inputStyles="text-sm border shadow-sm"
                   />
                 </div>
-                <div className="text-xs  pl-1">(i.e. Lecanemab, Donanemab)</div>
+                <div className="pl-1  text-xs">(i.e. Lecanemab, Donanemab)</div>
               </div>
               <div className="flex flex-col">
                 <div className="flex gap-11">
@@ -160,13 +147,13 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     labelName="ad_symptomatic"
                     labelPrompt="Symptomatic"
                     labelStyles="w-[16rem] text-sm "
-                    datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     defaultValue={SubjectMedicalData["ad_symptomatic"]}
                     onChange={changeHandler}
                     inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                   />
                   <FormField
-                    className="flex-1 grid"
+                    className="grid flex-1"
                     inputType="text"
                     labelName="ad_symptomatic_memo"
                     labelPrompt=""
@@ -177,18 +164,14 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     inputStyles="text-sm border shadow-sm"
                   />
                 </div>
-                <div className="text-xs pl-1 ">
-                  (i.e. cholinesterase inhibitors, Exeioni, Aricept, ...)
-                </div>
+                <div className="pl-1 text-xs ">(i.e. cholinesterase inhibitors, Exeioni, Aricept, ...)</div>
               </div>
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1 lg:mb-2">
-            <div className="flex flex-row gap-3 mb-3">
-              <div className="w-[16rem] text-base font-bold ">
-                Contraindication Treatment
-              </div>
+          <div className="rounded border border-black bg-white p-4 lg:mb-2 lg:ml-1 -lg:mt-2">
+            <div className="mb-3 flex flex-row gap-3">
+              <div className="w-[16rem] text-base font-bold ">Contraindication Treatment</div>
               <div className="w-[8rem] text-base font-bold ">Yes/No</div>
               <div className="text-base font-bold ">Details</div>
             </div>
@@ -198,24 +181,18 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_lumbar_puncture_con"
                   labelPrompt="LP Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                  defaultValue={
-                    SubjectMedicalData["procedure_agree_lumbar_puncture_con"]
-                  }
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  defaultValue={SubjectMedicalData["procedure_agree_lumbar_puncture_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
-                  className="flex-1 grid"
+                  className="grid flex-1"
                   inputType="text"
                   labelName="procedure_agree_consent_lumbar_puncture_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
-                  defaultValue={
-                    SubjectMedicalData[
-                      "procedure_agree_consent_lumbar_puncture_note"
-                    ]
-                  }
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_lumbar_puncture_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm"
@@ -226,22 +203,18 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_consent_imaging_con"
                   labelPrompt="MRI Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                  defaultValue={
-                    SubjectMedicalData["procedure_agree_consent_imaging_con"]
-                  }
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
-                  className="flex-1 grid"
+                  className="grid flex-1"
                   inputType="text"
                   labelName="procedure_agree_consent_imaging_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
-                  defaultValue={
-                    SubjectMedicalData["procedure_agree_consent_imaging_note"]
-                  }
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm"
@@ -252,24 +225,18 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_consent_amyloid_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
-                  defaultValue={
-                    SubjectMedicalData[
-                      "procedure_agree_consent_amyloid_imaging_con"
-                    ]
-                  }
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_amyloid_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
-                  className="flex-1 grid"
+                  className="grid flex-1"
                   inputType="text"
                   labelName="procedure_agree_consent_pet_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
-                  defaultValue={
-                    SubjectMedicalData["procedure_agree_consent_pet_note"]
-                  }
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_pet_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm"
@@ -278,16 +245,14 @@ export function Medical({ subject_id }: { subject_id: number }) {
             </div>
           </div>
 
-          <div className="p-4 bg-white rounded border border-black -lg:mt-2 lg:ml-1">
-            <div className="w-[12rem] text-base font-bold mb-3 ">
-              Family Hx
-            </div>
+          <div className="rounded border border-black bg-white p-4 lg:ml-1 -lg:mt-2">
+            <div className="mb-3 w-[12rem] text-base font-bold ">Family Hx</div>
             <div className="flex flex-col gap-3">
               <Dropdown
                 labelName="ms_famhxad"
                 labelPrompt="Family Hx of AD or Dementia?"
                 labelStyles="w-[16rem] text-sm "
-                datalist={Object.values(ENUM_COMBO_YES_NO_UNKNOWN)}
+                datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                 defaultValue={SubjectMedicalData["ms_famhxad"]}
                 onChange={changeHandler}
                 inputStyles="text-clip overflow-hidden text-sm border shadow-sm"

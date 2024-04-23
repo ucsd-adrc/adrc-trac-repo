@@ -96,6 +96,59 @@ func (b Bool) Value() (driver.Value, error) {
 	}
 }
 
+// Custom NullBool that embeds sql.NullBool to overload JSON (Un)Marshalling
+type NullBool struct {
+	sql.NullBool
+}
+
+func (nb NullBool) MarshalJSON() ([]byte, error) {
+	if nb.Valid {
+		return json.Marshal(nb.Bool)
+	}
+	return json.Marshal(2)
+}
+
+func (nb *NullBool) UnmarshalJSON(data []byte) error {
+	// try to parse as bool (1/2 allowed forms); early terminate on success
+	if err := json.Unmarshal(data, &nb.Bool); err == nil {
+		nb.Valid = true
+		return nil
+	}
+
+	// try to parse as int (2/2 allowed forms); early err on failure
+	var i int
+	if err := json.Unmarshal(data, &i); err != nil {
+		return err
+	}
+
+	// try to conv int --> bool
+	if i == 0 {
+		nb.Valid = true
+		nb.Bool = false
+		return nil
+	}
+	if i == 1 {
+		nb.Valid = true
+		nb.Bool = true
+		return nil
+	}
+	if i == 2 {
+		nb.Valid = false
+		nb.Bool = false
+		return nil
+	}
+
+	// err if unable to convert
+	return &json.UnmarshalTypeError{
+		Value: string(data[:]),
+		Type:  reflect.TypeOf(nb.Bool),
+	}
+}
+
+func NewNullBool(b bool) NullBool {
+	return NullBool{sql.NullBool{Bool: b, Valid: true}}
+}
+
 // Custom NullDate that embeds sql.NullTime to overload JSON (Un)Marshalling
 type NullDate struct {
 	sql.NullTime
@@ -176,7 +229,7 @@ func (ns *NullInt64) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &i); err != nil {
 		return err
 	}
-	ns.Valid = true
+	ns.Valid = (i != 0)
 	ns.Int64 = i
 	return nil
 }

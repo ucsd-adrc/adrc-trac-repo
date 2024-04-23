@@ -18,15 +18,12 @@ SET
     next_appointment_yr                                 =  "Next_App_Yr",
     subject_status_adrc_xfer                            =  src.subject_status_adrc_xfer,
     subject_status_adrc_xfer_name                       =  src.subject_status_adrc_xfer_name,
--- + scheduling_notes
--- + adrc_year
--- + visit_location
+    scheduling_notes                                    =  src."subject_demographic_in_other_UCSD_study_notes", 
     visit_notes                                         =  subject_visit_notes,
     informant                                           =  "Informant",
     dual_language_testing_required                      =  src.dual_language_testing_required,
     ftd_forms                                           =  "FTD_forms",
     dlb_forms                                           =  "DLB_forms"
--- + downs_module_needed
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 

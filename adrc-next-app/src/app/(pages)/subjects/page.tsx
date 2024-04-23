@@ -2,7 +2,14 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { Subjects } from "./subjects";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import { DefaultProtocolData, DefaultStaffData, DefaultSubjectData, ProtocolData, StaffData, SubjectData } from "@/lib/types";
+import {
+  DefaultProtocolData,
+  DefaultStaffData,
+  DefaultSubjectData,
+  ProtocolData,
+  StaffData,
+  SubjectData,
+} from "@/lib/types";
 import { getData } from "@/lib/functions";
 
 // server-side component wrapper for the Subject page
@@ -16,18 +23,11 @@ export default async function Wrapper({
   const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
   const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData);
 
-  const id = parseInt(resolveParam("id", searchParams) ?? "1");
+  const id = parseInt(resolveParam("id", searchParams) ?? "0");
   let index = subjectList.findIndex((subject) => subject.id === id);
-  if (index == -1 && id != 1) {
-    redirect(`${MAIN_PAGES.Subjects}?id=1`);
+  if (index == -1) {
+    redirect(MAIN_PAGES.Subjects);
   }
 
-  return (
-    <Subjects
-      initialIndex={index}
-      subjectlist={subjectList}
-      stafflist={staffList}
-      protocollist={protocolList}
-    />
-  );
+  return <Subjects initialIndex={index} subjectlist={subjectList} stafflist={staffList} protocollist={protocolList} />;
 }

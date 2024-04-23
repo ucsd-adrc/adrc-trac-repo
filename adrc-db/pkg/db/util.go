@@ -146,6 +146,121 @@ func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBinding
 	return statements, nil
 }
 
+// helper to generate "WHERE" clause
+func generateWhereClause(idBindings [][]string) string {
+	whereVars := []string{}
+
+	for _, idBinding := range idBindings {
+		idBindVar, idBindVal := idBinding[0], idBinding[1]
+		whereVars = append(whereVars, fmt.Sprintf("%s=:%s", idBindVar, idBindVal))
+	}
+
+	return strings.Join(whereVars, " AND ")
+}
+
+// Process multi table "INSERT"
+// Will only INSERT for one table, the rest should be simple UPDATEs
+// Return the ID of the newly inserted entry
+func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]string, isPrimaryTable bool) (map[string]int64, error) {
+	structTypes := reflect.TypeOf(data)
+	structValues := reflect.ValueOf(data)
+
+	var (
+		tableFields     = make(map[string][]string)
+		bindVarMappings = make(map[string]string)
+		newIDMap        = make(map[string]int64)
+	)
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		tags := structTypes.Field(index).Tag
+
+		fieldName := tags.Get("db")
+		if reflect.ValueOf(fieldName).IsZero() {
+			fieldName = tags.Get("json")
+		}
+		bindVarMappings[fieldName] = tags.Get("json")
+
+		tblTag := tags.Get("tbl")
+		valTag := tags.Get("validate")
+
+		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
+			continue
+		}
+		if tblTag != "" {
+			tableFields[tblTag] = append(tableFields[tblTag], fieldName)
+		}
+	}
+
+	for tableName, fields := range tableFields {
+		var isExisting bool
+
+		idBinding := idBindings[tableName]
+		idBindVar := idBinding[0][0]
+		idBindVal := idBinding[0][1]
+
+		whereClause := generateWhereClause(idBindings[tableName])
+
+		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s`, tableName, whereClause)
+		stmt, err := tx.PrepareNamed(query)
+		if err != nil {
+			return nil, err
+		}
+		if err := stmt.Get(&isExisting, data); err != nil {
+			return nil, err
+		}
+
+		if isExisting {
+			var setVars []string
+			for _, bindVar := range fields {
+				bindVal := bindVarMappings[bindVar]
+				setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVal))
+			}
+			setClause := strings.Join(setVars, ",")
+
+			query = fmt.Sprintf(`UPDATE %s SET %s WHERE %s`, tableName, setClause, whereClause)
+
+			if _, err := tx.NamedExec(query, data); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					return nil, fmt.Errorf("MultiTable UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				return nil, fmt.Errorf("MultiTable UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+			}
+		} else {
+			fieldList := strings.Join(fields, ",")
+			bindVarList := ":" + strings.Join(fields, ",:")
+
+			// ensure primary table's ID is included when INSERTing
+			if isPrimaryTable {
+				fieldList += fmt.Sprintf(",%s", idBindVar)
+				bindVarList += fmt.Sprintf(",:%s", idBindVal)
+			}
+
+			query = fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
+
+			stmt, err = tx.PrepareNamed(query)
+			if err != nil {
+				return nil, err
+			}
+
+			var newID int64
+			if err := stmt.Get(&newID, data); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					return nil, fmt.Errorf("MultiTable INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				return nil, fmt.Errorf("MultiTable INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+			}
+
+			newIDMap[tableName] = newID
+		}
+	}
+
+	if err := tx.Commit(); err != nil {
+		return nil, fmt.Errorf("MultiTable COMMIT error: %s", err)
+	}
+
+	return newIDMap, nil
+}
+
 // Initialize PgSqlClient to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
 // Read database connection configurations from env vars
@@ -153,9 +268,10 @@ func GenerateUpdateStatements(tx sqlx.Tx, data any, bindVars []string, idBinding
 // Return PgSqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
-	port, err := strconv.Atoi(os.Getenv("POSTGRES_PORT"))
+	env_port := os.Getenv("POSTGRES_PORT")
+	port, err := strconv.Atoi(env_port)
 	if err != nil {
-		log.Fatal("Invalid port supplied, expected a number value")
+		log.Fatal("InitializePGSqlClient - Invalid POSTGRES_PORT read from ENV, expected a number value but received:", env_port)
 	}
 	addr := fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_HOST"), port)
 
@@ -171,16 +287,15 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	pgClient, err := pgclient.NewPgDBClient(dsn)
 
 	if err != nil {
-		fmt.Printf("err: %s", err)
-		log.Fatal("Failed to connect to database")
+		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
 	}
 
 	pingErr := pgClient.Ping()
 	if pingErr != nil {
-		log.Fatal(pingErr)
+		log.Fatal("InitializePGSqlClient - Failed to ping database with err:", pingErr)
 	}
 
-	log.Println("Connected!")
+	log.Println("InitializePGSqlClient - Connected!")
 
 	return pgClient
 }

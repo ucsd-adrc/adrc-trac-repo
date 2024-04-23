@@ -1,5 +1,6 @@
 UPDATE adrc.tbl_subject_referred AS dest
 SET
+    referral_source_combo           = A.recruitment_referral_source,
     subject_referred_status_date    = A.status_date,
     subject_referred_status_combo   = A.status,
     subject_referred_status_reason  = A.status_reason,

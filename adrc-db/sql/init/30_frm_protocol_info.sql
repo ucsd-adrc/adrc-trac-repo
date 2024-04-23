@@ -32,9 +32,7 @@ ADD COLUMN subject_moca_max            INTEGER,
 ADD COLUMN subject_mmse_min            INTEGER,
 ADD COLUMN subject_mmse_max            INTEGER,
 
-ADD COLUMN subject_lang_english        BOOLEAN,
-ADD COLUMN subject_lang_spanish        BOOLEAN,
-ADD COLUMN subject_lang_bilingual      BOOLEAN,
+ADD COLUMN combo_subject_language      VARCHAR(255),
 
 -- study_procedure section
 ADD COLUMN scanner_type_combo          VARCHAR(255),
@@ -48,4 +46,5 @@ ADD COLUMN require_pet_amyloid         BOOLEAN,
 ADD COLUMN require_skin_biopsy         BOOLEAN,
 ADD COLUMN require_brain_autopsy       BOOLEAN,
 ADD COLUMN require_other               BOOLEAN,
-ADD COLUMN require_other_note          VARCHAR(255);
+ADD COLUMN require_other_note          VARCHAR(255),
+ADD COLUMN require_pwv                 BOOLEAN;
