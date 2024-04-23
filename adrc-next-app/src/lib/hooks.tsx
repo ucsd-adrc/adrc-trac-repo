@@ -3,13 +3,7 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import {
-  ComboData,
-  ComboDataMap,
-  ComboEnumMap,
-  ComboTableName,
-  DefaultComboData,
-} from "./types";
+import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -17,10 +11,7 @@ import {
  * @param tableNames - combo table names to retrieve data for
  * @returns mapping of combo tables to transformed data after making API call
  */
-export function useComboData(
-  tableNames: ComboTableName[],
-  unsorted = false
-): ComboEnumMap {
+export function useComboData(tableNames: ComboTableName[], unsorted = false): ComboEnumMap {
   // memoized the derived initial mapping of tablenames to DefaultComboData
   const initData = useMemo(
     () =>
@@ -28,7 +19,7 @@ export function useComboData(
         initMap[tbl_name] = [DefaultComboData];
         return initMap;
       }, {} as ComboDataMap),
-    [tableNames]
+    [tableNames],
   );
 
   // maintain state for combo data retrieved from API call
@@ -40,9 +31,7 @@ export function useComboData(
   // - generate list of fetches to perform
   // - setComboData once all fetches have responses
   useEffect(() => {
-    const fetches = tableNames.map((tbl_combo) =>
-      getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboData)
-    );
+    const fetches = tableNames.map((tbl_combo) => getDataByID(tbl_combo, ENDPOINTS.combo, DefaultComboData));
 
     function handleResponses(responses: ComboData[][]) {
       const newComboData = {} as ComboDataMap;
@@ -101,12 +90,10 @@ export function useCustomComboData<T>({
 
   // Fetch combo data async and then setState after response has been received
   useEffect(() => {
-    getDataByID(tableName, ENDPOINTS.combo, defaultComboData).then(
-      (newComboData) => {
-        const comboEnum = newComboData.map(comboMapperCallback);
-        setComboData(sorted ? comboEnum.sort() : comboEnum);
-      }
-    );
+    getDataByID(tableName, ENDPOINTS.combo, defaultComboData).then((newComboData) => {
+      const comboEnum = newComboData.map(comboMapperCallback);
+      setComboData(sorted ? comboEnum.sort() : comboEnum);
+    });
   }, [defaultComboData, tableName, comboMapperCallback, sorted]);
 
   return comboData;
@@ -127,7 +114,7 @@ export function useTableData<Data extends { id: number }>(
   id: number,
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
-  params?: Record<string, string>
+  params?: Record<string, string>,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
 
@@ -135,19 +122,17 @@ export function useTableData<Data extends { id: number }>(
   // all other dependencies expected to be constant
   // (kept only to adhere to exhaustive-deps rule)
   useEffect(() => {
-    getDataByID<Data>(id, endpoint, defaultData, params).then(
-      (responseData) => {
-        // getDataByID returns defaultData if response is empty (useful for form pages)
-        // empty results should be displayed as such by tables though
-        if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
-          setData([]);
-          return;
-        }
-
-        // do a deep copy to ensure states track separate references
-        setData(responseData);
+    getDataByID<Data>(id, endpoint, defaultData, params).then((responseData) => {
+      // getDataByID returns defaultData if response is empty (useful for form pages)
+      // empty results should be displayed as such by tables though
+      if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
+        setData([]);
+        return;
       }
-    );
+
+      // do a deep copy to ensure states track separate references
+      setData(responseData);
+    });
   }, [defaultData, endpoint, id, params]);
 
   return data;
@@ -163,21 +148,12 @@ export function useTableData<Data extends { id: number }>(
  */
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
-  endpoint: ValueOf<typeof ENDPOINTS>
-): [
-  Data,
-  Dispatch<SetStateAction<Data>>,
-  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
-] {
+  endpoint: ValueOf<typeof ENDPOINTS>,
+): [Data, Dispatch<SetStateAction<Data>>, (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void] {
   const [data, setData] = useState(initialData);
 
-  const changeHandler = (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent
-  ) => {
-    const [fieldname, newVal] = parseEvent(data, event) as [
-      keyof Data,
-      Data[keyof Data]
-    ];
+  const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+    const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
     if (!fieldname) {
       return;
     }
@@ -194,9 +170,7 @@ export function useChangeHandler<Data extends { id: number }>(
       headers: {
         "Content-Type": "application/json",
       },
-      body: data.id
-        ? JSON.stringify({ [fieldname]: newVal })
-        : JSON.stringify(newData),
+      body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
     });
 
     // push changes to db using passed in endpoint's PATCH handler
@@ -207,12 +181,10 @@ export function useChangeHandler<Data extends { id: number }>(
           console.error(
             `${res?.status ?? "NO STATUS"} ${
               res?.statusText ?? "NO STATUS TEXT"
-            } - failed ${request.method} request [${request.body}]`
+            } - failed ${request.method} request [${request.body}]`,
           );
         } else {
-          console.log(
-            `${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`
-          );
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
         }
         return res?.json();
       })
@@ -244,15 +216,13 @@ export function useChangeHandler<Data extends { id: number }>(
  */
 export function useIndexState<Data extends { id: number }>(
   initIndex: number,
-  dataList: Data[]
+  dataList: Data[],
 ): [number, Dispatch<SetStateAction<number>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
   const [index, setIndex] = useState(initIndex);
 
-  const setIndexState: Dispatch<SetStateAction<number>> = (
-    value: SetStateAction<number>
-  ) => {
+  const setIndexState: Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
     const id = dataList[value.valueOf() as number].id;
     searchParams.set("id", String(id));
     router.push(`?${searchParams.toString()}`);
@@ -269,21 +239,15 @@ export function useIndexState<Data extends { id: number }>(
  * @param allowedTabs - An array of allowed tab values.
  * @returns A tuple containing the current tab value and a function to update the tab value.
  */
-export function useTabState(
-  defaultTab: string,
-  allowedTabs: string[]
-): [string, Dispatch<SetStateAction<string>>] {
+export function useTabState(defaultTab: string, allowedTabs: string[]): [string, Dispatch<SetStateAction<string>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
 
   const urlTab = searchParams.get("tab");
-  const initialTab =
-    urlTab && allowedTabs.includes(urlTab) ? urlTab : defaultTab;
+  const initialTab = urlTab && allowedTabs.includes(urlTab) ? urlTab : defaultTab;
   const [tab, setTab] = useState(initialTab);
 
-  const setTabState: Dispatch<SetStateAction<string>> = (
-    value: SetStateAction<string>
-  ) => {
+  const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
     searchParams.set("tab", String(value));
     router.push(`?${searchParams.toString()}`);
     setTab(value);
