@@ -261,6 +261,7 @@ export function Subjects({
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="p-5"
+        id={currSubject.id}
       />
     </main>
   );

@@ -13,7 +13,6 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
-import { Tooltip } from "react-tooltip";
 
 function LeftSection({
   subjectLongitudinal,
