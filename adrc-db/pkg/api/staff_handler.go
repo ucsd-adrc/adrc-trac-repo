@@ -128,3 +128,23 @@ func (s *StaffHandler) PatchStaff(w http.ResponseWriter, r *http.Request) {
 
 	render.Render(w, r, domain.PatchStaffRenderer(resStaff))
 }
+
+// Handle HTTP POST request for inserting a single staff into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if staff was successfully created.
+func (handler *StaffHandler) PostStaff(w http.ResponseWriter, r *http.Request) {
+	var staff domain.Staff
+
+	if errRender := ParsePayloadPOST[domain.Staff](handler.validate, r, &staff); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.staffClient.Create(staff)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostStaffRenderer(id))
+}
