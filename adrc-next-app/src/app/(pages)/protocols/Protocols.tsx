@@ -202,6 +202,7 @@ export default function Protocols({
       />
       {currProtocol.id !== 0 ? (
         <Navigator<ALLOWED_PROTOCOL_TABS>
+          id={currProtocol.id}
           defaultTab={currProtocol.id ? "Protocol Info" : ""}
           tabMappings={PROTOCOL_TABS}
           className="px-5"
