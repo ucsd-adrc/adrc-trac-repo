@@ -1,9 +1,9 @@
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
-import Link from "next/link";
 import { ChangeEvent, MouseEvent, useState } from "react";
 import { toast } from "sonner";
+import ProtectedLink from "./ProtectedLink";
 
 export const EditCell = <TData extends RowData & { id: number }, TValue>({
   row,
@@ -214,8 +214,8 @@ export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
 export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
   const link = info.getValue() as string;
   return (
-    <Link href={link ? link : "#"} className="btn flex border-gray-300 py-1">
+    <ProtectedLink href={link ? link : "#"} className="btn flex border-gray-300 py-1">
       👓
-    </Link>
+    </ProtectedLink>
   );
 };

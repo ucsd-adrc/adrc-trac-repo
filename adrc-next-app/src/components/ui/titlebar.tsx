@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { MAIN_PAGES } from "@/app/constants";
-import Link from "next/link";
+import ProtectedLink from "./ProtectedLink";
 
 export default function Titlebar() {
   const pathname = usePathname();
@@ -20,9 +20,9 @@ export default function Titlebar() {
                   {page}
                 </a>
               ) : (
-                <Link href={href} className={commonClasses}>
+                <ProtectedLink href={href} className={commonClasses}>
                   {page}
-                </Link>
+                </ProtectedLink>
               )}
             </li>
           );
