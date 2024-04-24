@@ -1,9 +1,11 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useContext } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
+import { EditContext } from "@/app/layout";
+import { toast } from "sonner";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
@@ -35,6 +37,8 @@ export default function Navigator<ALLOWED_TABS extends string>({
     setReload && setReload(false);
   };
 
+  const { isEditting } = useContext(EditContext);
+
   // extend classes w/ passed in params using tailwind merge
   tabClasses = cn(
     "flex-1 p-1 px-2 border  border-black  hover:bg-light-cyan min-w-0 max-w-min",
@@ -62,7 +66,8 @@ export default function Navigator<ALLOWED_TABS extends string>({
                 type="button"
                 className="w-full truncate"
                 onClick={() => {
-                  setTab(tab);
+                  if (isEditting) toast.error(`Still editing content, cannot leave`);
+                  else setTab(tab);
                 }}
               >
                 {tab}
