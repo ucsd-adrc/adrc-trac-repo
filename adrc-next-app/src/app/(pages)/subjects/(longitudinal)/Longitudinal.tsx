@@ -146,7 +146,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         </div>
       </div>
 
-      <div className="flex-row flex-wrap lg:flex w-full">
+      <div className="w-full flex-row flex-wrap lg:flex">
         <div className="mb-2 flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
@@ -217,8 +217,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
         <div className="mb-2 flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
-          <div className="flex flex-row">
-            <div className="flex flex-col">
+          <div className="flex flex-row -lg:flex-wrap">
+            <div className="flex flex-1 flex-col">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
                 <div className="text-sm font-bold ">Enrollment Date:</div>
@@ -326,9 +326,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               </div>
             </div>
 
-            <div className="mx-5 border-l border-black"></div>
-            
-            <div className="flex flex-col flex-1">
+            <div className="lg:mx-5 lg:border-l lg:border-black"></div>
+
+            <div className="flex flex-1 flex-col">
               <div className="mb-4 flex ">
                 <FormField
                   inputType="text"
@@ -426,7 +426,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       </div>
 
       <div>
-        <div className="flex rounded border border-black">
+        <div className="flex ">
           <DataTable<VisitsData>
             initialData={visitsTableData}
             columns={VisitsColumns({
