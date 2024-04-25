@@ -146,8 +146,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         </div>
       </div>
 
-      <div className="w-full flex-row flex-wrap lg:flex">
-        <div className="mb-2 w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
+      <div className="flex-row flex-wrap lg:flex w-full">
+        <div className="mb-2 flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
           <div className="flex flex-col lg:gap-6 -lg:gap-5">
@@ -215,213 +215,218 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           </div>
         </div>
 
-        <div className="mb-2 flex flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
+        <div className="mb-2 flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
+          <div className="flex flex-row">
+            <div className="flex flex-col">
+              {/* Mini Section */}
+              <div className="flex flex-row gap-3">
+                <div className="text-sm font-bold ">Enrollment Date:</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-4">
+                  <FormField
+                    inputType="text"
+                    labelName="anniversary_mo"
+                    labelPrompt="Month:"
+                    labelStyles="w-fit text-sm pr-3"
+                    inputStyles="lg:w-[3rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["anniversary_mo"]}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <FormField
+                    inputType="text"
+                    labelName="anniversary_day"
+                    labelPrompt="Day:"
+                    labelStyles="w-fit text-sm pr-3"
+                    inputStyles="lg:w-[3rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["anniversary_day"]}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <FormField
+                    inputType="text"
+                    labelName="anniversary_yr"
+                    labelPrompt="Year:"
+                    labelStyles="w-fit text-sm pr-3"
+                    inputStyles="lg:w-[4rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["anniversary_yr"]}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
+              </div>
+              <div className="my-5 flex flex-row gap-3">
+                <div className="text-sm font-bold ">Next Appointment:</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-5">
+                  <FormField
+                    inputType="text"
+                    labelName="next_appointment_mo"
+                    labelPrompt="Month:"
+                    labelStyles="w-fit text-sm pr-3"
+                    inputStyles="lg:w-[4rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["next_appointment_mo"]}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <FormField
+                    inputType="text"
+                    labelName="next_appointment_yr"
+                    labelPrompt="Year:"
+                    labelStyles="w-fit text-sm pr-3"
+                    inputStyles="lg:w-[6rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["next_appointment_yr"]}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
+              </div>
+              <div className="mb-5 flex">
+                <FormField
+                  inputType="text"
+                  labelName="adrc_year"
+                  labelPrompt="Next ADRC Year #:"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  inputStyles=" w-[8rem] text-sm border shadow-sm"
+                  defaultValue={""}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  className="flex flex-1"
+                />
+              </div>
 
-          {/* Mini Section */}
-          <div className="flex flex-row gap-3">
-            <div className="text-sm font-bold ">Enrollment Date:</div>
-            <div className="flex flex-1 flex-row flex-wrap gap-4">
-              <FormField
-                inputType="text"
-                labelName="anniversary_mo"
-                labelPrompt="Month:"
-                labelStyles="w-fit text-sm pr-3"
-                inputStyles="lg:w-[3rem] text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal["anniversary_mo"]}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="text"
-                labelName="anniversary_day"
-                labelPrompt="Day:"
-                labelStyles="w-fit text-sm pr-3"
-                inputStyles="lg:w-[3rem] text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal["anniversary_day"]}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="text"
-                labelName="anniversary_yr"
-                labelPrompt="Year:"
-                labelStyles="w-fit text-sm pr-3"
-                inputStyles="lg:w-[4rem] text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal["anniversary_yr"]}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
+              <hr />
+
+              <div className=" flex flex-col flex-wrap gap-5">
+                <Dropdown
+                  labelName="visit_location"
+                  labelPrompt="Preferred Visit Location:"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  defaultValue={""}
+                  inputStyles="w-[8rem] text-clip overflow-hidden text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1"
+                />
+
+                <FormField
+                  inputType="textarea"
+                  labelName="visit_notes"
+                  labelPrompt="Visit Scheduling Notes/ Considerations:"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  inputStyles="text-sm border shadow-sm"
+                  defaultValue={subjectLongitudinal["visit_notes"]}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  className="flex flex-1"
+                />
+              </div>
             </div>
-          </div>
-          <div className="my-5 flex flex-row gap-3">
-            <div className="text-sm font-bold ">Next Appointment:</div>
-            <div className="flex flex-1 flex-row flex-wrap gap-5">
-              <FormField
-                inputType="text"
-                labelName="next_appointment_mo"
-                labelPrompt="Month:"
-                labelStyles="w-fit text-sm pr-3"
-                inputStyles="lg:w-[4rem] text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal["next_appointment_mo"]}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="text"
-                labelName="next_appointment_yr"
-                labelPrompt="Year:"
-                labelStyles="w-fit text-sm pr-3"
-                inputStyles="lg:w-[6rem] text-sm border shadow-sm"
-                defaultValue={subjectLongitudinal["next_appointment_yr"]}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-            </div>
-          </div>
-          <div className="mb-5 flex">
-            <FormField
-              inputType="text"
-              labelName="adrc_year"
-              labelPrompt="Next ADRC Year #:"
-              labelStyles="w-[7rem] text-sm pr-3"
-              inputStyles=" w-[8rem] text-sm border shadow-sm"
-              defaultValue={""}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              className="flex flex-1"
-            />
-          </div>
 
-          <hr />
+            <div className="mx-5 border-l border-black"></div>
+            
+            <div className="flex flex-col flex-1">
+              <div className="mb-4 flex ">
+                <FormField
+                  inputType="text"
+                  labelName="informant"
+                  labelPrompt="Study partner ADRC#:"
+                  labelStyles="w-[7rem] text-sm pr-3"
+                  inputStyles="text-sm border shadow-sm"
+                  defaultValue={subjectLongitudinal["informant"]}
+                  onBlur={changeHandler}
+                  onKeyDown={changeHandler}
+                  className="flex flex-1"
+                />
+              </div>
 
-          <div className="my-4 flex flex-col flex-wrap gap-5">
-            <Dropdown
-              labelName="visit_location"
-              labelPrompt="Preferred Visit Location:"
-              labelStyles="w-[7rem] text-sm pr-3"
-              defaultValue={""}
-              inputStyles="w-[8rem] text-clip overflow-hidden text-sm border shadow-sm"
-              onChange={changeHandler}
-              className="flex flex-1"
-            />
+              <hr />
 
-            <FormField
-              inputType="textarea"
-              labelName="visit_notes"
-              labelPrompt="Visit Scheduling Notes/ Considerations:"
-              labelStyles="w-[7rem] text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectLongitudinal["visit_notes"]}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              className="flex flex-1"
-            />
-          </div>
-        </div>
+              <div className="flex flex-col flex-wrap gap-5 py-5">
+                <FormField
+                  inputType="checkbox"
+                  labelName="dual_language_testing_required"
+                  labelStyles=""
+                  inputStyles="text-sm"
+                  labelPrompt=""
+                  checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
+                    dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"],
+                  })}
+                  onChange={changeHandler}
+                  className="gap-0"
+                />
+                <Dropdown
+                  labelName="ftd_forms"
+                  labelPrompt="FTD Module Needed:"
+                  labelStyles="w-[12rem] text-sm pr-3"
+                  datalist={Object.values(ENUM_YES_NO)}
+                  defaultValue={subjectLongitudinal["ftd_forms"]}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
 
-        <div className="mb-2 flex-1 rounded border border-black bg-white p-4">
-          <div className="mb-4 flex flex-col flex-wrap gap-5">
-            <FormField
-              inputType="text"
-              labelName="informant"
-              labelPrompt="Study partner ADRC#:"
-              labelStyles="w-[7rem] text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectLongitudinal["informant"]}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-              className="flex flex-1"
-            />
-          </div>
+                <Dropdown
+                  labelName="dlb_forms"
+                  labelPrompt="DLB Module Needed:"
+                  labelStyles="w-[12rem] text-sm pr-3"
+                  datalist={Object.values(ENUM_YES_NO)}
+                  defaultValue={subjectLongitudinal["dlb_forms"]}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
 
-          <hr />
+                <Dropdown
+                  labelName="downs_module_need"
+                  labelPrompt="DOWN's Module Needed:"
+                  labelStyles="w-[12rem] text-sm pr-3"
+                  datalist={Object.values(ENUM_YES_NO)}
+                  defaultValue={""}
+                  inputStyles="text-sm border shadow-sm"
+                  onChange={changeHandler}
+                  className="flex flex-1 grid-flow-row"
+                />
+              </div>
 
-          <div className="flex flex-col flex-wrap gap-5 py-5">
-            <FormField
-              inputType="checkbox"
-              labelName="dual_language_testing_required"
-              labelStyles=""
-              inputStyles="text-sm"
-              labelPrompt=""
-              checkOptionsMap={CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP({
-                dual_lang_testing_required: subjectLongitudinal["dual_language_testing_required"],
-              })}
-              onChange={changeHandler}
-              className="gap-0"
-            />
-            <Dropdown
-              labelName="ftd_forms"
-              labelPrompt="FTD Module Needed:"
-              labelStyles="w-[12rem] text-sm pr-3"
-              datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={subjectLongitudinal["ftd_forms"]}
-              inputStyles="text-sm border shadow-sm"
-              onChange={changeHandler}
-              className="flex flex-1 grid-flow-row"
-            />
+              <hr />
 
-            <Dropdown
-              labelName="dlb_forms"
-              labelPrompt="DLB Module Needed:"
-              labelStyles="w-[12rem] text-sm pr-3"
-              datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={subjectLongitudinal["dlb_forms"]}
-              inputStyles="text-sm border shadow-sm"
-              onChange={changeHandler}
-              className="flex flex-1 grid-flow-row"
-            />
-
-            <Dropdown
-              labelName="downs_module_need"
-              labelPrompt="DOWN's Module Needed:"
-              labelStyles="w-[12rem] text-sm pr-3"
-              datalist={Object.values(ENUM_YES_NO)}
-              defaultValue={""}
-              inputStyles="text-sm border shadow-sm"
-              onChange={changeHandler}
-              className="flex flex-1 grid-flow-row"
-            />
-          </div>
-
-          <hr />
-
-          <div className="flex flex-col">
-            <div className="my-5 flex flex-1 flex-col gap-5">
-              <FormField
-                inputType="checkbox"
-                labelName="subject_status_adrc_xfer"
-                labelPrompt=""
-                labelStyles="text-sm"
-                inputStyles="text-sm "
-                checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-                  transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
-                })}
-                onChange={changeHandler}
-                className="-gap-5 -mb-2 flex"
-              />
-              <Dropdown
-                labelName="subject_status_adrc_xfer_name"
-                labelPrompt="CENTER:"
-                labelStyles="w-[5rem] text-sm"
-                inputStyles="text-sm border shadow-sm"
-                datalist={COMBO_ENUM_MAP.combo_center}
-                defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
-                onChange={changeHandler}
-                className="flex flex-1"
-              />
+              <div className="flex flex-col">
+                <div className="my-5 flex flex-1 flex-col gap-5">
+                  <FormField
+                    inputType="checkbox"
+                    labelName="subject_status_adrc_xfer"
+                    labelPrompt=""
+                    labelStyles="text-sm"
+                    inputStyles="text-sm "
+                    checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
+                      transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
+                    })}
+                    onChange={changeHandler}
+                    className="-gap-5 -mb-2 flex"
+                  />
+                  <Dropdown
+                    labelName="subject_status_adrc_xfer_name"
+                    labelPrompt="CENTER:"
+                    labelStyles="w-[5rem] text-sm"
+                    inputStyles="text-sm border shadow-sm"
+                    datalist={COMBO_ENUM_MAP.combo_center}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div>
-        <div className="flex">
+        <div className="flex rounded border border-black">
           <DataTable<VisitsData>
             initialData={visitsTableData}
             columns={VisitsColumns({
