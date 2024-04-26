@@ -61,14 +61,18 @@ type scoreBblClient struct {
 func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
 	tx := client.DBClient.DB().MustBegin()
 
-	id, err := ProcessMultiTableInsert(*tx, scoreBbl, map[string][]string{
-		scoreBblTablename:       {"id", "subject_id"},
-	})
+	newIDMap, err := ProcessMultiTableInsert(*tx, scoreBbl, map[string][][]string{
+		scoreBblTablename:       {{"id", "subject_id"}},
+	}, true)
 	if err != nil {
 		return -1, fmt.Errorf("scoreBbl.Create: %s", err)
 	}
 
-	return id, nil
+	var newID int64
+	for tbl := range newIDMap {
+		newID = newIDMap[tbl]
+	}
+	return newID, nil
 
 	// panic("unimplemented")
 }

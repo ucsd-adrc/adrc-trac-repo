@@ -132,18 +132,21 @@ type SubjectCognitiveClient struct {
 	DBClient domain.DBAccessor
 }
 
+// Create implements domain.subjectCognitiveAccessor.
+// Return ID of subjectCognitive inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
 func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
 	tx := s.DBClient.DB().MustBegin()
 
-	id, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][]string{
-		subjectTablename:       {"id", "subject_id"},
-		subjectScreenTableName: {"id", "id"},
-	})
+	newIDMap, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][][]string{
+		subjectTablename:       {{"id", "subject_id"}},
+		subjectScreenTableName: {{"id", "id"}},
+	}, true)
 	if err != nil {
-		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
+		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
 
-	return id, nil
+	return newIDMap[subjectReferredTablename], nil
 }
 
 // ReadBySubjectID implements domain.SubjectCognitiveAccessor.

@@ -191,18 +191,18 @@ func TestSubjectCognitiveClient_Create(t *testing.T) {
 		wantErr        		bool
 	}{
 		{
-			name:           	"Empty subjectmedical entry (invalid - no subject_id)",
+			name:           	"Empty SubjectCognitive entry (invalid valid - no subject_id)",
 			subjectCognitive: 	domain.SubjectCognitive{},
 			wantErr:        	true,
 		},
 		{
-			name:           	"Subject 101 - subjectcognitive entry (valid - default\\blank)",
-			subjectCognitive: 	domain.SubjectCognitive{Subject_id: 101},
-			wantErr:        	false,
+			name: 				"Subject 1 - default blank",
+			subjectCognitive:	domain.SubjectCognitive{Subject_id: 1},
+			wantErr: 			false,
 		},
 		{
-			name: 				"Subject 500 - multi table insert (contact_dx -> 'asdf', mmse_comment -> 'comment')",
-			subjectCognitive:	domain.SubjectCognitive{Subject_id: 500, Contact_dx: domain.NewNullString("asdf"), Mmse_comment: domain.NewNullString("comment")},
+			name: 				"Subject 5 - multi table insert (contact_dx -> 'asdf', mmse_comment -> 'comment')",
+			subjectCognitive:	domain.SubjectCognitive{Subject_id: 5, Contact_dx: domain.NewNullString("asdf"), Mmse_comment: domain.NewNullString("comment")},
 			wantErr: 			false,
 		},
 	}
