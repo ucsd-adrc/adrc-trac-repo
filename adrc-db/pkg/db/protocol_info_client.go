@@ -52,7 +52,8 @@ SELECT
 	require_skin_biopsy,
 	require_brain_autopsy,
 	require_other,
-	COALESCE(require_other_note, '')        AS require_other_note
+	COALESCE(require_other_note, '')        AS require_other_note,
+	require_pwv
 `
 
 var protocolInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", protocolInfoSelectClause, protocolTablename, orderClause)

@@ -60,6 +60,8 @@ type StaffAccessor interface {
 	Update(id int64, staff Staff, fields []string) (Staff, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+	Create(staff Staff) (int64, error)
+	DeleteByID(id int64) error
 }
 
 func GetStaffRenderer(staffs []Staff) render.Renderer {

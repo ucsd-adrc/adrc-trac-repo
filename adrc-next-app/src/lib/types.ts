@@ -224,6 +224,7 @@ export const DefaultProtocolInfoData = {
   require_brain_autopsy: false,
   require_other: false,
   require_other_note: "",
+  require_pwv: false,
 };
 export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
@@ -310,7 +311,7 @@ export const DefaultContactsData = {
   middle_name: "",
   last_name: "",
   salutation: "",
-  include_in_email_blasts: true,
+  include_in_email_blasts: 2,
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -319,9 +320,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: false,
+  phone_primary_mobile: 2,
   phone_alt: "",
-  phone_alt_mobile: false,
+  phone_alt_mobile: 2,
   comment: "",
 };
 export type ContactsData = typeof DefaultContactsData;
@@ -432,17 +433,15 @@ export const DefaultSubjectLongitudinal = {
   subject_referred_status_combo: "",
   subject_referred_status_reason: "",
   subject_referred_status_date: "",
-  subject_status_adrc_xfer: { Bool: false, Valid: true },
+  subject_status_adrc_xfer: false,
   subject_status_adrc_xfer_name: "",
-  // + scheduling_notes
-  // + adrc_year
-  // + visit_location
+  scheduling_notes: "",
   visit_notes: "",
   informant: "",
-  dual_language_testing_required: { Bool: false, Valid: true },
+  dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
-  // + downs_module_needed
+  downs_module_needed: "",
 };
 
 export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;

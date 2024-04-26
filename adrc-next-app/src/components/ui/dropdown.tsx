@@ -1,5 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
-import React, { ChangeEvent, ChangeEventHandler, HTMLProps } from "react";
+import React, { ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
   labelName,
@@ -32,7 +32,15 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
-        className={"h-6 min-w-0 flex-1 truncate " + (inputStyles ? inputStyles : "")}
+        className={
+          "h-6 min-w-0 flex-1 truncate" +
+          " " +
+          (inputStyles ? inputStyles : "") +
+          " " +
+          ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
+            ? "text-gray-400"
+            : "")
+        }
         placeholder={placeholder}
         value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
@@ -42,11 +50,6 @@ export default function Dropdown({
             {val}
           </option>
         ))}
-        {!Object.values(datalist).includes(defaultValue as string) && (
-          <option hidden value={defaultValue as string}>
-            {defaultValue}
-          </option>
-        )}
       </select>
     </div>
   );
