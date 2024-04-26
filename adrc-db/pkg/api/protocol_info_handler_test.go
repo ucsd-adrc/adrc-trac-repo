@@ -146,22 +146,22 @@ func TestProtocolInfoHandler_Patch(t *testing.T) {
 		{
 			name:     "[4 fkey id update check] id:1 (primary_contact_staff_id => 3): success",
 			id:       1,
-			payload:  map[string]interface{}{"primary_contact_staff_id": 3},
-			expected: map[string]interface{}{"primary_contact_staff_id": 3},
+			payload:  map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(3)},
+			expected: map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(3)},
 			wantErr:  false,
 		},
 		{
 			name:     "[4 idempotency check] id:1 (primary_contact_staff_id => 3): success",
 			id:       1,
-			payload:  map[string]interface{}{"primary_contact_staff_id": 3},
-			expected: map[string]interface{}{"primary_contact_staff_id": 3},
+			payload:  map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(3)},
+			expected: map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(3)},
 			wantErr:  false,
 		},
 		{
 			name:     "[4 cleanup \\ reset] id:1 (primary_contact_staff_id => 1): success",
 			id:       1,
-			payload:  map[string]interface{}{"primary_contact_staff_id": 1},
-			expected: map[string]interface{}{"primary_contact_staff_id": 1},
+			payload:  map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(1)},
+			expected: map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(1)},
 			wantErr:  false,
 		},
 		{
@@ -174,8 +174,8 @@ func TestProtocolInfoHandler_Patch(t *testing.T) {
 		{
 			name:     "[6 check invalid fkey id] id:1 (primary_contact_staff_id => 1000): err",
 			id:       1,
-			payload:  map[string]interface{}{"primary_contact_staff_id": 1000},
-			expected: map[string]interface{}{"primary_contact_staff_id": 1000},
+			payload:  map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(1000)},
+			expected: map[string]interface{}{"primary_contact_staff_id": domain.NewNullInt64(1000)},
 			wantErr:  true,
 		},
 		{

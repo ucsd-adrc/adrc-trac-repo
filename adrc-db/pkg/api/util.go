@@ -211,7 +211,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /med_record
 	r.Route(MedRecordRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/{subject_id}", medrecordHandler.GetRecords)
+
+		r.Post("/", medrecordHandler.PostMedRecord)
+
+		r.Patch("/{id}", medrecordHandler.PatchMedRecord)
+
+		r.Delete("/{id}", medrecordHandler.DeleteMedRecord)
 	})
 
 	// Route for endpoint: /staff
@@ -246,7 +256,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_referred
 	r.Route(SubjectReferredRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/{id}", subjectReferredHandler.GetSubjectReferred)
+
+		r.Patch("/{id}", subjectReferredHandler.PatchSubjectReferred)
+
+		r.Post("/", subjectReferredHandler.PostSubjectReferred)
+
+		r.Delete("/{id}", subjectReferredHandler.DeleteSubjectReferred)
 	})
 
 	// Route for endpoint: /subject_cognitive
@@ -390,9 +410,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /longitudinal
 	r.Route(LongitudinalRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", longitudinalHandler.GetLongitudinals)
 
 		r.Get("/{id}", longitudinalHandler.GetLongitudinals)
+
+		r.Patch("/{id}", longitudinalHandler.PatchLongitudinal)
+
+		r.Post("/", longitudinalHandler.PostLongitudinal)
+
+		r.Delete("/{id}", longitudinalHandler.DeleteLongitudinal)
 	})
 
 	// Route for endpoint: /autopsy

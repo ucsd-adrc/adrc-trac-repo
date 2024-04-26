@@ -30,13 +30,15 @@ type CognitiveData = {
 interface PopupProps {
   rowData: CognitiveData;
   togglePopup_display: () => void;
-  updateData: (dataArray: { labelName: string; date: string; value: any }[],
+  updateData: (
+    dataArray: { labelName: string; date: string; value: any }[],
     dateArray: string,
     source: string,
     edit: boolean,
     sizeArray: number,
     setAdrc: boolean,
-    comment: string) => void;
+    comment: string,
+  ) => void;
   PopupIndex: number;
 }
 
@@ -50,11 +52,17 @@ const convertRowDataToDataArray = (rowData: CognitiveData): { labelName: string;
 
   Object.keys(rowData).forEach((key) => {
     const valueAndDate: [number, string] | [string, string] | undefined = (rowData as any)[key];
-    
+
     if (valueAndDate) {
       const [value, date] = valueAndDate;
 
-      if (key === "adrc_visit_number" || key === "date" || key === "adrc_diagnosis" || key === "source_protocol" || key === "comment" ) {
+      if (
+        key === "adrc_visit_number" ||
+        key === "date" ||
+        key === "adrc_diagnosis" ||
+        key === "source_protocol" ||
+        key === "comment"
+      ) {
         return;
       }
 
@@ -65,7 +73,6 @@ const convertRowDataToDataArray = (rowData: CognitiveData): { labelName: string;
   const filteredArray = dataArray.filter((entry) => entry.labelName !== "ardc_visit_number");
   return filteredArray;
 };
-
 
 export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, updateData, PopupIndex }) => {
   const formFields: FormField[] = [
@@ -84,14 +91,9 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
   const [editedRowData, setEditedRowData] = useState<CognitiveData>({ ...rowData });
   const [adrcVal, setAdrcVal] = useState<boolean>(!(editedRowData.yr_in_study == ""));
 
-
-  const handleInputChange = (
-    e: ChangeEvent<HTMLInputElement>,
-    labelName: string,
-    valueType: "value" | "date"
-  ) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>, labelName: string, valueType: "value" | "date") => {
     const newValue = e.target.value;
-  
+
     // setEditedRowData((prevData) => {
     //   const updatedValue =
     //     valueType === "value" ? (newValue as string) : (prevData[labelName as keyof CognitiveData][0] as string);
@@ -107,63 +109,48 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    updateData(convertRowDataToDataArray(editedRowData) ,visitDate,source,true,PopupIndex,adrcVal,comment );
+    updateData(convertRowDataToDataArray(editedRowData), visitDate, source, true, PopupIndex, adrcVal, comment);
 
-    
-    // Close the popup 
+    // Close the popup
     togglePopup_display();
   };
   const [visitDate, setVisitDate] = useState<string>(rowData.visit_date);
   const [source, setSource] = useState<string>(rowData.source_protocol);
   const [comment, setComment] = useState<string>(rowData.cog_comment);
   return (
-    <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
-      <div className="bg-[#DCD2B4] w-fit flex flex-col items-center rounded-md p-4 space-y-5">
-        <h2 className="text-xl font-semibold mb-4">Edit Row</h2>
+    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
+      <div className="flex w-fit flex-col items-center space-y-5 rounded-md bg-[#DCD2B4] p-4">
+        <h2 className="mb-4 text-xl font-semibold">Edit Row</h2>
 
-        <div className="flex flex-row space-x-1 w-full">
+        <div className="flex w-full flex-row space-x-1">
           <div className="flex-grow-3 space-y-1">
             <p>Visit Date:</p>
-            <input
-              type="date"
-              value={visitDate}
-              onChange={(e) => setVisitDate(e.target.value)}
-            />
+            <input type="date" value={visitDate} onChange={(e) => setVisitDate(e.target.value)} />
           </div>
           <div className="flex-grow-2 space-y-1">
             <p>Source:</p>
-            <input
-              type="text"
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-            />
+            <input type="text" value={source} onChange={(e) => setSource(e.target.value)} />
           </div>
           <div className="flex-grow-3 space-y-1">
             <p>Comment:</p>
-            <input
-              type="text"
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
+            <input type="text" value={comment} onChange={(e) => setComment(e.target.value)} />
           </div>
           <div className="flex-grow-3 space-y-1">
             <p>Adrc Row:</p>
             <input
               type="checkbox"
-              className="w-6 h-6"
+              className="h-6 w-6"
               checked={adrcVal}
               onChange={(e) => setAdrcVal((e.target as HTMLInputElement).checked)}
             />
           </div>
-
         </div>
 
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-row justify-center">
-        <h3 className="w-60">Value</h3>
-        <h3 className="">Date</h3>
-        
-      </div>
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-row justify-center">
+            <h3 className="w-60">Value</h3>
+            <h3 className="">Date</h3>
+          </div>
 
           {formFields.map((field) => (
             <div key={field.labelName} className="flex flex-row gap-5">
@@ -172,22 +159,19 @@ export const Popup: React.FC<PopupProps> = ({ rowData, togglePopup_display, upda
                 type="text"
                 // value={editedRowData[field.labelName as keyof CognitiveData]?.[0]}
                 onChange={(e) => handleInputChange(e, field.labelName, "value")}
-                className="border border-gray-300 px-2 py-1 rounded"
+                className="rounded border border-gray-300 px-2 py-1"
               />
               <input
                 type="date"
                 // value={editedRowData[field.labelName as keyof CognitiveData]?.[1]}
                 onChange={(e) => handleInputChange(e, field.labelName, "date")}
-                className="border border-gray-300 px-2 py-1 rounded"
+                className="rounded border border-gray-300 px-2 py-1"
               />
             </div>
           ))}
         </div>
 
-        <button
-          className="bg-black text-white rounded-full px-4 py-2 mt-4"
-          onClick={handleSave}
-        >
+        <button className="mt-4 rounded-full bg-black px-4 py-2 text-white" onClick={handleSave}>
           Update
         </button>
       </div>

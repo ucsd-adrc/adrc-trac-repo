@@ -1,25 +1,37 @@
-'use client'
+"use client";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { ChangeEventHandler, Dispatch, HTMLAttributes, KeyboardEventHandler, SetStateAction, forwardRef, useEffect, useMemo, useState } from "react";
+import {
+  ChangeEventHandler,
+  Dispatch,
+  HTMLAttributes,
+  KeyboardEventHandler,
+  SetStateAction,
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { cn } from "@/lib/utils";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV, ENUM_COMBO_STAFF_TYPE, ENUM_COMBO_LOCATION, ENDPOINTS } from "@/app/constants";
-import { DefaultStaffInfoData, StaffData, StaffInfoData } from "@/lib/types";
+import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
+import {
+  ComboStaffLocationData,
+  ComboStateAbbrevData,
+  DefaultComboStaffLocationData,
+  DefaultComboStateAbbrevData,
+  DefaultStaffInfoData,
+  StaffData,
+  StaffInfoData,
+} from "@/lib/types";
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
-import { useChangeHandler, useIndexState } from "@/lib/hooks";
+import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
-function SearchBar({
-  staffList,
-  setIndex,
-}: {
-  staffList: StaffData[];
-  setIndex: Dispatch<SetStateAction<number>>;
-}
-) {
+function SearchBar({ staffList, setIndex }: { staffList: StaffData[]; setIndex: Dispatch<SetStateAction<number>> }) {
   const staffDataList = useMemo(
     () => (
-      <datalist id="subjectSearchList" className="w-full absolute">
+      <datalist id="subjectSearchList" className="absolute w-full">
         {staffList.map((staff) => (
           <option key={staff.id} value={getStaffSearchName(staff)} />
         ))}
@@ -33,7 +45,7 @@ function SearchBar({
     searchList: staffList,
     searchNameResolver: getStaffSearchName,
     setIndex: setIndex,
-  })
+  });
 
   return (
     <search className="flex-1">
@@ -51,61 +63,65 @@ function SearchBar({
   );
 }
 
-const ADRCPhoneListButton = forwardRef<
-  HTMLButtonElement,
-  HTMLAttributes<HTMLButtonElement>
->(({ className, ...props }, ref) => (
-  <div className="ml-3 space-y-3">
-    <button
-    ref={ref}
-    type="button"
-    className={cn("btn btn-padding self-end", className)}
-    {...props}
-    >
-      ADRC Phone List
-    </button>
-    <button title="Add New" type="button" className="btn btn-padding w-full">
-      Add Contact
-    </button>
-  </div>
-))
-ADRCPhoneListButton.displayName = "Button"
+const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLButtonElement>>(
+  ({ className, ...props }, ref) => (
+    <div className="ml-3 space-y-3">
+      <button ref={ref} type="button" className={cn("btn btn-padding self-end", className)} {...props}>
+        ADRC Phone List
+      </button>
+      <button title="Add New" type="button" className="btn btn-padding w-full">
+        Add Contact
+      </button>
+    </div>
+  ),
+);
+ADRCPhoneListButton.displayName = "Button";
 
-const StaffInfo = ({
-  staffId
-}: {
-  staffId: number
-}) => {
-  const sectionStyles = "border border-blue-700 p-5"
-  const staffAffilStyles = "w-28"
-  const contactInfoStyles = "w-36"
-  const primInfoStyles = "w-16 whitespace-nowrap"
+const StaffInfo = ({ staffId }: { staffId: number }) => {
+  const sectionStyles = "border border-blue-700 p-5";
+  const staffAffilStyles = "w-28";
+  const contactInfoStyles = "w-36";
+  const primInfoStyles = "w-16 whitespace-nowrap";
 
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
     DefaultStaffInfoData,
     ENDPOINTS.staff,
-  )
+  );
 
   useEffect(() => {
     (async () => {
-      const staffInfo = await getDataByID<StaffInfoData>(
-        staffId,
-        ENDPOINTS.staff,
-        {
-          ...DefaultStaffInfoData,
-          id: staffId
-        }
-      )
-      setStaffData(staffInfo[0])
-    })()
-  }, [staffId, setStaffData])
+      const staffInfo = await getDataByID<StaffInfoData>(staffId, ENDPOINTS.staff, {
+        ...DefaultStaffInfoData,
+        id: staffId,
+      });
+      setStaffData(staffInfo[0]);
+    })();
+  }, [staffId, setStaffData]);
 
-  console.log(staffData)
+  console.log(staffData);
+
+  const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
+
+  const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
+  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
+    tableName: COMBOS.staff_location,
+    defaultComboData: DefaultComboStaffLocationData,
+    comboMapperCallback: staffLocationEnumMapper,
+  });
+
+  const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  });
+
   return (
     <div className="space-y-5">
-      <div className="space-y-5 lg:flex lg:space-y-0 gap-3">
-        <div className="flex gap-3 grow">
-          <div className="self-end w-10">Name</div>
+      <div className="gap-3 space-y-5 lg:flex lg:space-y-0">
+        <div className="flex grow gap-3">
+          <div className="w-10 self-end">Name</div>
           <FormField
             inputType="text"
             labelName="first_name"
@@ -143,14 +159,14 @@ const StaffInfo = ({
             onKeyDown={changeHandler}
           />
         </div>
-        <div className="flex gap-3 flex-1 justify-end">
+        <div className="flex flex-1 justify-end gap-3">
           <FormField
             key={staffData.id}
             inputType="number"
             labelName="id"
             labelPrompt="Staff Rec ID"
             labelStyles="whitespace-nowrap"
-            className="flex justify-between gap-3 lg:grid lg:gap-0 w-min"
+            className="flex w-min justify-between gap-3 lg:grid lg:gap-0"
             defaultValue={staffData.id}
             disabled={true}
             onChange={changeHandler}
@@ -171,12 +187,12 @@ const StaffInfo = ({
         <div className="space-y-2">
           <h2> Staff Affiliation/Characteristics </h2>
           <div className={sectionStyles + " flex gap-3"}>
-            <div className="flex-1 grid gap-3">
+            <div className="grid flex-1 gap-3">
               <Dropdown
                 labelName="staff_type_combo"
                 labelPrompt="Staff Type"
                 labelStyles={staffAffilStyles}
-                datalist={Object.values(ENUM_COMBO_STAFF_TYPE)}
+                datalist={COMBO_ENUM_MAP.combo_staff_type}
                 defaultValue={staffData.staff_type_combo}
                 onChange={changeHandler}
               />
@@ -221,7 +237,8 @@ const StaffInfo = ({
                   labelName="staff_location_id"
                   labelPrompt="Suite/Rm"
                   labelStyles={staffAffilStyles}
-                  datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  //datalist={Object.values(ENUM_COMBO_LOCATION).map(locationInfo => `${locationInfo.suite} ${locationInfo.room_no}`)}
+                  datalist={COMBO_STAFF_LOCATION_ENUM}
                   byID
                   defaultValue={staffData.staff_location_id}
                   onChange={changeHandler}
@@ -237,7 +254,7 @@ const StaffInfo = ({
                 />
               </div>
             </div>
-            <div className="flex-1 grid gap-3">
+            <div className="grid flex-1 gap-3">
               <FormField
                 inputType="date"
                 labelName="inactive_date"
@@ -258,7 +275,7 @@ const StaffInfo = ({
                   is_from_adrc: staffData.is_from_adrc,
                   is_promotora: staffData.is_promatora,
                 })}
-                className="grid gap-3 w-auto -mt-3"
+                className="-mt-3 grid w-auto gap-3"
                 flipped
                 onChange={changeHandler}
               />
@@ -275,7 +292,7 @@ const StaffInfo = ({
                 labelName="tel_primary"
                 labelPrompt="Primary Tel"
                 labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between self-end"
+                className="col-span-4 flex justify-between gap-3 self-end"
                 defaultValue={staffData.tel_primary}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -303,7 +320,7 @@ const StaffInfo = ({
                 labelName="fax_primary"
                 labelPrompt="Primary Fax"
                 labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
+                className="col-span-4 flex justify-between gap-3"
                 defaultValue={staffData.fax_primary}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -313,7 +330,7 @@ const StaffInfo = ({
                 inputType="text"
                 labelName="fax_primary_note"
                 labelPrompt=""
-                className="flex col-span-2"
+                className="col-span-2 flex"
                 defaultValue={staffData.fax_primary_note}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -323,7 +340,7 @@ const StaffInfo = ({
                 labelName="med_record_tel"
                 labelPrompt="Med Records Tel"
                 labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
+                className="col-span-4 flex justify-between gap-3"
                 defaultValue={staffData.med_record_tel}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -333,7 +350,7 @@ const StaffInfo = ({
                 labelName="med_record_fax"
                 labelPrompt="Med Records Fax"
                 labelStyles={contactInfoStyles}
-                className="col-span-4 flex gap-3 justify-between"
+                className="col-span-4 flex justify-between gap-3"
                 defaultValue={staffData.med_record_fax}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -343,7 +360,7 @@ const StaffInfo = ({
                 labelName="email_primary"
                 labelPrompt="Primary Email"
                 labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
+                className="col-span-7 flex justify-between gap-3"
                 defaultValue={staffData.email_primary}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -353,7 +370,7 @@ const StaffInfo = ({
                 labelName="email_alternate"
                 labelPrompt="Alternate Email"
                 labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
+                className="col-span-7 flex justify-between gap-3"
                 defaultValue={staffData.email_alternate}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -363,7 +380,7 @@ const StaffInfo = ({
                 labelName="staff_url"
                 labelPrompt="Website"
                 labelStyles={contactInfoStyles}
-                className="col-span-7 flex gap-3 justify-between"
+                className="col-span-7 flex justify-between gap-3"
                 defaultValue={staffData.staff_url}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -403,7 +420,7 @@ const StaffInfo = ({
                 labelName="address1_city"
                 labelPrompt="City"
                 labelStyles={primInfoStyles}
-                className="flex-1 flex gap-3 justify-between"
+                className="flex flex-1 justify-between gap-3"
                 defaultValue={staffData.address1_city}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
@@ -412,7 +429,7 @@ const StaffInfo = ({
                 labelName="address1_state"
                 labelPrompt="State"
                 inputStyles="w-16"
-                datalist={ENUM_STATES_ABBREV}
+                datalist={COMBO_STATE_ABBREV_ENUM}
                 defaultValue={staffData.address1_state}
                 onChange={changeHandler}
               />
@@ -452,20 +469,14 @@ const StaffInfo = ({
           </div>
         </div>
       </div>
-    </div >);
-}
+    </div>
+  );
+};
 
-export default function Staff({
-  initialIndex, 
-  stafflist
-} :
-{
-  initialIndex: number
-  stafflist: StaffData[]
-}) {
+export default function Staff({ initialIndex, stafflist }: { initialIndex: number; stafflist: StaffData[] }) {
   const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
-  const [currIndex, setIndex] = useIndexState(initialIndex, staffList)
-  const [data, setStaffData] = useState<StaffData>(staffList[currIndex])
+  const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
+  const [data, setStaffData] = useState<StaffData>(staffList[currIndex]);
 
   useEffect(() => {
     console.log(staffList[currIndex]);
@@ -474,24 +485,12 @@ export default function Staff({
 
   return (
     <main>
-      <div className="mx-5 py-5 space-y-5">
-        <section id="staffHeader" className="flex gap-5 items-center justify-between">
-          <SearchBar 
-            key={data.id}
-            staffList={staffList}
-            setIndex={setIndex}
-          />
+      <div className="mx-5 space-y-5 py-5">
+        <section id="staffHeader" className="flex items-center justify-between gap-5">
+          <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} />
           <ADRCPhoneListButton className="flex-initial" />
         </section>
-        <section id="staffInfo">
-          { data.id ?
-            <StaffInfo 
-              key={data.id}
-              staffId={data.id}
-            /> : 
-            <DefaultTab/>
-          }
-        </section>
+        <section id="staffInfo">{data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}</section>
       </div>
     </main>
   );

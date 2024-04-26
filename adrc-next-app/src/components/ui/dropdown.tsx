@@ -25,20 +25,28 @@ export default function Dropdown({
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
   return (
-    <div className={className ? className : "flex gap-3 justify-between"}>
+    <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
       <select
         name={labelName}
         id={labelName}
-        className={"flex-1 h-6 min-w-0 truncate " + (inputStyles ? inputStyles : "")}
+        className={"h-6 min-w-0 flex-1 truncate " + (inputStyles ? inputStyles : "")}
         placeholder={placeholder}
         value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
       >
-        {Object.entries(datalist).map(([id, val], _) => <option key={id} value={byID ? Number(id) : val}>{val}</option>)}
-        {!Object.values(datalist).includes(defaultValue as string) && <option hidden value={defaultValue as string}>{defaultValue}</option>}
+        {Object.entries(datalist).map(([id, val], _) => (
+          <option key={id} value={byID ? Number(id) : val}>
+            {val}
+          </option>
+        ))}
+        {!Object.values(datalist).includes(defaultValue as string) && (
+          <option hidden value={defaultValue as string}>
+            {defaultValue}
+          </option>
+        )}
       </select>
     </div>
   );
