@@ -24,6 +24,13 @@ type Autopsy struct {
 	AddressCity         NullString `json:"address_city"`
 	AddressState        NullString `json:"address_state"`
 	AddressZip          NullString `json:"address_zip"`
+	TimeDied            NullString `json:"time_died" validate:"omitempty"`
+	CauseOfDeath        NullString `json:"cause_of_death" validate:"omitempty"`
+	WhereDied           NullString `json:"where_died" validate:"omitempty"`
+	DeathAutopsyNotes   NullString `json:"death_autopsy_notes" validate:"omitempty"`
+	PatientType         NullString `json:"patient_type"`
+	PatientTypeNote     NullString `json:"patient_type_note"`
+	MortuaryPlans       NullString `json:"mortuary_plans"`
 }
 
 type AutopsyAccessor interface {

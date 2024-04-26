@@ -458,15 +458,8 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   },
 });
 
-export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
-  is_non_adc_autopsy,
-}: {
-  is_non_adc_autopsy: boolean;
-}) => ({
-  is_non_adc_autopsy: {
-    label: "non-ADRC Autopsy",
-    checked: is_non_adc_autopsy,
-  },
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({ non_adc_autopsy }: { non_adc_autopsy: boolean }) => ({
+  non_adc_autopsy: { label: "non-ADRC Autopsy", checked: non_adc_autopsy },
 });
 
 export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
