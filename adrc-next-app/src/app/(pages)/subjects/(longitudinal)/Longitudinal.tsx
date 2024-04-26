@@ -88,14 +88,14 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
   return (
     <div className="flex w-full flex-col py-5">
-      <div className="mb-2 w-full flex-1 rounded border border-black bg-white p-4">
+      <div className="mb-2 rounded border border-black bg-white p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitud Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">
           <Dropdown
             labelName="demographic_consent_version"
-            labelPrompt="Longitude Consent Version"
-            labelStyles="w-fit text-sm pr-3"
+            labelPrompt="Longitude Consent Version:"
+            labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
@@ -106,7 +106,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             inputType="date"
             labelName="demographic_consent_version_date"
             labelPrompt="Signed Date:"
-            labelStyles="w-fit text-sm pr-3"
+            labelStyles="w-fit text-sm pr-2"
             inputStyles="w-[5rem] text-sm border shadow-sm"
             defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
             onChange={changeHandler}
@@ -114,7 +114,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_autopsy_signed"
-            labelPrompt="Autopsy Consent Signed"
+            labelPrompt="Autopsy Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
@@ -125,7 +125,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           {/* MRI */}
           <Dropdown
             labelName="demographic_procedure_agree_consent_imaging_signed"
-            labelPrompt="MRI Consent Signed"
+            labelPrompt="MRI Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
@@ -136,7 +136,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           {/* LP */}
           <Dropdown
             labelName="demographic_procedure_agree_lumbar_puncture_signed"
-            labelPrompt="LP Consent Signed"
+            labelPrompt="LP Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
             datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
@@ -146,8 +146,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         </div>
       </div>
 
-      <div className="w-full flex-row flex-wrap lg:flex">
-        <div className="mb-2 flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
+      <div className="flex-1 flex-row lg:flex lg:flex-wrap">
+        <div className="mb-2 flex w-full flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
           <div className="flex flex-col lg:gap-6 -lg:gap-5">
@@ -215,9 +215,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           </div>
         </div>
 
-        <div className="mb-2 flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
+        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-2/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
-          <div className="flex flex-row -lg:flex-wrap">
+          <div className="flex lg:flex-row -lg:flex-col -lg:flex-wrap">
             <div className="flex flex-1 flex-col">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
@@ -301,7 +301,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
               <hr />
 
-              <div className=" flex flex-col flex-wrap gap-5">
+              <div className=" mt-5 flex flex-col flex-wrap gap-5">
                 <Dropdown
                   labelName="visit_location"
                   labelPrompt="Preferred Visit Location:"
@@ -329,7 +329,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <div className="lg:mx-5 lg:border-l lg:border-black"></div>
 
             <div className="flex flex-1 flex-col">
-              <div className="mb-4 flex ">
+              <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
                   inputType="text"
                   labelName="informant"
