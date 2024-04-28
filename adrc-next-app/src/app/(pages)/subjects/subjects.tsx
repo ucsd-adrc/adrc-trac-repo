@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
+import { HeaderComponent } from "@/components/ui/Header";
 import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
@@ -88,107 +89,33 @@ function Header({
     }
   };
 
+  const headerParams: {
+    subjectDataList: any;
+    handleSearch: any;
+  } = {
+    subjectDataList: subjectDataList,
+    handleSearch: handleSearch,
+  };
+
+  const rightFields = [
+    {
+      labelPrompt: "Subject ID",
+      labelName: "id",
+      inputType: "number",
+      datalist: [],
+      onkeydown: handleIdLookup,
+    },
+    {
+      labelPrompt: "Subject ADRCID",
+      labelName: "adrcid",
+      inputType: "number",
+      datalist: [],
+      onkeydown: handleAdrcLookup,
+    },
+  ];
+
   return (
-    <section className="grid gap-4 bg-charcoal p-2 px-5 lg:grid-cols-5 [&_input]:text-black [&_label]:text-white">
-      <div className="space-y-3 lg:col-span-3">
-        <div id="subjectName" className="flex gap-1">
-          <div id="rowLabels" className="grid grid-rows-2 gap-1">
-            <p className="row row-start-2 w-16 pr-2 text-right text-white">Name</p>
-          </div>
-          <div id="fnameCol" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="first_name"
-              labelPrompt="First"
-              className="grid gap-1"
-              defaultValue={currSubject.first_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-          <div id="mnameCol" className="flex-grow-2 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="middle_name"
-              labelPrompt="Middle"
-              className="grid gap-1"
-              defaultValue={currSubject.middle_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-          <div id="lnameCol" className="flex-grow-3 space-y-1">
-            <FormField
-              inputType="text"
-              labelName="last_name"
-              labelPrompt="Last"
-              className="grid gap-1"
-              defaultValue={currSubject.last_name}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-          <div id="initsCol" className="flex-1 space-y-1">
-            <FormField
-              key={currSubject.initials}
-              inputType="text"
-              labelName="initials"
-              labelPrompt="Initials"
-              className="bg- grid gap-1"
-              defaultValue={currSubject.initials}
-              onBlur={changeHandler}
-              onKeyDown={changeHandler}
-            />
-          </div>
-        </div>
-        <div id="subjectSearch">
-          <FormField
-            inputType="text"
-            labelName="search"
-            labelPrompt="Search"
-            labelStyles="w-16 text-right pr-2"
-            className="flex gap-1"
-            datalistID={subjectDataList.props.id}
-            onChange={handleSearch as ChangeEventHandler}
-            onKeyDown={handleSearch as KeyboardEventHandler}
-          />
-          {subjectDataList}
-        </div>
-      </div>
-      <div className="flex lg:col-span-2">
-        <div id="spacer" className="mr-1 w-16 lg:hidden"></div>
-        <div className="flex-1 space-y-3">
-          <div id="subjectId" className="grid grid-cols-2 gap-1">
-            <FormField
-              inputType="number"
-              labelName="subjId"
-              labelPrompt="Subject ID"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.id)}
-              onKeyDown={handleIdLookup}
-            />
-            <FormField
-              inputType="number"
-              labelName="adrcNum"
-              labelPrompt="Subject ADRCID"
-              labelStyles="whitespace-nowrap rtl:truncate"
-              className="flex gap-1 lg:grid"
-              defaultValue={String(currSubject.adrcid)}
-              onKeyDown={handleAdrcLookup}
-            />
-          </div>
-        </div>
-        <div className="ml-3 space-y-3">
-          <button className="btn btn-padding w-full">
-            <Link target="_blank" href={QUALTRICS_URL}>
-              Add Subject
-            </Link>
-          </button>
-          <ContactsButton />
-        </div>
-      </div>
-    </section>
+    <HeaderComponent data={currSubject} changeHandler={changeHandler} params={headerParams} rightFields={rightFields} />
   );
 }
 
