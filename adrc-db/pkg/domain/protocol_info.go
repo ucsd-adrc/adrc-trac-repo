@@ -45,9 +45,9 @@ type ProtocolInfo struct {
 	RequireNeuropsychTesting   NullBool  `json:"require_neuropsych_testing"`
 	RequireLumbarPuncture      NullBool  `json:"require_lumbar_puncture"`
 	RequirePetTau              NullBool  `json:"require_pet_tau"`
-	TauPetTracers              NullBool  `json:"tau_pet_tracers"`
+	TauPetTracers              string  	 `json:"tau_pet_tracers"`
 	RequirePetAmyloid          NullBool  `json:"require_pet_amyloid"`
-	AmyloidPetTracers          NullBool  `json:"amyloid_pet_tracers"`
+	AmyloidPetTracers          string  	 `json:"amyloid_pet_tracers"`
 	RequireSkinBiopsy          NullBool  `json:"require_skin_biopsy"`
 	RequireBrainAutopsy        NullBool  `json:"require_brain_autopsy"`
 	RequireOther               NullBool  `json:"require_other"`

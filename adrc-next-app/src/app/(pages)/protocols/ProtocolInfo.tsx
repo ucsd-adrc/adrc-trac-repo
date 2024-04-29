@@ -1,6 +1,6 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { COMBOS, CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU, CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID} from "@/app/constants";
+import { COMBOS, CHECK_OPTIONS_DIAGNOSIS_MAP, CHECK_OPTIONS_LANGUAGE_MAP, CHECK_OPTIONS_PROCEDURES_MAP, ENDPOINTS, RADIO_ADRC_ENROLL_IS_NECESSARY_MAP, CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU, CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID, ENUM_TAU_PET_TRACERS, ENUM_AMPLOID_PET_TRACERS} from "@/app/constants";
 import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName} from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
@@ -404,7 +404,7 @@ export function ProtocolInfo({
                 labelPrompt="Tau PET Tracers"
                 labelStyles="w-[8rem]"
                 inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
-                datalist={protocolInfoData.tau_pet_tracers}
+                datalist={ENUM_TAU_PET_TRACERS}
                 defaultValue={protocolInfoData.tau_pet_tracers}
                 onChange={changeHandler}
               />
@@ -425,7 +425,7 @@ export function ProtocolInfo({
                 labelPrompt="Amyloid PET Tracers"
                 labelStyles="w-[10rem]"
                 inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
-                datalist={protocolInfoData.amyloid_pet_tracers}
+                datalist={ENUM_AMPLOID_PET_TRACERS}
                 defaultValue={protocolInfoData.amyloid_pet_tracers}
                 onChange={changeHandler}
               />

@@ -217,6 +217,22 @@ export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   16: "Downs Syndrome"
 } as const
 
+export const ENUM_TAU_PET_TRACERS = {
+  0: "",
+  1: "Flortaucipir (AV-1451)",
+  2: "MK-6240",
+  3: "PI-2620",
+  4: "RO948",
+} as const
+
+export const ENUM_AMPLOID_PET_TRACERS = {
+  0: "",
+  1: "Florbetapir (Amyvid)",
+  2: "Florbetaben (Neuraceq)",
+  3: "Flutemetamol (Vizamyl)",
+  4: "PiB (Pittsburgh Compound B)",
+} as const
+
 export const ENUM_PLACEHOLDER = {
   0: ""
 } as const
