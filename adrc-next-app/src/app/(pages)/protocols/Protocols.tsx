@@ -200,12 +200,19 @@ export default function Protocols({
         setIndex={setIndexState}
         changeHandler={handleChange}
       />
-      <Navigator<ALLOWED_PROTOCOL_TABS>
-        defaultTab={currProtocol.id ? "Protocol Info" : ""}
-        tabMappings={PROTOCOL_TABS}
-        className="px-5"
-        selectionClass="mt-5 p-5"
-      />
+      {currProtocol.id !== 0 ? (
+        <Navigator<ALLOWED_PROTOCOL_TABS>
+          id={currProtocol.id}
+          defaultTab={currProtocol.id ? "Protocol Info" : ""}
+          tabMappings={PROTOCOL_TABS}
+          className="px-5"
+          selectionClass="mt-5 p-5"
+        />
+      ) : (
+        <div className="p-5">
+          <DefaultTab />
+        </div>
+      )}
     </main>
   );
 }
