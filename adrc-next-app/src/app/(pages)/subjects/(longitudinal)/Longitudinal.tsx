@@ -221,66 +221,29 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <div className="flex flex-1 flex-col">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
-                <div className="text-sm font-bold ">Enrollment Date:</div>
+                <div className="w-[8rem] text-sm">Enrollment Date:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
-                    inputType="text"
-                    labelName="anniversary_mo"
-                    labelPrompt="Month:"
-                    labelStyles="w-fit text-sm pr-3"
-                    inputStyles="lg:w-[3rem] text-sm border shadow-sm"
-                    defaultValue={subjectLongitudinal["anniversary_mo"]}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
-                    className="flex flex-1"
-                  />
-                  <FormField
-                    inputType="text"
-                    labelName="anniversary_day"
-                    labelPrompt="Day:"
-                    labelStyles="w-fit text-sm pr-3"
-                    inputStyles="lg:w-[3rem] text-sm border shadow-sm"
-                    defaultValue={subjectLongitudinal["anniversary_day"]}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
-                    className="flex flex-1"
-                  />
-                  <FormField
-                    inputType="text"
-                    labelName="anniversary_yr"
-                    labelPrompt="Year:"
-                    labelStyles="w-fit text-sm pr-3"
-                    inputStyles="lg:w-[4rem] text-sm border shadow-sm"
-                    defaultValue={subjectLongitudinal["anniversary_yr"]}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
+                    inputType="date"
+                    labelName=""
+                    labelPrompt=""
+                    labelStyles="w-fit text-sm"
+                    inputStyles="w-[5rem] text-sm border shadow-sm"
+                    onChange={changeHandler}
                     className="flex flex-1"
                   />
                 </div>
               </div>
               <div className="my-5 flex flex-row gap-3">
-                <div className="text-sm font-bold ">Next Appointment:</div>
+                <div className="w-[8rem] text-sm">Next Appointment:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <FormField
-                    inputType="text"
-                    labelName="next_appointment_mo"
-                    labelPrompt="Month:"
-                    labelStyles="w-fit text-sm pr-3"
-                    inputStyles="lg:w-[4rem] text-sm border shadow-sm"
-                    defaultValue={subjectLongitudinal["next_appointment_mo"]}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
-                    className="flex flex-1"
-                  />
-                  <FormField
-                    inputType="text"
-                    labelName="next_appointment_yr"
-                    labelPrompt="Year:"
-                    labelStyles="w-fit text-sm pr-3"
-                    inputStyles="lg:w-[6rem] text-sm border shadow-sm"
-                    defaultValue={subjectLongitudinal["next_appointment_yr"]}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
+                    inputType="date"
+                    labelName=""
+                    labelPrompt=""
+                    labelStyles="w-fit text-sm"
+                    inputStyles="w-[5rem] text-sm border shadow-sm"
+                    onChange={changeHandler}
                     className="flex flex-1"
                   />
                 </div>
@@ -290,12 +253,12 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   inputType="text"
                   labelName="adrc_year"
                   labelPrompt="Next ADRC Year #:"
-                  labelStyles="w-[7rem] text-sm pr-3"
-                  inputStyles=" w-[8rem] text-sm border shadow-sm"
+                  labelStyles="w-[8rem] text-sm"
+                  inputStyles="text-sm border shadow-sm"
                   defaultValue={""}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  className="flex flex-1"
+                  className="flex flex-1 gap-3"
                 />
               </div>
 
