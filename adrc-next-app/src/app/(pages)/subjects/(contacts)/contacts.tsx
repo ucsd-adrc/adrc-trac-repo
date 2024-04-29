@@ -274,7 +274,7 @@ export function PopupWindow({
                     />
                   </div>
                 </div>
-                <div className="flex flex-col gap-2 justify-end">
+                <div className="flex flex-col justify-end gap-2">
                   <Dropdown
                     labelName={"is_mailing_address_combo"}
                     labelPrompt={"Send ADRC Mail Here"}
@@ -286,7 +286,7 @@ export function PopupWindow({
                     className="flex-2 flex justify-end align-bottom"
                   />
 
-                  {(state !== "Subject") && (
+                  {state !== "Subject" && (
                     <Dropdown
                       labelName="live_with_subject"
                       labelPrompt="Living with subject"
@@ -310,7 +310,7 @@ export function PopupWindow({
                   <FormField
                     inputType="text"
                     labelName="email_primary"
-                    labelPrompt="Email 1"
+                    labelPrompt="Email"
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                     inputStyles="text-sm border border-sm shadow-sm"
@@ -325,7 +325,7 @@ export function PopupWindow({
                     datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
-                    className="flex flex-2"
+                    className="flex-2 flex"
                     defaultValue={Number(currContacts["include_in_email_blasts"])}
                     byID
                   />
