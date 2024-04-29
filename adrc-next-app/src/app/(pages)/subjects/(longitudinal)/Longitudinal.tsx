@@ -235,6 +235,20 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 </div>
               </div>
               <div className="my-5 flex flex-row gap-3">
+                <div className="w-[8rem] text-sm">Last Visit Date:</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-4">
+                  <FormField
+                    inputType="date"
+                    labelName=""
+                    labelPrompt=""
+                    labelStyles="w-fit text-sm"
+                    inputStyles="w-[5rem] text-sm border shadow-sm"
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
+              </div>
+              <div className="mb-5 flex flex-row gap-3">
                 <div className="w-[8rem] text-sm">Next Appointment:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <FormField
