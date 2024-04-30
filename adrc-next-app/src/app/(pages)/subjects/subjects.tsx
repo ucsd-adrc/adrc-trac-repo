@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Link from "next/link";
 
@@ -9,10 +9,18 @@ import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
-import { Medical} from "./(med_record)/med_record";
+import { Medical } from "./(med_record)/med_record";
 
 import { Cognitive } from "./(cognitive)/cognitive";
-import { ChangeEventHandler, Dispatch, KeyboardEventHandler, SetStateAction, useEffect, useMemo, useState } from "react";
+import {
+  ChangeEventHandler,
+  Dispatch,
+  KeyboardEventHandler,
+  SetStateAction,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { getInitials, generateChangeHandler, getSubjectSearchName, generateSearchHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
 import { StaffData, SubjectData, ProtocolData } from "@/lib/types";
@@ -20,8 +28,6 @@ import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
-
-
 
 function Header({
   currIndex,
@@ -33,61 +39,61 @@ function Header({
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
-  setIndex: Dispatch<SetStateAction<number>>
-  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void
+  setIndex: Dispatch<SetStateAction<number>>;
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
 }) {
   // <datalist> used by <input> for searching by SubjectName
-  const subjectDataList = useMemo(() => (
-    <datalist id="subjectSearchList" className="w-full absolute">
-      {
-        subjectList.map(subject => {
-          const subjectName = getSubjectSearchName(subject)
-          return <option key={subjectName} value={subjectName} />
-        })
-      }
-    </datalist>),
-    [subjectList]
-  )
+  const subjectDataList = useMemo(
+    () => (
+      <datalist id="subjectSearchList" className="absolute w-full">
+        {subjectList.map((subject) => {
+          const subjectName = getSubjectSearchName(subject);
+          return <option key={subjectName} value={subjectName} />;
+        })}
+      </datalist>
+    ),
+    [subjectList],
+  );
 
-  console.log(subjectList)
-  
+  console.log(subjectList);
+
   // handle search for subject name
   const handleSearch = generateSearchHandler({
     searchList: subjectList,
     searchNameResolver: getSubjectSearchName,
     setIndex: setIndex,
-  })
+  });
 
   // handle lookups by SubjectID and ADRC#
   const handleIdLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter') {
-      const id = (event.target as HTMLInputElement).valueAsNumber
-      const ind = subjectList.findIndex(subject => subject.id === id)
+    if (event.key === "Enter") {
+      const id = (event.target as HTMLInputElement).valueAsNumber;
+      const ind = subjectList.findIndex((subject) => subject.id === id);
       if (ind != -1) {
-        setIndex(ind)
+        setIndex(ind);
       }
     }
-  }
+  };
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter') {
-      const adrcid = (event.target as HTMLInputElement).valueAsNumber
+    if (event.key === "Enter") {
+      const adrcid = (event.target as HTMLInputElement).valueAsNumber;
       if (adrcid < 0) {
-        return
+        return;
       }
 
-      const ind = subjectList.findIndex(subject => subject.adrcid === adrcid)
+      const ind = subjectList.findIndex((subject) => subject.adrcid === adrcid);
       if (ind != -1) {
-        setIndex(ind)
+        setIndex(ind);
       }
     }
-  }
+  };
 
   return (
-    <section className="px-5 p-2 grid lg:grid-cols-5 gap-4 bg-charcoal [&_label]:text-white [&_input]:text-black">
-      <div className="lg:col-span-3 space-y-3">
+    <section className="grid gap-4 bg-charcoal p-2 px-5 lg:grid-cols-5 [&_input]:text-black [&_label]:text-white">
+      <div className="space-y-3 lg:col-span-3">
         <div id="subjectName" className="flex gap-1">
           <div id="rowLabels" className="grid grid-rows-2 gap-1">
-            <p className="row row-start-2 text-right w-16 pr-2 text-white">Name</p>
+            <p className="row row-start-2 w-16 pr-2 text-right text-white">Name</p>
           </div>
           <div id="fnameCol" className="flex-grow-3 space-y-1">
             <FormField
@@ -128,7 +134,7 @@ function Header({
               inputType="text"
               labelName="initials"
               labelPrompt="Initials"
-              className="grid gap-1 bg-"
+              className="bg- grid gap-1"
               defaultValue={currSubject.initials}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
@@ -149,8 +155,8 @@ function Header({
           {subjectDataList}
         </div>
       </div>
-      <div className="lg:col-span-2 flex">
-        <div id="spacer" className="w-16 mr-1 lg:hidden"></div>
+      <div className="flex lg:col-span-2">
+        <div id="spacer" className="mr-1 w-16 lg:hidden"></div>
         <div className="flex-1 space-y-3">
           <div id="subjectId" className="grid grid-cols-2 gap-1">
             <FormField
@@ -175,10 +181,7 @@ function Header({
         </div>
         <div className="ml-3 space-y-3">
           <button className="btn btn-padding w-full">
-            <Link
-              target="_blank"
-              href={QUALTRICS_URL}
-            >
+            <Link target="_blank" href={QUALTRICS_URL}>
               Add Subject
             </Link>
           </button>
@@ -193,51 +196,57 @@ export function Subjects({
   subjectlist,
   stafflist,
   initialIndex,
-  protocollist
+  protocollist,
 }: {
   subjectlist: SubjectData[];
   stafflist: StaffData[];
   initialIndex: number;
   protocollist: ProtocolData[];
 }) {
-  
-  const [subjectList, setSubjectList] = useState(subjectlist)
-  const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList)
-  const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex])
+  const [subjectList, setSubjectList] = useState(subjectlist);
+  const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList);
+  const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex]);
 
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
-    currSubject, 
-    subjectlist, 
-    currIndex, 
-    ENDPOINTS.subjects, 
+    currSubject,
+    subjectlist,
+    currIndex,
+    ENDPOINTS.subjects,
     (data: SubjectData) => {
-      data.initials = getInitials(data)
-    }, 
-    setSubjectList
-  )
+      data.initials = getInitials(data);
+    },
+    setSubjectList,
+  );
 
   useEffect(() => {
     console.log(subjectList[currIndex]);
     setSubject(subjectList[currIndex]);
-  }, [currIndex, subjectList])
+  }, [currIndex, subjectList]);
 
   const SUBJECT_TABS = {
-    "": () => <DefaultTab/>,
+    "": () => <DefaultTab />,
     "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
-    "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id}/>,
-    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id}/>,
-    "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id}/>,
-    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id}/>,
-    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id}/>,
+    "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id} />,
+    "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id} />,
+    "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id} />,
+    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id} />,
+    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id} />,
     "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
-    "Protocols Assigned": () => <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} protocolList={protocollist} key={currSubject.id}/>,
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist}/>,
+    "Protocols Assigned": () => (
+      <ProtocolsAssigned
+        subject_id={currSubject.id}
+        currSubject={currSubject}
+        protocolList={protocollist}
+        key={currSubject.id}
+      />
+    ),
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist} />,
   } as const;
   type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
   return (
-    <main className="sm:overflow-auto min-w-[640px]">
+    <main className="min-w-[640px] sm:overflow-auto">
       <Header
         key={currSubject.first_name + currSubject.last_name}
         currIndex={currIndex}
@@ -252,6 +261,7 @@ export function Subjects({
         tabMappings={SUBJECT_TABS}
         className="px-5"
         selectionClass="p-5"
+        id={currSubject.id}
       />
     </main>
   );

@@ -105,7 +105,7 @@ func (nb NullBool) MarshalJSON() ([]byte, error) {
 	if nb.Valid {
 		return json.Marshal(nb.Bool)
 	}
-	return json.Marshal(nil)
+	return json.Marshal(2)
 }
 
 func (nb *NullBool) UnmarshalJSON(data []byte) error {
@@ -130,6 +130,11 @@ func (nb *NullBool) UnmarshalJSON(data []byte) error {
 	if i == 1 {
 		nb.Valid = true
 		nb.Bool = true
+		return nil
+	}
+	if i == 2 {
+		nb.Valid = false
+		nb.Bool = false
 		return nil
 	}
 
