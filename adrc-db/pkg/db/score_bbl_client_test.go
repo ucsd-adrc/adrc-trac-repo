@@ -57,7 +57,7 @@ func TestScoreBblClient_Create(t *testing.T) {
 	}{
 		{
 			name:            	"Subject 1 - scoreBbl entry (cog_comment -> 'comment')",
-			scoreBbl: 			domain.ScoreBbl{Cog_comment: domain.NewNullString("comment")},
+			scoreBbl: 			domain.ScoreBbl{Subject_id: 1, Cog_comment: domain.NewNullString("comment")},
 			wantErr:         	false,
 		},
 	}

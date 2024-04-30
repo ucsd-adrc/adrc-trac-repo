@@ -141,12 +141,12 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][][]string{
 		subjectTablename:       {{"id", "subject_id"}},
 		subjectScreenTableName: {{"id", "id"}},
-	}, true)
+	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
+		return -1, fmt.Errorf("subjectCognitiveClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	return newIDMap[subjectScreenTableName], nil
 }
 
 // ReadBySubjectID implements domain.SubjectCognitiveAccessor.

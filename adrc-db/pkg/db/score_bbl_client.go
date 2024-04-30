@@ -59,22 +59,27 @@ type scoreBblClient struct {
 
 // Create implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
+	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	newIDMap, err := ProcessMultiTableInsert(*tx, scoreBbl, map[string][][]string{
-		scoreBblTablename:       {{"id", "subject_id"}},
-	}, true)
+	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
 	if err != nil {
-		return -1, fmt.Errorf("scoreBbl.Create: %s", err)
+		return -1, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
 	}
 
-	var newID int64
-	for tbl := range newIDMap {
-		newID = newIDMap[tbl]
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, scoreBbl); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
 	}
-	return newID, nil
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
+	}
 
-	// panic("unimplemented")
+	return id, nil
 }
 
 func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
