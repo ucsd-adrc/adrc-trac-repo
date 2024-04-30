@@ -347,9 +347,9 @@ export default function DataTable<TData extends { id: number }>({
           >
             +
           </button>
-        }
+        )}
         { 
-          showPopup && 
+          showPopup && (
           <PopUp 
             togglePopup={(show: boolean) => setShowPopup(show)} 
             setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
