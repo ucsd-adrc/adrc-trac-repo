@@ -46,4 +46,5 @@ ADD COLUMN require_pet_amyloid         BOOLEAN,
 ADD COLUMN require_skin_biopsy         BOOLEAN,
 ADD COLUMN require_brain_autopsy       BOOLEAN,
 ADD COLUMN require_other               BOOLEAN,
-ADD COLUMN require_other_note          VARCHAR(255);
+ADD COLUMN require_other_note          VARCHAR(255),
+ADD COLUMN require_pwv                 BOOLEAN;
