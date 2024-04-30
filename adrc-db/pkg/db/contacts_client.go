@@ -15,8 +15,6 @@ SELECT
 	subject_id,
 	contact_type,
 	relationship_with_subject,
-	relationship_duration,
-	live_alone,
 	live_with_subject,
 	is_mailing_address_combo,
 	agree_contact_for_scheduling_combo,
@@ -24,11 +22,8 @@ SELECT
 	first_name,
 	middle_name,
 	last_name,
-	facility_type,
 	salutation,
-	salutation_2,
 	include_in_email_blasts,
-	organization_company,
 	address_street1,
 	address_street2,
 	address_city,
@@ -37,11 +32,10 @@ SELECT
 	comment,
 	email_primary,
 	email_secondary,
-	tel_home,
-	tel_work,
-	tel_mobile,
-	tel_other,
-	preferred_phone
+	phone_primary,
+	phone_primary_mobile,
+	phone_alt,
+	phone_alt_mobile
 `
 
 var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)

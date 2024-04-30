@@ -40,9 +40,7 @@ SELECT
 	COALESCE(subject_mmse_max, 0)           AS subject_mmse_max,
 	COALESCE(subject_moca_min, 0)           AS subject_moca_min,
 	COALESCE(subject_moca_max, 0)           AS subject_moca_max,
-	subject_lang_english,
-	subject_lang_spanish,
-	subject_lang_bilingual,
+	COALESCE(combo_subject_language, '')    AS combo_subject_language,
 	COALESCE(scanner_type_combo, '')        AS scanner_type_combo,
 	COALESCE(scanner_location, '')          AS scanner_location,
 	require_blood_work,
@@ -54,7 +52,8 @@ SELECT
 	require_skin_biopsy,
 	require_brain_autopsy,
 	require_other,
-	COALESCE(require_other_note, '')        AS require_other_note
+	COALESCE(require_other_note, '')        AS require_other_note,
+	require_pwv
 `
 
 var protocolInfoQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", protocolInfoSelectClause, protocolTablename, orderClause)

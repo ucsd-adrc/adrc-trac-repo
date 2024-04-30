@@ -1,9 +1,5 @@
-import { ColumnDef } from "@tanstack/react-table"
+import { ColumnDef } from "@tanstack/react-table";
 
-export interface AdministrationData {
-  
-}
+export interface AdministrationData {}
 
-export const columns: ColumnDef<AdministrationData>[] = [
-  
-]
+export const columns: ColumnDef<AdministrationData>[] = [];

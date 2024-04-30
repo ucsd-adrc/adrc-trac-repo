@@ -48,7 +48,6 @@ var labLpSelectClause = fmt.Sprintf(`%s
 var labPwvSelectClause = fmt.Sprintf(`%s
 	test_date,
 	adrc_visit 				AS adrc_visit,
-	status					AS status,
 	notes   				AS notes
 `, subjectLabSelectClause)
 

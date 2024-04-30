@@ -1,7 +1,9 @@
 package api_test
 
 import (
+	"database/sql"
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"reflect"
 	"testing"
@@ -199,4 +201,108 @@ func TestStaffHandler_GetAllStaff(t *testing.T) {
 	// 		ValidateHandlerResponse(tc, t)
 	// 	})
 	// }
+}
+
+func TestStaffHandler_PatchStaff(t *testing.T) {
+	client := db.NewStaffClient(testMgr.dbClient)
+	handler := api.NewStaffHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[5 null int conv check] id:1 (staff_location_id => null): success",
+			id:       1,
+			payload:  map[string]interface{}{"staff_location_id": nil},
+			expected: map[string]interface{}{"staff_location_id": domain.NewNullInt64(0)},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.StaffRoute, "PATCH", tc.payload, params, t)
+			handler.PatchStaff(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.Staff](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
+func TestStaffHandler_PostStaff(t *testing.T) {
+	client := db.NewStaffClient(testMgr.dbClient)
+	handler := api.NewStaffHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[date upload check] id:3 (outreach_visit_date => TestDate): success",
+			id:       3,
+			payload:  map[string]interface{}{"first_name": "Jonathan", "last_name": "Joestar", "outreach_visit_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[bool upload check] id:3 (is_from_ucsd => true): success",
+			id:       3,
+			payload:  map[string]interface{}{"first_name": "Jonathan", "last_name": "Joestar", "is_from_ucsd": true},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:3 (department => something something): success",
+			id:       3,
+			payload:  map[string]interface{}{"first_name": "Jonathan", "last_name": "Joestar", "department": domain.NewNullString("something something")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"subject_id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.StaffRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_staff"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostStaff(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.Staff](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
+		})
+	}
 }

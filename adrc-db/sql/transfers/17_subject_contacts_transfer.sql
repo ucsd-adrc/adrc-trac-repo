@@ -2,8 +2,6 @@ UPDATE adrc.tbl_subject_contacts AS dest
 SET
     contact_type                        = src.subject_contact_address1_type,
     relationship_with_subject           = src.subject_contact_type,
-    relationship_duration               = src.subject_contact_relationship_duration,
-    live_alone                          = src.subject_contact_live_alone,
     live_with_subject                   = src.subject_contact_live_with_subject,
     is_mailing_address_combo            = src.subject_contact_mailing_address,
     agree_contact_for_scheduling_combo  = src.contact_for_scheduling,
@@ -11,11 +9,8 @@ SET
     first_name                          = src.subject_contact_fname,
     middle_name                         = src.subject_contact_mname,
     last_name                           = src.subject_contact_lname,
-    facility_type                       = src.subject_contact_facility_type,
     salutation                          = src.subject_title_salutation,
-    salutation_2                        = src.subject_title_salutation_2,
     include_in_email_blasts             = src.include_in_email_blasts,
-    organization_company                = src.subject_contact_organization_company,
     address_street1                     = src.subject_contact_address1_street1,
     address_street2                     = src.subject_contact_address1_street2,
     address_city                        = src.subject_contact_address1_city,
@@ -23,11 +18,7 @@ SET
     address_zip                         = src.subject_contact_address1_zip,
     comment                             = src.subject_contact_comment,
     email_primary                       = src.subject_contact_email_primary,
-    email_secondary                     = src.subject_contact_email_secondary,
-    tel_home                            = src.subject_contact_tel_home,
-    tel_work                            = src.subject_contact_tel_work,
-    tel_mobile                          = src.subject_contact_tel_mobile,
-    tel_other                           = src.subject_contact_tel_fax,
-    preferred_phone                     = src.subject_contact_preferred_phone
+    email_secondary                     = src.subject_contact_email_secondary
+
 FROM transfer.tbl_subject_contacts AS src
 WHERE dest.id = src.newcontactinfo_rec_id;
