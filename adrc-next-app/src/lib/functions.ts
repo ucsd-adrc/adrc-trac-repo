@@ -5,16 +5,15 @@ import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
 export function getRefPhysicianName(data: NamedData) {
-    return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`
+  return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
 export function getRefPhysicianIdName(data: StaffData) {
-  return {id: data.id,
-          name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`}
+  return { id: data.id, name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` };
 }
 
 export function getClinicianName(data: NamedData) {
-  return `${data.last_name}, ${data.first_name} ${data.credentials}`
+  return `${data.last_name}, ${data.first_name} ${data.credentials}`;
 }
 
 export function getInitials(data: NamedData) {
@@ -25,9 +24,7 @@ export function getInitials(data: NamedData) {
 }
 
 export function getSubjectSearchName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[])
-    .filter((a) => a)
-    .join(" ");
+  return ([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ");
 }
 
 export function getProtocolSearchName(data: { id: number; title: string }) {
@@ -38,7 +35,7 @@ export function getStaffSearchName(data: StaffData) {
   return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
-// TODO: replace all one-off instances of getData 
+// TODO: replace all one-off instances of getData
 // TODO: consolidate similar parts together
 export async function getData<Data>(
   endpoint: ValueOf<typeof ENDPOINTS>,
@@ -46,30 +43,27 @@ export async function getData<Data>(
   params?: Record<string, string>,
 ) {
   // Prepare URL params
-  const paramStr = params ? `?${new URLSearchParams(params)}` : ''
-  const url = `${endpoint}${paramStr}`
-  const datalist = [defaultData]
+  const paramStr = params ? `?${new URLSearchParams(params)}` : "";
+  const url = `${endpoint}${paramStr}`;
+  const datalist = [defaultData];
 
   // async fetch
   // log network errs (next conditional handles return on failure)
-  const response = await fetch(
-    url,
-    { cache: "no-cache"}
-  ).catch(err => console.log(err))
+  const response = await fetch(url, { cache: "no-cache" }).catch((err) => console.log(err));
 
   // log no response
   if (!response) {
-    console.log(`Failure: No response from ${url}`)
-    return datalist
+    console.log(`Failure: No response from ${url}`);
+    return datalist;
   }
 
   // log unsuccessful requests
   if (!response.ok) {
-    console.log(`Failed to fetch ${url} w/ status: ${response.status}`)
-    return datalist
+    console.log(`Failed to fetch ${url} w/ status: ${response.status}`);
+    return datalist;
   }
 
-  // retrieve entire JSON response 
+  // retrieve entire JSON response
   // (might elaborate on what to do w/ total+offset info later)
   const json: Promise<{
     data: Data[];
@@ -83,92 +77,93 @@ export async function getData<Data>(
 
 // TODO: consolidate similar parts together
 export async function getDataByID<Data>(
-  id: number | string, 
-  endpoint: ValueOf<typeof ENDPOINTS>, 
+  id: number | string,
+  endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
 ) {
   // Prepare ID targetting URL
-  const paramStr = params ? `?${new URLSearchParams(params)}` : ''
-  const url = `${endpoint}/${id}${paramStr}`
+  const paramStr = params ? `?${new URLSearchParams(params)}` : "";
+  const url = `${endpoint}/${id}${paramStr}`;
 
   // async fetch
   // log network errs (next conditional handles return on failure)
-  const response = await fetch(
-    url,
-    { cache: "no-cache"}
-  ).catch(err => console.log(err))
+  const response = await fetch(url, { cache: "no-cache" }).catch((err) => console.log(err));
 
   // log unsuccessful requests
   // return defaultData on failure
   if (!response?.ok) {
-    console.log(`Failed to fetch ${url}: ${response?.status}`)
-    return [defaultData]
+    console.log(`Failed to fetch ${url}: ${response?.status}`);
+    return [defaultData];
   }
 
   // retrieve entire JSON resonse (might elaborate on what to do w/ total+offset info later)
-  const json: Promise<{ data: Data[] }> = await response?.json()
+  const json: Promise<{ data: Data[] }> = await response?.json();
 
   // retrieve data from response
-  const data = (await json)?.data
+  const data = (await json)?.data;
 
   // check for empty list (return default otherwise)
   if (!data.length) {
-    return [defaultData]
+    return [defaultData];
   }
 
   // return serversideprop (data)
-  return data
+  return data;
 }
 
 export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, isLocal = false) {
-    const { name, value, checked, type } = (event.target as HTMLInputElement)
-    const newVal = (() => {
-      switch (type) {
-        case 'checkbox':
-          return checked
-        case 'select-one':
-          if (/^\d+$/.test(value)) {
-            return Number(value) > 0 ? Number(value) : null
-          }
-          return String(value)
-        case 'number':
-        case 'radio':
-          return Number(value)
-        case 'date':
-          return isLocal ? value : `${value}T00:00`
-        default:
-          return value
-      }
-    })()
+  const { name, value, checked, type } = event.target as HTMLInputElement;
+  const newVal = (() => {
+    switch (type) {
+      case "checkbox":
+        return checked;
+      case "select-one":
+        if (/^\d+$/.test(value)) {
+          return Number(value) > 0 ? Number(value) : null;
+        }
+        return String(value);
+      case "number":
+      case "radio":
+        return Number(value);
+      case "date":
+        return isLocal ? value : `${value}T00:00`;
+      default:
+        return value;
+    }
+  })();
 
-    return [ name, newVal ]
+  return [name, newVal];
 }
 
 export function parseEvent<Data extends { id: number }>(
   currData: Data,
   event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
 ) {
-    // require "Enter" if Keyboard event
-    if (event.type === 'keydown' && (event as React.KeyboardEvent).key !== 'Enter') {
-      return []
-    }
+  // require "Enter" if Keyboard event
+  if (event.type === "keydown" && (event as React.KeyboardEvent).key !== "Enter") {
+    return [];
+  }
 
-    // require "ctrl+Enter" for textarea elements
-    if (event.type === 'keydown' && (event.target as HTMLInputElement).type === 'textarea' && !(event as React.KeyboardEvent).ctrlKey) {
-      return []
-    }
+  // require "ctrl+Enter" for textarea elements
+  if (
+    event.type === "keydown" &&
+    (event.target as HTMLInputElement).type === "textarea" &&
+    !(event as React.KeyboardEvent).ctrlKey
+  ) {
+    return [];
+  }
 
-    // otherwise, trigger on any Focus (blur) event
-    const [name, newVal] = parseChange(event)
-    const fieldname = (name as keyof Data)
+  // otherwise, trigger on any Focus (blur) event
+  const [name, newVal] = parseChange(event);
+  const fieldname = name as keyof Data;
 
-    // require change to target to trigger update
-    if (currData[fieldname] === newVal) {
-      return []
-    }
+  // require change to target to trigger update
+  if (currData[fieldname] === newVal) {
+    return [];
+  }
 
-    return [fieldname, newVal]
+  return [fieldname, newVal];
 }
 
 // Generate a custom change handler for any input fields
@@ -179,75 +174,71 @@ export function generateChangeHandler<Data extends { id: number }>(
   endpoint: ValueOf<typeof ENDPOINTS>,
   handleUniqueFieldUpdates: (data: Data) => void,
   setDataList: Dispatch<SetStateAction<Data[]>>,
-  tags?: string[]
+  tags?: string[],
 ): (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => undefined {
   return (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    const [fieldname, newVal] = parseEvent(currData, event) as [keyof Data, Data[keyof Data]]
+    const [fieldname, newVal] = parseEvent(currData, event) as [keyof Data, Data[keyof Data]];
     if (!fieldname) {
-      return
+      return;
     }
 
-    setDataList(dataList.map((data, ind) => {
-      // modifications only apply to current data (by index)
-      if (ind !== currIndex) {
-        return data;
-      }
+    setDataList(
+      dataList.map((data, ind) => {
+        // modifications only apply to current data (by index)
+        if (ind !== currIndex) {
+          return data;
+        }
 
-      // use spread operator to deep copy, modifying the changed field
-      const newData = {
-        ...data,
-        [fieldname]: newVal,
-      }
+        // use spread operator to deep copy, modifying the changed field
+        const newData = {
+          ...data,
+          [fieldname]: newVal,
+        };
 
-      // handle any unique field updates (e.g. subject.initial generation)
-      handleUniqueFieldUpdates(newData)
+        // handle any unique field updates (e.g. subject.initial generation)
+        handleUniqueFieldUpdates(newData);
 
-      // push changes to db using passed in endpoint's PATCH handler
-      fetch(`${endpoint}/${currData.id}`,
-        {
+        // push changes to db using passed in endpoint's PATCH handler
+        fetch(`${endpoint}/${currData.id}`, {
           method: "PATCH",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify({ [fieldname]: newVal })
-        }
-      )
-        .catch(err => console.log(err))
-        .then(res => {
-          if (!res?.ok) {
-            console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`)
-          } else {
-            console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`)
-          }
-          tags?.forEach(tag => revalidateTag(tag))
+          body: JSON.stringify({ [fieldname]: newVal }),
         })
+          .catch((err) => console.log(err))
+          .then((res) => {
+            if (!res?.ok) {
+              console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`);
+            } else {
+              console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`);
+            }
+            tags?.forEach((tag) => revalidateTag(tag));
+          });
 
-      // map to data w/ changes to field + unique field updates (e.g. generated initials)
-      return newData
-    }))
-  }
+        // map to data w/ changes to field + unique field updates (e.g. generated initials)
+        return newData;
+      }),
+    );
+  };
 }
 
-export function generateSearchHandler<Data extends {id: number }>({
+export function generateSearchHandler<Data extends { id: number }>({
   searchList,
   searchNameResolver,
   setIndex,
 }: {
   searchList: Data[];
   searchNameResolver: (data: Data) => string;
-  setIndex: Dispatch<SetStateAction<number>>,
+  setIndex: Dispatch<SetStateAction<number>>;
 }) {
   return (event: KeyboardEvent | ChangeEvent) => {
     // Require "Enter" for KeyboardEvents
     if (event.type === "keydown" && (event as KeyboardEvent).key !== "Enter") return;
 
     // find index of first match using case-insensitive substring search
-    const val = (event.target as HTMLInputElement).value
-    const ind = searchList.findIndex(
-      (data) => searchNameResolver(data)
-        .toLowerCase()
-        .includes(val.toLowerCase())
-    )
+    const val = (event.target as HTMLInputElement).value;
+    const ind = searchList.findIndex((data) => searchNameResolver(data).toLowerCase().includes(val.toLowerCase()));
 
     // Require at least one match
     if (ind === -1) return;
@@ -262,5 +253,5 @@ export function generateSearchHandler<Data extends {id: number }>({
     setIndex(ind);
 
     (event.target as HTMLInputElement).value = "";
-  }
+  };
 }

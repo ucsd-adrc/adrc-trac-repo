@@ -5,16 +5,14 @@ import (
 )
 
 type SubjectRegistry struct {
-	ID                                          int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
-	ExcludeAll                                  Bool       `tbl:"tbl_recruitment" json:"exclude_all_protocols"`
-	ExcludeProtocolsDate                        NullDate   `tbl:"tbl_recruitment" json:"exclude_all_date" validate:"omitempty"`
-	ExcludeProtocolsReason                      NullString `tbl:"tbl_recruitment" json:"exclude_all_reason"`
-	FirstName                                   string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
-	MiddleName                                  string     `tbl:"tbl_subject" json:"middle_name"`
-	LastName                                    string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
+	ID                                          int64      `tbl:"tbl_subject" db:"id" json:"subject_id" validate:"required"`
+	ExcludeAll                                  NullBool   `tbl:"tbl_recruitment" json:"exclude_all_protocols" validate:"omitempty"`
+	ExcludeProtocolsDate                        NullDate   `tbl:"tbl_recruitment" json:"exclude_all_date" validate:"isdefault"`
+	ExcludeProtocolsReason                      NullString `tbl:"tbl_recruitment" json:"exclude_all_reason" validate:"omitempty"`
 	NACCID                                      NullString `tbl:"tbl_subject" json:"naccid" validate:"omitempty"`
 	GUID                                        NullString `tbl:"tbl_subject" json:"guid" validate:"omitempty"`
 	UCSDMRN                                     NullString `tbl:"tbl_subject" json:"ucsd_mrn" validate:"omitempty"`
+	ProtocolID                                  int64      `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
 	Status                                      NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
@@ -24,9 +22,9 @@ type SubjectRegistry struct {
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
 	SurrogateDate                               NullString `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
 	SurrogateName                               NullString `tbl:"tbl_subject" json:"surrogate_name" validate:"omitempty"`
-	ConsentHomebound                            Bool       `tbl:"tbl_subject" json:"consents_homebound"`
-	AccessToTransportation                      Bool       `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
-	AgreeToReleaseAddressToDriver               Bool       `tbl:"tbl_subject" json:"demographic_agree_to_release_address_to_driver"`
+	ConsentHomebound                            NullBool   `tbl:"tbl_subject" json:"consents_homebound"`
+	AccessToTransportation                      NullBool   `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
+	AgreeToReleaseAddressToDriver               NullBool   `tbl:"tbl_subject" json:"demographic_agree_to_release_address_to_driver"`
 	AgreeOutsideContact                         NullString `tbl:"tbl_subject" json:"demographic_agree_outside_contact" validate:"omitempty"`
 	ProcedureAgreeConsentExperimentalMedication NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication" validate:"omitempty"`
 	ProcedureConsentAutopsy                     NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy" validate:"omitempty"`
@@ -57,7 +55,7 @@ type SubjectRegistry struct {
 	SympathyLetterDateSent                      NullDate   `tbl:"tbl_subject" json:"sympathy_letter_date_sent" validate:"omitempty"`
 	ProcedureAgreeBodyDonation                  NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_body_donation" validate:"omitempty"`
 	PathID                                      NullString `tbl:"tbl_subject" json:"path_id" validate:"omitempty"`
-	NonADCAutopsy                               Bool       `tbl:"tbl_subject" json:"non_adc_autopsy"`
+	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy"`
 	DeathAutopsyNotes                           NullString `tbl:"tbl_subject" json:"death_autopsy_notes" validate:"omitempty"`
 	// ConsentRegistryOnFile NullString `json:"consent_registry_on_file"`
 	// MortuaryPlans         NullString `json:"mortuary_plans"`

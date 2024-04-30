@@ -16,9 +16,9 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { ENUM_PROTOCOL_STATUS, ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
-import { useIndexState } from "@/lib/hooks";
+import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 
@@ -34,15 +34,13 @@ function Header({
   currProtocol: ProtocolData;
   protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>;
-  changeHandler: (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
-  ) => void;
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
-      <datalist id="subjectSearchList" className="w-full absolute">
+      <datalist id="subjectSearchList" className="absolute w-full">
         {protocolList.map((protocol) => (
           <option key={protocol.id} value={getProtocolSearchName(protocol)} />
         ))}
@@ -56,15 +54,14 @@ function Header({
     searchList: protocolList,
     searchNameResolver: getProtocolSearchName,
     setIndex: setIndex,
-  })
+  });
+
+  const ComboTablenames = useMemo(() => [COMBOS.protocol_status], []);
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <section
-      className={cn(
-        className,
-        "p-5 space-y-5 bg-charcoal [&_label]:text-white [&_input]:text-black",
-      )}
-    >
+    <section className={cn(className, "space-y-5 bg-charcoal p-5 [&_input]:text-black [&_label]:text-white")}>
       <div className="flex flex-wrap gap-3">
         <div id="protocolSearch" className="flex w-full">
           <FormField
@@ -80,11 +77,11 @@ function Header({
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
           {protocolDataList}
-          <MagnifyingGlassIcon className="bg-white h-6 rounded-r-md pr-1" />
+          <MagnifyingGlassIcon className="h-6 rounded-r-md bg-white pr-1" />
         </div>
       </div>
       <div className="flex gap-3">
-        <div className="flex-1 grid gap-3">
+        <div className="grid flex-1 gap-3">
           <FormField
             inputType="text"
             labelName="title"
@@ -112,18 +109,18 @@ function Header({
           labelName="id"
           labelPrompt="Protocol ID"
           labelStyles="w-max"
-          className="grid gap-3 w-min self-end"
+          className="grid w-min gap-3 self-end"
           defaultValue={currProtocol.id}
         />
       </div>
-      <div className="grid lg:grid-flow-col gap-3">
+      <div className="grid gap-3 lg:grid-flow-col">
         <Dropdown
           labelName="status_combo"
           labelPrompt="Status"
           labelStyles="w-[12rem]"
           className="flex gap-3"
           inputStyles="w-0"
-          datalist={Object.values(ENUM_PROTOCOL_STATUS)}
+          datalist={COMBO_ENUM_MAP.combo_protocol_status}
           defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
@@ -133,7 +130,7 @@ function Header({
             labelName="start_date"
             labelPrompt="Start Date"
             labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
-            className="flex gap-3 flex-1"
+            className="flex flex-1 gap-3"
             inputStyles="w-0"
             defaultValue={currProtocol.start_date}
             onBlur={changeHandler}
@@ -145,7 +142,7 @@ function Header({
             labelName="end_date"
             labelPrompt="End Date"
             labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
-            className="flex gap-3 flex-1"
+            className="flex flex-1 gap-3"
             inputStyles="w-0"
             defaultValue={currProtocol.end_date}
             onBlur={changeHandler}
@@ -168,10 +165,8 @@ export default function Protocols({
   staffList: StaffData[];
 }) {
   const [protocolList, setProtocolList] = useState(protocollist);
-  const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList)
-  const [currProtocol, setProtocol] = useState<ProtocolData>(
-    protocolList[currIndex],
-  );
+  const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
+  const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
 
   // handle setting data
   const handleChange = generateChangeHandler<ProtocolData>(
@@ -180,8 +175,8 @@ export default function Protocols({
     currIndex,
     ENDPOINTS.protocols,
     () => {},
-    setProtocolList
-  )
+    setProtocolList,
+  );
 
   useEffect(() => {
     console.log(protocolList[currIndex]);
@@ -189,22 +184,14 @@ export default function Protocols({
   }, [currIndex, protocolList]);
 
   const PROTOCOL_TABS = {
-    "": () => <DefaultTab/>,
-    "Protocol Info": () => (
-      <ProtocolInfo
-        staffList={staffList}
-        key={currProtocol.id}
-        protocolId={currProtocol.id}
-      />
-    ),
-    "Protocol Subjects": () => (
-      <ProtocolSubjects protocol_id={currProtocol.id} />
-    ),
+    "": () => <DefaultTab />,
+    "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
+    "Protocol Subjects": () => <ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
-    <main className="sm:overflow-auto min-w-[640px]">
+    <main className="min-w-[640px] sm:overflow-auto">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
@@ -213,13 +200,19 @@ export default function Protocols({
         setIndex={setIndexState}
         changeHandler={handleChange}
       />
-      <Navigator<ALLOWED_PROTOCOL_TABS>
-        defaultTab={currProtocol.id ? "Protocol Info" : ""}
-        tabMappings={PROTOCOL_TABS}
-        className="px-5"
-        selectionClass="mt-5 p-5"
-      />
+      {currProtocol.id !== 0 ? (
+        <Navigator<ALLOWED_PROTOCOL_TABS>
+          id={currProtocol.id}
+          defaultTab={currProtocol.id ? "Protocol Info" : ""}
+          tabMappings={PROTOCOL_TABS}
+          className="px-5"
+          selectionClass="mt-5 p-5"
+        />
+      ) : (
+        <div className="p-5">
+          <DefaultTab />
+        </div>
+      )}
     </main>
   );
 }
-

@@ -1,6 +1,12 @@
 import { RANGE_CHECKS } from "@/app/constants";
 import { cn } from "@/lib/utils";
-import React, { ChangeEventHandler, FocusEventHandler, HTMLInputTypeAttribute, HTMLProps, KeyboardEventHandler } from "react";
+import React, {
+  ChangeEventHandler,
+  FocusEventHandler,
+  HTMLInputTypeAttribute,
+  HTMLProps,
+  KeyboardEventHandler,
+} from "react";
 
 export default function FormField({
   labelName,
@@ -31,8 +37,8 @@ export default function FormField({
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
   rows?: number;
-  checkOptionsMap?: { [key: string]: { label: string, checked: boolean } };
-  radioOptionsMap?: { [key: string]: { label: string, checked: boolean, value: number }[] }
+  checkOptionsMap?: { [key: string]: { label: string; checked: boolean } };
+  radioOptionsMap?: { [key: string]: { label: string; checked: boolean; value: number }[] };
   defaultValue?: string | number | readonly string[];
   readOnly?: boolean;
   flipped?: boolean;
@@ -50,14 +56,14 @@ export default function FormField({
       key,
       label,
       checked,
-      value
+      value,
     }: {
-      key: string,
-      label: string,
-      checked: boolean,
-      value?: string
+      key: string;
+      label: string;
+      checked: boolean;
+      value?: string;
     }) => (
-      <div key={label} className={cn("h-6 flex gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
+      <div key={label} className={cn("flex h-6 gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
         <input
           readOnly={readOnly}
           title={label}
@@ -71,28 +77,30 @@ export default function FormField({
         />
         <label htmlFor={label}>{label}</label>
       </div>
-    )
+    );
 
     return (
       <div className={cn("flex gap-5", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {
-          inputType == "radio" ?
-            Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-              return valuesList.map(({ label, value, checked }, _) => generate_options_map({
+        {inputType == "radio"
+          ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+              return valuesList.map(({ label, value, checked }, _) =>
+                generate_options_map({
+                  key: key,
+                  label: label,
+                  checked: checked,
+                  value: String(value),
+                }),
+              );
+            })
+          : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
+              generate_options_map({
                 key: key,
                 label: label,
                 checked: checked,
-                value: String(value)
-              }))
-            }) :
-            Object.entries(checkOptionsMap).map(([key, { label, checked }], _) => generate_options_map({
-              key: key,
-              label: label,
-              checked: checked
-            }))
-        }
-      </div >
+              }),
+            )}
+      </div>
     );
   }
 
@@ -136,8 +144,8 @@ export default function FormField({
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 flex-1 min-w-0 " + (inputStyles ? inputStyles : "")}
-          defaultValue={inputType === 'date' ?  (defaultValue as string).replace(/T\d\d(:\d\d)*$/, '') : defaultValue}
+          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "")}
+          defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}

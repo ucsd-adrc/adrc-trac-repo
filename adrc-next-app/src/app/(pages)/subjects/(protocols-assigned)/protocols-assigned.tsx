@@ -1,10 +1,17 @@
-'use client'
+"use client";
 import DataTable from "@/components/ui/DataTable";
-import { useMemo } from "react";
-import { ProtocolAssignedColumns } from '@/app/columns';
+import { useMemo, useEffect, useState } from "react";
+import { ProtocolAssignedColumns } from "@/app/columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import {
+  DefaultSubjReferredData,
+  SubjReferredData,
+  SubjectData,
+  ProtocolData,
+  DefaultProtoAssignedData,
+  ProtoAssignedData,
+} from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
 
 export function ADRCButton() {
@@ -12,41 +19,63 @@ export function ADRCButton() {
 }
 
 export function ProtocolsAssigned({
-  subject_id
-} : {
-  subject_id: number
+  subject_id,
+  currSubject,
+  protocolList,
+}: {
+  subject_id: number;
+  currSubject: SubjectData;
+  protocolList: ProtocolData[];
 }) {
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
 
-  const params = useMemo(() => ({ queryBy: 'subject' }), [])
-
-  const tableData = useTableData<SubjReferredData>(
+  const tableData = useTableData<ProtoAssignedData>(
     subject_id,
     ENDPOINTS.subject_referred,
-    DefaultSubjReferredData,
-    params
-  )
+    DefaultProtoAssignedData,
+    params,
+  );
 
-  const comboTableNames = useMemo(() => ([
-    COMBOS.referral_src,
-    COMBOS.subject_referred_status,
-  ]), []);
+  const protocolTitleSearchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.title;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
 
-  const ENUM_COMBOS = useComboData(
-    comboTableNames
-  )
+  const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
+
+  const ENUM_COMBOS = useComboData(comboTableNames);
+
+  const [ProtocolAssignedData, setProtocolAssignedData] = useState<ProtoAssignedData>();
+
+  useEffect(() => {
+    setProtocolAssignedData({
+      ...DefaultProtoAssignedData,
+      first_name: currSubject.first_name,
+      last_name: currSubject.last_name,
+    });
+  }, [setProtocolAssignedData, subject_id]);
 
   return (
     <div className="m-5 space-y-5">
-      <section id="protoAssignHeader" className="flex gap-2 justify-end">
+      <section id="protoAssignHeader" className="flex justify-end gap-2">
         <ContactsButton />
         <ADRCButton />
       </section>
       <section id="protoAssignTable">
-        <DataTable<SubjReferredData>
+        <DataTable<ProtoAssignedData>
           editable
-          columns={ProtocolAssignedColumns(ENUM_COMBOS)}
+          columns={ProtocolAssignedColumns({ protocolTitleSearchList, ...ENUM_COMBOS })}
           initialData={tableData}
+          defaultData={ProtocolAssignedData}
           endpoint={ENDPOINTS.subject_referred}
+          subjectID={subject_id}
         />
       </section>
     </div>
