@@ -847,6 +847,7 @@ export const RANGE_CHECKS = {
   'moca_mis': {min: 0, max: 15},
   'mmse': {min: 0, max: 30},
   'moca': {min: 0, max: 30},
+  'education_level': {min: 0, max: 20},
 }
 
 export const REG_CHECKS = {
@@ -854,4 +855,5 @@ export const REG_CHECKS = {
   'moca_mis': '^(1[0-5]|[0-9])$',
   'mmse': '(30|[12]?[0-9]|0)',
   'moca': '(30|[12]?[0-9]|0)',
+  'education_level': '(20|[1]?[0-9]|0)'
   }

@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import { COMBOS } from "@/app/constants";
+import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import { DefaultSubjectDemographics, SubjectDemographicsData } from "@/lib/types";
@@ -207,9 +207,11 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"
                 inputStyles="w-[8rem] text-sm border shadow-sm"
+                pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onKeyDown={changeHandler}
                 onBlur={changeHandler}
+                activeValidation={true}
               />
             </div>
             <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">
