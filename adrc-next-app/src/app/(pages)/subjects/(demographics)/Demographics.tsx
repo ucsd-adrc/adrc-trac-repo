@@ -209,7 +209,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 inputStyles="w-[8rem] text-sm border shadow-sm"
                 pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
-                onKeyDown={changeHandler}
                 onBlur={changeHandler}
                 activeValidation={true}
               />
