@@ -179,7 +179,9 @@ export function useChangeHandler<Data extends { id: number }>(
       .then((res) => {
         if (!res?.ok) {
           console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
+            `${res?.status ?? "NO STATUS"} ${
+              res?.statusText ?? "NO STATUS TEXT"
+            } - failed ${request.method} request [${request.body}]`,
           );
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);

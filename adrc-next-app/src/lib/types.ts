@@ -224,6 +224,7 @@ export const DefaultProtocolInfoData = {
   require_brain_autopsy: false,
   require_other: false,
   require_other_note: "",
+  require_pwv: false,
 };
 export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 
@@ -310,7 +311,7 @@ export const DefaultContactsData = {
   middle_name: "",
   last_name: "",
   salutation: "",
-  include_in_email_blasts: true,
+  include_in_email_blasts: 2,
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -319,9 +320,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: false,
+  phone_primary_mobile: 2,
   phone_alt: "",
-  phone_alt_mobile: false,
+  phone_alt_mobile: 2,
   comment: "",
 };
 export type ContactsData = typeof DefaultContactsData;
@@ -593,6 +594,13 @@ export const DefaultAutopsyReportData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  time_died: "",
+  cause_of_death: "",
+  where_died: "",
+  death_autopsy_notes: "",
+  patient_type:"",
+  patient_type_note: "",
+  mortuary_plans:""
 };
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
