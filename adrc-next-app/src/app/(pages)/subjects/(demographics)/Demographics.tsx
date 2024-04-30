@@ -202,7 +202,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
           <div className="mb-4 flex flex-row flex-wrap items-center">
             <div className="flex w-fit pr-3">
               <FormField
-                inputType="text"
+                inputType="number"
                 labelName="education_level"
                 labelPrompt="Education Level (year):"
                 labelStyles="w-fit text-sm"

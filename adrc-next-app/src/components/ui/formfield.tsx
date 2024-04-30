@@ -105,10 +105,6 @@ export default function FormField({
   }
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    // Invoke onBlur handler if provided
-    if (onBlur) {
-      onBlur(e);
-    }
     if (activeValidation) {
       const tgt = e.target as HTMLInputElement;
       const curr = Number(tgt.value);
@@ -120,6 +116,10 @@ export default function FormField({
         // Clear the input value if it's out of range
         tgt.value = "";
       }
+    }
+    // Invoke onBlur handler if provided
+    if (onBlur) {
+      onBlur(e);
     }
   };
 
