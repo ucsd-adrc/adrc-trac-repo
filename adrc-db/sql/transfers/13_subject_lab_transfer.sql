@@ -33,31 +33,31 @@ INSERT INTO adrc.tbl_subject_lab_lp
     id,
     subject_id,
     protocol_id,
-    -- scheduled_date,
+    scheduled_date,
     extracted_date,
     adrc_visit,
     ccs_extracted,
     csf_sid,
     analyzed,
-    -- ncrad_collected_date,
-    -- ncrad_sent_date,
-    -- local_lab_send_date,
+    ncrad_collected_date,
+    ncrad_sent_date,
+    local_lab_send_date,
     notes
 )
 SELECT 
-    src.id                      AS id,
-    src.subject_rec_id          AS subject_id,
-    src.protocol_rec_id         AS protocol_id,
-    -- src."dateScheduled"         AS scheduled_date,
-    src."dateExtracted"         AS extracted_date,
-    src."ADRCvis"               AS adrc_visit,
-    src."ccsExtracted"          AS ccs_extracted,
-    src."CSFID"                 AS csf_sid,
-    src."Analyzed"              AS analyzed,
-    -- src."dateBioStacCollected"  AS ncrad_collected_date,
-    -- src."dateBioStacSent"       AS ncrad_sent_date,
-    -- src."dateLocalLabSent"      AS local_lab_send_date,
-    src."Notes"                 AS notes
+    src.id                              AS id,
+    src.subject_rec_id                  AS subject_id,
+    src.protocol_rec_id                 AS protocol_id,
+    src."dateScheduled"::DATE           AS scheduled_date,
+    src."dateExtracted"                 AS extracted_date,
+    src."ADRCvis"                       AS adrc_visit,
+    src."ccsExtracted"                  AS ccs_extracted,
+    src."CSFID"                         AS csf_sid,
+    src."Analyzed"                      AS analyzed,
+    src."dateBioStacCollected"::DATE    AS ncrad_collected_date,
+    src."dateBioStacSent"::DATE         AS ncrad_sent_date,
+    src."dateLocalLabSent"::DATE        AS local_lab_send_date,
+    src."Notes"                         AS notes
 FROM transfer.tbl_subject_lab_lp AS src;
 SELECT SETVAL('adrc.tbl_subject_lab_lp_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_lp));
 

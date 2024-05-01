@@ -458,15 +458,8 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   },
 });
 
-export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
-  is_non_adc_autopsy,
-}: {
-  is_non_adc_autopsy: boolean;
-}) => ({
-  is_non_adc_autopsy: {
-    label: "non-ADRC Autopsy",
-    checked: is_non_adc_autopsy,
-  },
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({ non_adc_autopsy }: { non_adc_autopsy: boolean }) => ({
+  non_adc_autopsy: { label: "non-ADRC Autopsy", checked: non_adc_autopsy },
 });
 
 export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
@@ -841,10 +834,24 @@ export const ENUM_MD_LOCATION = {
 };
 
 export const ENUM_PSYCH_LOCATION = {
-  0: "La Jolla",
-  1: "South Bay",
-  2: "Home",
-  3: "In person-other",
-  4: "Remote Telephone",
-  5: "Remote Zoom",
-};
+  0: 'La Jolla',
+  1: 'South Bay',
+  2: 'Home',
+  3: 'In person-other',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
+}
+
+export const RANGE_CHECKS = {
+  't_moca': {min: 0, max: 22},
+  'moca_mis': {min: 0, max: 15},
+  'mmse': {min: 0, max: 30},
+  'moca': {min: 0, max: 30},
+}
+
+export const REG_CHECKS = {
+  't_moca': '^(0?([0-9]|1[0-9]|2[0-2]))$',
+  'moca_mis': '^(1[0-5]|[0-9])$',
+  'mmse': '(30|[12]?[0-9]|0)',
+  'moca': '(30|[12]?[0-9]|0)',
+  }
