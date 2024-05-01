@@ -295,9 +295,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
 
-		// r.Patch("/{subject_id}", scoreBblHandler.PatchScoreBbl)
+		r.Patch("/{subject_id}", scoreBblHandler.PatchScoreBbl)
 
-		// r.Post("/", scoreBblHandler.PostScoreBbl)
+		r.Post("/", scoreBblHandler.PostScoreBbl)
 	})
 
 	// Route for endpoint: /contacts
