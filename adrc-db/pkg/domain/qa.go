@@ -17,11 +17,11 @@ type QrySubjectReferredLabCounts struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`
 	StatusCombo NullString `json:"subject_referred_status_combo" validate:"omitempty"`
-	MriCount    int64      `json:"require_mri"`
-	AmyCount    int64      `json:"require_pet_amyloid"`
-	TauCount    int64      `json:"require_pet_tau"`
-	PwvCount    int64      `json:"require_pwv"`
-	LpCount     int64      `json:"require_lp"`
+	MriCount    int64      `json:"mri_count"`
+	AmyCount    int64      `json:"amy_count"`
+	TauCount    int64      `json:"tau_count"`
+	PwvCount    int64      `json:"pwv_count"`
+	LpCount     int64      `json:"lp_count"`
 }
 
 type QueryAccessor[T any] interface {
