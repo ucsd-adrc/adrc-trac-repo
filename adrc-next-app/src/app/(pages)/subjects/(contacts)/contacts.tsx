@@ -143,7 +143,7 @@ export function PopupWindow({
                 defaultValue={currContacts["salutation"]}
                 datalist={ENUM_CONTACTS_SALUTATION}
                 onChange={changeHandler}
-                labelStyles="w-[7rem] text-sm pr-3"
+                labelStyles="w-[10rem] text-sm pr-3"
                 inputStyles="w-32 text-clip overflow-hidden text-sm border shadow-sm"
                 className={"flex-2 flex"}
               />
@@ -160,7 +160,7 @@ export function PopupWindow({
                       placeholder="First"
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
-                      className="flex flex-1"
+                      className="flex w-24 flex-1"
                       inputStyles="text-sm border shadow-sm"
                       labelStyles=""
                       defaultValue={currContacts["first_name"]}
@@ -172,7 +172,7 @@ export function PopupWindow({
                       placeholder="Middle"
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
-                      className="flex flex-1"
+                      className="flex w-14 flex-1"
                       inputStyles="text-sm border shadow-sm"
                       labelStyles="text-sm"
                       defaultValue={currContacts["middle_name"]}
@@ -184,7 +184,7 @@ export function PopupWindow({
                       placeholder="Last"
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
-                      className="flex flex-1"
+                      className="flex w-24 flex-1"
                       inputStyles="text-sm border shadow-sm"
                       labelStyles="text-sm"
                       defaultValue={currContacts["last_name"]}
@@ -194,7 +194,7 @@ export function PopupWindow({
                     <Dropdown
                       labelName={"relationship_with_subject"}
                       labelPrompt={"Relationship"}
-                      labelStyles="w-[7rem] text-sm pr-3"
+                      labelStyles="w-[10rem] text-sm pr-3"
                       defaultValue={currContacts["relationship_with_subject"]}
                       datalist={ENUM_CONTACT_RELATIONSHIP}
                       onChange={changeHandler}
@@ -303,7 +303,7 @@ export function PopupWindow({
               </div>
             </div>
 
-            <div className="flex w-full flex-row flex-wrap">
+            <div className="flex w-full flex-row">
               <div className="w-[7rem] text-sm">Contact</div>
               <div className="flex flex-1 flex-col flex-wrap gap-2">
                 <div className="flex flex-row gap-5">
