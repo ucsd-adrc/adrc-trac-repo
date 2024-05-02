@@ -7,7 +7,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const subjectReferredLabRecordCountViewname = `adrc.qry_subject_referred_lab_record_count`
+const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 
 var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
 SELECT
