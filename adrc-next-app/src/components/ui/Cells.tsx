@@ -16,9 +16,13 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   const rowNo = row.index + 1
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log(e.currentTarget.name)
     if (e.currentTarget.name === 'edit') {
-      toggleRowEdit(row.id);
+      if(popUpMode) {
+        toggleRowEdit(row.original.id.toString())
+      }
+      else {
+        toggleRowEdit(row.id);
+      }
     }
 
     if (e.currentTarget.name === "save") {

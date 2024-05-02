@@ -57,6 +57,7 @@ export default function DataTable<TData extends { id: number }>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
+  const [currentEdit, setCurrentEdit] = useState<string | undefined>();
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
@@ -105,10 +106,22 @@ export default function DataTable<TData extends { id: number }>({
         if (usePopup){
           setShowPopup(true)
         }
+
         setEditedRows((old) => ({
           ...old,
           [rowId]: !old[rowId],
         }));
+
+        // Keeps track of the row currently being edited
+        if (!currentEdit) {
+          setCurrentEdit(rowId)
+        }
+        // if no rows are being edited then, set current edit to be undefined
+        // there should supposedly only be one true mapping in editedRows
+        else {
+          setCurrentEdit(undefined)
+        }
+        console.log(currentEdit)
       },
       updateLocalData: (rowIndex, columnId, value) => {
         setLocalData((old) =>
@@ -137,7 +150,7 @@ export default function DataTable<TData extends { id: number }>({
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData,
-      popUpMode: showPopup
+      popUpMode: usePopup
     },
     getPaginationRowModel: initialPageSize
       ? getPaginationRowModel()
@@ -356,6 +369,7 @@ export default function DataTable<TData extends { id: number }>({
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
+            scoreID={Number(currentEdit)}
             component={component}
             componentParams={componentParams}
           />

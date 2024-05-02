@@ -10,6 +10,7 @@ import { COMBOS } from "@/app/constants";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   newRow: CognitiveData;
+  scoreID?: Number;
 }> = ({ changeHandler, newRow }) => {
   const comboTableNames = useMemo(() => [COMBOS.source_protocol], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames);
@@ -17,7 +18,8 @@ export const PopupWindow: React.FC<{
     newRow.source_protocol === "Outside medical records" ||
     newRow.source_protocol === "Self-report/interviewer impression" ||
     newRow.source_protocol === "Affiliated study";
-
+  
+  console.log(newRow)
   return (
     <div className="flex w-fit flex-col items-center space-y-5 rounded-md bg-[#DCD2B4] p-4">
       <div id="frameRow" className="flex w-full flex-row space-x-1">
@@ -30,6 +32,7 @@ export const PopupWindow: React.FC<{
             className="grid gap-1"
             inputStyles="w-2/3"
             onBlur={changeHandler}
+            defaultValue={newRow.visit_date}
           />
         </div>
         <div id="source" className="flex-grow-2 space-y-1">
@@ -51,6 +54,7 @@ export const PopupWindow: React.FC<{
               labelPrompt="Comment"
               className="grid gap-1"
               onBlur={changeHandler}
+              defaultValue={newRow.cog_comment}
             />
           </div>
         )}
@@ -75,6 +79,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Subjective Complaint"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.subjective_complaint_date}
           />
           <FormField
             inputType="text"
@@ -82,6 +87,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.subjective_complaint}
           />
         </div>
 
@@ -92,6 +98,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Clinical Impression"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.neuro_date}
           />
           <FormField
             inputType="text"
@@ -99,6 +106,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.neuro_dx}
           />
         </div>
 
@@ -109,8 +117,16 @@ export const PopupWindow: React.FC<{
             labelPrompt="ADRC Diagnosis"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.dx_date}
           />
-          <FormField inputType="text" labelName="dx" labelPrompt="" labelStyles="w-[0rem]" onBlur={changeHandler} />
+          <FormField 
+            inputType="text" 
+            labelName="dx" 
+            labelPrompt="" 
+            labelStyles="w-[0rem]" 
+            onBlur={changeHandler} 
+            defaultValue={newRow.dx}
+          />
         </div>
 
         <div className="flex flex-row gap-5">
@@ -120,8 +136,16 @@ export const PopupWindow: React.FC<{
             labelPrompt="MMSE"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.mmse_date}
           />
-          <FormField inputType="text" labelName="mmse" labelPrompt="" labelStyles="w-[0rem]" onBlur={changeHandler} />
+          <FormField 
+            inputType="text" 
+            labelName="mmse" 
+            labelPrompt="" 
+            labelStyles="w-[0rem]" 
+            onBlur={changeHandler} 
+            defaultValue={newRow.mmse}
+          />
         </div>
 
         <div className="flex flex-row gap-5">
@@ -131,8 +155,16 @@ export const PopupWindow: React.FC<{
             labelPrompt="MoCA"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.moca_date}
           />
-          <FormField inputType="text" labelName="moca" labelPrompt="" labelStyles="w-[0rem]" onBlur={changeHandler} />
+          <FormField 
+            inputType="text" 
+            labelName="moca" 
+            labelPrompt="" 
+            labelStyles="w-[0rem]" 
+            onBlur={changeHandler} 
+            defaultValue={newRow.moca}
+          />
         </div>
 
         <div className="flex flex-row gap-5">
@@ -142,6 +174,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="MoCA MIS"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.moca_mis}
           />
         </div>
 
@@ -152,6 +185,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="T-MoCA"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.t_moca}
           />
         </div>
 
@@ -162,8 +196,16 @@ export const PopupWindow: React.FC<{
             labelPrompt="DRS"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.drs_date}
           />
-          <FormField inputType="text" labelName="drs" labelPrompt="" labelStyles="w-[0rem]" onBlur={changeHandler} />
+          <FormField 
+            inputType="text" 
+            labelName="drs" 
+            labelPrompt="" 
+            labelStyles="w-[0rem]" 
+            onBlur={changeHandler} 
+            defaultValue={newRow.drs}
+          />
         </div>
 
         <div className="flex flex-row gap-5">
@@ -173,6 +215,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="CDR Global"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.cdr_date}
           />
           <FormField
             inputType="text"
@@ -180,6 +223,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.cdr_glob}
           />
         </div>
 
@@ -190,6 +234,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Logical Memory - Immediate"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_date}
           />
           <FormField
             inputType="text"
@@ -197,6 +242,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_immediate_recall}
           />
         </div>
         <div className="flex flex-row gap-5">
@@ -206,6 +252,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Logical Memory - Delayed"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_delayed_recall}
           />
         </div>
 
@@ -216,6 +263,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Craft Story - Immediate"
             labelStyles="w-[12rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_date}
           />
           <FormField
             inputType="text"
@@ -223,6 +271,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_immediate_recall}
           />
         </div>
         <div className="flex flex-row gap-5">
@@ -232,6 +281,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Craft Story - Delayed"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_delayed_recall}
           />
         </div>
       </div>

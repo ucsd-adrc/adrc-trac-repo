@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
@@ -11,6 +11,7 @@ export function PopUp({
   endpoint,
   defaultData,
   subjectID = 0,
+  scoreID,
   component,
   componentParams,
 }: {
@@ -19,12 +20,45 @@ export function PopUp({
   endpoint?: ValueOf<typeof ENDPOINTS>;
   defaultData?: any;
   subjectID?: number;
+  scoreID?: number;
   component?: React.FC<any>;
   componentParams?: any;
 }) {
   type RData = typeof defaultData;
 
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
+
+  useEffect(() => {
+    const request = new Request(`${endpoint}/${subjectID}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (scoreID !== undefined && !defaultData.score) {
+      fetch(request)
+      .catch((err) => console.error(err))
+      .then((res) => {
+        if (!res?.ok) {
+          console.error(
+            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
+          );
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+        }
+        return res ? res.json() : null;
+      })
+      .then(res_data => {
+        const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
+        if (matchedScore) {
+          console.log(matchedScore)
+          // Update newRow with matched score
+          setNewRow({ ...matchedScore, subject_id: subjectID,  });
+        }
+      });
+    }
+  }, [endpoint, subjectID, scoreID]);
 
   const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
     const [fieldname, newVal] = parseEvent(newRow, event) as [keyof RData, RData[keyof RData]];
@@ -99,7 +133,7 @@ export function PopUp({
             <h4> *Customized Component Here* </h4>
           </div>
         ) : (
-          React.createElement(component, { changeHandler, newRow, ...componentParams })
+          React.createElement(component, { changeHandler, newRow, scoreID, ...componentParams })
         )}
 
         <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
