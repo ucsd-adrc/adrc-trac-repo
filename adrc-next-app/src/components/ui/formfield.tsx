@@ -151,6 +151,21 @@ export default function FormField({
           onChange={onChange}
           onKeyDown={onKeyDown}
           pattern={pattern}
+          onInput={(e) => {
+            if (inputType === "number") {
+              const value = Number((e.target as HTMLInputElement).value);
+              const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
+              const min = range.min;
+              const max = range.max;
+              const isValid = value >= min && value <= max || Number.isNaN(value)
+              if (!isValid) {
+                (e.target as HTMLInputElement).setCustomValidity("Invalid input");
+              } else {
+                (e.target as HTMLInputElement).setCustomValidity("");
+              }
+              (e.target as HTMLInputElement).reportValidity();
+            }
+          }}
           disabled={disabled}
         />
       )}
