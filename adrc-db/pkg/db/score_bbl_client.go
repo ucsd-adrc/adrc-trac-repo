@@ -57,14 +57,40 @@ type scoreBblClient struct {
 	DBClient domain.DBAccessor
 }
 
-// Create implements domain.MedRecordAccessor.
-func (client scoreBblClient) Create(domain.ScoreBbl) (int64, error) {
+// Create implements domain.ScoreBblAccessor.
+func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
+	if err != nil {
+		return -1, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, scoreBbl); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return -1, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return -1, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
 	panic("unimplemented")
 }
 
-// Delete implements domain.MedRecordAccessor.
+// Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
-	panic("unimplemented")
+	return client.DBClient.DeleteByID(id, scoreBblTablename)
+
+	// panic("unimplemented")
 }
 
 // ReadBySubjectID implements domain.ScoreBblAccessor.
