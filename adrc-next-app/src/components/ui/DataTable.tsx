@@ -192,7 +192,7 @@ export default function DataTable<TData extends { id: number }>({
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div
-      className="rounded-md border bg-white w-full p-2 flex flex-col justify-between"
+      className="rounded-md border-black border bg-white w-full p-2 flex flex-col justify-between"
       style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px` }}
     >
       <Table>

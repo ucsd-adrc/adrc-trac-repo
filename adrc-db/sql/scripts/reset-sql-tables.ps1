@@ -37,7 +37,7 @@ if (-not $skipADRC) {
 
 if (-not $skipTransfer) {
     # Iterate through transfer files and execute them all
-    Get-ChildItem "$PSScriptRoot\..\queries" | ForEach-Object {
+    Get-ChildItem "$PSScriptRoot\..\transfers" | ForEach-Object {
         Write-Output "`n$($_.Name)"
         Invoke-Expression "$exec -file $($_.FullName)"
     }

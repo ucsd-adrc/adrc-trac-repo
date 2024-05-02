@@ -85,7 +85,7 @@ if [ "$skipADRC" = false ] ; then
 fi 
 
 if [ "$skipTransfer" = false ] ; then 
-    for file in $script_dir/../queries/*; do 
+    for file in $script_dir/../transfers/*; do 
         echo -e "\n$(basename $file)"
         $exec -file $file 
     done 
