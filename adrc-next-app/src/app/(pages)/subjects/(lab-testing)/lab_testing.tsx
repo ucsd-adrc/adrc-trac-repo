@@ -75,7 +75,7 @@ export function Lab_Testing({
   return (
     <div className="p-4">
       <h1 className="mb-4 flex flex-col font-bold">MRI Summary</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      <div className="flex ">
         <DataTable<LabMriData>
           initialData={mriTableData}
           endpoint={ENDPOINTS.subject_lab_mri}
@@ -88,7 +88,7 @@ export function Lab_Testing({
         />
       </div>
       <h1 className="mb-4 flex flex-col font-bold">LP Summary</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      <div className="flex">
         <DataTable<LabLpData>
           initialData={lpTableData}
           endpoint={ENDPOINTS.subject_lab_lp}
@@ -102,7 +102,7 @@ export function Lab_Testing({
         />
       </div>
       <h1 className="mb-4 flex flex-col font-bold">Pet Imaging</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      <div className="flex">
         <DataTable<LabPetData>
           initialData={petTableData}
           endpoint={ENDPOINTS.subject_lab_pet}
@@ -115,7 +115,7 @@ export function Lab_Testing({
         />
       </div>
       <h1 className="mb-4 flex flex-col font-bold">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      <div className="flex">
         <DataTable<LabPwvData>
           initialData={pwvTableData}
           endpoint={ENDPOINTS.subject_lab_pwv}
