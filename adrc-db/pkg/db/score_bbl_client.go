@@ -89,8 +89,6 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 // Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
 	return client.DBClient.DeleteByID(id, scoreBblTablename)
-
-	// panic("unimplemented")
 }
 
 // ReadBySubjectID implements domain.ScoreBblAccessor.

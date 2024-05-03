@@ -56,16 +56,26 @@ func TestScoreBblClient_Create(t *testing.T) {
 		wantErr         bool
 	}{
 		{
-			name:            	"Subject 1 - scoreBbl entry (cog_comment -> 'comment')",
-			scoreBbl: 			domain.ScoreBbl{Subject_id: 1, Cog_comment: domain.NewNullString("comment")},
+			name:            	"Subject 1 - valid empty entry",
+			scoreBbl: 			domain.ScoreBbl{Subject_id: 1},
 			wantErr:         	false,
+		},
+		{
+			name:            	"Subject 2 - scoreBbl entry (cog_comment -> 'comment')",
+			scoreBbl: 			domain.ScoreBbl{Subject_id: 2, Cog_comment: domain.NewNullString("comment")},
+			wantErr:         	false,
+		},
+		{
+			name:            	"Invalid - no subject id given",
+			scoreBbl: 			domain.ScoreBbl{},
+			wantErr:         	true,
 		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+			if err := getNextID(&expectedId, "tbl_visits"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := scoreBblClient.Create(tc.scoreBbl)
@@ -85,7 +95,7 @@ func TestScoreBblClient_Create(t *testing.T) {
 
 			// cleanup afterwards
 			if err := scoreBblClient.Delete(got); err != nil {
-				t.Errorf("TestSubjectRegistryClient_Create cleanup step error on DeleteByID: %s", err)
+				t.Errorf("TestScoreBblClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
 		})
