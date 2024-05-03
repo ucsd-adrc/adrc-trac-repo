@@ -35,6 +35,17 @@ export function getStaffSearchName(data: StaffData) {
   return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
+export function resolveBoolDropdown(data: boolean | null) {
+  switch (data) {
+    case true:
+      return 1;
+    case false:
+      return 0;
+    default:
+      return 2;
+  }
+}
+
 // TODO: replace all one-off instances of getData
 // TODO: consolidate similar parts together
 export async function getData<Data>(

@@ -8,7 +8,7 @@ import { ENUM_CONTACTS_SALUTATION } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
 import { DefaultContactsData, ContactsData, DefaultRecruitmentInfoData } from "@/lib/types";
-import { getDataByID } from "@/lib/functions";
+import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
@@ -326,16 +326,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
-                    defaultValue={(() => {
-                      switch (currContacts.include_in_email_blasts) {
-                        case true:
-                          return 1;
-                        case false:
-                          return 0;
-                        default:
-                          return 2;
-                      }
-                    })()}
+                    defaultValue={resolveBoolDropdown(currContacts.include_in_email_blasts)}
                     byID
                   />
                 </div>
@@ -356,16 +347,7 @@ export function PopupWindow({
                     labelPrompt="Phone Primary Mobile"
                     labelStyles="w-[10rem] text-sm pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={(() => {
-                      switch (currContacts.phone_primary_mobile) {
-                        case true:
-                          return 1;
-                        case false:
-                          return 0;
-                        default:
-                          return 2;
-                      }
-                    })()}
+                    defaultValue={resolveBoolDropdown(currContacts.phone_primary_mobile)}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
@@ -388,16 +370,7 @@ export function PopupWindow({
                     labelName="phone_alt_mobile"
                     labelPrompt="Phone Alt Mobile"
                     labelStyles="w-[10rem] text-sm pr-3"
-                    defaultValue={(() => {
-                      switch (currContacts.phone_alt_mobile) {
-                        case true:
-                          return 1;
-                        case false:
-                          return 0;
-                        default:
-                          return 2;
-                      }
-                    })()}
+                    defaultValue={resolveBoolDropdown(currContacts.phone_alt_mobile)}
                     datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
