@@ -311,7 +311,7 @@ export const DefaultContactsData = {
   middle_name: "",
   last_name: "",
   salutation: "",
-  include_in_email_blasts: false,
+  include_in_email_blasts: null,
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -320,9 +320,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: false,
+  phone_primary_mobile: null,
   phone_alt: "",
-  phone_alt_mobile: false,
+  phone_alt_mobile: null,
   comment: "",
 };
 export type ContactsData = typeof DefaultContactsData;
