@@ -41,6 +41,8 @@ SELECT
 	t_moca
 `
 
+var scoreBblQueryByID = fmt.Sprintf("%s\n FROM %s\nWHERE id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
+
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
 
 var scoreBblQueryCount = fmt.Sprintf(`
@@ -83,7 +85,28 @@ func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
 }
 
 func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
-	panic("unimplemented")
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(scoreBblTablename, scoreBbl, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyScoreBbl := domain.ScoreBbl{}
+
+	scoreBbl.ID = id
+	if _, err := tx.NamedExec(query, scoreBbl); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyScoreBbl, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyScoreBbl, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyScoreBbl, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(scoreBbl.ID)
 }
 
 // Delete implements domain.ScoreBblAccessor.
@@ -91,8 +114,19 @@ func (client scoreBblClient) Delete(id int64) error {
 	return client.DBClient.DeleteByID(id, scoreBblTablename)
 }
 
+// readByID is an internal helper function
+// Return scoreBbl entry from table by id
+// Return error if unsuccessful
+func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
+	scoreBbl := domain.ScoreBbl{}
+
+	err := client.DBClient.DB().Get(&scoreBbl, scoreBblQueryByID, id)
+
+	return scoreBbl, err
+}
+
 // ReadBySubjectID implements domain.ScoreBblAccessor.
-// Return scoreBbl entry from table by ID.
+// Return scoreBbl entry from table by SubjectID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, error) {

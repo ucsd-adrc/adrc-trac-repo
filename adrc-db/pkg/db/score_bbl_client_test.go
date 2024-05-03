@@ -102,3 +102,89 @@ func TestScoreBblClient_Create(t *testing.T) {
 	}
 }
 
+func TestScoreBblClient_Update(t *testing.T) {
+	scoreBblClient := db.NewScoreBblClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           		string
+		id             		int64
+		scoreBbl 			domain.ScoreBbl
+		expectedFields 		map[string]interface{}
+		wantErr        		bool
+	}{
+		{
+			name:           "[1 select-one update check] id:799 (yr_in_study => 5): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Yr_in_study: domain.NewNullInt64(5)},
+			expectedFields: map[string]interface{}{"yr_in_study": domain.NewNullInt64(5)},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:799 (yr_in_study => 5): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Yr_in_study: domain.NewNullInt64(5)},
+			expectedFields: map[string]interface{}{"yr_in_study": domain.NewNullInt64(5)},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:799 (yr_in_study => 1): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Yr_in_study: domain.NewNullInt64(1)},
+			expectedFields: map[string]interface{}{"yr_in_study": domain.NewNullInt64(1)},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 text update check] id:799 (cog_comment => something something): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Cog_comment: domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"cog_comment": domain.NewNullString("something something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:799 (cog_comment => something something): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Cog_comment: domain.NewNullString("something something")},
+			expectedFields: map[string]interface{}{"cog_comment": domain.NewNullString("something something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:799 (cog_comment => ''): success",
+			id:             799,
+			scoreBbl: 		domain.ScoreBbl{Cog_comment: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"cog_comment": domain.NewNullString("")},
+			wantErr:        false,
+		},
+		{
+			name:           "[5 check invalid id] id:1 (yr_in_stidy => 7): err no rows",
+			id:             1,
+			scoreBbl: 		domain.ScoreBbl{Yr_in_study: domain.NewNullInt64(7)},
+			expectedFields: map[string]interface{}{"yr_in_study": nil},
+			wantErr:        true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := scoreBblClient.Update(tc.id, tc.scoreBbl, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.ScoreBbl](got, tc.expectedFields, t)
+			}
+		})
+	}
+}
