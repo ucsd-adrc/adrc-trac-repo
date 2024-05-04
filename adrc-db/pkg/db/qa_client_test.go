@@ -8,7 +8,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestSubjectRequiredLabRecordsClient_ReadByID(t *testing.T) {
+func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
 	t.Parallel()
 	queryClient := db.NewQueryClient[domain.QrySubjectRequiredLabRecords](testMgr.dbClient)
 
@@ -62,7 +62,7 @@ func TestSubjectRequiredLabRecordsClient_ReadByID(t *testing.T) {
 	}
 }
 
-func TestSubjectReferredLabCountsClient_ReadByID(t *testing.T) {
+func TestQueryByIdClient_ReadSubjectReferredLabCountsClient(t *testing.T) {
 	t.Parallel()
 	queryClient := db.NewQueryClient[domain.QrySubjectReferredLabCounts](testMgr.dbClient)
 
