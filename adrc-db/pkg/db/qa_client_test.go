@@ -26,7 +26,7 @@ func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
 		},
 		{
 			name:           "GET id 2",
-			id:             0,
+			id:             2,
 			expectedFields: map[string]interface{}{"subject_id": int64(2)},
 			wantErr:        false,
 		},
@@ -80,7 +80,7 @@ func TestQueryByIdClient_ReadSubjectReferredLabCountsClient(t *testing.T) {
 		},
 		{
 			name:           "GET id 2",
-			id:             0,
+			id:             2,
 			expectedFields: map[string]interface{}{"subject_id": int64(2)},
 			wantErr:        false,
 		},
