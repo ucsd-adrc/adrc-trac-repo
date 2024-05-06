@@ -34,11 +34,11 @@ SELECT
     A.dlb_forms,
 	A.downs_module_needed,
 	FIRST_VALUE(C.exam_date) 
-		OVER (PARTITION BY C.subject_id 
-		ORDER BY C.exam_date ASC) AS A.uds_enrollment_date,
+		OVER (PARTITION BY C.subject_id ORDER BY C.exam_date ASC) 
+		AS A.uds_enrollment_date,
 	LAST_VALUE(C.exam_date) 
-		OVER (PARTITION BY C.subject_id 
-		ORDER BY C.exam_date DESC) AS A.uds_last_visit_date
+		OVER (PARTITION BY C.subject_id ORDER BY C.exam_date DESC)
+		AS A.uds_last_visit_date
 FROM
     %s AS A 
 LEFT JOIN
@@ -47,7 +47,7 @@ LEFT JOIN
 	%s AS C ON A.id = C.subject_id
 WHERE
     A.id = $1 AND
-	(B.subject_id IS NULL OR B.protocol_id = 55)
+	(B.subject_id IS NULL OR B.protocol_id = 55) AND
 	C.exam_date IS NOT NULL
 %s`, subjectTablename, subjectReferredTablename, subjectVisits, orderClause)
 
