@@ -27,7 +27,8 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
-} as const;
+  participant: `${BASE_URL}/participant`,
+} as const
 
 export const COMBOS = {
   referral_src: "combo_referral_src",
