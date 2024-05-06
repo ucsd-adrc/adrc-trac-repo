@@ -225,10 +225,11 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_enrollment_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_enrollment_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
@@ -239,10 +240,11 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_last_visit_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_last_visit_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
@@ -253,7 +255,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_next_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"

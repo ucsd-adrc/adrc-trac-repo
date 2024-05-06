@@ -6,6 +6,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
+const subjectVisits = "tbl_visits"
+
 var longitudinalQueryBySubjectID = fmt.Sprintf(`
 SELECT
     A.id,
@@ -20,30 +22,34 @@ SELECT
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_physician,
-    A.anniversary_mo,
-    A.anniversary_day,
-    A.anniversary_yr,
-    A.next_appointment_mo,
-    A.next_appointment_yr,
-    B.subject_referred_status_combo,
     B.subject_referred_status_reason,
     B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
-		A.scheduling_notes,
+	A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
-		A.downs_module_needed
+	A.downs_module_needed,
+	FIRST_VALUE(C.exam_date) 
+		OVER (PARTITION BY C.subject_id 
+		ORDER BY C.exam_date ASC) AS A.uds_enrollment_date,
+	LAST_VALUE(C.exam_date) 
+		OVER (PARTITION BY C.subject_id 
+		ORDER BY C.exam_date DESC) AS A.uds_last_visit_date
 FROM
-    %s AS A LEFT JOIN
+    %s AS A 
+LEFT JOIN
     %s AS B ON A.id = B.subject_id
+LEFT JOIN
+	%s AS C ON A.id = C.subject_id
 WHERE
     A.id = $1 AND
 	(B.subject_id IS NULL OR B.protocol_id = 55)
-%s`, subjectTablename, subjectReferredTablename, orderClause)
+	C.exam_date IS NOT NULL
+%s`, subjectTablename, subjectReferredTablename, subjectVisits, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
