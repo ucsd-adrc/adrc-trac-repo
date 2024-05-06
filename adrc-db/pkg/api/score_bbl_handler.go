@@ -14,7 +14,8 @@ import (
 
 const ScoreBblRoute = "/score_bbl"
 const ScoreBblIdUrlParam = "subject_id"
-const ScoreBblPatchIdUrlParam = "subject_id"
+const ScoreBblPatchIdUrlParam = "id"
+const ScoreBblDeleteIdUrlParam = "id"
 
 type ScoreBblHandler struct {
 	scoreBblClient domain.ScoreBblAccessor
@@ -104,4 +105,22 @@ func (handler *ScoreBblHandler) PostScoreBbl(w http.ResponseWriter, r *http.Requ
 	}
 
 	render.Render(w, r, domain.PostScoreBblRenderer(id))
+}
+
+func (handler *ScoreBblHandler) DeleteScoreBbl(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, ScoreBblDeleteIdUrlParam)
+
+	id, err := strconv.Atoi(idParam)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s", ScoreBblDeleteIdUrlParam)))
+		return
+	}
+
+	err = handler.scoreBblClient.Delete(int64(id))
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.DeleteScoreBblRenderer())
 }

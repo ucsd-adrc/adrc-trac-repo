@@ -291,13 +291,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(ScoreBblRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+		r.Options("/{subject_id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
 
-		r.Patch("/{subject_id}", scoreBblHandler.PatchScoreBbl)
+		r.Patch("/{id}", scoreBblHandler.PatchScoreBbl)
 
 		r.Post("/", scoreBblHandler.PostScoreBbl)
+
+		r.Delete("/{id}", scoreBblHandler.DeleteScoreBbl)
 	})
 
 	// Route for endpoint: /contacts
