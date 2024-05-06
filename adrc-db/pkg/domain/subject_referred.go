@@ -28,13 +28,14 @@ type SubjectReferred struct {
 	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
 	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
+	ConsentDate            NullDate   `tbl:"tbl_subject_referred" json:"consent_date" validate:"isdefault"`
 }
 
 type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
 	Update(id int64, subjectReferred SubjectReferred, fields []string) (SubjectReferred, error)
-	Create(subjectReferred SubjectReferred) (int64, error)
+	Create(subjectReferred SubjectReferred) (SubjectReferred, error)
 	DeleteByID(id int64) error
 }
 
@@ -54,9 +55,9 @@ func GetSubjectReferredRangeRenderer(subjects []SubjectReferred, total int, offs
 	}
 }
 
-func PostSubjectReferredRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostSubjectReferredRenderer(subjectReferred SubjectReferred) render.Renderer {
+	return &patchRenderer[SubjectReferred]{
+		Data:           subjectReferred,
 		HTTPStatusCode: 201,
 	}
 }

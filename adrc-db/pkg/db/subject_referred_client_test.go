@@ -184,6 +184,27 @@ func TestSubjectReferredClient_Update(t *testing.T) {
 			expectedFields:  map[string]interface{}{"referral_source_combo": nil},
 			wantErr:         true,
 		},
+		{
+			name:            "[4 consent_date trigger set] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:              565,
+			subjectReferred: domain.SubjectReferred{StatusCombo: domain.NewNullString("ENROLLED/CONSENTED")},
+			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[4 consent_date persistence] id:565 (subject_referred_status_combo => 'NA')",
+			id:              565,
+			subjectReferred: domain.SubjectReferred{StatusCombo: domain.NewNullString("NA")},
+			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
+		{
+			name:            "[4 consent_date persistence 2] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:              565,
+			subjectReferred: domain.SubjectReferred{StatusCombo: domain.NewNullString("ENROLLED/CONSENTED")},
+			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:         false,
+		},
 	}
 
 	for _, tc := range tests {
@@ -249,12 +270,12 @@ func TestSubjectReferredClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectReferredClient.DeleteByID(got); err != nil {
+			if err := subjectReferredClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectReferredClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 

@@ -177,6 +177,27 @@ func TestSubjectReferredHandler_PatchSubjectReferred(t *testing.T) {
 			expected: map[string]interface{}{"last_dx": domain.NewNullString("")},
 			wantErr:  true,
 		},
+		{
+			name:     "[4 consent_date trigger set] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 consent_date persistence] id:565 (subject_referred_status_combo => 'NA')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 consent_date persistence 2] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
 	}
 
 	for _, tc := range tests {

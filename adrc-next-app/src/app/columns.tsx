@@ -159,6 +159,10 @@ export function ProtocolAssignedColumns({
       },
     },
     {
+      accessorKey: "consent_date",
+      header: "Consent Date",
+    },
+    {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
       cell: InputCell,
