@@ -48,7 +48,7 @@ func TestQueryByIdHandler_GetSubjectRequiredLabRecords(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.QueryRoute, "GET", emptyPayload, params, t)
+			req := GenerateRequest(api.QuerySubjectRequiredLabRecordsRoute, "GET", emptyPayload, params, t)
 			handler.GetQueryById(rec, req)
 
 			res := rec.Result()
@@ -97,7 +97,7 @@ func TestQueryByIdHandler_GetSubjectReferredLabCounts(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.QueryRoute, "GET", emptyPayload, params, t)
+			req := GenerateRequest(api.QuerySubjectReferredLabCountRoute, "GET", emptyPayload, params, t)
 			handler.GetQueryById(rec, req)
 
 			res := rec.Result()
