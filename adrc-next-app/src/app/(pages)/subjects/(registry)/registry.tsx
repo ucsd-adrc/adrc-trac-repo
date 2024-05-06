@@ -573,7 +573,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                 labelPrompt=""
                 inputStyles="text-sm"
                 checkOptionsMap={CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP({
-                  is_non_adc_autopsy: registryData.non_adc_autopsy,
+                  non_adc_autopsy: registryData.non_adc_autopsy,
                 })}
                 onChange={changeHandler}
               />

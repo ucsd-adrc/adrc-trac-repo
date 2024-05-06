@@ -42,7 +42,7 @@ FROM
     %s AS B ON A.id = B.subject_id
 WHERE
     A.id = $1 AND
-    B.protocol_id = 55
+	(B.subject_id IS NULL OR B.protocol_id = 55)
 %s`, subjectTablename, subjectReferredTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`

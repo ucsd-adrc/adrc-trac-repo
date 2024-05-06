@@ -84,10 +84,10 @@ export const MAIN_PAGES = {
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 
 export const ENUM_YES_NO = {
-  0: "",
+  0: "No",
   1: "Yes",
-  2: "No",
-} as const;
+  2: ""
+} as const
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
@@ -278,7 +278,10 @@ export const CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP = ({
 }: {
   transfered_to_diff_adrc: boolean;
 }) => ({
-  subject_status_adrc_xfer: { label: "Transfered to a different ADRC", checked: transfered_to_diff_adrc },
+  subject_status_adrc_xfer: {
+    label: "Transfered to a different ADRC",
+    checked: transfered_to_diff_adrc,
+  },
 });
 
 export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
@@ -286,7 +289,10 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 }: {
   dual_lang_testing_required: boolean;
 }) => ({
-  dual_language_testing_required: { label: "Dual Language Testing Required", checked: dual_lang_testing_required },
+  dual_lang_testing_required: {
+    label: "Dual Language Testing Required",
+    checked: dual_lang_testing_required,
+  },
 });
 
 export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
@@ -294,7 +300,10 @@ export const CHECK_OPTIONS_TRANSPORTATION_MAP = ({
 }: {
   visit_transportation_provided: boolean;
 }) => ({
-  visit_transportation_provided: { label: "", checked: visit_transportation_provided },
+  visit_transportation_provided: {
+    label: "",
+    checked: visit_transportation_provided,
+  },
 });
 
 export const CHECK_OPTIONS_EXCLUDE_MAP = ({ exclude_all_protocols }: { exclude_all_protocols: boolean }) => ({
@@ -342,9 +351,18 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   subject_lang_spanish: boolean;
   subject_lang_bilingual: boolean;
 }) => ({
-  subject_lang_english: { label: "English Only", checked: subject_lang_english },
-  subject_lang_spanish: { label: "Spanish Only", checked: subject_lang_spanish },
-  subject_lang_bilingual: { label: "Bilingual (English/Spanish)", checked: subject_lang_bilingual },
+  subject_lang_english: {
+    label: "English Only",
+    checked: subject_lang_english,
+  },
+  subject_lang_spanish: {
+    label: "Spanish Only",
+    checked: subject_lang_spanish,
+  },
+  subject_lang_bilingual: {
+    label: "Bilingual (English/Spanish)",
+    checked: subject_lang_bilingual,
+  },
 });
 
 export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
@@ -355,7 +373,10 @@ export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
   require_pet_amyloid: boolean;
 }) => ({
   require_pet_tau: { label: "PET Imaging Tau", checked: require_pet_tau },
-  require_pet_amyloid: { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
+  require_pet_amyloid: {
+    label: "PET Imaging Amyloid",
+    checked: require_pet_amyloid,
+  },
 });
 
 export const CHECK_OPTIONS_PROCEDURES_MAP = ({
@@ -370,9 +391,31 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
   require_skin_biopsy: boolean;
 }) => ({
   require_blood_work: { label: "Blood Work", checked: require_blood_work },
-  require_neuropsych_testing: { label: "Neuropsych Testing", checked: require_neuropsych_testing },
-  require_lumbar_puncture: { label: "Lumbar Puncture", checked: require_lumbar_puncture },
+  require_neuropsych_testing: {
+    label: "Neuropsych Testing",
+    checked: require_neuropsych_testing,
+  },
+  require_lumbar_puncture: {
+    label: "Lumbar Puncture",
+    checked: require_lumbar_puncture,
+  },
   require_skin_biopsy: { label: "Skin Biopsy", checked: require_skin_biopsy },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_MRI = ({ require_mri }: { require_mri: boolean }) => ({
+  require_mri: { label: "MRI", checked: require_mri },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_BRAIN = ({ require_brain_autopsy }: { require_brain_autopsy: boolean }) => ({
+  require_brain_autopsy: { label: "Brain Autopsy", checked: require_brain_autopsy },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_PWV = ({ require_pwv }: { require_pwv: boolean }) => ({
+  require_pwv: { label: "PWV", checked: require_pwv },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_OTHER = ({ require_other }: { require_other: boolean }) => ({
+  require_other: { label: "Other", checked: require_other },
 });
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
@@ -405,16 +448,18 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
   is_agree_to_release_address: boolean;
 }) => ({
   is_homebound: { label: "Homebound", checked: is_homebound },
-  is_notransportation: { label: "No Transportation", checked: is_notransportation },
-  is_agree_to_release_address: { label: "Agree to release address to driver", checked: is_agree_to_release_address },
+  is_notransportation: {
+    label: "No Transportation",
+    checked: is_notransportation,
+  },
+  is_agree_to_release_address: {
+    label: "Agree to release address to driver",
+    checked: is_agree_to_release_address,
+  },
 });
 
-export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({
-  is_non_adc_autopsy,
-}: {
-  is_non_adc_autopsy: boolean;
-}) => ({
-  is_non_adc_autopsy: { label: "non-ADRC Autopsy", checked: is_non_adc_autopsy },
+export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({ non_adc_autopsy }: { non_adc_autopsy: boolean }) => ({
+  non_adc_autopsy: { label: "non-ADRC Autopsy", checked: non_adc_autopsy },
 });
 
 export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
@@ -422,7 +467,7 @@ export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 export const ENUM_STATES_ABBREV = {
-  0: "",
+  0: "State",
   1: "AL",
   2: "AK",
   3: "AZ",
@@ -544,27 +589,97 @@ type LocationInfo = typeof DefaultLocationInfo;
 
 export const ENUM_COMBO_LOCATION: { [key: number]: LocationInfo } = {
   0: { suite: "", room_no: "", description: "", sort_order: 0 },
-  1: { suite: "C129", room_no: "Reception", description: "Front Desk", sort_order: 0 },
-  2: { suite: "C129", room_no: "200", description: "Social Work", sort_order: 0 },
-  3: { suite: "C129", room_no: "201", description: "Clinical Trial", sort_order: 0 },
-  4: { suite: "C129", room_no: "202", description: "Psychometry", sort_order: 0 },
-  5: { suite: "C129", room_no: "203", description: "Psychometry", sort_order: 0 },
-  6: { suite: "C129", room_no: "204", description: "Psychometry", sort_order: 0 },
+  1: {
+    suite: "C129",
+    room_no: "Reception",
+    description: "Front Desk",
+    sort_order: 0,
+  },
+  2: {
+    suite: "C129",
+    room_no: "200",
+    description: "Social Work",
+    sort_order: 0,
+  },
+  3: {
+    suite: "C129",
+    room_no: "201",
+    description: "Clinical Trial",
+    sort_order: 0,
+  },
+  4: {
+    suite: "C129",
+    room_no: "202",
+    description: "Psychometry",
+    sort_order: 0,
+  },
+  5: {
+    suite: "C129",
+    room_no: "203",
+    description: "Psychometry",
+    sort_order: 0,
+  },
+  6: {
+    suite: "C129",
+    room_no: "204",
+    description: "Psychometry",
+    sort_order: 0,
+  },
   7: { suite: "C129", room_no: "205", description: "Exam Room", sort_order: 0 },
   8: { suite: "C129", room_no: "206", description: "Exam Room", sort_order: 0 },
-  9: { suite: "C129", room_no: "207", description: "IT Server Room", sort_order: 0 },
+  9: {
+    suite: "C129",
+    room_no: "207",
+    description: "IT Server Room",
+    sort_order: 0,
+  },
   10: { suite: "C129", room_no: "208", description: "", sort_order: 0 },
   11: { suite: "C129", room_no: "209", description: "", sort_order: 0 },
   12: { suite: "C129", room_no: "210", description: "", sort_order: 0 },
-  13: { suite: "C129", room_no: "211", description: "Exam Room", sort_order: 0 },
-  14: { suite: "C129", room_no: "212", description: "File Room #1", sort_order: 0 },
-  15: { suite: "C129", room_no: "213", description: "Exam Room", sort_order: 0 },
+  13: {
+    suite: "C129",
+    room_no: "211",
+    description: "Exam Room",
+    sort_order: 0,
+  },
+  14: {
+    suite: "C129",
+    room_no: "212",
+    description: "File Room #1",
+    sort_order: 0,
+  },
+  15: {
+    suite: "C129",
+    room_no: "213",
+    description: "Exam Room",
+    sort_order: 0,
+  },
   16: { suite: "C129", room_no: "214", description: "", sort_order: 0 },
-  17: { suite: "C129", room_no: "215", description: "File Room #2", sort_order: 0 },
+  17: {
+    suite: "C129",
+    room_no: "215",
+    description: "File Room #2",
+    sort_order: 0,
+  },
   18: { suite: "C129", room_no: "216", description: "Lab #1", sort_order: 0 },
-  19: { suite: "C129", room_no: "217", description: "Exam Room", sort_order: 0 },
-  20: { suite: "C129", room_no: "218", description: "Conference Room", sort_order: 0 },
-  21: { suite: "C129", room_no: "219", description: "Social Work", sort_order: 0 },
+  19: {
+    suite: "C129",
+    room_no: "217",
+    description: "Exam Room",
+    sort_order: 0,
+  },
+  20: {
+    suite: "C129",
+    room_no: "218",
+    description: "Conference Room",
+    sort_order: 0,
+  },
+  21: {
+    suite: "C129",
+    room_no: "219",
+    description: "Social Work",
+    sort_order: 0,
+  },
   22: { suite: "C129", room_no: "220", description: "Storage", sort_order: 0 },
   23: { suite: "C129", room_no: "221", description: "", sort_order: 0 },
   24: { suite: "C129", room_no: "222", description: "", sort_order: 0 },
@@ -574,24 +689,59 @@ export const ENUM_COMBO_LOCATION: { [key: number]: LocationInfo } = {
   28: { suite: "C129", room_no: "303", description: "", sort_order: 0 },
   29: { suite: "C129", room_no: "304", description: "", sort_order: 0 },
   30: { suite: "C129", room_no: "305", description: "", sort_order: 0 },
-  31: { suite: "C129", room_no: "P #1", description: "Public - Kitchen", sort_order: 0 },
-  32: { suite: "C129", room_no: "P #2", description: "Public - Near 210", sort_order: 0 },
-  33: { suite: "C129", room_no: "P #3", description: "(closed) Public - Near 300", sort_order: 0 },
-  34: { suite: "C129", room_no: "P #4", description: "Public - Near 216", sort_order: 0 },
+  31: {
+    suite: "C129",
+    room_no: "P #1",
+    description: "Public - Kitchen",
+    sort_order: 0,
+  },
+  32: {
+    suite: "C129",
+    room_no: "P #2",
+    description: "Public - Near 210",
+    sort_order: 0,
+  },
+  33: {
+    suite: "C129",
+    room_no: "P #3",
+    description: "(closed) Public - Near 300",
+    sort_order: 0,
+  },
+  34: {
+    suite: "C129",
+    room_no: "P #4",
+    description: "Public - Near 216",
+    sort_order: 0,
+  },
   35: { suite: "C119", room_no: "101", description: "", sort_order: 0 },
   36: { suite: "C119", room_no: "102", description: "", sort_order: 0 },
   37: { suite: "C119", room_no: "103", description: "", sort_order: 0 },
   38: { suite: "C119", room_no: "104", description: "", sort_order: 0 },
   39: { suite: "C119", room_no: "105", description: "", sort_order: 0 },
-  40: { suite: "C119", room_no: "P #1", description: "Public - Common Area", sort_order: 0 },
-  41: { suite: "B109", room_no: "101", description: "Conference Room", sort_order: 0 },
+  40: {
+    suite: "C119",
+    room_no: "P #1",
+    description: "Public - Common Area",
+    sort_order: 0,
+  },
+  41: {
+    suite: "B109",
+    room_no: "101",
+    description: "Conference Room",
+    sort_order: 0,
+  },
   42: { suite: "B109", room_no: "102", description: "", sort_order: 0 },
   43: { suite: "B109", room_no: "103", description: "", sort_order: 0 },
   44: { suite: "B109", room_no: "104", description: "", sort_order: 0 },
   45: { suite: "B109", room_no: "105", description: "", sort_order: 0 },
   46: { suite: "B109", room_no: "106", description: "", sort_order: 0 },
   47: { suite: "Home", room_no: "Home", description: "Home", sort_order: 0 },
-  48: { suite: "C129", room_no: "L #1", description: "Lobby - Front Entrance", sort_order: 0 },
+  48: {
+    suite: "C129",
+    room_no: "L #1",
+    description: "Lobby - Front Entrance",
+    sort_order: 0,
+  },
   50: { suite: "C212", room_no: "HML", description: "HML", sort_order: 0 },
 } as const;
 export const ENUM_CONTACT_PREF_PHONE = {
@@ -684,10 +834,24 @@ export const ENUM_MD_LOCATION = {
 };
 
 export const ENUM_PSYCH_LOCATION = {
-  0: "La Jolla",
-  1: "South Bay",
-  2: "Home",
-  3: "In person-other",
-  4: "Remote Telephone",
-  5: "Remote Zoom",
-};
+  0: 'La Jolla',
+  1: 'South Bay',
+  2: 'Home',
+  3: 'In person-other',
+  4: 'Remote Telephone',
+  5: 'Remote Zoom',
+}
+
+export const RANGE_CHECKS = {
+  't_moca': {min: 0, max: 22},
+  'moca_mis': {min: 0, max: 15},
+  'mmse': {min: 0, max: 30},
+  'moca': {min: 0, max: 30},
+}
+
+export const REG_CHECKS = {
+  't_moca': '^(0?([0-9]|1[0-9]|2[0-2]))$',
+  'moca_mis': '^(1[0-5]|[0-9])$',
+  'mmse': '(30|[12]?[0-9]|0)',
+  'moca': '(30|[12]?[0-9]|0)',
+  }

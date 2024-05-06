@@ -188,3 +188,37 @@ func (client staffClient) GetMaxID() (int64, error) {
 
 	return id, err
 }
+
+// Create implements domain.StaffAccessor.
+// Return ID of contacts inserted into table.
+// Return error upon encountering any failure in query or if ID is invalid.
+func (client staffClient) Create(staff domain.Staff) (int64, error) {
+	var id int64
+	tx := client.DBClient.DB().MustBegin()
+
+	query := CreateInsertQuery(staffTablename, staff)
+	namedStmt, err := tx.PrepareNamed(query)
+	if err != nil {
+		return -1, fmt.Errorf("staffClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+	}
+
+	if err := namedStmt.Get(&id, staff); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return -1, fmt.Errorf("staffClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return -1, fmt.Errorf("staffClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return -1, fmt.Errorf("staffClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return id, nil
+}
+
+// DeleteByID implements domain.StaffAccessor.
+// DeleteByID entry from Staff table by ID.
+// Return error if deletion is unsuccessful.
+func (client staffClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, staffTablename)
+}
