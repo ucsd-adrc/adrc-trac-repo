@@ -28,7 +28,7 @@ export default function FormField({
   onBlur,
   onKeyDown,
   onChange,
-  activeValidation
+  activeValidation,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -49,7 +49,7 @@ export default function FormField({
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
-  activeValidation?: boolean 
+  activeValidation?: boolean;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -80,26 +80,28 @@ export default function FormField({
     );
 
     return (
-      <div className={cn("flex gap-5", className)}>
+      <div className={cn("flex flex-row gap-3", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {inputType == "radio"
-          ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-              return valuesList.map(({ label, value, checked }, _) =>
+        <div className="flex flex-wrap gap-5">
+          {inputType == "radio"
+            ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                return valuesList.map(({ label, value, checked }, _) =>
+                  generate_options_map({
+                    key: key,
+                    label: label,
+                    checked: checked,
+                    value: String(value),
+                  }),
+                );
+              })
+            : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
                 generate_options_map({
                   key: key,
                   label: label,
                   checked: checked,
-                  value: String(value),
                 }),
-              );
-            })
-          : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
-              generate_options_map({
-                key: key,
-                label: label,
-                checked: checked,
-              }),
-            )}
+              )}
+        </div>
       </div>
     );
   }
@@ -108,15 +110,14 @@ export default function FormField({
     if (activeValidation) {
       const tgt = e.target as HTMLInputElement;
       const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
+      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS];
       const min = range.min;
       const max = range.max;
 
       if (curr < min || curr > max || Number.isNaN(curr)) {
         // Clear the input value if it's out of range
         tgt.value = "";
-      }
-      else {
+      } else {
         // otherwise it is in range, keep numbers consistent (removes leading 0's)
         tgt.value = parseInt(tgt.value, 10).toString();
       }
