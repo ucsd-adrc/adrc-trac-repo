@@ -1,4 +1,4 @@
-DROP VIEW IF EXISTS adrc.qry_last_sched_visit_nursing;
+-- DROP VIEW IF EXISTS adrc.qry_last_sched_visit_nursing;
 CREATE OR REPLACE VIEW adrc.qry_last_sched_visit_nursing AS
 SELECT 
 	adrc.tbl_visits.subject_id, 

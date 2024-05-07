@@ -1,4 +1,4 @@
-DROP VIEW IF EXISTS adrc.qry_scheduling_beata;
+--DROP VIEW IF EXISTS adrc.qry_scheduling_beata;
 CREATE OR REPLACE VIEW adrc.qry_scheduling_beata AS
 
 SELECT 
