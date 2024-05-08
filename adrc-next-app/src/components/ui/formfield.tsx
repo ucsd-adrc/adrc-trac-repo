@@ -22,13 +22,13 @@ export default function FormField({
   readOnly = false,
   flipped = false,
   disabled = false,
-  pattern,
+  pattern = "",
   datalistID,
   placeholder,
   onBlur,
   onKeyDown,
   onChange,
-  activeValidation
+  activeValidation,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -49,7 +49,7 @@ export default function FormField({
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
-  activeValidation?: boolean 
+  activeValidation?: boolean;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -153,11 +153,7 @@ export default function FormField({
           pattern={pattern}
           onInput={(e) => {
             if (inputType === "number") {
-              const value = Number((e.target as HTMLInputElement).value);
-              const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
-              const min = range.min;
-              const max = range.max;
-              const isValid = value >= min && value <= max || Number.isNaN(value)
+              const isValid = RegExp(pattern).test(e.currentTarget.value);
               if (!isValid) {
                 (e.target as HTMLInputElement).setCustomValidity("Invalid input");
               } else {
