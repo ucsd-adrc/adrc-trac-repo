@@ -149,3 +149,10 @@ TODO: fill out
 
 [1]: https://stackoverflow.com/questions/68544611/what-is-the-purpose-of-go-mod-vendor-command
 [2]: https://stackoverflow.com/questions/19998250/proper-package-naming-for-testing-with-the-go-language
+
+
+### Run locally using Air
+1. Install [Air](https://github.com/cosmtrek/air)
+2. Start Postgres using Docker, `docker compose up -d db`
+    - Run reset script, to populate tables
+3. In `adrc-db`, run `air`
