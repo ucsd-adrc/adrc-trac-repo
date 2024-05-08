@@ -27,6 +27,8 @@ import {
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { NumericFormat } from "react-number-format";
+import { PatternFormat } from "react-number-format";
 
 function SearchBar({ staffList, setIndex }: { staffList: StaffData[]; setIndex: Dispatch<SetStateAction<number>> }) {
   const staffDataList = useMemo(
@@ -287,6 +289,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
           <h2> Contact Info </h2>
           <div className={sectionStyles}>
             <div className="grid grid-cols-7 gap-3">
+              {/* Original & NumberFormat text fields. NOT WORKING */}
               <FormField
                 inputType="tel"
                 labelName="tel_primary"
@@ -296,6 +299,25 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                 defaultValue={staffData.tel_primary}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
+              />
+              <PatternFormat
+                value={staffData.tel_primary}
+                format="(###) ###-####"
+                displayType="text"
+                allowEmptyFormatting
+                mask="_"
+                renderText={(value) => (
+                  <FormField
+                    inputType="tel"
+                    labelName="tel_primary"
+                    labelPrompt="Primary Tel"
+                    labelStyles={contactInfoStyles}
+                    className="col-span-4 flex justify-between gap-3 self-end"
+                    defaultValue={value}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
+                  />
+                )}
               />
               <FormField
                 inputType="text"
