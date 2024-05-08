@@ -107,9 +107,11 @@ export default function FormField({
     if (activeValidation) {
       const tgt = e.currentTarget;
 
+      // Revert to original value if invalid
       if (!tgt.validity.valid) {
-        // Clear the input value if it's out of range
-        tgt.value = "";
+        tgt.value = "" + defaultValue;
+        tgt.setCustomValidity("");
+        tgt.reportValidity();
       }
     }
     // Invoke onBlur handler if provided
