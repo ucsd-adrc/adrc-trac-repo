@@ -42,8 +42,45 @@ FROM
     %s AS B ON A.id = B.subject_id
 WHERE
     A.id = $1 AND
-	(B.subject_id IS NULL OR B.protocol_id = 55)
+		B.protocol_id = 55
 %s`, subjectTablename, subjectReferredTablename, orderClause)
+
+var longitudinalGetQueryBySubjectID = fmt.Sprintf(`
+SELECT
+    A.id,
+    A.demographic_consent_version,
+    A.demographic_consent_version_date,
+    A.demographic_procedure_agree_consent_autopsy_signed,
+    A.demographic_procedure_agree_consent_imaging_signed,
+    A.demographic_procedure_agree_lumbar_puncture_signed,
+    A.wants_diagnosis,
+    A.wants_neuropsych,
+    A.feedback_to,
+    A.feedback_by_email,
+    A.release_records_signed,
+    A.release_records_physician,
+    A.anniversary_mo,
+    A.anniversary_day,
+    A.anniversary_yr,
+    A.next_appointment_mo,
+    A.next_appointment_yr,
+		(SELECT subject_referred_status_combo FROM adrc.tbl_subject_referred AS B WHERE B.subject_id = A.id AND B.protocol_id = 55) AS subject_referred_status_combo,
+		(SELECT subject_referred_status_reason FROM adrc.tbl_subject_referred AS B WHERE B.subject_id = A.id AND B.protocol_id = 55) AS subject_referred_status_reason,
+		(SELECT subject_referred_status_date FROM adrc.tbl_subject_referred AS B WHERE B.subject_id = A.id AND B.protocol_id = 55) AS subject_referred_status_date,
+    A.subject_status_adrc_xfer,
+    A.subject_status_adrc_xfer_name,
+		A.scheduling_notes,
+    A.visit_notes,
+    A.informant,
+    A.dual_language_testing_required,
+    A.ftd_forms,
+    A.dlb_forms,
+		A.downs_module_needed
+FROM
+    %s AS A
+WHERE
+    A.id = $1
+%s`, subjectTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
@@ -74,7 +111,7 @@ type longitudinalClient struct {
 func (client longitudinalClient) ReadBySubjectID(id int64) ([]domain.Longitudinal, error) {
 	longitudinals := []domain.Longitudinal{}
 
-	err := client.DBClient.DB().Select(&longitudinals, longitudinalQueryBySubjectID, id)
+	err := client.DBClient.DB().Select(&longitudinals, longitudinalGetQueryBySubjectID, id)
 
 	return longitudinals, err
 }
