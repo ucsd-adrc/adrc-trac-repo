@@ -851,9 +851,9 @@ export const RANGE_CHECKS = {
 };
 
 export const REG_CHECKS = {
-  t_moca: "^(0?([0-9]|1[0-9]|2[0-2]))$",
-  moca_mis: "^(1[0-5]|[0-9])$",
-  mmse: "(30|[12]?[0-9]|0)",
-  moca: "(30|[12]?[0-9]|0)",
-  education_level: "(20|[1]?[0-9]|0)",
+  t_moca: "^(1?\\d|2[012])$",
+  moca_mis: "^(\\d|1[012345])$",
+  mmse: "^([12]?\\d|30)$",
+  moca: "^([12]?\\d|30)$",
+  education_level: "^(1?\\d|20)$",
 };
