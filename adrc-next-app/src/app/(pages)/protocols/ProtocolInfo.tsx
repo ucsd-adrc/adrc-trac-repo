@@ -277,9 +277,9 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               inputType="checkbox"
               labelName="diagnosis"
               labelPrompt="Diagnosis (check all that apply):"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="text-sm"
-              className="flex-wrap"
+              labelStyles="w-[22rem] whitespace-no-wrap pr-3 text-sm"
+              inputStyles="text-sm justify-between gap-2"
+              className="gap-7"
               checkOptionsMap={CHECK_OPTIONS_DIAGNOSIS_MAP({
                 subject_dx_normal: protocolInfoData.subject_dx_normal,
                 subject_dx_mci: protocolInfoData.subject_dx_mci,
