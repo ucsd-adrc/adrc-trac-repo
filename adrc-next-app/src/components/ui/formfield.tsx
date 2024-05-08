@@ -106,13 +106,9 @@ export default function FormField({
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
-      const tgt = e.target as HTMLInputElement;
-      const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
-      const min = range.min;
-      const max = range.max;
+      const tgt = e.currentTarget;
 
-      if (curr < min || curr > max || Number.isNaN(curr)) {
+      if (!tgt.validity.valid) {
         // Clear the input value if it's out of range
         tgt.value = "";
       }
