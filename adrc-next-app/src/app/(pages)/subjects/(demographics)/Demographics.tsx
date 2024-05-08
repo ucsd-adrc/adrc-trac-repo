@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import { COMBOS, RANGE_CHECKS, REG_CHECKS } from "@/app/constants";
+import { COMBOS, REG_CHECKS } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import { DefaultSubjectDemographics, SubjectDemographicsData } from "@/lib/types";
