@@ -144,7 +144,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="" 
             labelStyles="w-[0rem]" 
             onBlur={changeHandler} 
-            defaultValue={newRow.mmse}
+            defaultValue={newRow.mmse > 0? newRow.mmse: ""}
           />
         </div>
 

@@ -64,9 +64,6 @@ export default function DataTable<TData extends { id: number }>({
   // * serverData - tracks state of ColumnData within the database
   const [localData, setLocalData] = useState<TData[]>([]);
   const [serverData, setServerData] = useState<TData[]>([]);
-  console.log(localData)
-  console.log(serverData)  
-  console.log(editedRows)
 
   // Refresh data when initialData changes
   // - relies on encapsulating component to handle API calls for data refresh
@@ -210,9 +207,6 @@ export default function DataTable<TData extends { id: number }>({
   };
 
   const handleSetLocalData = (newRow: TData) => {
-    console.log('newRow.id:', newRow.id)
-    console.log(editedRows[newRow.id])
-    console.log(newRow)
     if (editedRows[newRow.id]) {
       const updatedData = localData.map((row) => {
         if (row.id === newRow.id) {
@@ -220,8 +214,6 @@ export default function DataTable<TData extends { id: number }>({
         }
         return row; // Return unchanged row
       });
-      console.log('updated data:', updatedData)
-      editedRows[newRow.id] = false
       setLocalData(updatedData); // Update localData with the modified array
     } else {
       setLocalData(localData.concat([newRow])); // Add newRow to localData
@@ -372,6 +364,7 @@ export default function DataTable<TData extends { id: number }>({
             scoreID={Number(currentEdit)}
             component={component}
             componentParams={componentParams}
+            toggleEdit={table.options.meta!.toggleRowEdit}
           />
         )}
       </div>

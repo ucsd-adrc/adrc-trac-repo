@@ -14,6 +14,7 @@ export function PopUp({
   scoreID,
   component,
   componentParams,
+  toggleEdit
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (newRow: any) => void;
@@ -23,6 +24,7 @@ export function PopUp({
   scoreID?: number;
   component?: React.FC<any>;
   componentParams?: any;
+  toggleEdit?: (rowId: string) => void;
 }) {
   type RData = typeof defaultData;
 
@@ -111,12 +113,19 @@ export function PopUp({
         }
       });
 
+    if (toggleEdit !== undefined && scoreID){
+      toggleEdit(scoreID.toString())
+    }
     // Close the popup
     togglePopup(false);
   };
   const cancel = () => {
+    if (toggleEdit !== undefined && scoreID){
+      toggleEdit(scoreID.toString())
+    }
     // Close the popup
     togglePopup(false);
+    
   };
 
   return (

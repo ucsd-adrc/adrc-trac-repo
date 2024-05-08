@@ -94,7 +94,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   return (
     <div className="flex justify-end">
       {" "}
-      {editedRows[row.id] && popUpMode? (
+      {editedRows[row.id] && !popUpMode? (
         <>
           <button
             className="border px-3 hover:text-green-500"
