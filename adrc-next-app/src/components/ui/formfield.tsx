@@ -21,7 +21,7 @@ export default function FormField({
   readOnly = false,
   flipped = false,
   disabled = false,
-  pattern = "",
+  pattern,
   datalistID,
   placeholder,
   onBlur,
@@ -147,14 +147,15 @@ export default function FormField({
           onKeyDown={onKeyDown}
           pattern={pattern}
           onInput={(e) => {
+            const currTarget = e.currentTarget;
             if (inputType === "number") {
-              const isValid = RegExp(pattern).test(e.currentTarget.value);
+              const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
               if (!isValid) {
-                (e.target as HTMLInputElement).setCustomValidity("Invalid input");
+                currTarget.setCustomValidity("Invalid input");
               } else {
-                (e.target as HTMLInputElement).setCustomValidity("");
+                currTarget.setCustomValidity("");
               }
-              (e.target as HTMLInputElement).reportValidity();
+              currTarget.reportValidity();
             }
           }}
           disabled={disabled}
