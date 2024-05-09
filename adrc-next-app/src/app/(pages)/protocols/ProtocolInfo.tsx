@@ -160,24 +160,38 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
       </div>
 
       <div className="flex w-full flex-row flex-wrap">
-        <div className="flex w-full flex-col gap-5 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
-          <FormField
-            inputType="text"
-            labelName="ucsd_IRB_key"
-            labelPrompt="IRB Approval #"
-            labelStyles="w-[9rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            defaultValue={protocolInfoData.ucsd_IRB_key}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-            className="flex flex-1"
-          />
+        <div className="flex w-full flex-col gap-5 rounded border border-black bg-white p-4">
+          <div className="flex flex-row flex-wrap gap-5">
+            <FormField
+              inputType="text"
+              labelName="ucsd_IRB_key"
+              labelPrompt="IRB Approval #"
+              labelStyles="w-[12rem] text-sm"
+              inputStyles="text-sm border shadow-sm"
+              defaultValue={protocolInfoData.ucsd_IRB_key}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+              className="flex flex-1"
+            />
+            <FormField
+              inputType="date"
+              labelName="ucsd_IRB_expire_date"
+              labelPrompt="IRB Expires On:"
+              labelStyles="w-[12rem] text-sm"
+              inputStyles="text-sm border shadow-sm"
+              defaultValue={protocolInfoData.ucsd_IRB_expire_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+              className="flex flex-1"
+            />
+          </div>
           <div className="flex flex-row flex-wrap gap-5">
             <FormField
               inputType="date"
               labelName="ucsd_IRB_submit_date"
               labelPrompt="Initial IRB Approval Date"
-              labelStyles="w-[9rem] text-sm"
+              labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               defaultValue={protocolInfoData.ucsd_IRB_initial_approval_date}
               onBlur={changeHandler}
@@ -189,7 +203,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               inputType="date"
               labelName="ucsd_IRB_approval_date"
               labelPrompt="Current IRB Approval Date"
-              labelStyles="w-[9rem] text-sm"
+              labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               defaultValue={protocolInfoData.ucsd_IRB_current_approval_date}
               onBlur={changeHandler}
@@ -198,35 +212,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               className="flex flex-1"
             />
           </div>
-        </div>
-        <div className="flex flex-1 flex-col gap-5 rounded border border-black bg-white p-4 lg:ml-1 lg:w-1/2 -lg:mt-2">
-          <div className="flex flex-row">
-            <div className="w-[9rem] whitespace-nowrap text-sm">IRB Expires on</div>
-            <div className="flex flex-1 gap-7">
-              <FormField
-                inputType="date"
-                labelName="ucsd_IRB_expire_date"
-                labelPrompt=""
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={protocolInfoData.ucsd_IRB_expire_date}
-                onBlur={changeHandler}
-                onChange={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-              <FormField
-                inputType="number"
-                labelName="assigned_subjects_count"
-                labelPrompt="Target number of Subjects"
-                labelStyles="w-[8rem] text-sm"
-                inputStyles="w-14 text-sm border shadow-sm"
-                defaultValue={protocolInfoData.assigned_subjects_count}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-                className="flex flex-1"
-              />
-            </div>
-          </div>
+
           <div className="flex flex-row">
             <div className="w-[9rem] whitespace-nowrap text-sm">Enrollment Period</div>
             <div className="flex flex-1 gap-7">
@@ -253,6 +239,17 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 onBlur={changeHandler}
                 onChange={changeHandler}
                 onKeyDown={changeHandler}
+              />
+              <FormField
+                inputType="number"
+                labelName="assigned_subjects_count"
+                labelPrompt="Target number of Subjects"
+                labelStyles="w-[8rem] text-sm"
+                inputStyles="w-14 text-sm border shadow-sm"
+                defaultValue={protocolInfoData.assigned_subjects_count}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                className="flex flex-1"
               />
             </div>
           </div>
@@ -389,7 +386,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
         <div className="flex flex-1 flex-col rounded border border-black bg-white p-4 lg:ml-1 lg:w-1/2 -lg:mt-2">
           <div className="text-base font-bold">Study Procedures to be performed (check all that apply):</div>
           <div className="flex flex-col gap-5 pt-3">
-            <div className="flex flex-1 flex-row gap-5">
+            <div className="flex flex-1 flex-row gap-5 pb-5">
               <FormField
                 inputType="checkbox"
                 labelName="require_mri"
@@ -427,8 +424,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               inputType="checkbox"
               labelName="reqRow2"
               labelPrompt=""
-              labelStyles="hidden"
-              // className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+              labelStyles="hidden" 
               className="flex text-sm"
               inputStyles="text-sm"
               checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET({
@@ -442,7 +438,6 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               labelName="reqRow3"
               labelPrompt=""
               labelStyles="hidden"
-              // className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
               className="flex text-sm"
               inputStyles="text-sm"
               checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP({
