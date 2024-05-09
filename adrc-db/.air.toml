@@ -2,6 +2,7 @@ root = "."
 tmp_dir = "tmp"
 
 [build]
+  bin = "./tmp/main"
   full_bin = "./tmp/main"
   cmd = "go build -o ./tmp/main cmd/main.go"
   delay = 1000
