@@ -2,7 +2,7 @@ root = "."
 tmp_dir = "tmp"
 
 [build]
-  full_bin = "POSTGRES_HOST=localhost POSTGRES_ADD_USER=adrc_user POSTGRES_PORT=5432 POSTGRES_ADD_PASSWORD=adrc_pw POSTGRES_DB=adrc POSTGRES_SCHEMA=adrc APP_PORT=8080 ./tmp/main"
+  full_bin = "./tmp/main"
   cmd = "go build -o ./tmp/main cmd/main.go"
   delay = 1000
   exclude_dir = ["sql", "tmp", "vendor","pgadmin4"]

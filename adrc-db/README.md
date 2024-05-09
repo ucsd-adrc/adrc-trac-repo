@@ -155,4 +155,8 @@ TODO: fill out
 1. Install [Air](https://github.com/cosmtrek/air)
 2. Start Postgres using Docker, `docker compose up -d db`
     - Run reset script, to populate tables
+3. Set the env vars. In the 'root' directory
+    - Windows,   run './adrc-db/set-env.ps1'
+    - MacOS/Linux, run 'source adrc-db/set-env.sh'
 3. In `adrc-db`, run `air`
+
