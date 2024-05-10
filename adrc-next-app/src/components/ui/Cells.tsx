@@ -220,7 +220,7 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
 };
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  const { disabled } = info.column.columnDef.meta!;
+  const { disabled } = info.column.columnDef.meta ?? { disabled: undefined };
 
   return (
     <input
