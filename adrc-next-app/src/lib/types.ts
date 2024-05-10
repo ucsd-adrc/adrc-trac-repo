@@ -726,6 +726,18 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
+export const DefaultReferredLabCountsData = {
+  subject_id: NaN,
+  protocol_id: NaN,
+  subject_referred_status_combo: "",
+  mri_count: -1,
+  amy_count: -1,
+  tau_count: -1,
+  pwv_count: -1,
+  lp_count: -1,
+}
+export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+
 export type NamedData = {
   first_name: string;
   middle_name: string;

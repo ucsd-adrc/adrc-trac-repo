@@ -29,6 +29,7 @@ export const ENDPOINTS = {
   autopsy: `${BASE_URL}/autopsy`,
   participant: `${BASE_URL}/participant`,
   subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
+  procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
 } as const;
 
 export const COMBOS = {
@@ -857,6 +858,9 @@ export const ENUM_PSYCH_LOCATION = {
   4: "Remote Telephone",
   5: "Remote Zoom",
 };
+
+// export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
+export const ENROLLED_COMPLETED = ["Enrolled", "Completed"];
 
 export const RANGE_CHECKS = {
   t_moca: { min: 0, max: 22 },
