@@ -8,6 +8,7 @@ import (
 )
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
+const schedulingBeataViewname = `qry_scheduling_beata`
 
 var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
 SELECT
@@ -41,6 +42,40 @@ WHERE
 	subject_id = $1
 `, subjectReferredLabRecordCountViewname)
 
+var schedulingBeata = fmt.Sprintf(`
+SELECT
+	visit_status,
+	telephone,
+	COALESCE(stat_desc,'')												AS stat_desc,
+	adrcid,
+	informant,
+	last_name,
+	first_name,
+	mmax_of_yr_in_study,
+	exam_date,
+	COALESCE(nurse,'') 													AS nurse,
+	COALESCE(md,'')														AS md,
+	neuro_date,
+	COALESCE(psychometrist,'')											AS psychometrist,
+	psych_date,
+	COALESCE(notes,'')													AS notes,
+	COALESCE(hispanic,'')												AS hispanic,
+	COALESCE(demographic_language_1,'')									AS demographic_language_1,
+	COALESCE(demographic_language_2,'')									AS demographic_language_2,
+	COALESCE(demographic_language_testing,'')							AS demographic_language_testing,
+	lst_drs,
+	lst_drs_dat,
+	COALESCE(last_dx,'')												AS last_dx,
+	lst_dx_dat,
+	COALESCE(demographic_procedure_agree_lumbar_puncture_signed,'')		AS demographic_procedure_agree_lumbar_puncture_signed,
+	COALESCE(demographic_procedure_agree_consent_imaging_signed,'')		AS demographic_procedure_agree_consent_imaging_signed,
+	age,
+	COALESCE(ncrad_blood,'')											AS ncrad_blood,
+	demographic_agree_to_release_address_to_driver
+FROM 
+	%s
+`, schedulingBeataViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -62,4 +97,9 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
+}
+
+func (client queryClient[T]) ReadAll(dest *[]T) error {
+	query := schedulingBeata
+	return client.DBClient.DB().Select(dest, query)
 }
