@@ -3,11 +3,13 @@ import FormField from "@/components/ui/formfield";
 import {
   COMBOS,
   CHECK_OPTIONS_DIAGNOSIS_MAP,
-  CHECK_OPTIONS_LANGUAGE_MAP,
   CHECK_OPTIONS_PROCEDURES_MAP,
   ENDPOINTS,
   RADIO_ADRC_ENROLL_IS_NECESSARY_MAP,
-  CHECK_OPTIONS_PROCEDURES_MAP_PET,
+  CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU,
+  CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID,
+  ENUM_TAU_PET_TRACERS,
+  ENUM_AMPLOID_PET_TRACERS,
   CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
   CHECK_OPTIONS_PROCEDURES_MAP_PWV,
   CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
@@ -374,19 +376,52 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               onChange={changeHandler}
             />
           </div>
-          <FormField
-            inputType="checkbox"
-            labelName="reqRow2"
-            labelPrompt=""
-            labelStyles="hidden"
-            className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-            inputStyles="md:col-span-1"
-            checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET({
-              require_pet_amyloid: protocolInfoData.require_pet_amyloid,
-              require_pet_tau: protocolInfoData.require_pet_tau,
-            })}
-            onChange={changeHandler}
-          />
+
+          <div className="flex flex-row gap-10">
+            <FormField
+              inputType="checkbox"
+              labelName="reqRow2"
+              labelPrompt=""
+              labelStyles="hidden"
+              className=""
+              inputStyles=""
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU({
+                require_pet_tau: protocolInfoData.require_pet_tau,
+              })}
+              onChange={changeHandler}
+            />
+            <Dropdown
+              labelName="tau_pet_tracers"
+              labelPrompt="Tau PET Tracers"
+              labelStyles="w-[8rem]"
+              inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
+              datalist={ENUM_TAU_PET_TRACERS}
+              defaultValue={protocolInfoData.tau_pet_tracers}
+              onChange={changeHandler}
+            />
+            <FormField
+              inputType="checkbox"
+              labelName="reqRow2"
+              labelPrompt=""
+              labelStyles="hidden"
+              className=""
+              inputStyles=""
+              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID({
+                require_pet_amyloid: protocolInfoData.require_pet_amyloid,
+              })}
+              onChange={changeHandler}
+            />
+            <Dropdown
+              labelName="amyloid_pet_tracers"
+              labelPrompt="Amyloid PET Tracers"
+              labelStyles="w-[10rem]"
+              inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
+              datalist={ENUM_AMPLOID_PET_TRACERS}
+              defaultValue={protocolInfoData.amyloid_pet_tracers}
+              onChange={changeHandler}
+            />
+          </div>
+
           <FormField
             inputType="checkbox"
             labelName="reqRow3"

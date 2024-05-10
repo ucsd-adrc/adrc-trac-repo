@@ -35,6 +35,31 @@ export function getStaffSearchName(data: StaffData) {
   return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
+/**
+ * Used by special "bool dropdowns" (as opposed to "bool checkboxes")
+ * ADRC requested that some Contacts checkboxes be transformed into dropdowns
+ * and we needed to map the existing (boolean | null) value into numerical/index
+ * values for Dropdown options to map to {0: "No", 1: "Yes", 2: ""}
+ * aka ENUM_YES_NO.
+ * 
+ * ADRC requested that the blank option be shown last to incentivize users to 
+ * select "Yes" or "No" first. Blank being index 2 is a special convention for
+ * bool checkboxes.
+ * 
+ * @param data retrieved from backend API (NullBool)
+ * @returns mapping {false: 0, true: 1, null: 2}
+ */
+export function resolveBoolDropdown(data: boolean | null) {
+  switch (data) {
+    case true:
+      return 1;
+    case false:
+      return 0;
+    default:
+      return 2;
+  }
+}
+
 // TODO: replace all one-off instances of getData
 // TODO: consolidate similar parts together
 export async function getData<Data>(
