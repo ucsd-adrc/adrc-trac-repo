@@ -1,13 +1,11 @@
 "use client";
-import FormField from "@/components/ui/formfield";
-import DataTable from "@/components/ui/DataTable";
-import Dropdown from "@/components/ui/dropdown";
-import { ComponentProps, HTMLAttributes, HTMLProps, forwardRef, useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
-import { SubjectReportData, columns } from "./columns";
-import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING } from "../../constants";
+import { useState } from "react";
+import { SubjectReportData } from "./columns";
+import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
-import { CHECK_STAFF_CHARACTERISTICS_MAP, ENUM_STATES_ABBREV } from "@/app/constants";
+import { cn } from "@/lib/utils";
+import { convertToCSV, getData } from "@/lib/functions";
+import { ReferredLabCounts, DefaultReferredLabCountsData } from "@/lib/types";
 
 export default function SubjectReports() {
   const [data, setData] = useState<SubjectReportData[]>([]);
@@ -19,6 +17,10 @@ export default function SubjectReports() {
       })()
     }, [])*/
 
+  const QA_REPORTS = {
+    "Procedure Compliance": ProcedureCompliance,
+  };
+
   return (
     <main className="min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="reportTitle" className="px-5">
@@ -27,8 +29,8 @@ export default function SubjectReports() {
           <hr className="mx-8 flex-1 border-2 border-white" />
         </div>
       </section>
-      <section id="reportNav" className="px-5">
-        <div className="mr-32 inline-block pl-8 pr-8 text-black">
+      <section id="reportNav" className="flex justify-around">
+        <div className="inline-block pl-8 pr-8 text-black">
           <h2 className="pl-2">Subject</h2>
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
@@ -68,7 +70,43 @@ export default function SubjectReports() {
             </div>
           </div>
         </div>
+        <div className="inline-block px-8">
+          <h2>QA</h2>
+          <hr className="m-2 w-64 flex-auto border-2 border-black" />
+          <div className="grid-cols-[repeat(auto-fill,minmax(16rem, 1fr))] grid">
+            <div className="gap-4 space-y-4 whitespace-nowrap p-2">
+              {Object.entries(QA_REPORTS).map(([tabName, customLink]) => {
+                const commonClasses = cn(
+                  "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
+                  tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
+                );
+                return (
+                  <div key={tabName} className="flex-initial space-y-2">
+                    {customLink({ className: commonClasses })}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </section>
     </main>
+  );
+}
+
+function ProcedureCompliance({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download procedure compliance csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<ReferredLabCounts>(ENDPOINTS.procedure_compliance_qa, DefaultReferredLabCountsData)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Procedure Compliance
+    </button>
   );
 }
