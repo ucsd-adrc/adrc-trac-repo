@@ -365,7 +365,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         placeholder="Street 1"
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
-                        inputStyles="w-[7rem] text-sm border shadow-sm"
+                        inputStyles="w-12 text-sm border shadow-sm"
                         className="flex flex-1"
                         defaultValue={staffData.address1_street1}
                       />
@@ -374,7 +374,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         labelName="address1_street2"
                         labelPrompt=""
                         placeholder="Street 2"
-                        inputStyles="text-sm border shadow-sm"
+                        inputStyles="w-12 text-sm border shadow-sm"
                         className="flex flex-1"
                         defaultValue={staffData.address1_street2}
                         onBlur={changeHandler}
@@ -390,7 +390,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         placeholder="City"
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
-                        inputStyles="w-[4rem] text-sm border shadow-sm"
+                        inputStyles="w-12 text-sm border shadow-sm"
                         className="flex flex-1"
                       />
                       <Dropdown
@@ -429,7 +429,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                       placeholder="Primary"
                       labelStyles="text-sm"
                       inputStyles="text-sm border shadow-sm"
-                      className="flex flex-1"
+                      className="flex w-10 flex-1"
                       defaultValue={staffData.email_primary}
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
@@ -440,7 +440,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                       labelPrompt=""
                       placeholder="Alternate"
                       labelStyles="text-sm"
-                      inputStyles="text-sm border shadow-sm"
+                      inputStyles="w-10 text-sm border shadow-sm"
                       className="flex flex-1"
                       defaultValue={staffData.email_alternate}
                       onBlur={changeHandler}
@@ -448,10 +448,10 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     />
                   </div>
                 </div>
-                <div className="flex flex-row pt-3">
+                <div className="flex flex-row">
                   <div className="w-[7rem] text-sm">Phone</div>
-                  <div className="flex-wrap flex-col flex flex-1 gap-2">
-                    <div className="flex flex-1 flex-row gap-5">
+                  <div className="flex flex-1 flex-col flex-wrap gap-2">
+                    <div className="flex flex-1 flex-row gap-2">
                       <div className="flex flex-1 flex-row gap-2">
                         <FormField
                           inputType="tel"
@@ -459,7 +459,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                           labelPrompt=""
                           placeholder="Primary Tel"
                           labelStyles="text-sm"
-                          inputStyles="text-sm border shadow-sm"
+                          inputStyles="w-12 text-sm border shadow-sm"
                           className="flex flex-1"
                           defaultValue={staffData.tel_primary}
                           onBlur={changeHandler}
@@ -471,26 +471,28 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                           labelPrompt=""
                           placeholder="Ext."
                           labelStyles="text-sm"
-                          inputStyles="w-12 text-sm border shadow-sm"
+                          inputStyles="w-[4rem] text-sm border shadow-sm"
                           className="flex-2 flex"
                           defaultValue={staffData.tel_primary_ext}
                           onBlur={changeHandler}
                           onKeyDown={changeHandler}
                         />
                       </div>
-                      <FormField
-                        inputType="text"
-                        labelName="tel_primary_note"
-                        labelPrompt="Note"
-                        labelStyles="w-[3rem] text-sm"
-                        inputStyles="w-12 text-sm border shadow-sm"
-                        className="flex flex-1"
-                        defaultValue={staffData.tel_primary_note}
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                      />
+                      <div className="flex flex-1">
+                        <FormField
+                          inputType="text"
+                          labelName="tel_primary_note"
+                          labelPrompt="Note"
+                          labelStyles="w-[3rem] text-sm"
+                          inputStyles="w-12 text-sm border shadow-sm"
+                          className="flex flex-1"
+                          defaultValue={staffData.tel_primary_note}
+                          onBlur={changeHandler}
+                          onKeyDown={changeHandler}
+                        />
+                      </div>
                     </div>
-                    <div className="flex flex-1 flex-row flex-wrap gap-7">
+                    <div className="flex flex-1 flex-row flex-wrap gap-2">
                       <FormField
                         inputType="tel"
                         labelName="fax_primary"
