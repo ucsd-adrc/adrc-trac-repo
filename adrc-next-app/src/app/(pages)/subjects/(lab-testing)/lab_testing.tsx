@@ -17,7 +17,7 @@ import {
   DefaultRequiredLabRecordsData,
 } from "@/lib/types";
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { ENDPOINTS, COMBOS, ENROLLED_COMPLETED } from "@/app/constants";
 import { useTableData, useComboData } from "@/lib/hooks";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
@@ -53,9 +53,7 @@ export function Lab_Testing({
     getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
       .then((arr) =>
         arr
-          .filter(({ subject_referred_status_combo }) =>
-            ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"].includes(subject_referred_status_combo),
-          )
+          .filter(({ subject_referred_status_combo }) => ENROLLED_COMPLETED.includes(subject_referred_status_combo))
           .reduce(
             (
               acc,

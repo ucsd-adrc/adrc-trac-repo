@@ -584,6 +584,10 @@ export const REPORT_BUTTONS_MAILING = {
   tbl_subject_contacts_list: "",
 } as const;
 
+export const REPORT_QA = {
+  "Procedure Compliance": "/subject-reports/procedure-compliance",
+} as const;
+
 export const ENUM_COMBO_STAFF_TYPE = {
   1: "Unknown",
   2: "ADRC-Staff",
