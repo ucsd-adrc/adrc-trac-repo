@@ -19,6 +19,9 @@ import {
 import { getDataByID, getRefPhysicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { useTableData, useComboData } from "@/lib/hooks";
+import { InformationCircleIcon } from "@heroicons/react/24/outline";
+import { Tooltip } from "react-tooltip";
+import { cn } from "@/lib/utils";
 
 export function Lab_Testing({
   subject_id,
@@ -107,59 +110,142 @@ export function Lab_Testing({
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   return (
-    <div className="p-4">
-      <h1 className="mb-4 flex flex-col font-bold">MRI Summary</h1>
-      <div className="flex ">
-        <DataTable<LabMriData>
-          initialData={mriTableData}
-          endpoint={ENDPOINTS.subject_lab_mri}
-          columns={LabMriColumns({
-            ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
-          })}
-          initialPageSize={5}
-          editable={true}
-        />
+    <div className="space-y-10 p-4">
+      <div>
+        <h1 className="mb-4 flex justify-between font-bold">
+          MRI Summary
+          <InformationCircleIcon
+            className={cn(
+              "mri-summary-tooltip h-8 rounded-md border border-black px-5",
+              requiredLabRecordsMap.mri.length ? "bg-red-200" : "bg-gray-100",
+            )}
+          />
+        </h1>
+        <Tooltip className="z-10" anchorSelect=".mri-summary-tooltip" place="left">
+          Subject marked enrolled/completed in the following protocols that require MRI records:
+          <ul className="list-disc pl-8">
+            {requiredLabRecordsMap.mri.map((protocol_id) => (
+              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+            ))}
+          </ul>
+        </Tooltip>
+        <div className="flex rounded-md border border-black shadow-md">
+          <DataTable<LabMriData>
+            initialData={mriTableData}
+            endpoint={ENDPOINTS.subject_lab_mri}
+            columns={LabMriColumns({
+              ...ENUM_COMBOS,
+              protocol_list: protocolSearchList,
+            })}
+            initialPageSize={5}
+            editable={true}
+          />
+        </div>
       </div>
-      <h1 className="mb-4 flex flex-col font-bold">LP Summary</h1>
-      <div className="flex">
-        <DataTable<LabLpData>
-          initialData={lpTableData}
-          endpoint={ENDPOINTS.subject_lab_lp}
-          columns={LabLpColumns({
-            ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
-            clinician_list: physicianSearchList,
-          })}
-          initialPageSize={5}
-          editable={true}
-        />
+
+      <div>
+        <h1 className="mb-4 flex justify-between font-bold">
+          LP Summary
+          <InformationCircleIcon
+            className={cn(
+              "lp-summary-tooltip h-8 rounded-md border border-black px-5",
+              requiredLabRecordsMap.lumbar_puncture.length ? "bg-red-200" : "bg-gray-100",
+            )}
+          />
+        </h1>
+        <Tooltip className="z-10" anchorSelect=".lp-summary-tooltip" place="left">
+          Subject marked enrolled/completed in the following protocols that require Lumbar Puncture records:
+          <ul className="list-disc pl-8">
+            {requiredLabRecordsMap.lumbar_puncture.map((protocol_id) => (
+              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+            ))}
+          </ul>
+        </Tooltip>
+        <div className="flex rounded-md border border-black shadow-md">
+          <DataTable<LabLpData>
+            initialData={lpTableData}
+            endpoint={ENDPOINTS.subject_lab_lp}
+            columns={LabLpColumns({
+              ...ENUM_COMBOS,
+              protocol_list: protocolSearchList,
+              clinician_list: physicianSearchList,
+            })}
+            initialPageSize={5}
+            editable={true}
+          />
+        </div>
       </div>
-      <h1 className="mb-4 flex flex-col font-bold">Pet Imaging</h1>
-      <div className="flex">
-        <DataTable<LabPetData>
-          initialData={petTableData}
-          endpoint={ENDPOINTS.subject_lab_pet}
-          columns={LabPetColumns({
-            ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
-          })}
-          initialPageSize={5}
-          editable={true}
-        />
+
+      <div>
+        <h1 className="mb-4 flex justify-between font-bold">
+          PET Imaging
+          <InformationCircleIcon
+            className={cn(
+              "pet-summary-tooltip h-8 rounded-md border border-black px-5",
+              requiredLabRecordsMap.pet_amyloid.length + requiredLabRecordsMap.pet_tau.length
+                ? "bg-red-200"
+                : "bg-gray-100",
+            )}
+          />
+        </h1>
+        <Tooltip className="z-10" anchorSelect=".pet-summary-tooltip" place="left">
+          Subject marked enrolled/completed in the following protocols that require PET (amyloid) records:
+          <ul className="list-disc pl-8">
+            {requiredLabRecordsMap.pet_amyloid.map((protocol_id) => (
+              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+            ))}
+          </ul>
+          Subject marked enrolled/completed in the following protocols that require PET (tau) records:
+          <ul className="list-disc pl-8">
+            {requiredLabRecordsMap.pet_tau.map((protocol_id) => (
+              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+            ))}
+          </ul>
+        </Tooltip>
+        <div className="flex rounded-md border border-black shadow-md">
+          <DataTable<LabPetData>
+            initialData={petTableData}
+            endpoint={ENDPOINTS.subject_lab_pet}
+            columns={LabPetColumns({
+              ...ENUM_COMBOS,
+              protocol_list: protocolSearchList,
+            })}
+            initialPageSize={5}
+            editable={true}
+          />
+        </div>
       </div>
-      <h1 className="mb-4 flex flex-col font-bold">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
-      <div className="flex">
-        <DataTable<LabPwvData>
-          initialData={pwvTableData}
-          endpoint={ENDPOINTS.subject_lab_pwv}
-          columns={LabPulseColumns({
-            ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
-          })}
-          initialPageSize={5}
-          editable={true}
-        />
+
+      <div>
+        <h1 className="mb-4 flex justify-between font-bold">
+          Pulse wave Velocity/Blood Pressure and Arterial Stiffness
+          <InformationCircleIcon
+            className={cn(
+              "pwv-summary-tooltip h-8 rounded-md border border-black px-5",
+              requiredLabRecordsMap.pwv.length ? "bg-red-200" : "bg-gray-100",
+            )}
+          />
+        </h1>
+        <Tooltip className="z-10" anchorSelect=".pwv-summary-tooltip" place="left">
+          Subject marked enrolled/completed in the following protocols that require PWV records:
+          <ul className="list-disc pl-8">
+            {requiredLabRecordsMap.pwv.map((protocol_id) => (
+              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+            ))}
+          </ul>
+        </Tooltip>
+        <div className="flex rounded-md border border-black shadow-md">
+          <DataTable<LabPwvData>
+            initialData={pwvTableData}
+            endpoint={ENDPOINTS.subject_lab_pwv}
+            columns={LabPulseColumns({
+              ...ENUM_COMBOS,
+              protocol_list: protocolSearchList,
+            })}
+            initialPageSize={5}
+            editable={true}
+          />
+        </div>
       </div>
     </div>
   );
