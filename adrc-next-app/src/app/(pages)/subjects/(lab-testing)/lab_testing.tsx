@@ -52,20 +52,24 @@ export function Lab_Testing({
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
       .then((arr) =>
-        arr.reduce(
-          (
-            acc,
-            { protocol_id, require_mri, require_pwv, require_pet_amyloid, require_pet_tau, require_lumbar_puncture },
-          ) => (
-            require_mri ? acc["mri"].push(protocol_id) : 0,
-            require_pwv ? acc["pwv"].push(protocol_id) : 0,
-            require_pet_amyloid ? acc["pet_amyloid"].push(protocol_id) : 0,
-            require_pet_tau ? acc["pet_tau"].push(protocol_id) : 0,
-            require_lumbar_puncture ? acc["lumbar_puncture"].push(protocol_id) : 0,
-            acc
+        arr
+          .filter(({ subject_referred_status_combo }) =>
+            ["Enrolled", "Completed"].includes(subject_referred_status_combo),
+          )
+          .reduce(
+            (
+              acc,
+              { protocol_id, require_mri, require_pwv, require_pet_amyloid, require_pet_tau, require_lumbar_puncture },
+            ) => (
+              require_mri ? acc["mri"].push(protocol_id) : 0,
+              require_pwv ? acc["pwv"].push(protocol_id) : 0,
+              require_pet_amyloid ? acc["pet_amyloid"].push(protocol_id) : 0,
+              require_pet_tau ? acc["pet_tau"].push(protocol_id) : 0,
+              require_lumbar_puncture ? acc["lumbar_puncture"].push(protocol_id) : 0,
+              acc
+            ),
+            defaultMap,
           ),
-          defaultMap,
-        ),
       )
       .then((map) => setRequiredLabRecordsMap(map));
   }, [defaultMap, subject_id]);
