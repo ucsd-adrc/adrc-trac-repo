@@ -1,6 +1,8 @@
 package domain
 
-import "github.com/go-chi/render"
+import (
+	"github.com/go-chi/render"
+)
 
 type QrySubjectRequiredLabRecords struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
@@ -24,8 +26,40 @@ type QrySubjectReferredLabCounts struct {
 	LpCount     int64      `json:"lp_count"`
 }
 
+type QrySchedulingBeata struct {
+	VisitStatus                   string    `json:"visit_status"`
+	Telephone                     NullInt64 `json:"telephone"`
+	StatDesc                      string    `json:"stat_desc"`
+	AdrcID                        NullInt64 `json:"adrcid"`
+	Informant                     NullInt64 `json:"informant"`
+	LastName                      string    `json:"last_name"`
+	FirstName                     string    `json:"first_name"`
+	MmaxOfYrInStudy               NullInt64 `json:"mmax_of_yr_in_study"`
+	ExamDate                      NullDate  `json:"exam_date"`
+	Nurse                         string    `json:"nurse"`
+	Md                            string    `json:"md"`
+	NeuroDate                     NullDate  `json:"neuro_date"`
+	Psychometrist                 string    `json:"psychometrist"`
+	PsychDate                     NullDate  `json:"psych_date"`
+	Notes                         string    `json:"notes"`
+	Hispanic                      string    `json:"hispanic"`
+	Language1                     string    `json:"demographic_language_1"`
+	Language2                     string    `json:"demographic_language_2"`
+	LanguageTesting               string    `json:"demographic_language_testing"`
+	LstDrs                        NullInt64 `json:"lst_drs"`
+	LstDrsDat                     NullDate  `json:"lst_drs_dat"`
+	LstDx                         string    `json:"last_dx"`
+	LstDxDat                      NullDate  `json:"lst_dx_dat"`
+	ProcedureAgreeLumbarPuncture  string    `json:"demographic_procedure_agree_lumbar_puncture_signed"`
+	ProcedureAgreeConsentImaging  string    `json:"demographic_procedure_agree_consent_imaging_signed"`
+	Age                           NullInt64 `json:"age"`
+	NcradBlood                    string    `json:"ncrad_blood"`
+	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
+	ReadAll(*[]T) error
 }
 
 func GetQueryRenderer[T any](data []T) render.Renderer {
