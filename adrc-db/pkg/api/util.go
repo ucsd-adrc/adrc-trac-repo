@@ -166,6 +166,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
+	participantClient := db.NewParticipantClient(msClient)
+	ParticipantHandler := NewParticipantHandler(participantClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -274,16 +277,32 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject_cognitive
 	r.Route(SubjectCognitiveRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/", subjectCognitiveHandler.GetSubjectCognitives)
 
 		r.Get("/{id}", subjectCognitiveHandler.GetSubjectCognitive)
+
+		r.Patch("/{id}", subjectCognitiveHandler.PatchSubjectCognitive)
+
+		r.Post("/", subjectCognitiveHandler.PostSubjectCognitive)
 	})
 
 	// Route for endpoint: /score_bbl
 	r.Route(ScoreBblRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{subject_id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/{subject_id}", scoreBblHandler.GetScoreBbl)
+
+		r.Patch("/{id}", scoreBblHandler.PatchScoreBbl)
+
+		r.Post("/", scoreBblHandler.PostScoreBbl)
+
+		r.Delete("/{id}", scoreBblHandler.DeleteScoreBbl)
 	})
 
 	// Route for endpoint: /contacts
@@ -430,6 +449,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(ComboTblRoute, func(r chi.Router) {
 		r.Get("/", comboTblHandler.GetComboTbl)
 		r.Get("/{tbl_name}", comboTblHandler.GetComboTbl)
+	})
+
+	// Route for endpoint: /Participant
+	r.Route(ParticipantRoute, func(r chi.Router) {
+		r.Get("/{id}", ParticipantHandler.GetParticipant)
 	})
 
 	return r

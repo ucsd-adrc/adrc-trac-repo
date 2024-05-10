@@ -20,7 +20,7 @@
 # If your .env file contains such values, you might need a more sophisticated parsing method.
 
 script_dir=$(dirname "${BASH_SOURCE[0]}")
-dotenv="$script_dir/.env"
+dotenv="$script_dir/../.env"
 
 while IFS='=' read -r key value
 do

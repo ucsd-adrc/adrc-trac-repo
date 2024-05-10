@@ -6,7 +6,10 @@ import {
   CHECK_OPTIONS_PROCEDURES_MAP,
   ENDPOINTS,
   RADIO_ADRC_ENROLL_IS_NECESSARY_MAP,
-  CHECK_OPTIONS_PROCEDURES_MAP_PET,
+  CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU,
+  CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID,
+  ENUM_TAU_PET_TRACERS,
+  ENUM_AMPLOID_PET_TRACERS,
   CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
   CHECK_OPTIONS_PROCEDURES_MAP_PWV,
   CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
@@ -386,7 +389,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
         <div className="flex flex-1 flex-col rounded border border-black bg-white p-4 lg:ml-1 lg:w-1/2 -lg:mt-2">
           <div className="text-base font-bold">Study Procedures to be performed (check all that apply):</div>
           <div className="flex flex-col gap-5 pt-3">
-            <div className="flex flex-1 flex-row gap-5 pb-5">
+            <div className="flex flex-1 flex-row gap-5">
               <FormField
                 inputType="checkbox"
                 labelName="require_mri"
@@ -402,7 +405,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               <Dropdown
                 labelName="scanner_type_combo"
                 labelPrompt="Scanner Type"
-                labelStyles="w-[6rem] text-sm"
+                labelStyles="w-[7rem] text-sm"
                 className="flex-2 flex"
                 inputStyles="text-sm border shadow-sm"
                 datalist={COMBO_ENUM_MAP.combo_scanner_type}
@@ -420,19 +423,58 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 className="flex w-20 flex-1"
               />
             </div>
-            <FormField
-              inputType="checkbox"
-              labelName="reqRow2"
-              labelPrompt=""
-              labelStyles="hidden" 
-              className="flex text-sm"
-              inputStyles="text-sm"
-              checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET({
-                require_pet_amyloid: protocolInfoData.require_pet_amyloid,
-                require_pet_tau: protocolInfoData.require_pet_tau,
-              })}
-              onChange={changeHandler}
-            />
+            <div className="flex flex-1 flex-col gap-5">
+              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+                <Dropdown
+                  labelName="tau_pet_tracers"
+                  labelPrompt="Tau PET Tracers"
+                  labelStyles="w-[9rem] text-sm pr-3"
+                  inputStyles="w-[7rem] text-sm text-clip overflow-hidden border shadow-sm"
+                  datalist={ENUM_TAU_PET_TRACERS}
+                  defaultValue={protocolInfoData.tau_pet_tracers}
+                  onChange={changeHandler}
+                  className="flex flex-1"
+                />
+                <FormField
+                  inputType="checkbox"
+                  labelName="reqRow2"
+                  labelPrompt=""
+                  labelStyles="hidden"
+                  inputStyles="text-sm gap-3"
+                  checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU({
+                    require_pet_tau: protocolInfoData.require_pet_tau,
+                  })}
+                  flipped
+                  onChange={changeHandler}
+                  className="flex flex-1"
+                />
+              </div>
+              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+                <Dropdown
+                  labelName="amyloid_pet_tracers"
+                  labelPrompt="Amyloid PET Tracers"
+                  labelStyles="w-[9rem] text-sm pr-3"
+                  inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
+                  datalist={ENUM_AMPLOID_PET_TRACERS}
+                  defaultValue={protocolInfoData.amyloid_pet_tracers}
+                  onChange={changeHandler}
+                  className="flex flex-1"
+                />
+                <FormField
+                  inputType="checkbox"
+                  labelName="reqRow2"
+                  labelPrompt=""
+                  labelStyles="hidden"
+                  inputStyles="text-sm gap-3"
+                  checkOptionsMap={CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID({
+                    require_pet_amyloid: protocolInfoData.require_pet_amyloid,
+                  })}
+                  onChange={changeHandler}
+                  flipped
+                  className="flex flex-1"
+                />
+              </div>
+            </div>
             <FormField
               inputType="checkbox"
               labelName="reqRow3"
