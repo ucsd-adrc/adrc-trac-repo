@@ -54,7 +54,7 @@ export function Lab_Testing({
       .then((arr) =>
         arr
           .filter(({ subject_referred_status_combo }) =>
-            ["Enrolled", "Completed"].includes(subject_referred_status_combo),
+            ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"].includes(subject_referred_status_combo),
           )
           .reduce(
             (
