@@ -9,6 +9,16 @@ import (
 const subjectVisits = "tbl_visits"
 
 var longitudinalQueryBySubjectID = fmt.Sprintf(`
+WITH C AS (
+	SELECT
+		exam_date,
+		subject_id,
+		uds_yr,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, exam_date ASC ) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
+	FROM
+		adrc.tbl_visits
+)
 SELECT
     A.id,
     A.demographic_consent_version,
@@ -33,22 +43,32 @@ SELECT
     A.ftd_forms,
     A.dlb_forms,
 	A.downs_module_needed,
-	FIRST_VALUE(C.exam_date) 
-		OVER (PARTITION BY C.subject_id ORDER BY C.exam_date ASC) 
-		AS A.uds_enrollment_date,
-	LAST_VALUE(C.exam_date) 
-		OVER (PARTITION BY C.subject_id ORDER BY C.exam_date DESC)
-		AS A.uds_last_visit_date
+	(
+		SELECT uds_yr
+		FROM C
+		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
+	) AS first_uds_yr,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
+	) AS uds_enrollment_date,
+	(
+		SELECT uds_yr
+		FROM C
+		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
+	) AS last_uds_yr,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
+	) AS uds_last_visit_date
 FROM
     %s AS A 
 LEFT JOIN
     %s AS B ON A.id = B.subject_id
-LEFT JOIN
-	%s AS C ON A.id = C.subject_id
 WHERE
-    A.id = $1 AND
-	(B.subject_id IS NULL OR B.protocol_id = 55) AND
-	C.exam_date IS NOT NULL
+	B.subject_id IS NULL OR B.protocol_id = 55
 %s`, subjectTablename, subjectReferredTablename, subjectVisits, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`

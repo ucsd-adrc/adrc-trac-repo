@@ -221,7 +221,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <div className="flex flex-1 flex-col">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Enrollment Date:</div>
+                <div className="w-[8rem] text-sm">UDS Entry Date:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
