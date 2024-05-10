@@ -605,6 +605,18 @@ export const DefaultAutopsyReportData = {
   mortuary_plans: ""
 };
 
+export const DefaultRequiredLabRecordsData = {
+  subject_id: NaN,
+  protocol_id: NaN,
+  subject_referred_status_combo: "",
+  require_mri: false,
+  require_pet_amyloid: false,
+  require_pet_tau: false,
+  require_pwv: false,
+  require_lumbar_puncture: false,
+}
+export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
+
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {

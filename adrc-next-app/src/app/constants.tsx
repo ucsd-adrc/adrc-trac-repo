@@ -28,7 +28,8 @@ export const ENDPOINTS = {
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
   participant: `${BASE_URL}/participant`,
-} as const
+  subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
+} as const;
 
 export const COMBOS = {
   referral_src: "combo_referral_src",
@@ -849,24 +850,24 @@ export const ENUM_MD_LOCATION = {
 };
 
 export const ENUM_PSYCH_LOCATION = {
-  0: 'La Jolla',
-  1: 'South Bay',
-  2: 'Home',
-  3: 'In person-other',
-  4: 'Remote Telephone',
-  5: 'Remote Zoom',
-}
+  0: "La Jolla",
+  1: "South Bay",
+  2: "Home",
+  3: "In person-other",
+  4: "Remote Telephone",
+  5: "Remote Zoom",
+};
 
 export const RANGE_CHECKS = {
-  't_moca': {min: 0, max: 22},
-  'moca_mis': {min: 0, max: 15},
-  'mmse': {min: 0, max: 30},
-  'moca': {min: 0, max: 30},
-}
+  t_moca: { min: 0, max: 22 },
+  moca_mis: { min: 0, max: 15 },
+  mmse: { min: 0, max: 30 },
+  moca: { min: 0, max: 30 },
+};
 
 export const REG_CHECKS = {
-  't_moca': '^(0?([0-9]|1[0-9]|2[0-2]))$',
-  'moca_mis': '^(1[0-5]|[0-9])$',
-  'mmse': '(30|[12]?[0-9]|0)',
-  'moca': '(30|[12]?[0-9]|0)',
-  }
+  t_moca: "^(0?([0-9]|1[0-9]|2[0-2]))$",
+  moca_mis: "^(1[0-5]|[0-9])$",
+  mmse: "(30|[12]?[0-9]|0)",
+  moca: "(30|[12]?[0-9]|0)",
+};
