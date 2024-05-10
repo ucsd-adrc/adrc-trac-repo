@@ -62,6 +62,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
   const comboTableNames = useMemo(
     () => [
+      COMBOS.yes_no,
       COMBOS.yes_no_na,
       COMBOS.yes_no_maybe,
       COMBOS.feedback_letter_send,
@@ -116,7 +117,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_procedure_agree_consent_autopsy_signed"
             labelPrompt="Autopsy Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
@@ -127,7 +128,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_procedure_agree_consent_imaging_signed"
             labelPrompt="MRI Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
@@ -138,7 +139,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_procedure_agree_lumbar_puncture_signed"
             labelPrompt="LP Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
@@ -155,7 +156,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               labelName="wants_diagnosis"
               labelPrompt="Subject wants to know Dx:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_diagnosis"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -165,7 +166,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               labelName="wants_neuropsych"
               labelPrompt="Subject wants to know Neuropsych:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_neuropsych"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -186,7 +187,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               labelName="feedback_by_email"
               labelPrompt="Subject feedback by e-mail:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["feedback_by_email"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -196,7 +197,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               labelName="release_records_signed"
               labelPrompt="ADRC records/summary report to physician:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["release_records_signed"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -339,7 +340,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="ftd_forms"
                   labelPrompt="FTD Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
+                  datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["ftd_forms"]}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
@@ -350,7 +351,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="dlb_forms"
                   labelPrompt="DLB Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
+                  datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["dlb_forms"]}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
@@ -361,7 +362,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="downs_module_need"
                   labelPrompt="DOWN's Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
+                  datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={""}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
