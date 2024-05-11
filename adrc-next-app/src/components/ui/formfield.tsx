@@ -7,6 +7,8 @@ import React, {
   HTMLProps,
   KeyboardEventHandler,
 } from "react";
+import { NumericFormat } from "react-number-format";
+import { PatternFormat } from "react-number-format";
 
 export default function FormField({
   labelName,
@@ -28,7 +30,7 @@ export default function FormField({
   onBlur,
   onKeyDown,
   onChange,
-  activeValidation
+  activeValidation,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -49,7 +51,7 @@ export default function FormField({
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
-  activeValidation?: boolean 
+  activeValidation?: boolean;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -108,15 +110,14 @@ export default function FormField({
     if (activeValidation) {
       const tgt = e.target as HTMLInputElement;
       const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
+      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS];
       const min = range.min;
       const max = range.max;
 
       if (curr < min || curr > max || Number.isNaN(curr)) {
         // Clear the input value if it's out of range
         tgt.value = "";
-      }
-      else {
+      } else {
         // otherwise it is in range, keep numbers consistent (removes leading 0's)
         tgt.value = parseInt(tgt.value, 10).toString();
       }
@@ -126,6 +127,61 @@ export default function FormField({
       onBlur(e);
     }
   };
+
+  switch (inputType) {
+    case "textarea":
+      return (
+        <label className={className ? className : "flex justify-between gap-3 "}>
+          <div className={labelStyles}> {labelPrompt}</div>
+          <textarea
+            readOnly={readOnly}
+            name={labelName}
+            rows={rows}
+            className={"flex-1 " + (inputStyles ? inputStyles : "")}
+            defaultValue={defaultValue}
+            placeholder={placeholder}
+            onBlur={onBlur}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+          />
+        </label>
+      );
+    case "tel":
+      return (
+        <label className={className ? className : "flex justify-between gap-3 "}>
+          <div className={labelStyles}> {labelPrompt}</div>
+          <PatternFormat
+            name={labelName}
+            value={defaultValue as string}
+            format="(###) ###-####"
+            displayType="input"
+            allowEmptyFormatting
+            mask="_"
+            className={"flex-1 " + (inputStyles ? inputStyles : "")}
+          />
+        </label>
+      );
+    default:
+      return (
+        <label className={className ? className : "flex justify-between gap-3 "}>
+          <div className={labelStyles}> {labelPrompt}</div>
+          <input
+            readOnly={readOnly}
+            list={datalistID}
+            type={inputType}
+            name={labelName}
+            className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "")}
+            defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
+            placeholder={placeholder}
+            onBlur={handleBlur}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+            pattern={pattern}
+            disabled={disabled}
+          />
+        </label>
+      );
+  }
 
   return (
     <label className={className ? className : "flex justify-between gap-3 "}>
