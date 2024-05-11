@@ -92,14 +92,20 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectRequiredLabRecords{}):
 		query = subjectRequiredLabRecordsQueryByID
-	case reflect.TypeOf(domain.QrySubjectReferredLabCounts{}):
-		query = subjectReferredLabCountsQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
 }
 
 func (client queryClient[T]) ReadAll(dest *[]T) error {
-	query := schedulingBeata
+	var query string
+
+	switch reflect.TypeOf(dest).Elem().Elem() {
+	case reflect.TypeOf(domain.QrySubjectReferredLabCounts{}):
+		query = subjectReferredLabCountsQuery
+	case reflect.TypeOf(domain.QrySchedulingBeata{}):
+		query = schedulingBeata
+	}
+
 	return client.DBClient.DB().Select(dest, query)
 }
