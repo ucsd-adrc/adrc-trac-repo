@@ -48,3 +48,18 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 
 	render.Render(w, r, domain.GetQueryRenderer[T](results))
 }
+
+func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
+	var results []T
+	if err := handler.queryClient.ReadAll(&results); err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			return
+		}
+
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetQueryRenderer[T](results))
+}
