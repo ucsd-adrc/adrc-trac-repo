@@ -27,7 +27,7 @@ WHERE
 	subject_id = $1
 `, subjectReferredTablename, protocolTablename)
 
-var subjectReferredLabCountsQueryByID = fmt.Sprintf(`
+var subjectReferredLabCountsQuery = fmt.Sprintf(`
 SELECT
 	protocol_id,
 	subject_referred_status_combo,
@@ -38,8 +38,6 @@ SELECT
 	lp_count
 FROM
 	%s
-WHERE
-	subject_id = $1
 `, subjectReferredLabRecordCountViewname)
 
 var schedulingBeata = fmt.Sprintf(`
