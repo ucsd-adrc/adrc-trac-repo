@@ -35,15 +35,9 @@ export const PopupWindow: React.FC<{
       case "Memory screening": {
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
       }
-      case "Outside medical records": {
-        return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
-      case "Self-report/interviewer impression": {
-        return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
-      case "Affiliated study": {
-        return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
+      case "Outside medical records":
+      case "Self-report/interviewer impression":
+      case "Affiliated study":
       case "Annual registry refresh": {
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
       }
