@@ -788,6 +788,14 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   4: "Unknown",
 };
 
+
+export const ENUM_COMBO_TRANSFER = {
+  0: "",
+  1: "Transferred to",
+  2: "Transferred from",
+};
+
+
 export const ENUM_COMBO_YES_NO_NA = {
   0: "No",
   1: "Yes",

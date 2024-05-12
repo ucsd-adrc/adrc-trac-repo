@@ -7,8 +7,9 @@ import {
   ENUM_YES_NO,
   CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
   CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
+  ENUM_COMBO_YES_NO_MAYBE,
+  ENUM_COMBO_TRANSFER,
 } from "@/app/constants";
-import { ENUM_COMBO_YES_NO_MAYBE } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
@@ -74,7 +75,10 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     ],
     [],
   );
-  const ComboTablenames = useMemo(() => [COMBOS.subject_referred_status, COMBOS.center], []);
+  const ComboTablenames = useMemo(
+    () => [COMBOS.subject_referred_status, COMBOS.center],
+    [],
+  );
 
   const ENUM_COMBOS = useComboData(comboTableNames);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
@@ -90,7 +94,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     <div className="flex w-full flex-col py-5">
       <div className="mb-2 rounded border border-black bg-white p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
-        {/* Longitud Consent Version and Signed Date */}
+        {/* Longitude Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">
           <Dropdown
             labelName="demographic_consent_version"
@@ -100,7 +104,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
             inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
             onChange={changeHandler}
-            className=" flex flex-1 "
+            className="flex flex-1 "
           />
           <FormField
             inputType="date"
@@ -347,7 +351,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
-
                 <Dropdown
                   labelName="dlb_forms"
                   labelPrompt="DLB Module Needed:"
@@ -358,7 +361,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
-
                 <Dropdown
                   labelName="downs_module_need"
                   labelPrompt="DOWN's Module Needed:"
@@ -389,11 +391,31 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   />
                   <Dropdown
                     labelName="subject_status_adrc_xfer_name"
-                    labelPrompt="Center:"
-                    labelStyles="w-[5rem] text-sm"
+                    labelPrompt="Affiliated Center Name:"
+                    labelStyles="w-[12rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
                     datalist={COMBO_ENUM_MAP.combo_center}
                     defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <Dropdown
+                    labelName="another_affiliated_center"
+                    labelPrompt="Affiliated with another center?"
+                    labelStyles="w-[12rem] text-sm pr-3"
+                    datalist={Object.values(ENUM_YES_NO)}
+                    defaultValue={subjectLongitudinal["another_affiliated_center"]}
+                    inputStyles="text-sm border shadow-sm"
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <Dropdown
+                    labelName="transferred_to_and_from"
+                    labelPrompt="Affiliation Type:"
+                    labelStyles="w-[12rem] text-sm pr-3"
+                    datalist={ENUM_COMBO_TRANSFER}
+                    defaultValue={subjectLongitudinal["transferred_to_and_from"]}
+                    inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
                   />

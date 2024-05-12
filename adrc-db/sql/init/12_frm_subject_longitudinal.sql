@@ -21,4 +21,6 @@ ADD COLUMN informant                                           INTEGER,
 ADD COLUMN dual_language_testing_required                      BOOLEAN,
 ADD COLUMN ftd_forms                                           VARCHAR(255),
 ADD COLUMN dlb_forms                                           VARCHAR(255),
+ADD COLUMN another_affiliated_center                           VARCHAR(255),
+ADD COLUMN transferred_to_and_from                             VARCHAR(255),
 ADD COLUMN downs_module_needed                                 VARCHAR(255);
