@@ -381,7 +381,7 @@ export function LabLpColumns({
       header: "CC Extracted (99 = Unknown)",
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-20",
       },
     },
@@ -442,7 +442,6 @@ export function LabLpColumns({
         inputType: "select",
         inputStyles: dropdownStyle,
         options: clinician_list,
-        byID: true,
       },
     },
     {

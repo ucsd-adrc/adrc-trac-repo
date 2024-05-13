@@ -413,6 +413,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             editable={true}
             component={PopupWindow}
             componentParams={popupParams}
+            endpoint={ENDPOINTS.visits}
+            subjectID={subjectID}
+            defaultData={DefaultVisitsData}
             className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
           />
         </div>
