@@ -236,7 +236,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 </div>
               </div>
               <div className="my-5 flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Last Visit Date:</div>
+                <div className="w-[9rem] text-sm">Last Visit Date:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
@@ -251,7 +251,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 </div>
               </div>
               <div className="mb-5 flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Next Appointment:</div>
+                <div className="w-[9rem] text-sm">Next Appointment:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <FormField
                     inputType="date"
@@ -269,7 +269,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   inputType="text"
                   labelName="adrc_year"
                   labelPrompt="Next ADRC Year #:"
-                  labelStyles="w-[8rem] text-sm"
+                  labelStyles="w-[9rem] text-sm"
                   inputStyles="text-sm border shadow-sm"
                   defaultValue={""}
                   onBlur={changeHandler}
@@ -389,7 +389,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   />
                   <Dropdown
                     labelName="subject_status_adrc_xfer_name"
-                    labelPrompt="CENTER:"
+                    labelPrompt="Center:"
                     labelStyles="w-[5rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
                     datalist={COMBO_ENUM_MAP.combo_center}
