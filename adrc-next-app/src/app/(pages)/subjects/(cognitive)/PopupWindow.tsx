@@ -121,7 +121,7 @@ export const PopupWindow: React.FC<{
             labelName="neuro_dx"
             labelPrompt=""
             datalist={clinicalImpressionDropdownDatalist()}
-            defaultValue={""}
+            defaultValue={newRow.neuro_dx}
             inputStyles="w-[12rem] text-sm text-clip border shadow-sm"
             onChange={changeHandler}
             className="grid gap-1"

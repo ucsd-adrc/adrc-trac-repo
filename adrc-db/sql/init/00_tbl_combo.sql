@@ -1205,8 +1205,7 @@ ALTER TABLE adrc.combo_source_protocol
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_source_protocol (enum)
-VALUES  ('ADRC longitudinal visit'),
-        ('Memory screening'),
+VALUES  ('Memory screening'),
         ('Outside medical records'),
         ('Self-report/interviewer impression'),
         ('Affiliated study'),
