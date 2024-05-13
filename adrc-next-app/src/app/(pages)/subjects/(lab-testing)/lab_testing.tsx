@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns";
@@ -146,24 +146,11 @@ export function Lab_Testing({
       </div>
 
       <div>
-        <h1 className="mb-4 flex justify-between font-bold">
-          LP Summary
-          <InformationCircleIcon
-            className={cn(
-              "lp-summary-tooltip h-8 rounded-md border border-black px-5",
-              requiredLabRecordsMap.lumbar_puncture.length ? "bg-red-200" : "bg-gray-100",
-            )}
-          />
-        </h1>
-        <Tooltip className="z-10" anchorSelect=".lp-summary-tooltip" place="left">
-          Subject marked enrolled/completed in the following protocols that require Lumbar Puncture records:
-          <ul className="list-disc pl-8">
-            {requiredLabRecordsMap.lumbar_puncture.map((protocol_id) => (
-              <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
-            ))}
-          </ul>
-        </Tooltip>
-        <div className="flex rounded-md border border-black shadow-md">
+        <TableWrapper
+          procedureType="MRI"
+          requiredLabRecordProtocolIds={requiredLabRecordsMap.mri}
+          protocolSearchList={protocolSearchList}
+        >
           <DataTable<LabLpData>
             initialData={lpTableData}
             endpoint={ENDPOINTS.subject_lab_lp}
@@ -175,7 +162,7 @@ export function Lab_Testing({
             initialPageSize={5}
             editable={true}
           />
-        </div>
+        </TableWrapper>
       </div>
 
       <div>
@@ -249,6 +236,64 @@ export function Lab_Testing({
           />
         </div>
       </div>
+    </div>
+  );
+}
+
+function TableWrapper({
+  procedureType,
+  requiredLabRecordProtocolIds,
+  requiredLabRecordProtocolIds2,
+  protocolSearchList,
+  children: table,
+}: {
+  procedureType: "MRI" | "PWV" | "LP" | "PET";
+  requiredLabRecordProtocolIds: number[];
+  requiredLabRecordProtocolIds2?: number[];
+  protocolSearchList: { [key: number]: string };
+  children: ReactNode;
+}) {
+  const tooltipName = `${procedureType}-tooltip`;
+
+  return (
+    <div>
+      <h1 className="mb-4 flex justify-between font-bold">
+        {procedureType} Summary
+        <InformationCircleIcon
+          className={cn(
+            `${tooltipName} h-8 rounded-md border border-black px-5`,
+            requiredLabRecordProtocolIds.length ? "bg-red-200" : "bg-gray-100",
+          )}
+        />
+      </h1>
+      <Tooltip className="z-10" anchorSelect={tooltipName} place="left">
+        {procedureType === "PET" ? (
+          <>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
+            <ul className="list-disc pl-8">
+              {requiredLabRecordProtocolIds.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
+            <ul className="list-disc pl-8">
+              {requiredLabRecordProtocolIds2?.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} records:
+            <ul className="list-disc pl-8">
+              {requiredLabRecordProtocolIds.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Tooltip>
+      <div className="flex rounded-md border border-black shadow-md">{table}</div>
     </div>
   );
 }
