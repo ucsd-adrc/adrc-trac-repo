@@ -469,5 +469,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", qrySubjectRequiredLabRecordsHandler.GetQueryById)
 	})
 
+	qrySchedulingBeataClient := db.NewQueryClient[domain.QrySchedulingBeata](msClient)
+	qrySchedulingBeataHandler := NewQueryHandler[domain.QrySchedulingBeata](qrySchedulingBeataClient, validate)
+	r.Route(QuerySchedulingBeataRoute, func(r chi.Router) {
+		r.Get("/{id}", qrySchedulingBeataHandler.GetQuery)
+	})
+
 	return r
 }
