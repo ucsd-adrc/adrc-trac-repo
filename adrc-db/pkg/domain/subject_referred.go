@@ -34,7 +34,7 @@ type SubjectReferredAccessor interface {
 	ReadByProtocolID(protocol_id int) ([]SubjectReferred, error)
 	ReadBySubjectID(subject_id int) ([]SubjectReferred, error)
 	Update(id int64, subjectReferred SubjectReferred, fields []string) (SubjectReferred, error)
-	Create(subjectReferred SubjectReferred) (int64, error)
+	Create(subjectReferred SubjectReferred) (SubjectReferred, error)
 	DeleteByID(id int64) error
 }
 
@@ -54,9 +54,9 @@ func GetSubjectReferredRangeRenderer(subjects []SubjectReferred, total int, offs
 	}
 }
 
-func PostSubjectReferredRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostSubjectReferredRenderer(subjectReferred SubjectReferred) render.Renderer {
+	return &patchRenderer[SubjectReferred]{
+		Data:           subjectReferred,
 		HTTPStatusCode: 201,
 	}
 }

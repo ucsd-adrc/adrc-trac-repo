@@ -60,28 +60,29 @@ type scoreBblClient struct {
 }
 
 // Create implements domain.ScoreBblAccessor.
-func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (int64, error) {
+func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (domain.ScoreBbl, error) {
 	var id int64
+	emptyScoreBbl := domain.ScoreBbl{}
 	tx := client.DBClient.DB().MustBegin()
 
 	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
 	if err != nil {
-		return -1, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
+		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, scoreBbl); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			return -1, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+			return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
+		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
 	}
 
-	return id, nil
+	return client.readByID(id)
 }
 
 func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {

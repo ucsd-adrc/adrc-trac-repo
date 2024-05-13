@@ -144,7 +144,9 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 // Create implements domain.subjectReferredAccessor.
 // Return ID of subjectReferred inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
+func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (domain.SubjectReferred, error) {
+	emptySubjectReferred := domain.SubjectReferred{}
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
@@ -155,10 +157,12 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 		protocolTablename:        {{"id", "protocol_id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("subjectReferredClient.Create: %s", err)
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	id := newIDMap[subjectReferredTablename]
+
+	return client.readByID(id)
 }
 
 // Need to test

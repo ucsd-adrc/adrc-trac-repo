@@ -249,12 +249,12 @@ func TestSubjectReferredClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectReferredClient.DeleteByID(got); err != nil {
+			if err := subjectReferredClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectReferredClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
