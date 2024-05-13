@@ -107,3 +107,40 @@ func TestQueryByIdHandler_GetSubjectReferredLabCounts(t *testing.T) {
 		})
 	}
 }
+
+func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
+	type T = domain.QrySchedulingBeata
+	client := db.NewQueryClient[T](testMgr.dbClient)
+	handler := api.NewQueryHandler[T](client, testMgr.v)
+
+	tests := []struct {
+		name string
+		//id             int64
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name: "GET All",
+			//id:             1,
+			expectedFields: map[string]interface{}{},
+			wantErr:        false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			//emptyPayload := map[string]interface{}{}
+			/*params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}*/
+			rec := httptest.NewRecorder()
+			req := GenerateGetRequest(0, 0, t)
+			handler.GetQuery(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
+		})
+	}
+}
