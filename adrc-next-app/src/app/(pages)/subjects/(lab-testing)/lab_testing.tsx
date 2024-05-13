@@ -199,7 +199,7 @@ function TableWrapper({
   protocolSearchList: { [key: number]: string };
   children: ReactNode;
 }) {
-  const tooltipName = `${procedureType}-tooltip`;
+  const tooltipName = `${procedureType.toLowerCase()}-tooltip`;
 
   return (
     <div>
@@ -212,7 +212,7 @@ function TableWrapper({
           )}
         />
       </h1>
-      <Tooltip className="z-10" anchorSelect={tooltipName} place="left">
+      <Tooltip className="z-10" anchorSelect={`.${tooltipName}`} place="left">
         {procedureType === "PET" ? (
           <>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
