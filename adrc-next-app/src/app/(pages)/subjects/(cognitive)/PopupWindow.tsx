@@ -29,18 +29,13 @@ export const PopupWindow: React.FC<{
     newRow.source_protocol === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
     switch (newRow.source_protocol) {
-      case "ADRC longitudinal visit": {
-        return [];
-      }
-      case "Memory screening": {
+      case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
-      }
       case "Outside medical records":
       case "Self-report/interviewer impression":
       case "Affiliated study":
-      case "Annual registry refresh": {
+      case "Annual registry refresh":
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
       default:
         return [];
     }
