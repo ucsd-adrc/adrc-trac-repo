@@ -18,6 +18,8 @@ WITH C AS (
 		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
 	FROM
 		adrc.tbl_visits
+	WHERE
+        uds_yr IS NOT NULL
 )
 SELECT
     A.id,
