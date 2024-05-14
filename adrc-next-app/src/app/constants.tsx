@@ -73,6 +73,8 @@ export const COMBOS = {
   source_protocol: "combo_source_protocol",
   subject_language: "combo_subject_language",
   consent_version: "combo_subject_consent_version",
+  clinical_impression_options_memory_screening: "combo_clinical_impression_options_memory_screening",
+  clinical_impression_options: "combo_clinical_impression_options",
 } as const;
 
 export const MAIN_PAGES = {
