@@ -85,14 +85,12 @@ func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
 	tests := []struct {
-		name string
-		//id             int64
+		name           string
 		expectedFields map[string]interface{}
 		wantErr        bool
 	}{
 		{
-			name: "GET All",
-			//id:             1,
+			name:           "GET All",
 			expectedFields: map[string]interface{}{},
 			wantErr:        false,
 		},
@@ -100,10 +98,6 @@ func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			//emptyPayload := map[string]interface{}{}
-			/*params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
-			}*/
 			rec := httptest.NewRecorder()
 			req := GenerateGetRequest(0, 0, t)
 			handler.GetQuery(rec, req)
