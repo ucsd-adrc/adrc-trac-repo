@@ -14,6 +14,9 @@ import {
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import ParticipantReport from "./ParticipantReport"
+import { DefaultParticipantReportData, ParticipantReportData } from '@/lib/types';
 import { PopupWindow } from "./tempPopupWin";
 
 export function ContactsButton() {
@@ -25,6 +28,9 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
   );
+
+  const [data, setData] = useState<ParticipantReportData>(DefaultParticipantReportData)
+
 
   useEffect(() => {
     getDataByID(subjectID, ENDPOINTS.subject_recruitment, {
@@ -68,13 +74,6 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
 
   const contactsBtn = <ContactsButton />;
 
-  const previewReportBtn = (
-    <button className="btn btn-padding self-end">
-      Participant
-      <br />
-      summary sheet
-    </button>
-  );
 
   const downloadFaxSheet = () => {
     const fileName = "2024-Template_Fax_Cover_Sheet.docx";
@@ -88,6 +87,21 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     a.click();
     document.body.removeChild(a);
   };
+
+
+  const previewReportBtn = (
+    <div className="preview-report-btn-container self-end">
+    <PDFDownloadLink document={<ParticipantReport subject_id={subjectID}  data={data}/>} fileName="rpt_coversheet.pdf">
+      <button className="btn btn-padding self-end">
+        Participant
+        <br />
+        summary sheet
+      </button>
+      </PDFDownloadLink>
+    </div>
+
+  );
+ 
 
   const faxSheetBtn = (
     // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">

@@ -67,15 +67,16 @@ export function PopUp({
     if (!fieldname) {
       return;
     }
-
+  
     // use spread operator to deep copy, modifying the changed field
     const newData = {
       ...newRow,
       [fieldname]: newVal,
-    };
-
-    setNewRow(newData);
+    }
+    setNewRow(newData)
   };
+  
+  
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component

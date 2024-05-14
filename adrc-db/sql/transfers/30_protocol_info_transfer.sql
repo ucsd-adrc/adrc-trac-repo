@@ -29,6 +29,7 @@ SET
     subject_mmse_min                    = mmse_min,
     subject_mmse_max                    = mmse_max,
 
+
     -- transcribe BOOL switches for language into a combo value instead (bilingualcy taking precidence during conflicts)
     combo_subject_language = CASE
         WHEN src.english_and_spanish OR (src.spanish_only AND src.english_only) THEN 'Bilingual (English + Spanish)'
@@ -43,7 +44,9 @@ SET
     require_neuropsych_testing  = require_neuropsych,
     require_lumbar_puncture     = protocol_requires_lp,
     require_other               = src.require_other,
-    require_other_note          = src.require_other_note
+    require_other_note          = src.require_other_note,
+    tau_pet_tracers             = src.tau_pet_tracers,
+    amyloid_pet_tracers         = src.amyloid_pet_tracers
 FROM transfer.tbl_protocol AS src
 WHERE dest.id = protocol_rec_id;
 
