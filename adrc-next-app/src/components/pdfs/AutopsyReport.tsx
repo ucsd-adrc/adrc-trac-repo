@@ -82,46 +82,78 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
             <Text style={styles.inputBox}>{new Date(data.dob).toLocaleDateString()}</Text>
           </View>
 
-          <View style={styles.row}>
+        <View style={styles.row}>
+          <Text style={styles.label}>Age of Death:</Text>
+          <Text style={styles.inputBox}>{data.age}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.label}>Gender:</Text>
+          <Text style={styles.inputBox}>{data.demographic_sex_at_birth}</Text>
+        </View>
+      </View>
+
+      <Text style={styles.label}>Informant/N OK</Text>
+      <View style={styles.box}>
+
+        <View style={styles.row}>
+          <Text style={styles.label}>Name:</Text>
+          <Text style={styles.inputBox}>{data.contact_first_name}</Text>
+          <Text style={styles.inputBox}>{data.contact_last_name}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.label}>Relationship:</Text>
+          <Text style={styles.inputBox}>{data.contact_type}</Text>
+          <Text style={styles.inputBox}>{data.relationship_with_subject}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.label}>Mail:</Text>
+          <Text  style={styles.inputBox}>{data.address_street1}</Text>
+          <Text  style={styles.inputBox}>{data.address_street2}</Text>
+          <Text  style={styles.inputBox}>{data.address_city}</Text>
+          <Text  style={styles.inputBox}>{data.address_state}</Text>
+          <Text  style={styles.inputBox}>{data.address_zip}</Text>
+
+        </View>
+      
+       
+      </View>
+
+      <Text style={styles.label}>Death information</Text>
+        <View style={styles.box}>
+
+        <View style={styles.row}>
             <Text style={styles.label}>Date of Death:</Text>
             <Text style={styles.inputBox}>{new Date(data.dod).toLocaleDateString()}</Text>
           </View>
 
           <View style={styles.row}>
-            <Text style={styles.label}>Age of Death:</Text>
-            <Text style={styles.inputBox}>{data.age}</Text>
+            <Text style={styles.label}>Time of Death:</Text>
+            <Text style={styles.inputBox}>{data.time_died}</Text>
           </View>
 
           <View style={styles.row}>
-            <Text style={styles.label}>Gender:</Text>
-            <Text style={styles.inputBox}>{data.demographic_sex_at_birth}</Text>
+            <Text style={styles.label}>Cause of Death:</Text>
+            <Text style={styles.inputBox}>{data.cause_of_death}</Text>
           </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Death Location:</Text>
+            <Text style={styles.inputBox}>{data.where_died}</Text>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.label}>Notes:</Text>
+            <Text style={styles.inputBox}>
+              {`${data.patient_type} ${data.patient_type_note} ${data.mortuary_plans}`}
+            </Text>
+          </View>    
+
         </View>
 
-        <Text style={styles.label}>Informant/N OK</Text>
-        <View style={styles.box}>
-          <View style={styles.row}>
-            <Text style={styles.label}>Name:</Text>
-            <Text style={styles.inputBox}>{data.contact_first_name}</Text>
-            <Text style={styles.inputBox}>{data.contact_last_name}</Text>
-          </View>
-
-          <View style={styles.row}>
-            <Text style={styles.label}>Relationship:</Text>
-            <Text style={styles.inputBox}>{data.contact_type}</Text>
-            <Text style={styles.inputBox}>{data.relationship_with_subject}</Text>
-          </View>
-
-          <View style={styles.row}>
-            <Text style={styles.label}>Mail:</Text>
-            <Text style={styles.inputBox}>{data.address_street1}</Text>
-            <Text style={styles.inputBox}>{data.address_street2}</Text>
-            <Text style={styles.inputBox}>{data.address_city}</Text>
-            <Text style={styles.inputBox}>{data.address_state}</Text>
-            <Text style={styles.inputBox}>{data.address_zip}</Text>
-          </View>
-        </View>
-      </Page>
-    </Document>
-  );
-}
+    </Page>
+  </Document>
+ );
+};

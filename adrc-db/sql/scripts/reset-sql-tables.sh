@@ -76,7 +76,7 @@ if [ "$dump" = true ] ; then
 fi
 
 if [ "$skipADRC" = false ] ; then 
-    for file in $script_dir/../init/*; do 
+    for file in $script_dir/../{init,queries}/*; do 
         if [[ ! $(basename $file) =~ db|\.sh$ ]]; then 
             echo -e "\n$(basename $file)"
             $exec -file $file 
@@ -85,7 +85,7 @@ if [ "$skipADRC" = false ] ; then
 fi 
 
 if [ "$skipTransfer" = false ] ; then 
-    for file in $script_dir/../queries/*; do 
+    for file in $script_dir/../transfers/*; do 
         echo -e "\n$(basename $file)"
         $exec -file $file 
     done 
