@@ -38,7 +38,8 @@ SELECT
 	subjective_complaint,
 	cog_comment,
 	moca_mis,
-	t_moca
+	t_moca,
+	neuro_dx_other
 `
 
 var scoreBblQueryByID = fmt.Sprintf("%s\n FROM %s\nWHERE id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
