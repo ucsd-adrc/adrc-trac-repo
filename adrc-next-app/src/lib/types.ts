@@ -155,7 +155,7 @@ export const DefaultLabPwvData = {
   subject_id: 0,
   protocol_id: 0,
   test_date: "",
-  adrc_visit: "",
+  adrc_visit: 0,
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
@@ -517,7 +517,7 @@ export type StaffInfoData = typeof DefaultStaffInfoData;
 export const DefaultCognitiveData = {
   id: 0,
   subject_id: 0,
-  yr_in_study: "",
+  yr_in_study: 0,
   mmse_date: "",
   mmse: 0,
   moca_date: "",
@@ -537,7 +537,7 @@ export const DefaultCognitiveData = {
   cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
-  source_protocol: "",
+  source_protocol: 0,
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",

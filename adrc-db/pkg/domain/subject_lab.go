@@ -56,7 +56,7 @@ type SubjectLabPwv struct {
 	SubjectID  int64      `tbl:"tbl_subject_lab_pwv" json:"subject_id" validate:"omitempty"`
 	ProtocolID NullInt64  `tbl:"tbl_subject_lab_pwv" json:"protocol_id" validate:"omitempty"`
 	TestDate   NullDate   `tbl:"tbl_subject_lab_pwv" json:"test_date"  validate:"omitempty"`
-	ADRCVisit  NullString `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
+	ADRCVisit  NullInt64  `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
 	Notes      NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
 }
 
