@@ -834,6 +834,10 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "subjective_complaint",
       header: "Subjective Complaint",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
     },
     {
       accessorKey: "neuro_dx",
@@ -861,6 +865,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "moca",
@@ -872,6 +881,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "moca_mis",
@@ -883,6 +897,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "t_moca",
@@ -894,6 +913,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "drs",
@@ -905,6 +929,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "cdr_glob",
@@ -916,6 +945,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "lm_immediate_recall",
@@ -927,6 +961,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "lm_delayed_recall",
@@ -938,6 +977,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "cs_immediate_recall",
@@ -949,6 +993,11 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "cs_delayed_recall",
@@ -960,14 +1009,27 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
           </Tooltip>
         </span>
       ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
     },
     {
       accessorKey: "source_protocol",
       header: "Source Protocol",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
     },
     {
       accessorKey: "cog_comment",
       header: "Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
     },
   ];
 }
