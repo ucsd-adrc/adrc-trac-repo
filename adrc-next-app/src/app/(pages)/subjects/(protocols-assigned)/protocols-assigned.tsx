@@ -51,8 +51,9 @@ export function ADRCButton() {
               labelName="demo"
               labelPrompt="Subject Demographic hispanic:"
               labelStyles="w-max"
-              inputStyles="w-[5rem] border-2 border-black"
+              inputStyles="w-[5rem] border-2 border-grey"
               defaultValue={"No"}
+              disabled={true}
             />
           </div>
           <div className="flex flex-row space-x-5">
