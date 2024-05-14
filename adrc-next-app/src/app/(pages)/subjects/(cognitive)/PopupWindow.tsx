@@ -163,7 +163,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="" 
             labelStyles="w-[0rem]" 
             onBlur={changeHandler} 
-            defaultValue={newRow.moca}
+            defaultValue={newRow.moca > 0? newRow.moca: ""}
           />
         </div>
 
@@ -174,7 +174,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="MoCA MIS"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.moca_mis}
+            defaultValue={newRow.moca_mis > 0? newRow.moca_mis: ""}
           />
         </div>
 
@@ -185,7 +185,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="T-MoCA"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.t_moca}
+            defaultValue={newRow.t_moca > 0? newRow.t_moca: ""}
           />
         </div>
 
@@ -204,7 +204,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="" 
             labelStyles="w-[0rem]" 
             onBlur={changeHandler} 
-            defaultValue={newRow.drs}
+            defaultValue={newRow.drs > 0? newRow.drs: ""}
           />
         </div>
 
@@ -223,7 +223,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.cdr_glob}
+            defaultValue={newRow.cdr_glob > 0? newRow.cdr_glob: ""}
           />
         </div>
 
@@ -242,7 +242,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.lm_immediate_recall}
+            defaultValue={newRow.lm_immediate_recall > 0? newRow.lm_immediate_recall: ""}
           />
         </div>
         <div className="flex flex-row gap-5">
@@ -252,7 +252,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Logical Memory - Delayed"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.lm_delayed_recall}
+            defaultValue={newRow.lm_delayed_recall > 0? newRow.lm_delayed_recall: ""}
           />
         </div>
 
@@ -271,7 +271,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             labelStyles="w-[0rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.cs_immediate_recall}
+            defaultValue={newRow.cs_immediate_recall > 0? newRow.cs_immediate_recall: ""}
           />
         </div>
         <div className="flex flex-row gap-5">
@@ -281,7 +281,7 @@ export const PopupWindow: React.FC<{
             labelPrompt="Craft Story - Delayed"
             labelStyles="w-[23rem]"
             onBlur={changeHandler}
-            defaultValue={newRow.cs_delayed_recall}
+            defaultValue={newRow.cs_delayed_recall > 0? newRow.cs_delayed_recall: ""}
           />
         </div>
       </div>

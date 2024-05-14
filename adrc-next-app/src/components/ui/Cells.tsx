@@ -1,11 +1,9 @@
-import { Popup } from "@/app/(pages)/subjects/(cognitive)/Popup";
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
 import Link from "next/link";
 import { ChangeEvent, MouseEvent, useState } from "react";
 import { toast } from "sonner";
-import { PopUp } from "./PopUp";
 
 export const EditCell = <TData extends RowData & { id: number }, TValue>({
   row,

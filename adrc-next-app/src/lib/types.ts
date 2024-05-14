@@ -445,7 +445,7 @@ export const DefaultSubjectLongitudinal = {
   downs_module_needed: "",
 };
 
-export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+export type  SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
 export const DefaultVisitsData = {
   id: 0,
@@ -526,15 +526,11 @@ export const DefaultCognitiveData = {
   subject_id: 0,
   yr_in_study: "",
   mmse_date: "",
-  mmse: 0,
   moca_date: "",
-  moca: 0,
   drs_date: "",
-  drs: 0,
   dx_date: "",
   dx: "",
   cdr_date: "",
-  cdr_glob: 0,
   neuro_date: "",
   neuro_dx: "",
   visit_date: "",
@@ -548,10 +544,14 @@ export const DefaultCognitiveData = {
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
 };
-export type CognitiveData = typeof DefaultCognitiveData;
+export type CognitiveData = typeof DefaultCognitiveData 
 
 export const DefaultComboData = {
   id: 0,
@@ -595,6 +595,13 @@ export const DefaultAutopsyReportData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  time_died: "",
+  cause_of_death: "",
+  where_died: "",
+  death_autopsy_notes: "",
+  patient_type:"",
+  patient_type_note: "",
+  mortuary_plans:""
 };
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
