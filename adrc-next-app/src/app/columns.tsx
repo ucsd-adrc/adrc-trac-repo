@@ -830,6 +830,9 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "visit_date",
       header: "Date",
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subjective_complaint",
