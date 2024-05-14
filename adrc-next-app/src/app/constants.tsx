@@ -863,8 +863,7 @@ export const ENUM_PSYCH_LOCATION = {
   5: "Remote Zoom",
 };
 
-// export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
-export const ENROLLED_COMPLETED = ["Enrolled", "Completed"];
+export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
 
 export const RANGE_CHECKS = {
   t_moca: { min: 0, max: 22 },

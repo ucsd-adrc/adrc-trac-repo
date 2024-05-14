@@ -29,6 +29,7 @@ WHERE
 
 var subjectReferredLabCountsQuery = fmt.Sprintf(`
 SELECT
+	subject_id,
 	protocol_id,
 	subject_referred_status_combo,
 	mri_count,

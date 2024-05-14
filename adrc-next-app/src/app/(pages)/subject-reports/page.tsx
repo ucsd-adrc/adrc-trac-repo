@@ -75,14 +75,14 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid-cols-[repeat(auto-fill,minmax(16rem, 1fr))] grid">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">
-              {Object.entries(QA_REPORTS).map(([tabName, customLink]) => {
+              {Object.entries(QA_REPORTS).map(([tabName, CustomLink]) => {
                 const commonClasses = cn(
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
                   tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
                 );
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
-                    {customLink({ className: commonClasses })}
+                    <CustomLink className={commonClasses} />
                   </div>
                 );
               })}

@@ -59,53 +59,24 @@ func TestQueryByIdHandler_GetSubjectRequiredLabRecords(t *testing.T) {
 	}
 }
 
-func TestQueryByIdHandler_GetSubjectReferredLabCounts(t *testing.T) {
+func TestQueryAllHandler_GetSubjectReferredLabCounts(t *testing.T) {
 	type T = domain.QrySubjectReferredLabCounts
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
-	tests := []struct {
-		name           string
-		id             int64
-		expectedFields map[string]interface{}
-		wantErr        bool
-	}{
-		{
-			name:           "GET id 1",
-			id:             1,
-			expectedFields: map[string]interface{}{},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 2",
-			id:             2,
-			expectedFields: map[string]interface{}{},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 0 (empty)",
-			id:             0,
-			expectedFields: map[string]interface{}{},
-			wantErr:        false,
-		},
-	}
+	t.Run("GET ALL", func(t *testing.T) {
+		emptyPayload := map[string]interface{}{}
+		emptyParams := map[string]string{}
+		rec := httptest.NewRecorder()
+		req := GenerateRequest(api.QuerySubjectReferredLabCountRoute, "GET", emptyPayload, emptyParams, t)
+		handler.GetQueryById(rec, req)
 
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			emptyPayload := map[string]interface{}{}
-			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
-			}
-			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.QuerySubjectReferredLabCountRoute, "GET", emptyPayload, params, t)
-			handler.GetQueryById(rec, req)
+		res := rec.Result()
+		defer res.Body.Close()
 
-			res := rec.Result()
-			defer res.Body.Close()
-
-			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
-		})
-	}
+		var emptyExpectedMap = map[string]interface{}{}
+		ValidateHandlerResponseV3[T](res, emptyExpectedMap, false, t)
+	})
 }
 
 func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
