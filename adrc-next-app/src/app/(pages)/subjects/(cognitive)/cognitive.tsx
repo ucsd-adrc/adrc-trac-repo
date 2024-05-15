@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Dispatch } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { PopupWindow } from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { CognitiveColumns } from "./cog-column/columns";
@@ -7,12 +7,14 @@ import { Popup } from "./Popup";
 import { getDataByID } from "@/lib/functions";
 import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { DefaultCognitiveData, CognitiveData } from "@/lib/types";
+import { Switch } from "@/components/ui/switch";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
   const [showPopup_display, setShowPopup_display] = useState(false);
   const [data, setData] = useState<CognitiveData[]>([]);
   const [ardcVisitNumber, setArdcVisitNumber] = useState<number>(0);
   const [PopupIndex, setPopupIndex] = useState<number>(0);
+  const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
 
   const togglePopup_display = () => {
     setShowPopup_display(!showPopup_display);
@@ -156,7 +158,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<CognitiveData>
-          initialData={data}
+          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study) : data}
           columns={CognitiveColumns({})}
           endpoint={ENDPOINTS.score_bbl}
           editable={true}
@@ -169,7 +171,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
       </div>
       <div className="flex justify-center">
         <div className="flex space-x-4">
-          <button className="btn btn-padding self-end bg-black text-white ">Push to hide non-ADRC</button>
+          <AdrcToggle toggleState={toggleAdrcFilter} setToggleState={setToggleAdrcFilter} />
           {showPopup_display && (
             <Popup
               rowData={data[PopupIndex]}
@@ -180,6 +182,19 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdrcToggle({ toggleState, setToggleState }: { toggleState: boolean; setToggleState: Dispatch<boolean> }) {
+  return (
+    <div className="flex items-center space-x-2">
+      <Switch
+        checked={toggleState}
+        onCheckedChange={setToggleState}
+        className="!bg-black data-[state=checked]:!bg-blue-400"
+      />
+      <span>Toggle to hide non-ADRC</span>
     </div>
   );
 }
