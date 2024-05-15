@@ -9,8 +9,8 @@ import (
 type ScoreBbl struct {
 	ID                        	int64     		`json:"id" validate:"isdefault"`
 	CreateDate                	time.Time 		`json:"create_date" validate:"omitempty"`
-	CreateBy                  	NullString   	`json:"create_by" validate:"required"`
-	Subject_id                	NullInt64		`tbl:"tbl_visits" json:"subject_id"`
+	CreateBy                  	NullString   	`json:"create_by" validate:"omitempty"`
+	Subject_id                	int64			`tbl:"tbl_visits" json:"subject_id" validate:"required"`
     Yr_in_study                 NullInt64		`tbl:"tbl_visits" json:"yr_in_study"`
     Mmse_date                  	NullDate		`tbl:"tbl_visits" json:"mmse_date"`
     Mmse                      	NullInt64		`tbl:"tbl_visits" json:"mmse"`
@@ -37,12 +37,16 @@ type ScoreBbl struct {
 	Cog_comment					NullString		`tbl:"tbl_visits" json:"cog_comment"`
 	Moca_mis					NullInt64		`tbl:"tbl_visits" json:"moca_mis"`
 	T_moca						NullInt64		`tbl:"tbl_visits" json:"t_moca"`
+	Neuro_dx_other				NullString		`tbl:"tbl_visits" json:"neuro_dx_other"`
 }
 
 type ScoreBblAccessor interface {
 	ReadBySubjectID(id int64) ([]ScoreBbl, error)
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+	Create(scoreBbl ScoreBbl) (int64, error)
+    Update(id int64, scoreBbl ScoreBbl, fields []string) (ScoreBbl, error)
+	Delete(id int64) error
 }
 
 func GetScoreBblRenderer(scoreBbl []ScoreBbl) render.Renderer {

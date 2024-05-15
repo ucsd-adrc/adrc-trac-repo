@@ -79,26 +79,28 @@ export default function FormField({
     );
 
     return (
-      <div className={cn("flex gap-5", className)}>
+      <div className={cn("flex flex-row gap-3", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {inputType == "radio"
-          ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-              return valuesList.map(({ label, value, checked }, _) =>
+        <div className="flex flex-wrap gap-5">
+          {inputType == "radio"
+            ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                return valuesList.map(({ label, value, checked }, _) =>
+                  generate_options_map({
+                    key: key,
+                    label: label,
+                    checked: checked,
+                    value: String(value),
+                  }),
+                );
+              })
+            : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
                 generate_options_map({
                   key: key,
                   label: label,
                   checked: checked,
-                  value: String(value),
                 }),
-              );
-            })
-          : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
-              generate_options_map({
-                key: key,
-                label: label,
-                checked: checked,
-              }),
-            )}
+              )}
+        </div>
       </div>
     );
   }

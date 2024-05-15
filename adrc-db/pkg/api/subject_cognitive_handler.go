@@ -14,6 +14,7 @@ import (
 
 const SubjectCognitiveRoute = "/subject_cognitive"
 const subjectCognitiveIdUrlParam = "id"
+const SubjectCognitivePatchIdUrlParam = "id"
 
 type SubjectCognitiveHandler struct {
 	SubjectCognitiveClient domain.SubjectCognitiveAccessor
@@ -97,4 +98,55 @@ func (s *SubjectCognitiveHandler) GetSubjectCognitive(w http.ResponseWriter, r *
 	}
 
 	render.Render(w, r, domain.GetSubjectCognitiveRenderer(subjectCognitive))
+}
+
+// Handle HTTP PATCH request for inserting a single subjectCognitive into database.
+// Send err response if URL params are invalid.
+// Send err response if Payload Parser found any issues with user input.
+// Send err response if internal errors arise.
+// Send updated data in OK response if subjectCognitive was successfully updated.
+func (handler *SubjectCognitiveHandler) PatchSubjectCognitive(w http.ResponseWriter, r *http.Request) {
+	var subjectCognitive domain.SubjectCognitive
+
+	idParam := chi.URLParam(r, SubjectCognitivePatchIdUrlParam)
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", SubjectCognitivePatchIdUrlParam, idParam)))
+		return
+	}
+
+	errRender, fields := ParsePayloadPATCH[domain.SubjectCognitive](handler.validate, r, &subjectCognitive)
+	if errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	resSubjectCognitive, err := handler.SubjectCognitiveClient.Update(id, subjectCognitive, fields)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PatchSubjectCognitiveRenderer(resSubjectCognitive))
+}
+
+// Handle HTTP POST request for inserting a single subjectCognitive into database.
+// Send err response if Payload Parser found any issues with user input.
+// Send generated ID in OK response if subjectCognitive was successfully created.
+func (handler *SubjectCognitiveHandler) PostSubjectCognitive(w http.ResponseWriter, r *http.Request) {
+	var subjectCognitive domain.SubjectCognitive
+
+	if errRender := ParsePayloadPOST[domain.SubjectCognitive](handler.validate, r, &subjectCognitive); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.SubjectCognitiveClient.Create(subjectCognitive)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostSubjectCognitiveRenderer(id))
 }
