@@ -40,10 +40,11 @@ export function ADRCButton() {
               readOnly
               inputType="number"
               labelName="id"
-              labelPrompt="Subject Rec ID:"
+              labelPrompt="Subject ID:"
               labelStyles="w-max"
-              inputStyles="w-[5rem] border-2 border-black"
+              inputStyles="w-[5rem] border-2 border-grey"
               defaultValue={0}
+              disabled={true}
             />
             <FormField
               readOnly
@@ -66,9 +67,10 @@ export function ADRCButton() {
                 labelName="not_hispanic"
                 labelPrompt=""
                 labelStyles="w-[5rem]"
-                className="w-[5rem] border-2 border-black"
+                className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
                 defaultValue={0}
+                disabled={true}
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
@@ -79,9 +81,10 @@ export function ADRCButton() {
                 labelName="hispanic"
                 labelPrompt=""
                 labelStyles="w-[5rem]"
-                className="w-[5rem] border-2 border-black"
+                className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
                 defaultValue={0}
+                disabled={true}
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
@@ -92,9 +95,10 @@ export function ADRCButton() {
                 labelName="young_onset"
                 labelPrompt=""
                 labelStyles="w-[5rem]"
-                className="w-[5rem] border-2 border-black"
+                className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
                 defaultValue={0}
+                disabled={true}
               />
             </div>
           </div>
