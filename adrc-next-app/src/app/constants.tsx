@@ -27,6 +27,7 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
+  participant: `${BASE_URL}/participant`,
 } as const;
 
 export const COMBOS = {
@@ -70,6 +71,8 @@ export const COMBOS = {
   source_protocol: "combo_source_protocol",
   subject_language: "combo_subject_language",
   consent_version: "combo_subject_consent_version",
+  clinical_impression_options_memory_screening: "combo_clinical_impression_options_memory_screening",
+  clinical_impression_options: "combo_clinical_impression_options",
 } as const;
 
 export const MAIN_PAGES = {
@@ -86,8 +89,8 @@ export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 export const ENUM_YES_NO = {
   0: "No",
   1: "Yes",
-  2: ""
-} as const
+  2: "",
+} as const;
 
 export const ENUM_REFERRED_STATUS = {
   0: "",
@@ -216,6 +219,22 @@ export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   14: "Normal",
   15: "Other",
   16: "Downs Syndrome",
+} as const;
+
+export const ENUM_TAU_PET_TRACERS = {
+  0: "",
+  1: "Flortaucipir (AV-1451)",
+  2: "MK-6240",
+  3: "PI-2620",
+  4: "RO948",
+} as const;
+
+export const ENUM_AMPLOID_PET_TRACERS = {
+  0: "",
+  1: "Florbetapir (Amyvid)",
+  2: "Florbetaben (Neuraceq)",
+  3: "Flutemetamol (Vizamyl)",
+  4: "PiB (Pittsburgh Compound B)",
 } as const;
 
 export const ENUM_PLACEHOLDER = {
@@ -365,18 +384,16 @@ export const CHECK_OPTIONS_LANGUAGE_MAP = ({
   },
 });
 
-export const CHECK_OPTIONS_PROCEDURES_MAP_PET = ({
-  require_pet_tau,
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU = ({ require_pet_tau }: { require_pet_tau: boolean }) => ({
+  require_pet_tau: { label: "PET Imaging Tau", checked: require_pet_tau },
+});
+
+export const CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID = ({
   require_pet_amyloid,
 }: {
-  require_pet_tau: boolean;
   require_pet_amyloid: boolean;
 }) => ({
-  require_pet_tau: { label: "PET Imaging Tau", checked: require_pet_tau },
-  require_pet_amyloid: {
-    label: "PET Imaging Amyloid",
-    checked: require_pet_amyloid,
-  },
+  require_pet_amyloid: { label: "PET Imaging Amyloid", checked: require_pet_amyloid },
 });
 
 export const CHECK_OPTIONS_PROCEDURES_MAP = ({
@@ -834,24 +851,24 @@ export const ENUM_MD_LOCATION = {
 };
 
 export const ENUM_PSYCH_LOCATION = {
-  0: 'La Jolla',
-  1: 'South Bay',
-  2: 'Home',
-  3: 'In person-other',
-  4: 'Remote Telephone',
-  5: 'Remote Zoom',
-}
+  0: "La Jolla",
+  1: "South Bay",
+  2: "Home",
+  3: "In person-other",
+  4: "Remote Telephone",
+  5: "Remote Zoom",
+};
 
 export const RANGE_CHECKS = {
-  't_moca': {min: 0, max: 22},
-  'moca_mis': {min: 0, max: 15},
-  'mmse': {min: 0, max: 30},
-  'moca': {min: 0, max: 30},
-}
+  t_moca: { min: 0, max: 22 },
+  moca_mis: { min: 0, max: 15 },
+  mmse: { min: 0, max: 30 },
+  moca: { min: 0, max: 30 },
+};
 
 export const REG_CHECKS = {
-  't_moca': '^(0?([0-9]|1[0-9]|2[0-2]))$',
-  'moca_mis': '^(1[0-5]|[0-9])$',
-  'mmse': '(30|[12]?[0-9]|0)',
-  'moca': '(30|[12]?[0-9]|0)',
-  }
+  t_moca: "^(0?([0-9]|1[0-9]|2[0-2]))$",
+  moca_mis: "^(1[0-5]|[0-9])$",
+  mmse: "(30|[12]?[0-9]|0)",
+  moca: "(30|[12]?[0-9]|0)",
+};
