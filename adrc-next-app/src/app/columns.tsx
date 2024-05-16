@@ -1,4 +1,4 @@
-import { InputCell, LinkCell } from "@/components/ui/Cells";
+import { InputCell, LinkCell, DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES } from "./constants";
@@ -156,6 +156,15 @@ export function ProtocolAssignedColumns({
         inputType: "select",
         options: combo_referral_src,
         inputStyles: dropdownStyle,
+      },
+    },
+    {
+      accessorKey: "consent_date",
+      header: "Consent Date",
+      cell: DateCell,
+      meta: {
+        inputType: "date",
+        disabled: true,
       },
     },
     {
