@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import { COMBOS } from "@/app/constants";
+import { COMBOS, REG_CHECKS } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import { DefaultSubjectDemographics, SubjectDemographicsData } from "@/lib/types";
@@ -202,15 +202,15 @@ export function Demographics({ subjectID }: { subjectID: number }) {
           <div className="mb-4 flex flex-1 flex-row flex-wrap items-center">
             <div className="flex-2 flex w-fit pr-2">
               <FormField
-                inputType="text"
+                inputType="number"
                 labelName="education_level"
                 labelPrompt="Education Years:"
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-10 text-sm border shadow-sm"
                 defaultValue={subjectDemographicData.education_level}
-                onKeyDown={changeHandler}
                 onBlur={changeHandler}
                 className="flex-2 flex"
+                activeValidation
               />
             </div>
             <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">
