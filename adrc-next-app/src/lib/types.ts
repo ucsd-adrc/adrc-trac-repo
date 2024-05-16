@@ -429,11 +429,9 @@ export const DefaultSubjectLongitudinal = {
   feedback_by_email: "",
   release_records_signed: "",
   release_records_physician: "",
-  anniversary_mo: "",
-  anniversary_day: "",
-  anniversary_yr: "",
-  next_appointment_mo: "",
-  next_appointment_yr: "",
+  uds_enrollment_date: "",
+  uds_last_visit_date: "",
+  uds_next_date: "",
   subject_referred_status_combo: "",
   subject_referred_status_reason: "",
   subject_referred_status_date: "",
@@ -445,6 +443,8 @@ export const DefaultSubjectLongitudinal = {
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
+  another_affiliated_center: "",
+  transferred_to_and_from: "",
   downs_module_needed: "",
 };
 
