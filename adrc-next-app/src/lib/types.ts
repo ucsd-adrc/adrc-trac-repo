@@ -10,6 +10,7 @@ declare module "@tanstack/react-table" {
     inputStyles?: HTMLProps<HTMLElement>["className"];
     options?: { [key: number]: string };
     byID?: boolean;
+    disabled?: boolean;
   }
 }
 
@@ -101,6 +102,7 @@ export const DefaultSubjReferredData = {
   demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
+  consent_date: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
@@ -441,6 +443,8 @@ export const DefaultSubjectLongitudinal = {
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
+  another_affiliated_center: "",
+  transferred_to_and_from: "",
   downs_module_needed: "",
 };
 

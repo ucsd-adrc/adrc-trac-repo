@@ -34,6 +34,8 @@ type Longitudinal struct {
 	Dual_language_testing_required                     NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
 	Ftd_forms                                          NullString `tbl:"tbl_subject" json:"ftd_forms"`
 	Dlb_forms                                          NullString `tbl:"tbl_subject" json:"dlb_forms"`
+	Another_affiliated_center                          NullString `tbl:"tbl_subject" json:"another_affiliated_center"`
+	Transferred_to_and_from 						   NullString `tbl:"tbl_subject" json:"transferred_to_and_from"`
 	DownsModuleNeeded                                  NullString `tbl:"tbl_subject" json:"downs_module_needed"`
 }
 

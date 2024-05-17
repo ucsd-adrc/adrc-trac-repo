@@ -44,6 +44,8 @@ SELECT
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
+	A.another_affiliated_center,
+	A.transferred_to_and_from,
 	A.downs_module_needed,
 	(
 		SELECT uds_yr
