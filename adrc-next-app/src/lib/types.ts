@@ -10,6 +10,7 @@ declare module "@tanstack/react-table" {
     inputStyles?: HTMLProps<HTMLElement>["className"];
     options?: { [key: number]: string };
     byID?: boolean;
+    disabled?: boolean;
   }
 }
 
@@ -101,6 +102,7 @@ export const DefaultSubjReferredData = {
   demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
+  consent_date: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
@@ -427,11 +429,9 @@ export const DefaultSubjectLongitudinal = {
   feedback_by_email: "",
   release_records_signed: "",
   release_records_physician: "",
-  anniversary_mo: "",
-  anniversary_day: "",
-  anniversary_yr: "",
-  next_appointment_mo: "",
-  next_appointment_yr: "",
+  uds_enrollment_date: "",
+  uds_last_visit_date: "",
+  uds_next_date: "",
   subject_referred_status_combo: "",
   subject_referred_status_reason: "",
   subject_referred_status_date: "",
@@ -443,6 +443,8 @@ export const DefaultSubjectLongitudinal = {
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
+  another_affiliated_center: "",
+  transferred_to_and_from: "",
   downs_module_needed: "",
 };
 
@@ -605,6 +607,18 @@ export const DefaultAutopsyReportData = {
   mortuary_plans: "",
 };
 
+export const DefaultRequiredLabRecordsData = {
+  subject_id: NaN,
+  protocol_id: NaN,
+  subject_referred_status_combo: "",
+  require_mri: false,
+  require_pet_amyloid: false,
+  require_pet_tau: false,
+  require_pwv: false,
+  require_lumbar_puncture: false,
+};
+export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
+
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {
@@ -713,6 +727,18 @@ export const DefaultSubjectDemographic = {
 };
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
+
+export const DefaultReferredLabCountsData = {
+  subject_id: NaN,
+  protocol_id: NaN,
+  subject_referred_status_combo: "",
+  mri_count: -1,
+  amy_count: -1,
+  tau_count: -1,
+  pwv_count: -1,
+  lp_count: -1,
+};
+export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
 
 export const DefaultContactsLogData = {
   id: 0,
