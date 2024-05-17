@@ -188,7 +188,7 @@ function Header({
             Add Subject
           </Link>
         </button>
-        <ContactsButton />
+        <ContactsButton subjectID={currSubject.id} />
       </div>
     </div>
   );

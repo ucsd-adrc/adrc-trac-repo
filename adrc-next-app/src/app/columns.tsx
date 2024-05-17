@@ -12,6 +12,7 @@ import {
   SubjReferredData,
   VisitsData,
   ProtoAssignedData,
+  ContactsLogData,
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 
@@ -811,6 +812,43 @@ export function VisitsColumns({
     {
       accessorKey: "compensation_note",
       header: "Compendation Note",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+  ];
+}
+
+export function ContactsLogColumns(): ColumnDef<ContactsLogData>[] {
+  return [
+    {
+      accessorKey: "username",
+      header: "Username",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "date",
+      header: "Date",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "reason",
+      header: "Reason",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "result",
+      header: "Result",
       cell: InputCell,
       meta: {
         inputType: "text",

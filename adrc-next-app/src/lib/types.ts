@@ -602,7 +602,7 @@ export const DefaultAutopsyReportData = {
   death_autopsy_notes: "",
   patient_type: "",
   patient_type_note: "",
-  mortuary_plans: ""
+  mortuary_plans: "",
 };
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
@@ -713,6 +713,17 @@ export const DefaultSubjectDemographic = {
 };
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
+
+export const DefaultContactsLogData = {
+  id: 0,
+  subject_id: 0,
+  username: "",
+  date: "",
+  reason: "",
+  result: "",
+};
+
+export type ContactsLogData = typeof DefaultContactsLogData;
 
 export type NamedData = {
   first_name: string;
