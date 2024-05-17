@@ -1,4 +1,3 @@
-import { RANGE_CHECKS } from "@/app/constants";
 import { cn } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
@@ -108,18 +107,13 @@ export default function FormField({
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
-      const tgt = e.target as HTMLInputElement;
-      const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS];
-      const min = range.min;
-      const max = range.max;
+      const tgt = e.currentTarget;
 
-      if (curr < min || curr > max || Number.isNaN(curr)) {
-        // Clear the input value if it's out of range
-        tgt.value = "";
-      } else {
-        // otherwise it is in range, keep numbers consistent (removes leading 0's)
-        tgt.value = parseInt(tgt.value, 10).toString();
+      // Revert to original value if invalid
+      if (!tgt.validity.valid) {
+        tgt.value = "" + defaultValue;
+        tgt.setCustomValidity("");
+        tgt.reportValidity();
       }
     }
     // Invoke onBlur handler if provided
@@ -156,6 +150,18 @@ export default function FormField({
           onChange={onChange}
           onKeyDown={onKeyDown}
           pattern={pattern}
+          onInput={(e) => {
+            const currTarget = e.currentTarget;
+            if (inputType === "number") {
+              const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+              if (!isValid) {
+                currTarget.setCustomValidity("Invalid input");
+              } else {
+                currTarget.setCustomValidity("");
+              }
+              currTarget.reportValidity();
+            }
+          }}
           disabled={disabled}
         />
       )}
