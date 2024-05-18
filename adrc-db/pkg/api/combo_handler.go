@@ -63,6 +63,8 @@ var validComboTbl = []string{
 	"combo_center",
 	"combo_salutation",
 	"combo_source_protocol",
+	"combo_clinical_impression_options",
+	"combo_clinical_impression_options_memory_screening",
 }
 
 const ComboTblRoute = "/combo"
