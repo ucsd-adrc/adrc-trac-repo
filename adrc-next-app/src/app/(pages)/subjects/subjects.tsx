@@ -92,14 +92,13 @@ function Header({
   const leftFields = (
     <div className="space-y-3 lg:col-span-3">
       <div id="subjectName" className="flex gap-1">
-        <div id="rowLabels" className="grid grid-rows-2 gap-1">
-          <p className="row row-start-2 w-16 pr-2 text-right text-white">Name</p>
-        </div>
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -111,6 +110,8 @@ function Header({
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -122,6 +123,8 @@ function Header({
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -134,6 +137,8 @@ function Header({
             inputType="text"
             labelName="initials"
             labelPrompt="Initials"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
@@ -141,32 +146,54 @@ function Header({
           />
         </div>
       </div>
-      <div id="subjectSearch">
-        <FormField
-          inputType="text"
-          labelName="search"
-          labelPrompt="Search"
-          labelStyles="w-16 text-right pr-2"
-          className="flex gap-1"
-          datalistID={subjectDataList.props.id}
-          onChange={handleSearch as ChangeEventHandler}
-          onKeyDown={handleSearch as KeyboardEventHandler}
-        />
-        {subjectDataList}
+      <div className="w-1/4">
+        <button className="btn btn-padding w-full text-sm">
+          <Link target="_blank" href={""}>
+            Communications Log
+          </Link>
+        </button>
       </div>
     </div>
   );
 
   const rightFields = (
-    <div className="flex lg:col-span-2">
-      <div id="spacer" className="mr-1 w-16 lg:hidden"></div>
-      <div className="flex-1 space-y-3">
-        <div id="subjectId" className="grid grid-cols-2 gap-1">
+    <div className="flex flex-1">
+      <div className="flex flex-1 flex-col space-y-3">
+        <div id="subjectId" className="grid grid-cols-3 gap-1">
           <FormField
             inputType="number"
             labelName="subjId"
-            labelPrompt="Subject ID"
-            labelStyles="whitespace-nowrap rtl:truncate"
+            labelPrompt="Registry Protocol ID"
+            labelStyles="text-sm whitespace-nowrap rtl:truncate"
+            inputStyles="text-sm"
+            className="flex gap-1 lg:grid"
+            onKeyDown={handleIdLookup}
+          />
+          <FormField
+            inputType="number"
+            labelName="adrcNum"
+            labelPrompt="Reigstry Protocol Status"
+            labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+            inputStyles="text-sm"
+            className="flex gap-1 lg:grid"
+            onKeyDown={handleAdrcLookup}
+          />
+          <FormField
+            inputType="number"
+            labelName="RP Status Change Date"
+            labelPrompt="Subject ADRCID"
+            labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+            className="flex gap-1 lg:grid"
+            onKeyDown={handleAdrcLookup}
+          />
+        </div>
+        <div id="subjectId" className="grid grid-cols-3 gap-1">
+          <FormField
+            inputType="number"
+            labelName="subjId"
+            labelPrompt="ADRC Long ID"
+            labelStyles="text-sm whitespace-nowrap rtl:truncate"
+            inputStyles="text-sm"
             className="flex gap-1 lg:grid"
             defaultValue={String(currSubject.id)}
             onKeyDown={handleIdLookup}
@@ -174,21 +201,24 @@ function Header({
           <FormField
             inputType="number"
             labelName="adrcNum"
-            labelPrompt="Subject ADRCID"
-            labelStyles="whitespace-nowrap rtl:truncate"
+            labelPrompt="ADRC Long Status"
+            labelStyles="text-sm whitespace-nowrap rtl:truncate"
+            inputStyles="text-sm"
+            className="flex gap-1 lg:grid"
+            defaultValue={String(currSubject.adrcid)}
+            onKeyDown={handleAdrcLookup}
+          />
+          <FormField
+            inputType="number"
+            labelName="adrcNum"
+            labelPrompt="ADRC Status Change Date"
+            labelStyles="text-sm whitespace-nowrap rtl:truncate"
+            inputStyles="text-sm"
             className="flex gap-1 lg:grid"
             defaultValue={String(currSubject.adrcid)}
             onKeyDown={handleAdrcLookup}
           />
         </div>
-      </div>
-      <div className="ml-3 space-y-3">
-        <button className="btn btn-padding w-full">
-          <Link target="_blank" href={QUALTRICS_URL}>
-            Add Subject
-          </Link>
-        </button>
-        <ContactsButton />
       </div>
     </div>
   );
