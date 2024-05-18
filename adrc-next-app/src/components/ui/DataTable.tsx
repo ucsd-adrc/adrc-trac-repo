@@ -29,6 +29,7 @@ export default function DataTable<TData extends { id: number }>({
   component,
   componentParams,
   className,
+  readonlyRowDeterminer,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -40,6 +41,7 @@ export default function DataTable<TData extends { id: number }>({
   component?: React.FC<any>;
   componentParams?: any;
   className?: HTMLProps<HTMLElement>["className"];
+  readonlyRowDeterminer?: (data: TData) => boolean;
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -210,7 +212,11 @@ export default function DataTable<TData extends { id: number }>({
                   className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  {!readonlyRowDeterminer || cell.column.id !== "edit" || readonlyRowDeterminer(row.original) ? (
+                    flexRender(cell.column.columnDef.cell, cell.getContext())
+                  ) : (
+                    <></>
+                  )}
                 </TableCell>
               ))}
             </TableRow>
