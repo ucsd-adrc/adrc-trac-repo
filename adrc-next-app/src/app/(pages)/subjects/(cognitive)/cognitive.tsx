@@ -165,6 +165,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           defaultData={DefaultCognitiveData}
           subjectID={subject_id}
           component={PopupWindow}
+          readonlyRowDeterminer={({ yr_in_study }) => Number(yr_in_study) > 0}
         />
 
         <div className="ml-2 mt-16 flex flex-col items-end">{generateEditButtons()}</div>
