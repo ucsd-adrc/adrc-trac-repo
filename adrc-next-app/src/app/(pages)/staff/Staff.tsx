@@ -524,7 +524,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
-            inputStyles="border shadow-sm"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             defaultValue={staffData.first_name}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
@@ -534,7 +535,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
-            inputStyles="border shadow-sm"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid flex-1 gap-1"
             defaultValue={staffData.middle_name}
             onBlur={changeHandler}
@@ -544,7 +546,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
-            inputStyles="border shadow-sm"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid flex-1 gap-1"
             defaultValue={staffData.last_name}
             onBlur={changeHandler}
@@ -553,19 +556,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
         </div>
         <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
       </div>
-      {/* <div id="subjectSearch">
-          <FormField
-            inputType="text"
-            labelName="search"
-            labelPrompt="Search"
-            labelStyles="w-16 text-right pr-2"
-            className="flex gap-1"
-            datalistID={subjectDataList.props.id}
-            onChange={handleSearch as ChangeEventHandler}
-            onKeyDown={handleSearch as KeyboardEventHandler}
-          />
-          {subjectDataList}
-        </div> */}
     </div>
   );
 
@@ -576,7 +566,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           inputType="text"
           labelName="credentials"
           labelPrompt="Credential"
-          inputStyles="border shadow-sm"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
           className="grid flex-1 gap-1"
           defaultValue={staffData.credentials}
           onBlur={changeHandler}
@@ -587,7 +578,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           inputType="number"
           labelName="id"
           labelPrompt="Staff Rec ID"
-          inputStyles="border shadow-sm"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
           className="grid flex-1 gap-1"
           defaultValue={staffData.id}
           disabled
@@ -597,7 +589,8 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           inputType="date"
           labelName="create_date"
           labelPrompt="Create Date"
-          inputStyles="border shadow-sm"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
           className="grid flex-1 gap-1"
           defaultValue={staffData.create_date}
           onBlur={changeHandler}
@@ -611,10 +604,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     <main>
       <div className="">
         <HeaderComponent leftFields={leftFields} rightFields={rightFields} />
-        {/* <section id="staffHeader" className="flex items-center justify-between gap-5">
-          <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} />
-          <ADRCPhoneListButton className="flex-initial" />
-        </section> */}
         <section className={data.id ? "" : "p-5"} id="staffInfo">
           {data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}
         </section>
