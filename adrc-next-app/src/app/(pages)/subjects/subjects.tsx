@@ -172,7 +172,7 @@ function Header({
           <FormField
             inputType="number"
             labelName="adrcNum"
-            labelPrompt="Reigstry Protocol Status"
+            labelPrompt="Registry Protocol Status"
             labelStyles="text-sm  whitespace-nowrap rtl:truncate"
             inputStyles="text-sm"
             className="flex gap-1 lg:grid"
