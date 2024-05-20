@@ -14,11 +14,10 @@ import {
   LabPwvData,
   ProtocolData,
   StaffData,
-  DefaultRequiredLabRecordsData,
 } from "@/lib/types";
-import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { ENDPOINTS, COMBOS, ENROLLED_COMPLETED } from "@/app/constants";
-import { useTableData, useComboData } from "@/lib/hooks";
+import { getRefPhysicianName } from "@/lib/functions";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { useTableData, useComboData, useRequiredLabRecordsMap } from "@/lib/hooks";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
@@ -37,40 +36,7 @@ export function Lab_Testing({
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
 
-  // query endpoint for requiredLabRecord data and transform into useful data structure
-  const defaultMap = useMemo(
-    () => ({
-      mri: [] as number[],
-      pwv: [] as number[],
-      pet_amyloid: [] as number[],
-      pet_tau: [] as number[],
-      lumbar_puncture: [] as number[],
-    }),
-    [],
-  );
-  const [requiredLabRecordsMap, setRequiredLabRecordsMap] = useState(defaultMap);
-  useEffect(() => {
-    getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
-      .then((arr) =>
-        arr
-          .filter(({ subject_referred_status_combo }) => ENROLLED_COMPLETED.includes(subject_referred_status_combo))
-          .reduce(
-            (
-              acc,
-              { protocol_id, require_mri, require_pwv, require_pet_amyloid, require_pet_tau, require_lumbar_puncture },
-            ) => (
-              require_mri ? acc["mri"].push(protocol_id) : 0,
-              require_pwv ? acc["pwv"].push(protocol_id) : 0,
-              require_pet_amyloid ? acc["pet_amyloid"].push(protocol_id) : 0,
-              require_pet_tau ? acc["pet_tau"].push(protocol_id) : 0,
-              require_lumbar_puncture ? acc["lumbar_puncture"].push(protocol_id) : 0,
-              acc
-            ),
-            defaultMap,
-          ),
-      )
-      .then((map) => setRequiredLabRecordsMap(map));
-  }, [defaultMap, subject_id]);
+  const requiredLabRecordsMap = useRequiredLabRecordsMap(subject_id);
 
   // get protocol list
   const protocolSearchList = useMemo(

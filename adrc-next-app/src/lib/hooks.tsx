@@ -1,9 +1,16 @@
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, ENROLLED_COMPLETED } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
+import {
+  ComboData,
+  ComboDataMap,
+  ComboEnumMap,
+  ComboTableName,
+  DefaultComboData,
+  DefaultRequiredLabRecordsData,
+} from "./types";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -254,4 +261,50 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   };
 
   return [tab, setTabState];
+}
+
+/**
+ * Helper function to retrieve data on the RequiredLabRecordsMap.
+ * Used specifically by the Procedures and Protocols Assigned tabs under the
+ * Subjects page to populate QA related tooltips.
+ *
+ * @param subject_id subject id to use
+ */
+export function useRequiredLabRecordsMap(subject_id: number) {
+  // query endpoint for requiredLabRecord data and transform into useful data structure
+  const defaultMap = useMemo(
+    () => ({
+      mri: [] as number[],
+      pwv: [] as number[],
+      pet_amyloid: [] as number[],
+      pet_tau: [] as number[],
+      lumbar_puncture: [] as number[],
+    }),
+    [],
+  );
+  const [requiredLabRecordsMap, setRequiredLabRecordsMap] = useState(defaultMap);
+  useEffect(() => {
+    getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
+      .then((arr) =>
+        arr
+          .filter(({ subject_referred_status_combo }) => ENROLLED_COMPLETED.includes(subject_referred_status_combo))
+          .reduce(
+            (
+              acc,
+              { protocol_id, require_mri, require_pwv, require_pet_amyloid, require_pet_tau, require_lumbar_puncture },
+            ) => (
+              require_mri ? acc["mri"].push(protocol_id) : 0,
+              require_pwv ? acc["pwv"].push(protocol_id) : 0,
+              require_pet_amyloid ? acc["pet_amyloid"].push(protocol_id) : 0,
+              require_pet_tau ? acc["pet_tau"].push(protocol_id) : 0,
+              require_lumbar_puncture ? acc["lumbar_puncture"].push(protocol_id) : 0,
+              acc
+            ),
+            defaultMap,
+          ),
+      )
+      .then((map) => setRequiredLabRecordsMap(map));
+  }, [defaultMap, subject_id]);
+
+  return requiredLabRecordsMap;
 }
