@@ -82,6 +82,7 @@ export function Lab_Testing({
       <TableWrapper
         procedureType="MRI"
         requiredLabRecordProtocolIds={requiredLabRecordsMap.mri}
+        existingEntries={mriTableData.map(({ protocol_id }) => protocol_id)}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabMriData>
@@ -99,6 +100,7 @@ export function Lab_Testing({
       <TableWrapper
         procedureType="LP"
         requiredLabRecordProtocolIds={requiredLabRecordsMap.lumbar_puncture}
+        existingEntries={lpTableData.map(({ protocol_id }) => protocol_id)}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabLpData>
@@ -118,6 +120,12 @@ export function Lab_Testing({
         procedureType="PET"
         requiredLabRecordProtocolIds={requiredLabRecordsMap.pet_amyloid}
         requiredLabRecordProtocolIds2={requiredLabRecordsMap.pet_tau}
+        existingEntries={petTableData
+          .filter(({ combo_pet_image_type }) => (combo_pet_image_type = "amy"))
+          .map(({ protocol_id }) => protocol_id)}
+        existingEntries2={petTableData
+          .filter(({ combo_pet_image_type }) => (combo_pet_image_type = "tau"))
+          .map(({ protocol_id }) => protocol_id)}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabPetData>
@@ -135,6 +143,7 @@ export function Lab_Testing({
       <TableWrapper
         procedureType="PWV"
         requiredLabRecordProtocolIds={requiredLabRecordsMap.pwv}
+        existingEntries={pwvTableData.map(({ protocol_id }) => protocol_id)}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabPwvData>
@@ -157,12 +166,16 @@ function TableWrapper({
   requiredLabRecordProtocolIds,
   requiredLabRecordProtocolIds2,
   protocolSearchList,
+  existingEntries = [],
+  existingEntries2 = [],
   children: table,
 }: {
   procedureType: "MRI" | "PWV" | "LP" | "PET";
   requiredLabRecordProtocolIds: number[];
   requiredLabRecordProtocolIds2?: number[];
   protocolSearchList: { [key: number]: string };
+  existingEntries: number[];
+  existingEntries2?: number[];
   children: ReactNode;
 }) {
   const tooltipName = `${procedureType.toLowerCase()}-tooltip`;
@@ -183,24 +196,28 @@ function TableWrapper({
           <>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
-              ))}
+              {requiredLabRecordProtocolIds
+                .filter((protocol_id) => existingEntries.includes(protocol_id))
+                .map((protocol_id) => (
+                  <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                ))}
             </ul>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds2?.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
-              ))}
+              {requiredLabRecordProtocolIds2
+                ?.filter((protocol_id) => !existingEntries2?.includes(protocol_id))
+                .map((protocol_id) => <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>)}
             </ul>
           </>
         ) : (
           <>
             Subject marked enrolled/completed in the following protocols that require {procedureType} records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
-              ))}
+              {requiredLabRecordProtocolIds
+                .filter((protocol_id) => !existingEntries.includes(protocol_id))
+                .map((protocol_id) => (
+                  <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                ))}
             </ul>
           </>
         )}
