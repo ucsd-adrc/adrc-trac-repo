@@ -14,8 +14,8 @@ WITH C AS (
 		exam_date,
 		subject_id,
 		uds_yr,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, exam_date ASC ) AS row_num_uds_yr_inc,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST) AS row_num_uds_yr_desc
 	FROM
 		adrc.tbl_visits
 	WHERE
