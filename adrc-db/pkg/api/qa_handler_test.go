@@ -10,8 +10,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestQueryByIdHandler_GetSubjectRequiredLabRecords(t *testing.T) {
-	type T = domain.QrySubjectRequiredLabRecords
+func TestQueryByIdHandler_GetSubjectReferredLabCounts(t *testing.T) {
+	type T = domain.QrySubjectReferredLabCounts
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
@@ -22,15 +22,15 @@ func TestQueryByIdHandler_GetSubjectRequiredLabRecords(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "GET id 1",
-			id:             1,
-			expectedFields: map[string]interface{}{"subject_id": int64(1)},
+			name:           "GET id 39",
+			id:             39,
+			expectedFields: map[string]interface{}{"subject_id": int64(39)},
 			wantErr:        false,
 		},
 		{
-			name:           "GET id 2",
-			id:             2,
-			expectedFields: map[string]interface{}{"subject_id": int64(2)},
+			name:           "GET id 624",
+			id:             624,
+			expectedFields: map[string]interface{}{"subject_id": int64(624)},
 			wantErr:        false,
 		},
 		{
@@ -48,7 +48,7 @@ func TestQueryByIdHandler_GetSubjectRequiredLabRecords(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.QuerySubjectRequiredLabRecordsRoute, "GET", emptyPayload, params, t)
+			req := GenerateRequest(api.QuerySubjectReferredLabCountsRoute, "GET", emptyPayload, params, t)
 			handler.GetQueryById(rec, req)
 
 			res := rec.Result()
@@ -68,7 +68,7 @@ func TestQueryAllHandler_GetSubjectReferredLabCounts(t *testing.T) {
 		emptyPayload := map[string]interface{}{}
 		emptyParams := map[string]string{}
 		rec := httptest.NewRecorder()
-		req := GenerateRequest(api.QuerySubjectReferredLabCountRoute, "GET", emptyPayload, emptyParams, t)
+		req := GenerateRequest(api.QuerySubjectReferredLabCountsRoute, "GET", emptyPayload, emptyParams, t)
 		handler.GetQueryById(rec, req)
 
 		res := rec.Result()

@@ -8,9 +8,9 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
+func TestQueryByIdClient_ReadSubjectReferredLabCountsClient(t *testing.T) {
 	t.Parallel()
-	queryClient := db.NewQueryClient[domain.QrySubjectRequiredLabRecords](testMgr.dbClient)
+	queryClient := db.NewQueryClient[domain.QrySubjectReferredLabCounts](testMgr.dbClient)
 
 	tests := []struct {
 		name           string
@@ -19,15 +19,15 @@ func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "GET id 1",
-			id:             1,
-			expectedFields: map[string]interface{}{"subject_id": int64(1)},
+			name:           "GET id 39",
+			id:             39,
+			expectedFields: map[string]interface{}{"subject_id": int64(39)},
 			wantErr:        false,
 		},
 		{
-			name:           "GET id 2",
-			id:             2,
-			expectedFields: map[string]interface{}{"subject_id": int64(2)},
+			name:           "GET id 624",
+			id:             624,
+			expectedFields: map[string]interface{}{"subject_id": int64(624)},
 			wantErr:        false,
 		},
 		{
@@ -40,7 +40,7 @@ func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			var dest []domain.QrySubjectRequiredLabRecords
+			var dest []domain.QrySubjectReferredLabCounts
 			err := queryClient.ReadByID(&dest, tc.id)
 			if (err != nil) != tc.wantErr {
 				t.Fatalf("expected error: %t, got: %s", tc.wantErr, err)
@@ -55,7 +55,7 @@ func TestQueryByIdClient_ReadSubjectRequiredLabRecordsClient(t *testing.T) {
 
 			if !tc.wantErr {
 				for _, got := range dest {
-					ValidateQueryResponse[domain.QrySubjectRequiredLabRecords](got, tc.expectedFields, t)
+					ValidateQueryResponse[domain.QrySubjectReferredLabCounts](got, tc.expectedFields, t)
 				}
 			}
 		})
