@@ -48,20 +48,10 @@ SELECT
 	A.transferred_to_and_from,
 	A.downs_module_needed,
 	(
-		SELECT uds_yr
-		FROM C
-		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
-	) AS first_uds_yr,
-	(
 		SELECT exam_date 
 		FROM C 
 		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
 	) AS uds_enrollment_date,
-	(
-		SELECT uds_yr
-		FROM C
-		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
-	) AS last_uds_yr,
 	(
 		SELECT exam_date 
 		FROM C 
@@ -72,8 +62,9 @@ FROM
 LEFT JOIN
     %s AS B ON A.id = B.subject_id
 WHERE
-	B.subject_id IS NULL OR B.protocol_id = 55
-%s`, subjectTablename, subjectReferredTablename, subjectVisits, orderClause)
+	A.id = $1 AND
+	(B.subject_id IS NULL OR B.protocol_id = 55)
+%s`, subjectTablename, subjectReferredTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
