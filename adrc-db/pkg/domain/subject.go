@@ -7,14 +7,20 @@ import (
 )
 
 type Subject struct {
-	ID         int64     `json:"id" validate:"isdefault"`
-	CreateDate time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy   string    `json:"create_by" validate:"omitempty"`
-	FirstName  string    `json:"first_name" validate:"required"`
-	MiddleName string    `json:"middle_name"`
-	LastName   string    `json:"last_name" validate:"required"`
-	ADRCId     int64     `json:"adrcid" validate:"omitempty"`
-	Initials   string    `json:"initials" validate:"isdefault"`
+	ID         		int64     `json:"id" validate:"omitempty"`
+	CreateDate 		time.Time `json:"create_date" validate:"omitempty"`
+	CreateBy   		string    `json:"create_by" validate:"omitempty"`
+	FirstName  		string    `json:"first_name" validate:"required"`
+	MiddleName 		string    `json:"middle_name"`
+	LastName   		string    `json:"last_name" validate:"required"`
+	RegistryStatus  string 	  `tbl:"tbl_subject" json:"registry_status" validate:"omitempty"`
+	LongStatus 		string 	  `tbl:"tbl_subject" json:"long_status" validate:"omitempty"`
+	RegistryDate 	string 	  `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
+	LongDate 		string 	  `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
+	RegistryId		int64 	  `tbl:"tbl_subject" json:"registry_id" validate:"omitempty"`
+	LongId 			int64 	  `tbl:"tbl_subject" json:"long_id" validate:"omitempty"`
+	ADRCId     		int64     `json:"adrcid" validate:"omitempty"`
+	Initials   		string    `json:"initials" validate:"isdefault"`
 }
 
 type SubjectAccessor interface {
