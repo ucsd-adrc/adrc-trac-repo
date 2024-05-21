@@ -111,8 +111,6 @@ export type ProtoAssignedData = typeof DefaultProtoAssignedData;
 
 export const DefaultLabMriData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scan_available: "",
@@ -126,8 +124,6 @@ export type LabMriData = typeof DefaultLabMriData;
 
 export const DefaultLabLpData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scheduled_date: "",
@@ -146,8 +142,6 @@ export type LabLpData = typeof DefaultLabLpData;
 
 export const DefaultLabPetData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scanned_date: "",
@@ -160,12 +154,10 @@ export type LabPetData = typeof DefaultLabPetData;
 
 export const DefaultLabPwvData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   test_date: "",
-  adrc_visit: "",
+  adrc_visit: 0,
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
@@ -527,7 +519,7 @@ export type StaffInfoData = typeof DefaultStaffInfoData;
 export const DefaultCognitiveData = {
   id: 0,
   subject_id: 0,
-  yr_in_study: "",
+  yr_in_study: 0,
   mmse_date: "",
   mmse: 0,
   moca_date: "",
@@ -547,7 +539,7 @@ export const DefaultCognitiveData = {
   cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
-  source_protocol: "",
+  source_protocol: 0,
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
@@ -604,7 +596,7 @@ export const DefaultAutopsyReportData = {
   death_autopsy_notes: "",
   patient_type: "",
   patient_type_note: "",
-  mortuary_plans: ""
+  mortuary_plans: "",
 };
 
 export const DefaultRequiredLabRecordsData = {
