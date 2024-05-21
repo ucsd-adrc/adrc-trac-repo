@@ -8,8 +8,6 @@ import {
   RADIO_ADRC_ENROLL_IS_NECESSARY_MAP,
   CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU,
   CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID,
-  ENUM_TAU_PET_TRACERS,
-  ENUM_AMPLOID_PET_TRACERS,
   CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
   CHECK_OPTIONS_PROCEDURES_MAP_PWV,
   CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
@@ -424,13 +422,13 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               />
             </div>
             <div className="flex flex-1 flex-col gap-5">
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="tau_pet_tracers"
                   labelPrompt="Tau PET Tracers"
                   labelStyles="w-[9rem] text-sm pr-3"
                   inputStyles="w-[7rem] text-sm text-clip overflow-hidden border shadow-sm"
-                  datalist={ENUM_TAU_PET_TRACERS}
+                  datalist={COMBO_ENUM_MAP.combo_tau_pet_tracers}
                   defaultValue={protocolInfoData.tau_pet_tracers}
                   onChange={changeHandler}
                   className="flex flex-1"
@@ -449,13 +447,13 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                   className="flex flex-1"
                 />
               </div>
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="amyloid_pet_tracers"
                   labelPrompt="Amyloid PET Tracers"
                   labelStyles="w-[9rem] text-sm pr-3"
                   inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
-                  datalist={ENUM_AMPLOID_PET_TRACERS}
+                  datalist={COMBO_ENUM_MAP.combo_amyloid_pet_tracers}
                   defaultValue={protocolInfoData.amyloid_pet_tracers}
                   onChange={changeHandler}
                   className="flex flex-1"
