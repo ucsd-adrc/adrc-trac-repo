@@ -27,8 +27,8 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
 
   return (
     <div>
-      <button className="btn btn-padding self-end" onClick={() => setOpen(true)}>
-        Contacts Log
+      <button className="btn btn-padding w-full text-sm" onClick={() => setOpen(true)}>
+        Communications Log
       </button>
 
       {open && (

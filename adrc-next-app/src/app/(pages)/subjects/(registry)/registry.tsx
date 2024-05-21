@@ -506,7 +506,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           </div>
           <div className="flex flex-1 flex-col gap-3">
             <FormField
-              inputType="text"
+              inputType="time"
               labelName="time_died"
               labelPrompt="Time of Death"
               labelStyles="w-fit text-sm pr-5"

@@ -130,7 +130,7 @@ export default function FormField({
           readOnly={readOnly}
           name={labelName}
           rows={rows}
-          className={"flex-1 " + (inputStyles ? inputStyles : "")}
+          className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}

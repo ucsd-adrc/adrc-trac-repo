@@ -1,12 +1,5 @@
 import { ENDPOINTS } from "@/app/constants";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   Column,
   ColumnDef,
@@ -85,18 +78,10 @@ export default function DataTable<TData extends { id: number }>({
     getCoreRowModel: getCoreRowModel(),
     meta: {
       revertLocalData: (rowIndex) => {
-        setLocalData((old) =>
-          old.map<TData>((row, index) =>
-            index === rowIndex ? serverData![rowIndex] : row
-          )
-        );
+        setLocalData((old) => old.map<TData>((row, index) => (index === rowIndex ? serverData![rowIndex] : row)));
       },
       saveServerData: (rowIndex) => {
-        setServerData((old) =>
-          old.map<TData>((row, index) =>
-            index === rowIndex ? localData[rowIndex] : row
-          )
-        );
+        setServerData((old) => old.map<TData>((row, index) => (index === rowIndex ? localData[rowIndex] : row)));
       },
       toggleRowEdit: (rowId) => {
         setEditedRows((old) => ({
@@ -114,27 +99,21 @@ export default function DataTable<TData extends { id: number }>({
               };
             }
             return row;
-          })
+          }),
         );
       },
       deleteRow: (rowIndex) => {
-        const filteredLocalData = localData.filter(
-          (_, index) => index !== rowIndex
-        );
+        const filteredLocalData = localData.filter((_, index) => index !== rowIndex);
         setLocalData(filteredLocalData);
 
-        const filteredServerData = serverData.filter(
-          (_, index) => index !== rowIndex
-        );
+        const filteredServerData = serverData.filter((_, index) => index !== rowIndex);
         setServerData(filteredServerData);
       },
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData,
     },
-    getPaginationRowModel: initialPageSize
-      ? getPaginationRowModel()
-      : undefined,
+    getPaginationRowModel: initialPageSize ? getPaginationRowModel() : undefined,
     getSortedRowModel: getSortedRowModel(),
     autoResetPageIndex: false,
     onPaginationChange: setPagination,
@@ -156,10 +135,8 @@ export default function DataTable<TData extends { id: number }>({
 
   const resolveSortIcon = (currSortOrder: false | SortDirection) => {
     const className = "bg-white h-6 rounded-r-md pr-1";
-    if (currSortOrder === "asc")
-      return <BarsArrowUpIcon className={className} />;
-    if (currSortOrder === "desc")
-      return <BarsArrowDownIcon className={className} />;
+    if (currSortOrder === "asc") return <BarsArrowUpIcon className={className} />;
+    if (currSortOrder === "desc") return <BarsArrowDownIcon className={className} />;
   };
 
   // extract options and table info to const since they're re-used a lot
@@ -192,7 +169,7 @@ export default function DataTable<TData extends { id: number }>({
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div
-      className="rounded-md border-black border bg-white w-full p-2 flex flex-col justify-between"
+      className="flex w-full flex-col justify-between rounded-md border border-black bg-white p-2"
       style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px` }}
     >
       <Table>
@@ -202,21 +179,15 @@ export default function DataTable<TData extends { id: number }>({
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="py-1 whitespace-nowrap"
+                  className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(header.column) }}
                 >
                   {header.isPlaceholder ? null : (
                     <div
-                      className={
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none"
-                          : ""
-                      }
+                      className={header.column.getCanSort() ? "cursor-pointer select-none" : ""}
                       onClick={header.column.getToggleSortingHandler()}
                       title={
-                        header.column.getCanSort()
-                          ? resolveSortHeaderTitle(header.column.getIsSorted())
-                          : undefined
+                        header.column.getCanSort() ? resolveSortHeaderTitle(header.column.getIsSorted()) : undefined
                       }
                     >
                       <span className="flex items-center gap-4">
@@ -232,15 +203,11 @@ export default function DataTable<TData extends { id: number }>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map((row) => (
-            <TableRow
-              ref={rowRef}
-              key={row.id + editedRows[row.id] + row.original.id}
-              className="hover:bg-slate-200"
-            >
+            <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className="py-1 whitespace-nowrap"
+                  className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -250,12 +217,12 @@ export default function DataTable<TData extends { id: number }>({
           ))}
         </TableBody>
       </Table>
-      <div className="flex gap-3 justify-end">
+      <div className="flex justify-end gap-3">
         {Boolean(initialPageSize) && (
           <>
             <select
               title="page size"
-              className="border rounded p-1"
+              className="rounded border p-1"
               value={pageSize}
               onChange={(e) => table.setPageSize(Number(e.target.value))}
             >
@@ -265,11 +232,10 @@ export default function DataTable<TData extends { id: number }>({
                 </option>
               ))}
             </select>
-            <div className="border rounded flex">
-              <div className="px-4 py-1 border-r-2">
+            <div className="flex rounded border">
+              <div className="border-r-2 px-4 py-1">
                 <b>
-                  {pageIndex * pageSize + 1} -{" "}
-                  {pageIndex * pageSize + currentRows.length}
+                  {pageIndex * pageSize + 1} - {pageIndex * pageSize + currentRows.length}
                 </b>{" "}
                 of {localData.length}
               </div>
@@ -278,7 +244,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="first"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.setPageIndex(0)}
-                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50"
+                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
               >
                 {"<<"}
               </button>
@@ -287,7 +253,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="previous"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.previousPage()}
-                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50"
+                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
               >
                 {"< "}
               </button>
@@ -296,7 +262,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="next"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.nextPage()}
-                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50"
+                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
               >
                 {" >"}
               </button>
@@ -305,7 +271,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="last"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                className="px-4 py-1 disabled:text-slate-300 hover:bg-slate-50"
+                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
               >
                 {">>"}
               </button>
@@ -317,7 +283,7 @@ export default function DataTable<TData extends { id: number }>({
             type="button"
             title="add row"
             onClick={() => setShowPopup(true)}
-            className="border rounded p-1 px-4 hover:bg-slate-50"
+            className="rounded border p-1 px-4 hover:bg-slate-50"
           >
             +
           </button>
@@ -325,9 +291,7 @@ export default function DataTable<TData extends { id: number }>({
         {showPopup && (
           <PopUp
             togglePopup={(show: boolean) => setShowPopup(show)}
-            setLocalData={(newRow: TData) =>
-              setLocalData(localData.concat([newRow]))
-            }
+            setLocalData={(newRow: TData) => setLocalData(localData.concat([newRow]))}
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
