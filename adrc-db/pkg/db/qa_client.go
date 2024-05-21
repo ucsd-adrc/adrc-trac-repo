@@ -10,7 +10,7 @@ import (
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
 
-var subjectRequiredLabCountsQueryByID = fmt.Sprintf(`
+var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
 	subject_id,
 	protocol_id,
@@ -26,7 +26,7 @@ WHERE
 	subject_id = $1
 `, subjectReferredLabRecordCountViewname)
 
-var subjectReferredLabCountsQuery = fmt.Sprintf(`
+var subjectReferredLabCountQuery = fmt.Sprintf(`
 SELECT
 	subject_id,
 	protocol_id,
@@ -88,8 +88,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
-	case reflect.TypeOf(domain.QrySubjectReferredLabCounts{}):
-		query = subjectRequiredLabCountsQueryByID
+	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
+		query = subjectRequiredLabCountQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -99,8 +99,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
-	case reflect.TypeOf(domain.QrySubjectReferredLabCounts{}):
-		query = subjectReferredLabCountsQuery
+	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
+		query = subjectReferredLabCountQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
 	}

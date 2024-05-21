@@ -12,7 +12,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const QuerySubjectReferredLabCountsRoute = "/qry_subject_referred_lab_record_count"
+const QuerySubjectReferredLabCountRoute = "/qry_subject_referred_lab_record_count"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]

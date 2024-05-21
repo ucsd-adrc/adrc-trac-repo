@@ -457,9 +457,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 
 	// Route for various query endpoints (starts with /qry_)
-	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCounts](msClient)
-	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCounts](qrySubjectReferredLabCountsClient, validate)
-	r.Route(QuerySubjectReferredLabCountsRoute, func(r chi.Router) {
+	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCount](msClient)
+	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCount](qrySubjectReferredLabCountsClient, validate)
+	r.Route(QuerySubjectReferredLabCountRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectReferredLabCountsHandler.GetQuery)
 		r.Get("/{id}", qrySubjectReferredLabCountsHandler.GetQueryById)
 	})

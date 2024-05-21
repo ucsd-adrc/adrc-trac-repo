@@ -4,7 +4,7 @@ import (
 	"github.com/go-chi/render"
 )
 
-type QrySubjectReferredLabCounts struct {
+type QrySubjectReferredLabCount struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`
 	StatusCombo NullString `json:"subject_referred_status_combo" validate:"omitempty"`
