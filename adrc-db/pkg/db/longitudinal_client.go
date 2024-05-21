@@ -72,8 +72,9 @@ FROM
 LEFT JOIN
     %s AS B ON A.id = B.subject_id
 WHERE
-	B.subject_id IS NULL OR B.protocol_id = 55
-%s`, subjectTablename, subjectReferredTablename, subjectVisits, orderClause)
+	A.id = $1 AND
+	(B.subject_id IS NULL OR B.protocol_id = 55)
+%s`, subjectTablename, subjectReferredTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
