@@ -1,4 +1,4 @@
-import { ENDPOINTS, ENROLLED_COMPLETED } from "@/app/constants";
+import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import {
   ComboEnumMap,
   ComboTableName,
   DefaultComboData,
-  DefaultRequiredLabRecordsData,
+  DefaultReferredLabCountData,
 } from "./types";
 
 /**
@@ -264,13 +264,14 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
 }
 
 /**
- * Helper function to retrieve data on the RequiredLabRecordsMap.
+ * Helper function to retrieve a list of protocols for which the subject is missing
+ * lab records for (if required by the protocol).
  * Used specifically by the Procedures and Protocols Assigned tabs under the
  * Subjects page to populate QA related tooltips.
  *
- * @param subject_id subject id to use
+ * @param subject_id subject id to query by
  */
-export function useRequiredLabRecordsMap(subject_id: number) {
+export function useMissingLabRecordsMap(subject_id: number) {
   // query endpoint for requiredLabRecord data and transform into useful data structure
   const defaultMap = useMemo(
     () => ({
@@ -282,9 +283,9 @@ export function useRequiredLabRecordsMap(subject_id: number) {
     }),
     [],
   );
-  const [requiredLabRecordsMap, setRequiredLabRecordsMap] = useState(defaultMap);
+  const [missingLabRecordsMap, setMissingLabRecordsMap] = useState(defaultMap);
   useEffect(() => {
-    getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
+    getDataByID(subject_id, ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
       .then((arr) =>
         arr.reduce((acc, { protocol_id, mri_count, pwv_count, amy_count, tau_count, lp_count }) => {
           if (mri_count === 0) {
@@ -305,8 +306,8 @@ export function useRequiredLabRecordsMap(subject_id: number) {
           return acc;
         }, defaultMap),
       )
-      .then((map) => setRequiredLabRecordsMap(map));
+      .then((map) => setMissingLabRecordsMap(map));
   }, [defaultMap, subject_id]);
 
-  return requiredLabRecordsMap;
+  return missingLabRecordsMap;
 }

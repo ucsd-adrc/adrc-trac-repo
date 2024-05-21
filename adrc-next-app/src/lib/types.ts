@@ -605,18 +605,6 @@ export const DefaultAutopsyReportData = {
   mortuary_plans: ""
 };
 
-export const DefaultRequiredLabRecordsData = {
-  subject_id: NaN,
-  protocol_id: NaN,
-  subject_referred_status_combo: "",
-  require_mri: false,
-  require_pet_amyloid: false,
-  require_pet_tau: false,
-  require_pwv: false,
-  require_lumbar_puncture: false,
-}
-export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
-
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {
@@ -726,7 +714,7 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
-export const DefaultReferredLabCountsData = {
+export const DefaultReferredLabCountData = {
   subject_id: NaN,
   protocol_id: NaN,
   subject_referred_status_combo: "",
@@ -736,7 +724,7 @@ export const DefaultReferredLabCountsData = {
   pwv_count: -1,
   lp_count: -1,
 }
-export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+export type ReferredLabCount = typeof DefaultReferredLabCountData;
 
 export type NamedData = {
   first_name: string;

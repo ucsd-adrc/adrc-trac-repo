@@ -17,7 +17,7 @@ import {
 } from "@/lib/types";
 import { getRefPhysicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { useTableData, useComboData, useRequiredLabRecordsMap } from "@/lib/hooks";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export function Lab_Testing({
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
 
-  const requiredLabRecordsMap = useRequiredLabRecordsMap(subject_id);
+  const requiredLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
   // get protocol list
   const protocolSearchList = useMemo(
