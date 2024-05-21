@@ -19,10 +19,9 @@ type Longitudinal struct {
 	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
 	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
 	Release_records_physician                          NullString `tbl:"tbl_subject" json:"release_records_physician"`
-	Uds_enrollment_date								   NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty` 
-	Uds_last_visit_date								   NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty` 
-	Uds_next_date							     	   NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty` 
-
+	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
+	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
+	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
 	NiaStatus                                          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 	NiaStatusReason                                    NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
 	NiaStatusDate                                      NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
@@ -35,7 +34,7 @@ type Longitudinal struct {
 	Ftd_forms                                          NullString `tbl:"tbl_subject" json:"ftd_forms"`
 	Dlb_forms                                          NullString `tbl:"tbl_subject" json:"dlb_forms"`
 	Another_affiliated_center                          NullString `tbl:"tbl_subject" json:"another_affiliated_center"`
-	Transferred_to_and_from 						   NullString `tbl:"tbl_subject" json:"transferred_to_and_from"`
+	Transferred_to_and_from                            NullString `tbl:"tbl_subject" json:"transferred_to_and_from"`
 	DownsModuleNeeded                                  NullString `tbl:"tbl_subject" json:"downs_module_needed"`
 }
 
