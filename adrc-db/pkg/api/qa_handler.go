@@ -1,0 +1,65 @@
+package api
+
+import (
+	"database/sql"
+	"fmt"
+	"net/http"
+	"strconv"
+
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/render"
+	"github.com/go-playground/validator/v10"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const QuerySubjectRequiredLabRecordsRoute = "/qry_subject_required_lab_records"
+const QuerySubjectReferredLabCountRoute = "/qry_subject_referred_lab_record_count"
+
+type queryHandler[T any] struct {
+	queryClient domain.QueryAccessor[T]
+	validate    *validator.Validate
+}
+
+func NewQueryHandler[T any](q domain.QueryAccessor[T], v *validator.Validate) *queryHandler[T] {
+	return &queryHandler[T]{
+		queryClient: q,
+		validate:    v,
+	}
+}
+
+func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, "id")
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
+	}
+
+	var results []T
+	if err := handler.queryClient.ReadByID(&results, id); err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			return
+		}
+
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetQueryRenderer[T](results))
+}
+
+func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
+	var results []T
+	if err := handler.queryClient.ReadAll(&results); err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			return
+		}
+
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetQueryRenderer[T](results))
+}

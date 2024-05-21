@@ -4,6 +4,13 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
+export function convertToCSV(arr: Object[]) {
+  const headerContent = Object.keys(arr[0]) + '\r\n';
+  const dataContent = arr.map(obj => Object.values(obj).join(',')).join('\r\n');
+  const csvContent = 'data:text/csv;charset=utf-8,' + headerContent + dataContent;
+  return encodeURI(csvContent)
+}
+
 export function getRefPhysicianName(data: NamedData) {
   return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
