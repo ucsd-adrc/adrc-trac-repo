@@ -160,6 +160,7 @@ function Header({
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-1 flex-row gap-2">
         <FormField
+          readOnly
           inputType="number"
           labelName="registry_id"
           labelPrompt="Registry Protocol ID"
@@ -171,7 +172,8 @@ function Header({
           onKeyDown={changeHandler}
         />
         <FormField
-          inputType="number"
+          readOnly
+          inputType="text"
           labelName="registry_status"
           labelPrompt="Registry Protocol Status"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
@@ -182,7 +184,8 @@ function Header({
           onKeyDown={changeHandler}
         />
         <FormField
-          inputType="number"
+          readOnly
+          inputType="date"
           labelName="registry_date"
           labelPrompt="RP Status Change Date"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
@@ -195,6 +198,7 @@ function Header({
       </div>
       <div className="flex flex-row gap-2">
         <FormField
+          readOnly
           inputType="number"
           labelName="long_id"
           labelPrompt="ADRC Long ID"
@@ -206,7 +210,8 @@ function Header({
           onKeyDown={changeHandler}
         />
         <FormField
-          inputType="number"
+          readOnly
+          inputType="text"
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
@@ -217,7 +222,8 @@ function Header({
           onKeyDown={changeHandler}
         />
         <FormField
-          inputType="number"
+          readOnly
+          inputType="date"
           labelName="long_date"
           labelPrompt="ADRC Status Change Date"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
