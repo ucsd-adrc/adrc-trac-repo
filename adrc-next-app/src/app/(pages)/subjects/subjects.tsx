@@ -94,6 +94,7 @@ function Header({
       <div id="subjectName" className="flex gap-1">
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
@@ -107,6 +108,7 @@ function Header({
         </div>
         <div id="mnameCol" className="flex-grow-2 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
@@ -120,6 +122,7 @@ function Header({
         </div>
         <div id="lnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
@@ -133,6 +136,7 @@ function Header({
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
           <FormField
+            readOnly
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -147,7 +151,7 @@ function Header({
         </div>
       </div>
       <div className="w-1/4">
-        <ContactsButton subjectID={currSubject.id} />
+        <button className="btn btn-padding w-full text-sm">Communications Log</button>
       </div>
     </div>
   );
