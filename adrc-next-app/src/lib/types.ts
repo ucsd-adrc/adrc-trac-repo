@@ -724,7 +724,13 @@ export const DefaultReferredLabCountData = {
   pwv_count: -1,
   lp_count: -1,
 }
-export type ReferredLabCount = typeof DefaultReferredLabCountData;
+export type ReferredLabCountData = typeof DefaultReferredLabCountData;
+
+export const DefaultLabRecordCountEntry = {
+  protocol_id: NaN,
+  count: NaN,
+}
+export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export type NamedData = {
   first_name: string;

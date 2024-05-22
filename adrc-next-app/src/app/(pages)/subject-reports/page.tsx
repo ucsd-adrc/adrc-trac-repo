@@ -5,7 +5,7 @@ import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS }
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { convertToCSV, getData } from "@/lib/functions";
-import { ReferredLabCount, DefaultReferredLabCountData } from "@/lib/types";
+import { ReferredLabCountData, DefaultReferredLabCountData } from "@/lib/types";
 
 export default function SubjectReports() {
   const [data, setData] = useState<SubjectReportData[]>([]);
@@ -101,7 +101,7 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
       type="button"
       className={className}
       onClick={() => {
-        getData<ReferredLabCount>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
+        getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
           .then(convertToCSV)
           .then(window.open);
       }}
