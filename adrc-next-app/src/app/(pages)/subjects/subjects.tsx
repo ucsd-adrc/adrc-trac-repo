@@ -153,68 +153,82 @@ function Header({
   );
 
   const rightFields = (
-    <div className="flex flex-1">
-      <div className="flex flex-1 flex-col space-y-3">
-        <div id="subjectId" className="grid grid-cols-3 gap-1">
-          <FormField
-            inputType="number"
-            labelName="subjId"
-            labelPrompt="Registry Protocol ID"
-            labelStyles="text-sm whitespace-nowrap rtl:truncate"
-            inputStyles="text-sm"
-            className="flex gap-1 lg:grid"
-            onKeyDown={handleIdLookup}
-          />
-          <FormField
-            inputType="number"
-            labelName="adrcNum"
-            labelPrompt="Registry Protocol Status"
-            labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-            inputStyles="text-sm"
-            className="flex gap-1 lg:grid"
-            onKeyDown={handleAdrcLookup}
-          />
-          <FormField
-            inputType="number"
-            labelName="RP Status Change Date"
-            labelPrompt="Subject ADRCID"
-            labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-            className="flex gap-1 lg:grid"
-            onKeyDown={handleAdrcLookup}
-          />
-        </div>
-        <div id="subjectId" className="grid grid-cols-3 gap-1">
-          <FormField
-            inputType="number"
-            labelName="subjId"
-            labelPrompt="ADRC Long ID"
-            labelStyles="text-sm whitespace-nowrap rtl:truncate"
-            inputStyles="text-sm"
-            className="flex gap-1 lg:grid"
-            defaultValue={String(currSubject.id)}
-            onKeyDown={handleIdLookup}
-          />
-          <FormField
-            inputType="number"
-            labelName="adrcNum"
-            labelPrompt="ADRC Long Status"
-            labelStyles="text-sm whitespace-nowrap rtl:truncate"
-            inputStyles="text-sm"
-            className="flex gap-1 lg:grid"
-            defaultValue={String(currSubject.adrcid)}
-            onKeyDown={handleAdrcLookup}
-          />
-          <FormField
-            inputType="number"
-            labelName="adrcNum"
-            labelPrompt="ADRC Status Change Date"
-            labelStyles="text-sm whitespace-nowrap rtl:truncate"
-            inputStyles="text-sm"
-            className="flex gap-1 lg:grid"
-            defaultValue={String(currSubject.adrcid)}
-            onKeyDown={handleAdrcLookup}
-          />
-        </div>
+    <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-1 flex-row gap-2">
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="registry_id"
+          labelPrompt="Registry Protocol ID"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.registry_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="registry_status"
+          labelPrompt="Registry Protocol Status"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          defaultValue={currSubject.registry_status}
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="registry_date"
+          labelPrompt="RP Status Change Date"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          defaultValue={currSubject.registry_date}
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+      <div className="flex flex-row gap-2">
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="long_id"
+          labelPrompt="ADRC Long ID"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="long_status"
+          labelPrompt="ADRC Long Status"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_status}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="long_date"
+          labelPrompt="ADRC Status Change Date"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_date}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
       </div>
     </div>
   );
