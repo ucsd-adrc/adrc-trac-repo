@@ -15,8 +15,8 @@ type Subject struct {
 	LastName       string     `json:"last_name" validate:"required"`
 	RegistryStatus NullString `tbl:"tbl_subject" json:"registry_status" validate:"omitempty"`
 	LongStatus     NullString `tbl:"tbl_subject" json:"long_status" validate:"omitempty"`
-	RegistryDate   NullString `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
-	LongDate       NullString `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
+	RegistryDate   NullDate   `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
+	LongDate       NullDate   `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
 	RegistryId     NullInt64  `tbl:"tbl_subject" json:"registry_id" validate:"omitempty"`
 	LongId         NullInt64  `tbl:"tbl_subject" json:"long_id" validate:"omitempty"`
 	ADRCId         int64      `json:"adrcid" validate:"omitempty"`
