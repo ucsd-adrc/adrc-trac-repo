@@ -608,7 +608,7 @@ export const DefaultRequiredLabRecordsData = {
   require_pet_tau: false,
   require_pwv: false,
   require_lumbar_puncture: false,
-}
+};
 export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
@@ -729,8 +729,19 @@ export const DefaultReferredLabCountsData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+
+export const DefaultContactsLogData = {
+  id: 0,
+  subject_id: 0,
+  username: "",
+  date: "",
+  reason: "",
+  result: "",
+};
+
+export type ContactsLogData = typeof DefaultContactsLogData;
 
 export type NamedData = {
   first_name: string;

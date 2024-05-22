@@ -147,11 +147,7 @@ function Header({
         </div>
       </div>
       <div className="w-1/4">
-        <button className="btn btn-padding w-full text-sm">
-          <Link target="_blank" href={""}>
-            Communications Log
-          </Link>
-        </button>
+        <ContactsButton subjectID={currSubject.id} />
       </div>
     </div>
   );
