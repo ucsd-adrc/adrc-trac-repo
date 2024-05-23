@@ -57,7 +57,7 @@ SELECT
 	neuro_date,
 	COALESCE(psychometrist,'')											AS psychometrist,
 	psych_date,
-	COALESCE(notes,'')													AS notes,
+	CONCAT('"', notes, '"')												AS notes,
 	COALESCE(hispanic,'')												AS hispanic,
 	COALESCE(demographic_language_1,'')									AS demographic_language_1,
 	COALESCE(demographic_language_2,'')									AS demographic_language_2,
