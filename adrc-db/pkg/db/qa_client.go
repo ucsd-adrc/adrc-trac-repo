@@ -64,7 +64,7 @@ SELECT
 	COALESCE(demographic_language_testing,'')							AS demographic_language_testing,
 	lst_drs,
 	lst_drs_dat,
-	COALESCE(last_dx,'')												AS last_dx,
+	CONCAT('"', last_dx, '"')												AS last_dx,
 	lst_dx_dat,
 	COALESCE(demographic_procedure_agree_lumbar_puncture_signed,'')		AS demographic_procedure_agree_lumbar_puncture_signed,
 	COALESCE(demographic_procedure_agree_consent_imaging_signed,'')		AS demographic_procedure_agree_consent_imaging_signed,
