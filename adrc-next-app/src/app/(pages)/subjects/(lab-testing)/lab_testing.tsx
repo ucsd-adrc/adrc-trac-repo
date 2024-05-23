@@ -126,6 +126,8 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabMriData}
           editable={true}
         />
       </TableWrapper>
@@ -144,6 +146,8 @@ export function Lab_Testing({
             clinician_list: physicianSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabLpData}
           editable={true}
         />
       </TableWrapper>
@@ -162,6 +166,8 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabPetData}
           editable={true}
         />
       </TableWrapper>
@@ -179,6 +185,8 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabPwvData}
           editable={true}
         />
       </TableWrapper>

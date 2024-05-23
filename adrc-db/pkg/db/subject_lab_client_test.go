@@ -706,7 +706,7 @@ func TestSubjectLabMriClient_Create(t *testing.T) {
 		},*/
 		{
 			name:       "Subject 1 - subjectLab entry (valid - default\\blank)",
-			subjectLab: domain.SubjectLabMri{SubjectLab: domain.SubjectLab{SubjectID: 1}, ComboScannnerType: domain.NewNullString("1.5")},
+			subjectLab: domain.SubjectLabMri{SubjectID: 1, ComboScannnerType: domain.NewNullString("1.5")},
 			wantErr:    false,
 		},
 	}
@@ -728,12 +728,12 @@ func TestSubjectLabMriClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectLabClient.DeleteByID(got); err != nil {
+			if err := subjectLabClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectLabMriClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
@@ -757,7 +757,7 @@ func TestSubjectLabLpClient_Create(t *testing.T) {
 		},*/
 		{
 			name:       "Subject 1 - subjectLab entry (valid - default\\blank)",
-			subjectLab: domain.SubjectLabLp{SubjectLab: domain.SubjectLab{SubjectID: 1}, Notes: domain.NewNullString("some notes")},
+			subjectLab: domain.SubjectLabLp{SubjectID: 1, Notes: domain.NewNullString("some notes")},
 			wantErr:    false,
 		},
 	}
@@ -779,12 +779,12 @@ func TestSubjectLabLpClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectLabClient.DeleteByID(got); err != nil {
+			if err := subjectLabClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectLabLpClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
@@ -808,7 +808,7 @@ func TestSubjectLabPwvClient_Create(t *testing.T) {
 		},*/
 		{
 			name:       "Subject 1 - subjectLab entry (valid - default\\blank)",
-			subjectLab: domain.SubjectLabPwv{SubjectLab: domain.SubjectLab{SubjectID: 1}, Notes: domain.NewNullString("some notes")},
+			subjectLab: domain.SubjectLabPwv{SubjectID: 1, Notes: domain.NewNullString("some notes")},
 			wantErr:    false,
 		},
 	}
@@ -830,12 +830,12 @@ func TestSubjectLabPwvClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectLabClient.DeleteByID(got); err != nil {
+			if err := subjectLabClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectLabPwvClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
@@ -859,7 +859,7 @@ func TestSubjectLabPetClient_Create(t *testing.T) {
 		},*/
 		{
 			name:       "Subject 1 - subjectLab entry (valid - default\\blank)",
-			subjectLab: domain.SubjectLabPet{SubjectLab: domain.SubjectLab{SubjectID: 1}, Notes: domain.NewNullString("some notes")},
+			subjectLab: domain.SubjectLabPet{SubjectID: 1, Notes: domain.NewNullString("some notes")},
 			wantErr:    false,
 		},
 	}
@@ -881,12 +881,12 @@ func TestSubjectLabPetClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := subjectLabClient.DeleteByID(got); err != nil {
+			if err := subjectLabClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestSubjectLabPetClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
