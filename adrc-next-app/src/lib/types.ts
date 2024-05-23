@@ -39,6 +39,12 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
+  registry_status: "",
+  long_status: "",
+  registry_date: "",
+  long_date: "",
+  registry_id: 0,
+  long_id: 0,
   adrcid: 0,
   initials: "",
 };
