@@ -118,7 +118,6 @@ export default function DataTable<TData extends { id: number }>({
         else {
           setCurrentEdit(undefined)
         }
-        console.log(currentEdit)
       },
       updateLocalData: (rowIndex, columnId, value) => {
         setLocalData((old) =>

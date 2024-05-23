@@ -54,7 +54,6 @@ export function PopUp({
       .then(res_data => {
         const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
         if (matchedScore) {
-          console.log(matchedScore)
           // Update newRow with matched score
           setNewRow({ ...matchedScore, subject_id: subjectID,  });
         }
@@ -102,7 +101,6 @@ export function PopUp({
         return res ? res.json() : null;
       })
       .then(res_data => {
-        console.log(newRow)
         if (res_data) {
           if ("data" in res_data) {
             setLocalData({ ...newRow, ...res_data.data });

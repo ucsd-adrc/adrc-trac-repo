@@ -11,10 +11,6 @@ export const PopupWindow: React.FC<{
   newRow: CognitiveData;
   scoreID?: Number;
 }> = ({ changeHandler, newRow }) => {
-  useEffect(() => {
-    console.log(newRow);
-  });
-
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
@@ -77,14 +73,21 @@ export const PopupWindow: React.FC<{
               labelPrompt="Comment"
               className="grid gap-1"
               onBlur={changeHandler}
+              defaultValue={newRow.cog_comment}
             />
           </div>
         )}
 
-        <div className="flex-grow-3 space-y-1">
-          <p>Adrc Row:</p>
-          <input type="checkbox" className="h-6 w-6" checked={false} onChange={changeHandler} />
-        </div>
+        <label className="flex-grow-3 space-y-1">
+          <p>ADRC Row:</p>
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={Number(newRow.yr_in_study) > 0}
+            onChange={(e) => e.preventDefault()}
+          />
+        </label>
+
       </div>
 
       <div className="flex flex-col gap-3">
