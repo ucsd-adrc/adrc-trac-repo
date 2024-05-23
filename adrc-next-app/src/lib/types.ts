@@ -10,6 +10,7 @@ declare module "@tanstack/react-table" {
     inputStyles?: HTMLProps<HTMLElement>["className"];
     options?: { [key: number]: string };
     byID?: boolean;
+    disabled?: boolean;
   }
 }
 
@@ -101,6 +102,7 @@ export const DefaultSubjReferredData = {
   demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
+  consent_date: "",
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
@@ -109,8 +111,6 @@ export type ProtoAssignedData = typeof DefaultProtoAssignedData;
 
 export const DefaultLabMriData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scan_available: "",
@@ -124,8 +124,6 @@ export type LabMriData = typeof DefaultLabMriData;
 
 export const DefaultLabLpData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scheduled_date: "",
@@ -144,8 +142,6 @@ export type LabLpData = typeof DefaultLabLpData;
 
 export const DefaultLabPetData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   scanned_date: "",
@@ -158,12 +154,10 @@ export type LabPetData = typeof DefaultLabPetData;
 
 export const DefaultLabPwvData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 0,
   protocol_id: 0,
   test_date: "",
-  adrc_visit: "",
+  adrc_visit: 0,
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
@@ -427,11 +421,9 @@ export const DefaultSubjectLongitudinal = {
   feedback_by_email: "",
   release_records_signed: "",
   release_records_physician: "",
-  anniversary_mo: "",
-  anniversary_day: "",
-  anniversary_yr: "",
-  next_appointment_mo: "",
-  next_appointment_yr: "",
+  uds_enrollment_date: "",
+  uds_last_visit_date: "",
+  uds_next_date: "",
   subject_referred_status_combo: "",
   subject_referred_status_reason: "",
   subject_referred_status_date: "",
@@ -443,6 +435,8 @@ export const DefaultSubjectLongitudinal = {
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
+  another_affiliated_center: "",
+  transferred_to_and_from: "",
   downs_module_needed: "",
 };
 
@@ -525,7 +519,7 @@ export type StaffInfoData = typeof DefaultStaffInfoData;
 export const DefaultCognitiveData = {
   id: 0,
   subject_id: 0,
-  yr_in_study: "",
+  yr_in_study: 0,
   mmse_date: "",
   mmse: 0,
   moca_date: "",
@@ -545,7 +539,7 @@ export const DefaultCognitiveData = {
   cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
-  source_protocol: "",
+  source_protocol: 0,
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
@@ -769,6 +763,16 @@ export const DefaultSchedulingBeataData = {
   demographic_agree_to_release_address_to_driver: "",
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
+
+export const DefaultContactsLogData = {
+  id: 0,
+  subject_id: 0,
+  username: "",
+  date: "",
+  reason: "",
+  result: "",
+};
+export type ContactsLogData = typeof DefaultContactsLogData;
 
 export type NamedData = {
   first_name: string;
