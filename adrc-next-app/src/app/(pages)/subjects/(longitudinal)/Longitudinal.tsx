@@ -280,16 +280,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               <hr />
 
               <div className=" mt-5 flex flex-col flex-wrap gap-5">
-                <Dropdown
-                  labelName="visit_location"
-                  labelPrompt="Preferred Visit Location:"
-                  labelStyles="w-[7rem] text-sm pr-3"
-                  defaultValue={""}
-                  inputStyles="w-[8rem] text-clip overflow-hidden text-sm border shadow-sm"
-                  onChange={changeHandler}
-                  className="flex flex-1"
-                />
-
                 <FormField
                   inputType="textarea"
                   labelName="visit_notes"
@@ -309,7 +299,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <div className="flex flex-1 flex-col">
               <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
-                  inputType="text"
+                  inputType="number"
                   labelName="informant"
                   labelPrompt="Study partner ADRC#:"
                   labelStyles="w-[7rem] text-sm pr-3"
