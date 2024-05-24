@@ -19,14 +19,14 @@ const ScoreBblDeleteIdUrlParam = "id"
 
 type ScoreBblHandler struct {
 	scoreBblClient domain.ScoreBblAccessor
-	validate    *validator.Validate
+	validate       *validator.Validate
 }
 
 // Constructs ScoreBblHandler, passing in client for db interaction.
 func NewScoreBblHandler(scoreBblClient domain.ScoreBblAccessor, v *validator.Validate) *ScoreBblHandler {
 	return &ScoreBblHandler{
 		scoreBblClient: scoreBblClient,
-		validate:    v,
+		validate:       v,
 	}
 }
 
@@ -98,13 +98,13 @@ func (handler *ScoreBblHandler) PostScoreBbl(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	id, err := handler.scoreBblClient.Create(scoreBbl)
+	resScoreBbl, err := handler.scoreBblClient.Create(scoreBbl)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PostScoreBblRenderer(id))
+	render.Render(w, r, domain.PostScoreBblRenderer(resScoreBbl))
 }
 
 func (handler *ScoreBblHandler) DeleteScoreBbl(w http.ResponseWriter, r *http.Request) {
