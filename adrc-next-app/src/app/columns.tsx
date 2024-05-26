@@ -13,6 +13,7 @@ import {
   VisitsData,
   ProtoAssignedData,
   CognitiveData,
+  ContactsLogData,
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
@@ -392,7 +393,7 @@ export function LabLpColumns({
       header: "CC Extracted (99 = Unknown)",
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-20",
       },
     },
@@ -453,7 +454,6 @@ export function LabLpColumns({
         inputType: "select",
         inputStyles: dropdownStyle,
         options: clinician_list,
-        byID: true,
       },
     },
     {
@@ -1038,6 +1038,43 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "cog_comment",
       header: "Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+  ];
+}
+
+export function ContactsLogColumns(): ColumnDef<ContactsLogData>[] {
+  return [
+    {
+      accessorKey: "username",
+      header: "Username",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "date",
+      header: "Date",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "reason",
+      header: "Reason",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "result",
+      header: "Result",
       cell: InputCell,
       meta: {
         inputType: "text",

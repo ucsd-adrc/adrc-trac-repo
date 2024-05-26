@@ -155,7 +155,7 @@ export function ProtocolsAssigned({
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton />
+        <ContactsButton subjectID={subject_id} />
         <ADRCButton />
       </section>
       <section id="protoAssignTable">

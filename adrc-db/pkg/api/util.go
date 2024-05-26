@@ -418,9 +418,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /visits
 	r.Route(VisitsRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", visitsHandler.GetVisits)
 
 		r.Get("/{subject_id}", visitsHandler.GetVisits)
+
+		r.Post("/", visitsHandler.PostVisits)
+
+		r.Patch("/{id}", visitsHandler.PatchVisits)
+
+		r.Delete("/{id}", visitsHandler.DeleteVisits)
 	})
 
 	// Route for endpoint: /longitudinal
@@ -467,6 +477,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	qrySubjectRequiredLabRecordsHandler := NewQueryHandler[domain.QrySubjectRequiredLabRecords](qrySubjectRequiredLabRecordsClient, validate)
 	r.Route(QuerySubjectRequiredLabRecordsRoute, func(r chi.Router) {
 		r.Get("/{id}", qrySubjectRequiredLabRecordsHandler.GetQueryById)
+	})
+
+	qrySchedulingBeataClient := db.NewQueryClient[domain.QrySchedulingBeata](msClient)
+	qrySchedulingBeataHandler := NewQueryHandler[domain.QrySchedulingBeata](qrySchedulingBeataClient, validate)
+	r.Route(QuerySchedulingBeataRoute, func(r chi.Router) {
+		r.Get("/", qrySchedulingBeataHandler.GetQuery)
 	})
 
 	return r

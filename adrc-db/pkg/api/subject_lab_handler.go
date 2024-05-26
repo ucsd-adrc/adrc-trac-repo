@@ -157,11 +157,11 @@ func (handler *SubjectLabHandler[T]) PostSubjectLab(w http.ResponseWriter, r *ht
 		return
 	}
 
-	id, err := handler.SubjectLabClient.Create(subjectlab)
+	resSubjectLab, err := handler.SubjectLabClient.Create(subjectlab)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PostSubjectLabRenderer(id))
+	render.Render(w, r, domain.PostSubjectLabRenderer(resSubjectLab))
 }

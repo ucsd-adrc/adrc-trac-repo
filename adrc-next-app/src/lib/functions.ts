@@ -5,10 +5,13 @@ import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
 export function convertToCSV(arr: Object[]) {
-  const headerContent = Object.keys(arr[0]) + '\r\n';
-  const dataContent = arr.map(obj => Object.values(obj).join(',')).join('\r\n');
-  const csvContent = 'data:text/csv;charset=utf-8,' + headerContent + dataContent;
-  return encodeURI(csvContent)
+  const headerContent = Object.keys(arr[0]) + "\r\n";
+  const dataContent = arr
+    .slice(1)
+    .map((obj) => Object.values(obj).join(","))
+    .join("\r\n");
+  const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
+  return encodeURI(csvContent);
 }
 
 export function getRefPhysicianName(data: NamedData) {
@@ -48,11 +51,11 @@ export function getStaffSearchName(data: StaffData) {
  * and we needed to map the existing (boolean | null) value into numerical/index
  * values for Dropdown options to map to {0: "No", 1: "Yes", 2: ""}
  * aka ENUM_YES_NO.
- * 
- * ADRC requested that the blank option be shown last to incentivize users to 
+ *
+ * ADRC requested that the blank option be shown last to incentivize users to
  * select "Yes" or "No" first. Blank being index 2 is a special convention for
  * bool checkboxes.
- * 
+ *
  * @param data retrieved from backend API (NullBool)
  * @returns mapping {false: 0, true: 1, null: 2}
  */
