@@ -30,6 +30,7 @@ export const ENDPOINTS = {
   participant: `${BASE_URL}/participant`,
   subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
   procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
+  scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
 } as const;
 
 export const COMBOS = {

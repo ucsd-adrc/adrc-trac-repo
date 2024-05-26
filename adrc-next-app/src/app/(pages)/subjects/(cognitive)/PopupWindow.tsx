@@ -24,18 +24,22 @@ export const PopupWindow: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   const renderComment =
-    newRow.source_protocol === "Outside medical records" ||
-    newRow.source_protocol === "Self-report/interviewer impression" ||
-    newRow.source_protocol === "Affiliated study";
+    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Outside medical records" ||
+    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Self-report/interviewer impression" ||
+    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
-    switch (newRow.source_protocol) {
-      case "Memory screening":
+    switch (COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol]) {
+      case "Memory screening": {
+        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening);
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
+      }
       case "Outside medical records":
       case "Self-report/interviewer impression":
       case "Affiliated study":
-      case "Annual registry refresh":
+      case "Annual registry refresh": {
+        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options);
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
+      }
       default:
         return [];
     }
