@@ -92,18 +92,19 @@ export const PopupWindow: React.FC<{
         </div>
 
         <div className="flex flex-row">
-          <div className="w-[13rem] font-bold">Date</div>
-          <div className="w-[13rem] font-bold">Value</div>
+          <div className="ml-52 w-[9rem] font-bold">Date</div>
+          <div className="w-[13rem] ml-2 font-bold">Value</div>
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="subjective_complaint_date"
             labelPrompt="Subjective Complaint"
-            labelStyles="w-[12rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
+            labelStyles="w-[13rem] text-sm"
+            inputStyles="text-sm border shadow-sm gap-0"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -115,14 +116,15 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="neuro_date"
             labelPrompt="Clinical Impression"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <Dropdown
             labelName="neuro_dx"
@@ -144,14 +146,15 @@ export const PopupWindow: React.FC<{
           )}
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="dx_date"
             labelPrompt="ADRC Diagnosis"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -163,14 +166,15 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="mmse_date"
             labelPrompt="MMSE"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -184,14 +188,15 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="moca_date"
             labelPrompt="MoCA"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -205,40 +210,43 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="moca_mis"
             labelPrompt="MoCA MIS"
-            labelStyles="w-[12rem] text-sm mr-2"
+            labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.moca_mis}
             onBlur={changeHandler}
             activeValidation={true}
+            className="flex flex-1 gap-0"
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="t_moca"
             labelPrompt="T-MoCA"
-            labelStyles="w-[12rem] text-sm mr-2"
+            labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.t_moca}
             onBlur={changeHandler}
             activeValidation={true}
+            className="flex flex-1 gap-0"
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="drs_date"
             labelPrompt="DRS"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -250,14 +258,15 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="cdr_date"
             labelPrompt="CDR Global"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -269,14 +278,15 @@ export const PopupWindow: React.FC<{
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="lm_date"
             labelPrompt="Logical Memory - Immediate"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -287,25 +297,27 @@ export const PopupWindow: React.FC<{
             onBlur={changeHandler}
           />
         </div>
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="lm_delayed_recall"
             labelPrompt="Logical Memory - Delayed"
-            labelStyles="w-[12rem] text-sm mr-2"
+            labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
         </div>
 
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
             labelName="cs_date"
             labelPrompt="Craft Story - Immediate"
-            labelStyles="w-[12rem] text-sm"
+            labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
           <FormField
             inputType="text"
@@ -316,14 +328,15 @@ export const PopupWindow: React.FC<{
             onBlur={changeHandler}
           />
         </div>
-        <div className="flex flex-row gap-5">
+        <div className="flex flex-row flex-1 gap-5">
           <FormField
             inputType="text"
             labelName="cs_delayed_recall"
             labelPrompt="Craft Story - Delayed"
-            labelStyles="w-[12rem] text-sm mr-2"
+            labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
+            className="flex flex-1 gap-0"
           />
         </div>
       </div>
