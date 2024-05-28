@@ -264,6 +264,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             className="flex flex-1 gap-0"
+            defaultValue={newRow.drs_date}
           />
           <FormField
             inputType="text"
@@ -272,9 +273,8 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.drs_date}
+            defaultValue={newRow.drs}
           />
-          <FormField inputType="text" labelName="drs" labelPrompt="" labelStyles="w-[0rem]" onBlur={changeHandler} />
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
