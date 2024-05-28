@@ -117,13 +117,13 @@ func (handler *SubjectReferredHandler) PostSubjectReferred(w http.ResponseWriter
 		return
 	}
 
-	id, err := handler.SubjectReferredClient.Create(subjectReferred)
+	resSubjectReferred, err := handler.SubjectReferredClient.Create(subjectReferred)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PostSubjectReferredRenderer(id))
+	render.Render(w, r, domain.PostSubjectReferredRenderer(resSubjectReferred))
 }
 
 func (handler *SubjectReferredHandler) DeleteSubjectReferred(w http.ResponseWriter, r *http.Request) {

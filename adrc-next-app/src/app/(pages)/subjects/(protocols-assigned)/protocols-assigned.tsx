@@ -13,9 +13,99 @@ import {
   ProtoAssignedData,
 } from "@/lib/types";
 import { useTableData, useComboData } from "@/lib/hooks";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import FormField from "@/components/ui/formfield";
 
 export function ADRCButton() {
-  return <button className="btn btn-padding self-end">ADRC #</button>;
+  return (
+    <Dialog>
+      <DialogTrigger>
+        <button className="btn btn-padding self-end">ADRC #</button>
+      </DialogTrigger>
+      <DialogContent className="flex flex-col space-x-2">
+        <DialogHeader>
+          <DialogTitle>ADRC #</DialogTitle>
+        </DialogHeader>
+        <div className="flex flex-col space-y-7">
+          <div className="flex flex-row items-center space-x-3">
+            <FormField
+              readOnly
+              inputType="number"
+              labelName="id"
+              labelPrompt="Subject ID:"
+              labelStyles="w-max"
+              inputStyles="w-[5rem] border-2 border-grey"
+              defaultValue={0}
+              disabled={true}
+            />
+            <FormField
+              readOnly
+              inputType="text"
+              labelName="demo"
+              labelPrompt="Subject Demographic hispanic:"
+              labelStyles="w-max"
+              inputStyles="w-[5rem] border-2 border-grey"
+              defaultValue={"No"}
+              disabled={true}
+            />
+          </div>
+          <div className="flex flex-row space-x-5">
+            <label className="text-xl"> Click Button To Generated ID: </label>
+            <div className="flex flex-col  items-center space-y-2">
+              <button className="btn btn-padding max-w-[10rem] self-end"> Not Hispanic (3000&apos;s)</button>
+              <FormField
+                readOnly
+                inputType="number"
+                labelName="not_hispanic"
+                labelPrompt=""
+                labelStyles="w-[5rem]"
+                className="border-grey w-[5rem] border-2"
+                inputStyles="w-[4rem]"
+                defaultValue={0}
+                disabled={true}
+              />
+            </div>
+            <div className="flex flex-col items-center space-y-2">
+              <button className="btn btn-padding max-w-[10rem] self-end"> Hispanic (8000&apos;s)</button>
+              <FormField
+                readOnly
+                inputType="number"
+                labelName="hispanic"
+                labelPrompt=""
+                labelStyles="w-[5rem]"
+                className="border-grey w-[5rem] border-2"
+                inputStyles="w-[4rem]"
+                defaultValue={0}
+                disabled={true}
+              />
+            </div>
+            <div className="flex flex-col items-center space-y-2">
+              <button className="btn btn-padding max-w-[10rem] self-end"> Young Onset (90000&apos;s)</button>
+              <FormField
+                readOnly
+                inputType="number"
+                labelName="young_onset"
+                labelPrompt=""
+                labelStyles="w-[5rem]"
+                className="border-grey w-[5rem] border-2"
+                inputStyles="w-[4rem]"
+                defaultValue={0}
+                disabled={true}
+              />
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 export function ProtocolsAssigned({
@@ -65,7 +155,7 @@ export function ProtocolsAssigned({
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton />
+        <ContactsButton subjectID={subject_id} />
         <ADRCButton />
       </section>
       <section id="protoAssignTable">

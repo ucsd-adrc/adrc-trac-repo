@@ -21,6 +21,7 @@ import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } f
 import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { HeaderComponent } from "@/components/ui/Header";
 
 function Header({
   currIndex,
@@ -60,34 +61,17 @@ function Header({
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
-  return (
-    <section className={cn(className, "space-y-5 bg-charcoal p-5 [&_input]:text-black [&_label]:text-white")}>
-      <div className="flex flex-wrap gap-3">
-        <div id="protocolSearch" className="flex w-full">
-          <FormField
-            inputType="text"
-            labelName="search"
-            labelPrompt=""
-            labelStyles="hidden"
-            inputStyles="rounded-l-md w-full"
-            className="w-full"
-            placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
-            datalistID={protocolDataList.props.id}
-            onChange={handleSearch as ChangeEventHandler}
-            onKeyDown={handleSearch as KeyboardEventHandler}
-          />
-          {protocolDataList}
-          <MagnifyingGlassIcon className="h-6 rounded-r-md bg-white pr-1" />
-        </div>
-      </div>
-      <div className="flex gap-3">
-        <div className="grid flex-1 gap-3">
+  const leftFields = (
+    <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
+      <div className="flex flex-col flex-wrap gap-3">
+        <div className="flex flex-1 flex-row gap-3">
           <FormField
             inputType="text"
             labelName="title"
             labelPrompt="Formal Protocol Title"
-            labelStyles="w-[12rem]"
-            inputStyles="flex-1"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
             defaultValue={currProtocol.title}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
@@ -96,63 +80,87 @@ function Header({
             inputType="text"
             labelName="abbreviation"
             labelPrompt="Working Protocol Title"
-            labelStyles="w-[12rem]"
-            inputStyles="flex-1"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
             defaultValue={currProtocol.abbreviation}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
           />
         </div>
+        <div id="protocolSearch" className="flex flex-1">
+          <FormField
+            inputType="text"
+            labelName="search"
+            labelPrompt=""
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="flex flex-1 gap-0"
+            placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
+            datalistID={protocolDataList.props.id}
+            onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
+          />
+          {protocolDataList}
+        </div>
+      </div>
+    </section>
+  );
+
+  const rightFields = (
+    <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-row gap-2">
         <FormField
           readOnly
           inputType="number"
           labelName="id"
           labelPrompt="Protocol ID"
-          labelStyles="w-max"
-          className="grid w-min gap-3 self-end"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
           defaultValue={currProtocol.id}
         />
-      </div>
-      <div className="grid gap-3 lg:grid-flow-col">
         <Dropdown
           labelName="status_combo"
           labelPrompt="Status"
-          labelStyles="w-[12rem]"
-          className="flex gap-3"
-          inputStyles="w-0"
+          className="grid flex-1 gap-1"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
           datalist={COMBO_ENUM_MAP.combo_protocol_status}
           defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
-        <div className="flex gap-3">
-          <FormField
-            inputType="date"
-            labelName="start_date"
-            labelPrompt="Start Date"
-            labelStyles="whitespace-nowrap w-[12rem] lg:w-auto"
-            className="flex flex-1 gap-3"
-            inputStyles="w-0"
-            defaultValue={currProtocol.start_date}
-            onBlur={changeHandler}
-            onChange={changeHandler}
-            onKeyDown={changeHandler}
-          />
-          <FormField
-            inputType="date"
-            labelName="end_date"
-            labelPrompt="End Date"
-            labelStyles="whitespace-nowrap w-[12rem] text-end lg:w-auto"
-            className="flex flex-1 gap-3"
-            inputStyles="w-0"
-            defaultValue={currProtocol.end_date}
-            onBlur={changeHandler}
-            onChange={changeHandler}
-            onKeyDown={changeHandler}
-          />
-        </div>
       </div>
-    </section>
+      <div className="flex flex-row gap-2">
+        <FormField
+          inputType="date"
+          labelName="start_date"
+          labelPrompt="Start Date"
+          className="grid flex-1 gap-1"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          defaultValue={currProtocol.start_date}
+          onBlur={changeHandler}
+          onChange={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          inputType="date"
+          labelName="end_date"
+          labelPrompt="End Date"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currProtocol.end_date}
+          onBlur={changeHandler}
+          onChange={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+    </div>
   );
+
+  return <HeaderComponent leftFields={leftFields} rightFields={rightFields} />;
 }
 
 export default function Protocols({
