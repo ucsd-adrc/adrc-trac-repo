@@ -535,6 +535,7 @@ export const DefaultCognitiveData = {
   cdr_date: "",
   neuro_date: "",
   neuro_dx: "",
+  neuro_dx_other: "",
   visit_date: "",
   lm_date: "",
   lm_immediate_recall: 0,

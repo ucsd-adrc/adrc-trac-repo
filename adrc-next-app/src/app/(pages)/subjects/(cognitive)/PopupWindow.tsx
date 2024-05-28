@@ -147,6 +147,7 @@ export const PopupWindow: React.FC<{
               labelPrompt=""
               labelStyles="w-[1rem]"
               onBlur={changeHandler}
+              defaultValue={newRow.neuro_dx_other}
             />
           )}
         </div>
