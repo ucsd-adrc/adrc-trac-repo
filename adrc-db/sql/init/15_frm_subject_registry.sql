@@ -95,29 +95,74 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date
-BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
+CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_1
+BEFORE INSERT ON adrc.tbl_subject
 FOR EACH ROW
-WHEN UPDATE demographic_agree_outside_contact, 
-            demographic_procedure_agree_experimental_medication, 
-            demographic_procedure_consent_autopsy,
-            demographic_procedure_consent_autopsy_eyes,
-            demographic_procedure_consent_autopsy_chord,
-            demographic_procedure_agree_consent_imaging,
-            demographic_procedure_agree_consent_imaging_con,
-            demographic_procedure_agree_consent_imaging_note,
-            demographic_procedure_agree_lumbar_puncture,
-            demographic_procedure_agree_lumbar_puncture_con,
-            demographic_procedure_agree_consent_lumbar_puncture_note,
-            demographic_procedure_agree_consent_amyloid_imaging,
-            demographic_procedure_agree_consent_amyloid_imaging_con,
-            demographic_procedure_agree_consent_pet_note,
-            demographic_procedure_agree_consent_saliva,
-            demographic_procedure_agree_consent_saliva_con,
-            demographic_procedure_agree_consent_saliva_note,
-            demographic_procedure_agree_consent_stool,
-            demographic_procedure_agree_consent_tcd_pwv
-            AND (new.demographic_last_agreement_update_date IS NULL)
+WHEN 
+(new.demographic_agree_outside_contact IS NOT NULL OR
+new.demographic_procedure_agree_experimental_medication IS NOT NULL OR
+new.demographic_procedure_consent_autopsy IS NOT NULL OR
+new.demographic_procedure_consent_autopsy_eyes IS NOT NULL OR
+new.demographic_procedure_consent_autopsy_chord IS NOT NULL OR
+new.demographic_procedure_agree_consent_imaging IS NOT NULL OR
+new.demographic_procedure_agree_consent_imaging_con IS NOT NULL OR
+new.demographic_procedure_agree_consent_imaging_note IS NOT NULL OR
+new.demographic_procedure_agree_lumbar_puncture IS NOT NULL OR
+new.demographic_procedure_agree_lumbar_puncture_con IS NOT NULL OR
+new.demographic_procedure_agree_consent_lumbar_puncture_note IS NOT NULL OR
+new.demographic_procedure_agree_consent_amyloid_imaging IS NOT NULL OR
+new.demographic_procedure_agree_consent_amyloid_imaging_con IS NOT NULL OR
+new.demographic_procedure_agree_consent_pet_note IS NOT NULL OR
+new.demographic_procedure_agree_consent_saliva IS NOT NULL OR
+new.demographic_procedure_agree_consent_saliva_con IS NOT NULL OR
+new.demographic_procedure_agree_consent_saliva_note IS NOT NULL OR
+new.demographic_procedure_agree_consent_stool IS NOT NULL OR
+new.demographic_procedure_agree_consent_tcd_pwv IS NOT NULL OR
+new.demographic_last_agreement_update_date IS NULL)
+EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
+
+CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_2
+BEFORE UPDATE OF demographic_agree_outside_contact,
+                            demographic_procedure_agree_experimental_medication,
+                            demographic_procedure_consent_autopsy,
+                            demographic_procedure_consent_autopsy_eyes,
+                            demographic_procedure_consent_autopsy_chord,
+                            demographic_procedure_agree_consent_imaging,
+                            demographic_procedure_agree_consent_imaging_con,
+                            demographic_procedure_agree_consent_imaging_note,
+                            demographic_procedure_agree_lumbar_puncture,
+                            demographic_procedure_agree_lumbar_puncture_con,
+                            demographic_procedure_agree_consent_lumbar_puncture_note,
+                            demographic_procedure_agree_consent_amyloid_imaging,
+                            demographic_procedure_agree_consent_amyloid_imaging_con,
+                            demographic_procedure_agree_consent_pet_note,
+                            demographic_procedure_agree_consent_saliva,
+                            demographic_procedure_agree_consent_saliva_con,
+                            demographic_procedure_agree_consent_saliva_note,
+                            demographic_procedure_agree_consent_stool,
+                            demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
+FOR EACH ROW
+WHEN 
+(old.demographic_agree_outside_contact                          IS DISTINCT FROM new.demographic_agree_outside_contact OR
+old.demographic_procedure_agree_experimental_medication         IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
+old.demographic_procedure_consent_autopsy                       IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
+old.demographic_procedure_consent_autopsy_eyes                  IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
+old.demographic_procedure_consent_autopsy_chord                 IS DISTINCT FROM new.demographic_procedure_consent_autopsy_chord OR
+old.demographic_procedure_agree_consent_imaging                 IS DISTINCT FROM new.demographic_procedure_agree_consent_imaging OR
+old.demographic_procedure_agree_consent_imaging_con             IS DISTINCT FROM new.demographic_procedure_agree_consent_imaging_con OR
+old.demographic_procedure_agree_consent_imaging_note            IS DISTINCT FROM new.demographic_procedure_agree_consent_imaging_note OR
+old.demographic_procedure_agree_lumbar_puncture                 IS DISTINCT FROM new.demographic_procedure_agree_lumbar_puncture OR
+old.demographic_procedure_agree_lumbar_puncture_con             IS DISTINCT FROM new.demographic_procedure_agree_lumbar_puncture_con OR
+old.demographic_procedure_agree_consent_lumbar_puncture_note    IS DISTINCT FROM new.demographic_procedure_agree_consent_lumbar_puncture_note OR
+old.demographic_procedure_agree_consent_amyloid_imaging         IS DISTINCT FROM new.demographic_procedure_agree_consent_amyloid_imaging OR
+old.demographic_procedure_agree_consent_amyloid_imaging_con     IS DISTINCT FROM new.demographic_procedure_agree_consent_amyloid_imaging_con OR
+old.demographic_procedure_agree_consent_pet_note                IS DISTINCT FROM new.demographic_procedure_agree_consent_pet_note OR
+old.demographic_procedure_agree_consent_saliva                  IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva OR
+old.demographic_procedure_agree_consent_saliva_con              IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_con OR
+old.demographic_procedure_agree_consent_saliva_note             IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_note OR
+old.demographic_procedure_agree_consent_stool                   IS DISTINCT FROM new.demographic_procedure_agree_consent_stool OR
+old.demographic_procedure_agree_consent_tcd_pwv                 IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv OR
+new.demographic_last_agreement_update_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
 -- removal requested after initial TABLE definition
