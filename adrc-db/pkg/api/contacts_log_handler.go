@@ -13,8 +13,8 @@ import (
 )
 
 const ContactsLogRoute = "/contacts_log"
-const contactsLogUrlParam = "id"
-const contactsLogIdUrlParam = "subject_id"
+const contactsLogUrlParam = "subject_id"
+const contactsLogIdUrlParam = "id"
 
 type ContactsLogHandler struct {
 	contactsLogClient domain.ContactsLogAccessor
