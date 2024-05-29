@@ -133,31 +133,53 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               onChange={changeHandler}
               onKeyDown={changeHandler}
             />
-            <div className="flex flex-1 flex-row gap-3">
-              <FormField
-                inputType="date"
-                labelName="funding_end_date"
-                labelPrompt="End Date"
-                labelStyles="w-fit pr-3 text-sm"
-                className="flex flex-1"
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={protocolInfoData.funding_end_date}
-                onBlur={changeHandler}
-                onChange={changeHandler}
-                onKeyDown={changeHandler}
-              />
-              <FormField
-                inputType="text"
-                labelName="grant_key"
-                labelPrompt="Grant No."
-                labelStyles="w-fit pr-3 text-sm"
-                className="flex-2 flex"
-                inputStyles="w-16 text-sm border shadow-sm"
-                defaultValue={protocolInfoData.grant_key}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-            </div>
+            <FormField
+              inputType="date"
+              labelName="funding_end_date"
+              labelPrompt="Funding End Date"
+              labelStyles="w-fit pr-3 text-sm"
+              className="flex flex-1"
+              inputStyles="text-sm border shadow-sm"
+              defaultValue={protocolInfoData.funding_end_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+            />
+            <FormField
+              inputType="text"
+              labelName="grant_key"
+              labelPrompt="Grant No."
+              labelStyles="w-fit pr-3 text-sm"
+              className="flex-1 flex"
+              inputStyles="text-sm border shadow-sm"
+              defaultValue={protocolInfoData.grant_key}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+            />
+          </div>
+          <div className="flex flex-1 flex-row flex-wrap gap-7">
+            <FormField
+              inputType="date"
+              labelName="start_date"
+              labelPrompt="Start Date"
+              className="flex flex-1"
+              labelStyles="w-[8rem] text-sm"
+              inputStyles="text-sm border shadow-sm"
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+            />
+            <FormField
+              inputType="date"
+              labelName="end_date"
+              labelPrompt="End Date"
+              labelStyles="w-fit pr-3 text-sm"
+              inputStyles="text-sm border shadow-sm"
+              className="flex flex-1"
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+            />
           </div>
         </div>
       </div>
@@ -424,7 +446,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               />
             </div>
             <div className="flex flex-1 flex-col gap-5">
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="tau_pet_tracers"
                   labelPrompt="Tau PET Tracers"
@@ -449,7 +471,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                   className="flex flex-1"
                 />
               </div>
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="amyloid_pet_tracers"
                   labelPrompt="Amyloid PET Tracers"
