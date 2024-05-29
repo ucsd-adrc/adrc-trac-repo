@@ -25,20 +25,23 @@ import { ContactsLogPopup } from "./contactsLogPopup";
 
 export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
-  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([DefaultContactsLogData]);
+  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
 
   useEffect(() => {
-    if (!open) {
-      (async () => {
-        const contactsLog = await getDataByID(subjectID, ENDPOINTS.contacts_log, {
-          ...DefaultContactsLogData,
-          subject_id: subjectID,
-        });
+    if (open) {
+      getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
+        // getDataByID returns defaultData if response is empty (useful for form pages)
+        // empty results should be displayed as such by tables though
+        if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsLogData])) {
+          setContactsLogData([]);
+          return;
+        }
 
-        setContactsLogData(contactsLog);
-      })();
+        // do a deep copy to ensure states track separate references
+        setContactsLogData(responseData);
+      });
     }
-  }, [open]);
+  }, [subjectID, open]);
 
   return (
     <div>
