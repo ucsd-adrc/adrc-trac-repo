@@ -42,7 +42,8 @@ ADD COLUMN sympathy_letter_date_sent                                   DATE,
 ADD COLUMN demographic_procedure_agree_body_donation                   VARCHAR(255),
 ADD COLUMN path_id                                                     VARCHAR(255),
 ADD COLUMN non_adc_autopsy                                             BOOLEAN,
-ADD COLUMN death_autopsy_notes                                         TEXT;
+ADD COLUMN death_autopsy_notes                                         TEXT,
+ADD COLUMN demographic_last_agreement_update_date                      DATE;
 
 ALTER TABLE adrc.tbl_subject_referred
 ADD COLUMN enrollment_date                                             DATE;
@@ -83,6 +84,41 @@ BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
 FOR EACH ROW
 WHEN (new.exclude_all_protocols AND new.exclude_all_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_exclude_all_date();
+
+CREATE OR REPLACE FUNCTION adrc.fn_set_agreements_last_updated_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.demographic_last_agreement_update_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date
+BEFORE INSERT OR UPDATE OF exclude_all_protocols ON adrc.tbl_recruitment
+FOR EACH ROW
+WHEN UPDATE demographic_agree_outside_contact, 
+            demographic_procedure_agree_experimental_medication, 
+            demographic_procedure_consent_autopsy,
+            demographic_procedure_consent_autopsy_eyes,
+            demographic_procedure_consent_autopsy_chord,
+            demographic_procedure_agree_consent_imaging,
+            demographic_procedure_agree_consent_imaging_con,
+            demographic_procedure_agree_consent_imaging_note,
+            demographic_procedure_agree_lumbar_puncture,
+            demographic_procedure_agree_lumbar_puncture_con,
+            demographic_procedure_agree_consent_lumbar_puncture_note,
+            demographic_procedure_agree_consent_amyloid_imaging,
+            demographic_procedure_agree_consent_amyloid_imaging_con,
+            demographic_procedure_agree_consent_pet_note,
+            demographic_procedure_agree_consent_saliva,
+            demographic_procedure_agree_consent_saliva_con,
+            demographic_procedure_agree_consent_saliva_note,
+            demographic_procedure_agree_consent_stool,
+            demographic_procedure_agree_consent_tcd_pwv
+            AND (new.demographic_last_agreement_update_date IS NULL)
+EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
 -- removal requested after initial TABLE definition
 -- ALTER TABLE adrc.tbl_subject
