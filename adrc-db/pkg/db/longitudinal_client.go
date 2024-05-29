@@ -75,15 +75,26 @@ SELECT
     A.ftd_forms,
     A.dlb_forms,
 	A.downs_module_needed,
-	F.first_uds_yr,
+	A.another_affiliated_center,
+	A.transferred_to_and_from,
 	F.uds_enrollment_date,
-	F.last_uds_yr,
 	F.uds_last_visit_date,
 	CASE 
 	WHEN F.months_diff IS NOT NULL AND months_diff < 10 THEN F.uds_last_visit_date + INTERVAL '10 months' 
 	WHEN F.months_diff IS NOT NULL AND months_diff > 14 THEN F.uds_last_visit_date + INTERVAL '14 months' 
-	ELSE MAKE_DATE(EXTRACT(YEAR FROM F.uds_last_visit_date)::INT, EXTRACT(MONTH FROM F.uds_enrollment_date)::INT, EXTRACT(DAY FROM F.uds_enrollment_date)::INT) 
-	END AS next_appointment_date
+	-- When there only exists an enrollment date but no last visit, make the next date the anniversary date closest from today
+	WHEN F.uds_enrollment_date IS NOT NULL AND F.uds_last_visit_date IS NULL THEN 
+		CASE 
+			WHEN EXTRACT(MONTH FROM now())::INT > EXTRACT(MONTH FROM F.uds_enrollment_date)::INT 
+			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT + 1))
+			WHEN EXTRACT(MONTH FROM now())::INT < EXTRACT(MONTH FROM F.uds_enrollment_date)::INT 
+			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT))
+			WHEN EXTRACT(DAY FROM now())::INT < EXTRACT(DAY FROM F.uds_enrollment_date)::INT 
+			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT))
+			ELSE F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT + 1))
+			END
+	ELSE MAKE_DATE(EXTRACT(YEAR FROM F.uds_last_visit_date)::INT + 1, EXTRACT(MONTH FROM F.uds_enrollment_date)::INT, EXTRACT(DAY FROM F.uds_enrollment_date)::INT) 
+	END AS uds_next_date
 FROM
     %s AS A 
 LEFT JOIN
