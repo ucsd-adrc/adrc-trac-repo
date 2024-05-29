@@ -67,7 +67,6 @@ export function PopUp({
       return;
     }
 
-    // use spread operator to deep copy, modifying the changed field
     const newData = {
       ...newRow,
       [fieldname]: newVal,
@@ -77,8 +76,8 @@ export function PopUp({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    const request = new Request(`${endpoint}/${newRow.subject_id}`, {
-      method: "POST",
+    const request = new Request(`${endpoint}/${scoreID !== 0 ? scoreID : ""}`, {
+      method: scoreID ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
       },
