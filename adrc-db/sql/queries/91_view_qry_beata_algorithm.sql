@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW adrc.qry_beat_algorithm AS
+CREATE OR REPLACE VIEW adrc.qry_beata_algorithm AS
 SELECT
     adrc.tbl_subject.adrcid,
     adrc.tbl_subject.last_name,
