@@ -25,20 +25,18 @@ INSERT INTO adrc.tbl_subject_contacts (
     subject_id, 
     contact_type, 
     email_primary, 
-    email_secondary, 
-    tel_home, 
-    tel_work, 
-    tel_mobile, 
-    preferred_phone
+    email_secondary,  
+    phone_alt, 
+    phone_alt_mobile,
+    phone_primary
 ) 
 VALUES (
     101, 
     'Informant', 
     'john@example.com', 
     'jane@example.com', 
-    '1234567890', 
-    '0987654321', 
     '9876543210', 
+    true,
     '1234567890'
 );
 

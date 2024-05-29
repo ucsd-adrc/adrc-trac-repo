@@ -1,4 +1,4 @@
-import { InputCell, LinkCell } from "@/components/ui/Cells";
+import { InputCell, LinkCell, DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES } from "./constants";
@@ -12,8 +12,11 @@ import {
   SubjReferredData,
   VisitsData,
   ProtoAssignedData,
+  CognitiveData,
+  ContactsLogData,
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
+import { Tooltip } from "react-tooltip";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
@@ -156,6 +159,15 @@ export function ProtocolAssignedColumns({
         inputType: "select",
         options: combo_referral_src,
         inputStyles: dropdownStyle,
+      },
+    },
+    {
+      accessorKey: "consent_date",
+      header: "Consent Date",
+      cell: DateCell,
+      meta: {
+        inputType: "date",
+        disabled: true,
       },
     },
     {
@@ -381,7 +393,7 @@ export function LabLpColumns({
       header: "CC Extracted (99 = Unknown)",
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-20",
       },
     },
@@ -442,7 +454,6 @@ export function LabLpColumns({
         inputType: "select",
         inputStyles: dropdownStyle,
         options: clinician_list,
-        byID: true,
       },
     },
     {
@@ -811,6 +822,259 @@ export function VisitsColumns({
     {
       accessorKey: "compensation_note",
       header: "Compendation Note",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+  ];
+}
+
+export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
+  return [
+    {
+      accessorKey: "yr_in_study",
+      header: "ADRC Visit #",
+    },
+    {
+      accessorKey: "visit_date",
+      header: "Date",
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "subjective_complaint",
+      header: "Subjective Complaint",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "neuro_dx",
+      header: "Clinical Impression",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "dx",
+      header: "ADRC Diagnosis",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "mmse",
+      header: (props) => (
+        <span className="mmse-anchor-element">
+          {"MMSE"}
+          <Tooltip anchorSelect=".mmse-anchor-element">
+            <div>Mini Mental Status Exam</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "moca",
+      header: (props) => (
+        <span className="moca-anchor-element">
+          {"MoCA"}
+          <Tooltip anchorSelect=".moca-anchor-element">
+            <div>Montreal Cognitive Assessment</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "moca_mis",
+      header: (props) => (
+        <span className="moca-mis-anchor-element">
+          {"MoCA MIS"}
+          <Tooltip anchorSelect=".moca-mis-anchor-element">
+            <div>MoCA MIS</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "t_moca",
+      header: (props) => (
+        <span className="t-moca-anchor-element">
+          {"T-MoCA"}
+          <Tooltip anchorSelect=".t-moca-anchor-element">
+            <div>T-MoCA</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "drs",
+      header: (props) => (
+        <span className="drs-anchor-element">
+          {"DRS"}
+          <Tooltip anchorSelect=".drs-anchor-element">
+            <div>Dementia Rating Scale</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "cdr_glob",
+      header: (props) => (
+        <span className="cdr-anchor-element">
+          {"CDR"}
+          <Tooltip anchorSelect=".cdr-anchor-element">
+            <div>Clinical Dementia Rating</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "lm_immediate_recall",
+      header: (props) => (
+        <span className="lm-i-anchor-element">
+          {"LM\u2011I"}
+          <Tooltip anchorSelect=".lm-i-anchor-element">
+            <div>Logical Memory - Immediate Recall</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "lm_delayed_recall",
+      header: (props) => (
+        <span className="lm-d-anchor-element">
+          {"LM\u2011D"}
+          <Tooltip anchorSelect=".lm-d-anchor-element">
+            <div>Logical Memory - Delayed Recall</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "cs_immediate_recall",
+      header: (props) => (
+        <span className="cs-i-anchor-element">
+          {"CS\u2011I"}
+          <Tooltip anchorSelect=".cs-i-anchor-element">
+            <div>Craft Story - Immediate Recall</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "cs_delayed_recall",
+      header: (props) => (
+        <span className="cs-d-anchor-element">
+          {"CS\u2011D"}
+          <Tooltip anchorSelect=".cs-d-anchor-element">
+            <div>Craft Story - Delayed Recall</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "source_protocol",
+      header: "Source Protocol",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "cog_comment",
+      header: "Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+  ];
+}
+
+export function ContactsLogColumns(): ColumnDef<ContactsLogData>[] {
+  return [
+    {
+      accessorKey: "username",
+      header: "Username",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "date",
+      header: "Date",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "reason",
+      header: "Reason",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "result",
+      header: "Result",
       cell: InputCell,
       meta: {
         inputType: "text",

@@ -40,9 +40,11 @@ type Visits struct {
 
 type VisitsAccessor interface {
 	ReadBySubjectID(id int64) ([]Visits, error)
-
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
+	Update(id int64, visits Visits, fields []string) (Visits, error)
+	Create(visits Visits) (Visits, error)
+	DeleteByID(id int64) error
 }
 
 func GetVisitsRenderer(visits []Visits) render.Renderer {
@@ -52,10 +54,17 @@ func GetVisitsRenderer(visits []Visits) render.Renderer {
 	}
 }
 
-func PostVisitsRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostVisitsRenderer(visits Visits) render.Renderer {
+	return &patchRenderer[Visits]{
+		Data:           visits,
 		HTTPStatusCode: 201,
+	}
+}
+
+func PatchVisitsRenderer(visits Visits) render.Renderer {
+	return &patchRenderer[Visits]{
+		Data:           visits,
+		HTTPStatusCode: 200,
 	}
 }
 

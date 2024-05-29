@@ -6,7 +6,21 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
+const subjectVisits = "tbl_visits"
+
 var longitudinalQueryBySubjectID = fmt.Sprintf(`
+WITH C AS (
+	SELECT
+		exam_date,
+		subject_id,
+		uds_yr,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST) AS row_num_uds_yr_desc
+	FROM
+		adrc.tbl_visits
+	WHERE
+        uds_yr IS NOT NULL
+)
 SELECT
     A.id,
     A.demographic_consent_version,
@@ -20,28 +34,35 @@ SELECT
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_physician,
-    A.anniversary_mo,
-    A.anniversary_day,
-    A.anniversary_yr,
-    A.next_appointment_mo,
-    A.next_appointment_yr,
-    B.subject_referred_status_combo,
     B.subject_referred_status_reason,
     B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
-		A.scheduling_notes,
+	A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
-		A.downs_module_needed
+	A.another_affiliated_center,
+	A.transferred_to_and_from,
+	A.downs_module_needed,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
+	) AS uds_enrollment_date,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
+	) AS uds_last_visit_date
 FROM
-    %s AS A LEFT JOIN
+    %s AS A 
+LEFT JOIN
     %s AS B ON A.id = B.subject_id
 WHERE
-    A.id = $1 AND
+	A.id = $1 AND
 	(B.subject_id IS NULL OR B.protocol_id = 55)
 %s`, subjectTablename, subjectReferredTablename, orderClause)
 

@@ -30,6 +30,7 @@ export default function DataTable<TData extends { id: number }>({
   componentParams,
   className,
   readonlyRowDeterminer,
+  usePopup,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -40,7 +41,7 @@ export default function DataTable<TData extends { id: number }>({
   subjectID?: number;
   component?: React.FC<any>;
   componentParams?: any;
-  className?: HTMLProps<HTMLElement>["className"];
+  usePopup?: boolean;
   readonlyRowDeterminer?: (data: TData) => boolean;
 }) {
   // tracks pagination state
@@ -52,6 +53,7 @@ export default function DataTable<TData extends { id: number }>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
+  const [currentEdit, setCurrentEdit] = useState<string | undefined>();
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
@@ -86,10 +88,24 @@ export default function DataTable<TData extends { id: number }>({
         setServerData((old) => old.map<TData>((row, index) => (index === rowIndex ? localData[rowIndex] : row)));
       },
       toggleRowEdit: (rowId) => {
+        if (usePopup) {
+          setShowPopup(true);
+        }
+
         setEditedRows((old) => ({
           ...old,
           [rowId]: !old[rowId],
         }));
+
+        // Keeps track of the row currently being edited
+        if (!currentEdit) {
+          setCurrentEdit(rowId);
+        }
+        // if no rows are being edited then, set current edit to be undefined
+        // there should supposedly only be one true mapping in editedRows
+        else {
+          setCurrentEdit(undefined);
+        }
       },
       updateLocalData: (rowIndex, columnId, value) => {
         setLocalData((old) =>
@@ -114,6 +130,7 @@ export default function DataTable<TData extends { id: number }>({
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData,
+      popUpMode: usePopup,
     },
     getPaginationRowModel: initialPageSize ? getPaginationRowModel() : undefined,
     getSortedRowModel: getSortedRowModel(),
@@ -166,6 +183,20 @@ export default function DataTable<TData extends { id: number }>({
       zIndex: isPinned ? 1 : 0,
       background: isPinned ? "white" : "",
     };
+  };
+
+  const handleSetLocalData = (newRow: TData) => {
+    if (editedRows[newRow.id]) {
+      const updatedData = localData.map((row) => {
+        if (row.id === newRow.id) {
+          return { ...newRow };
+        }
+        return row; // Return unchanged row
+      });
+      setLocalData(updatedData); // Update localData with the modified array
+    } else {
+      setLocalData(localData.concat([newRow])); // Add newRow to localData
+    }
   };
 
   return (
@@ -297,12 +328,14 @@ export default function DataTable<TData extends { id: number }>({
         {showPopup && (
           <PopUp
             togglePopup={(show: boolean) => setShowPopup(show)}
-            setLocalData={(newRow: TData) => setLocalData(localData.concat([newRow]))}
+            setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
+            scoreID={Number(currentEdit)}
             component={component}
             componentParams={componentParams}
+            toggleEdit={table.options.meta!.toggleRowEdit}
           />
         )}
       </div>
