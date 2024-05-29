@@ -62,7 +62,7 @@ function SearchBar({
         labelName="staffQuery"
         labelPrompt=""
         inputType="text"
-        inputStyles="flex ml-80 mr-80"
+        inputStyles="flex"
         placeholder={placeholder}
         className="flex flex-1"
         datalistID={staffDataList.props.id}
@@ -519,14 +519,14 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   }, [data.id, setStaffData]);
 
   const welcomeHeader = (
-    <div className="flex flex-col justify-center gap-5">
+    <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
-      <SearchBar
-        key={data.id}
-        staffList={staffList}
-        setIndex={setIndex}
-        placeholder={"Search"}
-      />
+      <div className="mx-80 flex flex-row items-center gap-8">
+        <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
+        <div>
+          <button className="btn btn-padding w-fit text-sm">Add New Professional Contact</button>
+        </div>
+      </div>
     </div>
   );
 
