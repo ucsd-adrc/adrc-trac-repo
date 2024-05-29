@@ -498,7 +498,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   const [data, setData] = useState<StaffData>(staffList[currIndex]);
 
   useEffect(() => {
-    console.log("here in stafflist useeffect");
     console.log(staffList[currIndex]);
     setData(staffList[currIndex]);
   }, [currIndex, staffList]);
