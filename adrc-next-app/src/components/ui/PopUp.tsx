@@ -85,12 +85,13 @@ export function PopUp({
 
   return (
     <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
-      <div className="flex w-fit flex-col items-center space-y-5 rounded-md bg-[#DCD2B4] p-4">
-        <button title="close" className="self-end rounded-3xl text-black" onClick={cancel}>
-          {" "}
-          <XMarkIcon className="h-8" />{" "}
-        </button>
-        <h2>Enter data for visit and push SUBMIT </h2>
+      <div className="flex w-fit flex-col items-center rounded-md bg-[#DCD2B4] p-4">
+        <div className="flex flex-row ">
+          <div className="py-3 text-lg font-bold mr-28 ml-36">Enter data for visit and push SUBMIT </div>
+          <button title="close" className="l-36 self-start rounded-3xl text-black" onClick={cancel}>
+            <XMarkIcon className="h-8" />
+          </button>
+        </div>
 
         {component == null ? (
           <div>
@@ -100,14 +101,13 @@ export function PopUp({
           React.createElement(component, { changeHandler, newRow, ...componentParams })
         )}
 
-        <h3 className="left-0">NOTE: Data will automatically be added into row by date</h3>
+        <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
         <button
           title="close"
           className="tn btn-padding h-1/6 w-1/3 rounded-3xl bg-black text-white"
           onClick={handleSave}
         >
-          {" "}
-          SUBMIT{" "}
+          SUBMIT
         </button>
       </div>
     </div>
