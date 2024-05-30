@@ -69,6 +69,7 @@ export const PopupWindow: React.FC<{
               defaultValue={newRow.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
+              byID
               onChange={changeHandler}
               className="grid flex-1"
             />
@@ -93,7 +94,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-row">
           <div className="ml-52 w-[9rem] font-bold">Date</div>
-          <div className="w-[13rem] ml-2 font-bold">Value</div>
+          <div className="ml-2 w-[13rem] font-bold">Value</div>
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
@@ -328,7 +329,7 @@ export const PopupWindow: React.FC<{
             onBlur={changeHandler}
           />
         </div>
-        <div className="flex flex-row flex-1 gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="cs_delayed_recall"
