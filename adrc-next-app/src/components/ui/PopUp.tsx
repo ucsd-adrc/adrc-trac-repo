@@ -76,7 +76,7 @@ export function PopUp({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    const request = new Request(`${endpoint}/${scoreID !== 0 ? scoreID : ""}`, {
+    const request = new Request(`${endpoint}/${scoreID && scoreID !== 0 ? scoreID : ""}`, {
       method: scoreID ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
