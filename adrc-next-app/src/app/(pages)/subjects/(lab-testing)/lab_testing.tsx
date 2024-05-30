@@ -1,5 +1,5 @@
 "use client";
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode } from "react";
 import { useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns";
@@ -182,7 +182,7 @@ function TableWrapper({
         <ExclamationTriangleIcon
           className={cn(
             `${tooltipName} h-8 rounded-md border border-black px-5`,
-            missingLabRecordProtocolsList.length ? "bg-red-200" : "bg-gray-100",
+            missingLabRecordProtocolsList.length ? "bg-red-200" : "hidden",
           )}
         />
       </h1>
