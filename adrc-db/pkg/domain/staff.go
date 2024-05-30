@@ -42,6 +42,8 @@ type Staff struct {
 	Address1Zip        NullString `json:"address1_zip"`
 	OutreachVisitDate  NullDate   `json:"outreach_visit_date"`
 	VisitNotes         NullString `json:"visit_notes"`
+	Status             NullString `json:"status"`
+	StatusDate         NullDate   `json:"status_date"`
 }
 
 type StaffLookup struct {

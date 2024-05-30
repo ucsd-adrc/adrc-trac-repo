@@ -519,6 +519,8 @@ export const DefaultStaffInfoData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
+  status: "",
+  status_date: "",
 };
 export type StaffInfoData = typeof DefaultStaffInfoData;
 
