@@ -18,7 +18,7 @@ import {
 import { getRefPhysicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
-import { InformationCircleIcon } from "@heroicons/react/24/outline";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 
@@ -179,7 +179,7 @@ function TableWrapper({
     <div>
       <h1 className="mb-4 flex justify-between font-bold">
         {procedureType} Summary
-        <InformationCircleIcon
+        <ExclamationTriangleIcon
           className={cn(
             `${tooltipName} h-8 rounded-md border border-black px-5`,
             missingLabRecordProtocolsList.length ? "bg-red-200" : "bg-gray-100",
