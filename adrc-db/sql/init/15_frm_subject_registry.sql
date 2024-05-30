@@ -99,7 +99,7 @@ CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_1
 BEFORE INSERT ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
-(new.demographic_agree_outside_contact IS NOT NULL OR
+((new.demographic_agree_outside_contact IS NOT NULL OR
 new.demographic_procedure_agree_experimental_medication IS NOT NULL OR
 new.demographic_procedure_consent_autopsy IS NOT NULL OR
 new.demographic_procedure_consent_autopsy_eyes IS NOT NULL OR
@@ -117,7 +117,8 @@ new.demographic_procedure_agree_consent_saliva IS NOT NULL OR
 new.demographic_procedure_agree_consent_saliva_con IS NOT NULL OR
 new.demographic_procedure_agree_consent_saliva_note IS NOT NULL OR
 new.demographic_procedure_agree_consent_stool IS NOT NULL OR
-new.demographic_procedure_agree_consent_tcd_pwv IS NOT NULL OR
+new.demographic_procedure_agree_consent_tcd_pwv IS NOT NULL)
+AND
 new.demographic_last_agreement_update_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
@@ -143,7 +144,7 @@ BEFORE UPDATE OF demographic_agree_outside_contact,
                 demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
-(old.demographic_agree_outside_contact                          IS DISTINCT FROM new.demographic_agree_outside_contact OR
+((old.demographic_agree_outside_contact                          IS DISTINCT FROM new.demographic_agree_outside_contact OR
 old.demographic_procedure_agree_experimental_medication         IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
 old.demographic_procedure_consent_autopsy                       IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
 old.demographic_procedure_consent_autopsy_eyes                  IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
@@ -161,7 +162,8 @@ old.demographic_procedure_agree_consent_saliva                  IS DISTINCT FROM
 old.demographic_procedure_agree_consent_saliva_con              IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_con OR
 old.demographic_procedure_agree_consent_saliva_note             IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_note OR
 old.demographic_procedure_agree_consent_stool                   IS DISTINCT FROM new.demographic_procedure_agree_consent_stool OR
-old.demographic_procedure_agree_consent_tcd_pwv                 IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv OR
+old.demographic_procedure_agree_consent_tcd_pwv                 IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv) 
+AND
 new.demographic_last_agreement_update_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
