@@ -73,6 +73,7 @@ export const PopupWindow: React.FC<{
                 labelName="cog_comment"
                 labelPrompt="Comment"
                 className="grid gap-1"
+                inputStyles="text-sm border shadow-sm"
                 onBlur={changeHandler}
               />
             </div>
@@ -134,6 +135,7 @@ export const PopupWindow: React.FC<{
               labelName="neuro_comment"
               labelPrompt=""
               labelStyles="w-[1rem]"
+              inputStyles="text-sm border shadow-sm"
               onBlur={changeHandler}
             />
           )}
