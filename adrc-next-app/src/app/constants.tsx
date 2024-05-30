@@ -31,6 +31,7 @@ export const ENDPOINTS = {
   subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
   procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
+  contacts_log: `${BASE_URL}/contacts_log`,
 } as const;
 
 export const COMBOS = {
@@ -811,13 +812,11 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   4: "Unknown",
 };
 
-
 export const ENUM_COMBO_TRANSFER = {
   0: "",
   1: "Transferred to",
   2: "Transferred from",
 };
-
 
 export const ENUM_COMBO_YES_NO_NA = {
   0: "No",
