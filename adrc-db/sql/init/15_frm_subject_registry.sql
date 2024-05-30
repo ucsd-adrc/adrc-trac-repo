@@ -144,7 +144,7 @@ BEFORE UPDATE OF demographic_agree_outside_contact,
                 demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
-((old.demographic_agree_outside_contact                          IS DISTINCT FROM new.demographic_agree_outside_contact OR
+((old.demographic_agree_outside_contact                         IS DISTINCT FROM new.demographic_agree_outside_contact OR
 old.demographic_procedure_agree_experimental_medication         IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
 old.demographic_procedure_consent_autopsy                       IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
 old.demographic_procedure_consent_autopsy_eyes                  IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
