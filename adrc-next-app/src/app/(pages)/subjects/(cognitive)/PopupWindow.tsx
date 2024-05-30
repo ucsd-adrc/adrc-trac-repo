@@ -10,10 +10,6 @@ export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   newRow: CognitiveData;
 }> = ({ changeHandler, newRow }) => {
-  useEffect(() => {
-    console.log(newRow);
-  });
-
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
@@ -29,17 +25,13 @@ export const PopupWindow: React.FC<{
     COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
     switch (COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol]) {
-      case "Memory screening": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening);
+      case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
-      }
       case "Outside medical records":
       case "Self-report/interviewer impression":
       case "Affiliated study":
-      case "Annual registry refresh": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options);
+      case "Annual registry refresh":
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
       default:
         return [];
     }

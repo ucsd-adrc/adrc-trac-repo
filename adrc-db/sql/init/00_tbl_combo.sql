@@ -1232,7 +1232,8 @@ ALTER TABLE adrc.combo_clinical_impression_options_memory_screening
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_clinical_impression_options_memory_screening (enum)
-VALUES  ('Normal for age'), 
+VALUES  (''),
+        ('Normal for age'), 
         ('Possible decline'), 
         ('Likely decline');
 
@@ -1249,7 +1250,8 @@ ALTER TABLE adrc.combo_clinical_impression_options
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_clinical_impression_options (enum)
-VALUES  ('Normal- no concern'),
+VALUES  (''),
+        ('Normal- no concern'),
         ('Normal- with concerns'),
         ('MCI'),
         ('Dementia unspecified'),
