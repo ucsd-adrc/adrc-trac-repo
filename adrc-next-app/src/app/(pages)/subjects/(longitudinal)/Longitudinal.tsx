@@ -299,6 +299,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <div className="flex flex-1 flex-col">
               <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
+                  key={subjectLongitudinal["informant"]}
                   inputType="number"
                   labelName="informant"
                   labelPrompt="Study partner ADRC#:"
