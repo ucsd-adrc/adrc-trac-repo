@@ -4,25 +4,13 @@ import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import {
-  DefaultSubjReferredData,
-  SubjReferredData,
-  SubjectData,
-  ProtocolData,
-  DefaultProtoAssignedData,
-  ProtoAssignedData,
-} from "@/lib/types";
-import { useTableData, useComboData } from "@/lib/hooks";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { SubjectData, ProtocolData, DefaultProtoAssignedData, ProtoAssignedData } from "@/lib/types";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import FormField from "@/components/ui/formfield";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
+import { Tooltip } from "react-tooltip";
 
 export function ADRCButton() {
   return (
@@ -135,12 +123,13 @@ export function ProtocolsAssigned({
       ),
     [protocolList],
   );
-
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
-
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   const [ProtocolAssignedData, setProtocolAssignedData] = useState<ProtoAssignedData>();
+
+  const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+  type LabTypes = keyof typeof missingLabRecordsMap;
 
   useEffect(() => {
     setProtocolAssignedData({
@@ -152,9 +141,35 @@ export function ProtocolsAssigned({
 
   return (
     <div className="m-5 space-y-5">
-      <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton subjectID={subject_id} />
-        <ADRCButton />
+      <section id="protoAssignHeader" className="flex justify-between">
+        <div className="flex gap-2">
+          {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType) => (
+            <div
+              className={cn(
+                `${labType}-tooltip`,
+                "flex items-center gap-2 rounded-md border border-black px-5",
+                missingLabRecordsMap[labType].length ? "bg-red-200" : "hidden",
+              )}
+              key={labType}
+            >
+              <ExclamationTriangleIcon className="h-8" />
+              <p>{labType.toUpperCase()}</p>
+              <Tooltip className="z-10" anchorSelect={`.${labType}-tooltip`} place="bottom">
+                {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
+                protocols:
+                <ul className="list-disc pl-8">
+                  {missingLabRecordsMap[labType].map((protocol_id) => (
+                    <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                  ))}
+                </ul>
+              </Tooltip>
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <ContactsButton subjectID={subject_id} />
+          <ADRCButton />
+        </div>
       </section>
       <section id="protoAssignTable">
         <DataTable<ProtoAssignedData>
