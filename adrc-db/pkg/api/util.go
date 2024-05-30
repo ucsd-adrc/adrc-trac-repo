@@ -169,6 +169,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
+	contactsLogClient := db.NewContactsLogClient(msClient)
+	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -483,6 +486,23 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	qrySchedulingBeataHandler := NewQueryHandler[domain.QrySchedulingBeata](qrySchedulingBeataClient, validate)
 	r.Route(QuerySchedulingBeataRoute, func(r chi.Router) {
 		r.Get("/", qrySchedulingBeataHandler.GetQuery)
+	})
+
+	// Route for endpoint: /contacts_log
+	r.Route(ContactsLogRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", contactsLogHandler.GetContactsLog)
+
+		r.Get("/{subject_id}", contactsLogHandler.GetContactsLog)
+
+		r.Patch("/{id}", contactsLogHandler.PatchContactsLog)
+
+		r.Post("/", contactsLogHandler.PostContactsLog)
+
+		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
 	})
 
 	return r
