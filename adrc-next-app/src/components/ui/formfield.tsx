@@ -1,4 +1,3 @@
-import { RANGE_CHECKS } from "@/app/constants";
 import { cn } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
@@ -28,7 +27,7 @@ export default function FormField({
   onBlur,
   onKeyDown,
   onChange,
-  activeValidation
+  activeValidation,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -49,7 +48,7 @@ export default function FormField({
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
-  activeValidation?: boolean 
+  activeValidation?: boolean;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -80,45 +79,41 @@ export default function FormField({
     );
 
     return (
-      <div className={cn("flex gap-5", className)}>
+      <div className={cn("flex flex-row gap-3", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {inputType == "radio"
-          ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-              return valuesList.map(({ label, value, checked }, _) =>
+        <div className="flex flex-wrap gap-5">
+          {inputType == "radio"
+            ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                return valuesList.map(({ label, value, checked }, _) =>
+                  generate_options_map({
+                    key: key,
+                    label: label,
+                    checked: checked,
+                    value: String(value),
+                  }),
+                );
+              })
+            : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
                 generate_options_map({
                   key: key,
                   label: label,
                   checked: checked,
-                  value: String(value),
                 }),
-              );
-            })
-          : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
-              generate_options_map({
-                key: key,
-                label: label,
-                checked: checked,
-              }),
-            )}
+              )}
+        </div>
       </div>
     );
   }
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
-      const tgt = e.target as HTMLInputElement;
-      const curr = Number(tgt.value);
-      const range = RANGE_CHECKS[labelName as keyof typeof RANGE_CHECKS]
-      const min = range.min;
-      const max = range.max;
+      const tgt = e.currentTarget;
 
-      if (curr < min || curr > max || Number.isNaN(curr)) {
-        // Clear the input value if it's out of range
-        tgt.value = "";
-      }
-      else {
-        // otherwise it is in range, keep numbers consistent (removes leading 0's)
-        tgt.value = parseInt(tgt.value, 10).toString();
+      // Revert to original value if invalid
+      if (!tgt.validity.valid) {
+        tgt.value = "" + defaultValue;
+        tgt.setCustomValidity("");
+        tgt.reportValidity();
       }
     }
     // Invoke onBlur handler if provided
@@ -135,7 +130,7 @@ export default function FormField({
           readOnly={readOnly}
           name={labelName}
           rows={rows}
-          className={"flex-1 " + (inputStyles ? inputStyles : "")}
+          className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}
@@ -155,6 +150,18 @@ export default function FormField({
           onChange={onChange}
           onKeyDown={onKeyDown}
           pattern={pattern}
+          onInput={(e) => {
+            const currTarget = e.currentTarget;
+            if (inputType === "number") {
+              const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+              if (!isValid) {
+                currTarget.setCustomValidity("Invalid input");
+              } else {
+                currTarget.setCustomValidity("");
+              }
+              currTarget.reportValidity();
+            }
+          }}
           disabled={disabled}
         />
       )}

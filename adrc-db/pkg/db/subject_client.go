@@ -10,20 +10,50 @@ const subjectTablename = `tbl_subject`
 const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
-select
-	id,
-	create_date,
-	create_by,
-	first_name,
-	middle_name,
-	last_name,
+	SELECT
+		id,
+		create_date,
+		create_by,
+		first_name,
+		middle_name,
+		last_name,
+	(
+		SELECT subject_referred_status_combo
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 346
+	) AS registry_status,
+	(
+		SELECT subject_referred_status_combo
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 55
+	) AS long_status,
+	(
+		SELECT subject_referred_status_date
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 346
+	) AS registry_date,
+	(
+		SELECT subject_referred_status_date
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 55
+	) AS long_date,
+	(
+		SELECT id
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 346
+	) AS registry_id,
+	(
+		SELECT id
+		FROM adrc.tbl_subject_referred AS B
+		WHERE A.id = B.subject_id AND B.protocol_id = 55
+	) AS long_id,
 	COALESCE(adrcid, 0) as adrcid,
 	initials`
 const subjectOrderByClause = `order by id`
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryAll = fmt.Sprintf("%s\nFROM %s AS A \n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nFROM %s AS A \nWHERE id = $1\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s AS A \nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s
