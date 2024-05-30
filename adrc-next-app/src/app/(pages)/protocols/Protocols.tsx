@@ -133,19 +133,20 @@ function Header({
           className="grid flex-1 gap-1"
           defaultValue={currProtocol.id}
         />
-        <Dropdown
-          labelName="status_combo"
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="prof_id"
           labelPrompt="Prof ID"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
           inputStyles="text-sm"
-          datalist={COMBO_ENUM_MAP.combo_protocol_status}
           onChange={changeHandler}
         />
       </div>
       <div className="flex flex-1 flex-row gap-2">
         <Dropdown
-          labelName="status_combo"
+          labelName="protocol_status_combo"
           labelPrompt="Protocol Status"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
@@ -153,13 +154,14 @@ function Header({
           datalist={COMBO_ENUM_MAP.combo_protocol_status}
           onChange={changeHandler}
         />
-        <Dropdown
-          labelName="status_combo"
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="protocol_status_date"
           labelPrompt="Protocol Status Change Date"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
           inputStyles="text-sm"
-          datalist={COMBO_ENUM_MAP.combo_protocol_status}
           onChange={changeHandler}
         />
       </div>
@@ -167,7 +169,13 @@ function Header({
   );
 
   return (
-    <HeaderComponent leftFields={leftFields} rightFields={rightFields} welcomeHeader={welcomeHeader} dataID={currProtocol.id} protocolStaffHeader/>
+    <HeaderComponent
+      leftFields={leftFields}
+      rightFields={rightFields}
+      welcomeHeader={welcomeHeader}
+      dataID={currProtocol.id}
+      protocolStaffHeader
+    />
   );
 }
 
