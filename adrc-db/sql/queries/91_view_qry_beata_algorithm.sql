@@ -15,7 +15,7 @@ SELECT
     adrc.tbl_recruitment.facilitating_program_combo,
     adrc.tbl_subject_screen.contact_dx AS clinical_impression,
     adrc.tbl_subject.last_dx,
-    adrc.tbl_subject.id,
+    adrc.tbl_subject.id AS subject_id,
     DATE_PART('month', adrc.qry_tbl_visits_with_staff_names.exam_date) AS expr1,
     adrc.tbl_subject.hispanic,
     adrc.tbl_recruitment.initial_contact_date,
