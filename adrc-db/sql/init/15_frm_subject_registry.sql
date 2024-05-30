@@ -123,24 +123,24 @@ EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
 CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_2
 BEFORE UPDATE OF demographic_agree_outside_contact,
-                            demographic_procedure_agree_experimental_medication,
-                            demographic_procedure_consent_autopsy,
-                            demographic_procedure_consent_autopsy_eyes,
-                            demographic_procedure_consent_autopsy_chord,
-                            demographic_procedure_agree_consent_imaging,
-                            demographic_procedure_agree_consent_imaging_con,
-                            demographic_procedure_agree_consent_imaging_note,
-                            demographic_procedure_agree_lumbar_puncture,
-                            demographic_procedure_agree_lumbar_puncture_con,
-                            demographic_procedure_agree_consent_lumbar_puncture_note,
-                            demographic_procedure_agree_consent_amyloid_imaging,
-                            demographic_procedure_agree_consent_amyloid_imaging_con,
-                            demographic_procedure_agree_consent_pet_note,
-                            demographic_procedure_agree_consent_saliva,
-                            demographic_procedure_agree_consent_saliva_con,
-                            demographic_procedure_agree_consent_saliva_note,
-                            demographic_procedure_agree_consent_stool,
-                            demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
+                demographic_procedure_agree_experimental_medication,
+                demographic_procedure_consent_autopsy,
+                demographic_procedure_consent_autopsy_eyes,
+                demographic_procedure_consent_autopsy_chord,
+                demographic_procedure_agree_consent_imaging,
+                demographic_procedure_agree_consent_imaging_con,
+                demographic_procedure_agree_consent_imaging_note,
+                demographic_procedure_agree_lumbar_puncture,
+                demographic_procedure_agree_lumbar_puncture_con,
+                demographic_procedure_agree_consent_lumbar_puncture_note,
+                demographic_procedure_agree_consent_amyloid_imaging,
+                demographic_procedure_agree_consent_amyloid_imaging_con,
+                demographic_procedure_agree_consent_pet_note,
+                demographic_procedure_agree_consent_saliva,
+                demographic_procedure_agree_consent_saliva_con,
+                demographic_procedure_agree_consent_saliva_note,
+                demographic_procedure_agree_consent_stool,
+                demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
 (old.demographic_agree_outside_contact                          IS DISTINCT FROM new.demographic_agree_outside_contact OR
