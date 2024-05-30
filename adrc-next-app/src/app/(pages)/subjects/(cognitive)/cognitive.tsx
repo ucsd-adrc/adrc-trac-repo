@@ -19,7 +19,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<CognitiveData>
-          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study) : data}
+          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != 0) : data}
           columns={CognitiveColumns({})}
           endpoint={ENDPOINTS.score_bbl}
           editable={true}
@@ -27,7 +27,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           subjectID={subject_id}
           component={PopupWindow}
           usePopup={true}
-          readonlyRowDeterminer={({ yr_in_study }) => Number(yr_in_study) > 0}
+          readonlyRowDeterminer={({ yr_in_study }) => yr_in_study > 0}
         />
       </div>
       <div className="flex justify-center">

@@ -243,7 +243,7 @@ export default function DataTable<TData extends { id: number }>({
                   className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
-                  {!readonlyRowDeterminer || cell.column.id !== "edit" || readonlyRowDeterminer(row.original) ? (
+                  {!readonlyRowDeterminer || cell.column.id !== "edit" || !readonlyRowDeterminer(row.original) ? (
                     flexRender(cell.column.columnDef.cell, cell.getContext())
                   ) : (
                     <></>
