@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
