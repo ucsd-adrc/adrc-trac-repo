@@ -57,6 +57,31 @@ type QrySchedulingBeata struct {
 	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
 }
 
+type QryBeataAlgorithm struct {
+	AdrcID                        NullInt64 `json:"adrcid"`
+	LastName                      string    `json:"last_name"`
+	FirstName                     string    `json:"first_name"`
+	YrInStudy                     NullInt64 `json:"yr_in_study"`
+	NurseFirstName                string    `json:"nurse_first_name"`
+	Exam                          NullDate  `json:"exam"`
+	MD                            string    `json:"md"`
+	Neuro                         NullDate  `json:"neuro"`
+	Psychometrist                 string    `json:"psychometrist"`
+	PsychDate                     NullDate  `json:"psych_date"`
+	SubjectStatusDescription      string    `json:"subject_status_description"`
+	ReferralSourceCombo           string    `json:"referral_source_combo"`
+	FacilitatingProgramCombo      string    `json:"facilitating_program_combo"`
+	ClinicalImpression            string    `json:"clinical_impression"`
+	LastDx                        string    `json:"last_dx"`
+	SubjectID                     int64     `json:"subject_id"`
+	Expr1                         float64   `json:"expr1"`
+	Hispanic                      string    `json:"hispanic"`
+	InitialContactDate            NullDate  `json:"initial_contact_date"`
+	EnrollmentDate                NullDate  `json:"enrollment_date"`
+	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
+	VisitTransportationProvided   Bool      `json:"visit_transportation_provided"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T) error
