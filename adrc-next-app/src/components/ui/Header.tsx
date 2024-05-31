@@ -9,9 +9,9 @@ export function HeaderComponent({
 }: {
   leftFields: JSX.Element;
   rightFields: JSX.Element;
-  welcomeHeader: JSX.Element;
-  dataID: number;
-  protocolStaffHeader: boolean;
+  welcomeHeader?: JSX.Element;
+  dataID?: number;
+  protocolStaffHeader?: boolean;
 }) {
   return (
     <div>
