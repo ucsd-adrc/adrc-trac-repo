@@ -128,7 +128,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 labelPrompt="Funding Start Date"
                 labelStyles="w-fit pr-2 text-sm"
                 className="flex flex-1"
-                inputStyles="text-sm border shadow-sm"
+                inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_start_date}
                 onBlur={changeHandler}
                 onChange={changeHandler}
@@ -138,9 +138,9 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 inputType="date"
                 labelName="funding_end_date"
                 labelPrompt="Funding End Date"
-                labelStyles="w-fit pr-3 text-sm"
+                labelStyles="w-fit pr-2 text-sm"
                 className="flex flex-1"
-                inputStyles="text-sm border shadow-sm"
+                inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_end_date}
                 onBlur={changeHandler}
                 onChange={changeHandler}
@@ -163,11 +163,11 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             <FormField
               inputType="date"
               labelName="start_date"
-              labelPrompt="Start Date"
+              labelPrompt="Protocol Start Date"
               className="flex-2 flex"
               labelStyles="w-[8rem] text-sm"
               inputStyles="text-sm border shadow-sm w-52"
-              defaultValue={protocolInfoData.enrollment_start_date}
+              defaultValue={protocolInfoData.start_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -175,11 +175,11 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             <FormField
               inputType="date"
               labelName="end_date"
-              labelPrompt="End Date"
+              labelPrompt="Protocol End Date"
               labelStyles="w-[8rem] mr-1 text-sm"
               inputStyles="text-sm border shadow-sm w-52"
               className="flex-2 flex"
-              defaultValue={protocolInfoData.enrollment_end_date}
+              defaultValue={protocolInfoData.end_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
