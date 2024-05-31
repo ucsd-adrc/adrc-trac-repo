@@ -27,9 +27,7 @@ import FormField from "@/components/ui/formfield";
 export function ADRCButton() {
   return (
     <Dialog>
-      <DialogTrigger>
-        <button className="btn btn-padding self-end">ADRC #</button>
-      </DialogTrigger>
+      <DialogTrigger className="btn btn-padding self-end">ADRC #</DialogTrigger>
       <DialogContent className="flex flex-col space-x-2">
         <DialogHeader>
           <DialogTitle>ADRC #</DialogTitle>
@@ -155,7 +153,7 @@ export function ProtocolsAssigned({
   return (
     <div className="m-5 space-y-5">
       <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton />
+        <ContactsButton subjectID={subject_id} />
         <ADRCButton />
       </section>
       <section id="protoAssignTable">

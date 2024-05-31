@@ -39,6 +39,12 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
+  registry_status: "",
+  long_status: "",
+  registry_date: "",
+  long_date: "",
+  registry_id: 0,
+  long_id: 0,
   adrcid: 0,
   initials: "",
 };
@@ -608,7 +614,7 @@ export const DefaultRequiredLabRecordsData = {
   require_pet_tau: false,
   require_pwv: false,
   require_lumbar_puncture: false,
-}
+};
 export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
@@ -729,8 +735,50 @@ export const DefaultReferredLabCountsData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+
+export const DefaultSchedulingBeataData = {
+  visit_status: "",
+  telephone: -1,
+  stat_desc: "",
+  adrcid: -1,
+  informant: -1,
+  last_name: "",
+  first_name: "",
+  mmax_of_yr_in_study: -1,
+  exam_date: "",
+  nurse: "",
+  md: "",
+  neuro_date: "",
+  psychometrist: "",
+  psych_date: "",
+  notes: "",
+  hispanic: "",
+  demographic_language_1: "",
+  demographic_language_2: "",
+  demographic_language_testing: "",
+  lst_drs: -1,
+  lst_drs_dat: "",
+  last_dx: "",
+  lst_dx_dat: "",
+  demographic_procedure_agree_lumbar_puncture_signed: "",
+  demographic_procedure_agree_consent_imaging_signed: "",
+  age: -1,
+  ncrad_blood: "",
+  demographic_agree_to_release_address_to_driver: "",
+};
+export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
+
+export const DefaultContactsLogData = {
+  id: 0,
+  subject_id: 0,
+  username: "",
+  date: "",
+  reason: "",
+  result: "",
+};
+export type ContactsLogData = typeof DefaultContactsLogData;
 
 export type NamedData = {
   first_name: string;
