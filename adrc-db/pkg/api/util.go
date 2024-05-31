@@ -491,7 +491,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	qryBeataAlgorithmClient := db.NewQueryClient[domain.QryBeataAlgorithm](msClient)
 	qryBeataAlgorithmHandler := NewQueryHandler[domain.QryBeataAlgorithm](qryBeataAlgorithmClient, validate)
 	r.Route(QueryBeataAlgorithmRoute, func(r chi.Router) {
-		r.Get("/{id}", qryBeataAlgorithmHandler.GetQueryById)
+		r.Get("/", qryBeataAlgorithmHandler.GetQuery)
 	})
 
 	// Route for endpoint: /contacts_log

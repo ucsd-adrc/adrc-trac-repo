@@ -82,7 +82,7 @@ SELECT
 	last_name,
 	first_name,
 	yr_in_study,
-	nurse_first_name,
+	COALESCE(nurse_first_name, '')				AS nurse_first_name,
 	exam,
 	COALESCE(md, '')							AS md,
 	neuro,
@@ -102,8 +102,6 @@ SELECT
 	visit_transportation_provided
 FROM
 	%s
-WHERE
-	subject_id = $1
 `, beataAlgorithmViewname)
 
 type queryClient[T any] struct {
@@ -122,8 +120,6 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectRequiredLabRecords{}):
 		query = subjectRequiredLabRecordsQueryByID
-	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
-		query = beataAlgorithmQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -137,6 +133,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectReferredLabCountsQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
+	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
+		query = beataAlgorithmQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query)

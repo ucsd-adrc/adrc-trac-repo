@@ -110,32 +110,18 @@ func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
 	}
 }
 
-func TestQueryByIdHandler_GetBeataAlgorithm(t *testing.T) {
+func TestQueryHandler_GetBeataAlgorithm(t *testing.T) {
 	type T = domain.QryBeataAlgorithm
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
 	tests := []struct {
 		name           string
-		id             int64
 		expectedFields map[string]interface{}
 		wantErr        bool
 	}{
 		{
-			name:           "GET id 624",
-			id:             624,
-			expectedFields: map[string]interface{}{"subject_id": int64(624)},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 807",
-			id:             807,
-			expectedFields: map[string]interface{}{"subject_id": int64(807)},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 0 (empty)",
-			id:             0,
+			name:           "GET All",
 			expectedFields: map[string]interface{}{},
 			wantErr:        false,
 		},
@@ -143,13 +129,9 @@ func TestQueryByIdHandler_GetBeataAlgorithm(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			emptyPayload := map[string]interface{}{}
-			params := map[string]string{
-				"id": fmt.Sprintf("%d", tc.id),
-			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.QueryBeataAlgorithmRoute, "GET", emptyPayload, params, t)
-			handler.GetQueryById(rec, req)
+			req := GenerateGetRequest(0, 0, t)
+			handler.GetQuery(rec, req)
 
 			res := rec.Result()
 			defer res.Body.Close()

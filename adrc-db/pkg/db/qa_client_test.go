@@ -102,68 +102,20 @@ func TestQueryAllClient_ReadSchedulingBeata(t *testing.T) {
 
 }
 
-func TestQueryByIdClient_ReadBeataAlgorithm(t *testing.T) {
+func TestQueryAllClient_ReadBeataAlgorithm(t *testing.T) {
 	t.Parallel()
 	queryClient := db.NewQueryClient[domain.QryBeataAlgorithm](testMgr.dbClient)
+	var dest []domain.QryBeataAlgorithm
 
-	tests := []struct {
-		name           string
-		id             int64
-		expectedFields map[string]interface{}
-		wantErr        bool
-	}{
-		{
-			name:           "GET id 1 (empty)",
-			id:             1,
-			expectedFields: map[string]interface{}{"subject_id": int64(1)},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 2 (empty)",
-			id:             2,
-			expectedFields: map[string]interface{}{"subject_id": int64(2)},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 0 (empty)",
-			id:             0,
-			expectedFields: map[string]interface{}{},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 624",
-			id:             624,
-			expectedFields: map[string]interface{}{"subject_id": int64(624)},
-			wantErr:        false,
-		},
-		{
-			name:           "GET id 807",
-			id:             807,
-			expectedFields: map[string]interface{}{"subject_id": int64(807)},
-			wantErr:        false,
-		},
+	err := queryClient.ReadAll(&dest)
+	if err != nil {
+		t.Fatalf("query failed, error: %s", err)
 	}
 
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			var dest []domain.QryBeataAlgorithm
-			err := queryClient.ReadByID(&dest, tc.id)
-			if (err != nil) != tc.wantErr {
-				t.Fatalf("expected error: %t, got: %s", tc.wantErr, err)
-			}
-
-			jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
-			if err != nil {
-				t.Fatalf("json encoding failed, error: %s", err)
-			}
-
-			t.Logf("query sucessful, received:\n%s", jsonResult)
-
-			if !tc.wantErr {
-				for _, got := range dest {
-					ValidateQueryResponse[domain.QryBeataAlgorithm](got, tc.expectedFields, t)
-				}
-			}
-		})
+	jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, error: %s", err)
 	}
+	t.Logf("query sucessful, received: %s", jsonResult)
+
 }
