@@ -9,6 +9,7 @@ import (
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
+const beataAlgorithmViewname = `qry_beata_algorithm`
 
 var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
 SELECT
@@ -75,6 +76,36 @@ FROM
 	%s
 `, schedulingBeataViewname)
 
+var beataAlgorithmQueryByID = fmt.Sprintf(`
+SELECT
+	adrcid,
+	last_name,
+	first_name,
+	yr_in_study,
+	nurse_first_name,
+	exam,
+	COALESCE(md, '')							AS md,
+	neuro,
+	COALESCE(psychometrist, '') 				AS psychometrist,
+	psych_date,
+	COALESCE(subject_status_description, '')	AS subject_status_description,
+	COALESCE(referral_source_combo, '')			AS referral_source_combo,
+	COALESCE(facilitating_program_combo, '') 	AS facilitating_program_combo,
+	COALESCE(clinical_impression, '')			AS clinical_impression,
+	COALESCE(last_dx, '')						AS last_dx,
+	subject_id,
+	expr1,
+	COALESCE(hispanic, '')						AS hispanic,
+	initial_contact_date,
+	enrollment_date,
+	demographic_agree_to_release_address_to_driver,
+	visit_transportation_provided
+FROM
+	%s
+WHERE
+	subject_id = $1
+`, beataAlgorithmViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -91,6 +122,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectRequiredLabRecords{}):
 		query = subjectRequiredLabRecordsQueryByID
+	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
+		query = beataAlgorithmQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
