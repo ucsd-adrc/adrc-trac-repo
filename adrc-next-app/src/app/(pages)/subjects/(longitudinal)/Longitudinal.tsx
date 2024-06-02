@@ -234,6 +234,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     defaultValue={subjectLongitudinal["uds_enrollment_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
@@ -249,6 +250,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     defaultValue={subjectLongitudinal["uds_last_visit_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
@@ -263,6 +265,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     inputStyles="w-[5rem] text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
