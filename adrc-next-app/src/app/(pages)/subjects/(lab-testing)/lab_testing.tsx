@@ -181,8 +181,8 @@ function TableWrapper({
         {procedureType} Summary
         <ExclamationTriangleIcon
           className={cn(
-            `${tooltipName} h-8 rounded-md border border-black px-5`,
-            missingLabRecordProtocolsList.length ? "bg-red-200" : "bg-blue-200",
+            `${tooltipName} h-8 rounded-md border border-red-500 text-red-500 px-5`,
+            missingLabRecordProtocolsList.length ? "bg-gray-100" : "hidden",
           )}
         />
       </h1>
