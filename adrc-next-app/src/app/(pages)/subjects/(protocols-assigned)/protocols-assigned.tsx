@@ -139,38 +139,56 @@ export function ProtocolsAssigned({
     });
   }, [setProtocolAssignedData, subject_id]);
 
+  let last_non_empty_index: number | null = null;
+
+  (Object.keys(missingLabRecordsMap) as LabTypes[]).forEach((labType, index) => {
+    if (missingLabRecordsMap[labType].length > 0) {
+      last_non_empty_index = index;
+    }
+  });
   return (
-    <div className="m-5 space-y-5">
-      <section id="protoAssignHeader" className="flex justify-between">
-        <div className="flex gap-2">
-          {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType) => (
-            <div
-              className={cn(
-                `${labType}-tooltip`,
-                "flex items-center gap-2 rounded-md border border-black px-5",
-                missingLabRecordsMap[labType].length ? "bg-red-200" : "hidden",
-              )}
-              key={labType}
-            >
-              <ExclamationTriangleIcon className="h-8" />
-              <p>{labType.toUpperCase()}</p>
-              <Tooltip className="z-10" anchorSelect={`.${labType}-tooltip`} place="bottom">
-                {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
-                protocols:
-                <ul className="list-disc pl-8">
-                  {missingLabRecordsMap[labType].map((protocol_id) => (
-                    <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
-                  ))}
-                </ul>
-              </Tooltip>
+    <div className="m-5 space-y-3">
+      <div id="protoAssignHeader" className="flex justify-between">
+        {last_non_empty_index && (
+          <div className="flex items-start rounded-md border border-red-500 bg-gray-100 p-2">
+            <div className="flex items-center">
+              <ExclamationTriangleIcon className="h-7 text-red-500" />
             </div>
-          ))}
-        </div>
-        <div className="flex gap-2">
+            {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
+              <div
+                className={cn(
+                  `${labType}-tooltip`,
+                  "flex items-center",
+                  missingLabRecordsMap[labType].length ? "text-red-500" : "hidden",
+                )}
+                key={labType}
+              >
+                {index === last_non_empty_index || index == Object.keys(missingLabRecordsMap).length - 1 ? (
+                  <div className="text-sm">{labType.toUpperCase()}</div>
+                ) : (
+                  <div className="flex flex-row">
+                    <div className="text-sm">{labType.toUpperCase()}</div>
+                    <div className="lg:mx-5 lg:border-l lg:border-red-500"></div>
+                  </div>
+                )}
+                <Tooltip className="z-10" anchorSelect={`.${labType}-tooltip`} place="bottom">
+                  {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
+                  protocols:
+                  <ul className="list-disc pl-8">
+                    {missingLabRecordsMap[labType].map((protocol_id) => (
+                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                    ))}
+                  </ul>
+                </Tooltip>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="flex items-end justify-end gap-2">
           <ContactsButton subjectID={subject_id} />
           <ADRCButton />
         </div>
-      </section>
+      </div>
       <section id="protoAssignTable">
         <DataTable<ProtoAssignedData>
           editable

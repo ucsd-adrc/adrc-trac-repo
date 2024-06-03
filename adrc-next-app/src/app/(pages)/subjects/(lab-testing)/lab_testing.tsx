@@ -182,7 +182,7 @@ function TableWrapper({
         <ExclamationTriangleIcon
           className={cn(
             `${tooltipName} h-8 rounded-md border border-black px-5`,
-            missingLabRecordProtocolsList.length ? "bg-red-200" : "hidden",
+            missingLabRecordProtocolsList.length ? "bg-red-200" : "bg-blue-200",
           )}
         />
       </h1>
