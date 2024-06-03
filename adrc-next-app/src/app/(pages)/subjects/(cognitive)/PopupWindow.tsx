@@ -172,7 +172,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="mmse"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -194,7 +194,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -207,7 +207,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca_mis"
             labelPrompt="MoCA MIS"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -221,7 +221,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="t_moca"
             labelPrompt="T-MoCA"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -244,7 +244,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="drs"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -264,7 +264,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="cdr_glob"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
