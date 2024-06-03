@@ -76,26 +76,26 @@ FROM
 	%s
 `, schedulingBeataViewname)
 
-var beataAlgorithmQueryByID = fmt.Sprintf(`
+var beataAlgorithm = fmt.Sprintf(`
 SELECT
 	adrcid,
 	last_name,
 	first_name,
 	yr_in_study,
-	COALESCE(nurse_first_name, '')				AS nurse_first_name,
+	COALESCE(nurse_first_name, '')					AS nurse_first_name,
 	exam,
-	COALESCE(md, '')							AS md,
+	COALESCE(md, '')								AS md,
 	neuro,
-	COALESCE(psychometrist, '') 				AS psychometrist,
+	COALESCE(psychometrist, '') 					AS psychometrist,
 	psych_date,
-	COALESCE(subject_status_description, '')	AS subject_status_description,
-	COALESCE(referral_source_combo, '')			AS referral_source_combo,
-	COALESCE(facilitating_program_combo, '') 	AS facilitating_program_combo,
-	COALESCE(clinical_impression, '')			AS clinical_impression,
-	CONCAT('"', last_dx, '"')					AS last_dx,
+	COALESCE(subject_status_description, '')		AS subject_status_description,
+	COALESCE(referral_source_combo, '')				AS referral_source_combo,
+	COALESCE(facilitating_program_combo, '') 		AS facilitating_program_combo,
+	COALESCE(clinical_impression, '')				AS clinical_impression,
+	CONCAT('"', last_dx, '"')						AS last_dx,
 	subject_id,
 	expr1,
-	COALESCE(hispanic, '')						AS hispanic,
+	COALESCE(hispanic, '')							AS hispanic,
 	initial_contact_date,
 	enrollment_date,
 	demographic_agree_to_release_address_to_driver,
@@ -134,7 +134,7 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
-		query = beataAlgorithmQueryByID
+		query = beataAlgorithm
 	}
 
 	return client.DBClient.DB().Select(dest, query)
