@@ -79,7 +79,7 @@ type QryBeataAlgorithm struct {
 	InitialContactDate            NullDate  `json:"initial_contact_date"`
 	EnrollmentDate                NullDate  `json:"enrollment_date"`
 	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
-	VisitTransportationProvided   Bool      `json:"visit_transportation_provided"`
+	VisitTransportationProvided   NullBool  `json:"visit_transportation_provided"`
 }
 
 type QueryAccessor[T any] interface {
