@@ -272,68 +272,6 @@ export const PopupWindow: React.FC<{
             onBlur={changeHandler}
           />
         </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="date"
-            labelName="lm_date"
-            labelPrompt="Logical Memory - Immediate"
-            labelStyles="w-[13rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            className="flex flex-1 gap-0"
-          />
-          <FormField
-            inputType="text"
-            labelName="lm_immediate_recall"
-            labelPrompt=""
-            inputStyles="text-sm border shadow-sm"
-            className="flex flex-1"
-            onBlur={changeHandler}
-          />
-        </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="text"
-            labelName="lm_delayed_recall"
-            labelPrompt="Logical Memory - Delayed"
-            labelStyles="w-[13rem] text-sm mr-2"
-            inputStyles="text-sm border shadow-sm ml-36"
-            onBlur={changeHandler}
-            className="flex flex-1 gap-0"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="date"
-            labelName="cs_date"
-            labelPrompt="Craft Story - Immediate"
-            labelStyles="w-[13rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            className="flex flex-1 gap-0"
-          />
-          <FormField
-            inputType="text"
-            labelName="cs_immediate_recall"
-            labelPrompt=""
-            inputStyles="text-sm border shadow-sm"
-            className="flex flex-1"
-            onBlur={changeHandler}
-          />
-        </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="text"
-            labelName="cs_delayed_recall"
-            labelPrompt="Craft Story - Delayed"
-            labelStyles="w-[13rem] text-sm mr-2"
-            inputStyles="text-sm border shadow-sm ml-36"
-            onBlur={changeHandler}
-            className="flex flex-1 gap-0"
-          />
-        </div>
       </div>
     </div>
   );
