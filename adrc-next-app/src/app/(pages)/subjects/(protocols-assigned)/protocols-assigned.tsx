@@ -150,9 +150,9 @@ export function ProtocolsAssigned({
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex justify-between">
         {last_non_empty_index && (
-          <div className="flex items-start rounded-md border border-red-500 bg-gray-100 p-2">
+          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 p-2">
             <div className="flex items-center">
-              <ExclamationTriangleIcon className="h-7 text-red-500" />
+              <ExclamationTriangleIcon className="h-7 text-red-500 pr-5" />
             </div>
             {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
               <div
@@ -168,7 +168,7 @@ export function ProtocolsAssigned({
                 ) : (
                   <div className="flex flex-row">
                     <div className="text-sm">{labType.toUpperCase()}</div>
-                    <div className="lg:mx-5 lg:border-l lg:border-red-500"></div>
+                    <div className="mx-5 border-l border-red-500"></div>
                   </div>
                 )}
                 <Tooltip className="z-10" anchorSelect={`.${labType}-tooltip`} place="bottom">
