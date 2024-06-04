@@ -150,28 +150,19 @@ export function ProtocolsAssigned({
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex justify-between">
         {last_non_empty_index && (
-          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 p-2">
-            <div className="flex items-center">
-              <ExclamationTriangleIcon className="h-7 text-red-500 pr-5" />
-            </div>
+          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 px-1">
+            <ExclamationTriangleIcon className="h-7 px-2 text-red-500" />
             {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
               <div
                 className={cn(
                   `${labType}-tooltip`,
-                  "flex items-center",
-                  missingLabRecordsMap[labType].length ? "text-red-500" : "hidden",
+                  "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0",
+                  missingLabRecordsMap[labType].length ? "bg-gray-100 text-red-500 hover:brightness-95" : "hidden",
                 )}
                 key={labType}
               >
-                {index === last_non_empty_index || index == Object.keys(missingLabRecordsMap).length - 1 ? (
-                  <div className="text-sm">{labType.toUpperCase()}</div>
-                ) : (
-                  <div className="flex flex-row">
-                    <div className="text-sm">{labType.toUpperCase()}</div>
-                    <div className="mx-5 border-l border-red-500"></div>
-                  </div>
-                )}
-                <Tooltip className="z-10" anchorSelect={`.${labType}-tooltip`} place="bottom">
+                {labType.toUpperCase()}
+                <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="bottom">
                   {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
                   protocols:
                   <ul className="list-disc pl-8">
