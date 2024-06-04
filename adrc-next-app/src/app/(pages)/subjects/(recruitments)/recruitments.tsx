@@ -50,7 +50,7 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
               columns={ContactsLogColumns()}
               editable={true}
               component={ContactsLogPopup}
-              className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
+              // className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
             />
           </div>
         </div>
