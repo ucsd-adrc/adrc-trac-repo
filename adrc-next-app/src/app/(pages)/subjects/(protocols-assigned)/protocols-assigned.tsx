@@ -150,19 +150,19 @@ export function ProtocolsAssigned({
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
         {last_non_empty_index && (
-          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 px-1">
-            <ExclamationTriangleIcon className="h-7 px-2 text-red-500" />
+          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">
+            <ExclamationTriangleIcon className="h-7 px-2 " />
             {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
               <div
                 className={cn(
                   `${labType}-tooltip`,
-                  "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0",
-                  missingLabRecordsMap[labType].length ? "bg-gray-100 text-red-500 hover:brightness-95" : "hidden",
+                  "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0 last:rounded-r-md hover:bg-red-200",
+                  !missingLabRecordsMap[labType].length && "hidden",
                 )}
                 key={labType}
               >
                 {labType.toUpperCase()}
-                <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="bottom">
+                <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="right">
                   {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
                   protocols:
                   <ul className="list-disc pl-8">
