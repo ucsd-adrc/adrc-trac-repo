@@ -148,7 +148,7 @@ export function ProtocolsAssigned({
   });
   return (
     <div className="m-5 space-y-3">
-      <div id="protoAssignHeader" className="flex justify-between">
+      <div id="protoAssignHeader" className="flex">
         {last_non_empty_index && (
           <div className="flex items-center rounded-md border border-red-500 bg-gray-100 px-1">
             <ExclamationTriangleIcon className="h-7 px-2 text-red-500" />
@@ -175,7 +175,7 @@ export function ProtocolsAssigned({
             ))}
           </div>
         )}
-        <div className="flex items-end justify-end gap-2">
+        <div className="ml-auto flex gap-2">
           <ContactsButton subjectID={subject_id} />
           <ADRCButton />
         </div>
