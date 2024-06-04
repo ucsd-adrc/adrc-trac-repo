@@ -5,6 +5,7 @@ import DataTable from "@/components/ui/DataTable";
 import { useEffect, useMemo, useState } from "react";
 import { COMBOS, ENDPOINTS, CHECK_OPTIONS_EXCLUDE_MAP } from "@/app/constants";
 import {
+  DefaultContactsLogData,
   ContactsLogData,
   DefaultMedRecordData,
   DefaultRecruitmentInfoData,
@@ -24,6 +25,21 @@ import { ContactsLogPopup } from "./contactsLogPopup";
 
 export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
+  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
+
+  useEffect(() => {
+    getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
+      // getDataByID returns defaultData if response is empty (useful for form pages)
+      // empty results should be displayed as such by tables though
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsLogData])) {
+        setContactsLogData([]);
+        return;
+      }
+
+      // do a deep copy to ensure states track separate references
+      setContactsLogData(responseData);
+    });
+  }, [subjectID, open]);
 
   return (
     <div>
@@ -46,11 +62,13 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
             </div>
 
             <DataTable<ContactsLogData>
-              initialData={[]}
+              initialData={contactsLogData}
               columns={ContactsLogColumns()}
               editable={true}
+              endpoint={ENDPOINTS.contacts_log}
               component={ContactsLogPopup}
-              // className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
+              subjectID={subjectID}
+              defaultData={DefaultContactsLogData}
             />
           </div>
         </div>

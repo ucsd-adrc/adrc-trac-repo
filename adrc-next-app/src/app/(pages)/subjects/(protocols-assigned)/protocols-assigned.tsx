@@ -27,9 +27,7 @@ import FormField from "@/components/ui/formfield";
 export function ADRCButton() {
   return (
     <Dialog>
-      <DialogTrigger>
-        <button className="btn btn-padding self-end">ADRC #</button>
-      </DialogTrigger>
+      <DialogTrigger className="btn btn-padding self-end">ADRC #</DialogTrigger>
       <DialogContent className="flex flex-col space-x-2">
         <DialogHeader>
           <DialogTitle>ADRC #</DialogTitle>
