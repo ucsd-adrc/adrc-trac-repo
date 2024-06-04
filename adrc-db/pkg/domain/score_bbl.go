@@ -24,7 +24,7 @@ type ScoreBbl struct {
 	Cdr_glob                  NullInt64  `tbl:"tbl_visits" json:"cdr_glob"`
 	Neuro_date                NullDate   `tbl:"tbl_visits" json:"neuro_date"`
 	Neuro_dx                  NullString `tbl:"tbl_visits" json:"neuro_dx"`
-	Visit_date                NullDate   `tbl:"tbl_visits" json:"visit_date"`
+	Visit_date                NullString `tbl:"tbl_visits" json:"visit_date"`
 	Lm_date                   NullDate   `tbl:"tbl_visits" json:"lm_date"`
 	Lm_immediate_recall       NullInt64  `tbl:"tbl_visits" json:"lm_immediate_recall"`
 	Lm_delayed_recall         NullInt64  `tbl:"tbl_visits" json:"lm_delayed_recall"`

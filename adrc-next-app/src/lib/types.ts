@@ -551,6 +551,7 @@ export const DefaultCognitiveData = {
   cog_comment: "",
   moca_mis: 0,
   t_moca: 0,
+  neuro_dx_other: "",
 };
 export type CognitiveData = typeof DefaultCognitiveData;
 
