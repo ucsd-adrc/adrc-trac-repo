@@ -35,7 +35,7 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
 	}
 
-	var results []T
+	var results []T = []T{}
 	if err := handler.queryClient.ReadByID(&results, id); err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetQueryRenderer[T](results))
