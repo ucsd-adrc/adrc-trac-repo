@@ -58,24 +58,24 @@ func TestLongitudinalClient_Update(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "[1 date update check] id:1 (subject_referred_status_date => testDate): success",
+			name:           "[1 date update check] id:1 (demographic_consent_version_date => testDate): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{NiaStatusDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expectedFields: map[string]interface{}{"subject_referred_status_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			longitudinal:   domain.Longitudinal{Demographic_consent_version_date: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"demographic_consent_version_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:        false,
 		},
 		{
-			name:           "[1 idempotency check] id:1 (subject_referred_status_date => testDate): success",
+			name:           "[1 idempotency check] id:1 (demographic_consent_version_date => testDate): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{NiaStatusDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expectedFields: map[string]interface{}{"subject_referred_status_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			longitudinal:   domain.Longitudinal{Demographic_consent_version_date: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields: map[string]interface{}{"demographic_consent_version_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:        false,
 		},
 		{
-			name:           "[1 cleanup \\ reset] id:1 (subject_referred_status_date => ''): success",
+			name:           "[1 cleanup \\ reset] id:1 (demographic_consent_version_date => ''): success",
 			id:             1,
-			longitudinal:   domain.Longitudinal{NiaStatusDate: domain.NullDate{}},
-			expectedFields: map[string]interface{}{"subject_referred_status_date": domain.NullDate{}},
+			longitudinal:   domain.Longitudinal{Demographic_consent_version_date: domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			expectedFields: map[string]interface{}{"demographic_consent_version_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
 			wantErr:        false,
 		},
 		{
@@ -165,7 +165,7 @@ func TestLongitudinalClient_Create(t *testing.T) {
 	}{
 		{
 			name:         "Subject 1 - longitudinal entry (valid - default\\blank)",
-			longitudinal: domain.Longitudinal{NiaStatusReason: domain.NewNullString("Yes"), FirstName: "Jonathan", LastName: "Joestar"},
+			longitudinal: domain.Longitudinal{Feedback_to: domain.NewNullString("Yes"), FirstName: "Jonathan", LastName: "Joestar"},
 			wantErr:      false,
 		},
 	}
@@ -173,7 +173,7 @@ func TestLongitudinalClient_Create(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_subject_referred"); err != nil {
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			got, err := longitudinalClient.Create(tc.longitudinal)
