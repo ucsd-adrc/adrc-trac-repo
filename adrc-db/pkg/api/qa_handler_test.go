@@ -20,24 +20,35 @@ func TestQueryByIdHandler_GetSubjectReferredLabCount(t *testing.T) {
 		id             int64
 		expectedFields map[string]interface{}
 		wantErr        bool
+		wantEmpty      bool
 	}{
+		{
+			name:           "GET id 1",
+			id:             1,
+			expectedFields: map[string]interface{}{"subject_id": int64(1)},
+			wantErr:        false,
+			wantEmpty:      true,
+		},
 		{
 			name:           "GET id 39",
 			id:             39,
 			expectedFields: map[string]interface{}{"subject_id": int64(39)},
 			wantErr:        false,
+			wantEmpty:      false,
 		},
 		{
 			name:           "GET id 624",
 			id:             624,
 			expectedFields: map[string]interface{}{"subject_id": int64(624)},
 			wantErr:        false,
+			wantEmpty:      false,
 		},
 		{
 			name:           "GET id 0 (empty)",
 			id:             0,
 			expectedFields: map[string]interface{}{},
 			wantErr:        false,
+			wantEmpty:      false,
 		},
 	}
 
@@ -54,7 +65,7 @@ func TestQueryByIdHandler_GetSubjectReferredLabCount(t *testing.T) {
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
+			ValidateHandlerResponseV4[T](res, tc.expectedFields, tc.wantErr, tc.wantEmpty, t)
 		})
 	}
 }
