@@ -16,8 +16,6 @@ SELECT
 	primary_investigator_id,
 	secondary_investigator_id,
 	status_combo,
-	start_date,
-	end_date,
 	title,
 	abbreviation
 `
