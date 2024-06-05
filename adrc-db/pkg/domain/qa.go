@@ -58,28 +58,28 @@ type QrySchedulingBeata struct {
 }
 
 type QryBeataAlgorithm struct {
-	AdrcID                        NullInt64 `json:"adrcid"`
-	LastName                      string    `json:"last_name"`
-	FirstName                     string    `json:"first_name"`
-	YrInStudy                     NullInt64 `json:"yr_in_study"`
-	NurseFirstName                string    `json:"nurse_first_name"`
-	Exam                          NullDate  `json:"exam"`
-	MD                            string    `json:"md"`
-	Neuro                         NullDate  `json:"neuro"`
-	Psychometrist                 string    `json:"psychometrist"`
-	PsychDate                     NullDate  `json:"psych_date"`
-	SubjectStatusDescription      string    `json:"subject_status_description"`
-	ReferralSourceCombo           string    `json:"referral_source_combo"`
-	FacilitatingProgramCombo      string    `json:"facilitating_program_combo"`
-	ClinicalImpression            string    `json:"clinical_impression"`
-	LastDx                        string    `json:"last_dx"`
-	SubjectID                     int64     `json:"subject_id"`
-	Expr1                         float64   `json:"expr1"`
-	Hispanic                      string    `json:"hispanic"`
-	InitialContactDate            NullDate  `json:"initial_contact_date"`
-	EnrollmentDate                NullDate  `json:"enrollment_date"`
-	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
-	VisitTransportationProvided   NullBool  `json:"visit_transportation_provided"`
+	AdrcID                        NullInt64  `json:"adrcid"`
+	LastName                      NullString `json:"last_name"`
+	FirstName                     NullString `json:"first_name"`
+	YrInStudy                     NullInt64  `json:"yr_in_study"`
+	NurseFirstName                NullString `json:"nurse_first_name"`
+	Exam                          NullDate   `json:"exam"`
+	MD                            NullString `json:"md"`
+	Neuro                         NullDate   `json:"neuro"`
+	Psychometrist                 NullString `json:"psychometrist"`
+	PsychDate                     NullDate   `json:"psych_date"`
+	SubjectStatusDescription      NullString `json:"subject_status_description"`
+	ReferralSourceCombo           NullString `json:"referral_source_combo"`
+	FacilitatingProgramCombo      NullString `json:"facilitating_program_combo"`
+	ClinicalImpression            NullString `json:"clinical_impression"`
+	LastDx                        NullString `json:"last_dx"`
+	SubjectID                     int64      `json:"subject_id"`
+	Expr1                         float64    `json:"expr1"`
+	Hispanic                      NullString `json:"hispanic"`
+	InitialContactDate            NullDate   `json:"initial_contact_date"`
+	EnrollmentDate                NullDate   `json:"enrollment_date"`
+	AgreeToReleaseAddressToDriver NullBool   `json:"demographic_agree_to_release_address_to_driver"`
+	VisitTransportationProvided   NullBool   `json:"visit_transportation_provided"`
 }
 
 type QueryAccessor[T any] interface {
