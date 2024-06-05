@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -10,10 +10,6 @@ export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   newRow: CognitiveData;
 }> = ({ changeHandler, newRow }) => {
-  useEffect(() => {
-    console.log(newRow);
-  });
-
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
@@ -29,17 +25,13 @@ export const PopupWindow: React.FC<{
     COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
     switch (COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol]) {
-      case "Memory screening": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening);
+      case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
-      }
       case "Outside medical records":
       case "Self-report/interviewer impression":
       case "Affiliated study":
-      case "Annual registry refresh": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options);
+      case "Annual registry refresh":
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
       default:
         return [];
     }
@@ -69,6 +61,7 @@ export const PopupWindow: React.FC<{
               defaultValue={newRow.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
+              byID
               onChange={changeHandler}
               className="grid flex-1"
             />
@@ -80,6 +73,7 @@ export const PopupWindow: React.FC<{
                 labelName="cog_comment"
                 labelPrompt="Comment"
                 className="grid gap-1"
+                inputStyles="text-sm border shadow-sm"
                 onBlur={changeHandler}
               />
             </div>
@@ -93,7 +87,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-row">
           <div className="ml-52 w-[9rem] font-bold">Date</div>
-          <div className="w-[13rem] ml-2 font-bold">Value</div>
+          <div className="ml-2 w-[13rem] font-bold">Value</div>
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
@@ -141,6 +135,7 @@ export const PopupWindow: React.FC<{
               labelName="neuro_comment"
               labelPrompt=""
               labelStyles="w-[1rem]"
+              inputStyles="text-sm border shadow-sm"
               onBlur={changeHandler}
             />
           )}
@@ -177,7 +172,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="mmse"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -199,7 +194,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -212,7 +207,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca_mis"
             labelPrompt="MoCA MIS"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -226,7 +221,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="t_moca"
             labelPrompt="T-MoCA"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -249,7 +244,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="drs"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -269,7 +264,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="cdr_glob"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -328,7 +323,7 @@ export const PopupWindow: React.FC<{
             onBlur={changeHandler}
           />
         </div>
-        <div className="flex flex-row flex-1 gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="cs_delayed_recall"

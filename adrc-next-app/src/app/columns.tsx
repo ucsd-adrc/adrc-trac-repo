@@ -879,7 +879,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -895,7 +895,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -911,7 +911,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -927,7 +927,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -943,7 +943,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -959,7 +959,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },

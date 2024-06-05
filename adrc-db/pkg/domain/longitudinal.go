@@ -22,9 +22,6 @@ type Longitudinal struct {
 	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
 	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
 	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
-	NiaStatus                                          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
-	NiaStatusReason                                    NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
-	NiaStatusDate                                      NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
 	Subject_status_adrc_xfer                           NullBool   `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
 	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
 	SchedulingNotes                                    NullString `tbl:"tbl_subject" json:"scheduling_notes"`
@@ -46,7 +43,6 @@ type LongitudinalAccessor interface {
 	Update(id int64, longitudinal Longitudinal, fields []string) (Longitudinal, error)
 	Create(longitudinal Longitudinal) (int64, error)
 	DeleteByID(id int64) error
-	DeleteBySubjectID(subjID int64) error
 }
 
 func GetLongitudinalRenderer(longitudinal []Longitudinal) render.Renderer {

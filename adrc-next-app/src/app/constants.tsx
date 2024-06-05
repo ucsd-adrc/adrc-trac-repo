@@ -30,6 +30,7 @@ export const ENDPOINTS = {
   participant: `${BASE_URL}/participant`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
+  contacts_log: `${BASE_URL}/contacts_log`,
 } as const;
 
 export const COMBOS = {
@@ -310,7 +311,7 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 }: {
   dual_lang_testing_required: boolean;
 }) => ({
-  dual_lang_testing_required: {
+  dual_language_testing_required: {
     label: "Dual Language Testing Required",
     checked: dual_lang_testing_required,
   },

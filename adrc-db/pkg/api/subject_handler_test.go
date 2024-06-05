@@ -153,7 +153,7 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 		bulkInsertSubjects[i] = subject
 
 		subject.ID = int64(i + 1)
-		subject.Initials = domain.NewNullString(string(string(strconv.Itoa(i + 1))[0]))
+		subject.Initials = domain.NewNullString(string(strconv.Itoa(i + 1)[0]))
 		bulkInsertedSubjects[i] = subject
 	}
 
