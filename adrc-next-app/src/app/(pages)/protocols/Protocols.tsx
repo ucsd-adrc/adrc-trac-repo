@@ -61,33 +61,10 @@ function Header({
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
-  const leftFields = (
-    <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
-      <div className="flex flex-col flex-wrap gap-3">
-        <div className="flex flex-1 flex-row gap-3">
-          <FormField
-            inputType="text"
-            labelName="title"
-            labelPrompt="Formal Protocol Title"
-            labelStyles="text-sm"
-            inputStyles="text-sm"
-            className="grid flex-1 gap-1"
-            defaultValue={currProtocol.title}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-          />
-          <FormField
-            inputType="text"
-            labelName="abbreviation"
-            labelPrompt="Working Protocol Title"
-            labelStyles="text-sm"
-            inputStyles="text-sm"
-            className="grid flex-1 gap-1"
-            defaultValue={currProtocol.abbreviation}
-            onBlur={changeHandler}
-            onKeyDown={changeHandler}
-          />
-        </div>
+  const welcomeHeader = (
+    <div className="flex flex-col gap-5">
+      <div className="text-center text-3xl font-bold text-white">Welcome to Protocols</div>
+      <div className="mx-80 flex flex-row items-center gap-8">
         <div id="protocolSearch" className="flex flex-1">
           <FormField
             inputType="text"
@@ -103,13 +80,49 @@ function Header({
           />
           {protocolDataList}
         </div>
+        <div>
+          <button className="btn btn-padding w-fit text-sm">Add New Protocol</button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const leftFields = (
+    <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
+      <div className="flex flex-col flex-wrap gap-3">
+        <div className="flex flex-1 flex-row gap-3">
+          <FormField
+            readOnly
+            inputType="text"
+            labelName="title"
+            labelPrompt="Formal Protocol Title"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
+            defaultValue={currProtocol.title}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+          />
+          <FormField
+            readOnly
+            inputType="text"
+            labelName="abbreviation"
+            labelPrompt="Working Protocol Title"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
+            defaultValue={currProtocol.abbreviation}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+          />
+        </div>
       </div>
     </section>
   );
 
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-row gap-2">
+      <div className="flex flex-1 flex-row gap-2">
         <FormField
           readOnly
           inputType="number"
@@ -120,47 +133,50 @@ function Header({
           className="grid flex-1 gap-1"
           defaultValue={currProtocol.id}
         />
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="prof_id"
+          labelPrompt="Prof ID"
+          className="grid flex-1 gap-1"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          onChange={changeHandler}
+        />
+      </div>
+      <div className="flex flex-1 flex-row gap-2">
         <Dropdown
-          labelName="status_combo"
-          labelPrompt="Status"
+          labelName="protocol_status_combo"
+          labelPrompt="Protocol Status"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
           inputStyles="text-sm"
           datalist={COMBO_ENUM_MAP.combo_protocol_status}
-          defaultValue={currProtocol.status_combo}
           onChange={changeHandler}
         />
-      </div>
-      <div className="flex flex-row gap-2">
         <FormField
+          readOnly
           inputType="date"
-          labelName="start_date"
-          labelPrompt="Start Date"
+          labelName="protocol_status_date"
+          labelPrompt="Protocol Status Change Date"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
           inputStyles="text-sm"
-          defaultValue={currProtocol.start_date}
-          onBlur={changeHandler}
           onChange={changeHandler}
-          onKeyDown={changeHandler}
-        />
-        <FormField
-          inputType="date"
-          labelName="end_date"
-          labelPrompt="End Date"
-          labelStyles="text-sm"
-          inputStyles="text-sm"
-          className="grid flex-1 gap-1"
-          defaultValue={currProtocol.end_date}
-          onBlur={changeHandler}
-          onChange={changeHandler}
-          onKeyDown={changeHandler}
         />
       </div>
     </div>
   );
 
-  return <HeaderComponent leftFields={leftFields} rightFields={rightFields} />;
+  return (
+    <HeaderComponent
+      leftFields={leftFields}
+      rightFields={rightFields}
+      welcomeHeader={welcomeHeader}
+      dataID={currProtocol.id}
+      protocolStaffHeader
+    />
+  );
 }
 
 export default function Protocols({
@@ -208,13 +224,17 @@ export default function Protocols({
         setIndex={setIndexState}
         changeHandler={handleChange}
       />
-      <Navigator<ALLOWED_PROTOCOL_TABS>
-        id={currProtocol.id}
-        defaultTab={currProtocol.id ? "Protocol Info" : ""}
-        tabMappings={PROTOCOL_TABS}
-        className="px-5"
-        selectionClass="mt-5 p-5"
-      />
+      {currProtocol.id ? (
+        <Navigator<ALLOWED_PROTOCOL_TABS>
+          id={currProtocol.id}
+          defaultTab={currProtocol.id ? "Protocol Info" : ""}
+          tabMappings={PROTOCOL_TABS}
+          className="px-5"
+          selectionClass="mt-5 p-5"
+        />
+      ) : (
+        ""
+      )}
     </main>
   );
 }

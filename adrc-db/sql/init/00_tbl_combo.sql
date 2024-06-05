@@ -766,7 +766,8 @@ ALTER TABLE adrc.combo_subject_consent_version
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_subject_consent_version (enum)
-VALUES  ('HRPP 080012 Version 0'),
+VALUES  (''),
+        ('HRPP 080012 Version 0'),
         ('HRPP 080012 Version 1 (April 2016)'),
         ('HRPP 080012 Version 2 (September 2016)'),
         ('HRPP 080012 Version 3 (March 2017)'),
