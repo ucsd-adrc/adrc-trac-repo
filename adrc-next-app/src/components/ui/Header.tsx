@@ -5,7 +5,7 @@ export function HeaderComponent({
   rightFields,
   welcomeHeader,
   dataID,
-  protocolStaffHeader, // temporarily here until all headers implemented
+  protocolStaffHeader,
 }: {
   leftFields: JSX.Element;
   rightFields: JSX.Element;
