@@ -553,7 +553,6 @@ export const DefaultCognitiveData = {
   cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
-  neuro_dx_other: "",
 };
 export type CognitiveData = typeof DefaultCognitiveData 
 
