@@ -23,8 +23,7 @@ SET
     ftd_forms                                           =  "FTD_forms",
     dlb_forms                                           =  "DLB_forms",
     another_affiliated_center                           =  "AnotherAffiliatedCenter",
-    transferred_to_and_from                             =  "TransferredToAndFrom",
-
+    transferred_to_and_from                             =  "TransferredToAndFrom"
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
