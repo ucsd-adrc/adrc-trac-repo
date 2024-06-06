@@ -29,6 +29,7 @@ SELECT
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	A.referral_source_combo             AS referral_source_combo,
+	A.consent_date,
 	C.referring_physician_name          AS referring_physician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
@@ -53,19 +54,20 @@ SELECT
 	A.id,
 	A.create_date,
 	A.create_by,
-	A.subject_id                                    AS subject_id,
-	COALESCE(A.protocol_id, 0)                      AS protocol_id,
-	A.subject_referred_status_date                  AS subject_referred_status_date,
-	COALESCE(A.subject_referred_status_combo, '')   AS subject_referred_status_combo,
-	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
-	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
-	COALESCE(A.protocol_key, '')										AS protocol_key,
-	COALESCE(A.referral_source_combo, '')           AS referral_source_combo,				
-	C.adrcid                         								AS adrcid,
-	C.first_name                        						AS first_name,
-	C.last_name                         						AS last_name
+	A.subject_id                                    						AS subject_id,
+	COALESCE(A.protocol_id, 0)                      						AS protocol_id,
+	A.subject_referred_status_date                  						AS subject_referred_status_date,
+	COALESCE(A.subject_referred_status_combo, '')   						AS subject_referred_status_combo,
+	COALESCE(A.subject_referred_status_reason, '')  						AS subject_referred_status_reason,
+	COALESCE(A.subject_referred_status_comment, '') 						AS subject_referred_status_comment,
+	COALESCE(A.protocol_key, '')																AS protocol_key,
+	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,
+	A.consent_date,				
+	B.adrcid                         														AS adrcid,
+	B.first_name                        												AS first_name,
+	B.last_name                         												AS last_name
 FROM        %s as A
-LEFT JOIN   %s as C ON A.subject_id = C.id
+LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       A.subject_id = $1
 ORDER BY    A.protocol_id
 `, subjectReferredTablename, subjectTablename)
@@ -144,7 +146,9 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 // Create implements domain.subjectReferredAccessor.
 // Return ID of subjectReferred inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
+func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (domain.SubjectReferred, error) {
+	emptySubjectReferred := domain.SubjectReferred{}
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
@@ -155,10 +159,12 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 		protocolTablename:        {{"id", "protocol_id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("subjectReferredClient.Create: %s", err)
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	id := newIDMap[subjectReferredTablename]
+
+	return client.readByID(id)
 }
 
 // Need to test

@@ -707,7 +707,8 @@ ALTER TABLE adrc.combo_yes_no_na
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_yes_no_na (enum)
-VALUES  ('No'),
+VALUES  (''),
+        ('No'),
         ('Yes'),
         ('N/A');
 
@@ -724,7 +725,8 @@ ALTER TABLE adrc.combo_feedback_letter_sent
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_feedback_letter_sent (enum)
-VALUES  ('No'),
+VALUES  (''),
+        ('No'),
         ('Yes'),
         ('Unknown'),
         ('Ready');
@@ -742,7 +744,8 @@ ALTER TABLE adrc.combo_yes_no_maybe
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_yes_no_maybe (enum)
-VALUES  ('No'),
+VALUES  (''),
+        ('No'),
         ('Yes'),
         ('Maybe'),
         ('Unknown');
@@ -763,7 +766,8 @@ ALTER TABLE adrc.combo_subject_consent_version
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_subject_consent_version (enum)
-VALUES  ('HRPP 080012 Version 0'),
+VALUES  (''),
+        ('HRPP 080012 Version 0'),
         ('HRPP 080012 Version 1 (April 2016)'),
         ('HRPP 080012 Version 2 (September 2016)'),
         ('HRPP 080012 Version 3 (March 2017)'),
@@ -1055,7 +1059,8 @@ ALTER TABLE adrc.combo_accepted_rejected
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_accepted_rejected (enum)
-VALUES  ('Accepted'),
+VALUES  (''),
+        ('Accepted'),
         ('Rejected');
 
 CREATE TABLE adrc.combo_coordinator_location
@@ -1071,7 +1076,8 @@ ALTER TABLE adrc.combo_coordinator_location
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_coordinator_location (enum)
-VALUES  ('La Jolla ADRC'),
+VALUES  (''),
+        ('La Jolla ADRC'),
         ('Home'),
         ('non-ADRC Facility'),
         ('South Bay Clinic (in-person)'),
@@ -1092,7 +1098,8 @@ ALTER TABLE adrc.combo_md_location
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_md_location (enum)
-VALUES  ('La Jolla ADRC'),
+VALUES  (''),
+        ('La Jolla ADRC'),
         ('Home'),
         ('non-ADRC Facility'),
         ('South Bay B8 only'),
@@ -1113,7 +1120,8 @@ ALTER TABLE adrc.combo_psych_location
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_psych_location (enum)
-VALUES  ('La Jolla'),
+VALUES  (''),
+        ('La Jolla'),
         ('South Bay'),
         ('Home'),
         ('In person-other'),
@@ -1205,7 +1213,8 @@ ALTER TABLE adrc.combo_source_protocol
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_source_protocol (enum)
-VALUES  ('Memory screening'),
+VALUES  (''),
+        ('Memory screening'),
         ('Outside medical records'),
         ('Self-report/interviewer impression'),
         ('Affiliated study'),
@@ -1224,7 +1233,8 @@ ALTER TABLE adrc.combo_clinical_impression_options_memory_screening
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_clinical_impression_options_memory_screening (enum)
-VALUES  ('Normal for age'), 
+VALUES  (''),
+        ('Normal for age'), 
         ('Possible decline'), 
         ('Likely decline');
 
@@ -1241,7 +1251,8 @@ ALTER TABLE adrc.combo_clinical_impression_options
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_clinical_impression_options (enum)
-VALUES  ('Normal- no concern'),
+VALUES  (''),
+        ('Normal- no concern'),
         ('Normal- with concerns'),
         ('MCI'),
         ('Dementia unspecified'),

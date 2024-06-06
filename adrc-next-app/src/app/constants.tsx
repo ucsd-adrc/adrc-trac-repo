@@ -28,6 +28,10 @@ export const ENDPOINTS = {
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
   participant: `${BASE_URL}/participant`,
+  subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
+  procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
+  scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
+  contacts_log: `${BASE_URL}/contacts_log`,
 } as const;
 
 export const COMBOS = {
@@ -294,7 +298,7 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 }: {
   dual_lang_testing_required: boolean;
 }) => ({
-  dual_lang_testing_required: {
+  dual_language_testing_required: {
     label: "Dual Language Testing Required",
     checked: dual_lang_testing_required,
   },
@@ -570,6 +574,10 @@ export const REPORT_BUTTONS_MAILING = {
   tbl_subject_contacts_list: "",
 } as const;
 
+export const REPORT_QA = {
+  "Procedure Compliance": "/subject-reports/procedure-compliance",
+} as const;
+
 export const ENUM_COMBO_STAFF_TYPE = {
   1: "Unknown",
   2: "ADRC-Staff",
@@ -790,6 +798,12 @@ export const ENUM_COMBO_YES_NO_MAYBE = {
   4: "Unknown",
 };
 
+export const ENUM_COMBO_TRANSFER = {
+  0: "",
+  1: "Transferred to",
+  2: "Transferred from",
+};
+
 export const ENUM_COMBO_YES_NO_NA = {
   0: "No",
   1: "Yes",
@@ -845,16 +859,20 @@ export const ENUM_PSYCH_LOCATION = {
   5: "Remote Zoom",
 };
 
+export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
+
 export const RANGE_CHECKS = {
   t_moca: { min: 0, max: 22 },
   moca_mis: { min: 0, max: 15 },
   mmse: { min: 0, max: 30 },
   moca: { min: 0, max: 30 },
+  education_level: { min: 0, max: 20 },
 };
 
 export const REG_CHECKS = {
-  t_moca: "^(0?([0-9]|1[0-9]|2[0-2]))$",
-  moca_mis: "^(1[0-5]|[0-9])$",
-  mmse: "(30|[12]?[0-9]|0)",
-  moca: "(30|[12]?[0-9]|0)",
+  t_moca: "^(1?\\d|2[012])$",
+  moca_mis: "^(\\d|1[012345])$",
+  mmse: "^([12]?\\d|30)$",
+  moca: "^([12]?\\d|30)$",
+  education_level: "^(1?\\d|20)$",
 };
