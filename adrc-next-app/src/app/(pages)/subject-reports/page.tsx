@@ -142,7 +142,7 @@ function SchedulingBeata({ className }: { className?: string | undefined }) {
 function BeataAlgorithm({ className }: { className?: string | undefined }) {
   return (
     <button
-      title="download scheduling beata csv"
+      title="download beata algorithm csv"
       type="button"
       className={className}
       onClick={() => {
