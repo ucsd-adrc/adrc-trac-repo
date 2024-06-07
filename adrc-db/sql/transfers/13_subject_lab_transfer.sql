@@ -50,7 +50,7 @@ SELECT
     src.protocol_rec_id                 AS protocol_id,
     src."dateScheduled"::DATE           AS scheduled_date,
     src."dateExtracted"                 AS extracted_date,
-    src."ADRCvis"                       AS adrc_visit,
+    src."ADRCvis"::INTEGER              AS adrc_visit,
     src."ccsExtracted"                  AS ccs_extracted,
     src."CSFID"                         AS csf_sid,
     src."Analyzed"                      AS analyzed,
@@ -71,12 +71,12 @@ INSERT INTO adrc.tbl_subject_lab_pwv
     notes
 )
 SELECT
-    src.id              AS id,
-    src.subject_rec_id  AS subject_id,
-    src.protocol_rec_id AS protocol_id,
-    src.datepwv         AS test_date,
-    src."ADRCvis"       AS adrc_visit,
-    src."Notes"         AS notes
+    src.id                 AS id,
+    src.subject_rec_id     AS subject_id,
+    src.protocol_rec_id    AS protocol_id,
+    src.datepwv            AS test_date,
+    src."ADRCvis"::INTEGER AS adrc_visit,
+    src."Notes"            AS notes
 FROM transfer.tbl_subject_lab_pwv AS src;
 SELECT SETVAL('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
 

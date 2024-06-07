@@ -258,6 +258,18 @@ export default function Registry({ subjectID }: { subjectID: number }) {
       <div className="rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Agreements</div>
         <div className="flex flex-row flex-wrap gap-3 pb-5 pt-3 lg:gap-10">
+          <FormField
+            inputType="date"
+            labelName="demographic_last_agreement_update_date"
+            labelPrompt="Last Updated"
+            labelStyles="w-fit text-sm pr-3"
+            inputStyles="w-[9rem] text-sm border shadow-sm"
+            defaultValue={registryData.demographic_last_agreement_update_date}
+            onBlur={changeHandler}
+            onChange={changeHandler}
+            onKeyDown={changeHandler}
+            className="flex flex-1 grid-flow-row flex-row"
+          />
           <Dropdown
             labelName="demographic_agree_outside_contact"
             labelPrompt="Agree to Outside Studies"
