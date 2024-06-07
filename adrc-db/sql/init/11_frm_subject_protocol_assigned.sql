@@ -22,3 +22,19 @@ BEFORE INSERT OR UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_ref
 FOR EACH ROW
 WHEN (NEW.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND NEW.consent_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_consent_date();
+
+CREATE OR REPLACE FUNCTION adrc.fn_set_status_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$ 
+BEGIN
+    NEW.subject_referred_status_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_status_date
+BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (OLD.subject_referred_status_combo IS DISTINCT FROM NEW.subject_referred_status_combo)
+EXECUTE FUNCTION adrc.fn_set_status_date();
