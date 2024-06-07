@@ -42,6 +42,9 @@ ADD COLUMN sympathy_letter_date_sent                                   DATE,
 ADD COLUMN demographic_procedure_agree_body_donation                   VARCHAR(255),
 ADD COLUMN path_id                                                     VARCHAR(255),
 ADD COLUMN non_adc_autopsy                                             BOOLEAN,
+ADD COLUMN patient_type                                                VARCHAR(255),
+ADD COLUMN patient_type_note                                           VARCHAR(255),
+ADD COLUMN mortuary_plans                                              VARCHAR(255),
 ADD COLUMN death_autopsy_notes                                         TEXT;
 
 ALTER TABLE adrc.tbl_subject_referred
