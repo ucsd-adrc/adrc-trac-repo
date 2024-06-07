@@ -18,7 +18,7 @@ SET
     informant                                           =  "Informant",
     dual_language_testing_required                      =  src.dual_language_testing_required,
     ftd_forms                                           =  "FTD_forms",
-    dlb_forms                                           =  "DLB_forms",
+    dlb_forms                                           =  "DLB_forms"
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
