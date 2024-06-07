@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SubjectReportData } from "./columns";
 import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
@@ -109,19 +109,18 @@ export default function SubjectReports() {
 }
 
 function ProcedureCompliance({ className }: { className?: string | undefined }) {
+  const [csvUrl, setCsvUrl] = useState<string>("");
+
+  useEffect(() => {
+    getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
+      .then(convertToCSV)
+      .then((CSV) => setCsvUrl(CSV));
+  }, []);
+
   return (
-    <button
-      title="download procedure compliance csv"
-      type="button"
-      className={className}
-      onClick={() => {
-        getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
-          .then(convertToCSV)
-          .then(window.open);
-      }}
-    >
+    <a className={className} download="procedure_compliance.csv" href={csvUrl}>
       Procedure Compliance
-    </button>
+    </a>
   );
 }
 
