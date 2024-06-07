@@ -15,6 +15,7 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
+import { PrintButton } from "./PrintButton";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
@@ -419,7 +420,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       </div>
       <section id="PrintButtons" className="flex justify-start gap-2 p-1">
         <button className="btn btn-padding self-end">Print A1 Addendum</button>
-        <button className="btn btn-padding self-end">Print DWS Report</button>
+        <PrintButton subject_id={subjectID} />
       </section>
     </div>
   );

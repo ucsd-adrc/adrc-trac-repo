@@ -166,6 +166,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
+	dwsClient := db.NewDwsClient(msClient)
+	DWSHandler := NewDWSHandler(dwsClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -424,6 +427,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /autopsy
 	r.Route(AutopsyRoute, func(r chi.Router) {
 		r.Get("/{id}", autopsyHandler.GetAutopsy)
+	})
+
+	// Route for endpoint: /DWS
+	r.Route(DWSRoute, func(r chi.Router) {
+		r.Get("/{id}", DWSHandler.GetDWS)
 	})
 
 	// Route for endpoint: /combo
