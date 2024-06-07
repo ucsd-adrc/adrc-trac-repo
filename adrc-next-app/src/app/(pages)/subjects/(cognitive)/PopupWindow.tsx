@@ -272,7 +272,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.drs}
+            defaultValue={newRow.drs > 0? newRow.drs: ""}
           />
         </div>
 
