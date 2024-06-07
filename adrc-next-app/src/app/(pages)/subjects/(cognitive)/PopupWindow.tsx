@@ -9,6 +9,7 @@ import React from "react";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   newRow: CognitiveData;
+  scoreID?: Number;
 }> = ({ changeHandler, newRow }) => {
   const comboTableNames = useMemo(
     () => [
@@ -51,6 +52,7 @@ export const PopupWindow: React.FC<{
               inputStyles="text-sm border shadow-sm"
               className="grid flex-1"
               onBlur={changeHandler}
+              defaultValue={newRow.visit_date}
             />
           </div>
           <div id="source" className="flex-grow-2 space-y-1">
@@ -75,15 +77,22 @@ export const PopupWindow: React.FC<{
                 className="grid gap-1"
                 inputStyles="text-sm border shadow-sm"
                 onBlur={changeHandler}
+                defaultValue={newRow.cog_comment}
               />
             </div>
           )}
 
-          <div className="flex-grow-3 space-y-1">
-            <p className="text-sm">Adrc Row:</p>
-            <input type="checkbox" className="h-6 w-6" checked={false} onChange={changeHandler} />
-          </div>
-        </div>
+        <label className="flex-grow-3 space-y-1">
+          <p className="text-sm">ADRC Row:</p>
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={Number(newRow.yr_in_study) > 0}
+            onChange={(e) => e.preventDefault()}
+          />
+        </label>
+
+      </div>
 
         <div className="flex flex-row">
           <div className="ml-52 w-[9rem] font-bold">Date</div>
@@ -98,6 +107,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm gap-0"
             onBlur={changeHandler}
+            defaultValue={newRow.subjective_complaint_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -106,6 +116,7 @@ export const PopupWindow: React.FC<{
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.subjective_complaint}
             className="flex flex-1"
           />
         </div>
@@ -118,6 +129,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.neuro_date}
             className="flex flex-1 gap-0"
           />
           <Dropdown
@@ -137,6 +149,7 @@ export const PopupWindow: React.FC<{
               labelStyles="w-[1rem]"
               inputStyles="text-sm border shadow-sm"
               onBlur={changeHandler}
+              defaultValue={newRow.neuro_dx_other}
             />
           )}
         </div>
@@ -150,6 +163,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             className="flex flex-1 gap-0"
+            defaultValue={newRow.dx_date}
           />
           <FormField
             inputType="text"
@@ -158,6 +172,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
+            defaultValue={newRow.dx}
           />
         </div>
 
@@ -169,6 +184,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.mmse_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -179,7 +195,8 @@ export const PopupWindow: React.FC<{
             className="flex flex-1"
             pattern={REG_CHECKS.mmse}
             onBlur={changeHandler}
-            activeValidation
+            activeValidation={true}
+            defaultValue={newRow.mmse > 0? newRow.mmse: ""}
           />
         </div>
 
@@ -191,6 +208,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.moca_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -201,7 +219,8 @@ export const PopupWindow: React.FC<{
             className="flex flex-1"
             pattern={REG_CHECKS.moca}
             onBlur={changeHandler}
-            activeValidation
+            activeValidation={true}
+            defaultValue={newRow.moca > 0? newRow.moca: ""}
           />
         </div>
 
@@ -214,6 +233,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.moca_mis}
             onBlur={changeHandler}
+            defaultValue={newRow.moca_mis > 0? newRow.moca_mis: ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -228,6 +248,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.t_moca}
             onBlur={changeHandler}
+            defaultValue={newRow.t_moca > 0? newRow.t_moca: ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -242,6 +263,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             className="flex flex-1 gap-0"
+            defaultValue={newRow.drs_date}
           />
           <FormField
             inputType="number"
@@ -250,6 +272,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
+            defaultValue={newRow.drs > 0? newRow.drs: ""}
           />
         </div>
 
@@ -261,6 +284,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.cdr_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -270,6 +294,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
+            defaultValue={newRow.cdr_glob > 0? newRow.cdr_glob: ""}
           />
         </div>
 
@@ -281,6 +306,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -290,6 +316,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_immediate_recall > 0? newRow.lm_immediate_recall: ""}
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
@@ -300,6 +327,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
+            defaultValue={newRow.lm_delayed_recall > 0? newRow.lm_delayed_recall: ""}
             className="flex flex-1 gap-0"
           />
         </div>
@@ -312,6 +340,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -321,6 +350,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_immediate_recall > 0? newRow.cs_immediate_recall: ""}
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
@@ -331,6 +361,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
+            defaultValue={newRow.cs_delayed_recall > 0? newRow.cs_delayed_recall: ""}
             className="flex flex-1 gap-0"
           />
         </div>

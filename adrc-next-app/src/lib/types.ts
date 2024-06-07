@@ -25,6 +25,7 @@ declare module "@tanstack/react-table" {
     endpoint?: ValueOf<typeof ENDPOINTS>;
     editedRows: { [key: string]: boolean };
     serverData: TData[];
+    popUpMode?: boolean;
   }
 }
 
@@ -446,7 +447,7 @@ export const DefaultSubjectLongitudinal = {
   downs_module_needed: "",
 };
 
-export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+export type  SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
 export const DefaultVisitsData = {
   id: 0,
@@ -527,17 +528,14 @@ export const DefaultCognitiveData = {
   subject_id: 0,
   yr_in_study: 0,
   mmse_date: "",
-  mmse: 0,
   moca_date: "",
-  moca: 0,
   drs_date: "",
-  drs: 0,
   dx_date: "",
   dx: "",
   cdr_date: "",
-  cdr_glob: 0,
   neuro_date: "",
   neuro_dx: "",
+  neuro_dx_other: "",
   visit_date: "",
   lm_date: "",
   lm_immediate_recall: 0,
@@ -549,11 +547,14 @@ export const DefaultCognitiveData = {
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
-  neuro_dx_other: "",
 };
-export type CognitiveData = typeof DefaultCognitiveData;
+export type CognitiveData = typeof DefaultCognitiveData 
 
 export const DefaultComboData = {
   id: 0,
