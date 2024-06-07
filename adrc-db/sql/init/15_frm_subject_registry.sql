@@ -167,6 +167,22 @@ AND
 new.demographic_last_agreement_update_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
+CREATE OR REPLACE FUNCTION adrc.fn_set_status_date()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$ 
+BEGIN
+    NEW.subject_referred_status_date = CURRENT_DATE;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_status_date
+BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (OLD.subject_referred_status_combo IS DISTINCT FROM NEW.subject_referred_status_combo)
+EXECUTE FUNCTION adrc.fn_set_status_date();
+
 -- removal requested after initial TABLE definition
 -- ALTER TABLE adrc.tbl_subject
 -- ADD COLUMN consent_registry_on_file                                    VARCHAR(255),
