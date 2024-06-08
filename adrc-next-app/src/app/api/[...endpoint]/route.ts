@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 function resolveURL(request: NextRequest): string {
     const { pathname, searchParams } = new URL(request.url);
-    return `${process.env.SERVER_SIDE_FETCH_URL}${pathname.replace('/api', '')}?${searchParams}`;
+    return `${process.env.SERVER_SIDE_FETCH_URL}${pathname.replace(/^\/api/, '')}?${searchParams}`;
 }
 
 export async function GET(request: NextRequest) {
