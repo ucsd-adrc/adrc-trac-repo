@@ -23,7 +23,7 @@ export function PopUp({
   componentParams?: any;
 }) {
   type RData = typeof defaultData;
-
+  
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
@@ -87,7 +87,7 @@ export function PopUp({
     <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
       <div className="flex w-fit flex-col items-center rounded-md bg-[#DCD2B4] p-4">
         <div className="flex flex-row ">
-          <div className="py-3 text-lg font-bold mr-28 ml-36">Enter data for visit and push SUBMIT </div>
+          <div className="ml-36 mr-28 py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
           <button title="close" className="l-36 self-start rounded-3xl text-black" onClick={cancel}>
             <XMarkIcon className="h-8" />
           </button>
