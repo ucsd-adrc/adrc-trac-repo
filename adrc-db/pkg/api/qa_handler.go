@@ -15,6 +15,7 @@ import (
 const QuerySubjectRequiredLabRecordsRoute = "/qry_subject_required_lab_records"
 const QuerySubjectReferredLabCountRoute = "/qry_subject_referred_lab_record_count"
 const QuerySchedulingBeataRoute = "/qry_scheduling_beata"
+const QueryConsentAutopsy = "/qry_consent_autopsy"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
