@@ -770,6 +770,16 @@ export const DefaultSchedulingBeataData = {
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
+export const DefaultConsentAutopsyData = {
+  subject_id: NaN,
+  adrcid: "",
+  last_name: "",
+  first_name: "",
+  demographic_procedure_consent_autopsy: "",
+  subject_status: "",
+};
+export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
 export const DefaultContactsLogData = {
   id: 0,
   subject_id: 0,
