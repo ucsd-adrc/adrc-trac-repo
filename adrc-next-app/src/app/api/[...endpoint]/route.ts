@@ -1,5 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 
+/**
+ * Utility function used to forward the request to the API container over the
+ * docker network.
+ * - URL modified to replace "/api" w/ SERVER_SIDE_FETCH_URL (env var)
+ * - retains endpoint
+ * - retains search/url query params
+ * 
+ * Independent GET/POST/PATCH/DELETEs will also
+ * - retain headers
+ * - retain request body/payload (if applicable)
+ * 
+ * @param {NextRequest} request encapsulates the network request made
+ * @returns 
+ */
 function resolveURL(request: NextRequest): string {
     const { pathname, searchParams } = new URL(request.url);
     return `${process.env.SERVER_SIDE_FETCH_URL}${pathname.replace(/^\/api/, '')}?${searchParams}`;
