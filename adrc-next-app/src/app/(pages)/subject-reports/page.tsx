@@ -5,7 +5,12 @@ import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS }
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { convertToCSV, getData } from "@/lib/functions";
-import { ReferredLabCounts, DefaultReferredLabCountsData } from "@/lib/types";
+import {
+  ReferredLabCounts,
+  DefaultReferredLabCountsData,
+  DefaultSchedulingBeataData,
+  SchedulingBeataData,
+} from "@/lib/types";
 
 export default function SubjectReports() {
   const [data, setData] = useState<SubjectReportData[]>([]);
@@ -16,6 +21,10 @@ export default function SubjectReports() {
         setData(result)
       })()
     }, [])*/
+
+  const SUBJECT_REPORTS = {
+    "Beata's Scheduling Query": SchedulingBeata,
+  };
 
   const QA_REPORTS = {
     "Procedure Compliance": ProcedureCompliance,
@@ -35,15 +44,14 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">
-              {Object.entries(REPORT_BUTTONS_SUBJECTS).map(([tabName, link]) => {
-                const commonClasses =
-                  "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
-                  (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
+              {Object.entries(SUBJECT_REPORTS).map(([tabName, CustomLink]) => {
+                const commonClasses = cn(
+                  "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
+                  tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
+                );
                 return (
-                  <div key={tabName} className={link.match(/\/$|\#/) ? "hidden" : "flex-initial space-y-2"}>
-                    <Link href={link} className={commonClasses}>
-                      {tabName}
-                    </Link>
+                  <div key={tabName} className="flex-initial space-y-2">
+                    <CustomLink className={commonClasses} />
                   </div>
                 );
               })}
@@ -107,6 +115,23 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
       }}
     >
       Procedure Compliance
+    </button>
+  );
+}
+
+function SchedulingBeata({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download scheduling beata csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<SchedulingBeataData>(ENDPOINTS.scheduling_beata_qa, DefaultSchedulingBeataData)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Beata&apos;s Scheduling Query
     </button>
   );
 }

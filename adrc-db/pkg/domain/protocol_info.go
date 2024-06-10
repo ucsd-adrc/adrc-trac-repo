@@ -18,6 +18,8 @@ type ProtocolInfo struct {
 	UcsdIRBInitialApprovalDate NullDate  `json:"ucsd_IRB_initial_approval_date" validate:"omitempty"`
 	UcsdIRBCurrentApprovalDate NullDate  `json:"ucsd_IRB_current_approval_date" validate:"omitempty"`
 	UcsdIRBExpireDate          NullDate  `json:"ucsd_IRB_expire_date" validate:"omitempty"`
+	StartDate                  NullDate  `json:"start_date" validate:"omitempty"`
+	EndDate                    NullDate  `json:"end_date" validate:"omitempty"`
 	EnrollmentStartDate        NullDate  `json:"enrollment_start_date" validate:"omitempty"`
 	EnrollmentEndDate          NullDate  `json:"enrollment_end_date" validate:"omitempty"`
 	AssignedSubjectsCount      int       `json:"assigned_subjects_count"`
