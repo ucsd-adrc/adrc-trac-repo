@@ -766,6 +766,33 @@ export const DefaultSchedulingBeataData = {
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
+export const DefaultBeataAlgorithm = {
+  adrcid: -1,
+  last_name: "",
+  first_name: "",
+  yr_in_study: -1,
+  nurse_first_name: "",
+  exam: "",
+  md: "",
+  neuro: "",
+  psychometrist: "",
+  psych_date: "",
+  subject_status_description: "",
+  referral_source_combo: "",
+  facilitating_program_combo: "",
+  clinical_impression: "",
+  last_dx: "",
+  subject_id: -1,
+  expr1: -1,
+  hispanic: "",
+  initial_contact_date: "",
+  enrollment_date: "",
+  demographic_agree_to_release_address_to_driver: "",
+  visit_transportation_provided: "",
+};
+
+export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
+
 export const DefaultContactsLogData = {
   id: 0,
   subject_id: 0,
