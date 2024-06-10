@@ -100,7 +100,7 @@ set
     ms_day_mmse                                     = src2.ms_day_mmse
     
 from transfer.tbl_subject_screen as src2
-where dest2.id = src2.subject_rec_id;
+where dest2.subject_id = src2.subject_rec_id;
 
 SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
 SELECT SETVAL('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));

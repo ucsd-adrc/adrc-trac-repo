@@ -9,6 +9,7 @@ import (
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
+const beataAlgorithmViewname = `qry_beata_algorithm`
 
 var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
 SELECT
@@ -64,7 +65,7 @@ SELECT
 	COALESCE(demographic_language_testing,'')							AS demographic_language_testing,
 	lst_drs,
 	lst_drs_dat,
-	CONCAT('"', last_dx, '"')												AS last_dx,
+	CONCAT('"', last_dx, '"')											AS last_dx,
 	lst_dx_dat,
 	COALESCE(demographic_procedure_agree_lumbar_puncture_signed,'')		AS demographic_procedure_agree_lumbar_puncture_signed,
 	COALESCE(demographic_procedure_agree_consent_imaging_signed,'')		AS demographic_procedure_agree_consent_imaging_signed,
@@ -74,6 +75,34 @@ SELECT
 FROM 
 	%s
 `, schedulingBeataViewname)
+
+var beataAlgorithm = fmt.Sprintf(`
+SELECT
+	adrcid,
+	last_name,
+	first_name,
+	yr_in_study,
+	nurse_first_name,
+	exam,
+	md,
+	neuro,
+	psychometrist,
+	psych_date,
+	subject_status_description,
+	referral_source_combo,
+	facilitating_program_combo,
+	clinical_impression,
+	CONCAT('"', last_dx, '"')						AS last_dx,
+	subject_id,
+	expr1,
+	hispanic,
+	initial_contact_date,
+	enrollment_date,
+	demographic_agree_to_release_address_to_driver,
+	visit_transportation_provided
+FROM
+	%s
+`, beataAlgorithmViewname)
 
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
@@ -104,6 +133,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectReferredLabCountsQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
+	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
+		query = beataAlgorithm
 	}
 
 	return client.DBClient.DB().Select(dest, query)

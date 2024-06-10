@@ -10,6 +10,8 @@ import {
   DefaultReferredLabCountsData,
   DefaultSchedulingBeataData,
   SchedulingBeataData,
+  BeataAlgorithmData,
+  DefaultBeataAlgorithm,
 } from "@/lib/types";
 
 export default function SubjectReports() {
@@ -24,6 +26,7 @@ export default function SubjectReports() {
 
   const SUBJECT_REPORTS = {
     "Beata's Scheduling Query": SchedulingBeata,
+    Algorithm: BeataAlgorithm,
   };
 
   const QA_REPORTS = {
@@ -132,6 +135,23 @@ function SchedulingBeata({ className }: { className?: string | undefined }) {
       }}
     >
       Beata&apos;s Scheduling Query
+    </button>
+  );
+}
+
+function BeataAlgorithm({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download beata algorithm csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<BeataAlgorithmData>(ENDPOINTS.beata_algorithm_qa, DefaultBeataAlgorithm)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Algorithm
     </button>
   );
 }
