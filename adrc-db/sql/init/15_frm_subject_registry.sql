@@ -99,7 +99,7 @@ CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_1
 BEFORE INSERT ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
-((new.demographic_agree_outside_contact IS NOT NULL OR
+(new.demographic_agree_outside_contact IS NOT NULL OR
 new.demographic_procedure_agree_experimental_medication IS NOT NULL OR
 new.demographic_procedure_consent_autopsy IS NOT NULL OR
 new.demographic_procedure_consent_autopsy_eyes IS NOT NULL OR
@@ -118,8 +118,6 @@ new.demographic_procedure_agree_consent_saliva_con IS NOT NULL OR
 new.demographic_procedure_agree_consent_saliva_note IS NOT NULL OR
 new.demographic_procedure_agree_consent_stool IS NOT NULL OR
 new.demographic_procedure_agree_consent_tcd_pwv IS NOT NULL)
-AND
-new.demographic_last_agreement_update_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
 CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_2
@@ -144,7 +142,7 @@ BEFORE UPDATE OF demographic_agree_outside_contact,
                 demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
 FOR EACH ROW
 WHEN 
-((old.demographic_agree_outside_contact                         IS DISTINCT FROM new.demographic_agree_outside_contact OR
+(old.demographic_agree_outside_contact                         IS DISTINCT FROM new.demographic_agree_outside_contact OR
 old.demographic_procedure_agree_experimental_medication         IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
 old.demographic_procedure_consent_autopsy                       IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
 old.demographic_procedure_consent_autopsy_eyes                  IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
@@ -162,9 +160,7 @@ old.demographic_procedure_agree_consent_saliva                  IS DISTINCT FROM
 old.demographic_procedure_agree_consent_saliva_con              IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_con OR
 old.demographic_procedure_agree_consent_saliva_note             IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_note OR
 old.demographic_procedure_agree_consent_stool                   IS DISTINCT FROM new.demographic_procedure_agree_consent_stool OR
-old.demographic_procedure_agree_consent_tcd_pwv                 IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv) 
-AND
-new.demographic_last_agreement_update_date IS NULL)
+old.demographic_procedure_agree_consent_tcd_pwv                 IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv)
 EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 
 CREATE OR REPLACE FUNCTION adrc.fn_set_status_date()
@@ -177,10 +173,16 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE TRIGGER tgr_status_date
+CREATE OR REPLACE TRIGGER tgr_status_date_1
 BEFORE UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (OLD.subject_referred_status_combo IS DISTINCT FROM NEW.subject_referred_status_combo)
+EXECUTE FUNCTION adrc.fn_set_status_date();
+
+CREATE OR REPLACE TRIGGER tgr_status_date_2
+BEFORE INSERT ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (NEW.subject_referred_status_combo IS NOT NULL)
 EXECUTE FUNCTION adrc.fn_set_status_date();
 
 -- removal requested after initial TABLE definition
