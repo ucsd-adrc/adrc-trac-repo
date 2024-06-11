@@ -56,7 +56,7 @@ function Header({
     [subjectList],
   );
 
-  console.log(subjectList);
+  //console.log(subjectList);
 
   // handle search for subject name
   const handleSearch = generateSearchHandler({
@@ -88,6 +88,31 @@ function Header({
       }
     }
   };
+
+  const welcomeHeader = (
+    <div className="flex flex-col gap-5">
+      <div className="text-center text-3xl font-bold text-white">Welcome to Subjects</div>
+      <div className="mx-80 flex flex-row items-center gap-8">
+        <div id="protocolSearch" className="flex flex-1">
+          <FormField
+            inputType="text"
+            labelName="search"
+            labelPrompt=""
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="flex flex-1 gap-0"
+            datalistID={subjectDataList.props.id}
+            onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
+          />
+          {subjectDataList}
+        </div>
+        <div className="w-1/4">
+          <button className="btn btn-padding w-fit text-sm">Add New Subject</button>
+        </div>
+      </div>
+    </div>
+  );
 
   const leftFields = (
     <div className="space-y-3 lg:col-span-3">
@@ -151,7 +176,7 @@ function Header({
         </div>
       </div>
       <div className="w-1/4">
-        <button className="btn btn-padding w-full text-sm">Communications Log</button>
+        <ContactsButton subjectID={currSubject.id} />
       </div>
     </div>
   );
@@ -237,7 +262,15 @@ function Header({
     </div>
   );
 
-  return <HeaderComponent leftFields={leftFields} rightFields={rightFields} />;
+  return (
+    <HeaderComponent
+      leftFields={leftFields}
+      rightFields={rightFields}
+      welcomeHeader={welcomeHeader}
+      dataID={currSubject.id}
+      protocolStaffHeader
+    />
+  );
 }
 
 export function Subjects({
@@ -304,13 +337,17 @@ export function Subjects({
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={currSubject.id ? "⚠ Registry" : ""}
-        tabMappings={SUBJECT_TABS}
-        className="px-5"
-        selectionClass="p-5"
-        id={currSubject.id}
-      />
+      {currSubject.id ? (
+        <Navigator<ALLOWED_SUBJECT_TABS>
+          defaultTab={currSubject.id ? "⚠ Registry" : ""}
+          tabMappings={SUBJECT_TABS}
+          className="px-5"
+          selectionClass="p-5"
+          id={currSubject.id}
+        />
+      ) : (
+        ""
+      )}
     </main>
   );
 }

@@ -879,7 +879,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -895,7 +895,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -911,7 +911,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -927,7 +927,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -943,7 +943,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
@@ -959,71 +959,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       ),
       cell: InputCell,
       meta: {
-        inputType: "text",
-        inputStyles: "w-10",
-      },
-    },
-    {
-      accessorKey: "lm_immediate_recall",
-      header: (props) => (
-        <span className="lm-i-anchor-element">
-          {"LM\u2011I"}
-          <Tooltip anchorSelect=".lm-i-anchor-element">
-            <div>Logical Memory - Immediate Recall</div>
-          </Tooltip>
-        </span>
-      ),
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-        inputStyles: "w-10",
-      },
-    },
-    {
-      accessorKey: "lm_delayed_recall",
-      header: (props) => (
-        <span className="lm-d-anchor-element">
-          {"LM\u2011D"}
-          <Tooltip anchorSelect=".lm-d-anchor-element">
-            <div>Logical Memory - Delayed Recall</div>
-          </Tooltip>
-        </span>
-      ),
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-        inputStyles: "w-10",
-      },
-    },
-    {
-      accessorKey: "cs_immediate_recall",
-      header: (props) => (
-        <span className="cs-i-anchor-element">
-          {"CS\u2011I"}
-          <Tooltip anchorSelect=".cs-i-anchor-element">
-            <div>Craft Story - Immediate Recall</div>
-          </Tooltip>
-        </span>
-      ),
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-        inputStyles: "w-10",
-      },
-    },
-    {
-      accessorKey: "cs_delayed_recall",
-      header: (props) => (
-        <span className="cs-d-anchor-element">
-          {"CS\u2011D"}
-          <Tooltip anchorSelect=".cs-d-anchor-element">
-            <div>Craft Story - Delayed Recall</div>
-          </Tooltip>
-        </span>
-      ),
-      cell: InputCell,
-      meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-10",
       },
     },
