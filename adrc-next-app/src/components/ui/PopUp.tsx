@@ -125,7 +125,7 @@ export function PopUp({
   };
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
+    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center backdrop-brightness-50">
       <div className="flex max-h-screen flex-col items-center overflow-y-auto rounded-md bg-[#DCD2B4] p-4">
         <div className="flex flex-row">
           <div className="ml-36 mr-28 py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
