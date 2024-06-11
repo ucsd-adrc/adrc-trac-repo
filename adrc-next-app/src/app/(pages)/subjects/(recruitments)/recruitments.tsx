@@ -17,7 +17,7 @@ import { MedicalRecordsColumns } from "@/app/columns";
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import ParticipantReport from "./ParticipantReport"
 import { DefaultParticipantReportData, ParticipantReportData } from '@/lib/types';
-import { PopupWindow } from "./tempPopupWin";
+import { RecruitmentPopUp } from "./RecruitmentPopUp";
 
 export function ContactsButton() {
   return <button className="btn btn-padding self-end">Contacts Log</button>;
@@ -256,7 +256,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           editable
           defaultData={DefaultMedRecordData}
           subjectID={subjectID}
-          component={PopupWindow}
+          component={RecruitmentPopUp}
           componentParams={popupParams}
         />
       </section>
