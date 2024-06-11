@@ -8,8 +8,6 @@ import {
   RADIO_ADRC_ENROLL_IS_NECESSARY_MAP,
   CHECK_OPTIONS_PROCEDURES_MAP_PET_TAU,
   CHECK_OPTIONS_PROCEDURES_MAP_PET_AMYLOID,
-  ENUM_TAU_PET_TRACERS,
-  ENUM_AMPLOID_PET_TRACERS,
   CHECK_OPTIONS_PROCEDURES_MAP_BRAIN,
   CHECK_OPTIONS_PROCEDURES_MAP_PWV,
   CHECK_OPTIONS_PROCEDURES_MAP_OTHER,
@@ -75,22 +73,22 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             onKeyDown={changeHandler}
             className="flex flex-1"
           />
-          <div className="flex flex-row flex-wrap gap-7">
+          <div className="flex flex-1 flex-row flex-wrap gap-7">
             <Dropdown
               labelName="primary_contact_staff_id"
               labelPrompt="Primary Contact"
               labelStyles="w-[8rem] text-sm"
               datalist={staffSearchList}
-              inputStyles="text-sm border shadow-sm"
+              inputStyles="text-sm border shadow-sm w-52"
               byID
               defaultValue={protocolInfoData.primary_contact_staff_id}
               onChange={changeHandler}
-              className="flex flex-1"
+              className="flex-2 flex"
             />
             <Dropdown
               labelName="primary_investigator_id"
               labelPrompt="Primary PI"
-              labelStyles="w-fit pr-3 text-sm"
+              labelStyles="w-[8rem] mr-1 text-sm"
               inputStyles="text-sm border shadow-sm"
               datalist={staffSearchList}
               byID
@@ -101,7 +99,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             <Dropdown
               labelName="secondary_investigator_id"
               labelPrompt="Secondary PI"
-              labelStyles="w-fit pr-3 text-sm"
+              labelStyles="w-[7rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               datalist={staffSearchList}
               byID
@@ -110,54 +108,80 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               className="flex flex-1"
             />
           </div>
-          <div className="flex flex-row flex-wrap gap-7">
+          <div className="flex flex-1 flex-row flex-wrap gap-7">
             <Dropdown
               labelName="funding_source_combo"
               labelPrompt="Funding Source"
               labelStyles="w-[8rem] text-sm"
-              inputStyles="text-sm border shadow-sm"
+              inputStyles="text-sm border shadow-sm w-52"
               datalist={COMBO_ENUM_MAP.combo_funding_src}
               defaultValue={protocolInfoData.funding_source_combo}
               onChange={changeHandler}
-              className="flex flex-1"
+              className="flex-2 flex"
             />
-            <FormField
-              inputType="date"
-              labelName="funding_start_date"
-              labelPrompt="Funding Start Date"
-              labelStyles="w-fit pr-3 text-sm"
-              className="flex flex-1"
-              inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.funding_start_date}
-              onBlur={changeHandler}
-              onChange={changeHandler}
-              onKeyDown={changeHandler}
-            />
-            <div className="flex flex-1 flex-row gap-3">
+            <div className="flex flex-1 flex-row gap-2">
               <FormField
                 inputType="date"
-                labelName="funding_end_date"
-                labelPrompt="End Date"
-                labelStyles="w-fit pr-3 text-sm"
+                labelName="funding_start_date"
+                labelPrompt="Funding Start Date"
+                labelStyles="w-fit pr-2 text-sm"
                 className="flex flex-1"
-                inputStyles="text-sm border shadow-sm"
-                defaultValue={protocolInfoData.funding_end_date}
+                inputStyles="text-sm border shadow-sm w-28"
+                defaultValue={protocolInfoData.funding_start_date}
                 onBlur={changeHandler}
                 onChange={changeHandler}
                 onKeyDown={changeHandler}
               />
               <FormField
-                inputType="text"
-                labelName="grant_key"
-                labelPrompt="Grant No."
-                labelStyles="w-fit pr-3 text-sm"
-                className="flex-2 flex"
-                inputStyles="w-16 text-sm border shadow-sm"
-                defaultValue={protocolInfoData.grant_key}
+                inputType="date"
+                labelName="funding_end_date"
+                labelPrompt="Funding End Date"
+                labelStyles="w-fit pr-2 text-sm"
+                className="flex flex-1"
+                inputStyles="text-sm border shadow-sm w-28"
+                defaultValue={protocolInfoData.funding_end_date}
                 onBlur={changeHandler}
+                onChange={changeHandler}
                 onKeyDown={changeHandler}
               />
             </div>
+            <FormField
+              inputType="text"
+              labelName="grant_key"
+              labelPrompt="Grant No."
+              labelStyles="w-[7rem] text-sm"
+              className="flex flex-1"
+              inputStyles="text-sm border shadow-sm"
+              defaultValue={protocolInfoData.grant_key}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
+            />
+          </div>
+          <div className="flex flex-1 flex-row flex-wrap gap-7">
+            <FormField
+              inputType="date"
+              labelName="start_date"
+              labelPrompt="Protocol Start Date"
+              className="flex-2 flex"
+              labelStyles="w-[8rem] text-sm"
+              inputStyles="text-sm border shadow-sm w-52"
+              defaultValue={protocolInfoData.start_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+            />
+            <FormField
+              inputType="date"
+              labelName="end_date"
+              labelPrompt="Protocol End Date"
+              labelStyles="w-[8rem] mr-1 text-sm"
+              inputStyles="text-sm border shadow-sm w-52"
+              className="flex-2 flex"
+              defaultValue={protocolInfoData.end_date}
+              onBlur={changeHandler}
+              onChange={changeHandler}
+              onKeyDown={changeHandler}
+            />
           </div>
         </div>
       </div>
@@ -424,13 +448,13 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               />
             </div>
             <div className="flex flex-1 flex-col gap-5">
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="tau_pet_tracers"
                   labelPrompt="Tau PET Tracers"
                   labelStyles="w-[9rem] text-sm pr-3"
                   inputStyles="w-[7rem] text-sm text-clip overflow-hidden border shadow-sm"
-                  datalist={ENUM_TAU_PET_TRACERS}
+                  datalist={COMBO_ENUM_MAP.combo_tau_pet_tracers}
                   defaultValue={protocolInfoData.tau_pet_tracers}
                   onChange={changeHandler}
                   className="flex flex-1"
@@ -449,13 +473,13 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                   className="flex flex-1"
                 />
               </div>
-              <div className="flex flex-1 flex-row gap-5 flex-wrap">
+              <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <Dropdown
                   labelName="amyloid_pet_tracers"
                   labelPrompt="Amyloid PET Tracers"
                   labelStyles="w-[9rem] text-sm pr-3"
                   inputStyles="w-[7rem] text-clip overflow-hidden border shadow-sm"
-                  datalist={ENUM_AMPLOID_PET_TRACERS}
+                  datalist={COMBO_ENUM_MAP.combo_amyloid_pet_tracers}
                   defaultValue={protocolInfoData.amyloid_pet_tracers}
                   onChange={changeHandler}
                   className="flex flex-1"

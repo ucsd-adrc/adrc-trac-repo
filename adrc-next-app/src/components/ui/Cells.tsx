@@ -13,6 +13,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
     endpoint,
     editedRows,
     serverData,
+    popUpMode,
     toggleRowEdit,
     saveServerData,
     revertLocalData,
@@ -23,8 +24,13 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   const rowNo = row.index + 1;
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    if (e.currentTarget.name === "edit") {
-      toggleRowEdit(row.id);
+    if (e.currentTarget.name === 'edit') {
+      if(popUpMode) {
+        toggleRowEdit(row.original.id.toString())
+      }
+      else {
+        toggleRowEdit(row.id);
+      }
     }
 
     if (e.currentTarget.name === "save") {
@@ -106,7 +112,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   return (
     <div className="flex justify-end">
       {" "}
-      {editedRows[row.id] ? (
+      {editedRows[row.id] && !popUpMode? (
         <>
           <button
             className="border px-3 hover:text-green-500"

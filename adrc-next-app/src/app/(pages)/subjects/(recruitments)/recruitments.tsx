@@ -69,7 +69,6 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
               component={ContactsLogPopup}
               subjectID={subjectID}
               defaultData={DefaultContactsLogData}
-              className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
             />
           </div>
         </div>
