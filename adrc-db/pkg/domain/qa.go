@@ -57,16 +57,6 @@ type QrySchedulingBeata struct {
 	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
 }
 
-
-type QryConsentAutopsy struct {
-	SubjectID                          int64      `json:"id"`
-	AdrcID                             NullInt64  `json:"adrcid"`
-	LastName                           NullString `json:"last_name"`
-	FirstName                          NullString `json:"first_name"`
-	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
-	SubjectStatus                      NullString `json:"subject_status"`
-}
-
 type QryBeataAlgorithm struct {
 	AdrcID                        NullInt64  `json:"adrcid"`
 	LastName                      NullString `json:"last_name"`
@@ -90,6 +80,15 @@ type QryBeataAlgorithm struct {
 	EnrollmentDate                NullDate   `json:"enrollment_date"`
 	AgreeToReleaseAddressToDriver NullBool   `json:"demographic_agree_to_release_address_to_driver"`
 	VisitTransportationProvided   NullBool   `json:"visit_transportation_provided"`
+}
+
+type QryConsentAutopsy struct {
+	SubjectID                          int64      `json:"id"`
+	AdrcID                             NullInt64  `json:"adrcid"`
+	LastName                           NullString `json:"last_name"`
+	FirstName                          NullString `json:"first_name"`
+	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
+	SubjectStatus                      NullString `json:"subject_status"`
 }
 
 type QueryAccessor[T any] interface {

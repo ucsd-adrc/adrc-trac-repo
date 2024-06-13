@@ -102,10 +102,10 @@ func TestQueryAllClient_ReadSchedulingBeata(t *testing.T) {
 
 }
 
-func TestQueryAllClient_ReadConsentAutopsy(t *testing.T) {
+func TestQueryAllClient_ReadBeataAlgorithm(t *testing.T) {
 	t.Parallel()
-	queryClient := db.NewQueryClient[domain.QryConsentAutopsy](testMgr.dbClient)
-	var dest []domain.QryConsentAutopsy
+	queryClient := db.NewQueryClient[domain.QryBeataAlgorithm](testMgr.dbClient)
+	var dest []domain.QryBeataAlgorithm
 
 	err := queryClient.ReadAll(&dest)
 	if err != nil {
@@ -120,10 +120,10 @@ func TestQueryAllClient_ReadConsentAutopsy(t *testing.T) {
 
 }
 
-func TestQueryAllClient_ReadBeataAlgorithm(t *testing.T) {
+func TestQueryAllClient_ReadConsentAutopsy(t *testing.T) {
 	t.Parallel()
-	queryClient := db.NewQueryClient[domain.QryBeataAlgorithm](testMgr.dbClient)
-	var dest []domain.QryBeataAlgorithm
+	queryClient := db.NewQueryClient[domain.QryConsentAutopsy](testMgr.dbClient)
+	var dest []domain.QryConsentAutopsy
 
 	err := queryClient.ReadAll(&dest)
 	if err != nil {

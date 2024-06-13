@@ -110,8 +110,8 @@ func TestQueryHandler_GetSchedulingBeata(t *testing.T) {
 	}
 }
 
-func TestQueryHandler_GetConsentAutopsy(t *testing.T) {
-	type T = domain.QryConsentAutopsy
+func TestQueryHandler_GetBeataAlgorithm(t *testing.T) {
+	type T = domain.QryBeataAlgorithm
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
@@ -141,8 +141,8 @@ func TestQueryHandler_GetConsentAutopsy(t *testing.T) {
 	}
 }
 
-func TestQueryHandler_GetBeataAlgorithm(t *testing.T) {
-	type T = domain.QryBeataAlgorithm
+func TestQueryHandler_GetConsentAutopsy(t *testing.T) {
+	type T = domain.QryConsentAutopsy
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 

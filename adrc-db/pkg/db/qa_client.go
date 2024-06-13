@@ -77,19 +77,6 @@ FROM
 	%s
 `, schedulingBeataViewname)
 
-<<<<<<< adrc-db/pkg/db/qa_client.go
-var consentAutopsy = fmt.Sprintf(`
-SELECT
-	id,
-	adrcid,
-	last_name,
-	first_name,
-	demographic_procedure_consent_autopsy,
-	subject_status
-FROM 
-	%s
-`, consentAutopsyViewname)
-=======
 var beataAlgorithm = fmt.Sprintf(`
 SELECT
 	adrcid,
@@ -117,7 +104,18 @@ SELECT
 FROM
 	%s
 `, beataAlgorithmViewname)
->>>>>>> adrc-db/pkg/db/qa_client.go
+
+var consentAutopsy = fmt.Sprintf(`
+SELECT
+	id,
+	adrcid,
+	last_name,
+	first_name,
+	demographic_procedure_consent_autopsy,
+	subject_status
+FROM 
+	%s
+`, consentAutopsyViewname)
 
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
@@ -148,13 +146,10 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectReferredLabCountsQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
-<<<<<<< adrc-db/pkg/db/qa_client.go
 	case reflect.TypeOf(domain.QryConsentAutopsy{}):
 		query = consentAutopsy
-=======
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
->>>>>>> adrc-db/pkg/db/qa_client.go
 	}
 
 	return client.DBClient.DB().Select(dest, query)

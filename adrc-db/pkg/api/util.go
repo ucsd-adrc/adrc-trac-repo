@@ -488,15 +488,16 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qrySchedulingBeataHandler.GetQuery)
 	})
 
-	qryConsentAutopsyClient := db.NewQueryClient[domain.QryConsentAutopsy](msClient)
-	qryConsentAutopsyHandler := NewQueryHandler[domain.QryConsentAutopsy](qryConsentAutopsyClient, validate)
-	r.Route(QueryConsentAutopsy, func(r chi.Router) {
-		r.Get("/", qryConsentAutopsyHandler.GetQuery)
-
 	qryBeataAlgorithmClient := db.NewQueryClient[domain.QryBeataAlgorithm](msClient)
 	qryBeataAlgorithmHandler := NewQueryHandler[domain.QryBeataAlgorithm](qryBeataAlgorithmClient, validate)
 	r.Route(QueryBeataAlgorithmRoute, func(r chi.Router) {
 		r.Get("/", qryBeataAlgorithmHandler.GetQuery)
+	})
+
+	qryConsentAutopsyClient := db.NewQueryClient[domain.QryConsentAutopsy](msClient)
+	qryConsentAutopsyHandler := NewQueryHandler[domain.QryConsentAutopsy](qryConsentAutopsyClient, validate)
+	r.Route(QueryConsentAutopsy, func(r chi.Router) {
+		r.Get("/", qryConsentAutopsyHandler.GetQuery)
 	})
 
 	// Route for endpoint: /contacts_log
