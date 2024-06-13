@@ -25,6 +25,7 @@ declare module "@tanstack/react-table" {
     endpoint?: ValueOf<typeof ENDPOINTS>;
     editedRows: { [key: string]: boolean };
     serverData: TData[];
+    popUpMode?: boolean;
   }
 }
 
@@ -192,6 +193,8 @@ export const DefaultProtocolInfoData = {
   ucsd_IRB_initial_approval_date: "",
   ucsd_IRB_current_approval_date: "",
   ucsd_IRB_expire_date: "",
+  start_date: "",
+  end_date: "",
   enrollment_start_date: "",
   enrollment_end_date: "",
   assigned_subjects_count: 0,
@@ -410,6 +413,7 @@ export const DefaultSubjectRegistry = {
   path_id: "",
   non_adc_autopsy: false,
   death_autopsy_notes: "",
+  demographic_last_agreement_update_date: "",
 };
 
 export type SubjectRegistryData = typeof DefaultSubjectRegistry;
@@ -430,14 +434,11 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
-  subject_referred_status_combo: "",
-  subject_referred_status_reason: "",
-  subject_referred_status_date: "",
   subject_status_adrc_xfer: false,
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
-  informant: "",
+  informant: 0,
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
@@ -446,7 +447,7 @@ export const DefaultSubjectLongitudinal = {
   downs_module_needed: "",
 };
 
-export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+export type  SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
 export const DefaultVisitsData = {
   id: 0,
@@ -527,32 +528,27 @@ export const DefaultCognitiveData = {
   subject_id: 0,
   yr_in_study: 0,
   mmse_date: "",
-  mmse: 0,
   moca_date: "",
-  moca: 0,
   drs_date: "",
-  drs: 0,
   dx_date: "",
   dx: "",
   cdr_date: "",
-  cdr_glob: 0,
   neuro_date: "",
   neuro_dx: "",
+  neuro_dx_other: "",
   visit_date: "",
-  lm_date: "",
-  lm_immediate_recall: 0,
-  lm_delayed_recall: 0,
-  cs_date: "",
-  cs_immediate_recall: 0,
-  cs_delayed_recall: 0,
   source_protocol: 0,
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
 };
-export type CognitiveData = typeof DefaultCognitiveData;
+export type CognitiveData = typeof DefaultCognitiveData 
 
 export const DefaultComboData = {
   id: 0,
@@ -779,6 +775,32 @@ export const DefaultConsentAutopsyData = {
   subject_status: "",
 };
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
+export const DefaultBeataAlgorithm = {
+  adrcid: -1,
+  last_name: "",
+  first_name: "",
+  yr_in_study: -1,
+  nurse_first_name: "",
+  exam: "",
+  md: "",
+  neuro: "",
+  psychometrist: "",
+  psych_date: "",
+  subject_status_description: "",
+  referral_source_combo: "",
+  facilitating_program_combo: "",
+  clinical_impression: "",
+  last_dx: "",
+  subject_id: -1,
+  expr1: -1,
+  hispanic: "",
+  initial_contact_date: "",
+  enrollment_date: "",
+  demographic_agree_to_release_address_to_driver: "",
+  visit_transportation_provided: "",
+};
+export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
 export const DefaultContactsLogData = {
   id: 0,

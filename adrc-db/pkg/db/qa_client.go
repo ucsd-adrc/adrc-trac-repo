@@ -10,6 +10,7 @@ import (
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
 const consentAutopsyViewname = `qry_consent_autopsy`
+const beataAlgorithmViewname = `qry_beata_algorithm`
 
 var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
 SELECT
@@ -65,7 +66,7 @@ SELECT
 	COALESCE(demographic_language_testing,'')							AS demographic_language_testing,
 	lst_drs,
 	lst_drs_dat,
-	CONCAT('"', last_dx, '"')												AS last_dx,
+	CONCAT('"', last_dx, '"')											AS last_dx,
 	lst_dx_dat,
 	COALESCE(demographic_procedure_agree_lumbar_puncture_signed,'')		AS demographic_procedure_agree_lumbar_puncture_signed,
 	COALESCE(demographic_procedure_agree_consent_imaging_signed,'')		AS demographic_procedure_agree_consent_imaging_signed,
@@ -76,6 +77,7 @@ FROM
 	%s
 `, schedulingBeataViewname)
 
+<<<<<<< adrc-db/pkg/db/qa_client.go
 var consentAutopsy = fmt.Sprintf(`
 SELECT
 	id,
@@ -87,6 +89,35 @@ SELECT
 FROM 
 	%s
 `, consentAutopsyViewname)
+=======
+var beataAlgorithm = fmt.Sprintf(`
+SELECT
+	adrcid,
+	last_name,
+	first_name,
+	yr_in_study,
+	nurse_first_name,
+	exam,
+	md,
+	neuro,
+	psychometrist,
+	psych_date,
+	subject_status_description,
+	referral_source_combo,
+	facilitating_program_combo,
+	clinical_impression,
+	CONCAT('"', last_dx, '"')						AS last_dx,
+	subject_id,
+	expr1,
+	hispanic,
+	initial_contact_date,
+	enrollment_date,
+	demographic_agree_to_release_address_to_driver,
+	visit_transportation_provided
+FROM
+	%s
+`, beataAlgorithmViewname)
+>>>>>>> adrc-db/pkg/db/qa_client.go
 
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
@@ -117,8 +148,13 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectReferredLabCountsQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
+<<<<<<< adrc-db/pkg/db/qa_client.go
 	case reflect.TypeOf(domain.QryConsentAutopsy{}):
 		query = consentAutopsy
+=======
+	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
+		query = beataAlgorithm
+>>>>>>> adrc-db/pkg/db/qa_client.go
 	}
 
 	return client.DBClient.DB().Select(dest, query)

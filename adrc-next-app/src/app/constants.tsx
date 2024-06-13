@@ -32,6 +32,7 @@ export const ENDPOINTS = {
   procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
+  beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
 } as const;
 
@@ -78,6 +79,8 @@ export const COMBOS = {
   consent_version: "combo_subject_consent_version",
   clinical_impression_options_memory_screening: "combo_clinical_impression_options_memory_screening",
   clinical_impression_options: "combo_clinical_impression_options",
+  tau_pet_tracers: "combo_tau_pet_tracers",
+  amyloid_pet_tracers: "combo_amyloid_pet_tracers",
 } as const;
 
 export const MAIN_PAGES = {
@@ -226,22 +229,6 @@ export const ENUM_COGNITIVE_CLINICAL_IMPRESSION = {
   16: "Downs Syndrome",
 } as const;
 
-export const ENUM_TAU_PET_TRACERS = {
-  0: "",
-  1: "Flortaucipir (AV-1451)",
-  2: "MK-6240",
-  3: "PI-2620",
-  4: "RO948",
-} as const;
-
-export const ENUM_AMPLOID_PET_TRACERS = {
-  0: "",
-  1: "Florbetapir (Amyvid)",
-  2: "Florbetaben (Neuraceq)",
-  3: "Flutemetamol (Vizamyl)",
-  4: "PiB (Pittsburgh Compound B)",
-} as const;
-
 export const ENUM_PLACEHOLDER = {
   0: "",
 } as const;
@@ -313,7 +300,7 @@ export const CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP = ({
 }: {
   dual_lang_testing_required: boolean;
 }) => ({
-  dual_lang_testing_required: {
+  dual_language_testing_required: {
     label: "Dual Language Testing Required",
     checked: dual_lang_testing_required,
   },

@@ -12,6 +12,8 @@ import {
   SchedulingBeataData,
   ConsentAutopsyData,
   DefaultConsentAutopsyData,
+  BeataAlgorithmData,
+  DefaultBeataAlgorithm,
 } from "@/lib/types";
 
 export default function SubjectReports() {
@@ -27,6 +29,7 @@ export default function SubjectReports() {
   const SUBJECT_REPORTS = {
     "Beata's Scheduling Query": SchedulingBeata,
     "Autopsy Consents": ConsentAutopsy,
+    Algorithm: BeataAlgorithm,
   };
 
   const QA_REPORTS = {
@@ -152,6 +155,23 @@ function ConsentAutopsy({ className }: { className?: string | undefined }) {
       }}
     >
       Autopsy Consents
+    </button>
+  );
+}
+    
+function BeataAlgorithm({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download beata algorithm csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<BeataAlgorithmData>(ENDPOINTS.beata_algorithm_qa, DefaultBeataAlgorithm)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Algorithm
     </button>
   );
 }

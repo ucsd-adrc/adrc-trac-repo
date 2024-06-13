@@ -57,6 +57,7 @@ type QrySchedulingBeata struct {
 	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
 }
 
+
 type QryConsentAutopsy struct {
 	SubjectID                          int64      `json:"id"`
 	AdrcID                             NullInt64  `json:"adrcid"`
@@ -64,6 +65,31 @@ type QryConsentAutopsy struct {
 	FirstName                          NullString `json:"first_name"`
 	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
 	SubjectStatus                      NullString `json:"subject_status"`
+}
+
+type QryBeataAlgorithm struct {
+	AdrcID                        NullInt64  `json:"adrcid"`
+	LastName                      NullString `json:"last_name"`
+	FirstName                     NullString `json:"first_name"`
+	YrInStudy                     NullInt64  `json:"yr_in_study"`
+	NurseFirstName                NullString `json:"nurse_first_name"`
+	Exam                          NullDate   `json:"exam"`
+	MD                            NullString `json:"md"`
+	Neuro                         NullDate   `json:"neuro"`
+	Psychometrist                 NullString `json:"psychometrist"`
+	PsychDate                     NullDate   `json:"psych_date"`
+	SubjectStatusDescription      NullString `json:"subject_status_description"`
+	ReferralSourceCombo           NullString `json:"referral_source_combo"`
+	FacilitatingProgramCombo      NullString `json:"facilitating_program_combo"`
+	ClinicalImpression            NullString `json:"clinical_impression"`
+	LastDx                        NullString `json:"last_dx"`
+	SubjectID                     int64      `json:"subject_id"`
+	Expr1                         float64    `json:"expr1"`
+	Hispanic                      NullString `json:"hispanic"`
+	InitialContactDate            NullDate   `json:"initial_contact_date"`
+	EnrollmentDate                NullDate   `json:"enrollment_date"`
+	AgreeToReleaseAddressToDriver NullBool   `json:"demographic_agree_to_release_address_to_driver"`
+	VisitTransportationProvided   NullBool   `json:"visit_transportation_provided"`
 }
 
 type QueryAccessor[T any] interface {

@@ -1,6 +1,11 @@
 "use client";
 import React, { ReactNode, useEffect, useState } from "react";
 import { useMemo } from "react";
+import { MRIPopUp } from "./MRIPopUp";
+import { LPPopUp } from "./LPPopUp";
+import { PETPopUp } from "./PETPopUp";
+import { PWVPopUp } from "./PWVPopUp";
+
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns";
 import {
@@ -109,6 +114,14 @@ export function Lab_Testing({
     [],
   );
 
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    setLocalData?: (newRow: LabMriData) => void;
+    protocolList: { [key: number]: string };
+    clinicianList: { [key: number]: string };
+    subjectID: number;
+  } = { protocolList: protocolSearchList, clinicianList:physicianSearchList, subjectID: subject_id };
+
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   return (
@@ -129,6 +142,8 @@ export function Lab_Testing({
           subjectID={subject_id}
           defaultData={DefaultLabMriData}
           editable={true}
+          component={MRIPopUp}
+          componentParams={popupParams}
         />
       </TableWrapper>
 
@@ -149,6 +164,8 @@ export function Lab_Testing({
           subjectID={subject_id}
           defaultData={DefaultLabLpData}
           editable={true}
+          component={LPPopUp}
+          componentParams={popupParams}
         />
       </TableWrapper>
 
@@ -169,6 +186,8 @@ export function Lab_Testing({
           subjectID={subject_id}
           defaultData={DefaultLabPetData}
           editable={true}
+          component={PETPopUp}
+          componentParams={popupParams}
         />
       </TableWrapper>
 
@@ -188,6 +207,8 @@ export function Lab_Testing({
           subjectID={subject_id}
           defaultData={DefaultLabPwvData}
           editable={true}
+          component={PWVPopUp}
+          componentParams={popupParams}
         />
       </TableWrapper>
     </div>
