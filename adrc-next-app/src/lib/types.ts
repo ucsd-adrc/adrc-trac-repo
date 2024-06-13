@@ -447,7 +447,7 @@ export const DefaultSubjectLongitudinal = {
   downs_module_needed: "",
 };
 
-export type  SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
 export const DefaultVisitsData = {
   id: 0,
@@ -548,7 +548,7 @@ export const DefaultCognitiveData = {
   moca_mis: 0,
   t_moca: 0,
 };
-export type CognitiveData = typeof DefaultCognitiveData 
+export type CognitiveData = typeof DefaultCognitiveData;
 
 export const DefaultComboData = {
   id: 0,
@@ -808,4 +808,17 @@ export type NamedData = {
   middle_name: string;
   last_name: string;
   credentials?: string;
+};
+
+export type ShibData = {
+  expiration?: number;
+  client_address?: string;
+  protocol?: string;
+  identity_provider?: string;
+  authn_instant?: string;
+  authncontext_class?: string;
+  attributes?: {
+    name: string;
+    values: string[];
+  }[];
 };

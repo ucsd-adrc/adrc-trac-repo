@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { HeaderComponent } from "@/components/ui/Header";
-import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { ENDPOINTS, QUALTRICS_URL, SHIB_MOCK_DATA } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -21,6 +21,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  createContext,
 } from "react";
 import { getInitials, generateChangeHandler, getSubjectSearchName, generateSearchHandler } from "@/lib/functions";
 import { useIndexState } from "@/lib/hooks";
@@ -272,6 +273,8 @@ function Header({
     />
   );
 }
+
+export const shibContext = createContext(SHIB_MOCK_DATA);
 
 export function Subjects({
   subjectlist,

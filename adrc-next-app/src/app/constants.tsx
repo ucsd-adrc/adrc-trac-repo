@@ -877,3 +877,122 @@ export const REG_CHECKS = {
   moca: "^([12]?\\d|30)$",
   education_level: "^(1?\\d|20)$",
 };
+
+export const SHIB_MOCK_DATA = {
+  expiration: 90,
+  client_address: "23.125.121.34",
+  protocol: "urn:oasis:names:tc:SAML:2.0:protocol",
+  identity_provider: "urn:mace:incommon:ucsd.edu",
+  authn_instant: "2024-06-04T22:52:21.448Z",
+  authncontext_class: "urn:mace:ucsd.edu:sso:ad",
+  attributes: [
+    {
+      name: "ADUSERNAME",
+      values: ["somemail"],
+    },
+    {
+      name: "DEPARTMENTCODES",
+      values: ["000170"],
+    },
+    {
+      name: "DEPARTMENTNAMES",
+      values: ["SAN DIEGO SUPERCOMPUTER"],
+    },
+    {
+      name: "DIRECTORY_EMAIL",
+      values: ["somemail@ucsd.edu"],
+    },
+    {
+      name: "DISTINGUISHEDNAME",
+      values: ["CN=somemail,OU=Users,OU=ITS,OU=SDSC,DC=AD,DC=UCSD,DC=EDU"],
+    },
+    {
+      name: "EID",
+      values: ["12314"],
+    },
+    {
+      name: "EMPLOYEE_STATUS",
+      values: ["A"],
+    },
+    {
+      name: "FIDREF",
+      values: ["123456"],
+    },
+    {
+      name: "FIRST_NAME",
+      values: ["John"],
+    },
+    {
+      name: "FULL_NAME",
+      values: ["DOE, JOHN JOE"],
+    },
+    {
+      name: "HIRE_DATE",
+      values: ["2022-01-01"],
+    },
+    {
+      name: "HOME_DEPT_CODE",
+      values: ["000170"],
+    },
+    {
+      name: "HOME_DEPT_DESC",
+      values: ["CACSE"],
+    },
+    {
+      name: "LAST_NAME",
+      values: ["Doe"],
+    },
+    {
+      name: "LONG_EMAIL",
+      values: ["somemail@ucsd.edu"],
+    },
+    {
+      name: "MAIL_CODE",
+      values: ["0505"],
+    },
+    {
+      name: "MIDDLE_NAME",
+      values: ["Joe"],
+    },
+    {
+      name: "NETWORKUSERID",
+      values: ["somemail"],
+    },
+    {
+      name: "PHONE",
+      values: ["8585555555"],
+    },
+    {
+      name: "PID",
+      values: ["A1111111"],
+    },
+    {
+      name: "RACFID",
+      values: ["SOMEID"],
+    },
+    {
+      name: "SIDREF",
+      values: ["123456"],
+    },
+    {
+      name: "TITLE",
+      values: ["Job Title"],
+    },
+    {
+      name: "UCNETID",
+      values: ["1234578"],
+    },
+    {
+      name: "UCPATH_EMPLID",
+      values: ["123452"],
+    },
+    {
+      name: "UCPATH_HR_STATUS",
+      values: ["A"],
+    },
+    {
+      name: "mail",
+      values: ["somemail@ucsd.edu"],
+    },
+  ],
+};
