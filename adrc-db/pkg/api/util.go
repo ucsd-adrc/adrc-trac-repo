@@ -470,16 +470,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 
 	// Route for various query endpoints (starts with /qry_)
-	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCounts](msClient)
-	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCounts](qrySubjectReferredLabCountsClient, validate)
+	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCount](msClient)
+	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCount](qrySubjectReferredLabCountsClient, validate)
 	r.Route(QuerySubjectReferredLabCountRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectReferredLabCountsHandler.GetQuery)
-	})
-
-	qrySubjectRequiredLabRecordsClient := db.NewQueryClient[domain.QrySubjectRequiredLabRecords](msClient)
-	qrySubjectRequiredLabRecordsHandler := NewQueryHandler[domain.QrySubjectRequiredLabRecords](qrySubjectRequiredLabRecordsClient, validate)
-	r.Route(QuerySubjectRequiredLabRecordsRoute, func(r chi.Router) {
-		r.Get("/{id}", qrySubjectRequiredLabRecordsHandler.GetQueryById)
+		r.Get("/{id}", qrySubjectReferredLabCountsHandler.GetQueryById)
 	})
 
 	qrySchedulingBeataClient := db.NewQueryClient[domain.QrySchedulingBeata](msClient)

@@ -28,8 +28,7 @@ export const ENDPOINTS = {
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
   participant: `${BASE_URL}/participant`,
-  subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
-  procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
+  referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
@@ -859,8 +858,6 @@ export const ENUM_PSYCH_LOCATION = {
   4: "Remote Telephone",
   5: "Remote Zoom",
 };
-
-export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
 
 export const RANGE_CHECKS = {
   t_moca: { min: 0, max: 22 },

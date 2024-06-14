@@ -1,5 +1,5 @@
 "use client";
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode } from "react";
 import { useMemo } from "react";
 import { MRIPopUp } from "./MRIPopUp";
 import { LPPopUp } from "./LPPopUp";
@@ -19,12 +19,11 @@ import {
   LabPwvData,
   ProtocolData,
   StaffData,
-  DefaultRequiredLabRecordsData,
 } from "@/lib/types";
-import { getDataByID, getRefPhysicianName } from "@/lib/functions";
-import { ENDPOINTS, COMBOS, ENROLLED_COMPLETED } from "@/app/constants";
-import { useTableData, useComboData } from "@/lib/hooks";
-import { InformationCircleIcon } from "@heroicons/react/24/outline";
+import { getRefPhysicianName } from "@/lib/functions";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 
@@ -42,40 +41,7 @@ export function Lab_Testing({
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
 
-  // query endpoint for requiredLabRecord data and transform into useful data structure
-  const defaultMap = useMemo(
-    () => ({
-      mri: [] as number[],
-      pwv: [] as number[],
-      pet_amyloid: [] as number[],
-      pet_tau: [] as number[],
-      lumbar_puncture: [] as number[],
-    }),
-    [],
-  );
-  const [requiredLabRecordsMap, setRequiredLabRecordsMap] = useState(defaultMap);
-  useEffect(() => {
-    getDataByID(subject_id, ENDPOINTS.subject_procedures_qa, DefaultRequiredLabRecordsData)
-      .then((arr) =>
-        arr
-          .filter(({ subject_referred_status_combo }) => ENROLLED_COMPLETED.includes(subject_referred_status_combo))
-          .reduce(
-            (
-              acc,
-              { protocol_id, require_mri, require_pwv, require_pet_amyloid, require_pet_tau, require_lumbar_puncture },
-            ) => (
-              require_mri ? acc["mri"].push(protocol_id) : 0,
-              require_pwv ? acc["pwv"].push(protocol_id) : 0,
-              require_pet_amyloid ? acc["pet_amyloid"].push(protocol_id) : 0,
-              require_pet_tau ? acc["pet_tau"].push(protocol_id) : 0,
-              require_lumbar_puncture ? acc["lumbar_puncture"].push(protocol_id) : 0,
-              acc
-            ),
-            defaultMap,
-          ),
-      )
-      .then((map) => setRequiredLabRecordsMap(map));
-  }, [defaultMap, subject_id]);
+  const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
   // get protocol list
   const protocolSearchList = useMemo(
@@ -128,7 +94,7 @@ export function Lab_Testing({
     <div className="space-y-10 p-4">
       <TableWrapper
         procedureType="MRI"
-        requiredLabRecordProtocolIds={requiredLabRecordsMap.mri}
+        missingLabRecordProtocolsList={missingLabRecordsMap.mri}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabMriData>
@@ -149,7 +115,7 @@ export function Lab_Testing({
 
       <TableWrapper
         procedureType="LP"
-        requiredLabRecordProtocolIds={requiredLabRecordsMap.lumbar_puncture}
+        missingLabRecordProtocolsList={missingLabRecordsMap.lumbar_puncture}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabLpData>
@@ -171,8 +137,8 @@ export function Lab_Testing({
 
       <TableWrapper
         procedureType="PET"
-        requiredLabRecordProtocolIds={requiredLabRecordsMap.pet_amyloid}
-        requiredLabRecordProtocolIds2={requiredLabRecordsMap.pet_tau}
+        missingLabRecordProtocolsList={missingLabRecordsMap.pet_amyloid}
+        missingLabRecordProtocolsList2={missingLabRecordsMap.pet_tau}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabPetData>
@@ -193,7 +159,7 @@ export function Lab_Testing({
 
       <TableWrapper
         procedureType="PWV"
-        requiredLabRecordProtocolIds={requiredLabRecordsMap.pwv}
+        missingLabRecordProtocolsList={missingLabRecordsMap.pwv}
         protocolSearchList={protocolSearchList}
       >
         <DataTable<LabPwvData>
@@ -217,14 +183,14 @@ export function Lab_Testing({
 
 function TableWrapper({
   procedureType,
-  requiredLabRecordProtocolIds,
-  requiredLabRecordProtocolIds2,
+  missingLabRecordProtocolsList,
+  missingLabRecordProtocolsList2,
   protocolSearchList,
   children: table,
 }: {
   procedureType: "MRI" | "PWV" | "LP" | "PET";
-  requiredLabRecordProtocolIds: number[];
-  requiredLabRecordProtocolIds2?: number[];
+  missingLabRecordProtocolsList: number[];
+  missingLabRecordProtocolsList2?: number[];
   protocolSearchList: { [key: number]: string };
   children: ReactNode;
 }) {
@@ -234,10 +200,10 @@ function TableWrapper({
     <div>
       <h1 className="mb-4 flex justify-between font-bold">
         {procedureType} Summary
-        <InformationCircleIcon
+        <ExclamationTriangleIcon
           className={cn(
-            `${tooltipName} h-8 rounded-md border border-black px-5`,
-            requiredLabRecordProtocolIds.length ? "bg-red-200" : "bg-gray-100",
+            `${tooltipName} h-8 rounded-md border border-red-500 px-5 text-red-500`,
+            missingLabRecordProtocolsList.length ? "bg-gray-100 hover:bg-red-200" : "hidden",
           )}
         />
       </h1>
@@ -246,13 +212,13 @@ function TableWrapper({
           <>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds.map((protocol_id) => (
+              {missingLabRecordProtocolsList.map((protocol_id) => (
                 <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
               ))}
             </ul>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds2?.map((protocol_id) => (
+              {missingLabRecordProtocolsList2?.map((protocol_id) => (
                 <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
               ))}
             </ul>
@@ -261,7 +227,7 @@ function TableWrapper({
           <>
             Subject marked enrolled/completed in the following protocols that require {procedureType} records:
             <ul className="list-disc pl-8">
-              {requiredLabRecordProtocolIds.map((protocol_id) => (
+              {missingLabRecordProtocolsList.map((protocol_id) => (
                 <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
               ))}
             </ul>

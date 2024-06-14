@@ -6,8 +6,8 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { convertToCSV, getData } from "@/lib/functions";
 import {
-  ReferredLabCounts,
-  DefaultReferredLabCountsData,
+  ReferredLabCountData,
+  DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
   SchedulingBeataData,
   BeataAlgorithmData,
@@ -112,7 +112,7 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
       type="button"
       className={className}
       onClick={() => {
-        getData<ReferredLabCounts>(ENDPOINTS.procedure_compliance_qa, DefaultReferredLabCountsData)
+        getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
           .then(convertToCSV)
           .then(window.open);
       }}
