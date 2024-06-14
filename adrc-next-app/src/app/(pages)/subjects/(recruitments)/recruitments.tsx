@@ -22,16 +22,16 @@ import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types
 import { PopupWindow } from "./tempPopupWin";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { ContactsLogPopup } from "./contactsLogPopup";
-import { shibContext } from "../subjects";
+import { useShibContext } from "@/app/contexts";
 
 export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
   const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
   const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
-  const shibData = useContext(shibContext);
+  const { shibData } = useShibContext();
 
   useEffect(() => {
-    const attributes = shibData["attributes"] ? shibData["attributes"] : [];
+    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
     for (let att of attributes) {
       if (att.name === "ADUSERNAME") {
         setDefaultContactsLogData({ ...defaultContactsLogData, username: att.values[0] });
