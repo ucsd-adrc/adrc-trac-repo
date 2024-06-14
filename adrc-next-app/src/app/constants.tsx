@@ -30,6 +30,7 @@ export const ENDPOINTS = {
   participant: `${BASE_URL}/participant`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
+  consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
 } as const;

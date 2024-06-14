@@ -760,6 +760,16 @@ export const DefaultSchedulingBeataData = {
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
+export const DefaultConsentAutopsyData = {
+  subject_id: NaN,
+  adrcid: "",
+  last_name: "",
+  first_name: "",
+  demographic_procedure_consent_autopsy: "",
+  subject_status: "",
+};
+export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
 export const DefaultBeataAlgorithm = {
   adrcid: -1,
   last_name: "",
@@ -784,7 +794,6 @@ export const DefaultBeataAlgorithm = {
   demographic_agree_to_release_address_to_driver: "",
   visit_transportation_provided: "",
 };
-
 export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
 export const DefaultContactsLogData = {

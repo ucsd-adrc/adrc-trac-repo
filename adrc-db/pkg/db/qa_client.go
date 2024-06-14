@@ -9,6 +9,7 @@ import (
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
+const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
@@ -103,6 +104,18 @@ FROM
 	%s
 `, beataAlgorithmViewname)
 
+var consentAutopsy = fmt.Sprintf(`
+SELECT
+	id,
+	adrcid,
+	last_name,
+	first_name,
+	demographic_procedure_consent_autopsy,
+	subject_status
+FROM 
+	%s
+`, consentAutopsyViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -132,6 +145,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectReferredLabCountQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
+	case reflect.TypeOf(domain.QryConsentAutopsy{}):
+		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
 	}

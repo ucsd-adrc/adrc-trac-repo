@@ -71,6 +71,15 @@ type QryBeataAlgorithm struct {
 	VisitTransportationProvided   NullBool   `json:"visit_transportation_provided"`
 }
 
+type QryConsentAutopsy struct {
+	SubjectID                          int64      `json:"id"`
+	AdrcID                             NullInt64  `json:"adrcid"`
+	LastName                           NullString `json:"last_name"`
+	FirstName                          NullString `json:"first_name"`
+	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
+	SubjectStatus                      NullString `json:"subject_status"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T) error
