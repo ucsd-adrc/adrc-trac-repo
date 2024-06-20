@@ -638,7 +638,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           rightFields={rightFields}
           welcomeHeader={welcomeHeader}
           dataID={data.id}
-          staffHeader
+          protocolStaffHeader
         />
         <section className={data.id ? "" : "p-5"} id="staffInfo">
           {data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}
