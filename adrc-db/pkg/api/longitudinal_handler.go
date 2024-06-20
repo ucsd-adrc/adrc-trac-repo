@@ -114,7 +114,7 @@ func (handler *LongitudinalHandler) DeleteLongitudinal(w http.ResponseWriter, r 
 		return
 	}
 
-	if err := handler.longitudinalClient.DeleteBySubjectID(subjID); err != nil {
+	if err := handler.longitudinalClient.DeleteByID(subjID); err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
