@@ -5,6 +5,8 @@ import React, {
   HTMLInputTypeAttribute,
   HTMLProps,
   KeyboardEventHandler,
+  useEffect,
+  useRef,
 } from "react";
 
 export default function FormField({
@@ -105,6 +107,20 @@ export default function FormField({
     );
   }
 
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (inputType === "date" && inputRef.current && labelName === "uds_next_date") {
+      const today = new Date().toISOString().split("T")[0];
+      if (defaultValue && defaultValue < today) {
+        inputRef.current.setCustomValidity("Next Appointment OVERDUE");
+      } else {
+        inputRef.current.setCustomValidity("");
+      }
+      inputRef.current.reportValidity();
+    }
+  }, [defaultValue, inputType]);
+
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
       const tgt = e.currentTarget;
@@ -139,6 +155,7 @@ export default function FormField({
         />
       ) : (
         <input
+          ref={inputRef}
           readOnly={readOnly}
           list={datalistID}
           type={inputType}
