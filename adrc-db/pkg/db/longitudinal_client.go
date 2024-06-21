@@ -15,7 +15,9 @@ WITH C AS (
 		subject_id,
 		uds_yr,
 		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, exam_date ASC ) AS row_num_uds_yr_inc,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY 
+						   CASE WHEN exam_date IS NOT NULL 
+						   THEN uds_yr END DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
 	FROM
 		adrc.tbl_visits
 	WHERE
@@ -68,31 +70,20 @@ SELECT
     B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
-	A.scheduling_notes,
+	--A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
-	A.downs_module_needed,
-	A.another_affiliated_center,
-	A.transferred_to_and_from,
+	--A.downs_module_needed,
+	--A.another_affiliated_center,
+	--A.transferred_to_and_from,
 	F.uds_enrollment_date,
 	F.uds_last_visit_date,
 	CASE 
 	WHEN F.months_diff IS NOT NULL AND months_diff < 10 THEN F.uds_last_visit_date + INTERVAL '10 months' 
 	WHEN F.months_diff IS NOT NULL AND months_diff > 14 THEN F.uds_last_visit_date + INTERVAL '14 months' 
-	-- When there only exists an enrollment date but no last visit, make the next date the anniversary date closest from today
-	WHEN F.uds_enrollment_date IS NOT NULL AND F.uds_last_visit_date IS NULL THEN 
-		CASE 
-			WHEN EXTRACT(MONTH FROM now())::INT > EXTRACT(MONTH FROM F.uds_enrollment_date)::INT 
-			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT + 1))
-			WHEN EXTRACT(MONTH FROM now())::INT < EXTRACT(MONTH FROM F.uds_enrollment_date)::INT 
-			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT))
-			WHEN EXTRACT(DAY FROM now())::INT < EXTRACT(DAY FROM F.uds_enrollment_date)::INT 
-			THEN F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT))
-			ELSE F.uds_enrollment_date + (INTERVAL '1 year' * (EXTRACT(YEAR FROM now())::INT - EXTRACT(YEAR FROM F.uds_enrollment_date)::INT + 1))
-			END
 	ELSE MAKE_DATE(EXTRACT(YEAR FROM F.uds_last_visit_date)::INT + 1, EXTRACT(MONTH FROM F.uds_enrollment_date)::INT, EXTRACT(DAY FROM F.uds_enrollment_date)::INT) 
 	END AS uds_next_date
 FROM

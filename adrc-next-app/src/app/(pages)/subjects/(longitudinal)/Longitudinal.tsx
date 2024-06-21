@@ -263,6 +263,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_next_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
