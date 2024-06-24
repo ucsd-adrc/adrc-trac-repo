@@ -66,8 +66,6 @@ SELECT
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_physician,
-    B.subject_referred_status_reason,
-    B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
 	--A.scheduling_notes,
@@ -87,15 +85,12 @@ SELECT
 	ELSE MAKE_DATE(EXTRACT(YEAR FROM F.uds_last_visit_date)::INT + 1, EXTRACT(MONTH FROM F.uds_enrollment_date)::INT, EXTRACT(DAY FROM F.uds_enrollment_date)::INT) 
 	END AS uds_next_date
 FROM
-    %s AS A 
-LEFT JOIN
-    %s AS B ON A.id = B.subject_id
+    %s AS A
 LEFT JOIN 
 	F ON A.id = F.id
 WHERE
-	A.id = $1 AND
-	(B.subject_id IS NULL OR B.protocol_id = 55)
-%s`, subjectTablename, subjectReferredTablename, orderClause)
+    A.id = $1
+%s`, subjectTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
@@ -106,14 +101,6 @@ var longitudinalQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
 `, subjectTablename)
-
-var longitudinalDelQuery = fmt.Sprintf(`
-SELECT id
-FROM %s
-WHERE
-		subject_id = $1 AND
-		protocol_id = 55
-`, subjectReferredTablename)
 
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
@@ -173,8 +160,7 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, longitudinal, fields, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
+		subjectTablename: {"id", "id"},
 	})
 
 	longitudinal.ID = id
@@ -205,30 +191,18 @@ func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, longitudinal, map[string][][]string{
-		subjectTablename:         {{"id", "id"}},
-		subjectReferredTablename: {{"subject_id", "id"}},
-	}, true)
+		subjectTablename: {{"id", "id"}},
+	}, false)
 	if err != nil {
 		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	return newIDMap[subjectTablename], nil
 }
 
 // DeleteByID implements domain.LongitudinalAccessor.
 // DeleteByID entry from Longitudinal table by ID.
 // Return error if deletion is unsuccessful.
 func (client longitudinalClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectReferredTablename)
-}
-
-func (client longitudinalClient) DeleteBySubjectID(subjID int64) error {
-	var id int64
-
-	err := client.DBClient.DB().Get(&id, longitudinalDelQuery, subjID)
-	if err != nil {
-		return fmt.Errorf("longitudinalClient issue looking up tbl_referred by subject id: %s", err)
-	}
-
-	return client.DBClient.DeleteByID(id, subjectReferredTablename)
+	return client.DBClient.DeleteByID(id, subjectTablename)
 }

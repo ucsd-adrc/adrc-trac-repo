@@ -6,10 +6,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { convertToCSV, getData } from "@/lib/functions";
 import {
-  ReferredLabCounts,
-  DefaultReferredLabCountsData,
+  ReferredLabCountData,
+  DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
   SchedulingBeataData,
+  ConsentAutopsyData,
+  DefaultConsentAutopsyData,
+  BeataAlgorithmData,
+  DefaultBeataAlgorithm,
 } from "@/lib/types";
 
 export default function SubjectReports() {
@@ -24,6 +28,8 @@ export default function SubjectReports() {
 
   const SUBJECT_REPORTS = {
     "Beata's Scheduling Query": SchedulingBeata,
+    Algorithm: BeataAlgorithm,
+    "Autopsy Consents": ConsentAutopsy,
   };
 
   const QA_REPORTS = {
@@ -109,7 +115,7 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
       type="button"
       className={className}
       onClick={() => {
-        getData<ReferredLabCounts>(ENDPOINTS.procedure_compliance_qa, DefaultReferredLabCountsData)
+        getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
           .then(convertToCSV)
           .then(window.open);
       }}
@@ -132,6 +138,40 @@ function SchedulingBeata({ className }: { className?: string | undefined }) {
       }}
     >
       Beata&apos;s Scheduling Query
+    </button>
+  );
+}
+
+function BeataAlgorithm({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download beata algorithm csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<BeataAlgorithmData>(ENDPOINTS.beata_algorithm_qa, DefaultBeataAlgorithm)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Algorithm
+    </button>
+  );
+}
+
+function ConsentAutopsy({ className }: { className?: string | undefined }) {
+  return (
+    <button
+      title="download scheduling beata csv"
+      type="button"
+      className={className}
+      onClick={() => {
+        getData<ConsentAutopsyData>(ENDPOINTS.consent_autopsy_qa, DefaultConsentAutopsyData)
+          .then(convertToCSV)
+          .then(window.open);
+      }}
+    >
+      Autopsy Consents
     </button>
   );
 }

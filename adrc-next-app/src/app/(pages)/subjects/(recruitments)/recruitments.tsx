@@ -2,9 +2,10 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useContext } from "react";
 import { COMBOS, ENDPOINTS, CHECK_OPTIONS_EXCLUDE_MAP } from "@/app/constants";
 import {
+  DefaultContactsLogData,
   ContactsLogData,
   DefaultMedRecordData,
   DefaultRecruitmentInfoData,
@@ -21,9 +22,37 @@ import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types
 import { PopupWindow } from "./tempPopupWin";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { ContactsLogPopup } from "./contactsLogPopup";
+import { useShibContext } from "@/app/contexts";
 
 export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
+  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
+  const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
+  const { shibData } = useShibContext();
+
+  useEffect(() => {
+    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
+    for (let att of attributes) {
+      if (att.name === "ADUSERNAME") {
+        setDefaultContactsLogData({ ...defaultContactsLogData, username: att.values[0] });
+        break;
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
+      // getDataByID returns defaultData if response is empty (useful for form pages)
+      // empty results should be displayed as such by tables though
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsLogData])) {
+        setContactsLogData([]);
+        return;
+      }
+
+      // do a deep copy to ensure states track separate references
+      setContactsLogData(responseData);
+    });
+  }, [subjectID, open]);
 
   return (
     <div>
@@ -46,11 +75,13 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
             </div>
 
             <DataTable<ContactsLogData>
-              initialData={[]}
+              initialData={contactsLogData}
               columns={ContactsLogColumns()}
               editable={true}
+              endpoint={ENDPOINTS.contacts_log}
               component={ContactsLogPopup}
-              className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
+              subjectID={subjectID}
+              defaultData={defaultContactsLogData}
             />
           </div>
         </div>
