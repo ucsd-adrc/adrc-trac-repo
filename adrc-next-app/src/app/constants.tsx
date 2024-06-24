@@ -28,9 +28,9 @@ export const ENDPOINTS = {
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
   participant: `${BASE_URL}/participant`,
-  subject_procedures_qa: `${BASE_URL}/qry_subject_required_lab_records`,
-  procedure_compliance_qa: `${BASE_URL}/qry_subject_referred_lab_record_count`,
+  referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
+  consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
 } as const;
@@ -860,8 +860,6 @@ export const ENUM_PSYCH_LOCATION = {
   5: "Remote Zoom",
 };
 
-export const ENROLLED_COMPLETED = ["ENROLLED/CONSENTED", "POST-CONSENT-COMPLETED"];
-
 export const RANGE_CHECKS = {
   t_moca: { min: 0, max: 22 },
   moca_mis: { min: 0, max: 15 },
@@ -876,4 +874,123 @@ export const REG_CHECKS = {
   mmse: "^([12]?\\d|30)$",
   moca: "^([12]?\\d|30)$",
   education_level: "^(1?\\d|20)$",
+};
+
+export const SHIB_MOCK_DATA = {
+  expiration: 90,
+  client_address: "23.125.121.34",
+  protocol: "urn:oasis:names:tc:SAML:2.0:protocol",
+  identity_provider: "urn:mace:incommon:ucsd.edu",
+  authn_instant: "2024-06-04T22:52:21.448Z",
+  authncontext_class: "urn:mace:ucsd.edu:sso:ad",
+  attributes: [
+    {
+      name: "ADUSERNAME",
+      values: ["somemail"],
+    },
+    {
+      name: "DEPARTMENTCODES",
+      values: ["000170"],
+    },
+    {
+      name: "DEPARTMENTNAMES",
+      values: ["SAN DIEGO SUPERCOMPUTER"],
+    },
+    {
+      name: "DIRECTORY_EMAIL",
+      values: ["somemail@ucsd.edu"],
+    },
+    {
+      name: "DISTINGUISHEDNAME",
+      values: ["CN=somemail,OU=Users,OU=ITS,OU=SDSC,DC=AD,DC=UCSD,DC=EDU"],
+    },
+    {
+      name: "EID",
+      values: ["12314"],
+    },
+    {
+      name: "EMPLOYEE_STATUS",
+      values: ["A"],
+    },
+    {
+      name: "FIDREF",
+      values: ["123456"],
+    },
+    {
+      name: "FIRST_NAME",
+      values: ["John"],
+    },
+    {
+      name: "FULL_NAME",
+      values: ["DOE, JOHN JOE"],
+    },
+    {
+      name: "HIRE_DATE",
+      values: ["2022-01-01"],
+    },
+    {
+      name: "HOME_DEPT_CODE",
+      values: ["000170"],
+    },
+    {
+      name: "HOME_DEPT_DESC",
+      values: ["CACSE"],
+    },
+    {
+      name: "LAST_NAME",
+      values: ["Doe"],
+    },
+    {
+      name: "LONG_EMAIL",
+      values: ["somemail@ucsd.edu"],
+    },
+    {
+      name: "MAIL_CODE",
+      values: ["0505"],
+    },
+    {
+      name: "MIDDLE_NAME",
+      values: ["Joe"],
+    },
+    {
+      name: "NETWORKUSERID",
+      values: ["somemail"],
+    },
+    {
+      name: "PHONE",
+      values: ["8585555555"],
+    },
+    {
+      name: "PID",
+      values: ["A1111111"],
+    },
+    {
+      name: "RACFID",
+      values: ["SOMEID"],
+    },
+    {
+      name: "SIDREF",
+      values: ["123456"],
+    },
+    {
+      name: "TITLE",
+      values: ["Job Title"],
+    },
+    {
+      name: "UCNETID",
+      values: ["1234578"],
+    },
+    {
+      name: "UCPATH_EMPLID",
+      values: ["123452"],
+    },
+    {
+      name: "UCPATH_HR_STATUS",
+      values: ["A"],
+    },
+    {
+      name: "mail",
+      values: ["somemail@ucsd.edu"],
+    },
+  ],
 };

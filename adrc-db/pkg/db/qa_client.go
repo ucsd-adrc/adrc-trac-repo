@@ -9,26 +9,26 @@ import (
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
 const schedulingBeataViewname = `qry_scheduling_beata`
+const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
 
-var subjectRequiredLabRecordsQueryByID = fmt.Sprintf(`
+var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
-	A.subject_id,
-	A.protocol_id,
-	A.subject_referred_status_combo,
-	B.require_mri,
-	B.require_pet_amyloid,
-	B.require_pet_tau,
-	B.require_pwv,
-	B.require_lumbar_puncture
+	subject_id,
+	protocol_id,
+	subject_referred_status_combo,
+	mri_count,
+	amy_count,
+	tau_count,
+	pwv_count,
+	lp_count
 FROM
-	%s AS A LEFT JOIN
-	%s AS B ON A.protocol_id = B.id
+	%s
 WHERE
 	subject_id = $1
-`, subjectReferredTablename, protocolTablename)
+`, subjectReferredLabRecordCountViewname)
 
-var subjectReferredLabCountsQuery = fmt.Sprintf(`
+var subjectReferredLabCountQuery = fmt.Sprintf(`
 SELECT
 	subject_id,
 	protocol_id,
@@ -104,6 +104,18 @@ FROM
 	%s
 `, beataAlgorithmViewname)
 
+var consentAutopsy = fmt.Sprintf(`
+SELECT
+	id,
+	adrcid,
+	last_name,
+	first_name,
+	demographic_procedure_consent_autopsy,
+	subject_status
+FROM 
+	%s
+`, consentAutopsyViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -118,8 +130,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
-	case reflect.TypeOf(domain.QrySubjectRequiredLabRecords{}):
-		query = subjectRequiredLabRecordsQueryByID
+	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
+		query = subjectRequiredLabCountQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -129,10 +141,12 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
-	case reflect.TypeOf(domain.QrySubjectReferredLabCounts{}):
-		query = subjectReferredLabCountsQuery
+	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
+		query = subjectReferredLabCountQuery
 	case reflect.TypeOf(domain.QrySchedulingBeata{}):
 		query = schedulingBeata
+	case reflect.TypeOf(domain.QryConsentAutopsy{}):
+		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
 	}

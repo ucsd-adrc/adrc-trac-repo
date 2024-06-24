@@ -447,7 +447,7 @@ export const DefaultSubjectLongitudinal = {
   downs_module_needed: "",
 };
 
-export type  SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
+export type SubjectLongitudinal = typeof DefaultSubjectLongitudinal;
 
 export const DefaultVisitsData = {
   id: 0,
@@ -548,7 +548,7 @@ export const DefaultCognitiveData = {
   moca_mis: 0,
   t_moca: 0,
 };
-export type CognitiveData = typeof DefaultCognitiveData 
+export type CognitiveData = typeof DefaultCognitiveData;
 
 export const DefaultComboData = {
   id: 0,
@@ -600,18 +600,6 @@ export const DefaultAutopsyReportData = {
   patient_type_note: "",
   mortuary_plans: "",
 };
-
-export const DefaultRequiredLabRecordsData = {
-  subject_id: NaN,
-  protocol_id: NaN,
-  subject_referred_status_combo: "",
-  require_mri: false,
-  require_pet_amyloid: false,
-  require_pet_tau: false,
-  require_pwv: false,
-  require_lumbar_puncture: false,
-};
-export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
@@ -722,7 +710,7 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
-export const DefaultReferredLabCountsData = {
+export const DefaultReferredLabCountData = {
   subject_id: NaN,
   protocol_id: NaN,
   subject_referred_status_combo: "",
@@ -731,8 +719,14 @@ export const DefaultReferredLabCountsData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-};
-export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+}
+export type ReferredLabCountData = typeof DefaultReferredLabCountData;
+
+export const DefaultLabRecordCountEntry = {
+  protocol_id: NaN,
+  count: NaN,
+}
+export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
   visit_status: "",
@@ -766,6 +760,16 @@ export const DefaultSchedulingBeataData = {
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
+export const DefaultConsentAutopsyData = {
+  subject_id: NaN,
+  adrcid: "",
+  last_name: "",
+  first_name: "",
+  demographic_procedure_consent_autopsy: "",
+  subject_status: "",
+};
+export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
 export const DefaultBeataAlgorithm = {
   adrcid: -1,
   last_name: "",
@@ -790,7 +794,6 @@ export const DefaultBeataAlgorithm = {
   demographic_agree_to_release_address_to_driver: "",
   visit_transportation_provided: "",
 };
-
 export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
 export const DefaultContactsLogData = {
@@ -808,4 +811,17 @@ export type NamedData = {
   middle_name: string;
   last_name: string;
   credentials?: string;
+};
+
+export type ShibData = {
+  expiration?: number;
+  client_address?: string;
+  protocol?: string;
+  identity_provider?: string;
+  authn_instant?: string;
+  authncontext_class?: string;
+  attributes?: {
+    name: string;
+    values: string[];
+  }[];
 };

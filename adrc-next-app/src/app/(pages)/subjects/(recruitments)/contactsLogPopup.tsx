@@ -14,7 +14,9 @@ export const ContactsLogPopup: React.FC<{
         labelPrompt="Username"
         labelStyles="text-base text-black"
         className="grid gap-1"
+        defaultValue={newRow.username}
         onBlur={changeHandler}
+        readOnly
       />
       <FormField
         inputType="date"

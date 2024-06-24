@@ -225,6 +225,10 @@ func GenerateRequest(endpoint string, method string, payloadMap map[string]inter
 }
 
 func ValidateHandlerResponseV3[T any](res *http.Response, expectedMap map[string]interface{}, expectedErr bool, t *testing.T) {
+	ValidateHandlerResponseV4[T](res, expectedMap, expectedErr, false, t)
+}
+
+func ValidateHandlerResponseV4[T any](res *http.Response, expectedMap map[string]interface{}, expectedErr bool, expectedEmpty bool, t *testing.T) {
 	// Validate HTTP repsonse headers first
 	if !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
@@ -298,8 +302,8 @@ func ValidateHandlerResponseV3[T any](res *http.Response, expectedMap map[string
 	}
 
 	// Validate that empty response was not expected
-	if len(expectedMap) > 0 && len(gotData.Data) == 0 {
-		t.Errorf("unexpected empty response received: %s", data)
+	if expectedEmpty != (len(expectedMap) > 0 && len(gotData.Data) == 0) {
+		t.Errorf("expected empty response: [%t], received: %s", expectedEmpty, data)
 	}
 
 	// Basically db_test package's ValidateQueryResponse for each entry received
