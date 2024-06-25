@@ -7,6 +7,7 @@ import React, {
   KeyboardEventHandler,
   useEffect,
   useRef,
+  useState,
 } from "react";
 
 export default function FormField({
@@ -107,19 +108,18 @@ export default function FormField({
     );
   }
 
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [isOverdue, setIsOverdue] = useState(false);
 
   useEffect(() => {
-    if (inputType === "date" && inputRef.current && labelName === "uds_next_date") {
-      const today = new Date().toISOString().split("T")[0];
+    if (labelName === "uds_next_date") {
+      const today = new Date().toISOString().split("T")[0]
       if (defaultValue && defaultValue < today) {
-        inputRef.current.setCustomValidity("Next Appointment OVERDUE");
+        setIsOverdue(true)
       } else {
-        inputRef.current.setCustomValidity("");
+        setIsOverdue(false)
       }
-      inputRef.current.reportValidity();
     }
-  }, [defaultValue, inputType]);
+  }, [defaultValue, inputType, labelName])
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
@@ -155,12 +155,11 @@ export default function FormField({
         />
       ) : (
         <input
-          ref={inputRef}
           readOnly={readOnly}
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "")}
+          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "") + (isOverdue ? 'border-2 border-red-500 bg-red-200' : '')} 
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
           placeholder={placeholder}
           onBlur={handleBlur}
