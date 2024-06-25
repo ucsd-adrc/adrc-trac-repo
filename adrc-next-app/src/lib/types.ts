@@ -25,6 +25,7 @@ declare module "@tanstack/react-table" {
     endpoint?: ValueOf<typeof ENDPOINTS>;
     editedRows: { [key: string]: boolean };
     serverData: TData[];
+    popUpMode?: boolean;
   }
 }
 
@@ -192,6 +193,8 @@ export const DefaultProtocolInfoData = {
   ucsd_IRB_initial_approval_date: "",
   ucsd_IRB_current_approval_date: "",
   ucsd_IRB_expire_date: "",
+  start_date: "",
+  end_date: "",
   enrollment_start_date: "",
   enrollment_end_date: "",
   assigned_subjects_count: 0,
@@ -410,6 +413,7 @@ export const DefaultSubjectRegistry = {
   path_id: "",
   non_adc_autopsy: false,
   death_autopsy_notes: "",
+  demographic_last_agreement_update_date: "",
 };
 
 export type SubjectRegistryData = typeof DefaultSubjectRegistry;
@@ -430,14 +434,11 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
-  subject_referred_status_combo: "",
-  subject_referred_status_reason: "",
-  subject_referred_status_date: "",
   subject_status_adrc_xfer: false,
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
-  informant: "",
+  informant: 0,
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
@@ -527,28 +528,23 @@ export const DefaultCognitiveData = {
   subject_id: 0,
   yr_in_study: 0,
   mmse_date: "",
-  mmse: 0,
   moca_date: "",
-  moca: 0,
   drs_date: "",
-  drs: 0,
   dx_date: "",
   dx: "",
   cdr_date: "",
-  cdr_glob: 0,
   neuro_date: "",
   neuro_dx: "",
+  neuro_dx_other: "",
   visit_date: "",
-  lm_date: "",
-  lm_immediate_recall: 0,
-  lm_delayed_recall: 0,
-  cs_date: "",
-  cs_immediate_recall: 0,
-  cs_delayed_recall: 0,
   source_protocol: 0,
   subjective_complaint_date: "",
   subjective_complaint: "",
   cog_comment: "",
+  mmse: 0,
+  moca: 0,
+  drs: 0,
+  cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
 };
@@ -604,18 +600,6 @@ export const DefaultAutopsyReportData = {
   patient_type_note: "",
   mortuary_plans: "",
 };
-
-export const DefaultRequiredLabRecordsData = {
-  subject_id: NaN,
-  protocol_id: NaN,
-  subject_referred_status_combo: "",
-  require_mri: false,
-  require_pet_amyloid: false,
-  require_pet_tau: false,
-  require_pwv: false,
-  require_lumbar_puncture: false,
-};
-export type RequiredLabRecordsData = typeof DefaultRequiredLabRecordsData;
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
@@ -726,7 +710,7 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
-export const DefaultReferredLabCountsData = {
+export const DefaultReferredLabCountData = {
   subject_id: NaN,
   protocol_id: NaN,
   subject_referred_status_combo: "",
@@ -735,8 +719,14 @@ export const DefaultReferredLabCountsData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-};
-export type ReferredLabCounts = typeof DefaultReferredLabCountsData;
+}
+export type ReferredLabCountData = typeof DefaultReferredLabCountData;
+
+export const DefaultLabRecordCountEntry = {
+  protocol_id: NaN,
+  count: NaN,
+}
+export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
   visit_status: "",
@@ -770,6 +760,42 @@ export const DefaultSchedulingBeataData = {
 };
 export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
+export const DefaultConsentAutopsyData = {
+  subject_id: NaN,
+  adrcid: "",
+  last_name: "",
+  first_name: "",
+  demographic_procedure_consent_autopsy: "",
+  subject_status: "",
+};
+export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
+export const DefaultBeataAlgorithm = {
+  adrcid: -1,
+  last_name: "",
+  first_name: "",
+  yr_in_study: -1,
+  nurse_first_name: "",
+  exam: "",
+  md: "",
+  neuro: "",
+  psychometrist: "",
+  psych_date: "",
+  subject_status_description: "",
+  referral_source_combo: "",
+  facilitating_program_combo: "",
+  clinical_impression: "",
+  last_dx: "",
+  subject_id: -1,
+  expr1: -1,
+  hispanic: "",
+  initial_contact_date: "",
+  enrollment_date: "",
+  demographic_agree_to_release_address_to_driver: "",
+  visit_transportation_provided: "",
+};
+export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
+
 export const DefaultContactsLogData = {
   id: 0,
   subject_id: 0,
@@ -785,4 +811,17 @@ export type NamedData = {
   middle_name: string;
   last_name: string;
   credentials?: string;
+};
+
+export type ShibData = {
+  expiration?: number;
+  client_address?: string;
+  protocol?: string;
+  identity_provider?: string;
+  authn_instant?: string;
+  authncontext_class?: string;
+  attributes?: {
+    name: string;
+    values: string[];
+  }[];
 };
