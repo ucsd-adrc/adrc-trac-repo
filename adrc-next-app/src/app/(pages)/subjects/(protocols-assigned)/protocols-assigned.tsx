@@ -4,32 +4,18 @@ import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import {
-  DefaultSubjReferredData,
-  SubjReferredData,
-  SubjectData,
-  ProtocolData,
-  DefaultProtoAssignedData,
-  ProtoAssignedData,
-} from "@/lib/types";
-import { useTableData, useComboData } from "@/lib/hooks";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { SubjectData, ProtocolData, DefaultProtoAssignedData, ProtoAssignedData } from "@/lib/types";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import FormField from "@/components/ui/formfield";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
+import { Tooltip } from "react-tooltip";
 
 export function ADRCButton() {
   return (
     <Dialog>
-      <DialogTrigger>
-        <button className="btn btn-padding self-end">ADRC #</button>
-      </DialogTrigger>
+      <DialogTrigger className="btn btn-padding self-end">ADRC #</DialogTrigger>
       <DialogContent className="flex flex-col space-x-2">
         <DialogHeader>
           <DialogTitle>ADRC #</DialogTitle>
@@ -137,12 +123,13 @@ export function ProtocolsAssigned({
       ),
     [protocolList],
   );
-
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
-
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   const [ProtocolAssignedData, setProtocolAssignedData] = useState<ProtoAssignedData>();
+
+  const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+  type LabTypes = keyof typeof missingLabRecordsMap;
 
   useEffect(() => {
     setProtocolAssignedData({
@@ -152,12 +139,47 @@ export function ProtocolsAssigned({
     });
   }, [setProtocolAssignedData, subject_id]);
 
+  let last_non_empty_index: number | null = null;
+
+  (Object.keys(missingLabRecordsMap) as LabTypes[]).forEach((labType, index) => {
+    if (missingLabRecordsMap[labType].length > 0) {
+      last_non_empty_index = index;
+    }
+  });
   return (
-    <div className="m-5 space-y-5">
-      <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton />
-        <ADRCButton />
-      </section>
+    <div className="m-5 space-y-3">
+      <div id="protoAssignHeader" className="flex">
+        {last_non_empty_index && (
+          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">
+            <ExclamationTriangleIcon className="h-7 px-2 " />
+            {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
+              <div
+                className={cn(
+                  `${labType}-tooltip`,
+                  "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0 last:rounded-r-md hover:bg-red-200",
+                  !missingLabRecordsMap[labType].length && "hidden",
+                )}
+                key={labType}
+              >
+                {labType.toUpperCase()}
+                <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="right">
+                  {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
+                  protocols:
+                  <ul className="list-disc pl-8">
+                    {missingLabRecordsMap[labType].map((protocol_id) => (
+                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                    ))}
+                  </ul>
+                </Tooltip>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="ml-auto flex gap-2">
+          <ContactsButton subjectID={subject_id} />
+          <ADRCButton />
+        </div>
+      </div>
       <section id="protoAssignTable">
         <DataTable<ProtoAssignedData>
           editable

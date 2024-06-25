@@ -52,7 +52,7 @@ var expectedSubjects = []domain.Subject{
 		ADRCId:     1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
-		Initials:   "JD",
+		Initials:   domain.NewNullString("JD"),
 	},
 	{
 		ID:         2,
@@ -61,7 +61,7 @@ var expectedSubjects = []domain.Subject{
 		ADRCId:     2,
 		FirstName:  "John",
 		LastName:   "Doe",
-		Initials:   "JD",
+		Initials:   domain.NewNullString("JD"),
 	},
 }
 
@@ -153,7 +153,7 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 		bulkInsertSubjects[i] = subject
 
 		subject.ID = int64(i + 1)
-		subject.Initials = string(strconv.Itoa(i + 1)[0])
+		subject.Initials = domain.NewNullString(string(strconv.Itoa(i + 1)[0]))
 		bulkInsertedSubjects[i] = subject
 	}
 
@@ -314,7 +314,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 		{
 			name:           "invalid field: Initials)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: "JD"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: domain.NewNullString("JD")}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},

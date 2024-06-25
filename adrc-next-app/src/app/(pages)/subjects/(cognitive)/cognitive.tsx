@@ -24,6 +24,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           defaultData={DefaultCognitiveData}
           subjectID={subject_id}
           component={PopupWindow}
+          usePopup={true}
         />
       </div>
       <div className="flex justify-center">

@@ -11,7 +11,11 @@ SET
     dx                                  = src."DX",
     cdr_date                            = src."CDRDate",
     cdr_glob                            = src."CDRGLOB",
-    -- neuro_date                          = src."NEUROdate",
+    neuro_date                          = 
+    CASE
+        WHEN (src."NEUROdate" IS NOT NULL AND src."NEUROdate" != neuro_date) THEN src."NEUROdate"
+        ELSE neuro_date
+    END,
     neuro_dx                            = src."NEURODX"
 FROM transfer.tbl_visits as src
 where dest.id = src.visit_rec_id;

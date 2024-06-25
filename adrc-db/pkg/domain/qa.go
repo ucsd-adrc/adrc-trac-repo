@@ -4,18 +4,7 @@ import (
 	"github.com/go-chi/render"
 )
 
-type QrySubjectRequiredLabRecords struct {
-	SubjectID   int64      `json:"subject_id" validate:"required"`
-	ProtocolID  NullInt64  `json:"protocol_id"`
-	StatusCombo NullString `json:"subject_referred_status_combo" validate:"omitempty"`
-	RequireMri  Bool       `json:"require_mri"`
-	RequireAmy  Bool       `json:"require_pet_amyloid"`
-	RequireTau  Bool       `json:"require_pet_tau"`
-	RequirePwv  Bool       `json:"require_pwv"`
-	RequireLp   Bool       `json:"require_lumbar_puncture"`
-}
-
-type QrySubjectReferredLabCounts struct {
+type QrySubjectReferredLabCount struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`
 	StatusCombo NullString `json:"subject_referred_status_combo" validate:"omitempty"`
@@ -55,6 +44,40 @@ type QrySchedulingBeata struct {
 	Age                           NullInt64 `json:"age"`
 	NcradBlood                    string    `json:"ncrad_blood"`
 	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
+}
+
+type QryBeataAlgorithm struct {
+	AdrcID                        NullInt64  `json:"adrcid"`
+	LastName                      NullString `json:"last_name"`
+	FirstName                     NullString `json:"first_name"`
+	YrInStudy                     NullInt64  `json:"yr_in_study"`
+	NurseFirstName                NullString `json:"nurse_first_name"`
+	Exam                          NullDate   `json:"exam"`
+	MD                            NullString `json:"md"`
+	Neuro                         NullDate   `json:"neuro"`
+	Psychometrist                 NullString `json:"psychometrist"`
+	PsychDate                     NullDate   `json:"psych_date"`
+	SubjectStatusDescription      NullString `json:"subject_status_description"`
+	ReferralSourceCombo           NullString `json:"referral_source_combo"`
+	FacilitatingProgramCombo      NullString `json:"facilitating_program_combo"`
+	ClinicalImpression            NullString `json:"clinical_impression"`
+	LastDx                        NullString `json:"last_dx"`
+	SubjectID                     int64      `json:"subject_id"`
+	Expr1                         float64    `json:"expr1"`
+	Hispanic                      NullString `json:"hispanic"`
+	InitialContactDate            NullDate   `json:"initial_contact_date"`
+	EnrollmentDate                NullDate   `json:"enrollment_date"`
+	AgreeToReleaseAddressToDriver NullBool   `json:"demographic_agree_to_release_address_to_driver"`
+	VisitTransportationProvided   NullBool   `json:"visit_transportation_provided"`
+}
+
+type QryConsentAutopsy struct {
+	SubjectID                          int64      `json:"id"`
+	AdrcID                             NullInt64  `json:"adrcid"`
+	LastName                           NullString `json:"last_name"`
+	FirstName                          NullString `json:"first_name"`
+	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
+	SubjectStatus                      NullString `json:"subject_status"`
 }
 
 type QueryAccessor[T any] interface {

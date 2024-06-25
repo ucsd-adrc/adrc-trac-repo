@@ -62,8 +62,9 @@ function SearchBar({
         labelName="staffQuery"
         labelPrompt=""
         inputType="text"
+        inputStyles="flex"
         placeholder={placeholder}
-        className="flex flex-1 gap-0"
+        className="flex flex-1"
         datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
@@ -123,7 +124,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   });
 
   return (
-    <div className="flex w-full flex-col my-5 p-5 ">
+    <div className="my-5 flex w-full flex-col p-5 ">
       <div className="flex w-full flex-row flex-wrap">
         <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 sm:mr-2 lg:w-1/2">
           <div className="flex flex-col gap-6">
@@ -349,9 +350,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     <FormField
                       inputType="email"
                       labelName="email_primary"
-                      labelPrompt=""
-                      placeholder="Primary"
-                      labelStyles="text-sm"
+                      labelPrompt="Pri"
+                      labelStyles="text-sm w-[2rem]"
                       inputStyles="text-sm border shadow-sm"
                       className="flex w-10 flex-1"
                       defaultValue={staffData.email_primary}
@@ -361,9 +361,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     <FormField
                       inputType="email"
                       labelName="email_alternate"
-                      labelPrompt=""
-                      placeholder="Alternate"
-                      labelStyles="text-sm"
+                      labelPrompt="Alt"
+                      labelStyles="text-sm w-[3rem]"
                       inputStyles="w-10 text-sm border shadow-sm"
                       className="flex flex-1"
                       defaultValue={staffData.email_alternate}
@@ -380,9 +379,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         <FormField
                           inputType="tel"
                           labelName="tel_primary"
-                          labelPrompt=""
-                          placeholder="Primary Tel"
-                          labelStyles="text-sm"
+                          labelPrompt="Tel"
+                          labelStyles="text-sm w-[2rem]"
                           inputStyles="w-12 text-sm border shadow-sm"
                           className="flex flex-1"
                           defaultValue={staffData.tel_primary}
@@ -420,9 +418,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                       <FormField
                         inputType="tel"
                         labelName="fax_primary"
-                        labelPrompt=""
-                        placeholder="Primary Fax"
-                        labelStyles="text-sm"
+                        labelPrompt="Fax"
+                        labelStyles="text-sm w-[2rem]"
                         inputStyles="text-sm border shadow-sm"
                         className="flex flex-1"
                         defaultValue={staffData.fax_primary}
@@ -441,32 +438,33 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         onKeyDown={changeHandler}
                       />
                     </div>
-                    <div className="flex flex-1 flex-row flex-wrap gap-2">
-                      <FormField
-                        inputType="text"
-                        labelName="med_record_tel"
-                        labelPrompt=""
-                        placeholder="Med Records Tel"
-                        labelStyles="text-sm"
-                        inputStyles="text-sm border shadow-sm"
-                        className="flex flex-1"
-                        defaultValue={staffData.med_record_tel}
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                      />
-                      <FormField
-                        inputType="text"
-                        labelName="med_record_fax"
-                        labelPrompt=""
-                        placeholder="Med Records Fax"
-                        labelStyles="text-sm"
-                        inputStyles="text-sm border shadow-sm"
-                        className="flex flex-1"
-                        defaultValue={staffData.med_record_fax}
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                      />
-                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-row flex-wrap">
+                  <div className="w-[7rem] text-sm">Med Rec</div>
+                  <div className="flex flex-1 flex-row flex-wrap gap-2">
+                    <FormField
+                      inputType="text"
+                      labelName="med_record_tel"
+                      labelPrompt="Tel"
+                      labelStyles="text-sm w-[2rem]"
+                      inputStyles="text-sm border shadow-sm"
+                      className="flex flex-1"
+                      defaultValue={staffData.med_record_tel}
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                    />
+                    <FormField
+                      inputType="text"
+                      labelName="med_record_fax"
+                      labelPrompt="Fax"
+                      labelStyles="text-sm w-[3rem]"
+                      inputStyles="text-sm border shadow-sm"
+                      className="flex flex-1"
+                      defaultValue={staffData.med_record_fax}
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                    />
                   </div>
                 </div>
                 <div className="flex flex-1">
@@ -516,11 +514,24 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     })();
   }, [data.id, setStaffData]);
 
+  const welcomeHeader = (
+    <div className="flex flex-col gap-5">
+      <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
+      <div className="mx-80 flex flex-row items-center gap-8">
+        <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
+        <div>
+          <button className="btn btn-padding w-fit text-sm">Add New Professional Contact</button>
+        </div>
+      </div>
+    </div>
+  );
+
   const leftFields = (
     <div className="space-y-3 lg:col-span-3">
       <div className="flex flex-1 flex-col flex-wrap gap-5">
         <div className="flex flex-1 flex-row gap-2">
           <FormField
+            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
@@ -532,6 +543,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             className="grid flex-1 gap-1"
           />
           <FormField
+            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
@@ -543,6 +555,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             onKeyDown={changeHandler}
           />
           <FormField
+            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
@@ -554,7 +567,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
             onKeyDown={changeHandler}
           />
         </div>
-        <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
       </div>
     </div>
   );
@@ -563,6 +575,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     <div className="flex-1 space-y-3">
       <div className="flex flex-1 flex-row gap-2">
         <FormField
+          readOnly
           inputType="text"
           labelName="credentials"
           labelPrompt="Credential"
@@ -574,10 +587,11 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           onKeyDown={changeHandler}
         />
         <FormField
+          readOnly
           key={staffData.id}
           inputType="number"
           labelName="id"
-          labelPrompt="Staff Rec ID"
+          labelPrompt="Prof ID"
           labelStyles="text-sm"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
@@ -586,13 +600,24 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           onChange={changeHandler}
         />
         <FormField
-          inputType="date"
-          labelName="create_date"
-          labelPrompt="Create Date"
+          readOnly
+          inputType="text"
+          labelName="status"
+          labelPrompt="Prof Status"
           labelStyles="text-sm"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
-          defaultValue={staffData.create_date}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="status_date"
+          labelPrompt="Prof Status Date"
+          labelStyles="text-sm "
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -603,7 +628,13 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   return (
     <main>
       <div className="">
-        <HeaderComponent leftFields={leftFields} rightFields={rightFields} />
+        <HeaderComponent
+          leftFields={leftFields}
+          rightFields={rightFields}
+          welcomeHeader={welcomeHeader}
+          dataID={data.id}
+          staffHeader
+        />
         <section className={data.id ? "" : "p-5"} id="staffInfo">
           {data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}
         </section>

@@ -41,6 +41,7 @@ SELECT
 `
 
 var visitsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
+var visitsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
 
 var visitsQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
@@ -56,14 +57,68 @@ type visitsClient struct {
 	DBClient domain.DBAccessor
 }
 
+func (client visitsClient) readByID(id int64) (domain.Visits, error) {
+	visits := domain.Visits{}
+
+	err := client.DBClient.DB().Get(&visits, visitsQueryByID, id)
+
+	return visits, err
+}
+
 // Create implements domain.MedRecordAccessor.
-func (client visitsClient) Create(domain.Visits) (int64, error) {
-	panic("unimplemented")
+func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
+	var id int64
+	emptyVisits := domain.Visits{}
+	tx := client.DBClient.DB().MustBegin()
+
+	query := CreateInsertQuery(visitsTablename, visits)
+	namedStmt, err := tx.PrepareNamed(query)
+	if err != nil {
+		return emptyVisits, fmt.Errorf("visitsClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+	}
+
+	if err := namedStmt.Get(&id, visits); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyVisits, fmt.Errorf("visitsClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }
 
 // Delete implements domain.MedRecordAccessor.
-func (client visitsClient) Delete(id int64) error {
-	panic("unimplemented")
+func (client visitsClient) DeleteByID(id int64) error {
+	return client.DBClient.DeleteByID(id, visitsTablename)
+}
+
+func (client visitsClient) Update(id int64, visits domain.Visits, fields []string) (domain.Visits, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(visitsTablename, visits, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyVisits := domain.Visits{}
+
+	visits.ID = id
+	if _, err := tx.NamedExec(query, visits); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyVisits, fmt.Errorf("UPDATE critical error on visits! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyVisits, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", visitsTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyVisits, fmt.Errorf("UPDATE failure on visits! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }
 
 // ReadBySubjectID implements domain.VisitsAccessor.
