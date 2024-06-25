@@ -2,7 +2,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useContext } from "react";
 import { COMBOS, ENDPOINTS, CHECK_OPTIONS_EXCLUDE_MAP } from "@/app/constants";
 import {
   DefaultContactsLogData,
@@ -22,10 +22,23 @@ import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types
 import { PopupWindow } from "./tempPopupWin";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { ContactsLogPopup } from "./contactsLogPopup";
+import { useShibContext } from "@/app/contexts";
 
 export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
   const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
+  const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
+  const { shibData } = useShibContext();
+
+  useEffect(() => {
+    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
+    for (let att of attributes) {
+      if (att.name === "ADUSERNAME") {
+        setDefaultContactsLogData({ ...defaultContactsLogData, username: att.values[0] });
+        break;
+      }
+    }
+  }, []);
 
   useEffect(() => {
     getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
@@ -68,7 +81,7 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
               endpoint={ENDPOINTS.contacts_log}
               component={ContactsLogPopup}
               subjectID={subjectID}
-              defaultData={DefaultContactsLogData}
+              defaultData={defaultContactsLogData}
             />
           </div>
         </div>

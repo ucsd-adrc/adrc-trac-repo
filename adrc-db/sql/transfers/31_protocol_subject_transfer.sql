@@ -10,6 +10,6 @@ UPDATE adrc.tbl_subject_screen AS dest
 SET
     contact_dx = src.contact_dx
 FROM transfer.tbl_subject_screen AS src
-WHERE dest.id = src.subject_screen_rec_id;
+WHERE dest.subject_id = src.subject_rec_id;
 
 SELECT SETVAL('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));

@@ -29,6 +29,7 @@ import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { ShibProvider } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -263,13 +264,15 @@ function Header({
   );
 
   return (
-    <HeaderComponent
-      leftFields={leftFields}
-      rightFields={rightFields}
-      welcomeHeader={welcomeHeader}
-      dataID={currSubject.id}
-      protocolStaffHeader
-    />
+    <ShibProvider>
+      <HeaderComponent
+        leftFields={leftFields}
+        rightFields={rightFields}
+        welcomeHeader={welcomeHeader}
+        dataID={currSubject.id}
+        staffHeader
+      />
+    </ShibProvider>
   );
 }
 
