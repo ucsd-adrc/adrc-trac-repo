@@ -174,7 +174,7 @@ function Header({
       rightFields={rightFields}
       welcomeHeader={welcomeHeader}
       dataID={currProtocol.id}
-      protocolStaffHeader
+      staffHeader
     />
   );
 }

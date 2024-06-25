@@ -270,7 +270,7 @@ function Header({
         rightFields={rightFields}
         welcomeHeader={welcomeHeader}
         dataID={currSubject.id}
-        protocolStaffHeader
+        staffHeader
       />
     </ShibProvider>
   );
