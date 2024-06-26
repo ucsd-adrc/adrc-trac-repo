@@ -1,6 +1,11 @@
 "use client";
-import React from "react";
+import React, { ReactNode } from "react";
 import { useMemo } from "react";
+import { MRIPopUp } from "./MRIPopUp";
+import { LPPopUp } from "./LPPopUp";
+import { PETPopUp } from "./PETPopUp";
+import { PWVPopUp } from "./PWVPopUp";
+
 import DataTable from "@/components/ui/DataTable";
 import { LabMriColumns, LabLpColumns, LabPetColumns, LabPulseColumns } from "@/app/columns";
 import {
@@ -17,7 +22,10 @@ import {
 } from "@/lib/types";
 import { getRefPhysicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { useTableData, useComboData } from "@/lib/hooks";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { Tooltip } from "react-tooltip";
+import { cn } from "@/lib/utils";
 
 export function Lab_Testing({
   subject_id,
@@ -32,6 +40,8 @@ export function Lab_Testing({
   const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData);
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
+
+  const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
   // get protocol list
   const protocolSearchList = useMemo(
@@ -70,12 +80,23 @@ export function Lab_Testing({
     [],
   );
 
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    setLocalData?: (newRow: LabMriData) => void;
+    protocolList: { [key: number]: string };
+    clinicianList: { [key: number]: string };
+    subjectID: number;
+  } = { protocolList: protocolSearchList, clinicianList:physicianSearchList, subjectID: subject_id };
+
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   return (
-    <div className="p-4">
-      <h1 className="mb-4 flex flex-col font-bold">MRI Summary</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+    <div className="space-y-10 p-4">
+      <TableWrapper
+        procedureType="MRI"
+        missingLabRecordProtocolsList={missingLabRecordsMap.mri}
+        protocolSearchList={protocolSearchList}
+      >
         <DataTable<LabMriData>
           initialData={mriTableData}
           endpoint={ENDPOINTS.subject_lab_mri}
@@ -84,11 +105,19 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabMriData}
           editable={true}
+          component={MRIPopUp}
+          componentParams={popupParams}
         />
-      </div>
-      <h1 className="mb-4 flex flex-col font-bold">LP Summary</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      </TableWrapper>
+
+      <TableWrapper
+        procedureType="LP"
+        missingLabRecordProtocolsList={missingLabRecordsMap.lumbar_puncture}
+        protocolSearchList={protocolSearchList}
+      >
         <DataTable<LabLpData>
           initialData={lpTableData}
           endpoint={ENDPOINTS.subject_lab_lp}
@@ -98,11 +127,20 @@ export function Lab_Testing({
             clinician_list: physicianSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabLpData}
           editable={true}
+          component={LPPopUp}
+          componentParams={popupParams}
         />
-      </div>
-      <h1 className="mb-4 flex flex-col font-bold">Pet Imaging</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      </TableWrapper>
+
+      <TableWrapper
+        procedureType="PET"
+        missingLabRecordProtocolsList={missingLabRecordsMap.pet_amyloid}
+        missingLabRecordProtocolsList2={missingLabRecordsMap.pet_tau}
+        protocolSearchList={protocolSearchList}
+      >
         <DataTable<LabPetData>
           initialData={petTableData}
           endpoint={ENDPOINTS.subject_lab_pet}
@@ -111,11 +149,19 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabPetData}
           editable={true}
+          component={PETPopUp}
+          componentParams={popupParams}
         />
-      </div>
-      <h1 className="mb-4 flex flex-col font-bold">Pulse wave Velocity/Blood Pressure and Arterial Stiffness</h1>
-      <div className="flex rounded-md border border-black shadow-md">
+      </TableWrapper>
+
+      <TableWrapper
+        procedureType="PWV"
+        missingLabRecordProtocolsList={missingLabRecordsMap.pwv}
+        protocolSearchList={protocolSearchList}
+      >
         <DataTable<LabPwvData>
           initialData={pwvTableData}
           endpoint={ENDPOINTS.subject_lab_pwv}
@@ -124,9 +170,71 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
           })}
           initialPageSize={5}
+          subjectID={subject_id}
+          defaultData={DefaultLabPwvData}
           editable={true}
+          component={PWVPopUp}
+          componentParams={popupParams}
         />
-      </div>
+      </TableWrapper>
+    </div>
+  );
+}
+
+function TableWrapper({
+  procedureType,
+  missingLabRecordProtocolsList,
+  missingLabRecordProtocolsList2,
+  protocolSearchList,
+  children: table,
+}: {
+  procedureType: "MRI" | "PWV" | "LP" | "PET";
+  missingLabRecordProtocolsList: number[];
+  missingLabRecordProtocolsList2?: number[];
+  protocolSearchList: { [key: number]: string };
+  children: ReactNode;
+}) {
+  const tooltipName = `${procedureType.toLowerCase()}-tooltip`;
+
+  return (
+    <div>
+      <h1 className="mb-4 flex justify-between font-bold">
+        {procedureType} Summary
+        <ExclamationTriangleIcon
+          className={cn(
+            `${tooltipName} h-8 rounded-md border border-red-500 px-5 text-red-500`,
+            missingLabRecordProtocolsList.length ? "bg-gray-100 hover:bg-red-200" : "hidden",
+          )}
+        />
+      </h1>
+      <Tooltip className="z-10" anchorSelect={`.${tooltipName}`} place="left">
+        {procedureType === "PET" ? (
+          <>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
+            <ul className="list-disc pl-8">
+              {missingLabRecordProtocolsList.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
+            <ul className="list-disc pl-8">
+              {missingLabRecordProtocolsList2?.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            Subject marked enrolled/completed in the following protocols that require {procedureType} records:
+            <ul className="list-disc pl-8">
+              {missingLabRecordProtocolsList.map((protocol_id) => (
+                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Tooltip>
+      <div className="flex rounded-md border border-black shadow-md">{table}</div>
     </div>
   );
 }

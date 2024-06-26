@@ -21,11 +21,13 @@ export default function FormField({
   readOnly = false,
   flipped = false,
   disabled = false,
+  pattern,
   datalistID,
   placeholder,
   onBlur,
   onKeyDown,
   onChange,
+  activeValidation,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -40,11 +42,13 @@ export default function FormField({
   readOnly?: boolean;
   flipped?: boolean;
   disabled?: boolean;
+  pattern?: string;
   datalistID?: string;
   placeholder?: string;
   onBlur?: FocusEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
+  activeValidation?: boolean;
 }): React.JSX.Element {
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
@@ -75,29 +79,48 @@ export default function FormField({
     );
 
     return (
-      <div className={cn("flex gap-5", className)}>
+      <div className={cn("flex flex-row gap-3", className)}>
         <div className={labelStyles}>{labelPrompt}</div>
-        {inputType == "radio"
-          ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-              return valuesList.map(({ label, value, checked }, _) =>
+        <div className="flex flex-wrap gap-5">
+          {inputType == "radio"
+            ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                return valuesList.map(({ label, value, checked }, _) =>
+                  generate_options_map({
+                    key: key,
+                    label: label,
+                    checked: checked,
+                    value: String(value),
+                  }),
+                );
+              })
+            : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
                 generate_options_map({
                   key: key,
                   label: label,
                   checked: checked,
-                  value: String(value),
                 }),
-              );
-            })
-          : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
-              generate_options_map({
-                key: key,
-                label: label,
-                checked: checked,
-              }),
-            )}
+              )}
+        </div>
       </div>
     );
   }
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (activeValidation) {
+      const tgt = e.currentTarget;
+
+      // Revert to original value if invalid
+      if (!tgt.validity.valid) {
+        tgt.value = "" + defaultValue;
+        tgt.setCustomValidity("");
+        tgt.reportValidity();
+      }
+    }
+    // Invoke onBlur handler if provided
+    if (onBlur) {
+      onBlur(e);
+    }
+  };
 
   return (
     <label className={className ? className : "flex justify-between gap-3 "}>
@@ -107,7 +130,7 @@ export default function FormField({
           readOnly={readOnly}
           name={labelName}
           rows={rows}
-          className={"flex-1 " + (inputStyles ? inputStyles : "")}
+          className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultValue}
           placeholder={placeholder}
           onBlur={onBlur}
@@ -123,9 +146,22 @@ export default function FormField({
           className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "")}
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
           placeholder={placeholder}
-          onBlur={onBlur}
+          onBlur={handleBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          pattern={pattern}
+          onInput={(e) => {
+            const currTarget = e.currentTarget;
+            if (inputType === "number") {
+              const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+              if (!isValid) {
+                currTarget.setCustomValidity("Invalid input");
+              } else {
+                currTarget.setCustomValidity("");
+              }
+              currTarget.reportValidity();
+            }
+          }}
           disabled={disabled}
         />
       )}

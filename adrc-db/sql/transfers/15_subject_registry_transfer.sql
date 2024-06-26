@@ -39,7 +39,11 @@ SET
     demographic_procedure_agree_body_donation                   = subject_demographic_procedure_agree_body_donation,
     path_id                                                     = "PATHID",
     non_adc_autopsy                                             = private_pay,
-    death_autopsy_notes                                         = patient_type_notes
+    death_autopsy_notes                                         = src.patient_type_notes,
+    patient_type                                                = src.patient_type,
+    patient_type_notes                                          = src.patient_type_notes,
+    mortuary_plans                                              = src.mortuary_plans
+    
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 

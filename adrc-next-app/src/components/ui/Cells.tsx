@@ -9,14 +9,28 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   row,
   table,
 }: CellContext<TData, TValue>) => {
-  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData, deleteRow } =
-    table.options.meta!;
+  const {
+    endpoint,
+    editedRows,
+    serverData,
+    popUpMode,
+    toggleRowEdit,
+    saveServerData,
+    revertLocalData,
+    deleteRow,
+    updateLocalData,
+  } = table.options.meta!;
   const data = row.original;
   const rowNo = row.index + 1;
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    if (e.currentTarget.name === "edit") {
-      toggleRowEdit(row.id);
+    if (e.currentTarget.name === 'edit') {
+      if(popUpMode) {
+        toggleRowEdit(row.original.id.toString())
+      }
+      else {
+        toggleRowEdit(row.id);
+      }
     }
 
     if (e.currentTarget.name === "save") {
@@ -44,8 +58,18 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
           } else {
             saveServerData(row.index);
             toggleRowEdit(row.id);
-            return `Sucessfully saved row ${rowNo}`;
+            return res ? res.json() : null;
           }
+        })
+        .then((res_data) => {
+          if (res_data) {
+            if ("data" in res_data) {
+              for (const [key, value] of Object.entries(res_data.data)) {
+                updateLocalData(row.index, key, value);
+              }
+            }
+          }
+          return `Sucessfully saved row ${rowNo}`;
         });
 
       toast.promise(promise, {
@@ -88,7 +112,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   return (
     <div className="flex justify-end">
       {" "}
-      {editedRows[row.id] ? (
+      {editedRows[row.id] && !popUpMode? (
         <>
           <button
             className="border px-3 hover:text-green-500"
@@ -202,11 +226,14 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
 };
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const { disabled } = info.column.columnDef.meta ?? { disabled: undefined };
+
   return (
     <input
       title={info.column.columnDef.header as string}
       type="date"
       defaultValue={(info.getValue() as string)?.replace(/T\d\d(:\d\d)*$/, "")}
+      disabled={disabled}
     />
   );
 };

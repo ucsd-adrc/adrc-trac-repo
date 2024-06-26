@@ -6,7 +6,21 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
+const subjectVisits = "tbl_visits"
+
 var longitudinalQueryBySubjectID = fmt.Sprintf(`
+WITH C AS (
+	SELECT
+		exam_date,
+		subject_id,
+		uds_yr,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST) AS row_num_uds_yr_desc
+	FROM
+		adrc.tbl_visits
+	WHERE
+        uds_yr IS NOT NULL
+)
 SELECT
     A.id,
     A.demographic_consent_version,
@@ -20,30 +34,32 @@ SELECT
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_physician,
-    A.anniversary_mo,
-    A.anniversary_day,
-    A.anniversary_yr,
-    A.next_appointment_mo,
-    A.next_appointment_yr,
-    B.subject_referred_status_combo,
-    B.subject_referred_status_reason,
-    B.subject_referred_status_date,
     A.subject_status_adrc_xfer,
     A.subject_status_adrc_xfer_name,
-		A.scheduling_notes,
+	A.scheduling_notes,
     A.visit_notes,
     A.informant,
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
-		A.downs_module_needed
+	A.another_affiliated_center,
+	A.transferred_to_and_from,
+	A.downs_module_needed,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
+	) AS uds_enrollment_date,
+	(
+		SELECT exam_date 
+		FROM C 
+		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
+	) AS uds_last_visit_date
 FROM
-    %s AS A LEFT JOIN
-    %s AS B ON A.id = B.subject_id
+    %s AS A
 WHERE
-    A.id = $1 AND
-	(B.subject_id IS NULL OR B.protocol_id = 55)
-%s`, subjectTablename, subjectReferredTablename, orderClause)
+    A.id = $1
+%s`, subjectTablename, orderClause)
 
 var longitudinalQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
@@ -54,14 +70,6 @@ var longitudinalQueryMaxID = fmt.Sprintf(`
 SELECT MAX(id)
 FROM %s
 `, subjectTablename)
-
-var longitudinalDelQuery = fmt.Sprintf(`
-SELECT id
-FROM %s
-WHERE
-		subject_id = $1 AND
-		protocol_id = 55
-`, subjectReferredTablename)
 
 type longitudinalClient struct {
 	DBClient domain.DBAccessor
@@ -121,8 +129,7 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 
 	tx := client.DBClient.DB().MustBegin()
 	updateStmts, err := GenerateUpdateStatements(*tx, longitudinal, fields, map[string][]string{
-		subjectTablename:         {"id", "id"},
-		subjectReferredTablename: {"subject_id", "id"},
+		subjectTablename: {"id", "id"},
 	})
 
 	longitudinal.ID = id
@@ -153,30 +160,18 @@ func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, longitudinal, map[string][][]string{
-		subjectTablename:         {{"id", "id"}},
-		subjectReferredTablename: {{"subject_id", "id"}},
-	}, true)
+		subjectTablename: {{"id", "id"}},
+	}, false)
 	if err != nil {
 		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	return newIDMap[subjectTablename], nil
 }
 
 // DeleteByID implements domain.LongitudinalAccessor.
 // DeleteByID entry from Longitudinal table by ID.
 // Return error if deletion is unsuccessful.
 func (client longitudinalClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectReferredTablename)
-}
-
-func (client longitudinalClient) DeleteBySubjectID(subjID int64) error {
-	var id int64
-
-	err := client.DBClient.DB().Get(&id, longitudinalDelQuery, subjID)
-	if err != nil {
-		return fmt.Errorf("longitudinalClient issue looking up tbl_referred by subject id: %s", err)
-	}
-
-	return client.DBClient.DeleteByID(id, subjectReferredTablename)
+	return client.DBClient.DeleteByID(id, subjectTablename)
 }
