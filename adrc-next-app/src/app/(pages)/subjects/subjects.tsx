@@ -102,6 +102,7 @@ function Header({
             labelStyles="text-sm"
             inputStyles="text-sm"
             className="flex flex-1 gap-0"
+            placeholder="Search by Name"
             datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
