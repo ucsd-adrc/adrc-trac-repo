@@ -262,6 +262,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             inputType="date"
             labelName="demographic_last_agreement_update_date"
             labelPrompt="Last Updated"
+            disabled
             labelStyles="w-fit text-sm pr-3"
             inputStyles="w-[9rem] text-sm border shadow-sm"
             defaultValue={registryData.demographic_last_agreement_update_date}
