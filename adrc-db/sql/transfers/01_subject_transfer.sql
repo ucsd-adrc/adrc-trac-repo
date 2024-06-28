@@ -28,4 +28,4 @@ create sequence adrc.seq_hispanic_adrcid;
 select setval('adrc.seq_hispanic_adrcid', (select max(adrcid) from adrc.tbl_subject where adrcid between 8000 and 8999));
 
 create sequence adrc.seq_young_onset_adrcid;
-select setval('adrc.seq_young_onset_adrcid', (select max(adrcid) from adrc.tbl_subject where adrcid between 90000 and 99999));
+select setval('adrc.seq_young_onset_adrcid', (select max(adrcid) from adrc.tbl_subject where adrcid between 19000 and 19999));
