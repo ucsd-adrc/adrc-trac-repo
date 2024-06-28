@@ -22,11 +22,11 @@ export const RecruitmentPopUp: React.FC<{
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex flex-col gap-3 rounded border border-black bg-white p-4">
         <div className="flex flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="text"
             labelName="physicianName"
             labelPrompt="Name"
             labelStyles="w-[13rem] text-sm"
-            datalist={protocolList}
             // defaultValue={newRow.}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
@@ -35,11 +35,11 @@ export const RecruitmentPopUp: React.FC<{
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="text"
             labelName="organization"
             labelPrompt="Organization"
             labelStyles="w-[13rem] text-sm"
-            datalist={ENUM_COMBOS.combo_scanner_availability}
             // defaultValue={newRow.scan_available}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
@@ -49,7 +49,7 @@ export const RecruitmentPopUp: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="date"
+            inputType="text"
             labelName="department"
             labelPrompt="Department"
             labelStyles="w-[13rem] text-sm"
@@ -61,11 +61,11 @@ export const RecruitmentPopUp: React.FC<{
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="text"
             labelName="tel_primary"
             labelPrompt="Telephone"
             labelStyles="w-[13rem] text-sm"
-            datalist={ENUM_COMBOS.combo_scanner_type}
             // defaultValue={newRow.combo_scanner_type}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
@@ -74,11 +74,11 @@ export const RecruitmentPopUp: React.FC<{
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="text"
             labelName="fax_primary"
             labelPrompt="Fax"
             labelStyles="w-[13rem] text-sm"
-            datalist={ENUM_COMBOS.combo_scanner_location}
             // defaultValue={newRow.combo_scanner_location}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
@@ -86,11 +86,11 @@ export const RecruitmentPopUp: React.FC<{
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="date"
             labelName="request_date"
             labelPrompt="Request Date"
             labelStyles="w-[13rem] text-sm"
-            datalist={ENUM_COMBOS.combo_yes_no}
             // defaultValue={newRow.vmri_analyzed}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
@@ -99,11 +99,11 @@ export const RecruitmentPopUp: React.FC<{
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
-          <Dropdown
+          <FormField
+            inputType="date"
             labelName="response_date"
             labelPrompt="Response Date"
             labelStyles="w-[13rem] text-sm"
-            datalist={ENUM_COMBOS.combo_yes_no}
             // defaultValue={newRow.vmri_analyzed}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
