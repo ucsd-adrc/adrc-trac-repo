@@ -53,6 +53,19 @@ export default function FormField({
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
 }): React.JSX.Element {
+  const [isOverdue, setIsOverdue] = useState(false);
+
+  useEffect(() => {
+    if (labelName === "uds_next_date") {
+      const today = new Date().toISOString().split("T")[0]
+      if (defaultValue && defaultValue < today) {
+        setIsOverdue(true)
+      } else {
+        setIsOverdue(false)
+      }
+    }
+  }, [defaultValue, inputType, labelName])
+  
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
       key,
@@ -107,19 +120,6 @@ export default function FormField({
       </div>
     );
   }
-
-  const [isOverdue, setIsOverdue] = useState(false);
-
-  useEffect(() => {
-    if (labelName === "uds_next_date") {
-      const today = new Date().toISOString().split("T")[0]
-      if (defaultValue && defaultValue < today) {
-        setIsOverdue(true)
-      } else {
-        setIsOverdue(false)
-      }
-    }
-  }, [defaultValue, inputType, labelName])
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (activeValidation) {
