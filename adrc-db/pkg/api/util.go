@@ -169,6 +169,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
+	contactsLogClient := db.NewContactsLogClient(msClient)
+	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -418,9 +421,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /visits
 	r.Route(VisitsRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
 		r.Get("/", visitsHandler.GetVisits)
 
 		r.Get("/{subject_id}", visitsHandler.GetVisits)
+
+		r.Post("/", visitsHandler.PostVisits)
+
+		r.Patch("/{id}", visitsHandler.PatchVisits)
+
+		r.Delete("/{id}", visitsHandler.DeleteVisits)
 	})
 
 	// Route for endpoint: /longitudinal
@@ -454,6 +467,49 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /Participant
 	r.Route(ParticipantRoute, func(r chi.Router) {
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
+	})
+
+	// Route for various query endpoints (starts with /qry_)
+	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCount](msClient)
+	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCount](qrySubjectReferredLabCountsClient, validate)
+	r.Route(QuerySubjectReferredLabCountRoute, func(r chi.Router) {
+		r.Get("/", qrySubjectReferredLabCountsHandler.GetQuery)
+		r.Get("/{id}", qrySubjectReferredLabCountsHandler.GetQueryById)
+	})
+
+	qrySchedulingBeataClient := db.NewQueryClient[domain.QrySchedulingBeata](msClient)
+	qrySchedulingBeataHandler := NewQueryHandler[domain.QrySchedulingBeata](qrySchedulingBeataClient, validate)
+	r.Route(QuerySchedulingBeataRoute, func(r chi.Router) {
+		r.Get("/", qrySchedulingBeataHandler.GetQuery)
+	})
+
+	qryBeataAlgorithmClient := db.NewQueryClient[domain.QryBeataAlgorithm](msClient)
+	qryBeataAlgorithmHandler := NewQueryHandler[domain.QryBeataAlgorithm](qryBeataAlgorithmClient, validate)
+	r.Route(QueryBeataAlgorithmRoute, func(r chi.Router) {
+		r.Get("/", qryBeataAlgorithmHandler.GetQuery)
+	})
+
+	qryConsentAutopsyClient := db.NewQueryClient[domain.QryConsentAutopsy](msClient)
+	qryConsentAutopsyHandler := NewQueryHandler[domain.QryConsentAutopsy](qryConsentAutopsyClient, validate)
+	r.Route(QueryConsentAutopsy, func(r chi.Router) {
+		r.Get("/", qryConsentAutopsyHandler.GetQuery)
+	})
+
+	// Route for endpoint: /contacts_log
+	r.Route(ContactsLogRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", contactsLogHandler.GetContactsLog)
+
+		r.Get("/{subject_id}", contactsLogHandler.GetContactsLog)
+
+		r.Patch("/{id}", contactsLogHandler.PatchContactsLog)
+
+		r.Post("/", contactsLogHandler.PostContactsLog)
+
+		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
 	})
 
 	return r

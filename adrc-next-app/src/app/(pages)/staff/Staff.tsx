@@ -27,8 +27,17 @@ import {
 import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/functions";
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { HeaderComponent } from "@/components/ui/Header";
 
-function SearchBar({ staffList, setIndex }: { staffList: StaffData[]; setIndex: Dispatch<SetStateAction<number>> }) {
+function SearchBar({
+  staffList,
+  setIndex,
+  placeholder,
+}: {
+  staffList: StaffData[];
+  setIndex: Dispatch<SetStateAction<number>>;
+  placeholder?: string;
+}) {
   const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">
@@ -51,9 +60,11 @@ function SearchBar({ staffList, setIndex }: { staffList: StaffData[]; setIndex: 
     <search className="flex-1">
       <FormField
         labelName="staffQuery"
-        labelPrompt="Search"
-        labelStyles="font-bold"
+        labelPrompt=""
         inputType="text"
+        inputStyles="flex"
+        placeholder={placeholder}
+        className="flex flex-1"
         datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
         onKeyDown={handleSearch as KeyboardEventHandler}
@@ -78,11 +89,6 @@ const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLBut
 ADRCPhoneListButton.displayName = "Button";
 
 const StaffInfo = ({ staffId }: { staffId: number }) => {
-  const sectionStyles = "border border-blue-700 p-5";
-  const staffAffilStyles = "w-28";
-  const contactInfoStyles = "w-36";
-  const primInfoStyles = "w-16 whitespace-nowrap";
-
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
     DefaultStaffInfoData,
     ENDPOINTS.staff,
@@ -118,88 +124,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   });
 
   return (
-    <div className="flex w-full flex-col py-5">
-      <div className="mb-2 w-full rounded border border-black bg-white p-4">
-        <div className="flex flex-1 gap-3">
-          <div className="w-fit pr-3 text-sm">Name</div>
-          <div className="flex flex-1 flex-row flex-wrap gap-7">
-            <div className="flex flex-1 flex-row gap-2">
-              <FormField
-                inputType="text"
-                labelName="first_name"
-                labelPrompt=""
-                labelStyles="text-sm"
-                placeholder="First"
-                inputStyles="w-12 text-sm border shadow-sm"
-                className="flex flex-1"
-                defaultValue={staffData.first_name}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-              <FormField
-                inputType="text"
-                labelName="middle_name"
-                labelPrompt=""
-                labelStyles="text-sm"
-                placeholder="Middle"
-                inputStyles="w-12 text-sm border shadow-sm"
-                className="flex flex-1"
-                defaultValue={staffData.middle_name}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-              <FormField
-                inputType="text"
-                labelName="last_name"
-                labelPrompt=""
-                labelStyles="text-sm"
-                placeholder="Last"
-                inputStyles="w-12 text-sm border shadow-sm"
-                className="flex flex-1"
-                defaultValue={staffData.last_name}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-            </div>
-            <div className="flex flex-1 flex-row gap-5">
-              <FormField
-                inputType="text"
-                labelName="credentials"
-                labelPrompt="Credential"
-                labelStyles="text-sm w-fit pr-3"
-                inputStyles="w-12 text-sm border shadow-sm"
-                className="flex flex-1"
-                defaultValue={staffData.credentials}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-              <FormField
-                key={staffData.id}
-                inputType="number"
-                labelName="id"
-                labelPrompt="Staff Rec ID"
-                labelStyles="text-sm w-fit pr-3"
-                inputStyles="w-16 text-sm border shadow-sm"
-                className="flex-2 flex"
-                defaultValue={staffData.id}
-                disabled={true}
-                onChange={changeHandler}
-              />
-              <FormField
-                inputType="date"
-                labelName="create_date"
-                labelPrompt="Create Date"
-                labelStyles="text-sm w-fit pr-3"
-                inputStyles="w-12 text-sm border shadow-sm"
-                className="flex flex-1"
-                defaultValue={staffData.create_date}
-                onBlur={changeHandler}
-                onKeyDown={changeHandler}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="my-5 flex w-full flex-col p-5 ">
       <div className="flex w-full flex-row flex-wrap">
         <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 sm:mr-2 lg:w-1/2">
           <div className="flex flex-col gap-6">
@@ -425,9 +350,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     <FormField
                       inputType="email"
                       labelName="email_primary"
-                      labelPrompt=""
-                      placeholder="Primary"
-                      labelStyles="text-sm"
+                      labelPrompt="Pri"
+                      labelStyles="text-sm w-[2rem]"
                       inputStyles="text-sm border shadow-sm"
                       className="flex w-10 flex-1"
                       defaultValue={staffData.email_primary}
@@ -437,9 +361,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     <FormField
                       inputType="email"
                       labelName="email_alternate"
-                      labelPrompt=""
-                      placeholder="Alternate"
-                      labelStyles="text-sm"
+                      labelPrompt="Alt"
+                      labelStyles="text-sm w-[3rem]"
                       inputStyles="w-10 text-sm border shadow-sm"
                       className="flex flex-1"
                       defaultValue={staffData.email_alternate}
@@ -456,9 +379,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         <FormField
                           inputType="tel"
                           labelName="tel_primary"
-                          labelPrompt=""
-                          placeholder="Primary Tel"
-                          labelStyles="text-sm"
+                          labelPrompt="Tel"
+                          labelStyles="text-sm w-[2rem]"
                           inputStyles="w-12 text-sm border shadow-sm"
                           className="flex flex-1"
                           defaultValue={staffData.tel_primary}
@@ -496,9 +418,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                       <FormField
                         inputType="tel"
                         labelName="fax_primary"
-                        labelPrompt=""
-                        placeholder="Primary Fax"
-                        labelStyles="text-sm"
+                        labelPrompt="Fax"
+                        labelStyles="text-sm w-[2rem]"
                         inputStyles="text-sm border shadow-sm"
                         className="flex flex-1"
                         defaultValue={staffData.fax_primary}
@@ -517,32 +438,33 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                         onKeyDown={changeHandler}
                       />
                     </div>
-                    <div className="flex flex-1 flex-row flex-wrap gap-2">
-                      <FormField
-                        inputType="text"
-                        labelName="med_record_tel"
-                        labelPrompt=""
-                        placeholder="Med Records Tel"
-                        labelStyles="text-sm"
-                        inputStyles="text-sm border shadow-sm"
-                        className="flex flex-1"
-                        defaultValue={staffData.med_record_tel}
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                      />
-                      <FormField
-                        inputType="text"
-                        labelName="med_record_fax"
-                        labelPrompt=""
-                        placeholder="Med Records Fax"
-                        labelStyles="text-sm"
-                        inputStyles="text-sm border shadow-sm"
-                        className="flex flex-1"
-                        defaultValue={staffData.med_record_fax}
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                      />
-                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-row flex-wrap">
+                  <div className="w-[7rem] text-sm">Med Rec</div>
+                  <div className="flex flex-1 flex-row flex-wrap gap-2">
+                    <FormField
+                      inputType="text"
+                      labelName="med_record_tel"
+                      labelPrompt="Tel"
+                      labelStyles="text-sm w-[2rem]"
+                      inputStyles="text-sm border shadow-sm"
+                      className="flex flex-1"
+                      defaultValue={staffData.med_record_tel}
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                    />
+                    <FormField
+                      inputType="text"
+                      labelName="med_record_fax"
+                      labelPrompt="Fax"
+                      labelStyles="text-sm w-[3rem]"
+                      inputStyles="text-sm border shadow-sm"
+                      className="flex flex-1"
+                      defaultValue={staffData.med_record_fax}
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                    />
                   </div>
                 </div>
                 <div className="flex flex-1">
@@ -570,21 +492,152 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
 export default function Staff({ initialIndex, stafflist }: { initialIndex: number; stafflist: StaffData[] }) {
   const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
   const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
-  const [data, setStaffData] = useState<StaffData>(staffList[currIndex]);
+  const [data, setData] = useState<StaffData>(staffList[currIndex]);
 
   useEffect(() => {
     console.log(staffList[currIndex]);
-    setStaffData(staffList[currIndex]);
+    setData(staffList[currIndex]);
   }, [currIndex, staffList]);
+
+  const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
+    DefaultStaffInfoData,
+    ENDPOINTS.staff,
+  );
+
+  useEffect(() => {
+    (async () => {
+      const staffInfo = await getDataByID<StaffInfoData>(data.id, ENDPOINTS.staff, {
+        ...DefaultStaffInfoData,
+        id: data.id,
+      });
+      setStaffData(staffInfo[0]);
+    })();
+  }, [data.id, setStaffData]);
+
+  const welcomeHeader = (
+    <div className="flex flex-col gap-5">
+      <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
+      <div className="mx-80 flex flex-row items-center gap-8">
+        <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
+        <div>
+          <button className="btn btn-padding w-fit text-sm">Add New Professional Contact</button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const leftFields = (
+    <div className="space-y-3 lg:col-span-3">
+      <div className="flex flex-1 flex-col flex-wrap gap-5">
+        <div className="flex flex-1 flex-row gap-2">
+          <FormField
+            readOnly
+            inputType="text"
+            labelName="first_name"
+            labelPrompt="First"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            defaultValue={staffData.first_name}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+            className="grid flex-1 gap-1"
+          />
+          <FormField
+            readOnly
+            inputType="text"
+            labelName="middle_name"
+            labelPrompt="Middle"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
+            defaultValue={staffData.middle_name}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+          />
+          <FormField
+            readOnly
+            inputType="text"
+            labelName="last_name"
+            labelPrompt="Last"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="grid flex-1 gap-1"
+            defaultValue={staffData.last_name}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+          />
+        </div>
+      </div>
+    </div>
+  );
+
+  const rightFields = (
+    <div className="flex-1 space-y-3">
+      <div className="flex flex-1 flex-row gap-2">
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="credentials"
+          labelPrompt="Credential"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={staffData.credentials}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          key={staffData.id}
+          inputType="number"
+          labelName="id"
+          labelPrompt="Prof ID"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={staffData.id}
+          disabled
+          onChange={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="status"
+          labelPrompt="Prof Status"
+          labelStyles="text-sm"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="status_date"
+          labelPrompt="Prof Status Date"
+          labelStyles="text-sm "
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+    </div>
+  );
 
   return (
     <main>
-      <div className="mx-5 space-y-5 py-5">
-        <section id="staffHeader" className="flex items-center justify-between gap-5">
-          <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} />
-          <ADRCPhoneListButton className="flex-initial" />
+      <div className="">
+        <HeaderComponent
+          leftFields={leftFields}
+          rightFields={rightFields}
+          welcomeHeader={welcomeHeader}
+          dataID={data.id}
+          staffHeader
+        />
+        <section className={data.id ? "" : "p-5"} id="staffInfo">
+          {data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}
         </section>
-        <section id="staffInfo">{data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}</section>
       </div>
     </main>
   );

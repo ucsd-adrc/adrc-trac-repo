@@ -29,6 +29,7 @@ import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { ShibProvider } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -56,7 +57,7 @@ function Header({
     [subjectList],
   );
 
-  console.log(subjectList);
+  //console.log(subjectList);
 
   // handle search for subject name
   const handleSearch = generateSearchHandler({
@@ -89,17 +90,42 @@ function Header({
     }
   };
 
+  const welcomeHeader = (
+    <div className="flex flex-col gap-5">
+      <div className="text-center text-3xl font-bold text-white">Welcome to Subjects</div>
+      <div className="mx-80 flex flex-row items-center gap-8">
+        <div id="protocolSearch" className="flex flex-1">
+          <FormField
+            inputType="text"
+            labelName="search"
+            labelPrompt=""
+            labelStyles="text-sm"
+            inputStyles="text-sm"
+            className="flex flex-1 gap-0"
+            datalistID={subjectDataList.props.id}
+            onChange={handleSearch as ChangeEventHandler}
+            onKeyDown={handleSearch as KeyboardEventHandler}
+          />
+          {subjectDataList}
+        </div>
+        <div className="w-1/4">
+          <button className="btn btn-padding w-fit text-sm">Add New Subject</button>
+        </div>
+      </div>
+    </div>
+  );
+
   const leftFields = (
     <div className="space-y-3 lg:col-span-3">
       <div id="subjectName" className="flex gap-1">
-        <div id="rowLabels" className="grid grid-rows-2 gap-1">
-          <p className="row row-start-2 w-16 pr-2 text-right text-white">Name</p>
-        </div>
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -108,9 +134,12 @@ function Header({
         </div>
         <div id="mnameCol" className="flex-grow-2 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -119,9 +148,12 @@ function Header({
         </div>
         <div id="lnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -130,10 +162,13 @@ function Header({
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
           <FormField
+            readOnly
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
             labelPrompt="Initials"
+            labelStyles="text-sm"
+            inputStyles="text-sm"
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
@@ -141,59 +176,104 @@ function Header({
           />
         </div>
       </div>
-      <div id="subjectSearch">
-        <FormField
-          inputType="text"
-          labelName="search"
-          labelPrompt="Search"
-          labelStyles="w-16 text-right pr-2"
-          className="flex gap-1"
-          datalistID={subjectDataList.props.id}
-          onChange={handleSearch as ChangeEventHandler}
-          onKeyDown={handleSearch as KeyboardEventHandler}
-        />
-        {subjectDataList}
+      <div className="w-1/4">
+        <ContactsButton subjectID={currSubject.id} />
       </div>
     </div>
   );
 
   const rightFields = (
-    <div className="flex lg:col-span-2">
-      <div id="spacer" className="mr-1 w-16 lg:hidden"></div>
-      <div className="flex-1 space-y-3">
-        <div id="subjectId" className="grid grid-cols-2 gap-1">
-          <FormField
-            inputType="number"
-            labelName="subjId"
-            labelPrompt="Subject ID"
-            labelStyles="whitespace-nowrap rtl:truncate"
-            className="flex gap-1 lg:grid"
-            defaultValue={String(currSubject.id)}
-            onKeyDown={handleIdLookup}
-          />
-          <FormField
-            inputType="number"
-            labelName="adrcNum"
-            labelPrompt="Subject ADRCID"
-            labelStyles="whitespace-nowrap rtl:truncate"
-            className="flex gap-1 lg:grid"
-            defaultValue={String(currSubject.adrcid)}
-            onKeyDown={handleAdrcLookup}
-          />
-        </div>
+    <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-1 flex-row gap-2">
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="registry_id"
+          labelPrompt="Registry Protocol ID"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.registry_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="registry_status"
+          labelPrompt="Registry Protocol Status"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          defaultValue={currSubject.registry_status}
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="registry_date"
+          labelPrompt="RP Status Change Date"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          defaultValue={currSubject.registry_date}
+          className="grid flex-1 gap-1"
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
       </div>
-      <div className="ml-3 space-y-3">
-        <button className="btn btn-padding w-full">
-          <Link target="_blank" href={QUALTRICS_URL}>
-            Add Subject
-          </Link>
-        </button>
-        <ContactsButton />
+      <div className="flex flex-row gap-2">
+        <FormField
+          readOnly
+          inputType="number"
+          labelName="long_id"
+          labelPrompt="ADRC Long ID"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="long_status"
+          labelPrompt="ADRC Long Status"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_status}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="long_date"
+          labelPrompt="ADRC Status Change Date"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm"
+          className="grid flex-1 gap-1"
+          defaultValue={currSubject.long_date}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
       </div>
     </div>
   );
 
-  return <HeaderComponent leftFields={leftFields} rightFields={rightFields} />;
+  return (
+    <ShibProvider>
+      <HeaderComponent
+        leftFields={leftFields}
+        rightFields={rightFields}
+        welcomeHeader={welcomeHeader}
+        dataID={currSubject.id}
+        staffHeader
+      />
+    </ShibProvider>
+  );
 }
 
 export function Subjects({
@@ -260,13 +340,17 @@ export function Subjects({
         changeHandler={handleChange}
       />
       {/* TODO: make the tabs more intuitive */}
-      <Navigator<ALLOWED_SUBJECT_TABS>
-        defaultTab={currSubject.id ? "⚠ Registry" : ""}
-        tabMappings={SUBJECT_TABS}
-        className="px-5"
-        selectionClass="p-5"
-        id={currSubject.id}
-      />
+      {currSubject.id ? (
+        <Navigator<ALLOWED_SUBJECT_TABS>
+          defaultTab={currSubject.id ? "⚠ Registry" : ""}
+          tabMappings={SUBJECT_TABS}
+          className="px-5"
+          selectionClass="p-5"
+          id={currSubject.id}
+        />
+      ) : (
+        ""
+      )}
     </main>
   );
 }
