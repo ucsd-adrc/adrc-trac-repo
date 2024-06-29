@@ -84,21 +84,15 @@ export const PopupWindow: React.FC<{
             </div>
           )}
 
-        <label className="flex-grow-3 space-y-1">
-          <p className="text-sm">ADRC Row:</p>
-          <input
-            type="checkbox"
-            className="h-6 w-6"
-            checked={Number(newRow.yr_in_study) > 0}
-            onChange={(e) => e.preventDefault()}
-          />
-        </label>
-
-      </div>
+          <label className="flex-grow-3 space-y-1">
+            <p className="text-sm">ADRC Row:</p>
+            <input type="checkbox" className="h-6 w-6" checked={Number(newRow.yr_in_study) > 0} disabled />
+          </label>
+        </div>
 
         <div className="flex flex-row">
           <div className="ml-52 w-[9rem] font-bold">Date</div>
-          <div className="w-[13rem] ml-2 font-bold">Value</div>
+          <div className="ml-2 w-[13rem] font-bold">Value</div>
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
@@ -197,7 +191,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.mmse}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={newRow.mmse > 0? newRow.mmse: ""}
+            defaultValue={newRow.mmse > 0 ? newRow.mmse : ""}
           />
         </div>
 
@@ -221,7 +215,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.moca}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={newRow.moca > 0? newRow.moca: ""}
+            defaultValue={newRow.moca > 0 ? newRow.moca : ""}
           />
         </div>
 
@@ -234,7 +228,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.moca_mis}
             onBlur={changeHandler}
-            defaultValue={newRow.moca_mis > 0? newRow.moca_mis: ""}
+            defaultValue={newRow.moca_mis > 0 ? newRow.moca_mis : ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -249,7 +243,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.t_moca}
             onBlur={changeHandler}
-            defaultValue={newRow.t_moca > 0? newRow.t_moca: ""}
+            defaultValue={newRow.t_moca > 0 ? newRow.t_moca : ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -295,7 +289,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.cdr_glob > 0? newRow.cdr_glob: ""}
+            defaultValue={newRow.cdr_glob > 0 ? newRow.cdr_glob : ""}
           />
         </div>
 
@@ -317,7 +311,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.lm_immediate_recall > 0? newRow.lm_immediate_recall: ""}
+            defaultValue={newRow.lm_immediate_recall > 0 ? newRow.lm_immediate_recall : ""}
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
@@ -328,7 +322,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
-            defaultValue={newRow.lm_delayed_recall > 0? newRow.lm_delayed_recall: ""}
+            defaultValue={newRow.lm_delayed_recall > 0 ? newRow.lm_delayed_recall : ""}
             className="flex flex-1 gap-0"
           />
         </div>
@@ -351,10 +345,10 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.cs_immediate_recall > 0? newRow.cs_immediate_recall: ""}
+            defaultValue={newRow.cs_immediate_recall > 0 ? newRow.cs_immediate_recall : ""}
           />
         </div>
-        <div className="flex flex-row flex-1 gap-5">
+        <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="text"
             labelName="cs_delayed_recall"
@@ -362,7 +356,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm mr-2"
             inputStyles="text-sm border shadow-sm ml-36"
             onBlur={changeHandler}
-            defaultValue={newRow.cs_delayed_recall > 0? newRow.cs_delayed_recall: ""}
+            defaultValue={newRow.cs_delayed_recall > 0 ? newRow.cs_delayed_recall : ""}
             className="flex flex-1 gap-0"
           />
         </div>
