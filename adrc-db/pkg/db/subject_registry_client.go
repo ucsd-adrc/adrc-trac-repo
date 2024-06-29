@@ -57,7 +57,8 @@ SELECT
 	A.demographic_procedure_agree_body_donation,
 	A.path_id,
 	A.non_adc_autopsy,
-	A.death_autopsy_notes
+	A.death_autopsy_notes,
+	A.demographic_last_agreement_update_date
 FROM 
 	%s AS A LEFT JOIN
 	%s AS B ON A.id = B.subject_id LEFT JOIN

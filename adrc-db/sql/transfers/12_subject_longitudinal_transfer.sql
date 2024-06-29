@@ -11,9 +11,6 @@ SET
     feedback_by_email                                   =  subject_feedback_by_email,
     release_records_signed                              =  subject_release_records_signed,
     release_records_physician                           =  subject_release_records_physician,
-    uds_enrollment_date                                 =  "EntryEnrollmentDate",
-    uds_last_visit_date                                 =  "EntryLastVisitDate",
-    uds_next_date                                       =  "EntryNextDate",
     subject_status_adrc_xfer                            =  src.subject_status_adrc_xfer,
     subject_status_adrc_xfer_name                       =  src.subject_status_adrc_xfer_name,
     scheduling_notes                                    =  src."subject_demographic_in_other_UCSD_study_notes", 
@@ -21,10 +18,7 @@ SET
     informant                                           =  "Informant",
     dual_language_testing_required                      =  src.dual_language_testing_required,
     ftd_forms                                           =  "FTD_forms",
-    dlb_forms                                           =  "DLB_forms",
-    another_affiliated_center                           =  "AnotherAffiliatedCenter",
-    transferred_to_and_from                             =  "TransferredToAndFrom",
-
+    dlb_forms                                           =  "DLB_forms"
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 

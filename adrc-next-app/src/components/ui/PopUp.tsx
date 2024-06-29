@@ -27,7 +27,7 @@ export function PopUp({
   toggleEdit?: (rowId: string) => void;
 }) {
   type RData = typeof defaultData;
-
+  
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   useEffect(() => {
@@ -67,7 +67,6 @@ export function PopUp({
       return;
     }
 
-    // use spread operator to deep copy, modifying the changed field
     const newData = {
       ...newRow,
       [fieldname]: newVal,
@@ -77,8 +76,8 @@ export function PopUp({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    const request = new Request(`${endpoint}/${newRow.subject_id}`, {
-      method: "POST",
+    const request = new Request(`${endpoint}/${scoreID && scoreID !== 0 ? scoreID : ""}`, {
+      method: scoreID ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
       },
@@ -126,10 +125,10 @@ export function PopUp({
   };
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
-      <div className="flex w-fit flex-col items-center rounded-md bg-[#DCD2B4] p-4">
-        <div className="flex flex-row ">
-          <div className="py-3 text-lg font-bold mr-28 ml-36">Enter data for visit and push SUBMIT </div>
+    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center backdrop-brightness-50">
+      <div className="flex max-h-screen flex-col items-center overflow-y-auto rounded-md bg-[#DCD2B4] p-4">
+        <div className="flex flex-row">
+          <div className="ml-36 mr-28 py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
           <button title="close" className="l-36 self-start rounded-3xl text-black" onClick={cancel}>
             <XMarkIcon className="h-8" />
           </button>

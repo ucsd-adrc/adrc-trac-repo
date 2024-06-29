@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -26,17 +26,13 @@ export const PopupWindow: React.FC<{
     COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
     switch (COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol]) {
-      case "Memory screening": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening);
+      case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
-      }
       case "Outside medical records":
       case "Self-report/interviewer impression":
       case "Affiliated study":
-      case "Annual registry refresh": {
-        console.log(COMBO_ENUM_MAP.combo_clinical_impression_options);
+      case "Annual registry refresh":
         return COMBO_ENUM_MAP.combo_clinical_impression_options;
-      }
       default:
         return [];
     }
@@ -67,6 +63,7 @@ export const PopupWindow: React.FC<{
               defaultValue={newRow.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
+              byID
               onChange={changeHandler}
               className="grid flex-1"
             />
@@ -78,6 +75,7 @@ export const PopupWindow: React.FC<{
                 labelName="cog_comment"
                 labelPrompt="Comment"
                 className="grid gap-1"
+                inputStyles="text-sm border shadow-sm"
                 onBlur={changeHandler}
                 defaultValue={newRow.cog_comment}
               />
@@ -143,6 +141,7 @@ export const PopupWindow: React.FC<{
               labelName="neuro_comment"
               labelPrompt=""
               labelStyles="w-[1rem]"
+              inputStyles="text-sm border shadow-sm"
               onBlur={changeHandler}
               defaultValue={newRow.neuro_dx_other}
             />
@@ -183,7 +182,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="mmse"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -207,7 +206,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
@@ -221,7 +220,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="moca_mis"
             labelPrompt="MoCA MIS"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -236,7 +235,7 @@ export const PopupWindow: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="t_moca"
             labelPrompt="T-MoCA"
             labelStyles="w-[13rem] text-sm mr-2"
@@ -261,13 +260,13 @@ export const PopupWindow: React.FC<{
             defaultValue={newRow.drs_date}
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="drs"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.drs}
+            defaultValue={newRow.drs > 0 ? newRow.drs : ""}
           />
         </div>
 
@@ -283,81 +282,13 @@ export const PopupWindow: React.FC<{
             className="flex flex-1 gap-0"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="cdr_glob"
             labelPrompt=""
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
             defaultValue={newRow.cdr_glob > 0 ? newRow.cdr_glob : ""}
-          />
-        </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="date"
-            labelName="lm_date"
-            labelPrompt="Logical Memory - Immediate"
-            labelStyles="w-[13rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            defaultValue={newRow.lm_date}
-            className="flex flex-1 gap-0"
-          />
-          <FormField
-            inputType="text"
-            labelName="lm_immediate_recall"
-            labelPrompt=""
-            inputStyles="text-sm border shadow-sm"
-            className="flex flex-1"
-            onBlur={changeHandler}
-            defaultValue={newRow.lm_immediate_recall > 0 ? newRow.lm_immediate_recall : ""}
-          />
-        </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="text"
-            labelName="lm_delayed_recall"
-            labelPrompt="Logical Memory - Delayed"
-            labelStyles="w-[13rem] text-sm mr-2"
-            inputStyles="text-sm border shadow-sm ml-36"
-            onBlur={changeHandler}
-            defaultValue={newRow.lm_delayed_recall > 0 ? newRow.lm_delayed_recall : ""}
-            className="flex flex-1 gap-0"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="date"
-            labelName="cs_date"
-            labelPrompt="Craft Story - Immediate"
-            labelStyles="w-[13rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            defaultValue={newRow.cs_date}
-            className="flex flex-1 gap-0"
-          />
-          <FormField
-            inputType="text"
-            labelName="cs_immediate_recall"
-            labelPrompt=""
-            inputStyles="text-sm border shadow-sm"
-            className="flex flex-1"
-            onBlur={changeHandler}
-            defaultValue={newRow.cs_immediate_recall > 0 ? newRow.cs_immediate_recall : ""}
-          />
-        </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="text"
-            labelName="cs_delayed_recall"
-            labelPrompt="Craft Story - Delayed"
-            labelStyles="w-[13rem] text-sm mr-2"
-            inputStyles="text-sm border shadow-sm ml-36"
-            onBlur={changeHandler}
-            defaultValue={newRow.cs_delayed_recall > 0 ? newRow.cs_delayed_recall : ""}
-            className="flex flex-1 gap-0"
           />
         </div>
       </div>

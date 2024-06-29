@@ -5,6 +5,9 @@ import React, {
   HTMLInputTypeAttribute,
   HTMLProps,
   KeyboardEventHandler,
+  useEffect,
+  useRef,
+  useState,
 } from "react";
 
 export default function FormField({
@@ -50,6 +53,19 @@ export default function FormField({
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
 }): React.JSX.Element {
+  const [isOverdue, setIsOverdue] = useState(false);
+
+  useEffect(() => {
+    if (labelName === "uds_next_date") {
+      const today = new Date().toISOString().split("T")[0]
+      if (defaultValue && defaultValue < today) {
+        setIsOverdue(true)
+      } else {
+        setIsOverdue(false)
+      }
+    }
+  }, [defaultValue, inputType, labelName])
+  
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
       key,
@@ -143,7 +159,7 @@ export default function FormField({
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "")}
+          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "") + (isOverdue ? 'border-2 border-red-500 bg-red-200' : '')} 
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
           placeholder={placeholder}
           onBlur={handleBlur}
