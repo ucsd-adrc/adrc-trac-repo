@@ -39,8 +39,11 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
       });
 
       setAdrcid(adrcidInfo[0]);
-      console.log(adrcidInfo[0]);
     })();
+    const body = document.querySelector("body") as HTMLElement;
+    body.style.setProperty("margin-right", "0px", "important");
+    body.style.setProperty("padding-right", "0px", "important");
+    console.log(body);
   }, [setAdrcid, subjectID]);
 
   return (
