@@ -6,7 +6,6 @@ import (
 
 type Adrcid struct {
 	ID                int64 `json:"id" validate:"isdefault"`
-	SubjectID         int64 `json:"subject_id" validate:"required"`
 	Adrcid            int64 `json:"adrcid"`
 	NonHispanicAdrcid int64 `json:"seq_non_hispanic_adrcid" validate:"isdefault"`
 	HispanicAdrcid    int64 `json:"seq_hispanic_adrcid" validate:"isdefault"`

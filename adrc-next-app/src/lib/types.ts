@@ -719,13 +719,13 @@ export const DefaultReferredLabCountData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCountData = typeof DefaultReferredLabCountData;
 
 export const DefaultLabRecordCountEntry = {
   protocol_id: NaN,
   count: NaN,
-}
+};
 export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
@@ -805,6 +805,15 @@ export const DefaultContactsLogData = {
   result: "",
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
+
+export const DefaultAdrcidData = {
+  id: 0,
+  adrcid: 0,
+  seq_non_hispanic_adrcid: 0,
+  seq_hispanic_adrcid: 0,
+  seq_young_onset_adrcid: 0,
+};
+export type AdrcidData = typeof DefaultAdrcidData;
 
 export type NamedData = {
   first_name: string;

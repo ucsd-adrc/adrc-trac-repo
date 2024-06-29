@@ -4,17 +4,47 @@ import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
-import { SubjectData, ProtocolData, DefaultProtoAssignedData, ProtoAssignedData } from "@/lib/types";
-import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import {
+  SubjectData,
+  ProtocolData,
+  DefaultProtoAssignedData,
+  ProtoAssignedData,
+  AdrcidData,
+  DefaultAdrcidData,
+} from "@/lib/types";
+import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import FormField from "@/components/ui/formfield";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "react-tooltip";
+import { getDataByID } from "@/lib/functions";
 
-export function ADRCButton() {
+export function ADRCButton({ subjectID }: { subjectID: number }) {
+  const [Adrcid, setAdrcid, changeHandler] = useChangeHandler<AdrcidData>(DefaultAdrcidData, ENDPOINTS.adrcid);
+  let [isOpen, setIsOpen] = useState(false);
+
+  const buttonChangeHandler = (event: React.MouseEvent) => {
+    let params = {
+      queryBy: (event.target as HTMLButtonElement).id,
+    };
+    changeHandler(event, params);
+  };
+
+  useEffect(() => {
+    (async () => {
+      const adrcidInfo = await getDataByID(subjectID, ENDPOINTS.adrcid, {
+        ...DefaultAdrcidData,
+        id: subjectID,
+      });
+
+      setAdrcid(adrcidInfo[0]);
+      console.log(adrcidInfo[0]);
+    })();
+  }, [setAdrcid, subjectID]);
+
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={() => setIsOpen(!isOpen)} key={Adrcid.adrcid}>
       <DialogTrigger className="btn btn-padding self-end">ADRC #</DialogTrigger>
       <DialogContent className="flex flex-col space-x-2">
         <DialogHeader>
@@ -29,7 +59,7 @@ export function ADRCButton() {
               labelPrompt="Subject ID:"
               labelStyles="w-max"
               inputStyles="w-[5rem] border-2 border-grey"
-              defaultValue={0}
+              defaultValue={Adrcid.adrcid}
               disabled={true}
             />
             <FormField
@@ -46,7 +76,14 @@ export function ADRCButton() {
           <div className="flex flex-row space-x-5">
             <label className="text-xl"> Click Button To Generated ID: </label>
             <div className="flex flex-col  items-center space-y-2">
-              <button className="btn btn-padding max-w-[10rem] self-end"> Not Hispanic (3000&apos;s)</button>
+              <button
+                className="btn btn-padding max-w-[10rem] self-end"
+                onClick={buttonChangeHandler}
+                id="non_hispanic_adrcid"
+              >
+                {" "}
+                Not Hispanic (3000&apos;s)
+              </button>
               <FormField
                 readOnly
                 inputType="number"
@@ -55,12 +92,19 @@ export function ADRCButton() {
                 labelStyles="w-[5rem]"
                 className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
-                defaultValue={0}
+                defaultValue={Adrcid.seq_non_hispanic_adrcid + 1}
                 disabled={true}
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
-              <button className="btn btn-padding max-w-[10rem] self-end"> Hispanic (8000&apos;s)</button>
+              <button
+                className="btn btn-padding max-w-[10rem] self-end"
+                onClick={buttonChangeHandler}
+                id="hispanic_adrcid"
+              >
+                {" "}
+                Hispanic (8000&apos;s)
+              </button>
               <FormField
                 readOnly
                 inputType="number"
@@ -69,12 +113,19 @@ export function ADRCButton() {
                 labelStyles="w-[5rem]"
                 className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
-                defaultValue={0}
+                defaultValue={Adrcid.seq_hispanic_adrcid + 1}
                 disabled={true}
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
-              <button className="btn btn-padding max-w-[10rem] self-end"> Young Onset (90000&apos;s)</button>
+              <button
+                className="btn btn-padding max-w-[10rem] self-end"
+                onClick={buttonChangeHandler}
+                id="young_onset_adrcid"
+              >
+                {" "}
+                Young Onset (90000&apos;s)
+              </button>
               <FormField
                 readOnly
                 inputType="number"
@@ -83,7 +134,7 @@ export function ADRCButton() {
                 labelStyles="w-[5rem]"
                 className="border-grey w-[5rem] border-2"
                 inputStyles="w-[4rem]"
-                defaultValue={0}
+                defaultValue={Adrcid.seq_young_onset_adrcid + 1}
                 disabled={true}
               />
             </div>
@@ -177,7 +228,7 @@ export function ProtocolsAssigned({
         )}
         <div className="ml-auto flex gap-2">
           <ContactsButton subjectID={subject_id} />
-          <ADRCButton />
+          <ADRCButton subjectID={subject_id} />
         </div>
       </div>
       <section id="protoAssignTable">

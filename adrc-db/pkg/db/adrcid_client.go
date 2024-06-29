@@ -6,29 +6,15 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-//const non_hispanic_seq = `seq_non_hispanic_adrcid`
-//const hispanic_seq = `seq_hispanic_adrcid`
-//const young_onset_seq = `seq_hispanic_adrcid`
-
 const adrcidCurrSelectClause = `
 SELECT
 	id,
 	adrcid,
 	(SELECT last_value FROM seq_non_hispanic_adrcid) AS seq_non_hispanic_adrcid,
 	(SELECT last_value FROM seq_hispanic_adrcid) AS seq_hispanic_adrcid,
-	(SELECT last_value FROM seq_hispanic_adrcid) AS seq_young_onset_adrcid
+	(SELECT last_value FROM seq_young_onset_adrcid) AS seq_young_onset_adrcid
 `
 
-//const adrcidNextSelectClause = `
-//SELECT
-//	id,
-//	adrcid,
-//	(nextval('seq_non_hispanic_adrcid')) AS seq_non_hispanic_adrcid,
-//	(nextval('seq_hispanic_adrcid')) AS seq_hispanic_adrcid,
-//	(nextval('seq_hispanic_adrcid')) AS seq_young_onset_adrcid
-//`
-
-// var adrcidQueryNextBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", adrcidNextSelectClause, subjectTablename, orderClause)
 var adrcidQueryCurrBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", adrcidCurrSelectClause, subjectTablename, orderClause)
 
 type adrcidClient struct {
