@@ -43,7 +43,6 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
     const body = document.querySelector("body") as HTMLElement;
     body.style.setProperty("margin-right", "0px", "important");
     body.style.setProperty("padding-right", "0px", "important");
-    console.log(body);
   }, [setAdrcid, subjectID]);
 
   return (
