@@ -12,7 +12,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { CSSProperties, HTMLProps, useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
@@ -28,7 +28,6 @@ export default function DataTable<TData extends { id: number }>({
   subjectID,
   component,
   componentParams,
-  className,
   readonlyRowDeterminer,
   usePopup,
 }: {
