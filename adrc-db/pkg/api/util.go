@@ -172,6 +172,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	contactsLogClient := db.NewContactsLogClient(msClient)
 	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
 
+	adrcidClient := db.NewAdrcidClient(msClient)
+	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -510,6 +513,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Post("/", contactsLogHandler.PostContactsLog)
 
 		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
+	})
+
+	// Route for endpoint: /adrcid
+	r.Route(AdrcidRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", adrcidHandler.GetAdrcid)
+
+		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
+
+		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
 	})
 
 	return r

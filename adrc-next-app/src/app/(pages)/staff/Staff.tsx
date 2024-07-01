@@ -609,6 +609,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+          defaultValue={staffData.status}
         />
         <FormField
           readOnly
@@ -620,6 +621,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+          defaultValue={staffData.status_date}
         />
       </div>
     </div>

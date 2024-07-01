@@ -84,12 +84,7 @@ export const PopupWindow: React.FC<{
 
           <label className="flex-grow-3 space-y-1">
             <p className="text-sm">ADRC Row:</p>
-            <input
-              type="checkbox"
-              className="h-6 w-6"
-              checked={Number(newRow.yr_in_study) > 0}
-              onChange={(e) => e.preventDefault()}
-            />
+            <input type="checkbox" className="h-6 w-6" checked={Number(newRow.yr_in_study) > 0} disabled />
           </label>
         </div>
 
@@ -271,7 +266,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.drs > 0? newRow.drs: ""}
+            defaultValue={newRow.drs > 0 ? newRow.drs : ""}
           />
         </div>
 

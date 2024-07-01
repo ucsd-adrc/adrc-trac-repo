@@ -156,10 +156,17 @@ export function useTableData<Data extends { id: number }>(
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-): [Data, Dispatch<SetStateAction<Data>>, (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void] {
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent, params?: any) => void,
+] {
   const [data, setData] = useState(initialData);
 
-  const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+  const changeHandler = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+    params?: any,
+  ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
     if (!fieldname) {
       return;
@@ -172,13 +179,16 @@ export function useChangeHandler<Data extends { id: number }>(
     };
 
     // conditionally generate a POST/PATCH request
-    const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ""}`, {
-      method: data.id ? "PATCH" : "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const request = new Request(
+      `${endpoint}/${data.id !== 0 ? data.id : ""}${params && params.queryBy ? `/?queryBy=${params.queryBy}` : ""}`,
+      {
+        method: data.id ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
       },
-      body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
-    });
+    );
 
     // push changes to db using passed in endpoint's PATCH handler
     fetch(request)
