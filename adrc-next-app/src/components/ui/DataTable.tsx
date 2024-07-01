@@ -12,7 +12,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { CSSProperties, HTMLProps, useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
@@ -28,18 +28,20 @@ export default function DataTable<TData extends { id: number }>({
   subjectID,
   component,
   componentParams,
-  usePopup
+  readonlyRowDeterminer,
+  usePopup,
 }: {
-  initialData: TData[]
-  columns: ColumnDef<TData, ValueOf<TData>>[]
-  endpoint?: ValueOf<typeof ENDPOINTS>
-  editable?: boolean
-  initialPageSize?: number
-  defaultData?: TData
-  subjectID?: number
-  component?: React.FC<any>
-  componentParams?: any
-  usePopup?: boolean
+  initialData: TData[];
+  columns: ColumnDef<TData, ValueOf<TData>>[];
+  endpoint?: ValueOf<typeof ENDPOINTS>;
+  editable?: boolean;
+  initialPageSize?: number;
+  defaultData?: TData;
+  subjectID?: number;
+  component?: React.FC<any>;
+  componentParams?: any;
+  usePopup?: boolean;
+  readonlyRowDeterminer?: (data: TData) => boolean;
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -85,8 +87,8 @@ export default function DataTable<TData extends { id: number }>({
         setServerData((old) => old.map<TData>((row, index) => (index === rowIndex ? localData[rowIndex] : row)));
       },
       toggleRowEdit: (rowId) => {
-        if (usePopup){
-          setShowPopup(true)
+        if (usePopup) {
+          setShowPopup(true);
         }
 
         setEditedRows((old) => ({
@@ -96,12 +98,12 @@ export default function DataTable<TData extends { id: number }>({
 
         // Keeps track of the row currently being edited
         if (!currentEdit) {
-          setCurrentEdit(rowId)
+          setCurrentEdit(rowId);
         }
         // if no rows are being edited then, set current edit to be undefined
         // there should supposedly only be one true mapping in editedRows
         else {
-          setCurrentEdit(undefined)
+          setCurrentEdit(undefined);
         }
       },
       updateLocalData: (rowIndex, columnId, value) => {
@@ -127,7 +129,7 @@ export default function DataTable<TData extends { id: number }>({
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData,
-      popUpMode: usePopup
+      popUpMode: usePopup,
     },
     getPaginationRowModel: initialPageSize ? getPaginationRowModel() : undefined,
     getSortedRowModel: getSortedRowModel(),
@@ -186,7 +188,7 @@ export default function DataTable<TData extends { id: number }>({
     if (editedRows[newRow.id]) {
       const updatedData = localData.map((row) => {
         if (row.id === newRow.id) {
-          return { ...newRow }; 
+          return { ...newRow };
         }
         return row; // Return unchanged row
       });
@@ -240,7 +242,11 @@ export default function DataTable<TData extends { id: number }>({
                   className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  {!readonlyRowDeterminer || cell.column.id !== "edit" || !readonlyRowDeterminer(row.original) ? (
+                    flexRender(cell.column.columnDef.cell, cell.getContext())
+                  ) : (
+                    <></>
+                  )}
                 </TableCell>
               ))}
             </TableRow>
@@ -318,10 +324,9 @@ export default function DataTable<TData extends { id: number }>({
             +
           </button>
         )}
-        { 
-          showPopup && (
-          <PopUp 
-            togglePopup={(show: boolean) => setShowPopup(show)} 
+        {showPopup && (
+          <PopUp
+            togglePopup={(show: boolean) => setShowPopup(show)}
             setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
             endpoint={endpoint}
             defaultData={defaultData}
