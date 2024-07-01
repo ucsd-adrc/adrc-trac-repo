@@ -49,9 +49,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
       {isOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/80"
-          onClick={(e) => {
-            e.target === e.currentTarget ? setIsOpen(false) : null;
-          }}
+          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
         >
           <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 border border-slate-200 bg-white p-6 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-x-2 space-y-3">
