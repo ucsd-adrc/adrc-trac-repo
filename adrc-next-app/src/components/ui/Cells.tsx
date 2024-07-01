@@ -24,11 +24,10 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   const rowNo = row.index + 1;
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
-    if (e.currentTarget.name === 'edit') {
-      if(popUpMode) {
-        toggleRowEdit(row.original.id.toString())
-      }
-      else {
+    if (e.currentTarget.name === "edit") {
+      if (popUpMode) {
+        toggleRowEdit(row.original.id.toString());
+      } else {
         toggleRowEdit(row.id);
       }
     }
@@ -112,7 +111,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   return (
     <div className="flex justify-end">
       {" "}
-      {editedRows[row.id] && !popUpMode? (
+      {editedRows[row.id] && !popUpMode ? (
         <>
           <button
             className="border px-3 hover:text-green-500"
@@ -142,15 +141,6 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
             onClick={handleEditEvent}
           >
             <PencilSquareIcon className="h-5" />
-          </button>
-          <button
-            className="border px-3 hover:text-red-500"
-            aria-label="Delete"
-            name="delete"
-            type="button"
-            onClick={handleEditEvent}
-          >
-            <TrashIcon className="h-5" />
           </button>
         </>
       )}
