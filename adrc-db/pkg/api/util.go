@@ -166,6 +166,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
+	addendumClient := db.NewAddendumClient(msClient)
+	addendumHandler := NewAddendumHandler(addendumClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -430,6 +433,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(ComboTblRoute, func(r chi.Router) {
 		r.Get("/", comboTblHandler.GetComboTbl)
 		r.Get("/{tbl_name}", comboTblHandler.GetComboTbl)
+	})
+
+	// Route for endpoint: /addendum
+	r.Route(AddendumRoute, func(r chi.Router) {
+		r.Get("/{id}", addendumHandler.GetAddendum)
 	})
 
 	return r

@@ -598,12 +598,33 @@ export const DefaultAutopsyReportData = {
   cause_of_death: "",
   where_died: "",
   death_autopsy_notes: "",
-  patient_type:"",
+  patient_type: "",
   patient_type_note: "",
-  mortuary_plans:""
+  mortuary_plans: "",
 };
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
+
+export const DefaultAddendumData = {
+  id: "",
+  adrcid: "",
+  dob: "",
+  gender: "",
+  race: "",
+  marital_status: "",
+  race_additional: "",
+  hispanic: "",
+  subject_rec_id: "",
+  education_level: "",
+  language_1: "",
+  handedness: "",
+  nurse: "",
+  uds_yr: "",
+  subject_contact_address1_zip: "",
+  exam: "",
+};
+
+export type AddendumData = typeof DefaultAddendumData;
 
 export type NamedData = {
   first_name: string;
