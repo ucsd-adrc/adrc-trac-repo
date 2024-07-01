@@ -79,29 +79,30 @@ func (s SubjectLabClient[T]) GetSubjectLabPtr(subjectLab *T) (*domain.SubjectLab
 	return subjectLabPtr, nil
 }
 
-func (s SubjectLabClient[T]) Create(subjectLab T) (int64, error) {
+func (s SubjectLabClient[T]) Create(subjectLab T) (T, error) {
 	var id int64
+	var emptySubjectLab T
 	tx := s.DBClient.DB().MustBegin()
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
 	if err != nil {
-		return -1, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, subjectLab); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return -1, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			return -1, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+			return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
 	}
 
-	return id, nil
+	return s.readByID(id)
 }
 
 // ReadByID implements domain.SubjectLabAccessor.

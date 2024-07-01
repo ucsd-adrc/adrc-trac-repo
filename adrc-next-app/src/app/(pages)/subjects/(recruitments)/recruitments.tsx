@@ -2,9 +2,11 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import DataTable from "@/components/ui/DataTable";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useContext } from "react";
 import { COMBOS, ENDPOINTS, CHECK_OPTIONS_EXCLUDE_MAP } from "@/app/constants";
 import {
+  DefaultContactsLogData,
+  ContactsLogData,
   DefaultMedRecordData,
   DefaultRecruitmentInfoData,
   MedRecordData,
@@ -13,11 +15,79 @@ import {
 } from "@/lib/types";
 import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
-import { MedicalRecordsColumns } from "@/app/columns";
-import { PopupWindow } from "./tempPopupWin";
+import { ContactsLogColumns, MedicalRecordsColumns } from "@/app/columns";
+import { PDFDownloadLink } from "@react-pdf/renderer";
+import ParticipantReport from "./ParticipantReport";
+import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
+import { RecruitmentPopUp } from "./RecruitmentPopUp";
+import { XMarkIcon } from "@heroicons/react/24/solid";
+import { ContactsLogPopup } from "./contactsLogPopup";
+import { useShibContext } from "@/app/contexts";
 
-export function ContactsButton() {
-  return <button className="btn btn-padding self-end">Contacts Log</button>;
+export function ContactsButton({ subjectID }: { subjectID: number }) {
+  const [open, setOpen] = useState(false);
+  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
+  const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
+  const { shibData } = useShibContext();
+
+  useEffect(() => {
+    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
+    for (let att of attributes) {
+      if (att.name === "ADUSERNAME") {
+        setDefaultContactsLogData({ ...defaultContactsLogData, username: att.values[0] });
+        break;
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
+      // getDataByID returns defaultData if response is empty (useful for form pages)
+      // empty results should be displayed as such by tables though
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsLogData])) {
+        setContactsLogData([]);
+        return;
+      }
+
+      // do a deep copy to ensure states track separate references
+      setContactsLogData(responseData);
+    });
+  }, [subjectID, open]);
+
+  return (
+    <div>
+      <button className="btn btn-padding w-full text-sm" onClick={() => setOpen(true)}>
+        Communications Log
+      </button>
+
+      {open && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
+          <div className="flex w-fit flex-col items-stretch space-y-3 rounded-md bg-[#DCD2B4] p-4 shadow-lg">
+            <div className="flex flex-row">
+              <div className="w-8"></div>
+              <div className="flex grow flex-col items-center">
+                <h2> Contacts Log </h2>
+              </div>
+              <button title="close" className="self-end rounded-3xl text-black " onClick={() => setOpen(false)}>
+                {" "}
+                <XMarkIcon className="h-8" />{" "}
+              </button>
+            </div>
+
+            <DataTable<ContactsLogData>
+              initialData={contactsLogData}
+              columns={ContactsLogColumns()}
+              editable={true}
+              endpoint={ENDPOINTS.contacts_log}
+              component={ContactsLogPopup}
+              subjectID={subjectID}
+              defaultData={defaultContactsLogData}
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function Recruitments({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
@@ -25,6 +95,8 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
   );
+
+  const [data, setData] = useState<ParticipantReportData>(DefaultParticipantReportData);
 
   useEffect(() => {
     getDataByID(subjectID, ENDPOINTS.subject_recruitment, {
@@ -66,15 +138,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     physicianDropdown: { [key: number]: string };
   } = { physicianDropdown: physicianIdSearchList };
 
-  const contactsBtn = <ContactsButton />;
-
-  const previewReportBtn = (
-    <button className="btn btn-padding self-end">
-      Participant
-      <br />
-      summary sheet
-    </button>
-  );
+  const contactsBtn = <ContactsButton subjectID={subjectID} />;
 
   const downloadFaxSheet = () => {
     const fileName = "2024-Template_Fax_Cover_Sheet.docx";
@@ -88,6 +152,21 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     a.click();
     document.body.removeChild(a);
   };
+
+  const previewReportBtn = (
+    <div className="preview-report-btn-container self-end">
+      <PDFDownloadLink
+        document={<ParticipantReport subject_id={subjectID} data={data} />}
+        fileName="rpt_coversheet.pdf"
+      >
+        <button className="btn btn-padding self-end">
+          Participant
+          <br />
+          summary sheet
+        </button>
+      </PDFDownloadLink>
+    </div>
+  );
 
   const faxSheetBtn = (
     // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
@@ -242,7 +321,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           editable
           defaultData={DefaultMedRecordData}
           subjectID={subjectID}
-          component={PopupWindow}
+          component={RecruitmentPopUp}
           componentParams={popupParams}
         />
       </section>

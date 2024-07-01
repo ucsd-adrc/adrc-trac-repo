@@ -27,7 +27,7 @@ if ($dump) {
 
 if (-not $skipADRC) {
     # Iterate through init sql files and execute them all
-    Get-ChildItem "$PSScriptRoot\..\init" `
+    Get-ChildItem "$PSScriptRoot\..\init","$PSScriptRoot\..\queries" `
     | Where-Object Name -NotMatch "db|\.sh$" `
     | ForEach-Object {
         Write-Output "`n$($_.Name)"

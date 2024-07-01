@@ -129,24 +129,24 @@ func TestSubjectReferredHandler_PatchSubjectReferred(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 text update check] id:565 (last_dx => some): success",
+			name:     "[1 text update check] id:565 (contact_dx => some): success",
 			id:       565,
-			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
-			expected: map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("some")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("some")},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:565 (last_dx => some): success",
+			name:     "[1 idempotency check] id:565 (contact_dx => some): success",
 			id:       565,
-			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
-			expected: map[string]interface{}{"last_dx": domain.NewNullString("some")},
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("some")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("some")},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 cleanup \\ reset] id:565 (last_dx => ''): success",
+			name:     "[1 cleanup \\ reset] id:565 (contact_dx => ''): success",
 			id:       565,
-			payload:  map[string]interface{}{"last_dx": domain.NewNullString("")},
-			expected: map[string]interface{}{"last_dx": domain.NewNullString("")},
+			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("")},
+			expected: map[string]interface{}{"contact_dx": domain.NewNullString("")},
 			wantErr:  false,
 		},
 		{
@@ -176,6 +176,27 @@ func TestSubjectReferredHandler_PatchSubjectReferred(t *testing.T) {
 			payload:  map[string]interface{}{"last_dx": domain.NewNullString("some")},
 			expected: map[string]interface{}{"last_dx": domain.NewNullString("")},
 			wantErr:  true,
+		},
+		{
+			name:     "[4 consent_date trigger set] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 consent_date persistence] id:565 (subject_referred_status_combo => 'NA')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 consent_date persistence 2] id:565 (subject_referred_status_combo => 'ENROLLED\\CONSENTED')",
+			id:       565,
+			payload:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED")},
+			expected: map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("ENROLLED/CONSENTED"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			wantErr:  false,
 		},
 	}
 

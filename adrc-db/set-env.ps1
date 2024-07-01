@@ -12,7 +12,7 @@
 # Also, be aware that this script doesn't handle values with spaces or special characters perfectly. 
 # If your .env file contains such values, you might need a more sophisticated parsing method.
 
-$dotenv = "$PSScriptRoot/.env"
+$dotenv = "$PSScriptRoot/../.env"
 
 Get-Content $dotenv | ForEach-Object {
     $key, $value = $_.split("=")
