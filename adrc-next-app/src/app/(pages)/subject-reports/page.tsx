@@ -15,6 +15,7 @@ import {
   BeataAlgorithmData,
   DefaultBeataAlgorithm,
 } from "@/lib/types";
+import { ValueOf } from "next/dist/shared/lib/constants";
 
 export default function SubjectReports() {
   const [data, setData] = useState<SubjectReportData[]>([]);
@@ -124,53 +125,76 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
   );
 }
 
-function SchedulingBeata({ className }: { className?: string | undefined }) {
+function DownloadButton<Data extends Object>({
+  title,
+  className,
+  endpoint,
+  defaultData,
+  text
+}: {
+  title: string,
+  className?: string | undefined,
+  endpoint: ValueOf<typeof ENDPOINTS>,
+  defaultData: Data,
+  text?: string | undefined
+}) {
+  const downloadName = text?.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().replace(/\s+/g, '_');
+
   return (
     <button
-      title="download scheduling beata csv"
+      title={title}
       type="button"
       className={className}
       onClick={() => {
-        getData<SchedulingBeataData>(ENDPOINTS.scheduling_beata_qa, DefaultSchedulingBeataData)
+        getData<Data>(endpoint, defaultData)
           .then(convertToCSV)
-          .then(window.open);
+          .then((csvData) => {
+          const blob = new Blob([csvData], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${downloadName}`;
+          a.click();
+        });
       }}
     >
-      Beata&apos;s Scheduling Query
+      {text}
     </button>
+  );
+}
+
+function SchedulingBeata({ className }: { className?: string | undefined }) {
+  return (
+    <DownloadButton 
+      title="download scheduling beata csv" 
+      className={className}
+      endpoint={ENDPOINTS.scheduling_beata_qa}
+      defaultData={DefaultSchedulingBeataData}
+      text="Beata's Scheduling Query">
+    </DownloadButton>
   );
 }
 
 function BeataAlgorithm({ className }: { className?: string | undefined }) {
   return (
-    <button
-      title="download beata algorithm csv"
-      type="button"
+    <DownloadButton 
+      title="download beata algorithm csv" 
       className={className}
-      onClick={() => {
-        getData<BeataAlgorithmData>(ENDPOINTS.beata_algorithm_qa, DefaultBeataAlgorithm)
-          .then(convertToCSV)
-          .then(window.open);
-      }}
-    >
-      Algorithm
-    </button>
+      endpoint={ENDPOINTS.beata_algorithm_qa}
+      defaultData={DefaultBeataAlgorithm}
+      text="Algorithm">
+    </DownloadButton>
   );
 }
 
 function ConsentAutopsy({ className }: { className?: string | undefined }) {
   return (
-    <button
-      title="download scheduling beata csv"
-      type="button"
+    <DownloadButton 
+      title="download scheduling beata csv" 
       className={className}
-      onClick={() => {
-        getData<ConsentAutopsyData>(ENDPOINTS.consent_autopsy_qa, DefaultConsentAutopsyData)
-          .then(convertToCSV)
-          .then(window.open);
-      }}
-    >
-      Autopsy Consents
-    </button>
+      endpoint={ENDPOINTS.consent_autopsy_qa}
+      defaultData={DefaultConsentAutopsyData}
+      text="Autopsy Consents">
+    </DownloadButton>
   );
 }
