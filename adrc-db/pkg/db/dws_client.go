@@ -33,6 +33,7 @@ SELECT
 	tbl_subject_lab_amyloid.dateScanned AS last_pet,
 	tbl_subject_lab_amyloid.protocol_title AS pet_protocol,
 	tbl_subject.subject_demographic_procedure_agree_consent_pet_note AS contra_pet
+	tbl_subject.subject_demographic_procedure_consent_autopsy as consent_autopsy
 FROM tbl_subject
 LEFT JOIN tbl_visits ON tbl_subject.subject_rec_id = tbl_visits.subject_rec_id
 LEFT JOIN tbl_subject_lab_mri ON tbl_subject.subject_rec_id = tbl_subject_lab_mri.subject_rec_id

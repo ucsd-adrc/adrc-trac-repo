@@ -30,6 +30,7 @@ type DWS struct {
 	LastPET             NullDate   `json:"last_pet"`
 	PETProtocol         NullString `json:"pet_protocol"`
 	ContraPET           NullString `json:"contra_pet"`
+	AgreeAutopsy        NullString `json:"consent_autopsy"`
 }
 
 type DWSAccessor interface {
