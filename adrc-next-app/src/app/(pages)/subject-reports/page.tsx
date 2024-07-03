@@ -146,6 +146,16 @@ function DownloadButton<Data extends Object>({
   defaultData: Data;
   text?: string | undefined;
 }) {
+  // download report data as CSV
+  const [csvUrl, setCsvUrl] = useState<string>("");
+
+  useEffect(() => {
+    getData<Data>(endpoint, defaultData)
+      .then(convertToCSV)
+      .then((CSV) => setCsvUrl(CSV));
+  }, [endpoint, defaultData]);
+
+  // programatically set CSV download name based off button text
   const downloadName = text
     ?.toLowerCase()
     .replace(/[^a-z0-9\s]/g, "")
@@ -153,24 +163,8 @@ function DownloadButton<Data extends Object>({
     .replace(/\s+/g, "_");
 
   return (
-    <button
-      title={title}
-      type="button"
-      className={className}
-      onClick={() => {
-        getData<Data>(endpoint, defaultData)
-          .then(convertToCSV)
-          .then((csvData) => {
-            const blob = new Blob([csvData], { type: "text/csv" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${downloadName}`;
-            a.click();
-          });
-      }}
-    >
+    <a className={className} download={downloadName} href={csvUrl}>
       {text}
-    </button>
+    </a>
   );
 }
