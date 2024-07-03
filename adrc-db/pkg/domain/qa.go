@@ -4,6 +4,26 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QryLPList struct {
+	RegistryID               int64      `json:"registry_id"`
+	SubjectDemographicGender int64      `json:"demographic_sex_at_birth"`
+	SubjectDemographicDob    NullString `json:"dob"`
+	LstDx                    NullDate   `json:"last_dx"`
+	SubjectRecId             int64      `json:"subject_id"`
+	ProtocolRecId            int64      `json:"protocol_rec_id"`
+	Notes                    NullString `json:"notes"`
+	ADRCVis                  int64      `json:"adrcvis"`
+	CSFID                    NullString `json:"lp_csfid"`
+	Analyzed                 NullString `json:"lp_analyzed"`
+	DateBioStacCollected     NullString `json:"lp_date_NCRAD_collected"`
+	DateBioStacSent          NullString `json:"lp_date_NCRAD_send"`
+	DateLocalLabSent         NullString `json:"lp_date_local_lab_sent"`
+	DateScheduled            NullString `json:"lp_date_scheduled"`
+	ProtocolTitle            NullDate   `json:"protocol_title"`
+	CcsExtracted             int64      `json:"lp_ccs_extracted"`
+	DateExtracted            NullDate   `json:"lp_date_extracted"`
+}
+
 type QrySubjectReferredLabCount struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`
