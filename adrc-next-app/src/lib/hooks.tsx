@@ -3,7 +3,14 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
+import {
+  ComboData,
+  ComboDataMap,
+  ComboEnumMap,
+  ComboTableName,
+  DefaultComboData,
+  DefaultReferredLabCountData,
+} from "./types";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -149,10 +156,17 @@ export function useTableData<Data extends { id: number }>(
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-): [Data, Dispatch<SetStateAction<Data>>, (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void] {
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent, params?: any) => void,
+] {
   const [data, setData] = useState(initialData);
 
-  const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+  const changeHandler = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+    params?: any,
+  ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
     if (!fieldname) {
       return;
@@ -165,13 +179,16 @@ export function useChangeHandler<Data extends { id: number }>(
     };
 
     // conditionally generate a POST/PATCH request
-    const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ""}`, {
-      method: data.id ? "PATCH" : "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const request = new Request(
+      `${endpoint}/${data.id !== 0 ? data.id : ""}${params && params.queryBy ? `/?queryBy=${params.queryBy}` : ""}`,
+      {
+        method: data.id ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
       },
-      body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
-    });
+    );
 
     // push changes to db using passed in endpoint's PATCH handler
     fetch(request)
@@ -254,4 +271,53 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   };
 
   return [tab, setTabState];
+}
+
+/**
+ * Helper function to retrieve a list of protocols for which the subject is missing
+ * lab records for (if required by the protocol).
+ * Used specifically by the Procedures and Protocols Assigned tabs under the
+ * Subjects page to populate QA related tooltips.
+ *
+ * @param subject_id subject id to query by
+ */
+export function useMissingLabRecordsMap(subject_id: number) {
+  // query endpoint for requiredLabRecord data and transform into useful data structure
+  const defaultMap = useMemo(
+    () => ({
+      mri: [] as number[],
+      pwv: [] as number[],
+      pet_amyloid: [] as number[],
+      pet_tau: [] as number[],
+      lumbar_puncture: [] as number[],
+    }),
+    [],
+  );
+  const [missingLabRecordsMap, setMissingLabRecordsMap] = useState(defaultMap);
+  useEffect(() => {
+    getDataByID(subject_id, ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
+      .then((arr) =>
+        arr.reduce((acc, { protocol_id, mri_count, pwv_count, amy_count, tau_count, lp_count }) => {
+          if (mri_count === 0) {
+            acc["mri"].push(protocol_id);
+          }
+          if (pwv_count === 0) {
+            acc["pwv"].push(protocol_id);
+          }
+          if (amy_count === 0) {
+            acc["pet_amyloid"].push(protocol_id);
+          }
+          if (tau_count === 0) {
+            acc["pet_tau"].push(protocol_id);
+          }
+          if (lp_count === 0) {
+            acc["lumbar_puncture"].push(protocol_id);
+          }
+          return acc;
+        }, defaultMap),
+      )
+      .then((map) => setMissingLabRecordsMap(map));
+  }, [defaultMap, subject_id]);
+
+  return missingLabRecordsMap;
 }

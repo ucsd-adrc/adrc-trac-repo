@@ -4,6 +4,16 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ChangeEvent, Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { NamedData, StaffData } from "./types";
 
+export function convertToCSV(arr: Object[]) {
+  const headerContent = Object.keys(arr[0]) + "\r\n";
+  const dataContent = arr
+    .slice(1)
+    .map((obj) => Object.values(obj).join(","))
+    .join("\r\n");
+  const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
+  return encodeURI(csvContent);
+}
+
 export function getRefPhysicianName(data: NamedData) {
   return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
@@ -33,6 +43,31 @@ export function getProtocolSearchName(data: { id: number; title: string }) {
 
 export function getStaffSearchName(data: StaffData) {
   return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
+}
+
+/**
+ * Used by special "bool dropdowns" (as opposed to "bool checkboxes")
+ * ADRC requested that some Contacts checkboxes be transformed into dropdowns
+ * and we needed to map the existing (boolean | null) value into numerical/index
+ * values for Dropdown options to map to {0: "No", 1: "Yes", 2: ""}
+ * aka ENUM_YES_NO.
+ *
+ * ADRC requested that the blank option be shown last to incentivize users to
+ * select "Yes" or "No" first. Blank being index 2 is a special convention for
+ * bool checkboxes.
+ *
+ * @param data retrieved from backend API (NullBool)
+ * @returns mapping {false: 0, true: 1, null: 2}
+ */
+export function resolveBoolDropdown(data: boolean | null) {
+  switch (data) {
+    case true:
+      return 1;
+    case false:
+      return 0;
+    default:
+      return 2;
+  }
 }
 
 // TODO: replace all one-off instances of getData
@@ -112,7 +147,10 @@ export async function getDataByID<Data>(
   return data;
 }
 
-export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, isLocal = false) {
+export function parseChange(
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+  isLocal = false,
+) {
   const { name, value, checked, type } = event.target as HTMLInputElement;
   const newVal = (() => {
     switch (type) {
@@ -138,7 +176,7 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
 
 export function parseEvent<Data extends { id: number }>(
   currData: Data,
-  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
 ) {
   // require "Enter" if Keyboard event
   if (event.type === "keydown" && (event as React.KeyboardEvent).key !== "Enter") {
@@ -152,6 +190,10 @@ export function parseEvent<Data extends { id: number }>(
     !(event as React.KeyboardEvent).ctrlKey
   ) {
     return [];
+  }
+
+  if (event.type === "click") {
+    return [1];
   }
 
   // otherwise, trigger on any Focus (blur) event

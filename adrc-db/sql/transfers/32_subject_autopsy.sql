@@ -7,7 +7,7 @@ SET
   dod = '2023-05-15',
   demographic_sex_at_birth = 'Male',
   patient_type = 'informat',
-  patient_type_note = 'testing',
+  patient_type_notes = 'testing',
   mortuary_plans = 'none'
 
 WHERE id = 100;

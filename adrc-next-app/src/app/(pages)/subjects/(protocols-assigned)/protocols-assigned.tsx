@@ -5,17 +5,153 @@ import { ProtocolAssignedColumns } from "@/app/columns";
 import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
-  DefaultSubjReferredData,
-  SubjReferredData,
   SubjectData,
   ProtocolData,
   DefaultProtoAssignedData,
   ProtoAssignedData,
+  AdrcidData,
+  DefaultAdrcidData,
 } from "@/lib/types";
-import { useTableData, useComboData } from "@/lib/hooks";
+import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
+import FormField from "@/components/ui/formfield";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
+import { Tooltip } from "react-tooltip";
+import { getDataByID } from "@/lib/functions";
 
-export function ADRCButton() {
-  return <button className="btn btn-padding self-end">ADRC #</button>;
+export function ADRCButton({ subjectID }: { subjectID: number }) {
+  const [Adrcid, setAdrcid, changeHandler] = useChangeHandler<AdrcidData>(DefaultAdrcidData, ENDPOINTS.adrcid);
+  let [isOpen, setIsOpen] = useState(false);
+
+  const buttonChangeHandler = (event: React.MouseEvent) => {
+    let params = {
+      queryBy: (event.target as HTMLButtonElement).id,
+    };
+    changeHandler(event, params);
+  };
+
+  useEffect(() => {
+    (async () => {
+      const adrcidInfo = await getDataByID(subjectID, ENDPOINTS.adrcid, {
+        ...DefaultAdrcidData,
+        id: subjectID,
+      });
+
+      setAdrcid(adrcidInfo[0]);
+    })();
+  }, [setAdrcid, subjectID]);
+
+  return (
+    <div key={Adrcid.adrcid}>
+      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)}>
+        ADRC #
+      </button>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80"
+          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
+        >
+          <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 border border-slate-200 bg-white p-6 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
+            <div className="flex flex-col space-x-2 space-y-3">
+              <div>
+                <h2>ADRC #</h2>
+              </div>
+              <div className="flex flex-col space-y-7">
+                <div className="flex flex-row items-center space-x-3">
+                  <FormField
+                    readOnly
+                    inputType="number"
+                    labelName="id"
+                    labelPrompt="Subject ID:"
+                    labelStyles="w-max"
+                    inputStyles="w-[5rem] border-2 border-grey"
+                    defaultValue={Adrcid.adrcid}
+                    disabled={true}
+                  />
+                  <FormField
+                    readOnly
+                    inputType="text"
+                    labelName="demo"
+                    labelPrompt="Subject Demographic hispanic:"
+                    labelStyles="w-max"
+                    inputStyles="w-[5rem] border-2 border-grey"
+                    defaultValue={"No"}
+                    disabled={true}
+                  />
+                </div>
+                <div className="flex flex-row space-x-5">
+                  <label className="text-xl"> Click Button To Generated ID: </label>
+                  <div className="flex flex-col  items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[10rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="non_hispanic_adrcid"
+                    >
+                      {" "}
+                      Not Hispanic (3000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName="not_hispanic"
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="border-grey w-[5rem] border-2"
+                      inputStyles="w-[4rem]"
+                      defaultValue={Adrcid.seq_non_hispanic_adrcid + 1}
+                      disabled={true}
+                    />
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[10rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="hispanic_adrcid"
+                    >
+                      {" "}
+                      Hispanic (8000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName="hispanic"
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="border-grey w-[5rem] border-2"
+                      inputStyles="w-[4rem]"
+                      defaultValue={Adrcid.seq_hispanic_adrcid + 1}
+                      disabled={true}
+                    />
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[10rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="young_onset_adrcid"
+                    >
+                      {" "}
+                      Young Onset (90000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName="young_onset"
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="border-grey w-[5rem] border-2"
+                      inputStyles="w-[4rem]"
+                      defaultValue={Adrcid.seq_young_onset_adrcid + 1}
+                      disabled={true}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function ProtocolsAssigned({
@@ -47,12 +183,13 @@ export function ProtocolsAssigned({
       ),
     [protocolList],
   );
-
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
-
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   const [ProtocolAssignedData, setProtocolAssignedData] = useState<ProtoAssignedData>();
+
+  const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+  type LabTypes = keyof typeof missingLabRecordsMap;
 
   useEffect(() => {
     setProtocolAssignedData({
@@ -62,12 +199,47 @@ export function ProtocolsAssigned({
     });
   }, [setProtocolAssignedData, subject_id]);
 
+  let last_non_empty_index: number | null = null;
+
+  (Object.keys(missingLabRecordsMap) as LabTypes[]).forEach((labType, index) => {
+    if (missingLabRecordsMap[labType].length > 0) {
+      last_non_empty_index = index;
+    }
+  });
   return (
-    <div className="m-5 space-y-5">
-      <section id="protoAssignHeader" className="flex justify-end gap-2">
-        <ContactsButton />
-        <ADRCButton />
-      </section>
+    <div className="m-5 space-y-3">
+      <div id="protoAssignHeader" className="flex">
+        {last_non_empty_index && (
+          <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">
+            <ExclamationTriangleIcon className="h-7 px-2 " />
+            {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
+              <div
+                className={cn(
+                  `${labType}-tooltip`,
+                  "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0 last:rounded-r-md hover:bg-red-200",
+                  !missingLabRecordsMap[labType].length && "hidden",
+                )}
+                key={labType}
+              >
+                {labType.toUpperCase()}
+                <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="right">
+                  {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> by the following completed/enrolled
+                  protocols:
+                  <ul className="list-disc pl-8">
+                    {missingLabRecordsMap[labType].map((protocol_id) => (
+                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                    ))}
+                  </ul>
+                </Tooltip>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="ml-auto flex gap-2">
+          <ContactsButton subjectID={subject_id} />
+          <ADRCButton subjectID={subject_id} />
+        </div>
+      </div>
       <section id="protoAssignTable">
         <DataTable<ProtoAssignedData>
           editable

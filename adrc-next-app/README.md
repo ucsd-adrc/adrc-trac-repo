@@ -8,6 +8,9 @@ The following options/tooling were enabled:
 - `src/`: option organizes src files from configs
 - App Router: latest NextJS router, reccomended due to working well w/ new React features (SSR)
 
+Addendum:
+- Prettier: we decided to add a Code formatter to our tech stack for consistent formatting. Please make sure you're using the VSCode Extension: https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode.
+
 ## Project Structure
 
 See [nextjs docs: project structure][3]

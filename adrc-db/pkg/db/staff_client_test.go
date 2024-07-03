@@ -120,3 +120,89 @@ func TestStaffClient_Create(t *testing.T) {
 		})
 	}
 }
+
+func TestStaffClient_Update (t *testing.T) {
+	staffClient := db.NewStaffClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           		string
+		id             		int64
+		staff 				domain.Staff
+		expectedFields 		map[string]interface{}
+		wantErr        		bool
+	}{ 
+		{
+			name:           "[1 select-one update check] id:6 (department => something): success",
+			id:             6,
+			staff: 			domain.Staff{Department: domain.NewNullString("something")},
+			expectedFields: map[string]interface{}{"department": domain.NewNullString("something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:6 (department => something): success",
+			id:             6,
+			staff: 			domain.Staff{Department: domain.NewNullString("something")},
+			expectedFields: map[string]interface{}{"department": domain.NewNullString("something")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:6 (department => NEUROSCIENCES): success",
+			id:             6,
+			staff: 			domain.Staff{Department: domain.NewNullString("NEUROSCIENCES")},
+			expectedFields: map[string]interface{}{"department": domain.NewNullString("NEUROSCIENCES")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 select-one update check] id:128 (ucsd_mail_code => ABC): success",
+			id:             128,
+			staff: 			domain.Staff{UCSDMailCode: domain.NewNullString("ABC")},
+			expectedFields: map[string]interface{}{"ucsd_mail_code": domain.NewNullString("ABC")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 idempotency check] id:128 (ucsd_mail_code => ABC): success",
+			id:             128,
+			staff: 			domain.Staff{UCSDMailCode: domain.NewNullString("ABC")},
+			expectedFields: map[string]interface{}{"ucsd_mail_code": domain.NewNullString("ABC")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 cleanup \\ reset] id:128 (ucsd_mail_code => null): success",
+			id:             128,
+			staff: 			domain.Staff{UCSDMailCode: domain.NewNullString("")},
+			expectedFields: map[string]interface{}{"ucsd_mail_code": domain.NewNullString("")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 check invalid id] id:2602 (department => mathematics): err no rows",
+			id:             2602,
+			staff: 			domain.Staff{Department: domain.NewNullString("mathematics")},
+			expectedFields: map[string]interface{}{"department": nil},
+			wantErr:        true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := staffClient.Update(tc.id, tc.staff, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.Staff](got, tc.expectedFields, t)
+			}
+		})
+	}
+}

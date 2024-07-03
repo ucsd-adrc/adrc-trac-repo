@@ -177,6 +177,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
+            disabled
           />
         </div>
 
@@ -257,6 +258,19 @@ export default function Registry({ subjectID }: { subjectID: number }) {
       <div className="rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Agreements</div>
         <div className="flex flex-row flex-wrap gap-3 pb-5 pt-3 lg:gap-10">
+          <FormField
+            inputType="date"
+            labelName="demographic_last_agreement_update_date"
+            labelPrompt="Last Updated"
+            disabled
+            labelStyles="w-fit text-sm pr-3"
+            inputStyles="w-[9rem] text-sm border shadow-sm"
+            defaultValue={registryData.demographic_last_agreement_update_date}
+            onBlur={changeHandler}
+            onChange={changeHandler}
+            onKeyDown={changeHandler}
+            className="flex flex-1 grid-flow-row flex-row"
+          />
           <Dropdown
             labelName="demographic_agree_outside_contact"
             labelPrompt="Agree to Outside Studies"
@@ -394,7 +408,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-[9rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -404,7 +418,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging_con}
-            inputStyles="w-[9rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -429,7 +443,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_saliva}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -439,7 +453,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_con}
-            inputStyles="w-[5rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[5rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -448,7 +462,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_saliva_note"
             labelPrompt="Saliva NOTE:"
             labelStyles="w-fit text-sm pr-3"
-            inputStyles="border shadow-sm"
+            inputStyles="text-sm border shadow-sm"
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_note}
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
@@ -462,7 +476,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_stool}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -472,7 +486,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_tcd_pwv}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -506,7 +520,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           </div>
           <div className="flex flex-1 flex-col gap-3">
             <FormField
-              inputType="text"
+              inputType="time"
               labelName="time_died"
               labelPrompt="Time of Death"
               labelStyles="w-fit text-sm pr-5"

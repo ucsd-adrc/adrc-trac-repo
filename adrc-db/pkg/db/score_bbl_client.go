@@ -38,8 +38,11 @@ SELECT
 	subjective_complaint,
 	cog_comment,
 	moca_mis,
-	t_moca
+	t_moca,
+	neuro_dx_other
 `
+
+var scoreBblQueryByID = fmt.Sprintf("%s\n FROM %s\nWHERE id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
 
 var scoreBblQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
 
@@ -57,18 +60,75 @@ type scoreBblClient struct {
 	DBClient domain.DBAccessor
 }
 
-// Create implements domain.MedRecordAccessor.
-func (client scoreBblClient) Create(domain.ScoreBbl) (int64, error) {
-	panic("unimplemented")
+// Create implements domain.ScoreBblAccessor.
+func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (domain.ScoreBbl, error) {
+	var id int64
+	emptyScoreBbl := domain.ScoreBbl{}
+	tx := client.DBClient.DB().MustBegin()
+
+	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
+	if err != nil {
+		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
+	}
+
+	for _, namedStmt := range insertStmts {
+		if err := namedStmt.Get(&id, scoreBbl); err != nil {
+			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			}
+			return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		}
+	}
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
+	}
+
+	return client.readByID(id)
 }
 
-// Delete implements domain.MedRecordAccessor.
+func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
+	if len(fields) == 0 {
+		return client.readByID(id)
+	}
+
+	query := CreateUpdateQuery(scoreBblTablename, scoreBbl, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	emptyScoreBbl := domain.ScoreBbl{}
+
+	scoreBbl.ID = id
+	if _, err := tx.NamedExec(query, scoreBbl); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptyScoreBbl, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
+		}
+		return emptyScoreBbl, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptyScoreBbl, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readByID(scoreBbl.ID)
+}
+
+// Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
-	panic("unimplemented")
+	return client.DBClient.DeleteByID(id, scoreBblTablename)
+}
+
+// readByID is an internal helper function
+// Return scoreBbl entry from table by id
+// Return error if unsuccessful
+func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
+	scoreBbl := domain.ScoreBbl{}
+
+	err := client.DBClient.DB().Get(&scoreBbl, scoreBblQueryByID, id)
+
+	return scoreBbl, err
 }
 
 // ReadBySubjectID implements domain.ScoreBblAccessor.
-// Return scoreBbl entry from table by ID.
+// Return scoreBbl entry from table by SubjectID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, error) {

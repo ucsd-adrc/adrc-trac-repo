@@ -16,6 +16,8 @@ type SubjectLab struct {
 
 type SubjectLabMri struct {
 	SubjectLab
+	SubjectID            int64      `tbl:"tbl_subject_lab_mri" json:"subject_id" validate:"omitempty"`
+	ProtocolID           NullInt64  `tbl:"tbl_subject_lab_mri" json:"protocol_id" validate:"omitempty"`
 	ScanAvailable        NullString `tbl:"tbl_subject_lab_mri" json:"scan_available"`
 	ScannedDate          NullDate   `tbl:"tbl_subject_lab_mri" json:"scanned_date"  validate:"omitempty"`
 	ComboScannnerType    NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_type"`
@@ -25,6 +27,8 @@ type SubjectLabMri struct {
 }
 type SubjectLabLp struct {
 	SubjectLab
+	SubjectID          int64      `tbl:"tbl_subject_lab_lp" json:"subject_id" validate:"omitempty"`
+	ProtocolID         NullInt64  `tbl:"tbl_subject_lab_lp" json:"protocol_id" validate:"omitempty"`
 	ScheduledDate      NullDate   `tbl:"tbl_subject_lab_lp" json:"scheduled_date" validate:"omitempty"`
 	ExtractedDate      NullDate   `tbl:"tbl_subject_lab_lp" json:"extracted_date"  validate:"omitempty"`
 	ADRCVisit          NullInt64  `tbl:"tbl_subject_lab_lp" json:"adrc_visit"`
@@ -39,6 +43,8 @@ type SubjectLabLp struct {
 }
 type SubjectLabPet struct {
 	SubjectLab
+	SubjectID          int64      `tbl:"tbl_subject_lab_amyloid" json:"subject_id" validate:"omitempty"`
+	ProtocolID         NullInt64  `tbl:"tbl_subject_lab_amyloid" json:"protocol_id" validate:"omitempty"`
 	ScannedDate        NullDate   `tbl:"tbl_subject_lab_amyloid" json:"scanned_date"  validate:"omitempty"`
 	ComboPetImageType  NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_pet_image_type"`
 	ComboScanAvailable NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_scan_available"`
@@ -47,9 +53,11 @@ type SubjectLabPet struct {
 }
 type SubjectLabPwv struct {
 	SubjectLab
-	TestDate  NullDate   `tbl:"tbl_subject_lab_pwv" json:"test_date"  validate:"omitempty"`
-	ADRCVisit NullString `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
-	Notes     NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
+	SubjectID  int64      `tbl:"tbl_subject_lab_pwv" json:"subject_id" validate:"omitempty"`
+	ProtocolID NullInt64  `tbl:"tbl_subject_lab_pwv" json:"protocol_id" validate:"omitempty"`
+	TestDate   NullDate   `tbl:"tbl_subject_lab_pwv" json:"test_date"  validate:"omitempty"`
+	ADRCVisit  NullInt64  `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
+	Notes      NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
 }
 
 type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {
@@ -57,7 +65,7 @@ type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | Subject
 	ReadBySubjectID(id int64) ([]T, error)
 	ReadAll() ([]T, error)
 	ReadRange(int64, int64) ([]T, int64, error)
-	Create(subjectLab T) (int64, error)
+	Create(subjectLab T) (T, error)
 	DeleteAll() error
 	Update(id int64, subjectLab *T, fields []string) (T, error)
 	DeleteByID(id int64) error
@@ -79,9 +87,9 @@ func GetSubjectLabRangeRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet |
 	}
 }
 
-func PostSubjectLabRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLab T) render.Renderer {
+	return &patchRenderer[T]{
+		Data:           subjectLab,
 		HTTPStatusCode: 201,
 	}
 }
