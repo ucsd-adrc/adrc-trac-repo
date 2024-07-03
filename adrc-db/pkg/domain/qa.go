@@ -5,7 +5,7 @@ import (
 )
 
 type QryLPList struct {
-	RegistryID               int64      `json:"registry_id"`
+	RegtryID               int64      `json:"regtry_id"`
 	SubjectDemographicGender int64      `json:"demographic_sex_at_birth"`
 	SubjectDemographicDob    NullString `json:"dob"`
 	LstDx                    NullDate   `json:"last_dx"`
