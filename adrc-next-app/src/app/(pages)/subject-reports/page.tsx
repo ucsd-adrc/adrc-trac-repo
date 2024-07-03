@@ -62,7 +62,7 @@ export default function SubjectReports() {
     },
   };
 
-  const QA_REPORTS: Record<string, DownloadButtonProps<any>> = {
+  const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {
     "Procedure Compliance": {
       endpoint: ENDPOINTS.referred_lab_count,
       defaultData: DefaultReferredLabCountData,
