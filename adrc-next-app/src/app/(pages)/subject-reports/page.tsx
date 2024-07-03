@@ -14,6 +14,37 @@ import {
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
+type DownloadButtonProps<Data> = {
+  className?: string;
+  endpoint: ValueOf<typeof ENDPOINTS>;
+  defaultData: Data;
+  text: string;
+};
+
+function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
+  // download report data as CSV
+  const [csvUrl, setCsvUrl] = useState<string>("");
+
+  useEffect(() => {
+    getData<Data>(endpoint, defaultData)
+      .then(convertToCSV)
+      .then((CSV) => setCsvUrl(CSV));
+  }, [endpoint, defaultData]);
+
+  // programatically set CSV download name based off button text
+  const downloadName = text
+    ?.toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .trim()
+    .replace(/\s+/g, "_");
+
+  return (
+    <a className={className} download={downloadName} href={csvUrl}>
+      {text}
+    </a>
+  );
+}
+
 export default function SubjectReports() {
   const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
     "Beata's Scheduling Query": {
@@ -33,8 +64,12 @@ export default function SubjectReports() {
     },
   };
 
-  const QA_REPORTS = {
-    "Procedure Compliance": ProcedureCompliance,
+  const QA_REPORTS: Record<string, DownloadButtonProps<any>> = {
+    "Procedure Compliance": {
+      endpoint: ENDPOINTS.referred_lab_count,
+      defaultData: DefaultReferredLabCountData,
+      text: "Procedure Compliance",
+    },
   };
 
   return (
@@ -51,14 +86,14 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">
-              {Object.entries(SUBJECT_REPORTS).map(([tabName, report_data]) => {
+              {Object.entries(SUBJECT_REPORTS).map(([tabName, props]) => {
                 const commonClasses = cn(
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
                   tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
                 );
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
-                    <DownloadButton className={commonClasses} {...report_data} />
+                    <DownloadButton className={commonClasses} {...props} />
                   </div>
                 );
               })}
@@ -90,14 +125,14 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid-cols-[repeat(auto-fill,minmax(16rem, 1fr))] grid">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">
-              {Object.entries(QA_REPORTS).map(([tabName, CustomLink]) => {
+              {Object.entries(QA_REPORTS).map(([tabName, report_data]) => {
                 const commonClasses = cn(
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
                   tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
                 );
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
-                    <CustomLink className={commonClasses} />
+                    <DownloadButton className={commonClasses} {...report_data} />
                   </div>
                 );
               })}
@@ -106,51 +141,5 @@ export default function SubjectReports() {
         </div>
       </section>
     </main>
-  );
-}
-
-function ProcedureCompliance({ className }: { className?: string | undefined }) {
-  const [csvUrl, setCsvUrl] = useState<string>("");
-
-  useEffect(() => {
-    getData<ReferredLabCountData>(ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
-      .then(convertToCSV)
-      .then((CSV) => setCsvUrl(CSV));
-  }, []);
-
-  return (
-    <a className={className} download="procedure_compliance.csv" href={csvUrl}>
-      Procedure Compliance
-    </a>
-  );
-}
-
-type DownloadButtonProps<Data> = {
-  className?: string;
-  endpoint: ValueOf<typeof ENDPOINTS>;
-  defaultData: Data;
-  text: string;
-};
-function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
-  // download report data as CSV
-  const [csvUrl, setCsvUrl] = useState<string>("");
-
-  useEffect(() => {
-    getData<Data>(endpoint, defaultData)
-      .then(convertToCSV)
-      .then((CSV) => setCsvUrl(CSV));
-  }, [endpoint, defaultData]);
-
-  // programatically set CSV download name based off button text
-  const downloadName = text
-    ?.toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")
-    .trim()
-    .replace(/\s+/g, "_");
-
-  return (
-    <a className={className} download={downloadName} href={csvUrl}>
-      {text}
-    </a>
   );
 }
