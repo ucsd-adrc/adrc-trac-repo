@@ -15,26 +15,18 @@ import {
 import { ValueOf } from "next/dist/shared/lib/constants";
 
 export default function SubjectReports() {
-  const SUBJECT_REPORTS: Partial<
-    Record<
-      keyof typeof REPORT_BUTTONS_SUBJECTS,
-      { title: string; endpoint: ValueOf<typeof ENDPOINTS>; defaultData: any; text: string }
-    >
-  > = {
+  const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
     "Beata's Scheduling Query": {
-      title: "download scheduling beata csv",
       endpoint: ENDPOINTS.scheduling_beata_qa,
       defaultData: DefaultSchedulingBeataData,
       text: "Beata's Scheduling Query",
     },
     Algorithm: {
-      title: "download beata algorithm csv",
       endpoint: ENDPOINTS.beata_algorithm_qa,
       defaultData: DefaultBeataAlgorithm,
       text: "Algorithm",
     },
     "Autopsy Consents": {
-      title: "download scheduling beata csv",
       endpoint: ENDPOINTS.consent_autopsy_qa,
       defaultData: DefaultConsentAutopsyData,
       text: "Autopsy Consents",
@@ -133,19 +125,13 @@ function ProcedureCompliance({ className }: { className?: string | undefined }) 
   );
 }
 
-function DownloadButton<Data extends Object>({
-  title,
-  className,
-  endpoint,
-  defaultData,
-  text,
-}: {
-  title: string;
-  className?: string | undefined;
+type DownloadButtonProps<Data> = {
+  className?: string;
   endpoint: ValueOf<typeof ENDPOINTS>;
   defaultData: Data;
-  text?: string | undefined;
-}) {
+  text: string;
+};
+function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
   // download report data as CSV
   const [csvUrl, setCsvUrl] = useState<string>("");
 
