@@ -1,12 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { SubjectReportData } from "./columns";
 import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { convertToCSV, getData } from "@/lib/functions";
 import {
-  ReferredLabCountData,
   DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
   DefaultConsentAutopsyData,
