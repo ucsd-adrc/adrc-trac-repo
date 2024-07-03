@@ -64,6 +64,25 @@ const styles = StyleSheet.create({
   },
 });
 
+const getExaminersInitials = (nurse: string) => {
+  switch (nurse) {
+    case "Deborah":
+      return "DOF";
+    case "Helen":
+      return "HMV";
+    case "Sarah":
+      return "SGE";
+    case "Chi":
+      return "CK";
+    case "Frances":
+      return "FMG";
+    case "Sandra":
+      return "SJ";
+    default:
+      return nurse;
+  }
+};
+
 interface CheckboxProps {
   label: string;
   checked?: boolean;
@@ -101,7 +120,7 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           <Text style={styles.text}>Check only one box per question.</Text>
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>Examiners initials:</Text>
-            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.nurse}</Text>
+            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{getExaminersInitials(data.nurse)}</Text>
             <Text style={[styles.text, styles.questionContainer]}>ADC Visit #:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.uds_yr}</Text>
           </View>
@@ -176,16 +195,16 @@ export default function NACCForm({ data }: { data: AddendumData }) {
         <View style={styles.section}>
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>7. Subjects current marital status:</Text>
-            <Checkbox label="Married" checked={false} />
-            <Checkbox label="Widowed" checked={false} />
-            <Checkbox label="Divorced" checked={false} />
-            <Checkbox label="Separated" checked={false} />
-            <Checkbox label="Never married" checked={false} />
+            <Checkbox label="Married" checked={data.marital_status === "Married"} />
+            <Checkbox label="Widowed" checked={data.marital_status === "Widowed"} />
+            <Checkbox label="Divorced" checked={data.marital_status === "Divorced"} />
+            <Checkbox label="Separated" checked={data.marital_status === "Separated"} />
+            <Checkbox label="Never married" checked={data.marital_status === "Never married"} />
           </View>
           <View style={styles.row}>
-            <Checkbox label="Living as married" checked={false} />
-            <Checkbox label="Other (specify)" checked={false} />
-            <Checkbox label="Unknown" checked={false} />
+            <Checkbox label="Living as married" checked={data.marital_status === "Living as married"} />
+            <Checkbox label="Other (specify)" checked={data.marital_status === "Other"} />
+            <Checkbox label="Unknown" checked={data.marital_status === "Unknown"} />
           </View>
         </View>
       </Page>

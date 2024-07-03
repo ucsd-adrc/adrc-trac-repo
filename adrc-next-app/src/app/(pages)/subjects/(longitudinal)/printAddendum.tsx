@@ -17,20 +17,16 @@ export function PrintButton_2({ subject_id }: { subject_id: number }) {
 
   return (
     <div>
-      {/* Render PDF in real-time */}
-      <PDFViewer width="1600px" height="1080px">
-        <NACCForm data={data} />
-      </PDFViewer>
+      <PDFDownloadLink document={<NACCForm data={data} />} fileName={filename}>
+        {({ blob, url, loading, error }) => (
+          // Conditionally render based on loading state
+          <section id="PrintButtons" className="flex justify-start">
+            <button className="btn btn-padding self-end">
+              {loading ? "Loading document..." : "Print Addendum Report"}
+            </button>
+          </section>
+        )}
+      </PDFDownloadLink>
     </div>
-    /*
-    <PDFDownloadLink document={<DWS />} fileName={filename}>
-      {({ blob, url, loading, error }) => (
-        // Conditionally render based on loading state
-        <button className="w-[12rem] rounded border border-gray-400 bg-white py-3 font-semibold text-black shadow">
-          {loading ? "Loading document..." : "Print DWS Report"}
-        </button>
-      )}
-    </PDFDownloadLink>
-    */
   );
 }
