@@ -9,28 +9,36 @@ import {
   ReferredLabCountData,
   DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
-  SchedulingBeataData,
-  ConsentAutopsyData,
   DefaultConsentAutopsyData,
-  BeataAlgorithmData,
   DefaultBeataAlgorithm,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
 export default function SubjectReports() {
-  const [data, setData] = useState<SubjectReportData[]>([]);
-  /*useEffect(() => {
-      (async () => {
-        /*const result = await getData()
-        console.log(result)
-        setData(result)
-      })()
-    }, [])*/
-
-  const SUBJECT_REPORTS = {
-    "Beata's Scheduling Query": SchedulingBeata,
-    Algorithm: BeataAlgorithm,
-    "Autopsy Consents": ConsentAutopsy,
+  const SUBJECT_REPORTS: Partial<
+    Record<
+      keyof typeof REPORT_BUTTONS_SUBJECTS,
+      { title: string; endpoint: ValueOf<typeof ENDPOINTS>; defaultData: any; text: string }
+    >
+  > = {
+    "Beata's Scheduling Query": {
+      title: "download scheduling beata csv",
+      endpoint: ENDPOINTS.scheduling_beata_qa,
+      defaultData: DefaultSchedulingBeataData,
+      text: "Beata's Scheduling Query",
+    },
+    Algorithm: {
+      title: "download beata algorithm csv",
+      endpoint: ENDPOINTS.beata_algorithm_qa,
+      defaultData: DefaultBeataAlgorithm,
+      text: "Algorithm",
+    },
+    "Autopsy Consents": {
+      title: "download scheduling beata csv",
+      endpoint: ENDPOINTS.consent_autopsy_qa,
+      defaultData: DefaultConsentAutopsyData,
+      text: "Autopsy Consents",
+    },
   };
 
   const QA_REPORTS = {
@@ -51,14 +59,14 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">
-              {Object.entries(SUBJECT_REPORTS).map(([tabName, CustomLink]) => {
+              {Object.entries(SUBJECT_REPORTS).map(([tabName, report_data]) => {
                 const commonClasses = cn(
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
                   tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
                 );
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
-                    <CustomLink className={commonClasses} />
+                    <DownloadButton className={commonClasses} {...report_data} />
                   </div>
                 );
               })}
@@ -130,15 +138,19 @@ function DownloadButton<Data extends Object>({
   className,
   endpoint,
   defaultData,
-  text
+  text,
 }: {
-  title: string,
-  className?: string | undefined,
-  endpoint: ValueOf<typeof ENDPOINTS>,
-  defaultData: Data,
-  text?: string | undefined
+  title: string;
+  className?: string | undefined;
+  endpoint: ValueOf<typeof ENDPOINTS>;
+  defaultData: Data;
+  text?: string | undefined;
 }) {
-  const downloadName = text?.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().replace(/\s+/g, '_');
+  const downloadName = text
+    ?.toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .trim()
+    .replace(/\s+/g, "_");
 
   return (
     <button
@@ -149,52 +161,16 @@ function DownloadButton<Data extends Object>({
         getData<Data>(endpoint, defaultData)
           .then(convertToCSV)
           .then((csvData) => {
-          const blob = new Blob([csvData], { type: 'text/csv' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `${downloadName}`;
-          a.click();
-        });
+            const blob = new Blob([csvData], { type: "text/csv" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${downloadName}`;
+            a.click();
+          });
       }}
     >
       {text}
     </button>
-  );
-}
-
-function SchedulingBeata({ className }: { className?: string | undefined }) {
-  return (
-    <DownloadButton 
-      title="download scheduling beata csv" 
-      className={className}
-      endpoint={ENDPOINTS.scheduling_beata_qa}
-      defaultData={DefaultSchedulingBeataData}
-      text="Beata's Scheduling Query">
-    </DownloadButton>
-  );
-}
-
-function BeataAlgorithm({ className }: { className?: string | undefined }) {
-  return (
-    <DownloadButton 
-      title="download beata algorithm csv" 
-      className={className}
-      endpoint={ENDPOINTS.beata_algorithm_qa}
-      defaultData={DefaultBeataAlgorithm}
-      text="Algorithm">
-    </DownloadButton>
-  );
-}
-
-function ConsentAutopsy({ className }: { className?: string | undefined }) {
-  return (
-    <DownloadButton 
-      title="download scheduling beata csv" 
-      className={className}
-      endpoint={ENDPOINTS.consent_autopsy_qa}
-      defaultData={DefaultConsentAutopsyData}
-      text="Autopsy Consents">
-    </DownloadButton>
   );
 }
