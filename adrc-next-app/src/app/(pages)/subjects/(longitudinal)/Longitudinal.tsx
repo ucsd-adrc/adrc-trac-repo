@@ -428,6 +428,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               physicianSearchList: physicianIdSearchList,
             })}
             editable={true}
+            endpoint={ENDPOINTS.visits}
+            subjectID={subjectID}
+            defaultData={DefaultVisitsData}
             component={PopupWindow}
             componentParams={popupParams}
           />
