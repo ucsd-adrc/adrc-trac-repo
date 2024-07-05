@@ -6,7 +6,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
 import { AddendumData, DefaultAddendumData } from "@/lib/types";
 
-export function PrintButton_2({ subject_id }: { subject_id: number }) {
+export function AddendumButton({ subject_id }: { subject_id: number }) {
   const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
   const [data, setData] = useState<AddendumData>(DefaultAddendumData);
   const filename = `Addendum_${current_datestr}.pdf`;
