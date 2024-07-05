@@ -473,7 +473,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /addendum
 	r.Route(AddendumRoute, func(r chi.Router) {
 		r.Get("/{id}", addendumHandler.GetAddendum)
-
+	})
 	// Route for endpoint: /Participant
 	r.Route(ParticipantRoute, func(r chi.Router) {
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
