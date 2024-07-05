@@ -16,7 +16,7 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
-import { AddendumButton } from "./printAddendum";
+import { AddendumButton } from "./AddendumButton";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
