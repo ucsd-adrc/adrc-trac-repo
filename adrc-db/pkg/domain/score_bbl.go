@@ -38,6 +38,8 @@ type ScoreBbl struct {
 	Moca_mis                  NullInt64  `tbl:"tbl_visits" json:"moca_mis"`
 	T_moca                    NullInt64  `tbl:"tbl_visits" json:"t_moca"`
 	Neuro_dx_other            NullString `tbl:"tbl_visits" json:"neuro_dx_other"`
+	Memory_prob               NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
+	Memory_prob_onset_yr      NullDate   `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr"`
 }
 
 type ScoreBblAccessor interface {

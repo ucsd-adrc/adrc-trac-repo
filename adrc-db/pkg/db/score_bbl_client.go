@@ -39,7 +39,9 @@ SELECT
 	cog_comment,
 	moca_mis,
 	t_moca,
-	neuro_dx_other
+	neuro_dx_other,
+	contact_memory_prob,
+	contact_memory_prob_onset_yr
 `
 
 var scoreBblQueryByID = fmt.Sprintf("%s\n FROM %s\nWHERE id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)

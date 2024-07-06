@@ -844,7 +844,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       },
     },
     {
-      accessorKey: "subjective_complaint",
+      accessorKey: "contact_memory_prob",
       header: "Subjective Complaint",
       cell: InputCell,
       meta: {

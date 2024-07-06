@@ -549,6 +549,8 @@ export const DefaultCognitiveData = {
   cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
+  contact_memory_prob: "",
+  contact_memory_prob_onset_yr: "",
 };
 export type CognitiveData = typeof DefaultCognitiveData;
 

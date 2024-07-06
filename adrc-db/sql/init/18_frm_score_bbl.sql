@@ -26,4 +26,6 @@ add column source_protocol                      integer,
 add column cog_comment                          varchar(255),
 add column moca_mis                             integer,
 add column t_moca                               integer,
-add column neuro_dx_other                       varchar(255);
+add column neuro_dx_other                       varchar(255),
+add column contact_memory_prob                  varchar(255),
+add column contact_memory_prob_onset_yr         date;
