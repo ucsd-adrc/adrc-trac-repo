@@ -514,7 +514,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
               defaultValue={registryData.autopsy}
-              inputStyles="w-[9.3rem] text-clip overflow-hidden border shadow-sm"
+              inputStyles="w-[9.3rem] text-clip overflow-hidden border text-sm shadow-sm"
               onChange={changeHandler}
             />
           </div>
