@@ -34,8 +34,6 @@ SELECT
 	cs_immediate_recall,
 	cs_delayed_recall,
 	source_protocol,
-	subjective_complaint_date,
-	subjective_complaint,
 	cog_comment,
 	moca_mis,
 	t_moca,

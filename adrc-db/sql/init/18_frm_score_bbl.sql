@@ -20,8 +20,6 @@ add column lm_delayed_recall                    varchar(255), --temp
 add column cs_date                              date, 
 add column cs_immediate_recall                  varchar(255), --temp
 add column cs_delayed_recall                    varchar(255), --temp
-add column subjective_complaint_date            date,
-add column subjective_complaint                 varchar(255),
 add column source_protocol                      integer,
 add column cog_comment                          varchar(255),
 add column moca_mis                             integer,
