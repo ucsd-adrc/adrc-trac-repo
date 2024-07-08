@@ -31,14 +31,14 @@ export function PopUp({
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   useEffect(() => {
-    const request = new Request(`${endpoint}/${subjectID}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    if (scoreID && !defaultData.score) {
+      const request = new Request(`${endpoint}/${subjectID}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
 
-    if (scoreID !== undefined && !defaultData.score) {
       fetch(request)
         .catch((err) => console.error(err))
         .then((res) => {

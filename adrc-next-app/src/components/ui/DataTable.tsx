@@ -193,8 +193,10 @@ export default function DataTable<TData extends { id: number }>({
         return row; // Return unchanged row
       });
       setLocalData(updatedData); // Update localData with the modified array
+      setServerData(updatedData);
     } else {
       setLocalData(localData.concat([newRow])); // Add newRow to localData
+      setServerData(localData.concat([newRow]));
     }
   };
 
