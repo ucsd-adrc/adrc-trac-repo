@@ -14,7 +14,7 @@ export function PopUp({
   scoreID,
   component,
   componentParams,
-  toggleEdit
+  toggleEdit,
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (newRow: any) => void;
@@ -27,37 +27,37 @@ export function PopUp({
   toggleEdit?: (rowId: string) => void;
 }) {
   type RData = typeof defaultData;
-  
+
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   useEffect(() => {
-    const request = new Request(`${endpoint}/${subjectID}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-
-    if (scoreID !== undefined && !defaultData.score) {
-      fetch(request)
-      .catch((err) => console.error(err))
-      .then((res) => {
-        if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
-        } else {
-          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
-        }
-        return res ? res.json() : null;
-      })
-      .then(res_data => {
-        const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
-        if (matchedScore) {
-          // Update newRow with matched score
-          setNewRow({ ...matchedScore, subject_id: subjectID,  });
-        }
+    if (scoreID && !defaultData.score) {
+      const request = new Request(`${endpoint}/${subjectID}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
       });
+
+      fetch(request)
+        .catch((err) => console.error(err))
+        .then((res) => {
+          if (!res?.ok) {
+            console.error(
+              `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
+            );
+          } else {
+            console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+          }
+          return res ? res.json() : null;
+        })
+        .then((res_data) => {
+          const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
+          if (matchedScore) {
+            // Update newRow with matched score
+            setNewRow({ ...matchedScore, subject_id: subjectID });
+          }
+        });
     }
   }, [endpoint, subjectID, scoreID]);
 
@@ -81,7 +81,10 @@ export function PopUp({
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(newRow),
+      body:
+        scoreID && scoreID !== 0
+          ? JSON.stringify(Object.fromEntries(Object.entries(newRow).filter(([key]) => key !== "id")))
+          : JSON.stringify(newRow),
     });
 
     // push changes to db using passed in endpoint's PATCH handler
@@ -97,7 +100,7 @@ export function PopUp({
         }
         return res ? res.json() : null;
       })
-      .then(res_data => {
+      .then((res_data) => {
         if (res_data) {
           if ("data" in res_data) {
             setLocalData({ ...newRow, ...res_data.data });
@@ -109,19 +112,18 @@ export function PopUp({
         }
       });
 
-    if (toggleEdit !== undefined && scoreID){
-      toggleEdit(scoreID.toString())
+    if (toggleEdit !== undefined && scoreID) {
+      toggleEdit(scoreID.toString());
     }
     // Close the popup
     togglePopup(false);
   };
   const cancel = () => {
-    if (toggleEdit !== undefined && scoreID){
-      toggleEdit(scoreID.toString())
+    if (toggleEdit !== undefined && scoreID) {
+      toggleEdit(scoreID.toString());
     }
     // Close the popup
     togglePopup(false);
-    
   };
 
   return (

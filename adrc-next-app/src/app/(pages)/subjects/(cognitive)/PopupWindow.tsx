@@ -16,6 +16,7 @@ export const PopupWindow: React.FC<{
       COMBOS.source_protocol,
       COMBOS.clinical_impression_options_memory_screening,
       COMBOS.clinical_impression_options,
+      COMBOS.yes_no,
     ],
     [],
   );
@@ -96,21 +97,22 @@ export const PopupWindow: React.FC<{
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
-            labelName="subjective_complaint_date"
+            labelName="contact_memory_prob_onset_yr"
             labelPrompt="Subjective Complaint"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm gap-0"
             onBlur={changeHandler}
-            defaultValue={newRow.subjective_complaint_date}
+            defaultValue={newRow.contact_memory_prob_onset_yr}
             className="flex flex-1 gap-0"
+            disabled={newRow.contact_memory_prob === "Yes" ? false : true}
           />
-          <FormField
-            inputType="text"
-            labelName="subjective_complaint"
+          <Dropdown
+            labelName="contact_memory_prob"
             labelPrompt=""
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            defaultValue={newRow.subjective_complaint}
+            onChange={changeHandler}
+            defaultValue={newRow.contact_memory_prob}
             className="flex flex-1"
           />
         </div>

@@ -193,8 +193,10 @@ export default function DataTable<TData extends { id: number }>({
         return row; // Return unchanged row
       });
       setLocalData(updatedData); // Update localData with the modified array
+      setServerData(updatedData);
     } else {
       setLocalData(localData.concat([newRow])); // Add newRow to localData
+      setServerData(localData.concat([newRow]));
     }
   };
 
@@ -238,7 +240,7 @@ export default function DataTable<TData extends { id: number }>({
             <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
               {row.getVisibleCells().map((cell) => (
                 <TableCell
-                  key={cell.id}
+                  key={cell.id + cell.getValue()}
                   className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
