@@ -46,7 +46,7 @@ export function PopUp({
           "Content-Type": "application/json",
         },
       });
-
+    }
 
     if (scoreID !== undefined && !defaultData.score) {
       fetch(request)
@@ -65,7 +65,7 @@ export function PopUp({
         const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
         if (matchedScore) {
           // Update newRow with matched score
-          setNewRow({ ...matchedScore, subject_id: subjectID,  });
+          setNewRow({ ...matchedScore, subject_id: subjectID});
         }
       });
     }
