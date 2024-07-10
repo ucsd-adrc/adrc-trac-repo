@@ -1,0 +1,111 @@
+import { useMemo } from "react";
+import FormField from "@/components/ui/formfield";
+import { ProtoAssignedData, ProtocolData } from "@/lib/types";
+import Dropdown from "@/components/ui/dropdown";
+import { useComboData } from "@/lib/hooks";
+import { COMBOS, REG_CHECKS } from "@/app/constants";
+import React from "react";
+
+export const ProtocolPopUp: React.FC<{
+  changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  newRow: ProtoAssignedData;
+  protocolDropdown: { [key: number]: string };
+  scoreID?: Number;
+}> = ({ changeHandler, newRow, protocolDropdown }) => {
+  const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
+  const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
+
+  return (
+    <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
+      <div className="flex w-full flex-col gap-3 rounded border border-black bg-white p-4">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center">
+            <Dropdown
+              labelName="protocol_id"
+              labelPrompt="Protocol"
+              datalist={protocolDropdown}
+              defaultValue={newRow.protocol_id}
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onChange={changeHandler}
+              className="flex items-center"
+              byID
+            />
+          </div>
+          <div className="flex items-center">
+            <Dropdown
+              labelName="referral_source_combo"
+              labelPrompt="Referral Source"
+              datalist={COMBO_ENUM_MAP[COMBOS.referral_src]}
+              defaultValue={newRow.referral_source_combo}
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onChange={changeHandler}
+              className="flex items-center"
+            />
+          </div>
+          <div className="flex items-center">
+            <FormField
+              inputType="date"
+              labelName="consent_date"
+              labelPrompt="Consent Date"
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onBlur={changeHandler}
+              className="flex items-center"
+              defaultValue={newRow.consent_date}
+            />
+          </div>
+          <div className="flex items-center">
+            <FormField
+              inputType="date"
+              labelName="subject_referred_status_date"
+              labelPrompt="Status Date"
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onBlur={changeHandler}
+              className="flex items-center"
+              defaultValue={newRow.subject_referred_status_date}
+            />
+          </div>
+          <div className="flex items-center">
+            <Dropdown
+              labelName="subject_referred_status_combo"
+              labelPrompt="Status"
+              datalist={COMBO_ENUM_MAP[COMBOS.subject_referred_status]}
+              defaultValue={newRow.subject_referred_status_combo}
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onChange={changeHandler}
+              className="flex items-center"
+            />
+          </div>
+          <div className="flex items-center">
+            <FormField
+              inputType="text"
+              labelName="subject_referred_status_reason"
+              labelPrompt="Status Reason"
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onBlur={changeHandler}
+              defaultValue={newRow.subject_referred_status_reason}
+              className="flex items-center"
+            />
+          </div>
+          <div className="flex items-center">
+            <FormField
+              inputType="text"
+              labelName="subject_referred_status_comment"
+              labelPrompt="Status Comment"
+              labelStyles="text-sm w-40 mr-2"
+              inputStyles="text-sm border shadow-sm w-96"
+              onBlur={changeHandler}
+              defaultValue={newRow.subject_referred_status_comment}
+              className="flex items-center"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
