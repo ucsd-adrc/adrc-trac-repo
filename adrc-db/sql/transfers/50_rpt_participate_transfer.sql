@@ -118,8 +118,8 @@ INSERT INTO adrc.tbl_visits (
     cs_immediate_recall,
     cs_delayed_recall,
     source_protocol,
-    subjective_complaint_date,
-    subjective_complaint,
+    contact_memory_prob_onset_yr,
+    contact_memory_prob,
     cog_comment,
     moca_mis,
     t_moca
@@ -139,7 +139,7 @@ VALUES (
     4,
     1,
     '2023-04-01',
-    'Subjective complaint',
+    'Yes',
     'Cognitive comment',
     1,
     26
