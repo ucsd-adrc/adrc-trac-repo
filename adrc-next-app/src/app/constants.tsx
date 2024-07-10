@@ -62,6 +62,7 @@ export const COMBOS = {
   md_loc: "combo_md_location",
   psych_loc: "combo_psych_location",
   center: "combo_center",
+  xfer_direction: "combo_xfer_direction",
   contact_relationship: "combo_subject_contact_relationship",
   state_abbrev: "combo_usps_state_abbrev",
   yes_no_med_hx: "combo_yes_no_med_hx",

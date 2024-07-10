@@ -73,6 +73,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       COMBOS.psych_loc,
       COMBOS.visits_comp_made,
       COMBOS.consent_version,
+      COMBOS.xfer_direction,
     ],
     [],
   );
@@ -370,18 +371,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
               <div className="flex flex-col">
                 <div className="my-5 flex flex-1 flex-col gap-5">
-                  <FormField
-                    inputType="checkbox"
-                    labelName="subject_status_adrc_xfer"
-                    labelPrompt=""
-                    labelStyles="text-sm"
-                    inputStyles="text-sm "
-                    checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-                      transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
-                    })}
-                    onChange={changeHandler}
-                    className="-gap-5 -mb-2 flex"
-                  />
                   <Dropdown
                     labelName="subject_status_adrc_xfer_name"
                     labelPrompt="Affiliated Center Name:"
@@ -393,21 +382,21 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     className="flex flex-1"
                   />
                   <Dropdown
-                    labelName="another_affiliated_center"
+                    labelName="subject_status_adrc_xfer"
                     labelPrompt="Affiliated with another center?"
                     labelStyles="w-[12rem] text-sm pr-3"
-                    datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={subjectLongitudinal["another_affiliated_center"]}
+                    datalist={ENUM_COMBOS.combo_yes_no}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer"]}
                     inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
                   <Dropdown
-                    labelName="transferred_to_and_from"
+                    labelName="subject_status_adrc_xfer_direction"
                     labelPrompt="Affiliation Type:"
                     labelStyles="w-[12rem] text-sm pr-3"
-                    datalist={ENUM_COMBO_TRANSFER}
-                    defaultValue={subjectLongitudinal["transferred_to_and_from"]}
+                    datalist={ENUM_COMBOS.combo_xfer_direction}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer_direction"]}
                     inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
