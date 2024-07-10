@@ -376,7 +376,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                     labelPrompt="Affiliated Center Name:"
                     labelStyles="w-[12rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
-                    datalist={COMBO_ENUM_MAP.combo_center.concat(subjectLongitudinal["subject_status_adrc_xfer_name"])}
+                    datalist={COMBO_ENUM_MAP.combo_center}
                     defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
                     onChange={changeHandler}
                     className="flex flex-1"

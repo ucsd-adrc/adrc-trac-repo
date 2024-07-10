@@ -50,6 +50,11 @@ export default function Dropdown({
             {val}
           </option>
         ))}
+        {!Object.values(datalist).includes(defaultValue as string) && (
+          <option hidden value={defaultValue as string}>
+            {defaultValue}
+          </option>
+        )}
       </select>
     </div>
   );
