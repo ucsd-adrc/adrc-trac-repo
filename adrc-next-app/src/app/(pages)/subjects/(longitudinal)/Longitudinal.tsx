@@ -100,7 +100,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
-            inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
+            inputStyles="w-[15rem] text-clip overflow-hidden border shadow-sm text-sm"
             onChange={changeHandler}
             className="flex flex-1 "
           />
@@ -109,10 +109,10 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_consent_version_date"
             labelPrompt="Signed Date:"
             labelStyles="w-fit text-sm pr-2"
-            inputStyles="w-[5rem] text-sm border shadow-sm"
+            inputStyles="text-sm border shadow-sm"
             defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
             onChange={changeHandler}
-            className="flex flex-1"
+            className="flex"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_autopsy_signed"
@@ -122,6 +122,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* MRI */}
@@ -133,6 +134,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* LP */}
@@ -144,11 +146,12 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
         </div>
       </div>
 
-      <div className="flex-1 flex-row lg:flex lg:flex-wrap">
+      <div className="flex-1 flex-row lg:flex lg:flex-nowrap">
         <div className="mb-2 flex w-full flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
@@ -217,10 +220,10 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           </div>
         </div>
 
-        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-2/3">
+        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
           <div className="flex lg:flex-row -lg:flex-col -lg:flex-wrap">
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
                 <div className="w-[8rem] text-sm">UDS Entry Date:</div>
@@ -276,7 +279,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="adrc_year"
                   labelPrompt="Next ADRC Year #:"
                   labelStyles="w-[9rem] text-sm"
-                  inputStyles="text-sm border shadow-sm"
+                  inputStyles="w-[5rem] text-sm border shadow-sm"
                   defaultValue={""}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
@@ -303,7 +306,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
             <div className="lg:mx-5 lg:border-l lg:border-black"></div>
 
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
                   key={subjectLongitudinal["informant"]}
@@ -315,7 +318,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   defaultValue={subjectLongitudinal["informant"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  className="flex flex-1"
+                  className="flex w-full flex-1"
                 />
               </div>
 
