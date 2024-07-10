@@ -318,7 +318,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   defaultValue={subjectLongitudinal["informant"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  className="flex flex-1"
+                  className="flex w-full flex-1"
                 />
               </div>
 
