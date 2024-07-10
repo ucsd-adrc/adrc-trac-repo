@@ -32,7 +32,7 @@ export function PopUp({
 
   useEffect(() => {
     if (scoreID && !defaultData.score) {
-      const request = new Request(`${endpoint}/${subjectID}`, {
+      const request = new Request(`${endpoint}/${subjectID}?queryBy=subject`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
