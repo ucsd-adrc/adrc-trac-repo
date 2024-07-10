@@ -9,7 +9,6 @@ export const PWVPopUp: React.FC<{
   newRow: LabPwvData;
   protocolList: { [key: number]: string };
 }> = ({ changeHandler, newRow, protocolList }) => {
-
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex flex-col gap-3 rounded border border-black bg-white p-4">
@@ -23,6 +22,7 @@ export const PWVPopUp: React.FC<{
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            byID
           />
         </div>
 
@@ -64,7 +64,6 @@ export const PWVPopUp: React.FC<{
             className="flex flex-1"
           />
         </div>
-
       </div>
     </div>
   );
