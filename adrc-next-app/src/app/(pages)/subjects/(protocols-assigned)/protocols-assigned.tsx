@@ -210,9 +210,10 @@ export function ProtocolsAssigned({
   });
     const popupParams: {
       togglePopup?: (show: boolean) => void;
-      protocolDropdown: { [key: number]: string }; 
+      protocolDropdown: { [key: number]: string };
       subjectID: number;
-    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id };
+      params: { queryBy: string };
+    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
   return (
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
