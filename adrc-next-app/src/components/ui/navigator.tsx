@@ -14,6 +14,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass,
   setReload,
   isContactsTab,
+  setContactType,
   id,
 }: {
   defaultTab: ALLOWED_TABS;
@@ -24,6 +25,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass?: HTMLProps<HTMLElement>["className"];
   setReload?: Dispatch<SetStateAction<boolean>>;
   isContactsTab?: boolean;
+  setContactType?: Dispatch<SetStateAction<string>>;
   id?: number;
 }) {
   // state management of selected tabs w/ custom hook
@@ -63,6 +65,10 @@ export default function Navigator<ALLOWED_TABS extends string>({
                 className="w-full truncate"
                 onClick={() => {
                   setTab(tab);
+                  if (isContactsTab) {
+                    setContactType!(tab);
+                    setReload!(false);
+                  }
                 }}
               >
                 {tab}
