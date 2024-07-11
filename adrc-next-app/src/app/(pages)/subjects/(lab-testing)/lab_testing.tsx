@@ -86,7 +86,7 @@ export function Lab_Testing({
     protocolList: { [key: number]: string };
     clinicianList: { [key: number]: string };
     subjectID: number;
-  } = { protocolList: protocolSearchList, clinicianList:physicianSearchList, subjectID: subject_id };
+  } = { protocolList: protocolSearchList, clinicianList: physicianSearchList, subjectID: subject_id };
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
