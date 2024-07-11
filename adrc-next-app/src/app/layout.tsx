@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Titlebar from "@/components/ui/titlebar";
 import { Toaster } from "sonner";
+import { AuthProvider } from "./contexts";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,7 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <Titlebar />
         {/* TODO: form separated from background + borders */}
-        <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+        <div className="!max-w-screen-3xl !px-0 4xl:container">
+          <AuthProvider>{children}</AuthProvider>
+        </div>
         <Toaster richColors visibleToasts={9} closeButton position="top-right" pauseWhenPageIsHidden />
       </body>
     </html>

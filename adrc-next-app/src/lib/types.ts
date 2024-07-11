@@ -1,7 +1,7 @@
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { RowData } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { HTMLInputTypeAttribute, HTMLProps } from "react";
+import { Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction } from "react";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module "@tanstack/react-table" {
@@ -837,3 +837,5 @@ export type ShibData = {
     values: string[];
   }[];
 };
+
+export type AuthLevelTypes = 'affiliate' | 'staff' | 'admin'
