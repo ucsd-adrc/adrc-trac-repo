@@ -14,7 +14,8 @@ SET
     subject_status_adrc_xfer                            =  
     CASE 
         WHEN (src.subject_status_adrc_xfer = TRUE) THEN 'Yes'
-        ELSE 'No'
+        WHEN (src.subject_status_adrc_xfer = FALSE) THEN 'No'
+        ELSE NULL
     END,
     subject_status_adrc_xfer_direction                  =
     CASE
