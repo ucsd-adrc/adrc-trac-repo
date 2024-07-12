@@ -16,11 +16,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={inter.className}>
-        <Titlebar />
-        {/* TODO: form separated from background + borders */}
-        <div className="!max-w-screen-3xl !px-0 4xl:container">
-          <AuthProvider>{children}</AuthProvider>
-        </div>
+        <AuthProvider>
+          <Titlebar />
+          {/* TODO: form separated from background + borders */}
+          <div className="!max-w-screen-3xl !px-0 4xl:container"> {children} </div>
+        </AuthProvider>
         <Toaster richColors visibleToasts={9} closeButton position="top-right" pauseWhenPageIsHidden />
       </body>
     </html>
