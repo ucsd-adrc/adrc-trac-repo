@@ -1,7 +1,10 @@
+"use client";
 import Link from "next/link";
-import { MAIN_PAGES } from "../constants";
+import { useAuthContext } from "../contexts";
 
 export default function Home() {
+  const { authPages } = useAuthContext();
+
   return (
     <main className="min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="homeTitle" className="px-5">
@@ -12,14 +15,14 @@ export default function Home() {
       </section>
       <section id="homeNav" className="px-5">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap">
-          {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
+          {Object.entries(authPages).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
               (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
 
             return (
               <div key={tabName} className={link.match(/\/$|\#/) ? "hidden" : "flex-initial space-y-2"}>
-                {link === MAIN_PAGES.Administration ? (
+                {link === authPages.Administration ? (
                   <a
                     title="admin login"
                     target="_blank"
