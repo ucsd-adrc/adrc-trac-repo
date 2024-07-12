@@ -1,3 +1,5 @@
+import { AuthLevelTypes } from "@/lib/types";
+
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
 
 const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
@@ -94,6 +96,12 @@ export const MAIN_PAGES = {
 } as const;
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
+
+export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]> = {
+  admin: [],
+  staff: ["Administration"],
+  affiliate: ["Administration", "Subject Reports", "Subjects"],
+};
 
 export const ENUM_YES_NO = {
   0: "No",

@@ -297,3 +297,15 @@ export function generateSearchHandler<Data extends { id: number }>({
     (event.target as HTMLInputElement).value = "";
   };
 }
+
+export function filterObjectEntries<T extends Object>({
+  object,
+  excludeKeys,
+}: {
+  object: T,
+  excludeKeys: (keyof T)[]
+}): Partial<T> {
+  const filteredObject = { ...object }
+  excludeKeys.forEach(key => delete filteredObject[key])
+  return filteredObject;
+}
