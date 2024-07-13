@@ -1,5 +1,7 @@
 // MyPdfReport.tsx
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import { DWSData } from "@/lib/types";
+import React from "react";
 
 const styles = StyleSheet.create({
   page: {
@@ -37,7 +39,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export default function DWS() {
+export default function DWS({ data }: { data: DWSData }) {
   const currentDate = new Date().toLocaleDateString();
   return (
     <Document>
@@ -48,96 +50,115 @@ export default function DWS() {
         {/* Section 1: Demographics */}
         <View style={styles.row}>
           <Text style={[styles.label, { width: 60, fontStyle: "italic" }]}>ID:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.id}</Text>
           <Text style={[styles.label, { paddingLeft: "10", width: 60 }]}>Initials:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.initials}</Text>
           <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>Age:</Text>
-          <Text style={styles.inputBox}></Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.age}</Text>
+          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR:</Text>
+          <Text style={styles.inputBox}>{data.yr_in_study}</Text>
         </View>
 
         {/* Section 2: Exam Dates and Diagnosis */}
         <View style={styles.row}>
           <Text style={[styles.label, { paddingRight: "0" }]}>Exam Date:</Text>
-          <Text style={[styles.inputBox, { width: 70, paddingLeft: "0" }]}></Text>
-          <Text style={styles.label}>Last Psych Date:</Text>
-          <Text style={[styles.inputBox, { width: 70 }]}></Text>
-          <Text style={styles.label}>Last Diagnosis:</Text>
-          <Text style={[styles.inputBox, { width: 70 }]}></Text>
+          <Text style={[styles.inputBox, { width: 70 }]}>{data.exam_date}</Text>
+          <Text style={[styles.label, { paddingLeft: "10" }]}>Last Psych Date:</Text>
+          <Text style={[styles.inputBox, { width: 70 }]}>{data.last_psych_date}</Text>
+          <Text style={[styles.label, { paddingLeft: "10" }]}>Last Diagnosis:</Text>
+          <Text style={[styles.inputBox, { width: 70 }]}>{data.last_diagnosis}</Text>
         </View>
 
         {/* Section 3: Status */}
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Status:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.status}</Text>
         </View>
 
         {/* Section 4: Status Description and Coordinator */}
-        <View style={[styles.row, { marginBottom: "0" }]}>
+        <View style={[styles.row, { marginBottom: "50" }]}>
           <Text style={styles.label}>Status Description:</Text>
-          <Text style={[styles.inputBox, { paddingRight: "200", marginLeft: "10" }]}></Text>
+          <Text style={[styles.inputBox, { paddingRight: "200", marginLeft: "10" }]}>{data.status_description}</Text>
           <Text style={[styles.label, { paddingLeft: "50" }]}>Coordinator:</Text>
-          <Text style={[styles.inputBox, { paddingRight: "0", marginLeft: "10" }]}></Text>
+          <Text style={[styles.inputBox, { paddingRight: "0", marginLeft: "10" }]}>{data.coordinator}</Text>
         </View>
 
         {/* Section 5: Recruitment and Referral */}
         <View style={styles.row}>
           <Text style={styles.label}>Recruitment Referral:</Text>
-          <Text style={[styles.inputBox, { width: 80 }]}></Text>
+          <Text style={[styles.inputBox, { width: 80 }]}>{data.recruitment_referral}</Text>
         </View>
 
         {/* Section 6: MRI */}
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Agree to MRI:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.agree_to_mri}</Text>
         </View>
+
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Last MRI:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.last_mri}</Text>
           <Text style={[styles.label, { paddingLeft: "5" }]}>MRI Protocol:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}></Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Contra MRI:</Text>
           <Text style={styles.inputBox}></Text>
+        </View>
+
+        <View style={[styles.row, { marginBottom: "25" }]}>
+          <Text style={[styles.label]}>Contra MRI:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_mri}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>
+            {data.demographic_procedure_agree_consent_imaging_note}
+          </Text>
         </View>
 
         {/* Section 7: Lumbar Puncture (LP) */}
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Agree to LP:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.agree_to_lp}</Text>
         </View>
+
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Last LP:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.last_lp}</Text>
           <Text style={[styles.label, { paddingLeft: "5" }]}>LP Protocol:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}></Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Contra LP:</Text>
           <Text style={styles.inputBox}></Text>
+        </View>
+
+        <View style={[styles.row, { marginBottom: "25" }]}>
+          <Text style={[styles.label]}>Contra LP:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_lp}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>
+            {data.demographic_procedure_agree_consent_lumbar_puncture_note}
+          </Text>
         </View>
 
         {/* Section 8: PET */}
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Agree to PET:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.agree_to_pet}</Text>
         </View>
+
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Last PET:</Text>
+          <Text style={styles.inputBox}>{data.last_pet}</Text>
+          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Protocol:</Text>
           <Text style={styles.inputBox}></Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>PET Protocol:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}></Text>
         </View>
+
+        <View style={[styles.row, { marginBottom: "25" }]}>
+          <Text style={[styles.label]}>Contra PET:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>{data.demographic_procedure_agree_consent_pet_note}</Text>
+        </View>
+
+        {/* Section 9: Autopsy */}
         <View style={styles.row}>
-          <Text style={styles.label}>Contra PET:</Text>
-          <Text style={styles.inputBox}></Text>
-          <Text style={[styles.inputBox, { width: "300" }]}></Text>
+          <Text style={styles.label}>Agree Autopsy:</Text>
+          <Text style={styles.inputBox}>{data.consent_autopsy}</Text>
         </View>
 
         {/* Protocols Assigned */}
         <Text style={{ fontSize: 9, fontWeight: "bold", marginTop: 20, color: "darkblue" }}>Protocols Assigned</Text>
+        <Text style={styles.inputBox}>{data.protocoltitle}</Text>
 
         {/* Date */}
         <Text style={[styles.date, { color: "darkblue" }]}>{currentDate}</Text>

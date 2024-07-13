@@ -33,6 +33,7 @@ export const ENDPOINTS = {
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
+  DWS: `${BASE_URL}/dws`,
 } as const;
 
 export const COMBOS = {

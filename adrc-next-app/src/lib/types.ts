@@ -721,13 +721,13 @@ export const DefaultReferredLabCountData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCountData = typeof DefaultReferredLabCountData;
 
 export const DefaultLabRecordCountEntry = {
   protocol_id: NaN,
   count: NaN,
-}
+};
 export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
@@ -807,6 +807,41 @@ export const DefaultContactsLogData = {
   result: "",
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
+
+export const DefaultDWSData = {
+  id: "",
+  initials: "",
+  dob: "",
+  dod: "",
+  age: "",
+  yr_in_study: "",
+  exam_date: "",
+  last_psych_date: "",
+  last_diagnosis: "",
+  status: "",
+  status_description: "",
+  coordinator: "",
+  recruitment_referral: "",
+  agree_to_mri: "",
+  last_mri: "",
+  contra_mri: "",
+  agree_to_lp: "",
+  last_lp: "",
+  contra_lp: "",
+  agree_to_pet: "",
+  last_pet: "",
+  contra_pet: "",
+  protocoltitle: "",
+  consent_autopsy: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_pet_note: "",
+  protocol_id: "",
+  create_date: "",
+  status_combo: "",
+};
+
+export type DWSData = typeof DefaultDWSData;
 
 export type NamedData = {
   first_name: string;
