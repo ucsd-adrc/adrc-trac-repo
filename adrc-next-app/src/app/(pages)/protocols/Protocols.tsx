@@ -16,7 +16,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { ALLOWED_PROTOCOL_TABS, COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData } from "@/lib/types";
@@ -207,12 +207,11 @@ export default function Protocols({
     setProtocol(protocolList[currIndex]);
   }, [currIndex, protocolList]);
 
-  const PROTOCOL_TABS = {
+  const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
     "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
     "Protocol Subjects": () => <ProtocolSubjects protocol_id={currProtocol.id} />,
   } as const;
-  type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
     <main className="min-w-[640px] sm:overflow-auto">

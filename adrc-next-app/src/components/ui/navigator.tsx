@@ -8,6 +8,7 @@ import { DefaultTab } from "./DefaultTab";
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
   tabMappings,
+  wipMapping,
   className,
   tabClasses,
   currTabClass,
@@ -18,6 +19,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 }: {
   defaultTab: ALLOWED_TABS;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
+  wipMapping?: { [key in ALLOWED_TABS]: boolean };
   className?: HTMLProps<HTMLElement>["className"];
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
@@ -65,7 +67,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
                   setTab(tab);
                 }}
               >
-                {tab}
+                {`${wipMapping && wipMapping[tab as ALLOWED_TABS] ? "⚠️" : ""} ${tab}`}
               </button>
             </li>
           ))}

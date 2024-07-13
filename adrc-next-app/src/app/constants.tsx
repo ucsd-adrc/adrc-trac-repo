@@ -103,6 +103,25 @@ export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]>
   affiliate: ["Administration", "Subject Reports", "Subjects"],
 };
 
+export const SUBJECT_TABS_WIP_MAP = {
+  "": false,
+  Contacts: true,
+  Demographics: true,
+  "Medical Hx": false,
+  "Cognitive Profile": true,
+  Registry: true,
+  Longitudinal: true,
+  Procedure: true,
+  "Protocols Assigned": false,
+  Recruitment: false,
+} as const;
+
+export type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS_WIP_MAP;
+
+export const PROTOCOL_TABS = ["", "Protocol Subjects", "Protocol Info"] as const;
+
+export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
+
 export const ENUM_YES_NO = {
   0: "No",
   1: "Yes",
