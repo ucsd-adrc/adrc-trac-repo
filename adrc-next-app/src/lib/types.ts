@@ -605,7 +605,6 @@ export const DefaultAutopsyReportData = {
 
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
-
 export const DefaultParticipantReportData = {
   id: "",
   regtry_id: "",
@@ -827,7 +826,6 @@ export const DefaultAddendumData = {
   marital_status: "",
   race_additional: "",
   hispanic: "",
-  subject_rec_id: "",
   education_level: "",
   language_1: "",
   handedness: "",
@@ -838,7 +836,6 @@ export const DefaultAddendumData = {
 };
 
 export type AddendumData = typeof DefaultAddendumData;
-
 
 export type NamedData = {
   first_name: string;

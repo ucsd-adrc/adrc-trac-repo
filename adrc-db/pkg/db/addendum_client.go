@@ -31,6 +31,8 @@ FROM
       tbl_subject_contacts.* 
     FROM 
       tbl_subject_contacts 
+    WHERE 
+      tbl_subject_contacts.contact_type = 'Subject'
   ) AS Q2 ON tbl_subject.id = Q2.id
 WHERE tbl_subject.id = $1
 ORDER BY tbl_subject.id;

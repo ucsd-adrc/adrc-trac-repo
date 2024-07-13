@@ -13,7 +13,6 @@ type Addendum struct {
 	MaritalStatus             NullString `json:"marital_status"`
 	RaceAdditional            NullString `json:"race_additional"`
 	Hispanic                  NullString `json:"hispanic"`
-	SubjectRecID              NullInt64  `json:"subject_rec_id"`
 	EducationLevel            NullInt64  `json:"education_level"`
 	Language1                 NullString `json:"language_1"`
 	Handedness                NullString `json:"handedness"`

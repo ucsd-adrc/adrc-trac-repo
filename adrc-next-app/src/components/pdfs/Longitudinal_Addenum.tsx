@@ -79,7 +79,7 @@ const getExaminersInitials = (nurse: string) => {
     case "Sandra":
       return "SJ";
     default:
-      return nurse;
+      return "";
   }
 };
 
@@ -106,8 +106,8 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           </Text>
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>Center: </Text>
-            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.subject_rec_id}</Text>
-            <Text style={[styles.text, styles.questionContainer]}>Subject ID:</Text>
+            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.id ? "UC San Diego" : ""}</Text>
+            <Text style={[styles.text, styles.questionContainer]}>ADRCID:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.adrcid}</Text>
             <Text style={[styles.text, styles.questionContainer]}>Form Date:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.exam}</Text>
@@ -121,7 +121,7 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>Examiners initials:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{getExaminersInitials(data.nurse)}</Text>
-            <Text style={[styles.text, styles.questionContainer]}>ADC Visit #:</Text>
+            <Text style={[styles.text, styles.questionContainer]}>ADRC Visit #:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.uds_yr}</Text>
           </View>
         </View>
@@ -130,7 +130,9 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           <Text style={styles.text}>Subject Demographics</Text>
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>1. Subjects month/year of birth:</Text>
-            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.dob}</Text>
+            <Text style={[styles.text, styles.questionContainer, styles.bold]}>
+              {new Date(data.dob).toLocaleDateString()}
+            </Text>
           </View>
         </View>
 
