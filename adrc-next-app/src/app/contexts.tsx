@@ -24,6 +24,8 @@ export function ShibProvider({ children }: { children: JSX.Element }) {
 const authContext = createContext<{
   authLevel?: AuthLevelTypes;
   setAuthLevel?: Dispatch<SetStateAction<AuthLevelTypes>>;
+  readonly?: boolean;
+  setReadonly?: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
 }>({
   authPages: {},
@@ -35,6 +37,7 @@ export function useAuthContext() {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authLevel, setAuthLevel] = useState<AuthLevelTypes>("affiliate");
+  const [readonly, setReadonly] = useState(false);
 
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,
@@ -46,6 +49,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         authLevel,
         setAuthLevel,
+        readonly,
+        setReadonly,
         authPages,
       }}
     >

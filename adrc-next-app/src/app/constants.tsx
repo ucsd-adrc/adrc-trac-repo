@@ -122,6 +122,27 @@ export const PROTOCOL_TABS = ["", "Protocol Subjects", "Protocol Info"] as const
 
 export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 
+// Type for mapping Pages to list of Tabs that should be readonly
+// Enforce "Subjects" to list Subject tabs
+// Enforce "Protocols" to list Protocol tabs
+type ReadonlyTabsMap = {
+  [k in ALLOWED_MAIN_PAGES]?: k extends "Subjects"
+    ? ALLOWED_SUBJECT_TABS[]
+    : k extends "Protocols"
+      ? ALLOWED_PROTOCOL_TABS[]
+      : never;
+};
+
+// Map AuthLevel to tabs that should be readonly under each page
+export const AUTH_READONLY_TABS: Record<AuthLevelTypes, ReadonlyTabsMap> = {
+  affiliate: {
+    Protocols: ["Protocol Info", "Protocol Subjects"],
+    Subjects: ["Longitudinal", "Protocols Assigned"],
+  },
+  staff: {},
+  admin: {},
+};
+
 export const ENUM_YES_NO = {
   0: "No",
   1: "Yes",
