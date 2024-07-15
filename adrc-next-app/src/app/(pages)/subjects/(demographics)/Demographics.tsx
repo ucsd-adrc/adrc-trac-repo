@@ -57,6 +57,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               defaultValue={subjectDemographicData.dob}
               onKeyDown={changeHandler}
               onBlur={changeHandler}
+              onChange={changeHandler}
               className="flex grid-flow-row"
             />
             <FormField
@@ -67,6 +68,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               inputStyles="w-[4rem] text-sm border shadow-sm"
               defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
+              readOnly
               className="flex grid-flow-row"
             />
           </div>

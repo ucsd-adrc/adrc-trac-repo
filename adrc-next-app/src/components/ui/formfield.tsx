@@ -57,15 +57,15 @@ export default function FormField({
 
   useEffect(() => {
     if (labelName === "uds_next_date") {
-      const today = new Date().toISOString().split("T")[0]
+      const today = new Date().toISOString().split("T")[0];
       if (defaultValue && defaultValue < today) {
-        setIsOverdue(true)
+        setIsOverdue(true);
       } else {
-        setIsOverdue(false)
+        setIsOverdue(false);
       }
     }
-  }, [defaultValue, inputType, labelName])
-  
+  }, [defaultValue, inputType, labelName]);
+
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
       key,
@@ -159,8 +159,13 @@ export default function FormField({
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "") + (isOverdue ? 'border-2 border-red-500 bg-red-200' : '')} 
+          className={
+            "h-6 min-w-0 flex-1 " +
+            (inputStyles ? inputStyles : "") +
+            (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
+          }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
+          max={inputType === "date" ? new Date().toISOString().substring(0, 10) : undefined}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}
