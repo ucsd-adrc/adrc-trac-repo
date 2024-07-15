@@ -136,8 +136,6 @@ SELECT
 	ncrad_sent_date AS lp_date_NCRAD_sent,
 	local_lab_send_date AS lp_date_local_lab_sent,
 	scheduled_date AS lp_date_scheduled,
-	ref_subject_id,
-	ref_protocol_id,
 	title AS protocol_title,
 	subject_referred_status_combo,
 	subject_referred_status_date
