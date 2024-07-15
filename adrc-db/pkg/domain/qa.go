@@ -5,7 +5,7 @@ import (
 )
 
 type QryLPList struct {
-	RegtryID               int64      `json:"regtry_id"`
+	RegtryID                 int64      `json:"regtry_id"`
 	SubjectDemographicGender int64      `json:"demographic_sex_at_birth"`
 	SubjectDemographicDob    NullString `json:"dob"`
 	LstDx                    NullDate   `json:"last_dx"`
@@ -22,6 +22,8 @@ type QryLPList struct {
 	ProtocolTitle            NullDate   `json:"protocol_title"`
 	CcsExtracted             int64      `json:"lp_ccs_extracted"`
 	DateExtracted            NullDate   `json:"lp_date_extracted"`
+	StatusCombo              NullString `json:"subject_referred_status_combo"`
+	StatusDate               NullDate   `json:"subject_referred_status_date"`
 }
 
 type QrySubjectReferredLabCount struct {

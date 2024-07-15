@@ -11,6 +11,7 @@ const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_c
 const schedulingBeataViewname = `qry_scheduling_beata`
 const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
+const subjectLabLPViewname = `qry_subject_lab_lp`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -116,6 +117,34 @@ FROM
 	%s
 `, consentAutopsyViewname)
 
+var subjectLabLP = fmt.Sprintf(`
+SELECT
+	adrcid,
+	demographic_sex_at_birth,
+	age,
+	last_dx,
+	id,
+	subject_id,
+	extracted_date AS lp_date_extracted,
+	protocol_id,
+	ccs_extracted AS lp_ccs_extracted,
+	notes,
+	adrc_visit,
+	csf_sid AS lp_CSFID,
+	analyzed AS lp_analyzed,
+	ncrad_collected_date AS lp_date_NCRAD_collected,
+	ncrad_sent_date AS lp_date_NCRAD_sent,
+	local_lab_send_date AS lp_date_local_lab_sent,
+	scheduled_date AS lp_date_scheduled,
+	ref_subject_id,
+	ref_protocol_id,
+	title AS protocol_title,
+	subject_referred_status_combo,
+	subject_referred_status_date
+FROM
+	%s
+`, subjectLabLPViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -149,6 +178,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
+	case reflect.TypeOf(domain.QryLPList{}):
+		query = subjectLabLP
 	}
 
 	return client.DBClient.DB().Select(dest, query)
