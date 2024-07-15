@@ -31,6 +31,7 @@ export function PopUp({
   const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   useEffect(() => {
+
     if (scoreID && !defaultData.score) {
         const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`,
         {

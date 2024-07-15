@@ -73,6 +73,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       COMBOS.psych_loc,
       COMBOS.visits_comp_made,
       COMBOS.consent_version,
+      COMBOS.xfer_direction,
     ],
     [],
   );
@@ -100,7 +101,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
-            inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
+            inputStyles="w-[15rem] text-clip overflow-hidden border shadow-sm text-sm"
             onChange={changeHandler}
             className="flex flex-1 "
           />
@@ -109,10 +110,10 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_consent_version_date"
             labelPrompt="Signed Date:"
             labelStyles="w-fit text-sm pr-2"
-            inputStyles="w-[5rem] text-sm border shadow-sm"
+            inputStyles="text-sm border shadow-sm"
             defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
             onChange={changeHandler}
-            className="flex flex-1"
+            className="flex"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_autopsy_signed"
@@ -122,6 +123,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* MRI */}
@@ -133,6 +135,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* LP */}
@@ -144,11 +147,12 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
         </div>
       </div>
 
-      <div className="flex-1 flex-row lg:flex lg:flex-wrap">
+      <div className="flex-1 flex-row lg:flex lg:flex-nowrap">
         <div className="mb-2 flex w-full flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
@@ -217,10 +221,10 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           </div>
         </div>
 
-        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-2/3">
+        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
           <div className="flex lg:flex-row -lg:flex-col -lg:flex-wrap">
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
                 <div className="w-[8rem] text-sm">UDS Entry Date:</div>
@@ -276,7 +280,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="adrc_year"
                   labelPrompt="Next ADRC Year #:"
                   labelStyles="w-[9rem] text-sm"
-                  inputStyles="text-sm border shadow-sm"
+                  inputStyles="w-[5rem] text-sm border shadow-sm"
                   defaultValue={""}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
@@ -303,7 +307,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
             <div className="lg:mx-5 lg:border-l lg:border-black"></div>
 
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
                   key={subjectLongitudinal["informant"]}
@@ -315,7 +319,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   defaultValue={subjectLongitudinal["informant"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  className="flex flex-1"
+                  className="flex w-full flex-1"
                 />
               </div>
 
@@ -370,44 +374,32 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
               <div className="flex flex-col">
                 <div className="my-5 flex flex-1 flex-col gap-5">
-                  <FormField
-                    inputType="checkbox"
-                    labelName="subject_status_adrc_xfer"
-                    labelPrompt=""
-                    labelStyles="text-sm"
-                    inputStyles="text-sm "
-                    checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-                      transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
-                    })}
-                    onChange={changeHandler}
-                    className="-gap-5 -mb-2 flex"
-                  />
                   <Dropdown
                     labelName="subject_status_adrc_xfer_name"
                     labelPrompt="Affiliated Center Name:"
                     labelStyles="w-[12rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
-                    datalist={COMBO_ENUM_MAP.combo_center}
+                    datalist={COMBO_ENUM_MAP.combo_xfer_center}
                     defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
                   <Dropdown
-                    labelName="another_affiliated_center"
+                    labelName="subject_status_adrc_xfer"
                     labelPrompt="Affiliated with another center?"
                     labelStyles="w-[12rem] text-sm pr-3"
-                    datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={subjectLongitudinal["another_affiliated_center"]}
+                    datalist={ENUM_COMBOS.combo_yes_no}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer"]}
                     inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
                   <Dropdown
-                    labelName="transferred_to_and_from"
+                    labelName="subject_status_adrc_xfer_direction"
                     labelPrompt="Affiliation Type:"
                     labelStyles="w-[12rem] text-sm pr-3"
-                    datalist={ENUM_COMBO_TRANSFER}
-                    defaultValue={subjectLongitudinal["transferred_to_and_from"]}
+                    datalist={ENUM_COMBOS.combo_xfer_direction}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer_direction"]}
                     inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
