@@ -79,7 +79,7 @@ const getExaminersInitials = (nurse: string) => {
     case "Sandra":
       return "SJ";
     default:
-      return "";
+      return " ";
   }
 };
 
