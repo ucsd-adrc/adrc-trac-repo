@@ -131,7 +131,7 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>1. Subjects month/year of birth:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>
-              {new Date(data.dob).toLocaleDateString()}
+              {new Date(data.dob).toLocaleDateString().replace(/\/\d+\//, "/")}
             </Text>
           </View>
         </View>
