@@ -85,7 +85,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    setLocalData?: (newRow: VisitsData) => void;
+    setLocalData?: (rowData: VisitsData) => void;
     physicianDropdown: { [key: number]: string };
     subjectID: number;
   } = { physicianDropdown: physicianIdSearchList, subjectID: subjectID };

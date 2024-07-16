@@ -7,9 +7,9 @@ import { useComboData } from "@/lib/hooks";
 
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: VisitsData;
+  rowData: VisitsData;
   physicianDropdown: { [key: number]: string };
-}> = ({ changeHandler, newRow, physicianDropdown }) => {
+}> = ({ changeHandler, rowData, physicianDropdown }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.yes_no_na,
@@ -169,7 +169,7 @@ export const PopupWindow: React.FC<{
                   labelPrompt={index == 0 ? "Name" : ""}
                   labelStyles="text-base"
                   datalist={physicianDropdown}
-                  defaultValue={(newRow as any)[field.labelName2] as number}
+                  defaultValue={(rowData as any)[field.labelName2] as number}
                   inputStyles="w-40 text-clip overflow-hidden"
                   onChange={changeHandler}
                   byID
@@ -182,7 +182,7 @@ export const PopupWindow: React.FC<{
                     labelPrompt={index == 0 ? "Location" : ""}
                     labelStyles="text-base"
                     datalist={field.datalist}
-                    defaultValue={(newRow as any)[field.labelName3]}
+                    defaultValue={(rowData as any)[field.labelName3]}
                     inputStyles="w-40 text-clip overflow-hidden"
                     onChange={changeHandler}
                     className={index == 0 ? "grid gap-2" : " "}
@@ -224,7 +224,7 @@ export const PopupWindow: React.FC<{
                   <Dropdown
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
-                    defaultValue={(newRow as any)[field.labelName]}
+                    defaultValue={(rowData as any)[field.labelName]}
                     datalist={field.datalist}
                     onChange={changeHandler}
                     inputStyles="w-20 text-clip overflow-hidden"
@@ -240,7 +240,7 @@ export const PopupWindow: React.FC<{
                     labelStyles="text-base w-[13rem]"
                     onBlur={changeHandler}
                     checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
-                      visit_transportation_provided: (newRow as any)[field.labelName],
+                      visit_transportation_provided: (rowData as any)[field.labelName],
                     })}
                     onChange={field.inputType === "checkbox" ? changeHandler : () => {}}
                   />

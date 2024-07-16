@@ -82,7 +82,7 @@ export function Lab_Testing({
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    setLocalData?: (newRow: LabMriData) => void;
+    setLocalData?: (rowData: LabMriData) => void;
     protocolList: { [key: number]: string };
     clinicianList: { [key: number]: string };
     subjectID: number;
