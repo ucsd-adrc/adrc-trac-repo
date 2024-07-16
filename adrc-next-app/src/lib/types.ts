@@ -434,7 +434,8 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
-  subject_status_adrc_xfer: false,
+  subject_status_adrc_xfer: "",
+  subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
@@ -816,6 +817,26 @@ export const DefaultAdrcidData = {
   seq_young_onset_adrcid: 0,
 };
 export type AdrcidData = typeof DefaultAdrcidData;
+
+export const DefaultAddendumData = {
+  id: "",
+  adrcid: "",
+  dob: "",
+  gender: "",
+  race: "",
+  marital_status: "",
+  race_additional: "",
+  hispanic: "",
+  education_level: "",
+  language_1: "",
+  handedness: "",
+  nurse: "",
+  uds_yr: "",
+  subject_contact_address1_zip: "",
+  exam: "",
+};
+
+export type AddendumData = typeof DefaultAddendumData;
 
 export type NamedData = {
   first_name: string;

@@ -29,6 +29,7 @@ export const LPPopUp: React.FC<{
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            byID
           />
         </div>
 
