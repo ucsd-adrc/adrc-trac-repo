@@ -52,7 +52,7 @@ export default function DataTable<TData extends { id: number }>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
-  const [currentEdit, setCurrentEdit] = useState<string | undefined>();
+  const [currentRowID, setCurrentRowID] = useState<string | undefined>();
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
@@ -97,13 +97,13 @@ export default function DataTable<TData extends { id: number }>({
         }));
 
         // Keeps track of the row currently being edited
-        if (!currentEdit) {
-          setCurrentEdit(rowId);
+        if (!currentRowID) {
+          setCurrentRowID(rowId);
         }
         // if no rows are being edited then, set current edit to be undefined
         // there should supposedly only be one true mapping in editedRows
         else {
-          setCurrentEdit(undefined);
+          setCurrentRowID(undefined);
         }
       },
       updateLocalData: (rowIndex, columnId, value) => {
@@ -184,19 +184,19 @@ export default function DataTable<TData extends { id: number }>({
     };
   };
 
-  const handleSetLocalData = (newRow: TData) => {
-    if (editedRows[newRow.id]) {
+  const handleSetLocalData = (rowData: TData) => {
+    if (editedRows[rowData.id]) {
       const updatedData = localData.map((row) => {
-        if (row.id === newRow.id) {
-          return { ...newRow };
+        if (row.id === rowData.id) {
+          return { ...rowData };
         }
         return row; // Return unchanged row
       });
       setLocalData(updatedData); // Update localData with the modified array
       setServerData(updatedData);
     } else {
-      setLocalData(localData.concat([newRow])); // Add newRow to localData
-      setServerData(localData.concat([newRow]));
+      setLocalData(localData.concat([rowData])); // Add rowData to localData
+      setServerData(localData.concat([rowData]));
     }
   };
 
@@ -329,11 +329,11 @@ export default function DataTable<TData extends { id: number }>({
         {showPopup && (
           <PopUp
             togglePopup={(show: boolean) => setShowPopup(show)}
-            setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
+            setLocalData={(rowData: TData) => handleSetLocalData(rowData)}
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
-            scoreID={Number(currentEdit)}
+            rowID={Number(currentRowID)}
             component={component}
             componentParams={componentParams}
             toggleEdit={table.options.meta!.toggleRowEdit}

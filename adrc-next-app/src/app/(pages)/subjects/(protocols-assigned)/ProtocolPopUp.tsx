@@ -8,10 +8,10 @@ import React from "react";
 
 export const ProtocolPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: ProtoAssignedData;
+  rowData: ProtoAssignedData;
   protocolDropdown: { [key: number]: string };
-  scoreID?: Number;
-}> = ({ changeHandler, newRow, protocolDropdown }) => {
+  rowID?: Number;
+}> = ({ changeHandler, rowData, protocolDropdown }) => {
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
@@ -24,7 +24,7 @@ export const ProtocolPopUp: React.FC<{
               labelName="protocol_id"
               labelPrompt="Protocol"
               datalist={protocolDropdown}
-              defaultValue={newRow.protocol_id}
+              defaultValue={rowData.protocol_id}
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
@@ -37,7 +37,7 @@ export const ProtocolPopUp: React.FC<{
               labelName="referral_source_combo"
               labelPrompt="Referral Source"
               datalist={COMBO_ENUM_MAP[COMBOS.referral_src]}
-              defaultValue={newRow.referral_source_combo}
+              defaultValue={rowData.referral_source_combo}
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
@@ -53,7 +53,7 @@ export const ProtocolPopUp: React.FC<{
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
               className="flex items-center"
-              defaultValue={newRow.consent_date}
+              defaultValue={rowData.consent_date}
             />
           </div>
           <div className="flex items-center">
@@ -65,7 +65,7 @@ export const ProtocolPopUp: React.FC<{
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
               className="flex items-center"
-              defaultValue={newRow.subject_referred_status_date}
+              defaultValue={rowData.subject_referred_status_date}
             />
           </div>
           <div className="flex items-center">
@@ -73,7 +73,7 @@ export const ProtocolPopUp: React.FC<{
               labelName="subject_referred_status_combo"
               labelPrompt="Status"
               datalist={COMBO_ENUM_MAP[COMBOS.subject_referred_status]}
-              defaultValue={newRow.subject_referred_status_combo}
+              defaultValue={rowData.subject_referred_status_combo}
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
@@ -88,7 +88,7 @@ export const ProtocolPopUp: React.FC<{
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
-              defaultValue={newRow.subject_referred_status_reason}
+              defaultValue={rowData.subject_referred_status_reason}
               className="flex items-center"
             />
           </div>
@@ -100,7 +100,7 @@ export const ProtocolPopUp: React.FC<{
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
-              defaultValue={newRow.subject_referred_status_comment}
+              defaultValue={rowData.subject_referred_status_comment}
               className="flex items-center"
             />
           </div>
