@@ -26,6 +26,7 @@ export function ProtocolSubjects({ protocol_id }: { protocol_id: number }) {
         initialData={tableData}
         columns={ProtocolSubjectColumns(ENUM_COMBOS)}
         endpoint={ENDPOINTS.subject_referred}
+        customAddHoverText="add subject"
       />
     </section>
   );
