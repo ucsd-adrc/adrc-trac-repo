@@ -5,15 +5,14 @@ import { useComboData } from "@/lib/hooks";
 import { SubjectData, SubjReferredData } from "@/lib/types";
 import { useMemo, useState } from "react";
 
-
 export const ProtocolSubjectsPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: SubjReferredData;
+  rowData: SubjReferredData;
   subjectDropdown: { [key: number]: string };
-  scoreID?: Number;
+  rowID?: Number;
   subjectList: SubjectData[];
   protocolID: number;
-}> = ({ changeHandler, newRow, subjectDropdown, subjectList, protocolID }) => {
+}> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID }) => {
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
@@ -22,11 +21,11 @@ export const ProtocolSubjectsPopUp: React.FC<{
     const selectedSubject = subjectList.find((subject) => subject.id === selectedId);
 
     if (selectedSubject) {
-      newRow.subject_id = selectedId;
-      newRow.first_name = selectedSubject.first_name;
-      newRow.last_name = selectedSubject.last_name;
-      newRow.title = "";
-      newRow.protocol_id = protocolID;
+      rowData.subject_id = selectedId;
+      rowData.first_name = selectedSubject.first_name;
+      rowData.last_name = selectedSubject.last_name;
+      rowData.title = "";
+      rowData.protocol_id = protocolID;
 
       changeHandler(event);
     }
@@ -45,14 +44,14 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={newRow.initial_contact_date}
+              defaultValue={rowData.initial_contact_date}
               className="flex w-full items-center justify-between"
             />
             <Dropdown
               labelName="subject_id"
               labelPrompt="Subject"
               datalist={subjectDropdown}
-              defaultValue={newRow.subject_id.toString()}
+              defaultValue={rowData.subject_id.toString()}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onChange={handleSubjectChange}
@@ -63,7 +62,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelName="subject_referred_status_combo"
               labelPrompt="Status"
               datalist={COMBO_ENUM_MAP[COMBOS.subject_referred_status]}
-              defaultValue={newRow.subject_referred_status_combo}
+              defaultValue={rowData.subject_referred_status_combo}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onChange={changeHandler}
@@ -76,7 +75,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={newRow.subject_referred_status_date}
+              defaultValue={rowData.subject_referred_status_date}
               className="flex w-full items-center justify-between"
             />
             <FormField
@@ -86,7 +85,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={newRow.subject_referred_status_reason}
+              defaultValue={rowData.subject_referred_status_reason}
               className="flex w-full items-center justify-between"
             />
             <FormField
@@ -96,7 +95,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={newRow.subject_referred_status_comment}
+              defaultValue={rowData.subject_referred_status_comment}
               className="flex w-full items-center justify-between"
             />
             <FormField
@@ -106,7 +105,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={newRow.referring_physician_name}
+              defaultValue={rowData.referring_physician_name}
               className="flex w-full items-center justify-between"
             />
           </div>
