@@ -27,6 +27,7 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
+  addendum: `${BASE_URL}/addendum`,
   participant: `${BASE_URL}/participant`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
