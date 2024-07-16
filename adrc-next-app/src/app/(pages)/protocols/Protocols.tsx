@@ -92,7 +92,6 @@ function Header({
       <div className="flex flex-col flex-wrap gap-3">
         <div className="flex flex-1 flex-row gap-3">
           <FormField
-            readOnly
             inputType="text"
             labelName="title"
             labelPrompt="Formal Protocol Title"
@@ -104,7 +103,6 @@ function Header({
             onKeyDown={changeHandler}
           />
           <FormField
-            readOnly
             inputType="text"
             labelName="abbreviation"
             labelPrompt="Working Protocol Title"
