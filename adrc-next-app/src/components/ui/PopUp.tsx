@@ -33,7 +33,8 @@ export function PopUp({
   useEffect(() => {
 
     if (scoreID && !defaultData.score) {
-      const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`, {
+        const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`,
+        {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
