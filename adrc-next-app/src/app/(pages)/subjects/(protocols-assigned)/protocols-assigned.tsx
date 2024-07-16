@@ -259,6 +259,7 @@ export function ProtocolsAssigned({
           component={ProtocolPopUp} 
           componentParams={popupParams}
           usePopup={true}
+          customAddHoverText="add protocol"
         />
       </section>
     </div>
