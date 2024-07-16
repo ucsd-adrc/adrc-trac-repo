@@ -9,9 +9,9 @@ import { LabMriData } from "@/lib/types";
 
 export const MRIPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: LabMriData;
+  rowData: LabMriData;
   protocolList: { [key: number]: string };
-}> = ({ changeHandler, newRow, protocolList }) => {
+}> = ({ changeHandler, rowData, protocolList }) => {
   const comboTableNames = useMemo(
     () => [COMBOS.scanner_availability, COMBOS.scanner_type, COMBOS.scanner_location, COMBOS.yes_no],
     [],
@@ -27,7 +27,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Protocol"
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
-            defaultValue={newRow.protocol_id}
+            defaultValue={rowData.protocol_id}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -41,7 +41,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Scan Available"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_availability}
-            defaultValue={newRow.scan_available}
+            defaultValue={rowData.scan_available}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -55,7 +55,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Scan Date"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.scanned_date}
+            defaultValue={rowData.scanned_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -67,7 +67,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Scan Type"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_type}
-            defaultValue={newRow.combo_scanner_type}
+            defaultValue={rowData.combo_scanner_type}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -80,7 +80,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Scanner Location"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_location}
-            defaultValue={newRow.combo_scanner_location}
+            defaultValue={rowData.combo_scanner_location}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -92,7 +92,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="VMRI Analyzed"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
-            defaultValue={newRow.vmri_analyzed}
+            defaultValue={rowData.vmri_analyzed}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -105,7 +105,7 @@ export const MRIPopUp: React.FC<{
             labelPrompt="Notes"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.notes}
+            defaultValue={rowData.notes}
             onBlur={changeHandler}
             className="flex flex-1"
           />
