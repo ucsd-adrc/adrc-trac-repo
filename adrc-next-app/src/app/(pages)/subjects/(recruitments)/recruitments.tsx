@@ -182,7 +182,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <div className="py-5 space-y-2" key={recruitmentData.id}>
+    <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">
@@ -191,7 +191,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
               labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_referral_src}
               defaultValue={recruitmentData.referral_source_combo}
@@ -200,7 +200,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <Dropdown
               labelName="referral_is_nonprof_combo"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               labelStyles="whitespace-normal md:w-[35rem]"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_yes_no}
@@ -210,7 +210,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <Dropdown
               labelName="facilitating_program_combo"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[35rem]"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_facilitating_program}

@@ -20,7 +20,7 @@ export function ProtocolSubjects({ protocol_id }: { protocol_id: number }) {
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   return (
-    <section>
+    <section className="mt-[270px]">
       <DataTable<SubjReferredData>
         editable
         initialData={tableData}
