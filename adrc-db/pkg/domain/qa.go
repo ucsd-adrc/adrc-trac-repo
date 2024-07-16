@@ -4,24 +4,24 @@ import (
 	"github.com/go-chi/render"
 )
 
-type QryLPList struct {
-	RegtryID                 int64      `json:"regtry_id"`
+type QrySubjectLabLP struct {
+	AdrcID                   int64      `json:"adrcid"`
 	SubjectDemographicGender int64      `json:"demographic_sex_at_birth"`
-	SubjectDemographicDob    NullString `json:"dob"`
+	Age                      NullString `json:"age"`
 	LstDx                    NullDate   `json:"last_dx"`
-	SubjectRecId             int64      `json:"subject_id"`
-	ProtocolRecId            int64      `json:"protocol_rec_id"`
+	SubjectID                int64      `json:"subject_id"`
+	DateExtracted            NullDate   `json:"lp_date_extracted"`
+	ProtocolID               int64      `json:"protocol_id"`
+	CcsExtracted             int64      `json:"lp_ccs_extracted"`
 	Notes                    NullString `json:"notes"`
-	ADRCVis                  int64      `json:"adrcvis"`
+	ADRCVis                  int64      `json:"adrc_visit"`
 	CSFID                    NullString `json:"lp_csfid"`
 	Analyzed                 NullString `json:"lp_analyzed"`
 	DateBioStacCollected     NullString `json:"lp_date_NCRAD_collected"`
-	DateBioStacSent          NullString `json:"lp_date_NCRAD_send"`
+	DateBioStacSent          NullString `json:"lp_date_NCRAD_sent"`
 	DateLocalLabSent         NullString `json:"lp_date_local_lab_sent"`
 	DateScheduled            NullString `json:"lp_date_scheduled"`
 	ProtocolTitle            NullDate   `json:"protocol_title"`
-	CcsExtracted             int64      `json:"lp_ccs_extracted"`
-	DateExtracted            NullDate   `json:"lp_date_extracted"`
 	StatusCombo              NullString `json:"subject_referred_status_combo"`
 	StatusDate               NullDate   `json:"subject_referred_status_date"`
 }
