@@ -19,7 +19,7 @@ import { ProtocolSubjects } from "./ProtocolSubjects";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState, useComboData } from "@/lib/hooks";
-import { ProtocolData, StaffData } from "@/lib/types";
+import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 
@@ -183,16 +183,17 @@ export default function Protocols({
   protocollist,
   initialIndex,
   staffList,
+  subjectList,
 }: {
   protocollist: ProtocolData[];
   initialIndex: number;
   staffList: StaffData[];
+  subjectList: SubjectData[];
 }) {
   const [protocolList, setProtocolList] = useState(protocollist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
 
-  // handle setting data
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -210,7 +211,14 @@ export default function Protocols({
   const PROTOCOL_TABS = {
     "": () => <DefaultTab />,
     "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
-    "Protocol Subjects": () => <ProtocolSubjects protocol_id={currProtocol.id} />,
+    "Protocol Subjects": () => (
+      <ProtocolSubjects
+        protocol_id={currProtocol.id}
+        currProtocol={currProtocol}
+        subjectList={subjectList}
+        key={currProtocol.id}
+      />
+    ), 
   } as const;
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 

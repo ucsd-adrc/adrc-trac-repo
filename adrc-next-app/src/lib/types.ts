@@ -818,6 +818,26 @@ export const DefaultAdrcidData = {
 };
 export type AdrcidData = typeof DefaultAdrcidData;
 
+export const DefaultAddendumData = {
+  id: "",
+  adrcid: "",
+  dob: "",
+  gender: "",
+  race: "",
+  marital_status: "",
+  race_additional: "",
+  hispanic: "",
+  education_level: "",
+  language_1: "",
+  handedness: "",
+  nurse: "",
+  uds_yr: "",
+  subject_contact_address1_zip: "",
+  exam: "",
+};
+
+export type AddendumData = typeof DefaultAddendumData;
+
 export type NamedData = {
   first_name: string;
   middle_name: string;

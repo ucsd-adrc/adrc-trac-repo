@@ -9,9 +9,9 @@ import { LabPetData } from "@/lib/types";
 
 export const PETPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: LabPetData;
+  rowData: LabPetData;
   protocolList: { [key: number]: string };
-}> = ({ changeHandler, newRow, protocolList }) => {
+}> = ({ changeHandler, rowData, protocolList }) => {
   const comboTableNames = useMemo(() => [COMBOS.pet_image_type, COMBOS.scanner_availability, COMBOS.yes_no], []);
   const ENUM_COMBOS = useComboData(comboTableNames, true);
 
@@ -24,7 +24,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Protocol"
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
-            defaultValue={newRow.protocol_id}
+            defaultValue={rowData.protocol_id}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -39,7 +39,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Scan Date"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.scanned_date}
+            defaultValue={rowData.scanned_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -51,7 +51,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Scan Type"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_pet_image_type}
-            defaultValue={newRow.combo_pet_image_type}
+            defaultValue={rowData.combo_pet_image_type}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -64,7 +64,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Scan Available"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_availability}
-            defaultValue={newRow.combo_scan_available}
+            defaultValue={rowData.combo_scan_available}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -77,7 +77,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Analyzed"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
-            defaultValue={newRow.combo_scan_analyzed}
+            defaultValue={rowData.combo_scan_analyzed}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -91,7 +91,7 @@ export const PETPopUp: React.FC<{
             labelPrompt="Notes"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.notes}
+            defaultValue={rowData.notes}
             onBlur={changeHandler}
             className="flex flex-1"
           />
