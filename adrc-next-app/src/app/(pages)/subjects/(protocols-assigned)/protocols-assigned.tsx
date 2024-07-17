@@ -214,6 +214,7 @@ export function ProtocolsAssigned({
       subjectID: number;
       params: { queryBy: string };
     } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+  
   return (
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
