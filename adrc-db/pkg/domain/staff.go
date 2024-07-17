@@ -21,7 +21,7 @@ type Staff struct {
 	UCSDMailCode       NullString `json:"ucsd_mail_code"`
 	InactiveDate       NullDate   `json:"inactive_date"`
 	IsActive           bool       `json:"is_active"`
-	HasPhysician       bool       `json:"has_physician"`
+	HasClinician       bool       `json:"has_clinician"`
 	IsFromUCSD         bool       `json:"is_from_ucsd"`
 	IsFromADRC         bool       `json:"is_from_adrc"`
 	IsPromatora        bool       `json:"is_promatora"`

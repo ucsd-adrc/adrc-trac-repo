@@ -116,8 +116,8 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "referring_physician_name",
-      header: "Referring Physician",
+      accessorKey: "referring_clinician_name",
+      header: "Referring Clinician",
       cell: InputCell,
       meta: {
         inputType: "text",
@@ -217,7 +217,7 @@ export function ProtocolAssignedColumns({
 
 export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordData>>[] = [
   {
-    accessorKey: "physicianName",
+    accessorKey: "clinicianName",
     accessorFn: getClinicianName,
     header: "Name",
   },
@@ -579,7 +579,7 @@ export function LabPulseColumns({
 }
 
 export function VisitsColumns({
-  physicianSearchList,
+  clinicianSearchList,
   combo_yes_no_na,
   combo_yes_no_maybe,
   combo_feedback_letter_sent,
@@ -588,7 +588,7 @@ export function VisitsColumns({
   combo_md_location,
   combo_psych_location,
 }: {
-  physicianSearchList: { [key: number]: string };
+  clinicianSearchList: { [key: number]: string };
   combo_yes_no_na: string[];
   combo_yes_no_maybe: string[];
   combo_feedback_letter_sent: string[];
@@ -631,7 +631,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -660,7 +660,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -689,7 +689,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -718,7 +718,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },

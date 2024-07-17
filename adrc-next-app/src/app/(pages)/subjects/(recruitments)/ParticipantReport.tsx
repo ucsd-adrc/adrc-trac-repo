@@ -190,10 +190,10 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               {/* Input for "Inquiry Facilitated By" */}
               <Text>{ParticpantData.facilitating_program_combo}</Text>
             </View>
-            <Text style={styles.smallerLabel}>Referring Physician:</Text>
+            <Text style={styles.smallerLabel}>Referring Clinician:</Text>
             <View style={styles.inputBox}>
-              {/* Input for "Referring Physician" */}
-              <Text>{ParticpantData.referring_physician_name}</Text>
+              {/* Input for "Referring Clinician" */}
+              <Text>{ParticpantData.referring_clinician_name}</Text>
             </View>
           </View>
           <View style={styles.row}>

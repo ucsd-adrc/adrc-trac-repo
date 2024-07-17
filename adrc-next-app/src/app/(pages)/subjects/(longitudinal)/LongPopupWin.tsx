@@ -8,8 +8,8 @@ import { useComboData } from "@/lib/hooks";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   newRow: VisitsData;
-  physicianDropdown: { [key: number]: string };
-}> = ({ changeHandler, newRow, physicianDropdown }) => {
+  clinicianDropdown: { [key: number]: string };
+}> = ({ changeHandler, newRow, clinicianDropdown }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.yes_no_na,
@@ -168,7 +168,7 @@ export const PopupWindow: React.FC<{
                   labelName={field.labelName2}
                   labelPrompt={index == 0 ? "Name" : ""}
                   labelStyles="text-base"
-                  datalist={physicianDropdown}
+                  datalist={clinicianDropdown}
                   defaultValue={(newRow as any)[field.labelName2] as number}
                   inputStyles="w-40 text-clip overflow-hidden"
                   onChange={changeHandler}

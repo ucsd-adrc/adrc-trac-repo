@@ -20,7 +20,7 @@ import {
   ProtocolData,
   StaffData,
 } from "@/lib/types";
-import { getRefPhysicianName } from "@/lib/functions";
+import { getRefClinicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
@@ -59,11 +59,11 @@ export function Lab_Testing({
     [protocolList],
   );
 
-  const physicianSearchList = useMemo(
+  const clinicianSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianName)
+        .map(getRefClinicianName)
         .sort(),
     [staffList],
   );
@@ -86,7 +86,7 @@ export function Lab_Testing({
     protocolList: { [key: number]: string };
     clinicianList: { [key: number]: string };
     subjectID: number;
-  } = { protocolList: protocolSearchList, clinicianList: physicianSearchList, subjectID: subject_id };
+  } = { protocolList: protocolSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -124,7 +124,7 @@ export function Lab_Testing({
           columns={LabLpColumns({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList,
-            clinician_list: physicianSearchList,
+            clinician_list: clinicianSearchList,
           })}
           initialPageSize={5}
           subjectID={subject_id}
