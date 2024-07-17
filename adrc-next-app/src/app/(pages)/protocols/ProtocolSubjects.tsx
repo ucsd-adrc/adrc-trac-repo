@@ -119,6 +119,7 @@ const subjectSearchList = useMemo(
           }}
           component={ProtocolSubjectsPopUp}
           usePopup={true}
+          customAddHoverText="add subject"
         />
       </div>
     </section>
