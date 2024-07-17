@@ -175,7 +175,7 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
-	case reflect.TypeOf(domain.QryLPList{}):
+	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
 	}
 
