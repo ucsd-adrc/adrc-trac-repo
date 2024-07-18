@@ -160,6 +160,7 @@ export const PopupWindow: React.FC<{
                   labelName={field.labelName1}
                   labelPrompt={index == 0 ? "Exam Date" : ""}
                   labelStyles="text-base"
+                  defaultValue={rowData[field.labelName1 as keyof typeof rowData] as string}
                   className={index == 0 ? "grid gap-2" : " "}
                   onBlur={changeHandler}
                 />
@@ -238,6 +239,7 @@ export const PopupWindow: React.FC<{
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
                     labelStyles="text-base w-[13rem]"
+                    defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     onBlur={changeHandler}
                     checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
                       visit_transportation_provided: (rowData as any)[field.labelName],
