@@ -60,7 +60,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData, params);
 
   const comboTableNames = useMemo(
     () => [
@@ -88,7 +90,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     setLocalData?: (rowData: VisitsData) => void;
     physicianDropdown: { [key: number]: string };
     subjectID: number;
-  } = { physicianDropdown: physicianIdSearchList, subjectID: subjectID };
+    params: { queryBy: string };
+  } = { physicianDropdown: physicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
     <div className="flex w-full flex-col py-5">
@@ -426,6 +429,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultData={DefaultVisitsData}
             component={PopupWindow}
             componentParams={popupParams}
+            usePopup={true}
           />
         </div>
       </div>
