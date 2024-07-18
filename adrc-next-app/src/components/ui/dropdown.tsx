@@ -42,7 +42,7 @@ export default function Dropdown({
             : "")
         }
         placeholder={placeholder}
-        value={byID ? Number(defaultValue as string) : defaultValue}
+        value={byID ? Number(defaultValue) : defaultValue}
         onChange={onChange}
       >
         {Object.entries(datalist).map(([id, val], _) => (
@@ -50,6 +50,11 @@ export default function Dropdown({
             {val}
           </option>
         ))}
+        {!Object.values(datalist).includes(defaultValue as string) && (
+          <option hidden value={byID ? 0 : defaultValue}>
+            {defaultValue}
+          </option>
+        )}
       </select>
     </div>
   );

@@ -14,5 +14,6 @@ EOSQL
 #       - "adrc-admin" w/ "adrc_user"
 pg_dump --table="$POSTGRES_SCHEMA.*" --dbname="$POSTGRES_DB" \
     | sed   -e "s/$POSTGRES_SCHEMA.\(tbl\|combo\|qry\)/$POSTGRES_TEST_SCHEMA.\1/" \
+            -e "s/$POSTGRES_SCHEMA.\(tbl\|combo\|seq\)/$POSTGRES_TEST_SCHEMA.\1/" \
             -e "s/$POSTGRES_SUPER_USER/$POSTGRES_ADD_USER/" \
     | psql --dbname="$POSTGRES_DB"

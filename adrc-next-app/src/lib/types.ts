@@ -434,7 +434,8 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
-  subject_status_adrc_xfer: false,
+  subject_status_adrc_xfer: "",
+  subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
@@ -540,8 +541,6 @@ export const DefaultCognitiveData = {
   neuro_dx_other: "",
   visit_date: "",
   source_protocol: 0,
-  subjective_complaint_date: "",
-  subjective_complaint: "",
   cog_comment: "",
   mmse: 0,
   moca: 0,
@@ -549,6 +548,8 @@ export const DefaultCognitiveData = {
   cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
+  contact_memory_prob: "",
+  contact_memory_prob_onset_yr: "",
 };
 export type CognitiveData = typeof DefaultCognitiveData;
 
@@ -721,13 +722,13 @@ export const DefaultReferredLabCountData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCountData = typeof DefaultReferredLabCountData;
 
 export const DefaultLabRecordCountEntry = {
   protocol_id: NaN,
   count: NaN,
-}
+};
 export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
@@ -807,6 +808,35 @@ export const DefaultContactsLogData = {
   result: "",
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
+
+export const DefaultAdrcidData = {
+  id: 0,
+  adrcid: 0,
+  seq_non_hispanic_adrcid: 0,
+  seq_hispanic_adrcid: 0,
+  seq_young_onset_adrcid: 0,
+};
+export type AdrcidData = typeof DefaultAdrcidData;
+
+export const DefaultAddendumData = {
+  id: "",
+  adrcid: "",
+  dob: "",
+  gender: "",
+  race: "",
+  marital_status: "",
+  race_additional: "",
+  hispanic: "",
+  education_level: "",
+  language_1: "",
+  handedness: "",
+  nurse: "",
+  uds_yr: "",
+  subject_contact_address1_zip: "",
+  exam: "",
+};
+
+export type AddendumData = typeof DefaultAddendumData;
 
 export type NamedData = {
   first_name: string;

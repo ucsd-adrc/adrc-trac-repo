@@ -23,8 +23,23 @@ const dropdownStyle = "w-32 overflow-ellipsis";
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
-}: ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
+  subjectSearchList
+}: {
+  subjectSearchList:{ [key: number]: string };
+} & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
+
   return [
+    {
+      accessorKey: "subject_id",
+      header: "Subject",
+      cell: InputCell,
+      meta: {
+        inputType: "select",
+        inputStyles: dropdownStyle,
+        options: subjectSearchList,
+        byID: true,
+      },
+    },
     {
       accessorKey: "initial_contact_date",
       header: "Initial Contact",
@@ -34,8 +49,9 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "subject_id",
+      accessorKey: "subject_id_display",
       header: "Subject ID #",
+      accessorFn: (row) => row.subject_id,
     },
     {
       accessorKey: "adrcid",
@@ -844,7 +860,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       },
     },
     {
-      accessorKey: "subjective_complaint",
+      accessorKey: "contact_memory_prob",
       header: "Subjective Complaint",
       cell: InputCell,
       meta: {

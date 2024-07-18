@@ -82,11 +82,11 @@ export function Lab_Testing({
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    setLocalData?: (newRow: LabMriData) => void;
+    setLocalData?: (rowData: LabMriData) => void;
     protocolList: { [key: number]: string };
     clinicianList: { [key: number]: string };
     subjectID: number;
-  } = { protocolList: protocolSearchList, clinicianList:physicianSearchList, subjectID: subject_id };
+  } = { protocolList: protocolSearchList, clinicianList: physicianSearchList, subjectID: subject_id };
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -110,6 +110,7 @@ export function Lab_Testing({
           editable={true}
           component={MRIPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -132,6 +133,7 @@ export function Lab_Testing({
           editable={true}
           component={LPPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -154,6 +156,7 @@ export function Lab_Testing({
           editable={true}
           component={PETPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -175,6 +178,7 @@ export function Lab_Testing({
           editable={true}
           component={PWVPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
     </div>

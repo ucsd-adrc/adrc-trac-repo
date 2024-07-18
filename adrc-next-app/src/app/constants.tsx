@@ -27,6 +27,7 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
+  addendum: `${BASE_URL}/addendum`,
   participant: `${BASE_URL}/participant`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
@@ -34,6 +35,7 @@ export const ENDPOINTS = {
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   subject_lab_lp_qa: `${BASE_URL}/qry_subject_lab_lp`,
   contacts_log: `${BASE_URL}/contacts_log`,
+  adrcid: `${BASE_URL}/adrcid`,
 } as const;
 
 export const COMBOS = {
@@ -61,7 +63,8 @@ export const COMBOS = {
   coordinator_loc: "combo_coordinator_location",
   md_loc: "combo_md_location",
   psych_loc: "combo_psych_location",
-  center: "combo_center",
+  center: "combo_xfer_center",
+  xfer_direction: "combo_xfer_direction",
   contact_relationship: "combo_subject_contact_relationship",
   state_abbrev: "combo_usps_state_abbrev",
   yes_no_med_hx: "combo_yes_no_med_hx",
