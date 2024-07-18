@@ -298,7 +298,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           {/* Informat Section */}
-          <Text style={styles.label_ex}>Contact-Informat</Text>
+          <Text style={styles.label_ex}>Contact-Informant</Text>
           <View style={styles.box}>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
