@@ -100,12 +100,12 @@ export const ProtocolSubjectsPopUp: React.FC<{
             />
             <FormField
               inputType="text"
-              labelName="referring_physician_name"
-              labelPrompt="Referring Physician"
+              labelName="referring_clinician_name"
+              labelPrompt="Referring Clinician"
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={rowData.referring_physician_name}
+              defaultValue={rowData.referring_clinician_name}
               className="flex w-full items-center justify-between"
             />
           </div>
