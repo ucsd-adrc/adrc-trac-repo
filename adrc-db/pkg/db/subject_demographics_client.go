@@ -11,8 +11,8 @@ SELECT
 	id,
 	dob,
 	CASE
-        WHEN dod IS NOT NULL THEN DATEDIFF(YEAR, dob, dod)
-        ELSE DATEDIFF(YEAR, dob, CURRENT_DATE) 
+        WHEN dod IS NOT NULL THEN AGE(dod, dob)
+        ELSE AGE(dob)
     END 			AS age,
 	demographic_sex_at_birth,
 	demographic_gender,
