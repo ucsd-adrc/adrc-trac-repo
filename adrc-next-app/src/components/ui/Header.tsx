@@ -14,7 +14,7 @@ export function HeaderComponent({
   staffHeader: boolean; // this is temporarily here until header for remaining pages are implemented
 }) {
   return (
-    <div className="bg-charcoal fixed mt-[3.75rem] h-[200px] w-screen">
+    <div className="fixed mt-[3.75rem] h-[200px] w-full left-0 right-0 bg-charcoal">
       {staffHeader ? (
         dataID ? (
           <section className="grid gap-4 bg-charcoal p-4 px-5 lg:grid-cols-5 [&_input]:text-black [&_label]:text-white">
