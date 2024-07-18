@@ -110,6 +110,7 @@ export function Lab_Testing({
           editable={true}
           component={MRIPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -132,6 +133,7 @@ export function Lab_Testing({
           editable={true}
           component={LPPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -154,6 +156,7 @@ export function Lab_Testing({
           editable={true}
           component={PETPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
 
@@ -175,6 +178,7 @@ export function Lab_Testing({
           editable={true}
           component={PWVPopUp}
           componentParams={popupParams}
+          customAddHoverText="add protocol"
         />
       </TableWrapper>
     </div>

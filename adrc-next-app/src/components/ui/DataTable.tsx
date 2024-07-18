@@ -30,6 +30,7 @@ export default function DataTable<TData extends { id: number }>({
   componentParams,
   readonlyRowDeterminer,
   usePopup,
+  customAddHoverText,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -42,6 +43,7 @@ export default function DataTable<TData extends { id: number }>({
   componentParams?: any;
   usePopup?: boolean;
   readonlyRowDeterminer?: (data: TData) => boolean;
+  customAddHoverText?: string,
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -200,6 +202,9 @@ export default function DataTable<TData extends { id: number }>({
     }
   };
 
+  //sets the add button's hover text to a custom value if one is declared, if none declared then set to default "add row"
+  const addButtonHoverText = customAddHoverText == undefined ? "add row" : customAddHoverText;
+
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div
@@ -319,7 +324,7 @@ export default function DataTable<TData extends { id: number }>({
         {editable && (
           <button
             type="button"
-            title="add row"
+            title= {addButtonHoverText}
             onClick={() => setShowPopup(true)}
             className="rounded border p-1 px-4 hover:bg-slate-50"
           >
