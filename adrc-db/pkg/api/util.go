@@ -168,6 +168,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	dwsClient := db.NewDwsClient(msClient)
 	DWSHandler := NewDWSHandler(dwsClient, validate)
+
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
@@ -463,6 +464,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /DWS
 	r.Route(DWSRoute, func(r chi.Router) {
 		r.Get("/{id}", DWSHandler.GetDWS)
+	})
+
+	// Route for endpoint: /subject_referred/DWS
+	r.Route(ReferedDWSRoute, func(r chi.Router) {
+		r.Get("/{id}", DWSHandler.GetDWSSubjectReferred)
 	})
 
 	// Route for endpoint: /combo

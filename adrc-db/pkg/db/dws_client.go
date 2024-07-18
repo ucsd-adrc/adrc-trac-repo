@@ -56,7 +56,7 @@ type dwsClient struct {
 }
 
 func NewDwsClient(msc domain.DBAccessor) domain.DWSAccessor {
-	return dwsClient{
+	return &dwsClient{
 		DBClient: msc,
 	}
 }
@@ -67,4 +67,28 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
 
 	return dws, err
+}
+
+func (c *dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
+	query := `
+		SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
+		FROM tbl_subject_referred
+        WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND protocol_id = $1
+		`
+	rows, err := c.DBClient.DB().Query(query, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var results []domain.DWSSubjectReferred
+	for rows.Next() {
+		var entry domain.DWSSubjectReferred
+		if err := rows.Scan(&entry.ProtocolID, &entry.StatusDate, &entry.StatusCombo); err != nil {
+			return nil, err
+		}
+		results = append(results, entry)
+	}
+
+	return results, nil
 }

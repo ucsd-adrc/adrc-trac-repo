@@ -1,6 +1,6 @@
 // MyPdfReport.tsx
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { DWSData } from "@/lib/types";
+import { DWSData, ProtocolAssignedData } from "@/lib/types";
 import React from "react";
 
 const styles = StyleSheet.create({
@@ -37,10 +37,32 @@ const styles = StyleSheet.create({
     right: 20,
     fontSize: 10,
   },
+  table: {
+    flexDirection: "column",
+    color: "darkblue",
+    marginTop: 20,
+  },
+  tableRow: {
+    flexDirection: "row",
+    color: "darkblue",
+  },
+  tableCol: {
+    flex: 1,
+    borderWidth: 1,
+    color: "darkblue",
+    borderColor: "#bfbfbf",
+    padding: 5,
+  },
+  tableHeader: {
+    backgroundColor: "#f0f0f0",
+    color: "darkblue",
+    fontWeight: "bold",
+  },
 });
 
-export default function DWS({ data }: { data: DWSData }) {
+export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
   const currentDate = new Date().toLocaleDateString();
+  console.log(protocol_data);
   return (
     <Document>
       <Page size="A4" style={styles.page}>
@@ -158,7 +180,20 @@ export default function DWS({ data }: { data: DWSData }) {
 
         {/* Protocols Assigned */}
         <Text style={{ fontSize: 9, fontWeight: "bold", marginTop: 20, color: "darkblue" }}>Protocols Assigned</Text>
-        <Text style={styles.inputBox}>{data.protocoltitle}</Text>
+        <View style={styles.table}>
+          <View style={[styles.tableRow, styles.tableHeader]}>
+            <Text style={styles.tableCol}>Protocol ID</Text>
+            <Text style={styles.tableCol}>Status Date</Text>
+            <Text style={styles.tableCol}>Status</Text>
+          </View>
+          {protocol_data.map((protocol, index) => (
+            <View style={styles.tableRow} key={index}>
+              <Text style={styles.tableCol}>{protocol.protocol_id}</Text>
+              <Text style={styles.tableCol}>{protocol.subject_referred_status_date}</Text>
+              <Text style={styles.tableCol}>{protocol.subject_referred_status_combo}</Text>
+            </View>
+          ))}
+        </View>
 
         {/* Date */}
         <Text style={[styles.date, { color: "darkblue" }]}>{currentDate}</Text>

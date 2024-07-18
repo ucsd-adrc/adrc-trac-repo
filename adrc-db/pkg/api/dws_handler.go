@@ -2,6 +2,7 @@ package api
 
 import (
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -14,6 +15,7 @@ import (
 
 const DWSRoute = "/dws"
 const dwsIdUrlParam = "id"
+const ReferedDWSRoute = "/subject_referred/dws"
 
 type DWSHandler struct {
 	dwsClient domain.DWSAccessor
@@ -48,4 +50,17 @@ func (a *DWSHandler) GetDWS(w http.ResponseWriter, r *http.Request) {
 	}
 
 	render.Render(w, r, domain.GetDWSRenderer([]domain.DWS{dws}))
+}
+
+func (a *DWSHandler) GetDWSSubjectReferred(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, dwsIdUrlParam)
+	dwsRefID, err := strconv.Atoi(idParam)
+	data, err := a.dwsClient.FetchDWSSubjectReferred(int64(dwsRefID))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(data)
 }

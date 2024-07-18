@@ -843,6 +843,14 @@ export const DefaultDWSData = {
 
 export type DWSData = typeof DefaultDWSData;
 
+export const DefaultProtocolAssignedData = {
+  protocol_id: 0,
+  subject_referred_status_date: "",
+  subject_referred_status_combo: "",
+};
+
+export type ProtocolAssignedData = typeof DefaultProtocolAssignedData;
+
 export type NamedData = {
   first_name: string;
   middle_name: string;

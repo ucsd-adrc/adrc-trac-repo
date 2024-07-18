@@ -42,8 +42,15 @@ type DWS struct {
 	StatusCombo                                         NullString `json:"status_combo" validate:"omitempty"`
 }
 
+type DWSSubjectReferred struct {
+	ProtocolID  NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
+	StatusDate  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
+	StatusCombo NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
+}
+
 type DWSAccessor interface {
 	ReadByID(id int64) (DWS, error)
+	FetchDWSSubjectReferred(id int64) ([]DWSSubjectReferred, error)
 }
 
 func GetDWSRenderer(Dwses []DWS) render.Renderer {
