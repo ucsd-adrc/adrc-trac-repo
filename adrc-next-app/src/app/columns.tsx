@@ -23,12 +23,17 @@ const dropdownStyle = "w-32 overflow-ellipsis";
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
-  subjectSearchList
+  subjectSearchList,
 }: {
-  subjectSearchList:{ [key: number]: string };
+  subjectSearchList: { [key: number]: string };
 } & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
-
   return [
+    {
+      accessorKey: "link",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+      header: "Link to Subject",
+      cell: LinkCell,
+    },
     {
       accessorKey: "subject_id",
       header: "Subject",
@@ -38,14 +43,6 @@ export function ProtocolSubjectColumns({
         inputStyles: dropdownStyle,
         options: subjectSearchList,
         byID: true,
-      },
-    },
-    {
-      accessorKey: "initial_contact_date",
-      header: "Initial Contact",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
       },
     },
     {
@@ -62,14 +59,6 @@ export function ProtocolSubjectColumns({
       header: "Protocol Subject ID",
     },
     {
-      accessorKey: "demographic_hispanic",
-      header: "Hispanic",
-    },
-    {
-      accessorKey: "demographic_primary_language",
-      header: "Language",
-    },
-    {
       accessorKey: "first_name",
       header: "First Name",
     },
@@ -78,14 +67,32 @@ export function ProtocolSubjectColumns({
       header: "Last Name",
     },
     {
-      accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
-      cell: LinkCell,
+      accessorKey: "initial_contact_date",
+      header: "Initial Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "demographic_hispanic",
+      header: "Hispanic",
+    },
+    {
+      accessorKey: "demographic_primary_language",
+      header: "Language",
     },
     {
       accessorKey: "last_dx",
       header: "Clinical Impression",
+    },
+    {
+      accessorKey: "dx",
+      header: "ADRC Diagnosis",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
     },
     {
       accessorKey: "subject_referred_status_combo",
