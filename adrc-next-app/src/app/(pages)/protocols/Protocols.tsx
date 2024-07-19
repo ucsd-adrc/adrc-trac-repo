@@ -230,6 +230,7 @@ export default function Protocols({
           tabMappings={PROTOCOL_TABS}
           className="px-5"
           selectionClass="mt-5 p-5"
+          page="Protocols"
         />
       ) : (
         ""
