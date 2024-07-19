@@ -120,7 +120,7 @@
         Allows overriding of error template information/filenames. You can
         also add attributes with values that can be plugged into the templates.
         -->
-        <Errors supportContact="syeu@sdsc.edu" helpLocation="/about.html" styleSheet="/shibboleth-sp/main.css" logoLocation="/doc/shibboleth/logo.jpg" />
+        <Errors supportContact="syeu@ucsd.edu" helpLocation="/about.html" styleSheet="/shibboleth-sp/main.css" logoLocation="/doc/shibboleth/logo.jpg" />
         
 		<!-- Production metadata for UCSD -->
 		<MetadataProvider type="XML" validate="true" url="https://a5.ucsd.edu/a5-prod-metadata-signed.xml" backingFilePath="a5-prod-metadata-signed.xml" reloadInterval="7200">

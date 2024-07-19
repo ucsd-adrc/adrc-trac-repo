@@ -99,5 +99,7 @@ services:
       - 80:80
     volumes:
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
+      - ./adrc-server/shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
       - ./adrc-server/certs/:/adrc/tls
-      - ./adrc-server/http_config/httpd.conf:/etc/httpd/conf/httpd.conf
+      - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
+      - ./adrc-server/apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
