@@ -133,10 +133,10 @@ type ReadonlyTabsMap = {
       : never;
 };
 
-// Map AuthLevel to tabs that should be readonly under each page
+// Map AuthLevel to tabs that should be limited to readonly under each page
 export const AUTH_READONLY_TABS: Record<AuthLevelTypes, ReadonlyTabsMap> = {
   affiliate: {
-    Protocols: ["Protocol Info", "Protocol Subjects"],
+    Protocols: ["Protocol Info"],
     Subjects: ["Longitudinal", "Protocols Assigned"],
   },
   staff: {},
