@@ -13,7 +13,7 @@ import {
   RecruitmentInfoData,
   StaffData,
 } from "@/lib/types";
-import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
+import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ContactsLogColumns, MedicalRecordsColumns } from "@/app/columns";
 import { PDFDownloadLink } from "@react-pdf/renderer";
@@ -107,25 +107,25 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
 
   const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
 
-  const physicianSearchList = useMemo(
+  const clinicianSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianName)
+        .map(getRefClinicianName)
         .sort(),
     [staffList],
   );
 
   // for temp popup
-  const physicianIdSearchList = useMemo(
+  const clinicianIdSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianIdName)
+        .map(getRefClinicianIdName)
         .sort((a, b) => (a.name >= b.name ? 1 : -1))
         .reduce(
-          (acc: { [key: number]: string }, physician) => {
-            acc[physician.id] = physician.name;
+          (acc: { [key: number]: string }, clinician) => {
+            acc[clinician.id] = clinician.name;
             return acc;
           },
           { 0: "" },
@@ -135,8 +135,8 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
 
   // for temp popup
   const popupParams: {
-    physicianDropdown: { [key: number]: string };
-  } = { physicianDropdown: physicianIdSearchList };
+    clinicianDropdown: { [key: number]: string };
+  } = { clinicianDropdown: clinicianIdSearchList };
 
   const contactsBtn = <ContactsButton subjectID={subjectID} />;
 
@@ -229,15 +229,15 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="referring_physician_name"
-              labelPrompt="Physician Name"
+              labelName="referring_clinician_name"
+              labelPrompt="Clinician Name"
               labelStyles="w-[16rem] lg:w-[8rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              datalist={physicianSearchList}
-              defaultValue={recruitmentData.referring_physician_name}
+              datalist={clinicianSearchList}
+              defaultValue={recruitmentData.referring_clinician_name}
               onChange={changeHandler}
             />
-            <p className="text-sm">(or Recruiter&apos;s Name, if not a Physician Referral)</p>
+            <p className="text-sm">(or Recruiter&apos;s Name, if not a Clinician Referral)</p>
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
@@ -307,7 +307,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="date"
               labelName="med_record_permission_receive_date"
-              labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
+              labelPrompt="Date written permission to provide Referring Clinician with Enrollment Status form received"
               className="grid flex-1 items-end md:flex md:gap-3"
               inputStyles="min-w-min md:self-center text-sm border shadow-sm"
               defaultValue={recruitmentData.med_record_permission_receive_date}
@@ -316,7 +316,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="date"
               labelName="med_record_enrollment_status_send_date"
-              labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
+              labelPrompt="Date letter with Enrollment Status sent to Referring Clinician"
               className="grid flex-1 items-end md:flex md:gap-3"
               inputStyles="min-w-min md:self-center text-sm border shadow-sm"
               defaultValue={recruitmentData.med_record_enrollment_status_send_date}

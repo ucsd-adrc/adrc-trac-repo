@@ -206,7 +206,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <Dropdown
             labelName="demographic_study_partner"
-            labelPrompt="Study Partner is caregiver and agrees to contact for caregiver study"
+            labelPrompt="If caregiver, agreed to contact for caregiver study"
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_study_partner}
