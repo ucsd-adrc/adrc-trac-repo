@@ -5,31 +5,40 @@ import Link from "next/link";
 import { useAuthContext } from "@/app/contexts";
 
 export default function Titlebar() {
-  const { authPages } = useAuthContext();
+  const { authPages, readonly } = useAuthContext();
 
   const pathname = usePathname();
   return (
-    <nav className="bg-gunmetal py-4 bg-blend-darken">
-      <ol className="container flex gap-3">
-        {Object.entries(authPages).map(([page, href]) => {
-          const isActive = pathname == href;
-          const commonClasses =
-            "p-2 rounded text-white text-lg hover:bg-charcoal " + (isActive && "bg-charcoal font-bold");
-          return (
-            <li key={page} className="">
-              {href === authPages.Administration ? (
-                <a title="admin login" target="_blank" rel="noreferrer noopener" href={href} className={commonClasses}>
-                  {page}
-                </a>
-              ) : (
-                <Link href={href} className={commonClasses}>
-                  {page}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
+    <>
+      <h1>Current tab is readonly: {readonly ? "yes" : "no"}</h1>
+      <nav className="bg-gunmetal py-4 bg-blend-darken">
+        <ol className="container flex gap-3">
+          {Object.entries(authPages).map(([page, href]) => {
+            const isActive = pathname == href;
+            const commonClasses =
+              "p-2 rounded text-white text-lg hover:bg-charcoal " + (isActive && "bg-charcoal font-bold");
+            return (
+              <li key={page} className="">
+                {href === authPages.Administration ? (
+                  <a
+                    title="admin login"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    href={href}
+                    className={commonClasses}
+                  >
+                    {page}
+                  </a>
+                ) : (
+                  <Link href={href} className={commonClasses}>
+                    {page}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </>
   );
 }
