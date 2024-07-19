@@ -29,7 +29,7 @@ export function useAuthContext() {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authLevel, setAuthLevel] = useState<AuthLevelTypes>(DefaultAuthContext.authLevel);
-  const [readonly, setReadonly] = useState(DefaultAuthContext.readonly);
+  const [isReadonlyTab, setIsReadonlyTab] = useState(DefaultAuthContext.isReadonlyTab);
 
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,
@@ -41,8 +41,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         authLevel,
         setAuthLevel,
-        readonly,
-        setReadonly,
+        isReadonlyTab,
+        setIsReadonlyTab,
         authPages,
       }}
     >

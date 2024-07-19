@@ -843,15 +843,15 @@ export type AuthLevelTypes = "affiliate" | "staff" | "admin";
 export type AuthContext = {
   authLevel: AuthLevelTypes;
   setAuthLevel: Dispatch<SetStateAction<AuthLevelTypes>>;
-  readonly: boolean;
-  setReadonly: Dispatch<SetStateAction<boolean>>;
+  isReadonlyTab: boolean;
+  setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   setAuthLevel: () => {},
-  readonly: false,
-  setReadonly: () => {},
+  isReadonlyTab: false,
+  setIsReadonlyTab: () => {},
   authPages: {},
 };

@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useAuthContext } from "@/app/contexts";
 
 export default function Titlebar() {
-  const { authPages, readonly } = useAuthContext();
+  const { authPages, isReadonlyTab } = useAuthContext();
 
   const pathname = usePathname();
   return (
     <>
-      <h1>Current tab is readonly: {readonly ? "yes" : "no"}</h1>
+      <h1>Current tab is readonly: {isReadonlyTab ? "yes" : "no"}</h1>
       <nav className="bg-gunmetal py-4 bg-blend-darken">
         <ol className="container flex gap-3">
           {Object.entries(authPages).map(([page, href]) => {
