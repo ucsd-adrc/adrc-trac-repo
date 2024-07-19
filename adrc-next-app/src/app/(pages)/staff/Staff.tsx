@@ -63,7 +63,7 @@ function SearchBar({
         labelPrompt=""
         inputType="text"
         inputStyles="flex"
-        placeholder={placeholder}
+        placeholder="Search by First Name or Last Name"
         className="flex flex-1"
         datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
