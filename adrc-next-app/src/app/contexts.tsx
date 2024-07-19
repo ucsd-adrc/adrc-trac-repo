@@ -1,7 +1,7 @@
 "use client";
 import { AUTH_RESTRICTED_PAGES, MAIN_PAGES, SHIB_MOCK_DATA } from "./constants";
 import { createContext, useState, useContext, Dispatch, SetStateAction } from "react";
-import { AuthLevelTypes, ShibData } from "@/lib/types";
+import { AuthContext, AuthLevelTypes, DefaultAuthContext, ShibData } from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
 
 export const shibContext = createContext<{
@@ -21,23 +21,15 @@ export function ShibProvider({ children }: { children: JSX.Element }) {
   return <shibContext.Provider value={{ shibData, setShibData }}>{children}</shibContext.Provider>;
 }
 
-const authContext = createContext<{
-  authLevel?: AuthLevelTypes;
-  setAuthLevel?: Dispatch<SetStateAction<AuthLevelTypes>>;
-  readonly?: boolean;
-  setReadonly?: Dispatch<SetStateAction<boolean>>;
-  authPages: Partial<typeof MAIN_PAGES>;
-}>({
-  authPages: {},
-});
+const authContext = createContext<AuthContext>(DefaultAuthContext);
 
 export function useAuthContext() {
   return useContext(authContext);
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [authLevel, setAuthLevel] = useState<AuthLevelTypes>("affiliate");
-  const [readonly, setReadonly] = useState(false);
+  const [authLevel, setAuthLevel] = useState<AuthLevelTypes>(DefaultAuthContext.authLevel);
+  const [readonly, setReadonly] = useState(DefaultAuthContext.readonly);
 
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,

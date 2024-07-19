@@ -1,4 +1,4 @@
-import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { RowData } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction } from "react";
@@ -838,4 +838,20 @@ export type ShibData = {
   }[];
 };
 
-export type AuthLevelTypes = 'affiliate' | 'staff' | 'admin'
+export type AuthLevelTypes = "affiliate" | "staff" | "admin";
+
+export type AuthContext = {
+  authLevel: AuthLevelTypes;
+  setAuthLevel: Dispatch<SetStateAction<AuthLevelTypes>>;
+  readonly: boolean;
+  setReadonly: Dispatch<SetStateAction<boolean>>;
+  authPages: Partial<typeof MAIN_PAGES>;
+};
+
+export const DefaultAuthContext: AuthContext = {
+  authLevel: "affiliate",
+  setAuthLevel: () => {},
+  readonly: false,
+  setReadonly: () => {},
+  authPages: {},
+};
