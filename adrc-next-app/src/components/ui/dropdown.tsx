@@ -1,4 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import React, { ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
@@ -24,6 +25,8 @@ export default function Dropdown({
   byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
+  const { isReadonlyTab } = useAuthContext();
+
   return (
     <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -32,6 +35,7 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
+        disabled={isReadonlyTab}
         className={
           "h-6 min-w-0 flex-1 truncate" +
           " " +

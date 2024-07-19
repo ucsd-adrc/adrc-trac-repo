@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/app/contexts";
 import { cn } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
@@ -54,18 +55,19 @@ export default function FormField({
   activeValidation?: boolean;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
+  const { isReadonlyTab } = useAuthContext();
 
   useEffect(() => {
     if (labelName === "uds_next_date") {
-      const today = new Date().toISOString().split("T")[0]
+      const today = new Date().toISOString().split("T")[0];
       if (defaultValue && defaultValue < today) {
-        setIsOverdue(true)
+        setIsOverdue(true);
       } else {
-        setIsOverdue(false)
+        setIsOverdue(false);
       }
     }
-  }, [defaultValue, inputType, labelName])
-  
+  }, [defaultValue, inputType, labelName]);
+
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
       key,
@@ -89,6 +91,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
         />
         <label htmlFor={label}>{label}</label>
       </div>
@@ -152,6 +155,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
         />
       ) : (
         <input
@@ -159,7 +163,11 @@ export default function FormField({
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "") + (isOverdue ? 'border-2 border-red-500 bg-red-200' : '')} 
+          className={
+            "h-6 min-w-0 flex-1 " +
+            (inputStyles ? inputStyles : "") +
+            (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
+          }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
           placeholder={placeholder}
           onBlur={handleBlur}
@@ -178,7 +186,7 @@ export default function FormField({
               currTarget.reportValidity();
             }
           }}
-          disabled={disabled}
+          disabled={disabled || isReadonlyTab}
         />
       )}
     </label>
