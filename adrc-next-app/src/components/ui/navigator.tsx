@@ -39,14 +39,14 @@ export default function Navigator<ALLOWED_TABS extends string>({
   // set readonly auth context based off authLevel, page, and tab
   const { authLevel, setReadonly } = useAuthContext();
 
+  if (page) {
+    const readonlyTabs = AUTH_READONLY_TABS[authLevel][page] as string[];
+    setReadonly(readonlyTabs.includes(currTab));
+  }
+
   const setTab = (tab: string) => {
     setCurrTab(tab);
     setReload && setReload(false);
-
-    if (page) {
-      const readonlyTabs = AUTH_READONLY_TABS[authLevel][page] as string[];
-      setReadonly(readonlyTabs.includes(tab));
-    }
   };
 
   // extend classes w/ passed in params using tailwind merge
