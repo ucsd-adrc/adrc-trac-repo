@@ -851,7 +851,7 @@ export type AuthContext = {
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   setAuthLevel: () => {},
-  isReadonlyTab: false,
+  isReadonlyTab: true,
   setIsReadonlyTab: () => {},
   authPages: {},
 };
