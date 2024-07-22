@@ -14,12 +14,44 @@ WITH C AS (
 		exam_date,
 		subject_id,
 		uds_yr,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC) AS row_num_uds_yr_inc,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr DESC NULLS LAST) AS row_num_uds_yr_desc
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, exam_date ASC ) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY 
+						   CASE WHEN exam_date IS NOT NULL 
+						   THEN uds_yr END DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
 	FROM
 		adrc.tbl_visits
 	WHERE
         uds_yr IS NOT NULL
+), 
+D AS (
+	SELECT A.id, 
+	MIN(C_filtered.uds_yr) AS first_uds_yr, 
+	MIN(CASE WHEN C_filtered.row_num_uds_yr_inc = 1 THEN C_filtered.exam_date END) as uds_enrollment_date, 
+	MAX(C_filtered.uds_yr) AS last_uds_yr,
+	MIN(CASE WHEN C_filtered.row_num_uds_yr_desc = 1 THEN C_filtered.exam_date END) AS uds_last_visit_date
+	FROM adrc.tbl_subject AS A
+	LEFT JOIN (
+		SELECT subject_id, uds_yr, exam_date, row_num_uds_yr_inc, row_num_uds_yr_desc
+		FROM C
+		WHERE row_num_uds_yr_inc = 1 OR row_num_uds_yr_desc = 1
+	) AS C_filtered
+	ON A.id = C_filtered.subject_id
+	GROUP BY A.id
+), 
+E AS (
+	SELECT *, 
+	-- When last visit date is more than 6 months away from the last target date, should be ERR and the last_visit_date should be moved down -> makes the next target scheduling be the anniversary date + row date moved to
+	CASE WHEN MAKE_DATE(EXTRACT(YEAR FROM uds_last_visit_date)::INT, EXTRACT(MONTH FROM uds_enrollment_date)::INT, EXTRACT(DAY FROM uds_enrollment_date)::INT) < uds_last_visit_date - INTERVAL '6 months'
+	THEN MAKE_DATE(EXTRACT(YEAR FROM uds_enrollment_date)::INT + D.last_uds_yr, EXTRACT(MONTH FROM uds_enrollment_date)::INT, EXTRACT(DAY FROM uds_enrollment_date)::INT)
+	-- Otherwise last visit is greater than next anniversary date and date is within 6 months so we make the target date next year
+	ELSE MAKE_DATE(EXTRACT(YEAR FROM uds_last_visit_date)::INT + 1, EXTRACT(MONTH FROM uds_enrollment_date)::INT, EXTRACT(DAY FROM uds_enrollment_date)::INT)
+	END AS next_target_anniversary_date
+	FROM D
+), 
+F AS (
+	SELECT *, (DATE_PART('year', next_target_anniversary_date::date) - DATE_PART('year', uds_last_visit_date::date)) * 12 + 
+	(DATE_PART('month', next_target_anniversary_date::date) - DATE_PART('month', uds_last_visit_date::date)) as months_diff
+	FROM E
 )
 SELECT
     A.id,
@@ -33,8 +65,9 @@ SELECT
     A.feedback_to,
     A.feedback_by_email,
     A.release_records_signed,
-    A.release_records_physician,
+    A.release_records_clinician,
     A.subject_status_adrc_xfer,
+		A.subject_status_adrc_xfer_direction,
     A.subject_status_adrc_xfer_name,
 	A.scheduling_notes,
     A.visit_notes,
@@ -42,21 +75,18 @@ SELECT
     A.dual_language_testing_required,
     A.ftd_forms,
     A.dlb_forms,
-	A.another_affiliated_center,
-	A.transferred_to_and_from,
 	A.downs_module_needed,
-	(
-		SELECT exam_date 
-		FROM C 
-		WHERE C.subject_id = A.id AND row_num_uds_yr_inc = 1
-	) AS uds_enrollment_date,
-	(
-		SELECT exam_date 
-		FROM C 
-		WHERE C.subject_id = A.id AND row_num_uds_yr_desc = 1
-	) AS uds_last_visit_date
+	F.uds_enrollment_date,
+	F.uds_last_visit_date,
+	CASE 
+	WHEN F.months_diff IS NOT NULL AND months_diff < 10 THEN F.uds_last_visit_date + INTERVAL '10 months' 
+	WHEN F.months_diff IS NOT NULL AND months_diff > 14 THEN F.uds_last_visit_date + INTERVAL '14 months' 
+	ELSE MAKE_DATE(EXTRACT(YEAR FROM F.uds_last_visit_date)::INT + 1, EXTRACT(MONTH FROM F.uds_enrollment_date)::INT, EXTRACT(DAY FROM F.uds_enrollment_date)::INT) 
+	END AS uds_next_date
 FROM
     %s AS A
+LEFT JOIN 
+	F ON A.id = F.id
 WHERE
     A.id = $1
 %s`, subjectTablename, orderClause)

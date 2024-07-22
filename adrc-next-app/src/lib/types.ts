@@ -60,7 +60,7 @@ export const DefaultRecruitmentInfoData = {
   referral_is_nonprof_combo: "",
   facilitating_program_combo: "",
   initial_contact_date: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   referral_comments: "",
   comments: "",
   med_record_packet_mailed_date_1: "",
@@ -104,7 +104,7 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   hispanic: "",
   demographic_language_1: "",
   last_dx: "",
@@ -240,7 +240,7 @@ export const DefaultStaffData = {
   create_by: "",
   is_active: false,
   inactive_date: "",
-  has_physician: false,
+  has_clinician: false,
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
@@ -430,11 +430,12 @@ export const DefaultSubjectLongitudinal = {
   feedback_to: "",
   feedback_by_email: "",
   release_records_signed: "",
-  release_records_physician: "",
+  release_records_clinician: "",
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
-  subject_status_adrc_xfer: false,
+  subject_status_adrc_xfer: "",
+  subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
@@ -488,7 +489,7 @@ export const DefaultStaffInfoData = {
   create_by: "",
   is_active: false,
   inactive_date: "",
-  has_physician: false,
+  has_clinician: false,
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
@@ -520,6 +521,8 @@ export const DefaultStaffInfoData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
+  status: "",
+  status_date: "",
 };
 export type StaffInfoData = typeof DefaultStaffInfoData;
 
@@ -538,8 +541,6 @@ export const DefaultCognitiveData = {
   neuro_dx_other: "",
   visit_date: "",
   source_protocol: 0,
-  subjective_complaint_date: "",
-  subjective_complaint: "",
   cog_comment: "",
   mmse: 0,
   moca: 0,
@@ -547,6 +548,8 @@ export const DefaultCognitiveData = {
   cdr_glob: 0,
   moca_mis: 0,
   t_moca: 0,
+  contact_memory_prob: "",
+  contact_memory_prob_onset_yr: "",
 };
 export type CognitiveData = typeof DefaultCognitiveData;
 
@@ -621,7 +624,7 @@ export const DefaultParticipantReportData = {
   referral_is_nonprof_combo: "",
   initial_contact_date: "",
   facilitating_program_combo: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   referral_comments: "",
   comments: "",
   contact_type: "",
@@ -719,13 +722,13 @@ export const DefaultReferredLabCountData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-}
+};
 export type ReferredLabCountData = typeof DefaultReferredLabCountData;
 
 export const DefaultLabRecordCountEntry = {
   protocol_id: NaN,
   count: NaN,
-}
+};
 export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
@@ -805,6 +808,35 @@ export const DefaultContactsLogData = {
   result: "",
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
+
+export const DefaultAdrcidData = {
+  id: 0,
+  adrcid: 0,
+  seq_non_hispanic_adrcid: 0,
+  seq_hispanic_adrcid: 0,
+  seq_young_onset_adrcid: 0,
+};
+export type AdrcidData = typeof DefaultAdrcidData;
+
+export const DefaultAddendumData = {
+  id: "",
+  adrcid: "",
+  dob: "",
+  gender: "",
+  race: "",
+  marital_status: "",
+  race_additional: "",
+  hispanic: "",
+  education_level: "",
+  language_1: "",
+  handedness: "",
+  nurse: "",
+  uds_yr: "",
+  subject_contact_address1_zip: "",
+  exam: "",
+};
+
+export type AddendumData = typeof DefaultAddendumData;
 
 export type NamedData = {
   first_name: string;

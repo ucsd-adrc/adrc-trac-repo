@@ -63,7 +63,7 @@ function SearchBar({
         labelPrompt=""
         inputType="text"
         inputStyles="flex"
-        placeholder={placeholder}
+        placeholder="Search by First Name or Last Name"
         className="flex flex-1"
         datalistID={staffDataList.props.id}
         onChange={handleSearch as ChangeEventHandler}
@@ -234,7 +234,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   inputStyles="text-sm justify-between gap-2"
                   checkOptionsMap={CHECK_STAFF_CHARACTERISTICS_MAP({
                     is_active: staffData.is_active,
-                    has_physician: staffData.has_physician,
+                    has_clinician: staffData.has_clinician,
                     is_from_ucsd: staffData.is_from_ucsd,
                     is_from_adrc: staffData.is_from_adrc,
                     is_promotora: staffData.is_promatora,
@@ -609,6 +609,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+          defaultValue={staffData.status}
         />
         <FormField
           readOnly
@@ -620,6 +621,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+          defaultValue={staffData.status_date}
         />
       </div>
     </div>

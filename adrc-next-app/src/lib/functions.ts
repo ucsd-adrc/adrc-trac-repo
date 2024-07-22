@@ -14,11 +14,11 @@ export function convertToCSV(arr: Object[]) {
   return encodeURI(csvContent);
 }
 
-export function getRefPhysicianName(data: NamedData) {
+export function getRefClinicianName(data: NamedData) {
   return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
-export function getRefPhysicianIdName(data: StaffData) {
+export function getRefClinicianIdName(data: StaffData) {
   return { id: data.id, name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` };
 }
 
@@ -147,7 +147,10 @@ export async function getDataByID<Data>(
   return data;
 }
 
-export function parseChange(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, isLocal = false) {
+export function parseChange(
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+  isLocal = false,
+) {
   const { name, value, checked, type } = event.target as HTMLInputElement;
   const newVal = (() => {
     switch (type) {
@@ -173,7 +176,7 @@ export function parseChange(event: React.KeyboardEvent | React.FocusEvent | Reac
 
 export function parseEvent<Data extends { id: number }>(
   currData: Data,
-  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent,
+  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
 ) {
   // require "Enter" if Keyboard event
   if (event.type === "keydown" && (event as React.KeyboardEvent).key !== "Enter") {
@@ -187,6 +190,10 @@ export function parseEvent<Data extends { id: number }>(
     !(event as React.KeyboardEvent).ctrlKey
   ) {
     return [];
+  }
+
+  if (event.type === "click") {
+    return [1];
   }
 
   // otherwise, trigger on any Focus (blur) event

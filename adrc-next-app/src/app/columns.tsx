@@ -23,8 +23,23 @@ const dropdownStyle = "w-32 overflow-ellipsis";
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
-}: ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
+  subjectSearchList
+}: {
+  subjectSearchList:{ [key: number]: string };
+} & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
+
   return [
+    {
+      accessorKey: "subject_id",
+      header: "Subject",
+      cell: InputCell,
+      meta: {
+        inputType: "select",
+        inputStyles: dropdownStyle,
+        options: subjectSearchList,
+        byID: true,
+      },
+    },
     {
       accessorKey: "initial_contact_date",
       header: "Initial Contact",
@@ -34,8 +49,9 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "subject_id",
+      accessorKey: "subject_id_display",
       header: "Subject ID #",
+      accessorFn: (row) => row.subject_id,
     },
     {
       accessorKey: "adrcid",
@@ -116,8 +132,8 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "referring_physician_name",
-      header: "Referring Physician",
+      accessorKey: "referring_clinician_name",
+      header: "Referring Clinician",
       cell: InputCell,
       meta: {
         inputType: "text",
@@ -217,7 +233,7 @@ export function ProtocolAssignedColumns({
 
 export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordData>>[] = [
   {
-    accessorKey: "physicianName",
+    accessorKey: "clinicianName",
     accessorFn: getClinicianName,
     header: "Name",
   },
@@ -579,7 +595,7 @@ export function LabPulseColumns({
 }
 
 export function VisitsColumns({
-  physicianSearchList,
+  clinicianSearchList,
   combo_yes_no_na,
   combo_yes_no_maybe,
   combo_feedback_letter_sent,
@@ -588,7 +604,7 @@ export function VisitsColumns({
   combo_md_location,
   combo_psych_location,
 }: {
-  physicianSearchList: { [key: number]: string };
+  clinicianSearchList: { [key: number]: string };
   combo_yes_no_na: string[];
   combo_yes_no_maybe: string[];
   combo_feedback_letter_sent: string[];
@@ -631,7 +647,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -660,7 +676,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -689,7 +705,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -718,7 +734,7 @@ export function VisitsColumns({
       meta: {
         inputType: "select",
         inputStyles: dropdownStyle,
-        options: physicianSearchList,
+        options: clinicianSearchList,
         byID: true,
       },
     },
@@ -844,7 +860,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
       },
     },
     {
-      accessorKey: "subjective_complaint",
+      accessorKey: "contact_memory_prob",
       header: "Subjective Complaint",
       cell: InputCell,
       meta: {

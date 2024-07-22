@@ -409,12 +409,12 @@ export function PopupWindow({
               </div>
               <div className="flex flex-col">
                 <FormField
-                  inputType="text"
+                  inputType="textarea"
                   labelName="comment"
                   labelPrompt="Comment"
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  inputStyles="w-full text-sm border shadow-sm"
+                  inputStyles="w-full min-h-[5rem] text-sm border shadow-sm"
                   labelStyles="w-[7rem] text-sm pr-3"
                   defaultValue={currContacts["comment"]}
                   className="flex flex-1"

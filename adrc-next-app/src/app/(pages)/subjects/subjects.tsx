@@ -102,6 +102,7 @@ function Header({
             labelStyles="text-sm"
             inputStyles="text-sm"
             className="flex flex-1 gap-0"
+            placeholder="Search by Name"
             datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
@@ -120,7 +121,6 @@ function Header({
       <div id="subjectName" className="flex gap-1">
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
-            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
@@ -134,7 +134,6 @@ function Header({
         </div>
         <div id="mnameCol" className="flex-grow-2 space-y-1">
           <FormField
-            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
@@ -148,7 +147,6 @@ function Header({
         </div>
         <div id="lnameCol" className="flex-grow-3 space-y-1">
           <FormField
-            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
@@ -162,7 +160,6 @@ function Header({
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
           <FormField
-            readOnly
             key={currSubject.initials}
             inputType="text"
             labelName="initials"

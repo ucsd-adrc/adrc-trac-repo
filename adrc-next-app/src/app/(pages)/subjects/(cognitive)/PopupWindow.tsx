@@ -8,24 +8,25 @@ import React from "react";
 
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: CognitiveData;
-  scoreID?: Number;
-}> = ({ changeHandler, newRow }) => {
+  rowData: CognitiveData;
+  rowID?: Number;
+}> = ({ changeHandler, rowData }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
       COMBOS.clinical_impression_options_memory_screening,
       COMBOS.clinical_impression_options,
+      COMBOS.yes_no,
     ],
     [],
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   const renderComment =
-    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Outside medical records" ||
-    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Self-report/interviewer impression" ||
-    COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol] === "Affiliated study";
+    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Outside medical records" ||
+    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Self-report/interviewer impression" ||
+    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Affiliated study";
   const clinicalImpressionDropdownDatalist = () => {
-    switch (COMBO_ENUM_MAP.combo_source_protocol[newRow.source_protocol]) {
+    switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
       case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
       case "Outside medical records":
@@ -37,7 +38,7 @@ export const PopupWindow: React.FC<{
         return [];
     }
   };
-  const renderClinicalImpressionOther = newRow.neuro_dx === "Other neurological diagnosis not listed";
+  const renderClinicalImpressionOther = rowData.neuro_dx === "Other neurological diagnosis not listed";
 
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
@@ -52,7 +53,7 @@ export const PopupWindow: React.FC<{
               inputStyles="text-sm border shadow-sm"
               className="grid flex-1"
               onBlur={changeHandler}
-              defaultValue={newRow.visit_date}
+              defaultValue={rowData.visit_date}
             />
           </div>
           <div id="source" className="flex-grow-2 space-y-1">
@@ -60,7 +61,7 @@ export const PopupWindow: React.FC<{
               labelName="source_protocol"
               labelPrompt="Source"
               datalist={COMBO_ENUM_MAP.combo_source_protocol}
-              defaultValue={newRow.source_protocol}
+              defaultValue={rowData.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
               byID
@@ -77,19 +78,14 @@ export const PopupWindow: React.FC<{
                 className="grid gap-1"
                 inputStyles="text-sm border shadow-sm"
                 onBlur={changeHandler}
-                defaultValue={newRow.cog_comment}
+                defaultValue={rowData.cog_comment}
               />
             </div>
           )}
 
           <label className="flex-grow-3 space-y-1">
             <p className="text-sm">ADRC Row:</p>
-            <input
-              type="checkbox"
-              className="h-6 w-6"
-              checked={Number(newRow.yr_in_study) > 0}
-              onChange={(e) => e.preventDefault()}
-            />
+            <input type="checkbox" className="h-6 w-6" checked={Number(rowData.yr_in_study) > 0} disabled />
           </label>
         </div>
 
@@ -101,21 +97,22 @@ export const PopupWindow: React.FC<{
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"
-            labelName="subjective_complaint_date"
+            labelName="contact_memory_prob_onset_yr"
             labelPrompt="Subjective Complaint"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm gap-0"
             onBlur={changeHandler}
-            defaultValue={newRow.subjective_complaint_date}
+            defaultValue={rowData.contact_memory_prob_onset_yr}
             className="flex flex-1 gap-0"
+            disabled={rowData.contact_memory_prob === "Yes" ? false : true}
           />
-          <FormField
-            inputType="text"
-            labelName="subjective_complaint"
+          <Dropdown
+            labelName="contact_memory_prob"
             labelPrompt=""
+            datalist={COMBO_ENUM_MAP.combo_yes_no}
             inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            defaultValue={newRow.subjective_complaint}
+            onChange={changeHandler}
+            defaultValue={rowData.contact_memory_prob}
             className="flex flex-1"
           />
         </div>
@@ -128,14 +125,14 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
-            defaultValue={newRow.neuro_date}
+            defaultValue={rowData.neuro_date}
             className="flex flex-1 gap-0"
           />
           <Dropdown
             labelName="neuro_dx"
             labelPrompt=""
             datalist={clinicalImpressionDropdownDatalist()}
-            defaultValue={newRow.neuro_dx}
+            defaultValue={rowData.neuro_dx}
             inputStyles="text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1"
@@ -148,7 +145,7 @@ export const PopupWindow: React.FC<{
               labelStyles="w-[1rem]"
               inputStyles="text-sm border shadow-sm"
               onBlur={changeHandler}
-              defaultValue={newRow.neuro_dx_other}
+              defaultValue={rowData.neuro_dx_other}
             />
           )}
         </div>
@@ -162,7 +159,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             className="flex flex-1 gap-0"
-            defaultValue={newRow.dx_date}
+            defaultValue={rowData.dx_date}
           />
           <FormField
             inputType="text"
@@ -171,7 +168,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.dx}
+            defaultValue={rowData.dx}
           />
         </div>
 
@@ -183,7 +180,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
-            defaultValue={newRow.mmse_date}
+            defaultValue={rowData.mmse_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -195,7 +192,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.mmse}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={newRow.mmse > 0 ? newRow.mmse : ""}
+            defaultValue={rowData.mmse > 0 ? rowData.mmse : ""}
           />
         </div>
 
@@ -207,7 +204,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
-            defaultValue={newRow.moca_date}
+            defaultValue={rowData.moca_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -219,7 +216,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.moca}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={newRow.moca > 0 ? newRow.moca : ""}
+            defaultValue={rowData.moca > 0 ? rowData.moca : ""}
           />
         </div>
 
@@ -232,7 +229,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.moca_mis}
             onBlur={changeHandler}
-            defaultValue={newRow.moca_mis > 0 ? newRow.moca_mis : ""}
+            defaultValue={rowData.moca_mis > 0 ? rowData.moca_mis : ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -247,7 +244,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm ml-36"
             pattern={REG_CHECKS.t_moca}
             onBlur={changeHandler}
-            defaultValue={newRow.t_moca > 0 ? newRow.t_moca : ""}
+            defaultValue={rowData.t_moca > 0 ? rowData.t_moca : ""}
             activeValidation={true}
             className="flex flex-1 gap-0"
           />
@@ -262,7 +259,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             className="flex flex-1 gap-0"
-            defaultValue={newRow.drs_date}
+            defaultValue={rowData.drs_date}
           />
           <FormField
             inputType="number"
@@ -271,7 +268,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.drs > 0? newRow.drs: ""}
+            defaultValue={rowData.drs > 0 ? rowData.drs : ""}
           />
         </div>
 
@@ -283,7 +280,7 @@ export const PopupWindow: React.FC<{
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
-            defaultValue={newRow.cdr_date}
+            defaultValue={rowData.cdr_date}
             className="flex flex-1 gap-0"
           />
           <FormField
@@ -293,7 +290,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={newRow.cdr_glob > 0 ? newRow.cdr_glob : ""}
+            defaultValue={rowData.cdr_glob > 0 ? rowData.cdr_glob : ""}
           />
         </div>
       </div>

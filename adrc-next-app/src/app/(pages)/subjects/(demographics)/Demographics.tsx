@@ -207,6 +207,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Education Years:"
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-10 text-sm border shadow-sm"
+                pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
                 className="flex-2 flex"

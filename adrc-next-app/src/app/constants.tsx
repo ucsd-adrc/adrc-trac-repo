@@ -27,12 +27,14 @@ export const ENDPOINTS = {
   visits: `${BASE_URL}/visits`,
   combo: `${BASE_URL}/combo`,
   autopsy: `${BASE_URL}/autopsy`,
+  addendum: `${BASE_URL}/addendum`,
   participant: `${BASE_URL}/participant`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
+  adrcid: `${BASE_URL}/adrcid`,
 } as const;
 
 export const COMBOS = {
@@ -60,7 +62,8 @@ export const COMBOS = {
   coordinator_loc: "combo_coordinator_location",
   md_loc: "combo_md_location",
   psych_loc: "combo_psych_location",
-  center: "combo_center",
+  center: "combo_xfer_center",
+  xfer_direction: "combo_xfer_direction",
   contact_relationship: "combo_subject_contact_relationship",
   state_abbrev: "combo_usps_state_abbrev",
   yes_no_med_hx: "combo_yes_no_med_hx",
@@ -428,19 +431,19 @@ export const CHECK_OPTIONS_PROCEDURES_MAP_OTHER = ({ require_other }: { require_
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  has_physician,
+  has_clinician,
   is_from_ucsd,
   is_from_adrc,
   is_promotora,
 }: {
   is_active: boolean;
-  has_physician: boolean;
+  has_clinician: boolean;
   is_from_ucsd: boolean;
   is_from_adrc: boolean;
   is_promotora: boolean;
 }) => ({
   is_active: { label: "Active", checked: is_active },
-  has_physician: { label: "Physician", checked: has_physician },
+  has_clinician: { label: "Clinician", checked: has_clinician },
   is_from_ucsd: { label: "UCSD", checked: is_from_ucsd },
   is_from_adrc: { label: "ADRC", checked: is_from_adrc },
   is_promatora: { label: "Promotora", checked: is_promotora },

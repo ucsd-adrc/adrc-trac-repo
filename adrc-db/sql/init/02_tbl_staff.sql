@@ -19,7 +19,7 @@ CREATE TABLE adrc.tbl_staff
     ucsd_mail_code      VARCHAR(255),
     inactive_date       DATE,
     is_active           BOOLEAN,
-    has_physician       BOOLEAN,
+    has_clinician       BOOLEAN,
     is_from_ucsd        BOOLEAN,
     is_from_adrc        BOOLEAN,
     is_promatora        BOOLEAN,

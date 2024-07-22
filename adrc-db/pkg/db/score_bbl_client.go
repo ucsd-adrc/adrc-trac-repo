@@ -34,12 +34,12 @@ SELECT
 	cs_immediate_recall,
 	cs_delayed_recall,
 	source_protocol,
-	subjective_complaint_date,
-	subjective_complaint,
 	cog_comment,
 	moca_mis,
 	t_moca,
-	neuro_dx_other
+	neuro_dx_other,
+	contact_memory_prob,
+	contact_memory_prob_onset_yr
 `
 
 var scoreBblQueryByID = fmt.Sprintf("%s\n FROM %s\nWHERE id = $1\n%s", scoreBblSelectClause, scoreBblTablename, orderClause)
