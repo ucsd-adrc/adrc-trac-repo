@@ -48,6 +48,7 @@ export const DefaultSubjectData = {
   long_id: 0,
   adrcid: 0,
   initials: "",
+  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 

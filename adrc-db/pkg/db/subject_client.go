@@ -17,38 +17,43 @@ const subjectSelectClause = `
 		first_name,
 		middle_name,
 		last_name,
-	(
-		SELECT subject_referred_status_combo
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 346
-	) AS registry_status,
-	(
-		SELECT subject_referred_status_combo
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 55
-	) AS long_status,
-	(
-		SELECT subject_referred_status_date
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 346
-	) AS registry_date,
-	(
-		SELECT subject_referred_status_date
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 55
-	) AS long_date,
-	(
-		SELECT id
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 346
-	) AS registry_id,
-	(
-		SELECT id
-		FROM adrc.tbl_subject_referred AS B
-		WHERE A.id = B.subject_id AND B.protocol_id = 55
-	) AS long_id,
-	COALESCE(adrcid, 0) as adrcid,
-	initials`
+		(
+			SELECT subject_referred_status_combo
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 346
+		) AS registry_status,
+		(
+			SELECT subject_referred_status_combo
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 55
+		) AS long_status,
+		(
+			SELECT subject_referred_status_date
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 346
+		) AS registry_date,
+		(
+			SELECT subject_referred_status_date
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 55
+		) AS long_date,
+		(
+			SELECT id
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 346
+		) AS registry_id,
+		(
+			SELECT id
+			FROM adrc.tbl_subject_referred AS B
+			WHERE A.id = B.subject_id AND B.protocol_id = 55
+		) AS long_id,
+		COALESCE(adrcid, 0) as adrcid,
+		initials,
+		(
+			SELECT CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name
+			FROM adrc.tbl_subject_contacts AS B
+			WHERE A.id = B.subject_id AND contact_type = 'Informant'
+		)`
 const subjectOrderByClause = `order by id`
 
 var subjectQueryAll = fmt.Sprintf("%s\nFROM %s AS A \n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)

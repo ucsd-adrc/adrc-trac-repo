@@ -50,7 +50,12 @@ function Header({
       <datalist id="subjectSearchList" className="absolute w-full">
         {subjectList.map((subject) => {
           const subjectName = getSubjectSearchName(subject);
-          return <option key={subjectName} value={subjectName} />;
+          return (
+            <option
+              key={`${subjectName} ${subject.informant_name}`}
+              value={`${subjectName} - Informant: ${subject.informant_name}`}
+            />
+          );
         })}
       </datalist>
     ),
