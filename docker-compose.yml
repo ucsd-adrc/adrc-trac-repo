@@ -92,7 +92,7 @@ services:
       retries: 10
   http:
     container_name: "adrc-http"
-    image: registry.gitlab.com/sdsc-rds/client-repos/adrc/api:latest
+    image: registry.gitlab.com/sdsc-rds/client-repos/adrc/server:latest
     ports:
       - 443:443
       - 80:80
