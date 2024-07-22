@@ -12,7 +12,7 @@ import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
-import { PrintButton } from "./PrintButton";
+import { AutopsyReportButton } from "./AutopsyReportButton";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
@@ -206,7 +206,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <Dropdown
             labelName="demographic_study_partner"
-            labelPrompt="Study Partner is caregiver and agrees to contact for caregiver study"
+            labelPrompt="If caregiver, agreed to contact for caregiver study"
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_study_partner}
@@ -607,7 +607,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex flex-1 grid-flow-row flex-row items-center justify-center"
           />
           <div className="flex items-center justify-center">
-            <PrintButton subject_id={subjectID} />
+            <AutopsyReportButton subject_id={subjectID} />
           </div>
         </div>
       </div>

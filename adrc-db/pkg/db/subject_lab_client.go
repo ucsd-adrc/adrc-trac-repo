@@ -59,8 +59,6 @@ var labPetSelectClause = fmt.Sprintf(`%s
 	notes               	AS notes
 `, subjectLabSelectClause)
 
-const subjectLabOrderByClause = `order by subject_id`
-
 var subjectLabQueryCount = fmt.Sprintf(`
 SELECT COUNT(ID)
 	FROM %s
@@ -112,23 +110,27 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (T, error) {
 func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 	subjectLab := []T{}
 
-	var selectClause, tableName string
+	var selectClause, tableName, orderByClause string
 	switch reflect.TypeOf(subjectLab).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
 		selectClause = labMriSelectClause
 		tableName = labMriTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	case reflect.TypeOf(domain.SubjectLabLp{}):
 		selectClause = labLpSelectClause
 		tableName = labLpTableName
+		orderByClause = `ORDER BY extracted_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
+		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	}
 
-	query := fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", selectClause, tableName, subjectLabOrderByClause)
+	query := fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", selectClause, tableName, orderByClause)
 
 	err := s.DBClient.DB().Select(&subjectLab, query, id)
 
@@ -141,24 +143,28 @@ func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 	subjectLabs := []T{}
 
-	var selectClause, tableName string
+	var selectClause, tableName, orderByClause string
 
 	switch reflect.TypeOf(subjectLabs).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
 		selectClause = labMriSelectClause
 		tableName = labMriTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	case reflect.TypeOf(domain.SubjectLabLp{}):
 		selectClause = labLpSelectClause
 		tableName = labLpTableName
+		orderByClause = `ORDER BY extracted_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
+		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	}
 
-	queryAll := fmt.Sprintf("%s\nFROM %s\n%s", selectClause, tableName, subjectLabOrderByClause)
+	queryAll := fmt.Sprintf("%s\nFROM %s\n%s", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, queryAll); err != nil {
 		return make([]T, 0), err
@@ -188,24 +194,28 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 		return subjectLabs, count, nil
 	}
 
-	var selectClause, tableName string
+	var selectClause, tableName, orderByClause string
 
 	switch reflect.TypeOf(subjectLabs).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
 		selectClause = labMriSelectClause
 		tableName = labMriTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	case reflect.TypeOf(domain.SubjectLabLp{}):
 		selectClause = labLpSelectClause
 		tableName = labLpTableName
+		orderByClause = `ORDER BY extracted_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
+		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
+		orderByClause = `ORDER BY scanned_date DESC`
 	}
 
-	subjectLabQueryLimit := fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", selectClause, tableName, subjectLabOrderByClause)
+	subjectLabQueryLimit := fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, subjectLabQueryLimit, offset, limit); err != nil {
 		return make([]T, 0), count, err

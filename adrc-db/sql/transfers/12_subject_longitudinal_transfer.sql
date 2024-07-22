@@ -10,8 +10,18 @@ SET
     feedback_to                                         =  subject_feedback_to,
     feedback_by_email                                   =  subject_feedback_by_email,
     release_records_signed                              =  subject_release_records_signed,
-    release_records_physician                           =  subject_release_records_physician,
-    subject_status_adrc_xfer                            =  src.subject_status_adrc_xfer,
+    release_records_clinician                           =  subject_release_records_physician,
+    subject_status_adrc_xfer                            =  
+    CASE 
+        WHEN (src.subject_status_adrc_xfer = TRUE) THEN 'Yes'
+        WHEN (src.subject_status_adrc_xfer = FALSE) THEN 'No'
+        ELSE NULL
+    END,
+    subject_status_adrc_xfer_direction                  =
+    CASE
+        WHEN (src.subject_status_adrc_xfer = TRUE) THEN 'Transferred to'
+        ELSE NULL
+    END,
     subject_status_adrc_xfer_name                       =  src.subject_status_adrc_xfer_name,
     scheduling_notes                                    =  src."subject_demographic_in_other_UCSD_study_notes", 
     visit_notes                                         =  subject_visit_notes,

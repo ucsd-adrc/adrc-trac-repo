@@ -11,6 +11,7 @@ import {
   ProtoAssignedData,
   AdrcidData,
   DefaultAdrcidData,
+  DefaultProtocolData,
 } from "@/lib/types";
 import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
 import FormField from "@/components/ui/formfield";
@@ -18,6 +19,7 @@ import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
+import { ProtocolPopUp } from "./ProtocolPopUp";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
   const [Adrcid, setAdrcid, changeHandler] = useChangeHandler<AdrcidData>(DefaultAdrcidData, ENDPOINTS.adrcid);
@@ -206,6 +208,13 @@ export function ProtocolsAssigned({
       last_non_empty_index = index;
     }
   });
+    const popupParams: {
+      togglePopup?: (show: boolean) => void;
+      protocolDropdown: { [key: number]: string };
+      subjectID: number;
+      params: { queryBy: string };
+    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+  
   return (
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
@@ -248,6 +257,10 @@ export function ProtocolsAssigned({
           defaultData={ProtocolAssignedData}
           endpoint={ENDPOINTS.subject_referred}
           subjectID={subject_id}
+          component={ProtocolPopUp} 
+          componentParams={popupParams}
+          usePopup={true}
+          customAddHoverText="add protocol"
         />
       </section>
     </div>
