@@ -1,6 +1,6 @@
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { DefaultVisitsData, VisitsData } from "@/lib/types";
 import { COMBOS, CHECK_OPTIONS_TRANSPORTATION_MAP } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
@@ -132,6 +132,7 @@ export const PopupWindow: React.FC<{
             inputType="number"
             labelName="yr_in_study"
             labelPrompt="ADRC Year"
+            defaultValue={rowData.yr_in_study || ""}
             className="grid gap-1"
             inputStyles="w-fit"
             onBlur={changeHandler}
@@ -142,6 +143,7 @@ export const PopupWindow: React.FC<{
             inputType="number"
             labelName="uds_yr"
             labelPrompt="UDS Year"
+            defaultValue={rowData.uds_yr || ""}
             className="grid gap-1"
             inputStyles="w-fit"
             onBlur={changeHandler}
@@ -152,45 +154,46 @@ export const PopupWindow: React.FC<{
       <div id="mid block" className="flex flex-row gap-16">
         <div id="left col" className="flex flex-col content-start gap-8">
           <div className="flex flex-col gap-5">
-            {formFields1.map((field, index) => (
-              <div key={field.labelName1} className="flex flex-row items-end gap-5">
-                <p className="w-[10rem] shrink-0"> {field.labelPrompt} </p>
-                <FormField
-                  inputType="date"
-                  labelName={field.labelName1}
-                  labelPrompt={index == 0 ? "Exam Date" : ""}
-                  labelStyles="text-base"
-                  defaultValue={rowData[field.labelName1 as keyof typeof rowData] as string}
-                  className={index == 0 ? "grid gap-2" : " "}
-                  onBlur={changeHandler}
-                />
-
-                <Dropdown
-                  labelName={field.labelName2}
-                  labelPrompt={index == 0 ? "Name" : ""}
-                  labelStyles="text-base"
-                  datalist={physicianDropdown}
-                  defaultValue={(rowData as any)[field.labelName2] as number}
-                  inputStyles="w-40 text-clip overflow-hidden"
-                  onChange={changeHandler}
-                  byID
-                  className={index == 0 ? "grid gap-2" : " "}
-                />
-
-                {field.labelName2 !== "visit_biometrist" ? (
-                  <Dropdown
-                    labelName={field.labelName3}
-                    labelPrompt={index == 0 ? "Location" : ""}
+            {formFields1.map((field, index) => {
+              return (
+                <div key={field.labelName1} className="flex flex-row items-end gap-5">
+                  <p className="w-[10rem] shrink-0"> {field.labelPrompt} </p>
+                  <FormField
+                    inputType="date"
+                    labelName={field.labelName1}
+                    labelPrompt={index === 0 ? "Exam Date" : ""}
                     labelStyles="text-base"
-                    datalist={field.datalist}
-                    defaultValue={(rowData as any)[field.labelName3]}
+                    defaultValue={rowData[field.labelName1 as keyof typeof rowData] as string}
+                    className={index === 0 ? "grid gap-2" : ""}
+                    onBlur={changeHandler}
+                  />
+                  <Dropdown
+                    labelName={field.labelName2}
+                    labelPrompt={index === 0 ? "Name" : ""}
+                    labelStyles="text-base"
+                    datalist={physicianDropdown}
+                    defaultValue={(rowData as any)[field.labelName2] as number}
                     inputStyles="w-40 text-clip overflow-hidden"
                     onChange={changeHandler}
-                    className={index == 0 ? "grid gap-2" : " "}
+                    byID
+                    className={index === 0 ? "grid gap-2" : ""}
                   />
-                ) : null}
-              </div>
-            ))}
+                  {field.labelName2 !== "visit_biometrist" && (
+                      <Dropdown
+                        labelName={field.labelName3}
+                        labelPrompt={index === 0 ? "Location" : ""}
+                        labelStyles="text-base"
+                        datalist={field.datalist}
+                        defaultValue={(rowData as any)[field.labelName3] as string}
+                        inputStyles="w-40 text-clip overflow-hidden"
+                        onChange={changeHandler}
+                        className={index === 0 ? "grid gap-2" : ""}
+                      />  
+                  )}
+                </div>
+              );
+            })}
+        
           </div>
 
           <div className="flex flex-col content-start gap-5">
@@ -200,6 +203,7 @@ export const PopupWindow: React.FC<{
                   inputType="date"
                   labelName={field.labelName}
                   labelPrompt={field.labelPrompt}
+                  defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                   labelStyles="text-base w-[10.5rem]"
                   onBlur={changeHandler}
                 />
@@ -211,6 +215,7 @@ export const PopupWindow: React.FC<{
             inputType="textarea"
             labelName="notes"
             labelPrompt="Note"
+            defaultValue={rowData["notes" as keyof typeof rowData] as string}
             labelStyles="text-base"
             onBlur={changeHandler}
           />
@@ -225,7 +230,7 @@ export const PopupWindow: React.FC<{
                   <Dropdown
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
-                    defaultValue={(rowData as any)[field.labelName]}
+                    defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     datalist={field.datalist}
                     onChange={changeHandler}
                     inputStyles="w-20 text-clip overflow-hidden"
