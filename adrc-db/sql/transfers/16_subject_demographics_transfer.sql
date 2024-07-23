@@ -11,7 +11,6 @@ SET
     hispanic                         = subject_demographic_hispanic,
     demographic_country_origin       = subject_demographic_histanic_country_origin,
     education_level                  = subject_demographic_education_level,
-    education_comment                = subject_demographic_education_comment,
     demographic_language_1           = subject_demographic_language_1,
     demographic_language_1_degree    = subject_demographic_language_1_degree,
     demographic_language_2           = subject_demographic_language_2,

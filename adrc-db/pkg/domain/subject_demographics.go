@@ -24,7 +24,6 @@ type SubjectDemographics struct {
 	HispanicCountryOrigin  NullString `tbl:"tbl_subject" json:"demographic_country_origin"`
 	EducationLevel         NullInt64  `tbl:"tbl_subject" json:"education_level"`
 	EducationHighest       NullString `tbl:"tbl_subject" json:"education_highest"`
-	EducationComment       NullString `tbl:"tbl_subject" json:"education_comment"`
 	Language1              NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	Language1Degree        NullString `tbl:"tbl_subject" json:"demographic_language_1_degree"`
 	Language2              NullString `tbl:"tbl_subject" json:"demographic_language_2"`

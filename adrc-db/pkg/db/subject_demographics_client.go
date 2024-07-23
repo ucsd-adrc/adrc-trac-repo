@@ -27,7 +27,6 @@ SELECT
 	demographic_country_origin,
 	education_level,
 	education_highest,
-	education_comment,
 	demographic_language_1,
 	demographic_language_1_degree,
 	demographic_language_2,
