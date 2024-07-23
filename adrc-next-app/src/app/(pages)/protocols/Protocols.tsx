@@ -221,7 +221,7 @@ export default function Protocols({
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto">
+    <main className="min-w-[640px] sm:overflow-auto relative">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
