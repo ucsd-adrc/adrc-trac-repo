@@ -348,6 +348,7 @@ export const DefaultSubjectDemographics = {
   hispanic: "",
   demographic_country_origin: "",
   education_level: "",
+  education_highest: "",
   education_comment: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",

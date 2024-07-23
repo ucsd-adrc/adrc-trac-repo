@@ -83,6 +83,7 @@ export const COMBOS = {
   clinical_impression_options: "combo_clinical_impression_options",
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
+  education_level: "combo_education_level",
 } as const;
 
 export const MAIN_PAGES = {
