@@ -165,7 +165,7 @@ export default function FormField({
             (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
           }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
-          max={inputType === "date" ? new Date().toISOString().substring(0, 10) : undefined}
+          max={inputType === "date" ? new Date().toISOString().split("T")[0] : undefined}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}
