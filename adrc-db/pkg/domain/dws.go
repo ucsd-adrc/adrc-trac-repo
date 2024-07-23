@@ -53,6 +53,13 @@ type DWSAccessor interface {
 	FetchDWSSubjectReferred(id int64) ([]DWSSubjectReferred, error)
 }
 
+func GetSUBDWSRenderer(Sub_Dws []DWSSubjectReferred) render.Renderer {
+	return &getRenderer[DWSSubjectReferred]{
+		Data:           Sub_Dws,
+		HTTPStatusCode: 200,
+	}
+}
+
 func GetDWSRenderer(Dwses []DWS) render.Renderer {
 	return &getRenderer[DWS]{
 		Data:           Dwses,

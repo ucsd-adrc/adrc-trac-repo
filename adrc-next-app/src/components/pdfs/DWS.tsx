@@ -52,17 +52,18 @@ const styles = StyleSheet.create({
     color: "darkblue",
     borderColor: "#bfbfbf",
     padding: 5,
+    fontSize: 8,
   },
   tableHeader: {
     backgroundColor: "#f0f0f0",
     color: "darkblue",
     fontWeight: "bold",
+    fontSize: 8,
   },
 });
 
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
   const currentDate = new Date().toLocaleDateString();
-  console.log(protocol_data);
   return (
     <Document>
       <Page size="A4" style={styles.page}>

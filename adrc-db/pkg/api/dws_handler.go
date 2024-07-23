@@ -2,7 +2,6 @@ package api
 
 import (
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -55,12 +54,20 @@ func (a *DWSHandler) GetDWS(w http.ResponseWriter, r *http.Request) {
 func (a *DWSHandler) GetDWSSubjectReferred(w http.ResponseWriter, r *http.Request) {
 	idParam := chi.URLParam(r, dwsIdUrlParam)
 	dwsRefID, err := strconv.Atoi(idParam)
-	data, err := a.dwsClient.FetchDWSSubjectReferred(int64(dwsRefID))
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", dwsIdUrlParam, idParam)))
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(data)
+	data, err := a.dwsClient.FetchDWSSubjectReferred(int64(dwsRefID))
+	if err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetSUBDWSRenderer([]domain.DWSSubjectReferred{}))
+			return
+		}
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetSUBDWSRenderer(data))
 }

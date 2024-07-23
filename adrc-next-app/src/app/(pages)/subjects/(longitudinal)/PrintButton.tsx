@@ -11,11 +11,11 @@ export function PrintButton({ subject_id }: { subject_id: number }) {
   const [data, setData] = useState<DWSData>(DefaultDWSData);
   const filename = `DWS_${current_datestr}.pdf`;
 
-  const [protocol_data, protocol_setData] = useState<ProtocolAssignedData>(DefaultProtocolAssignedData);
+  const [protocol_data, protocol_setData] = useState<ProtocolAssignedData[]>([DefaultProtocolAssignedData]);
 
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.Protocol_DWS, DefaultProtocolAssignedData).then((responseData) =>
-      protocol_setData(responseData[0]),
+      protocol_setData(responseData),
     );
   }, [subject_id]);
 
@@ -27,7 +27,7 @@ export function PrintButton({ subject_id }: { subject_id: number }) {
     <div>
       {/* Render PDF in real-time */}
       <PDFViewer width="1600px" height="1080px">
-        <DWS data={data} protocol_data={[protocol_data]} />
+        <DWS data={data} protocol_data={protocol_data} />
       </PDFViewer>
     </div>
     /*
