@@ -84,7 +84,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   type ALLOWED_CONTACTS_TABS = keyof typeof CONTACT_TABS;
 
   return (
-    <div className="my-5 space-y-5">
+    <div className="my-5 space-y-5 mt-[300px]">
       <Navigator<ALLOWED_CONTACTS_TABS>
         defaultTab={"Subject"}
         tabMappings={CONTACT_TABS}

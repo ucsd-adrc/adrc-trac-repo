@@ -74,7 +74,8 @@ const subjectSearchList = useMemo(
     } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, params: params };
 
   return (
-    <section id="subjectAssignTable">
+
+    <section className="mt-[270px]" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
           {last_non_empty_index !== null && (
