@@ -102,7 +102,7 @@ function Header({
             labelStyles="text-sm"
             inputStyles="text-sm"
             className="flex flex-1 gap-0"
-            placeholder="Search by Name"
+            placeholder="Search by First/Middle/Last Name or TRACID"
             datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
