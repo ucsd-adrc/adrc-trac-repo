@@ -24,7 +24,7 @@ export const RecruitmentPopUp: React.FC<{
         <div className="flex flex-row gap-5">
           <FormField
             inputType="text"
-            labelName="physicianName"
+            labelName="clinicianName"
             labelPrompt="Name"
             labelStyles="w-[13rem] text-sm"
             // defaultValue={rowData.}

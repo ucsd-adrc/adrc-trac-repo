@@ -20,7 +20,7 @@ type Participant struct {
 	ReferralIsNonProfCombo                                   NullString `json:"referral_is_nonprof_combo"`
 	InitialContactDate                                       NullDate   `json:"initial_contact_date"`
 	FacilitatingProgramCombo                                 NullString `json:"facilitating_program_combo"`
-	ReferringPhysicianName                                   NullString `json:"referring_physician_name"`
+	ReferringClinicianName                                   NullString `json:"referring_clinician_name"`
 	ReferralComments                                         NullString `json:"referral_comments"`
 	ContactType                                              NullString `json:"contact_type"`
 	PrimaryEmail                                             NullString `json:"email_primary"`

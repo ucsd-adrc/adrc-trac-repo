@@ -431,19 +431,19 @@ export const CHECK_OPTIONS_PROCEDURES_MAP_OTHER = ({ require_other }: { require_
 
 export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
   is_active,
-  has_physician,
+  has_clinician,
   is_from_ucsd,
   is_from_adrc,
   is_promotora,
 }: {
   is_active: boolean;
-  has_physician: boolean;
+  has_clinician: boolean;
   is_from_ucsd: boolean;
   is_from_adrc: boolean;
   is_promotora: boolean;
 }) => ({
   is_active: { label: "Active", checked: is_active },
-  has_physician: { label: "Physician", checked: has_physician },
+  has_clinician: { label: "Clinician", checked: has_clinician },
   is_from_ucsd: { label: "UCSD", checked: is_from_ucsd },
   is_from_adrc: { label: "ADRC", checked: is_from_adrc },
   is_promatora: { label: "Promotora", checked: is_promotora },

@@ -9,7 +9,7 @@ ADD COLUMN wants_neuropsych                                    VARCHAR(255),
 ADD COLUMN feedback_to                                         VARCHAR(255),
 ADD COLUMN feedback_by_email                                   VARCHAR(255),
 ADD COLUMN release_records_signed                              VARCHAR(255),
-ADD COLUMN release_records_physician                           VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN release_records_clinician                           VARCHAR(255), --take a look later, docs want timestamp
 ADD COLUMN uds_enrollment_date                                 DATE,
 ADD COLUMN uds_last_visit_date                                 DATE,
 ADD COLUMN uds_next_date                                       DATE,
