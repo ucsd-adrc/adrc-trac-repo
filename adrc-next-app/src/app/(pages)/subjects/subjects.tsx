@@ -52,8 +52,9 @@ function Header({
           const subjectName = getSubjectSearchName(subject);
           return (
             <option
-              key={`${subjectName} ${subject.informant_name}`}
-              value={`${subjectName} - Informant: ${subject.informant_name}`}
+              key={`${subjectName}`}
+              value={`${subjectName}`}
+              label={subject.informant_name && `[Informant: ${subject.informant_name}]`}
             />
           );
         })}
