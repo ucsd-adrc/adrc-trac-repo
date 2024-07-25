@@ -94,8 +94,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
   } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5">
-      <div className="mb-2 rounded border border-black bg-white p-4">
+    <div className="flex w-full flex-col py-5 mt-[270px]">
+      <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitude Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">

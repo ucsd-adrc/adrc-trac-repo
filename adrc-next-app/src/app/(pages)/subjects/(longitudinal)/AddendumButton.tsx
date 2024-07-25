@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { PDFDownloadLink } from "@react-pdf/renderer";
-import NACCForm from "@/components/pdfs/Longitudinal_Addenum";
 import { PDFViewer } from "@react-pdf/renderer";
 import { ENDPOINTS } from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
 import { AddendumData, DefaultAddendumData } from "@/lib/types";
+import AddenumPDF from "@/components/pdfs/ADRCContactInformation";
 
 export function AddendumButton({ subject_id }: { subject_id: number }) {
   const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
@@ -17,7 +17,7 @@ export function AddendumButton({ subject_id }: { subject_id: number }) {
 
   return (
     <div>
-      <PDFDownloadLink document={<NACCForm data={data} />} fileName={filename}>
+      <PDFDownloadLink document={<AddenumPDF />} fileName={filename}>
         {({ blob, url, loading, error }) => (
           // Conditionally render based on loading state
           <section id="PrintButtons" className="flex justify-start">
