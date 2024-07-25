@@ -51,14 +51,6 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "initial_contact_date",
-      header: "Initial Contact",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
-    },
-    {
       accessorKey: "subject_id_display",
       header: "Subject ID #",
       accessorFn: (row) => row.subject_id,
