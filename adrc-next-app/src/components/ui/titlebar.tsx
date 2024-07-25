@@ -11,7 +11,7 @@ export default function Titlebar() {
   return (
     <>
       <h1>Current tab is readonly: {isReadonlyTab ? "yes" : "no"}</h1>
-      <nav className="bg-gunmetal py-4 bg-blend-darken">
+      <nav className="fixed top-0 z-[1000] h-[60px] min-w-full bg-gunmetal py-4 bg-blend-darken">
         <ol className="container flex gap-3">
           {Object.entries(authPages).map(([page, href]) => {
             const isActive = pathname == href;

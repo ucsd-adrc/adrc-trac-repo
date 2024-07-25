@@ -4,8 +4,8 @@ import { ContactsLogData } from "@/lib/types";
 
 export const ContactsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: ContactsLogData;
-}> = ({ changeHandler, newRow }) => {
+  rowData: ContactsLogData;
+}> = ({ changeHandler, rowData }) => {
   return (
     <div className="flex flex-col space-y-3">
       <FormField
@@ -14,7 +14,7 @@ export const ContactsLogPopup: React.FC<{
         labelPrompt="Username"
         labelStyles="text-base text-black"
         className="grid gap-1"
-        defaultValue={newRow.username}
+        defaultValue={rowData.username}
         onBlur={changeHandler}
         readOnly
       />

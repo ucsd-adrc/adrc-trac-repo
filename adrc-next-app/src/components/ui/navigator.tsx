@@ -55,7 +55,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
     tabClasses,
     isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
-  className = cn("flex bg-charcoal", className ? className : " ");
+  className = cn("flex bg-charcoal fixed mt-[14rem] h-[40px] w-full left-0 right-0", className ? className : " ");
   currTabClass = cn(
     currTabClass,
     "border-b-pearl",
@@ -66,7 +66,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 
   return (
     <section>
-      <ul className={className}>
+        <ul className={className}>
         {Object.keys(tabMappings)
           .filter((tab) => tab)
           .map((tab) => (

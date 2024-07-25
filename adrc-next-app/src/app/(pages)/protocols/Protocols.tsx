@@ -19,7 +19,7 @@ import { ProtocolSubjects } from "./ProtocolSubjects";
 import { ALLOWED_PROTOCOL_TABS, COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState, useComboData } from "@/lib/hooks";
-import { ProtocolData, StaffData } from "@/lib/types";
+import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 
@@ -92,7 +92,6 @@ function Header({
       <div className="flex flex-col flex-wrap gap-3">
         <div className="flex flex-1 flex-row gap-3">
           <FormField
-            readOnly
             inputType="text"
             labelName="title"
             labelPrompt="Formal Protocol Title"
@@ -104,7 +103,6 @@ function Header({
             onKeyDown={changeHandler}
           />
           <FormField
-            readOnly
             inputType="text"
             labelName="abbreviation"
             labelPrompt="Working Protocol Title"
@@ -183,16 +181,17 @@ export default function Protocols({
   protocollist,
   initialIndex,
   staffList,
+  subjectList,
 }: {
   protocollist: ProtocolData[];
   initialIndex: number;
   staffList: StaffData[];
+  subjectList: SubjectData[];
 }) {
   const [protocolList, setProtocolList] = useState(protocollist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
 
-  // handle setting data
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -210,11 +209,18 @@ export default function Protocols({
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
     "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
-    "Protocol Subjects": () => <ProtocolSubjects protocol_id={currProtocol.id} />,
+    "Protocol Subjects": () => (
+      <ProtocolSubjects
+        protocol_id={currProtocol.id}
+        currProtocol={currProtocol}
+        subjectList={subjectList}
+        key={currProtocol.id}
+      />
+    ), 
   } as const;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto">
+    <main className="min-w-[640px] sm:overflow-auto relative">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}

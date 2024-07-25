@@ -23,7 +23,7 @@ type SubjectReferred struct {
 	AdrcId                 NullInt64  `tbl:"tbl_subject" json:"adrcid" validate:"omitempty"`
 	InitialContactDate     NullDate   `tbl:"tbl_recruitment" json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceCombo    NullString `tbl:"tbl_subject_referred" json:"referral_source_combo" validate:"omitempty"`
-	ReferringPhysicianName NullString `tbl:"tbl_recruitment" json:"referring_physician_name"`
+	ReferringClinicianName NullString `tbl:"tbl_recruitment" json:"referring_clinician_name"`
 	HispanicStatus         NullString `tbl:"tbl_subject" json:"hispanic"`
 	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
