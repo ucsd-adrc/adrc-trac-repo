@@ -41,7 +41,7 @@ function Header({
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
-      <datalist id="subjectSearchList">
+      <datalist id="protocolSearchList">
         {protocolList.map((protocol) => (
           <option
             key={protocol.id}
