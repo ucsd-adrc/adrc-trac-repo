@@ -43,7 +43,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
 
   console.log(subjectDemographicData);
   return (
-    <div className="my-5 lg:flex">
+    <div className="my-5 lg:flex mt-[300px]">
       <div className="w-full lg:flex">
         <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 text-base font-bold">General Demographics</div>
@@ -207,6 +207,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Education Years:"
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-10 text-sm border shadow-sm"
+                pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
                 className="flex-2 flex"

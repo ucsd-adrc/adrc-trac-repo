@@ -84,7 +84,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   type ALLOWED_CONTACTS_TABS = keyof typeof CONTACT_TABS;
 
   return (
-    <div className="my-5 space-y-5">
+    <div className="my-5 space-y-5 mt-[300px]">
       <Navigator<ALLOWED_CONTACTS_TABS>
         defaultTab={"Subject"}
         tabMappings={CONTACT_TABS}
@@ -409,12 +409,12 @@ export function PopupWindow({
               </div>
               <div className="flex flex-col">
                 <FormField
-                  inputType="text"
+                  inputType="textarea"
                   labelName="comment"
                   labelPrompt="Comment"
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  inputStyles="w-full text-sm border shadow-sm"
+                  inputStyles="w-full min-h-[5rem] text-sm border shadow-sm"
                   labelStyles="w-[7rem] text-sm pr-3"
                   defaultValue={currContacts["comment"]}
                   className="flex flex-1"
