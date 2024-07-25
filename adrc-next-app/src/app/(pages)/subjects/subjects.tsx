@@ -52,9 +52,12 @@ function Header({
           const subjectName = getSubjectSearchName(subject);
           return (
             <option
-              key={`${subjectName}`}
-              value={`${subjectName}`}
-              label={subject.informant_name && `[Informant: ${subject.informant_name}]`}
+              key={subject.id}
+              value={subjectName}
+              label={
+                (subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
+                (subject.informant_name ? `[Informant: ${subject.informant_name}]` : "")
+              }
             />
           );
         })}
@@ -108,7 +111,7 @@ function Header({
             labelStyles="text-sm"
             inputStyles="text-sm"
             className="flex flex-1 gap-0"
-            placeholder="Search by Subject Name / Informant Name / TRACID"
+            placeholder="Search by Subject Name / Informant Name / TRACID / LONGID"
             datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
