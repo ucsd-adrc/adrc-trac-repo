@@ -43,7 +43,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
 
   console.log(subjectDemographicData);
   return (
-    <div className="my-5 lg:flex mt-[300px]">
+    <div className="my-5 mt-[300px] lg:flex">
       <div className="w-full lg:flex">
         <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 text-base font-bold">General Demographics</div>
@@ -247,20 +247,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelStyles="ml-5 w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm"
               defaultValue={subjectDemographicData.education_comment}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
-              className="flex flex-1"
-            />
-          </div>
-
-          <div className="flex">
-            <FormField
-              inputType="date"
-              labelName="agreements_last_reviewed"
-              labelPrompt="Agreements last reviewed:"
-              labelStyles="w-fit text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.agreements_last_reviewed}
               onKeyDown={changeHandler}
               onBlur={changeHandler}
               className="flex flex-1"
