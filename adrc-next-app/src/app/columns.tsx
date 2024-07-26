@@ -50,7 +50,7 @@ export function ProtocolSubjectColumns({
     },
     {
       accessorKey: "subject_id_display",
-      header: "Subject ID #",
+      header: "ADRCID #",
       accessorFn: (row) => row.subject_id,
     },
     {

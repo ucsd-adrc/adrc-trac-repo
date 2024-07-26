@@ -64,10 +64,10 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     readOnly
                     inputType="number"
                     labelName="id"
-                    labelPrompt="Subject ID:"
+                    labelPrompt="TRACID:"
                     labelStyles="w-max"
                     inputStyles="w-[5rem] border-2 border-grey"
-                    defaultValue={Adrcid.adrcid}
+                    defaultValue={Adrcid.id}
                     disabled={true}
                   />
                   <FormField
@@ -208,13 +208,13 @@ export function ProtocolsAssigned({
       last_non_empty_index = index;
     }
   });
-    const popupParams: {
-      togglePopup?: (show: boolean) => void;
-      protocolDropdown: { [key: number]: string };
-      subjectID: number;
-      params: { queryBy: string };
-    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
-  
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+
   return (
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
@@ -257,7 +257,7 @@ export function ProtocolsAssigned({
           defaultData={ProtocolAssignedData}
           endpoint={ENDPOINTS.subject_referred}
           subjectID={subject_id}
-          component={ProtocolPopUp} 
+          component={ProtocolPopUp}
           componentParams={popupParams}
           usePopup={true}
           customAddHoverText="add protocol"

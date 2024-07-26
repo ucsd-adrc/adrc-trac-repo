@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     width: 100,
   },
-  yesNoInputBox:{
+  yesNoInputBox: {
     borderWidth: 1,
     borderColor: "black",
     borderStyle: "solid",
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     padding: 5,
     fontSize: 10,
     marginLeft: 10,
-  }
+  },
 });
 
 function calculateAgeOfDeath(dob: string, dod: string): number | string {
@@ -131,42 +131,42 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             <View style={styles.inputBox}>
               <Text>{ParticpantData.first_name}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Middle Name:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Middle Name:</Text>
             <View style={styles.inputBox}>
               <Text>{ParticpantData.middle_name}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Last Name:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Last Name:</Text>
             <View style={styles.inputBox}>
               <Text>{ParticpantData.last_name}</Text>
             </View>
           </View>
           <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Subject ID:</Text>
+            <Text style={styles.smallerLabel}>TRACID:</Text>
             <View style={styles.inputBox}>
               <Text>{ParticpantData.id}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>ADRC ID:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>ADRC ID:</Text>
             <View style={styles.inputBox_fixed}>
               <Text>{ParticpantData.adrcid}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Date of Birth:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Date of Birth:</Text>
             <View style={styles.inputBox_fixed}>
               <Text>{new Date(ParticpantData.dob).toLocaleDateString()}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Age:</Text>
-            <View style={[styles.inputBox_fixed, {width: 30}]}>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Age:</Text>
+            <View style={[styles.inputBox_fixed, { width: 30 }]}>
               <Text>{age}</Text>
             </View>
           </View>
 
-          <View style={[styles.row, {justifyContent: "space-between"}]}>
-            <View style = {{flexDirection: "row", width: 260}}>
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>Hispanic? If yes, origin:</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.hispanic}</Text>
               </View>
             </View>
-            <View style = {{flexDirection: "row", width: 260}}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>Origin:</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.demographic_country_origin}</Text>
@@ -174,14 +174,14 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             </View>
           </View>
 
-          <View style={[styles.row, {justifyContent:"space-between"}]}>
-            <View style = {{flexDirection: "row", width: 260}}>
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>Education:</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.education_level}</Text>
               </View>
             </View>
-            <View style = {{flexDirection: "row", width: 260}}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>Language of Testing:</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.demographic_language_testing}</Text>
@@ -199,7 +199,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               {/* Input for "Discovered ADRC Through" */}
               <Text>{ParticpantData.referral_source_combo}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Discovered ADRC Through Non-Professional:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Discovered ADRC Through Non-Professional:</Text>
             <View style={styles.inputBox}>
               {/* Input for "Discovered ADRC Through non-prof" */}
               <Text>{ParticpantData.referral_is_nonprof_combo}</Text>
@@ -217,7 +217,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               {/* Input for "Inquiry Facilitated By" */}
               <Text>{ParticpantData.facilitating_program_combo}</Text>
             </View>
-            <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>Referring Physician:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Referring Physician:</Text>
             <View style={styles.inputBox}>
               {/* Input for "Referring Physician" */}
               <Text>{ParticpantData.referring_physician_name}</Text>
@@ -245,50 +245,50 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           {/* Subjects Section */}
           <Text style={styles.label_ex}>Contact-Subject</Text>
           <View style={styles.box}>
-            <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Initial Contact Date:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.initial_contact_date}</Text>
                 </View>
               </View>
-              <View style = {{flexDirection: "row", width: 250}}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.contact_type}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.tel_home}</Text>
                 </View>
               </View>
-              <View style = {{flexDirection: "row", width: 250}}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.tel_work}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Mobile Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.tel_mobile}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Subject Email 1:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.email_primary}</Text>
                 </View>
               </View>
-              <View style = {{flexDirection: "row", width: 250}}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Subject Email 2:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.email_secondary}</Text>
@@ -300,55 +300,55 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           {/* Informat Section */}
           <Text style={styles.label_ex}>Contact-Informat</Text>
           <View style={styles.box}>
-            <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Initial Contact Date:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.initial_contact_date}</Text>
                 </View>
               </View>
-              <View style = {{flexDirection: "row", width: 250}}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.contact_type}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent:"space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.tel_home}</Text>
                 </View>
               </View>
-              <View style = {{flexDirection: "row", width: 250}}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.tel_work}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent:"space-between"}]}>
-              <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Follow ups Mobile Phone #:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.tel_mobile}</Text>
                 </View>
               </View>
             </View>
-            <View style={[styles.row, {justifyContent:"space-between"}]}>
-               <View style = {{flexDirection: "row", width: 250}}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Informant Email 1:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.email_primary}</Text>
                 </View>
-                </View>
-                 <View style = {{flexDirection: "row", width: 250}}>
+              </View>
+              <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Informant Email 2:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.email_secondary}</Text>
                 </View>
-                </View>
+              </View>
             </View>
           </View>
         </View>
@@ -356,63 +356,63 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
         {/* Cognitive Hx*/}
         <Text style={styles.label_ex}>Medical Hx</Text>
         <View style={styles.box}>
-          <View style={[styles.row, {justifyContent: "space-between"}]}>
-            <View style={{flexDirection: "row", width: 260}}>
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>ADRC Visit # (most recent):</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.adrc_visit}</Text>
               </View>
             </View>
-            <View style={{flexDirection: "row", width: 260}}>
+            <View style={{ flexDirection: "row", width: 260 }}>
               <Text style={styles.smallerLabel}>Date:</Text>
               <View style={styles.inputBox}>
                 <Text>{ParticpantData.visit_date}</Text>
               </View>
             </View>
           </View>
-          <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <Text style={styles.smallerLabel}>MMSE:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.mmse}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>MoCA:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.moca}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>MoCA MIS:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.moca_mis}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>T-MoCA:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.t_moca}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>DRS:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.drs}</Text>
-              </View>
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <Text style={styles.smallerLabel}>MMSE:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.mmse}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.moca}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA MIS:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.moca_mis}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>T-MoCA:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.t_moca}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>DRS:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.drs}</Text>
+            </View>
           </View>
-          <View style={[styles.row, {justifyContent: "space-between"}]}>
-              <Text style={styles.smallerLabel}>CDR:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.cdr_glob}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>LM-I:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.lm_immediate_recall}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>LM-D:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.lm_delayed_recall}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>CS-I:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.cs_immediate_recall}</Text>
-              </View>
-              <Text style={[styles.smallerLabel, {paddingLeft: 10}]}>CS-D:</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.cs_delayed_recall}</Text>
-              </View>
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <Text style={styles.smallerLabel}>CDR:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.cdr_glob}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-I:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.lm_immediate_recall}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-D:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.lm_delayed_recall}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-I:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.cs_immediate_recall}</Text>
+            </View>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-D:</Text>
+            <View style={styles.inputBox}>
+              <Text>{ParticpantData.cs_delayed_recall}</Text>
+            </View>
           </View>
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Subjective Complaint Date:</Text>
@@ -456,13 +456,13 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
         <Text style={styles.label_ex}>Medical Hx</Text>
         <View style={styles.box}>
           {/* Header Row */}
-          <View style={{flexDirection: "row", marginBottom: 5}}>
-            <Text style={{fontSize: 10, width: 140}}>Condition</Text>
-            <Text style={{fontSize: 10, width: 35, marginLeft: 8}}>Yes/No</Text>
-            <Text style={{fontSize: 10, marginLeft: 12}}>Details</Text>
+          <View style={{ flexDirection: "row", marginBottom: 5 }}>
+            <Text style={{ fontSize: 10, width: 140 }}>Condition</Text>
+            <Text style={{ fontSize: 10, width: 35, marginLeft: 8 }}>Yes/No</Text>
+            <Text style={{ fontSize: 10, marginLeft: 12 }}>Details</Text>
           </View>
           {/* Stroke */}
-          <View style={{flexDirection:"row", alignItems:"flex-end", marginBottom: 5}}>
+          <View style={{ flexDirection: "row", alignItems: "flex-end", marginBottom: 5 }}>
             <Text style={styles.conditionLabel}>{/* Condition: */} Stroke</Text>
             <View style={styles.yesNoInputBox}>
               {/* Yes/No for Stroke */}
@@ -475,7 +475,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           {/* Cancer */}
-          <View style={{flexDirection:"row", alignItems:"flex-end", marginBottom: 5}}>
+          <View style={{ flexDirection: "row", alignItems: "flex-end", marginBottom: 5 }}>
             <Text style={styles.conditionLabel}>{/* Condition: */} Cancer</Text>
             <View style={styles.yesNoInputBox}>
               {/* Yes/No for Cancer */}
@@ -488,7 +488,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           {/* Insulin Dependent Diabetes */}
-          <View style={{flexDirection:"row", alignItems:"flex-end", marginBottom: 5}}>
+          <View style={{ flexDirection: "row", alignItems: "flex-end", marginBottom: 5 }}>
             <Text style={styles.conditionLabel}>{/* Condition: */} Insulin Dependent Diabetes</Text>
             <View style={styles.yesNoInputBox}>
               {/* Yes/No for Insulin Dependent Diabetes */}
@@ -497,7 +497,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           {/* Head Trauma */}
-          <View style={[styles.row, {alignItems:"flex-end"}]}>
+          <View style={[styles.row, { alignItems: "flex-end" }]}>
             <Text style={styles.conditionLabel}>{/* Condition: */} Head Trauma</Text>
             <View style={styles.yesNoInputBox}>
               {/* Yes/No for Head Trauma */}
@@ -553,10 +553,10 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
         <Text style={styles.label}>Treatments</Text>
         <View style={styles.box}>
           {/* Header Row */}
-          <View style={{flexDirection: "row", marginBottom: 5}}>
-            <Text style={{fontSize: 10, width: 140}}>Condition</Text>
-            <Text style={{fontSize: 10, width: 35, marginLeft: 8}}>Yes/No</Text>
-            <Text style={{fontSize: 10, marginLeft: 12}}>Details</Text>
+          <View style={{ flexDirection: "row", marginBottom: 5 }}>
+            <Text style={{ fontSize: 10, width: 140 }}>Condition</Text>
+            <Text style={{ fontSize: 10, width: 35, marginLeft: 8 }}>Yes/No</Text>
+            <Text style={{ fontSize: 10, marginLeft: 12 }}>Details</Text>
           </View>
 
           <View>
@@ -579,7 +579,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             {/* Symptomatic */}
 
             <View style={styles.row}>
-              <Text style={[styles.conditionLabel, {paddingLeft: 3}]}>{/* Treatment: */}Symptomatic</Text>
+              <Text style={[styles.conditionLabel, { paddingLeft: 3 }]}>{/* Treatment: */}Symptomatic</Text>
               <View style={styles.yesNoInputBox}>
                 {/* Family Hx of Dementia */}
                 <Text>{ParticpantData.ad_symptomatic}</Text>
@@ -594,17 +594,17 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           {/* Family Hx */}
           <Text style={styles.label}>Family Hx</Text>
           <View style={styles.box}>
-            <View style={{flexDirection:"row", alignItems:"center", marginBottom: 5}}>
-            {/* Family Hx of Dementia and PD */}
-            <Text style={styles.conditionLabel}>{/* Consents: */}Family Hx of AD or Dementia</Text>
-              <View style={[styles.yesNoInputBox,{marginLeft: 0}]}>
+            <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 5 }}>
+              {/* Family Hx of Dementia and PD */}
+              <Text style={styles.conditionLabel}>{/* Consents: */}Family Hx of AD or Dementia</Text>
+              <View style={[styles.yesNoInputBox, { marginLeft: 0 }]}>
                 {/* Family Hx of Dementia */}
                 <Text>{ParticpantData.ms_famhxad}</Text>
               </View>
               <View style={styles.inputBox}>
                 {/* Family Hx of PD */}
                 <Text>{ParticpantData.adhx_comment}</Text>
-            </View>
+              </View>
             </View>
           </View>
         </View>
