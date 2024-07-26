@@ -66,7 +66,7 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
             <div className="flex flex-row">
               <div className="w-8"></div>
               <div className="flex grow flex-col items-center">
-                <h2> Contacts Log </h2>
+                <h2> Communications Log </h2>
               </div>
               <button title="close" className="self-end rounded-3xl text-black " onClick={() => setOpen(false)}>
                 {" "}
@@ -182,7 +182,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <div className="space-y-2 py-5" key={recruitmentData.id}>
+    <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">

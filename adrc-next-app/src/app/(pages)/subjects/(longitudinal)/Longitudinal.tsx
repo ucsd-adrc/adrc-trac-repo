@@ -60,7 +60,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData, params);
 
   const comboTableNames = useMemo(
     () => [
@@ -88,11 +90,12 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     setLocalData?: (rowData: VisitsData) => void;
     clinicianDropdown: { [key: number]: string };
     subjectID: number;
-  } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID };
+    params: { queryBy: string };
+  } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5">
-      <div className="mb-2 rounded border border-black bg-white p-4">
+    <div className="flex w-full flex-col py-5 mt-[270px]">
+      <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitude Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">
@@ -426,6 +429,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultData={DefaultVisitsData}
             component={PopupWindow}
             componentParams={popupParams}
+            usePopup={true}
           />
         </div>
       </div>
