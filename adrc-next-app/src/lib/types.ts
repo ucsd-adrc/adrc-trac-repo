@@ -48,6 +48,7 @@ export const DefaultSubjectData = {
   long_id: 0,
   adrcid: 0,
   initials: "",
+  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -176,6 +177,9 @@ export const DefaultProtocolData = {
   end_date: "",
   title: "",
   abbreviation: "",
+  primary_contact_staff: "",
+  primary_investigator: "",
+  secondary_investigator: "",
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
