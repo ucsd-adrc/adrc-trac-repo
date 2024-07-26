@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
@@ -13,41 +13,54 @@ import { useChangeHandler } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Subject");
+  const prevContactType = useRef<string>("Subject");
+  const firstUpdate = useRef<boolean>(true);
   const [reload, setReload] = useState(true);
+  const contacts = useRef<{ [key: string]: ContactsData }>({
+    Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+    Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
+    "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
+  });
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
     ENDPOINTS.contacts,
   );
 
+  const updateContacts = (contact_type: string, contact_data: ContactsData) => {
+    contacts.current[contact_type] = contact_data;
+  };
+
   useEffect(() => {
     (async () => {
+      contacts.current = {
+        Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+        Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
+        "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
+      };
+
       const contactsInfo = await getDataByID(subjectID, ENDPOINTS.contacts, {
         ...DefaultContactsData,
         subject_id: subjectID,
       });
 
-      let changed = false;
       contactsInfo.forEach((contact) => {
-        if (contact.contact_type == contactType) {
-          setContactsData(contact);
-          changed = true;
-        }
+        updateContacts(contact.contact_type === "Next of Kin" ? "Autopsy Contact" : contact.contact_type, contact);
       });
 
-      if (!changed && contactType != "Close") {
-        setContactsData({
-          ...DefaultContactsData,
-          subject_id: subjectID,
-          contact_type: contactType,
-        });
-      }
-
-      if (reload == false) {
-        setReload(true);
-      }
+      setContactsData(contacts.current[contactType]);
     })();
-  }, [setContactsData, subjectID, reload]);
+  }, [setContactsData, subjectID]);
+
+  useEffect(() => {
+    if (!firstUpdate.current) {
+      updateContacts(prevContactType.current, contactsData);
+      setContactsData(contacts.current[contactType]);
+      prevContactType.current = contactType;
+    }
+
+    firstUpdate.current = false;
+  }, [contactType]);
 
   const CONTACT_TABS = {
     Subject: () => (
@@ -70,7 +83,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         changeHandler={changeHandler}
       />
     ),
-    "Autospy Contact": () => (
+    "Autopsy Contact": () => (
       <PopupWindow
         SetReload={setReload}
         subjectID={subjectID}
@@ -92,6 +105,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         selectionClass=""
         setReload={setReload}
         isContactsTab
+        setContactType={setContactType}
         id={Number(1)}
       />
     </div>
@@ -115,9 +129,11 @@ export function PopupWindow({
 }) {
   useEffect(() => {
     (async () => {
-      SetReload(false);
+      if (reload == false) {
+        SetReload(true);
+      }
     })();
-  }, [subjectID]);
+  }, [subjectID, reload]);
 
   return (
     <div className="flex w-2/3 flex-col gap-5">
