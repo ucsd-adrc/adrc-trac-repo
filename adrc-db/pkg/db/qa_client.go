@@ -11,6 +11,7 @@ const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_c
 const schedulingBeataViewname = `qry_scheduling_beata`
 const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
+const subjectLabPetViewname = `qry_subject_lab_pet`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -115,6 +116,25 @@ SELECT
 FROM 
 	%s
 `, consentAutopsyViewname)
+
+var subjectLabPet = fmt.Sprintf(`
+SELECT adrcid,
+    demographic_sex_at_birth,
+    age,
+    last_dx,
+    subject_id,
+    protocol_id,
+    scanned_date,
+    combo_scan_available,
+    combo_pet_image_type,
+    ref_subject_id,
+    ref_protocol_id,
+    title,
+    subject_referred_status_combo,
+    subject_referred_status_date
+FROM
+	%s
+`, subjectLabPetViewname)
 
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
