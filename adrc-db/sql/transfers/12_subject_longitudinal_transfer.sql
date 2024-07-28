@@ -10,7 +10,7 @@ SET
     feedback_to                                         =  subject_feedback_to,
     feedback_by_email                                   =  subject_feedback_by_email,
     release_records_signed                              =  subject_release_records_signed,
-    release_records_physician                           =  subject_release_records_physician,
+    release_records_clinician                           =  subject_release_records_physician,
     subject_status_adrc_xfer                            =  
     CASE 
         WHEN (src.subject_status_adrc_xfer = TRUE) THEN 'Yes'
@@ -22,7 +22,11 @@ SET
         WHEN (src.subject_status_adrc_xfer = TRUE) THEN 'Transferred to'
         ELSE NULL
     END,
-    subject_status_adrc_xfer_name                       =  src.subject_status_adrc_xfer_name,
+    subject_status_adrc_xfer_name                       =  
+    CASE
+        WHEN (src.subject_status_adrc_xfer_name = 'San Antonio ADRC') THEN 'South Texas Alzheimer''s Disease Center (San Antonio; Rio Grande Valley)'
+        ELSE src.subject_status_adrc_xfer_name
+    END,
     scheduling_notes                                    =  src."subject_demographic_in_other_UCSD_study_notes", 
     visit_notes                                         =  subject_visit_notes,
     informant                                           =  "Informant",

@@ -30,7 +30,7 @@ SELECT
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	A.referral_source_combo             AS referral_source_combo,
 	A.consent_date,
-	C.referring_physician_name          AS referring_physician_name
+	C.referring_clinician_name          AS referring_clinician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id

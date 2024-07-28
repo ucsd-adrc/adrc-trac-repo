@@ -18,7 +18,7 @@ type Longitudinal struct {
 	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
 	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
 	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
-	Release_records_physician                          NullString `tbl:"tbl_subject" json:"release_records_physician"`
+	Release_records_clinician                          NullString `tbl:"tbl_subject" json:"release_records_clinician"`
 	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
 	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
 	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`

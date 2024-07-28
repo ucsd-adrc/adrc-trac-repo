@@ -208,15 +208,14 @@ export function ProtocolsAssigned({
       last_non_empty_index = index;
     }
   });
-  const popupParams: {
-    togglePopup?: (show: boolean) => void;
-    protocolDropdown: { [key: number]: string };
-    subjectID: number;
-    params: { queryBy: string };
-  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
-
+    const popupParams: {
+      togglePopup?: (show: boolean) => void;
+      protocolDropdown: { [key: number]: string };
+      subjectID: number;
+      params: { queryBy: string };
+    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
   return (
-    <div className="m-5 space-y-3">
+    <div className="m-5 mt-[270px] space-y-3">
       <div id="protoAssignHeader" className="flex">
         {last_non_empty_index && (
           <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">

@@ -217,10 +217,10 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               {/* Input for "Inquiry Facilitated By" */}
               <Text>{ParticpantData.facilitating_program_combo}</Text>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Referring Physician:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Referring Clinician:</Text>
             <View style={styles.inputBox}>
-              {/* Input for "Referring Physician" */}
-              <Text>{ParticpantData.referring_physician_name}</Text>
+              {/* Input for "Referring Clinician" */}
+              <Text>{ParticpantData.referring_clinician_name}</Text>
             </View>
           </View>
           <View style={styles.row}>
@@ -298,7 +298,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           {/* Informat Section */}
-          <Text style={styles.label_ex}>Contact-Informat</Text>
+          <Text style={styles.label_ex}>Contact-Informant</Text>
           <View style={styles.box}>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
