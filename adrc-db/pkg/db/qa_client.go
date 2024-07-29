@@ -122,12 +122,12 @@ SELECT
 	adrcid,
 	demographic_sex_at_birth,
 	age,
-	last_dx,
+	CONCAT('"', last_dx, '"') AS last_dx,
 	subject_id,
 	lp_date_extracted,
 	protocol_id,
 	lp_ccs_extracted,
-	notes,
+	CONCAT('"', notes, '"') AS notes,
 	adrc_visit,
 	lp_CSFID,
 	lp_analyzed,
@@ -135,7 +135,7 @@ SELECT
 	lp_date_NCRAD_sent,
 	lp_date_local_lab_sent,
 	lp_date_scheduled,
-	protocol_title,
+	CONCAT('"', protocol_title, '"') AS protocol_title,
 	subject_referred_status_combo,
 	subject_referred_status_date
 FROM
