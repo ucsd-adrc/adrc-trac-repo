@@ -9,10 +9,10 @@ import { LabLpData } from "@/lib/types";
 
 export const LPPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: LabLpData;
+  rowData: LabLpData;
   protocolList: { [key: number]: string };
   clinicianList: { [key: number]: string };
-}> = ({ changeHandler, newRow, protocolList, clinicianList }) => {
+}> = ({ changeHandler, rowData, protocolList, clinicianList }) => {
   const comboTableNames = useMemo(() => [COMBOS.yes_no], []);
   const ENUM_COMBOS = useComboData(comboTableNames, true);
 
@@ -25,10 +25,11 @@ export const LPPopUp: React.FC<{
             labelPrompt="Protocol"
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
-            defaultValue={newRow.protocol_id}
+            defaultValue={rowData.protocol_id}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            byID
           />
         </div>
 
@@ -39,7 +40,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Date Scheduled"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.scheduled_date}
+            defaultValue={rowData.scheduled_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -51,7 +52,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Date Extracted"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.extracted_date}
+            defaultValue={rowData.extracted_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -64,7 +65,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="ADRC Visit"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.adrc_visit}
+            defaultValue={rowData.adrc_visit}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -77,7 +78,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="CC Extracted (99 = Unknown)"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.ccs_extracted}
+            defaultValue={rowData.ccs_extracted}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -90,7 +91,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="CSF ID"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.csf_sid}
+            defaultValue={rowData.csf_sid}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -102,7 +103,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Analyzed"
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
-            defaultValue={newRow.analyzed}
+            defaultValue={rowData.analyzed}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -116,7 +117,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="NCRAD Collected"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.ncrad_collected_date}
+            defaultValue={rowData.ncrad_collected_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -129,7 +130,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="NCRAD Sent"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.ncrad_sent_date}
+            defaultValue={rowData.ncrad_sent_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -142,7 +143,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Local Lab Sent"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.local_lab_send_date}
+            defaultValue={rowData.local_lab_send_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -153,7 +154,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Clinician"
             labelStyles="w-[13rem] text-sm"
             datalist={clinicianList}
-            defaultValue={newRow.clinician}
+            defaultValue={rowData.clinician}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -166,7 +167,7 @@ export const LPPopUp: React.FC<{
             labelPrompt="Notes"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.notes}
+            defaultValue={rowData.notes}
             onBlur={changeHandler}
             className="flex flex-1"
           />

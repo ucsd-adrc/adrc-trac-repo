@@ -11,77 +11,80 @@ export function PopUp({
   endpoint,
   defaultData,
   subjectID = 0,
-  scoreID,
+  rowID,
   component,
   componentParams,
-  toggleEdit
+  toggleEdit,
 }: {
   togglePopup: (show: boolean) => void;
-  setLocalData: (newRow: any) => void;
+  setLocalData: (rowData: any) => void;
   endpoint?: ValueOf<typeof ENDPOINTS>;
   defaultData?: any;
   subjectID?: number;
-  scoreID?: number;
+  rowID?: number;
   component?: React.FC<any>;
   componentParams?: any;
   toggleEdit?: (rowId: string) => void;
 }) {
   type RData = typeof defaultData;
-  
-  const [newRow, setNewRow] = useState<RData>({ ...defaultData, subject_id: subjectID });
+
+  const [rowData, setRowData] = useState<RData>({ ...defaultData, subject_id: subjectID });
 
   useEffect(() => {
-    const request = new Request(`${endpoint}/${subjectID}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-
-    if (scoreID !== undefined && !defaultData.score) {
-      fetch(request)
-      .catch((err) => console.error(err))
-      .then((res) => {
-        if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
-        } else {
-          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
-        }
-        return res ? res.json() : null;
-      })
-      .then(res_data => {
-        const matchedScore = res_data.data.find((score: any) => score.id === scoreID);
-        if (matchedScore) {
-          // Update newRow with matched score
-          setNewRow({ ...matchedScore, subject_id: subjectID,  });
-        }
+    if (rowID && !defaultData.score) {
+      const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
       });
+
+      fetch(request)
+        .catch((err) => console.error(err))
+        .then((res) => {
+          if (!res?.ok) {
+            console.error(
+              `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
+            );
+          } else {
+            console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+          }
+          return res ? res.json() : null;
+        })
+        .then((res_data) => {
+          const matchedScore = res_data.data.find((score: any) => score.id === rowID);
+          if (matchedScore) {
+            // Update rowData with matched score
+            setRowData({ ...matchedScore, subject_id: subjectID });
+          }
+        });
     }
-  }, [endpoint, subjectID, scoreID]);
+  }, [endpoint, subjectID, rowID]);
 
   const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-    const [fieldname, newVal] = parseEvent(newRow, event) as [keyof RData, RData[keyof RData]];
+    const [fieldname, newVal] = parseEvent(rowData, event) as [keyof RData, RData[keyof RData]];
     if (!fieldname) {
       return;
     }
 
     const newData = {
-      ...newRow,
+      ...rowData,
       [fieldname]: newVal,
     };
-    setNewRow(newData);
+    setRowData(newData);
   };
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
-    const request = new Request(`${endpoint}/${scoreID && scoreID !== 0 ? scoreID : ""}`, {
-      method: scoreID ? "PATCH" : "POST",
+    const request = new Request(`${endpoint}/${rowID && rowID !== 0 ? rowID : ""}`, {
+      method: rowID ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(newRow),
+      body:
+        rowID && rowID !== 0
+          ? JSON.stringify(Object.fromEntries(Object.entries(rowData).filter(([key]) => key !== "id")))
+          : JSON.stringify(rowData),
     });
 
     // push changes to db using passed in endpoint's PATCH handler
@@ -97,31 +100,30 @@ export function PopUp({
         }
         return res ? res.json() : null;
       })
-      .then(res_data => {
+      .then((res_data) => {
         if (res_data) {
           if ("data" in res_data) {
-            setLocalData({ ...newRow, ...res_data.data });
+            setLocalData({ ...rowData, ...res_data.data });
           } else if ("id" in res_data) {
-            setLocalData({ ...newRow, id: res_data.id });
+            setLocalData({ ...rowData, id: res_data.id });
           }
         } else {
-          setLocalData(newRow);
+          setLocalData(rowData);
         }
       });
 
-    if (toggleEdit !== undefined && scoreID){
-      toggleEdit(scoreID.toString())
+    if (toggleEdit !== undefined && rowID) {
+      toggleEdit(rowID.toString());
     }
     // Close the popup
     togglePopup(false);
   };
   const cancel = () => {
-    if (toggleEdit !== undefined && scoreID){
-      toggleEdit(scoreID.toString())
+    if (toggleEdit !== undefined && rowID) {
+      toggleEdit(rowID.toString());
     }
     // Close the popup
     togglePopup(false);
-    
   };
 
   return (
@@ -139,7 +141,7 @@ export function PopUp({
             <h4> *Customized Component Here* </h4>
           </div>
         ) : (
-          React.createElement(component, { changeHandler, newRow, scoreID, ...componentParams })
+          React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
         )}
 
         <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>

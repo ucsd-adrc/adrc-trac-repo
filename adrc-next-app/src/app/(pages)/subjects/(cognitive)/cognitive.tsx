@@ -1,23 +1,25 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect, Dispatch } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { PopupWindow } from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { CognitiveColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
 import { DefaultCognitiveData, CognitiveData } from "@/lib/types";
 import { useTableData } from "@/lib/hooks";
+import { Switch } from "@/components/ui/switch";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
   const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData);
+  const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
 
   return (
-    <div className="space-y-5 p-20">
+    <div className="space-y-5 p-20 mt-[200px]">
       <div className="flex justify-center">
         <h1>Cognitive Scores Summary</h1>
       </div>
       <div className="flex flex-col md:flex-row ">
         <DataTable<CognitiveData>
-          initialData={data}
+          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != 0) : data}
           columns={CognitiveColumns({})}
           endpoint={ENDPOINTS.score_bbl}
           editable={true}
@@ -25,13 +27,27 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           subjectID={subject_id}
           component={PopupWindow}
           usePopup={true}
+          readonlyRowDeterminer={({ yr_in_study }) => yr_in_study > 0}
         />
       </div>
       <div className="flex justify-center">
         <div className="flex space-x-4">
-          <button className="btn btn-padding self-end bg-black text-white ">Push to hide non-ADRC</button>
+          <AdrcToggle toggleState={toggleAdrcFilter} setToggleState={setToggleAdrcFilter} />
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdrcToggle({ toggleState, setToggleState }: { toggleState: boolean; setToggleState: Dispatch<boolean> }) {
+  return (
+    <div className="flex items-center space-x-2">
+      <Switch
+        checked={toggleState}
+        onCheckedChange={setToggleState}
+        className="!bg-black data-[state=checked]:!bg-blue-400"
+      />
+      <span>Toggle to hide non-ADRC</span>
     </div>
   );
 }

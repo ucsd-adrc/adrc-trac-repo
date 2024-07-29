@@ -58,7 +58,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <section className="w-full space-y-2">
+    <section className="w-full space-y-2 mt-[270px]">
       <div className="w-full rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Protocol Info</div>
         <div className="flex flex-col flex-wrap gap-5 pb-5 pt-3">

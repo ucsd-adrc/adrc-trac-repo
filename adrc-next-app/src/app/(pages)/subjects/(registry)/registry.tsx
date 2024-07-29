@@ -12,7 +12,7 @@ import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
-import { PrintButton } from "./PrintButton";
+import { AutopsyReportButton } from "./AutopsyReportButton";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
@@ -41,7 +41,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   return (
-    <div className="flex flex-col gap-2 py-5" key={registryData.id}>
+    <div className="flex flex-col gap-2 py-5 mt-[270px]" key={registryData.id}>
       {/* NAACCR */}
       <div className="rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Registry Profile</div>
@@ -206,7 +206,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <Dropdown
             labelName="demographic_study_partner"
-            labelPrompt="Study Partner is caregiver and agrees to contact for caregiver study"
+            labelPrompt="If caregiver, agreed to contact for caregiver study"
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_study_partner}
@@ -408,7 +408,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-[9rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -418,7 +418,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging_con}
-            inputStyles="w-[9rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -443,7 +443,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_saliva}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -453,7 +453,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_con}
-            inputStyles="w-[5rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[5rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -462,7 +462,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_saliva_note"
             labelPrompt="Saliva NOTE:"
             labelStyles="w-fit text-sm pr-3"
-            inputStyles="border shadow-sm"
+            inputStyles="text-sm border shadow-sm"
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_note}
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
@@ -476,7 +476,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_stool}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -486,7 +486,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_consent_tcd_pwv}
-            inputStyles="w-[10rem] text-clip overflow-hidden border shadow-sm"
+            inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -514,7 +514,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
               defaultValue={registryData.autopsy}
-              inputStyles="w-[9.3rem] text-clip overflow-hidden border shadow-sm"
+              inputStyles="w-[9.3rem] text-clip overflow-hidden border text-sm shadow-sm"
               onChange={changeHandler}
             />
           </div>
@@ -607,7 +607,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex flex-1 grid-flow-row flex-row items-center justify-center"
           />
           <div className="flex items-center justify-center">
-            <PrintButton subject_id={subjectID} />
+            <AutopsyReportButton subject_id={subjectID} />
           </div>
         </div>
       </div>

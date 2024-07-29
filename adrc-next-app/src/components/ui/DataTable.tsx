@@ -12,7 +12,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { CSSProperties, HTMLProps, useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
@@ -28,18 +28,22 @@ export default function DataTable<TData extends { id: number }>({
   subjectID,
   component,
   componentParams,
-  usePopup
+  readonlyRowDeterminer,
+  usePopup,
+  customAddHoverText,
 }: {
-  initialData: TData[]
-  columns: ColumnDef<TData, ValueOf<TData>>[]
-  endpoint?: ValueOf<typeof ENDPOINTS>
-  editable?: boolean
-  initialPageSize?: number
-  defaultData?: TData
-  subjectID?: number
-  component?: React.FC<any>
-  componentParams?: any
-  usePopup?: boolean
+  initialData: TData[];
+  columns: ColumnDef<TData, ValueOf<TData>>[];
+  endpoint?: ValueOf<typeof ENDPOINTS>;
+  editable?: boolean;
+  initialPageSize?: number;
+  defaultData?: TData;
+  subjectID?: number;
+  component?: React.FC<any>;
+  componentParams?: any;
+  usePopup?: boolean;
+  readonlyRowDeterminer?: (data: TData) => boolean;
+  customAddHoverText?: string,
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -50,7 +54,7 @@ export default function DataTable<TData extends { id: number }>({
   // tracks edit toggle state for rows
   const [editedRows, setEditedRows] = useState<{ [key: string]: boolean }>({});
   const [showPopup, setShowPopup] = useState(false);
-  const [currentEdit, setCurrentEdit] = useState<string | undefined>();
+  const [currentRowID, setCurrentRowID] = useState<string | undefined>();
 
   // separate states for tracking data (needed for proper saves and reverts)
   // * localData - tracks state of ColumnData within application only
@@ -85,8 +89,8 @@ export default function DataTable<TData extends { id: number }>({
         setServerData((old) => old.map<TData>((row, index) => (index === rowIndex ? localData[rowIndex] : row)));
       },
       toggleRowEdit: (rowId) => {
-        if (usePopup){
-          setShowPopup(true)
+        if (usePopup) {
+          setShowPopup(true);
         }
 
         setEditedRows((old) => ({
@@ -95,13 +99,13 @@ export default function DataTable<TData extends { id: number }>({
         }));
 
         // Keeps track of the row currently being edited
-        if (!currentEdit) {
-          setCurrentEdit(rowId)
+        if (!currentRowID) {
+          setCurrentRowID(rowId);
         }
         // if no rows are being edited then, set current edit to be undefined
         // there should supposedly only be one true mapping in editedRows
         else {
-          setCurrentEdit(undefined)
+          setCurrentRowID(undefined);
         }
       },
       updateLocalData: (rowIndex, columnId, value) => {
@@ -127,7 +131,7 @@ export default function DataTable<TData extends { id: number }>({
       endpoint: endpoint,
       editedRows: editedRows,
       serverData: serverData,
-      popUpMode: usePopup
+      popUpMode: usePopup,
     },
     getPaginationRowModel: initialPageSize ? getPaginationRowModel() : undefined,
     getSortedRowModel: getSortedRowModel(),
@@ -182,19 +186,24 @@ export default function DataTable<TData extends { id: number }>({
     };
   };
 
-  const handleSetLocalData = (newRow: TData) => {
-    if (editedRows[newRow.id]) {
+  const handleSetLocalData = (rowData: TData) => {
+    if (editedRows[rowData.id]) {
       const updatedData = localData.map((row) => {
-        if (row.id === newRow.id) {
-          return { ...newRow }; 
+        if (row.id === rowData.id) {
+          return { ...rowData };
         }
         return row; // Return unchanged row
       });
       setLocalData(updatedData); // Update localData with the modified array
+      setServerData(updatedData);
     } else {
-      setLocalData(localData.concat([newRow])); // Add newRow to localData
+      setLocalData(localData.concat([rowData])); // Add rowData to localData
+      setServerData(localData.concat([rowData]));
     }
   };
+
+  //sets the add button's hover text to a custom value if one is declared, if none declared then set to default "add row"
+  const addButtonHoverText = customAddHoverText == undefined ? "add row" : customAddHoverText;
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
@@ -236,11 +245,15 @@ export default function DataTable<TData extends { id: number }>({
             <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
               {row.getVisibleCells().map((cell) => (
                 <TableCell
-                  key={cell.id}
+                  key={cell.id + cell.getValue()}
                   className="whitespace-nowrap py-1"
                   style={{ ...getCommonPinningStyles(cell.column) }}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  {!readonlyRowDeterminer || cell.column.id !== "edit" || !readonlyRowDeterminer(row.original) ? (
+                    flexRender(cell.column.columnDef.cell, cell.getContext())
+                  ) : (
+                    <></>
+                  )}
                 </TableCell>
               ))}
             </TableRow>
@@ -311,22 +324,21 @@ export default function DataTable<TData extends { id: number }>({
         {editable && (
           <button
             type="button"
-            title="add row"
+            title= {addButtonHoverText}
             onClick={() => setShowPopup(true)}
             className="rounded border p-1 px-4 hover:bg-slate-50"
           >
             +
           </button>
         )}
-        { 
-          showPopup && (
-          <PopUp 
-            togglePopup={(show: boolean) => setShowPopup(show)} 
-            setLocalData={(newRow: TData) => handleSetLocalData(newRow)}
+        {showPopup && (
+          <PopUp
+            togglePopup={(show: boolean) => setShowPopup(show)}
+            setLocalData={(rowData: TData) => handleSetLocalData(rowData)}
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
-            scoreID={Number(currentEdit)}
+            rowID={Number(currentRowID)}
             component={component}
             componentParams={componentParams}
             toggleEdit={table.options.meta!.toggleRowEdit}

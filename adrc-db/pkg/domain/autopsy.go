@@ -29,7 +29,7 @@ type Autopsy struct {
 	WhereDied           NullString `json:"where_died" validate:"omitempty"`
 	DeathAutopsyNotes   NullString `json:"death_autopsy_notes" validate:"omitempty"`
 	PatientType         NullString `json:"patient_type"`
-	PatientTypeNote     NullString `json:"patient_type_note"`
+	PatientTypeNotes    NullString `json:"patient_type_notes"`
 	MortuaryPlans       NullString `json:"mortuary_plans"`
 }
 

@@ -6,10 +6,9 @@ import { LabPwvData } from "@/lib/types";
 
 export const PWVPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: LabPwvData;
+  rowData: LabPwvData;
   protocolList: { [key: number]: string };
-}> = ({ changeHandler, newRow, protocolList }) => {
-
+}> = ({ changeHandler, rowData, protocolList }) => {
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex flex-col gap-3 rounded border border-black bg-white p-4">
@@ -19,10 +18,11 @@ export const PWVPopUp: React.FC<{
             labelPrompt="Protocol"
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
-            defaultValue={newRow.protocol_id}
+            defaultValue={rowData.protocol_id}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            byID
           />
         </div>
 
@@ -33,7 +33,7 @@ export const PWVPopUp: React.FC<{
             labelPrompt="Date"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.test_date}
+            defaultValue={rowData.test_date}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -46,7 +46,7 @@ export const PWVPopUp: React.FC<{
             labelPrompt="ADRC Visit"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.adrc_visit}
+            defaultValue={rowData.adrc_visit}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -59,12 +59,11 @@ export const PWVPopUp: React.FC<{
             labelPrompt="Notes"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            defaultValue={newRow.notes}
+            defaultValue={rowData.notes}
             onBlur={changeHandler}
             className="flex flex-1"
           />
         </div>
-
       </div>
     </div>
   );

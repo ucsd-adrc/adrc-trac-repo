@@ -168,12 +168,18 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	dwsClient := db.NewDwsClient(msClient)
 	DWSHandler := NewDWSHandler(dwsClient, validate)
+	
+	addendumClient := db.NewAddendumClient(msClient)
+	addendumHandler := NewAddendumHandler(addendumClient, validate)
 
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
 	contactsLogClient := db.NewContactsLogClient(msClient)
 	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
+
+	adrcidClient := db.NewAdrcidClient(msClient)
+	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
 
 	r := chi.NewRouter()
 
@@ -477,6 +483,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{tbl_name}", comboTblHandler.GetComboTbl)
 	})
 
+	// Route for endpoint: /addendum
+	r.Route(AddendumRoute, func(r chi.Router) {
+		r.Get("/{id}", addendumHandler.GetAddendum)
+	})
 	// Route for endpoint: /Participant
 	r.Route(ParticipantRoute, func(r chi.Router) {
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
@@ -523,6 +533,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Post("/", contactsLogHandler.PostContactsLog)
 
 		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
+	})
+
+	// Route for endpoint: /adrcid
+	r.Route(AdrcidRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", adrcidHandler.GetAdrcid)
+
+		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
+
+		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
 	})
 
 	return r
