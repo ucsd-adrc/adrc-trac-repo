@@ -42,17 +42,8 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_id",
       header: "Subject",
-<<<<<<< Updated upstream
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: subjectSearchList,
-        byID: true,
-=======
       accessorFn: (row) => {
         return subjectSearchList[row.subject_id];
->>>>>>> Stashed changes
       },
     },
     {
