@@ -127,8 +127,6 @@ SELECT adrcid,
     scanned_date,
     combo_scan_available,
     combo_pet_image_type,
-    ref_subject_id,
-    ref_protocol_id,
     title,
     subject_referred_status_combo,
     subject_referred_status_date
@@ -169,6 +167,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
+	case reflect.TypeOf(domain.QrySubjectLabPet{}):
+		query = subjectLabPet
 	}
 
 	return client.DBClient.DB().Select(dest, query)

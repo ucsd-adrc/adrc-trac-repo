@@ -14,7 +14,7 @@ type QrySubjectLabPet struct {
 	DateScanned              NullDate   `json:"scanned_date"`
 	ImageAvailable           NullString `json:"combo_scan_available"`
 	ImageType                NullString `json:"combo_pet_image_type"`
-	ProtocolTitle            NullString `json:"protocol_title"`
+	ProtocolTitle            NullString `json:"title"`
 	StatusCombo              NullString `json:"subject_referred_status_combo"`
 	StatusDate               NullDate   `json:"subject_referred_status_date"`
 }

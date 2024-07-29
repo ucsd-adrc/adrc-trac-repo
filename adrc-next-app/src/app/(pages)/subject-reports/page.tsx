@@ -9,6 +9,7 @@ import {
   DefaultSchedulingBeataData,
   DefaultConsentAutopsyData,
   DefaultBeataAlgorithm,
+  DefaultSubjectLabPet,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -60,6 +61,11 @@ export default function SubjectReports() {
       defaultData: DefaultConsentAutopsyData,
       text: "Autopsy Consents",
     },
+    "PET List": {
+      endpoint: ENDPOINTS.qry_subject_lab_pet,
+      defaultData: DefaultSubjectLabPet,
+      text: "PET List",
+    }
   };
 
   const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {
