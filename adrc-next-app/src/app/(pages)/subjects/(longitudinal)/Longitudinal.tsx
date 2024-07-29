@@ -11,7 +11,7 @@ import {
   ENUM_COMBO_TRANSFER,
 } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
-import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
+import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
@@ -35,24 +35,24 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
-  const physicianSearchList = useMemo(
+  const clinicianSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianName)
+        .map(getRefClinicianName)
         .sort(),
     [staffList],
   );
 
-  const physicianIdSearchList = useMemo(
+  const clinicianIdSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianIdName)
+        .map(getRefClinicianIdName)
         .sort((a, b) => (a.name >= b.name ? 1 : -1))
         .reduce(
-          (acc: { [key: number]: string }, physician) => {
-            acc[physician.id] = physician.name;
+          (acc: { [key: number]: string }, clinician) => {
+            acc[clinician.id] = clinician.name;
             return acc;
           },
           { 0: "" },
@@ -60,7 +60,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData, params);
 
   const comboTableNames = useMemo(
     () => [
@@ -86,13 +88,14 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     setLocalData?: (rowData: VisitsData) => void;
-    physicianDropdown: { [key: number]: string };
+    clinicianDropdown: { [key: number]: string };
     subjectID: number;
-  } = { physicianDropdown: physicianIdSearchList, subjectID: subjectID };
+    params: { queryBy: string };
+  } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5">
-      <div className="mb-2 rounded border border-black bg-white p-4">
+    <div className="flex w-full flex-col py-5 mt-[270px]">
+      <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitude Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">
@@ -201,7 +204,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="release_records_signed"
-              labelPrompt="ADRC records/summary report to physician:"
+              labelPrompt="ADRC records/summary report to clinician:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["release_records_signed"]}
@@ -210,11 +213,11 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               className="flex flex-1"
             />
             <Dropdown
-              labelName="release_records_physician"
-              labelPrompt="Physician authorized to receive records/summary report:"
+              labelName="release_records_clinician"
+              labelPrompt="Clinician authorized to receive records/summary report:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={physicianSearchList}
-              defaultValue={subjectLongitudinal["release_records_physician"]}
+              datalist={clinicianSearchList}
+              defaultValue={subjectLongitudinal["release_records_clinician"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
               className="flex flex-1"
@@ -418,7 +421,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             initialData={visitsTableData}
             columns={VisitsColumns({
               ...ENUM_COMBOS,
-              physicianSearchList: physicianIdSearchList,
+              clinicianSearchList: clinicianIdSearchList,
             })}
             editable={true}
             endpoint={ENDPOINTS.visits}
@@ -426,6 +429,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             defaultData={DefaultVisitsData}
             component={PopupWindow}
             componentParams={popupParams}
+            usePopup={true}
           />
         </div>
       </div>

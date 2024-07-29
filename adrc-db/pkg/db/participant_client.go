@@ -25,7 +25,7 @@ SELECT
     recruitment.referral_is_nonprof_combo,
     recruitment.facilitating_program_combo,
     recruitment.initial_contact_date,
-    recruitment.referring_physician_name,
+    recruitment.referring_clinician_name,
     recruitment.referral_comments,
     contact.contact_type,
     contact.email_primary,

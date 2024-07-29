@@ -26,7 +26,7 @@ SELECT
 	A.ucsd_mail_code,
 	A.inactive_date,
 	A.is_active,
-	A.has_physician,
+	A.has_clinician,
 	A.is_from_ucsd,
 	A.is_from_adrc,
 	A.is_promatora,
