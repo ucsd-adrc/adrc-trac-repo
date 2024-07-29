@@ -24,22 +24,13 @@ export function PrintButton({ subject_id }: { subject_id: number }) {
   }, [subject_id]);
 
   return (
-    <div>
-      {/* Render PDF in real-time */}
-      <PDFViewer width="1600px" height="1080px">
-        <DWS data={data} protocol_data={protocol_data} />
-      </PDFViewer>
-    </div>
-    /*
-
-    <PDFDownloadLink document={<DWS data={data} />} fileName={filename}>
+    <PDFDownloadLink document={<DWS data={data} protocol_data={protocol_data} />} fileName={filename}>
       {({ blob, url, loading, error }) => (
         // Conditionally render based on loading state
-        <button className="w-[12rem] rounded border border-gray-400 bg-white py-3 font-semibold text-black shadow">
-          {loading ? "Loading document..." : "Print DWS Report"}
-        </button>
+        <section id="PrintButtons" className="flex justify-start">
+          <button className="btn btn-padding self-end">{loading ? "Loading document..." : "Print DWS Report"}</button>
+        </section>
       )}
     </PDFDownloadLink>
-    */
   );
 }

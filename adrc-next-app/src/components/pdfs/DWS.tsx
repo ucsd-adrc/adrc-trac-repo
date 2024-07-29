@@ -6,20 +6,20 @@ import React from "react";
 const styles = StyleSheet.create({
   page: {
     flexDirection: "column",
-    backgroundColor: "white", // Set background to white
+    backgroundColor: "white",
     padding: 20,
   },
   label: {
     fontWeight: "bold",
     fontSize: 11,
     marginBottom: 5,
-    color: "darkblue", // Set label text color to dark blue
+    color: "darkblue",
     width: 120,
     fontStyle: "italic",
   },
   row: {
     flexDirection: "row",
-    marginBottom: 10, // Increase margin between rows
+    marginBottom: 10,
     alignItems: "center",
   },
   inputBox: {
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     padding: 5,
     fontSize: 9,
-    width: 60, // Set fixed width for input boxes
+    width: 60,
   },
   date: {
     position: "absolute",
