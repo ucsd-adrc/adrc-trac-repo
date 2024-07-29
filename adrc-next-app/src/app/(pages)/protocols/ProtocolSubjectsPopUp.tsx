@@ -88,6 +88,16 @@ export const ProtocolSubjectsPopUp: React.FC<{
               defaultValue={rowData.subject_referred_status_comment}
               className="flex w-full items-center justify-between"
             />
+            <Dropdown
+              labelName="referral_source_combo"
+              labelPrompt="Referral Source"
+              datalist={COMBO_ENUM_MAP[COMBOS.referral_src]}
+              defaultValue={rowData.referral_source_combo}
+              labelStyles="text-sm w-40"
+              inputStyles="text-sm border shadow-sm flex-grow"
+              onChange={changeHandler}
+              className="flex w-full items-center justify-between"
+            />
             <FormField
               inputType="text"
               labelName="referring_clinician_name"
