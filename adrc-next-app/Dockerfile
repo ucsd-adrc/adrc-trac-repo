@@ -14,6 +14,14 @@ RUN \
   else echo "Lockfile not found." && exit 1; \
   fi
 
+# alt. dev server
+FROM base as dev
+ARG NEXT_PORT
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+ENV NODE_ENV=production
+CMD ["npx", "next", "dev", "-p", ${NEXT_PORT}]
 
 # 2. Rebuild the source code only when needed
 FROM base AS builder
@@ -24,6 +32,7 @@ RUN npm run build
 
 # 3. Production image, copy all the files and run next
 FROM base AS runner
+ARG NEXT_PORT
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -41,9 +50,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
-EXPOSE 3000
+EXPOSE ${NEXT_PORT}
 
-ENV PORT 3000
+ENV PORT ${NEXT_PORT}
 ENV HOSTNAME localhost
 
 CMD ["node", "server.js"]

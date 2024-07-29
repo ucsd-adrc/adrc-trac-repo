@@ -53,12 +53,27 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+  dev:
+    container_name: "adrc-dev"
+    build:
+      context: ./adrc-next-app
+      target: dev
+      args:
+        NEXT_PORT: ${NEXT_PORT}
+    ports:
+     - "${NEXT_PORT}:${NEXT_PORT}"
+    volumes:
+      - ./adrc-next-app:/app
+      - /app/node_modules
   web:
     container_name: "adrc-web"
     build:
       context: ./adrc-next-app
+      target: runner
+      args:
+        NEXT_PORT: ${NEXT_PORT}
     ports: 
-     - 3000:3000
+     - "${NEXT_PORT}:${NEXT_PORT}"
     depends_on:
      api:
         condition: service_started
