@@ -75,11 +75,11 @@ export function ProtocolSubjectColumns({
       },
     },
     {
-      accessorKey: "demographic_hispanic",
+      accessorKey: "hispanic",
       header: "Hispanic",
     },
     {
-      accessorKey: "demographic_primary_language",
+      accessorKey: "demographic_language_1",
       header: "Language",
     },
     {
