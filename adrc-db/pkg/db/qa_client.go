@@ -121,13 +121,13 @@ var subjectLabPet = fmt.Sprintf(`
 SELECT adrcid,
     demographic_sex_at_birth,
     age,
-    last_dx,
+    CONCAT('"', last_dx, '"') AS last_dx,
     subject_id,
     protocol_id,
     scanned_date,
     combo_scan_available,
     combo_pet_image_type,
-    title,
+    CONCAT('"', protocol_title, '"') AS protocol_title,
     subject_referred_status_combo,
     subject_referred_status_date
 FROM
