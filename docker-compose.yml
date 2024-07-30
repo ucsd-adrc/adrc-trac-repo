@@ -59,12 +59,14 @@ services:
       context: ./adrc-next-app
       target: dev
       args:
-        NEXT_PORT: ${NEXT_PORT}
+        NEXT_PORT: ${NEXT_DEV_PORT}
     ports:
-     - "${NEXT_PORT}:${NEXT_PORT}"
+     - "${NEXT_DEV_PORT}:${NEXT_DEV_PORT}"
     volumes:
       - ./adrc-next-app:/app
       - /app/node_modules
+      - ./adrc-next-app/.env.production:/app/.env.development
+      - ./adrc-next-app/next.config.dev.js:/app/next.config.js
   web:
     container_name: "adrc-web"
     build:

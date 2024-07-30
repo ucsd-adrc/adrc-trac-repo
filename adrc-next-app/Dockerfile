@@ -19,9 +19,8 @@ FROM base as dev
 ARG NEXT_PORT
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-ENV NODE_ENV=production
-CMD ["npx", "next", "dev", "-p", ${NEXT_PORT}]
+ENV PORT ${NEXT_PORT}
+CMD ["npx", "next", "dev"]
 
 # 2. Rebuild the source code only when needed
 FROM base AS builder
