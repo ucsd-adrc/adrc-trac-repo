@@ -36,6 +36,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
       COMBOS.language,
       COMBOS.language_degree,
       COMBOS.language_contact_type,
+      COMBOS.education_level,
     ],
     [],
   );
@@ -240,15 +241,15 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 </div>
               </Tooltip>
             </div>
-            <FormField
-              inputType="text"
-              labelName="education_comment"
-              labelPrompt="Education comment:"
-              labelStyles="ml-5 w-fit text-sm pr-3"
+
+            <Dropdown
+              labelName="education_highest"
+              labelPrompt="What is your highest achieved level of education?"
+              labelStyles="w-[12rem] text-sm pl-5"
+              datalist={COMBO_ENUM_MAP.combo_education_level}
+              defaultValue={subjectDemographicData.education_highest}
               inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.education_comment}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
+              onChange={changeHandler}
               className="flex flex-1"
             />
           </div>
