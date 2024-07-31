@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: "row",
-    marginBottom: 8,
+    marginBottom: 7,
     alignItems: "flex-start",
   },
   line: {
@@ -66,8 +66,9 @@ interface EntryProps {
   isFirstInRow?: boolean;
   bold?: boolean;
   widthVal?: number;
+  inputText?: string;
 }
-const Entry: React.FC<EntryProps> = ({ label, isFirstInRow, bold, widthVal }) => {
+const Entry: React.FC<EntryProps> = ({ label, isFirstInRow, bold, widthVal, inputText }) => {
   return bold ? (
     <View
       style={{
@@ -78,7 +79,9 @@ const Entry: React.FC<EntryProps> = ({ label, isFirstInRow, bold, widthVal }) =>
       }}
     >
       <Text style={[styles.bold, { paddingLeft: isFirstInRow ? 0 : 4, paddingRight: 4 }]}>{label}</Text>
-      <View style={styles.line} />
+      <View style={styles.line}>
+        <Text>{inputText}</Text>
+      </View>
     </View>
   ) : (
     <View
@@ -90,32 +93,41 @@ const Entry: React.FC<EntryProps> = ({ label, isFirstInRow, bold, widthVal }) =>
       }}
     >
       <Text style={{ paddingLeft: isFirstInRow ? 0 : 4, paddingRight: 4 }}>{label}</Text>
-      <View style={styles.line} />
+      <View style={styles.line}>
+        <Text>{inputText}</Text>
+      </View>
     </View>
   );
 };
 Entry.defaultProps = {
   isFirstInRow: false,
   bold: false,
+  inputText: " ",
 };
 
 // Line that has text underneath
 interface LineWithLabelProps {
   label: string;
+  inputText?: string;
 }
-const LineWithLabel: React.FC<LineWithLabelProps> = ({ label }) => {
+const LineWithLabel: React.FC<LineWithLabelProps> = ({ label, inputText }) => {
   return (
     <View style={{ flexDirection: "column", textAlign: "center", paddingLeft: 4, flex: 1 }}>
-      <View style={[styles.line, { marginTop: 12 }]} />
+      <Text>{inputText}</Text>
+      <View style={styles.line} />
       <Text style={{ fontSize: 8 }}>{label}</Text>
     </View>
   );
+};
+LineWithLabel.defaultProps = {
+  inputText: " ",
 };
 
 // Label with line that has text underneath
 interface EntryWithLineLabelProps {
   mainLabel: string;
   sublabels: string[];
+  inputData?: string[];
   bold?: boolean;
   widthVal?: number;
   paddingLeft?: number;
@@ -123,6 +135,7 @@ interface EntryWithLineLabelProps {
 const EntryWithLineLabel: React.FC<EntryWithLineLabelProps> = ({
   mainLabel,
   sublabels,
+  inputData,
   bold,
   widthVal,
   paddingLeft,
@@ -138,7 +151,7 @@ const EntryWithLineLabel: React.FC<EntryWithLineLabelProps> = ({
     >
       <Text style={styles.bold}>{mainLabel}</Text>
       {sublabels.map((item, index) => (
-        <LineWithLabel key={index} label={item} />
+        <LineWithLabel key={index} label={item} inputText={inputData ? inputData[index] : " "} />
       ))}
     </View>
   ) : (
@@ -152,7 +165,7 @@ const EntryWithLineLabel: React.FC<EntryWithLineLabelProps> = ({
     >
       <Text>{mainLabel}</Text>
       {sublabels.map((item, index) => (
-        <LineWithLabel key={index} label={item} />
+        <LineWithLabel key={index} label={item} inputText={inputData ? inputData[index] : " "} />
       ))}
     </View>
   );
@@ -222,17 +235,17 @@ export default function AddenumPDF() {
             <EntryWithLineLabel mainLabel="Address:" sublabels={["Street 1", "Street 2"]} />
           </View>
           <View style={styles.row}>
-            <Entry label="Town/City" isFirstInRow={true} />
-            <Entry label="State" />
-            <Entry label="Zip Code" />
+            <Entry label="Town/City:" isFirstInRow={true} />
+            <Entry label="State:" />
+            <Entry label="Zip Code:" />
           </View>
           <View style={styles.row}>
-            <Entry label="Home Phone" isFirstInRow={true} />
-            <Entry label="Email" />
+            <Entry label="Home Phone:" isFirstInRow={true} />
+            <Entry label="Email:" />
           </View>
           <View style={styles.row}>
-            <Entry label="Office Phone" isFirstInRow={true} />
-            <Entry label="Other Phone" />
+            <Entry label="Office Phone:" isFirstInRow={true} />
+            <Entry label="Other Phone:" />
           </View>
           <View style={styles.row}>
             <View style={{ flexDirection: "column", flex: 1 }}>
@@ -278,7 +291,7 @@ export default function AddenumPDF() {
           </View>
         </View>
         {/*Section 4: Informant*/}
-        <View style={[styles.section, styles.text, { borderTop: 0 }]}>
+        <View style={[styles.section, styles.text, { borderTop: 0, borderBottom: 0 }]}>
           <View style={styles.row}>
             <EntryWithLineLabel
               mainLabel="Informant:"
@@ -308,7 +321,7 @@ export default function AddenumPDF() {
           </View>
         </View>
         {/*Section 5: Next of Kin*/}
-        <View style={[styles.section, styles.text, { borderTop: 0 }]}>
+        <View style={[styles.section, styles.text, { borderTop: 0, borderBottom: 0 }]}>
           <View style={styles.row}>
             <EntryWithLineLabel
               mainLabel="Next of Kin:"

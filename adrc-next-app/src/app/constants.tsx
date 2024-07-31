@@ -33,6 +33,7 @@ export const ENDPOINTS = {
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
+  subject_lab_lp_qa: `${BASE_URL}/qry_subject_lab_lp`,
   contacts_log: `${BASE_URL}/contacts_log`,
   adrcid: `${BASE_URL}/adrcid`,
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
@@ -84,6 +85,7 @@ export const COMBOS = {
   clinical_impression_options: "combo_clinical_impression_options",
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
+  education_level: "combo_education_level",
 } as const;
 
 export const MAIN_PAGES = {

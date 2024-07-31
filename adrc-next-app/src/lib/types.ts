@@ -352,7 +352,7 @@ export const DefaultSubjectDemographics = {
   hispanic: "",
   demographic_country_origin: "",
   education_level: "",
-  education_comment: "",
+  education_highest: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",
   demographic_language_2: "",
@@ -776,6 +776,28 @@ export const DefaultConsentAutopsyData = {
   subject_status: "",
 };
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
+export const DefaultSubjectLabLP = {
+  adrcid: -1,
+  demographic_sex_at_birth: "",
+  age: "",
+  last_dx: "",
+  subject_id: 0,
+  lp_date_extracted: 0,
+  protocol_id: 0,
+  lp_ccs_extracted: 0,
+  notes: "",
+  adrc_visit: 0,
+  lp_csfid: "",
+  lp_analyzed: "",
+  lp_date_ncrad_collected: "",
+  lp_date_ncrad_sent: "",
+  lp_date_local_lab_sent: "",
+  lp_date_scheduled: "",
+  protocol_title: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_date: 0,
+};
 
 export const DefaultBeataAlgorithm = {
   adrcid: -1,
