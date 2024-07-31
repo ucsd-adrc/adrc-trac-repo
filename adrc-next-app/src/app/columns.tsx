@@ -31,6 +31,17 @@ function formatDate(dateString: string): string {
       year: "numeric",
   }).format(date);
 }
+
+function formatPhoneNumber(phone: string): string {
+  const cleaned = phone.replace(/\D/g, '');
+  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+  if (match) {
+    return `(${match[1]})-${match[2]}-${match[3]}`;
+  }
+  return phone;
+}
+
+
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
@@ -250,6 +261,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: "tel_primary",
     header: "Telephone",
+    accessorFn: (row) => formatPhoneNumber(row.tel_primary),
   },
   {
     accessorKey: "fax_primary",

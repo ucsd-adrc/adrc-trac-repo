@@ -322,7 +322,7 @@ export function PopupWindow({
             <div className="flex w-full flex-row">
               <div className="w-[7rem] text-sm">Contact</div>
               <div className="flex flex-1 flex-col flex-wrap gap-2">
-                <div className="flex flex-row gap-5">
+                <div className="flex flex-row gap-5 mb-4">
                   <FormField
                     inputType="text"
                     labelName="email_primary"
@@ -346,9 +346,9 @@ export function PopupWindow({
                     byID
                   />
                 </div>
-                <div className="flex flex-1 flex-row gap-5">
+                <div className="flex flex-1 flex-row gap-5 mb-4">
                   <FormField
-                    inputType="text"
+                    inputType="tel"
                     labelName="phone_primary"
                     labelPrompt="Phone Primary"
                     onBlur={changeHandler}
@@ -372,7 +372,7 @@ export function PopupWindow({
                 </div>
                 <div className="flex flex-1 flex-row gap-5">
                   <FormField
-                    inputType="text"
+                    inputType="tel"
                     labelName="phone_alt"
                     labelPrompt="Phone Alt"
                     onBlur={changeHandler}

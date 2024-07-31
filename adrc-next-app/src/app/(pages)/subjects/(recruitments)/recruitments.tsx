@@ -29,7 +29,6 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
   const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
   const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
   const { shibData } = useShibContext();
-
   useEffect(() => {
     const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
     for (let att of attributes) {
@@ -105,7 +104,8 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
   }, [setRecruitmentData, subjectID]);
 
-  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData, params);
 
   const clinicianSearchList = useMemo(
     () =>
@@ -132,11 +132,6 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
         ),
     [staffList],
   );
-
-  // for temp popup
-  const popupParams: {
-    clinicianDropdown: { [key: number]: string };
-  } = { clinicianDropdown: clinicianIdSearchList };
 
   const contactsBtn = <ContactsButton subjectID={subjectID} />;
 
@@ -180,6 +175,13 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const ComboTablenames = useMemo(() => [COMBOS.referral_src, COMBOS.yes_no, COMBOS.facilitating_program], []);
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    subjectID: number;
+    clinicianDropdown: { [key: number]: string };
+        params: { queryBy: string };
+    } = { subjectID: subjectID, clinicianDropdown: clinicianIdSearchList, params: params };
 
   return (
     <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
@@ -333,6 +335,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           subjectID={subjectID}
           component={RecruitmentPopUp}
           componentParams={popupParams}
+          usePopup={true}
         />
       </section>
     </div>
