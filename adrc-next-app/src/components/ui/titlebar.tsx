@@ -7,7 +7,7 @@ import Link from "next/link";
 export default function Titlebar() {
   const pathname = usePathname();
   return (
-    <nav className="bg-gunmetal py-4 bg-blend-darken">
+    <nav className="fixed top-0 z-[100] h-[60px] min-w-full bg-gunmetal py-4 bg-blend-darken">
       <ol className="container flex gap-3">
         {Object.entries(MAIN_PAGES).map(([page, href]) => {
           const isActive = pathname == href;

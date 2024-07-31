@@ -4,7 +4,7 @@ SET
     referral_is_nonprof_combo               = recruitment_referral_nonprof,
     facilitating_program_combo              = "facilitatingProgram",
     initial_contact_date                    = date_initial_contact,
-    referring_physician_name                = "RefPhysician",
+    referring_clinician_name                = "RefPhysician",
     referral_comments                       = recruitment_referral_comment,
     comments                                = recruitment_comments,
     med_record_packet_mailed_date_1         = record_packetmailed_1,

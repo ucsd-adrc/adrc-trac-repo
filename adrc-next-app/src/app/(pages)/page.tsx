@@ -3,7 +3,7 @@ import { MAIN_PAGES } from "../constants";
 
 export default function Home() {
   return (
-    <main className="min-w-[640px] space-y-5 sm:overflow-auto">
+    <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="homeTitle" className="px-5">
         <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
           <h1 className="pl-8 text-white">Shiley-Marcos Alzheimer&apos;s Disease Research Center</h1>

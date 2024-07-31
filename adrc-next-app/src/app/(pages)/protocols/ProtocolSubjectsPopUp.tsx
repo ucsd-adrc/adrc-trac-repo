@@ -37,16 +37,6 @@ export const ProtocolSubjectsPopUp: React.FC<{
         <div className="flex w-full flex-col gap-4">
           <div className="flex w-full flex-col gap-2">
             <input type="hidden" name="protocol_id" value={protocolID} onChange={changeHandler} />
-            <FormField
-              inputType="date"
-              labelName="initial_contact_date"
-              labelPrompt="Initial Contact"
-              labelStyles="text-sm w-40"
-              inputStyles="text-sm border shadow-sm flex-grow"
-              onBlur={changeHandler}
-              defaultValue={rowData.initial_contact_date}
-              className="flex w-full items-center justify-between"
-            />
             <Dropdown
               labelName="subject_id"
               labelPrompt="Subject"
@@ -100,12 +90,12 @@ export const ProtocolSubjectsPopUp: React.FC<{
             />
             <FormField
               inputType="text"
-              labelName="referring_physician_name"
-              labelPrompt="Referring Physician"
+              labelName="referring_clinician_name"
+              labelPrompt="Referring Clinician"
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm flex-grow"
               onBlur={changeHandler}
-              defaultValue={rowData.referring_physician_name}
+              defaultValue={rowData.referring_clinician_name}
               className="flex w-full items-center justify-between"
             />
           </div>

@@ -69,7 +69,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto">
+    <main className="min-w-[640px] sm:overflow-auto mt-[270px]">
       <div className="my-5 rounded lg:flex">
         <div id="Left Condition Block" className="flex-1 rounded  border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 flex flex-row gap-3">

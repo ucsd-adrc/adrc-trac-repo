@@ -13,7 +13,7 @@ import {
   RecruitmentInfoData,
   StaffData,
 } from "@/lib/types";
-import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
+import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ContactsLogColumns, MedicalRecordsColumns } from "@/app/columns";
 import { PDFDownloadLink } from "@react-pdf/renderer";
@@ -66,7 +66,7 @@ export function ContactsButton({ subjectID }: { subjectID: number }) {
             <div className="flex flex-row">
               <div className="w-8"></div>
               <div className="flex grow flex-col items-center">
-                <h2> Contacts Log </h2>
+                <h2> Communications Log </h2>
               </div>
               <button title="close" className="self-end rounded-3xl text-black " onClick={() => setOpen(false)}>
                 {" "}
@@ -107,25 +107,25 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
 
   const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
 
-  const physicianSearchList = useMemo(
+  const clinicianSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianName)
+        .map(getRefClinicianName)
         .sort(),
     [staffList],
   );
 
   // for temp popup
-  const physicianIdSearchList = useMemo(
+  const clinicianIdSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianIdName)
+        .map(getRefClinicianIdName)
         .sort((a, b) => (a.name >= b.name ? 1 : -1))
         .reduce(
-          (acc: { [key: number]: string }, physician) => {
-            acc[physician.id] = physician.name;
+          (acc: { [key: number]: string }, clinician) => {
+            acc[clinician.id] = clinician.name;
             return acc;
           },
           { 0: "" },
@@ -135,8 +135,8 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
 
   // for temp popup
   const popupParams: {
-    physicianDropdown: { [key: number]: string };
-  } = { physicianDropdown: physicianIdSearchList };
+    clinicianDropdown: { [key: number]: string };
+  } = { clinicianDropdown: clinicianIdSearchList };
 
   const contactsBtn = <ContactsButton subjectID={subjectID} />;
 
@@ -182,7 +182,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <div className="py-5 space-y-2" key={recruitmentData.id}>
+    <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">
@@ -191,7 +191,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
               labelName="referral_source_combo"
               labelPrompt="How did Caller hear about ADRC?"
               labelStyles="w-[16rem]"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_referral_src}
               defaultValue={recruitmentData.referral_source_combo}
@@ -200,7 +200,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <Dropdown
               labelName="referral_is_nonprof_combo"
               labelPrompt="Did Caller hear about this from a non-professional (family, friend, coworker)?"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               labelStyles="whitespace-normal md:w-[35rem]"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_yes_no}
@@ -210,7 +210,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <Dropdown
               labelName="facilitating_program_combo"
               labelPrompt="INITIATION of Caller's research inquiry/involvement was facilitated by?"
-              className="grid gap-3 lg:flex lg:justify-between text-sm"
+              className="grid gap-3 text-sm lg:flex lg:justify-between"
               labelStyles="whitespace-nowrap md:w-[35rem]"
               inputStyles="border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_facilitating_program}
@@ -229,15 +229,15 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
               onChange={changeHandler}
             />
             <Dropdown
-              labelName="referring_physician_name"
-              labelPrompt="Physician Name"
+              labelName="referring_clinician_name"
+              labelPrompt="Clinician Name"
               labelStyles="w-[16rem] lg:w-[8rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              datalist={physicianSearchList}
-              defaultValue={recruitmentData.referring_physician_name}
+              datalist={clinicianSearchList}
+              defaultValue={recruitmentData.referring_clinician_name}
               onChange={changeHandler}
             />
-            <p className="text-sm">(or Recruiter&apos;s Name, if not a Physician Referral)</p>
+            <p className="text-sm">(or Recruiter&apos;s Name, if not a Clinician Referral)</p>
           </div>
         </div>
         <div id="reportInfo" className="flex gap-5">
@@ -307,7 +307,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="date"
               labelName="med_record_permission_receive_date"
-              labelPrompt="Date written permission to provide Referring Physician with Enrollment Status form received"
+              labelPrompt="Date written permission to provide Referring Clinician with Enrollment Status form received"
               className="grid flex-1 items-end md:flex md:gap-3"
               inputStyles="min-w-min md:self-center text-sm border shadow-sm"
               defaultValue={recruitmentData.med_record_permission_receive_date}
@@ -316,7 +316,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="date"
               labelName="med_record_enrollment_status_send_date"
-              labelPrompt="Date letter with Enrollment Status sent to Referring Physician"
+              labelPrompt="Date letter with Enrollment Status sent to Referring Clinician"
               className="grid flex-1 items-end md:flex md:gap-3"
               inputStyles="min-w-min md:self-center text-sm border shadow-sm"
               defaultValue={recruitmentData.med_record_enrollment_status_send_date}

@@ -14,11 +14,11 @@ export function convertToCSV(arr: Object[]) {
   return encodeURI(csvContent);
 }
 
-export function getRefPhysicianName(data: NamedData) {
+export function getRefClinicianName(data: NamedData) {
   return `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
-export function getRefPhysicianIdName(data: StaffData) {
+export function getRefClinicianIdName(data: StaffData) {
   return { id: data.id, name: `${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}` };
 }
 
@@ -33,8 +33,8 @@ export function getInitials(data: NamedData) {
     .join("");
 }
 
-export function getSubjectSearchName(data: NamedData) {
-  return ([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ");
+export function getSubjectSearchName(data: { id: number } & NamedData) {
+  return data.id ? `${data.id}) ${([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ")}` : "";
 }
 
 export function getProtocolSearchName(data: { id: number; title: string }) {

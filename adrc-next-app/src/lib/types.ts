@@ -48,6 +48,7 @@ export const DefaultSubjectData = {
   long_id: 0,
   adrcid: 0,
   initials: "",
+  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -60,7 +61,7 @@ export const DefaultRecruitmentInfoData = {
   referral_is_nonprof_combo: "",
   facilitating_program_combo: "",
   initial_contact_date: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   referral_comments: "",
   comments: "",
   med_record_packet_mailed_date_1: "",
@@ -104,7 +105,7 @@ export const DefaultSubjReferredData = {
   adrcid: 0,
   initial_contact_date: "",
   referral_source_combo: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   hispanic: "",
   demographic_language_1: "",
   last_dx: "",
@@ -176,6 +177,9 @@ export const DefaultProtocolData = {
   end_date: "",
   title: "",
   abbreviation: "",
+  primary_contact_staff: "",
+  primary_investigator: "",
+  secondary_investigator: "",
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
@@ -240,7 +244,7 @@ export const DefaultStaffData = {
   create_by: "",
   is_active: false,
   inactive_date: "",
-  has_physician: false,
+  has_clinician: false,
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
@@ -348,7 +352,7 @@ export const DefaultSubjectDemographics = {
   hispanic: "",
   demographic_country_origin: "",
   education_level: "",
-  education_comment: "",
+  education_highest: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",
   demographic_language_2: "",
@@ -430,7 +434,7 @@ export const DefaultSubjectLongitudinal = {
   feedback_to: "",
   feedback_by_email: "",
   release_records_signed: "",
-  release_records_physician: "",
+  release_records_clinician: "",
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
@@ -489,7 +493,7 @@ export const DefaultStaffInfoData = {
   create_by: "",
   is_active: false,
   inactive_date: "",
-  has_physician: false,
+  has_clinician: false,
   is_from_ucsd: false,
   is_from_adrc: false,
   is_promatora: false,
@@ -624,7 +628,7 @@ export const DefaultParticipantReportData = {
   referral_is_nonprof_combo: "",
   initial_contact_date: "",
   facilitating_program_combo: "",
-  referring_physician_name: "",
+  referring_clinician_name: "",
   referral_comments: "",
   comments: "",
   contact_type: "",
@@ -772,6 +776,28 @@ export const DefaultConsentAutopsyData = {
   subject_status: "",
 };
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
+
+export const DefaultSubjectLabLP = {
+  adrcid: -1,
+  demographic_sex_at_birth: "",
+  age: "",
+  last_dx: "",
+  subject_id: 0,
+  lp_date_extracted: 0,
+  protocol_id: 0,
+  lp_ccs_extracted: 0,
+  notes: "",
+  adrc_visit: 0,
+  lp_csfid: "",
+  lp_analyzed: "",
+  lp_date_ncrad_collected: "",
+  lp_date_ncrad_sent: "",
+  lp_date_local_lab_sent: "",
+  lp_date_scheduled: "",
+  protocol_title: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_date: 0,
+};
 
 export const DefaultBeataAlgorithm = {
   adrcid: -1,
