@@ -866,12 +866,14 @@ export type AuthContext = {
   isReadonlyTab: boolean;
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
+  shibData: ShibData;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
-  setAuthLevel: () => {},
+  setAuthLevel: () => { },
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
+  shibData: {},
 };
