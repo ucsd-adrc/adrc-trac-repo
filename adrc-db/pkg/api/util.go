@@ -540,6 +540,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /aduser
 	r.Route(AduserRoute, func(r chi.Router) {
+		r.Get("/{subject_id}", aduserHandler.GetAduser)
+
 		r.Get("/", aduserHandler.GetAduser)
 	})
 
