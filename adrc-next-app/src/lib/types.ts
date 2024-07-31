@@ -841,9 +841,6 @@ export const DefaultDWSData = {
   demographic_procedure_agree_consent_imaging_note: "",
   demographic_procedure_agree_consent_lumbar_puncture_note: "",
   demographic_procedure_agree_consent_pet_note: "",
-  protocol_id: "",
-  create_date: "",
-  status_combo: "",
 };
 
 export type DWSData = typeof DefaultDWSData;

@@ -31,14 +31,9 @@ SELECT
     tbl_subject_lab_amyloid.scanned_date AS last_pet,
     tbl_subject.demographic_procedure_agree_consent_pet_note AS contra_pet,
     tbl_subject.demographic_procedure_consent_autopsy AS consent_autopsy,
-	tbl_protocol.title as ProtocolTitle,
     tbl_subject.demographic_procedure_agree_consent_imaging_note,
     tbl_subject.demographic_procedure_agree_consent_lumbar_puncture_note,
-    tbl_subject.demographic_procedure_agree_consent_pet_note,
-    tbl_protocol.id AS protocol_id,
-    tbl_protocol.create_date,
-    tbl_protocol.status_combo
-
+    tbl_subject.demographic_procedure_agree_consent_pet_note
 FROM tbl_subject
 LEFT JOIN tbl_visits ON tbl_subject.id = tbl_visits.subject_id
 LEFT JOIN tbl_subject_lab_mri ON tbl_subject.id = tbl_subject_lab_mri.subject_id
@@ -46,7 +41,6 @@ LEFT JOIN tbl_subject_lab_lp ON tbl_subject.id = tbl_subject_lab_lp.subject_id
 LEFT JOIN tbl_subject_lab_amyloid ON tbl_subject.id = tbl_subject_lab_amyloid.subject_id
 LEFT JOIN tbl_recruitment ON tbl_subject.id = tbl_recruitment.subject_id
 LEFT JOIN tbl_subject_screen ON tbl_subject.id = tbl_subject_screen.subject_id
-LEFT JOIN tbl_protocol ON tbl_subject.id = tbl_protocol.id
 WHERE tbl_subject.id = $1
 ORDER BY tbl_subject.id;
 `)

@@ -1,8 +1,6 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
@@ -29,7 +27,6 @@ type DWS struct {
 	AgreeToPET                                          NullString `json:"agree_to_pet"`
 	LastPET                                             NullDate   `json:"last_pet"`
 	ContraPET                                           NullString `json:"contra_pet"`
-	ProtocolTitle                                       string     `json:"protocoltitle" validate:"omitempty"`
 	AgreeAutopsy                                        NullString `json:"consent_autopsy"`
 	Imagingnote                                         NullString `json:"demographic_procedure_agree_consent_imaging_note"`
 	Puncturenote                                        NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
@@ -37,9 +34,6 @@ type DWS struct {
 	Demographic_procedure_agree_consent_amyloid_imaging NullString `json:"demographic_procedure_agree_consent_amyloid_imaging"`
 	Demographic_procedure_agree_lumbar_puncture         NullString `json:"demographic_procedure_agree_lumbar_puncture"`
 	Demographic_procedure_agree_consent_imaging         NullString `json:"demographic_procedure_agree_consent_imaging"`
-	ProtocolID                                          int        `json:"protocol_id" validate:"isdefault"`
-	CreateDate                                          time.Time  `json:"create_date" validate:"omitempty"`
-	StatusCombo                                         NullString `json:"status_combo" validate:"omitempty"`
 }
 
 type DWSSubjectReferred struct {
