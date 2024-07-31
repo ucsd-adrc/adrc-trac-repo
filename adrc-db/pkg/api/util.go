@@ -178,6 +178,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	adrcidClient := db.NewAdrcidClient(msClient)
 	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
 
+	aduserClient := db.NewAduserClient(msClient)
+	aduserHandler := NewAduserHandler(aduserClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -533,6 +536,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
 
 		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
+	})
+
+	// Route for endpoint: /aduser
+	r.Route(AduserRoute, func(r chi.Router) {
+		r.Get("/", aduserHandler.GetAduser)
 	})
 
 	return r
