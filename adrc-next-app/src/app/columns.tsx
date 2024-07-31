@@ -35,17 +35,6 @@ export function ProtocolSubjectColumns({
       cell: LinkCell,
     },
     {
-      accessorKey: "subject_id",
-      header: "Subject",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: subjectSearchList,
-        byID: true,
-      },
-    },
-    {
       accessorKey: "subject_id_display",
       header: "Subject ID #",
       accessorFn: (row) => row.subject_id,
