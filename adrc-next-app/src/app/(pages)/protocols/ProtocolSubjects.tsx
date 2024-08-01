@@ -1,12 +1,24 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { SubjectData, ProtocolData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
 import { ProtocolSubjectColumns } from "@/app/columns";
-import { useTableData, useComboData } from "@/lib/hooks";
-import { useMemo } from "react";
+import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { useMemo, useState, useEffect } from "react";
+import { ProtocolSubjectsPopUp } from "./ProtocolSubjectsPopUp";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/solid";
+import { Tooltip } from "react-tooltip";
+import { cn } from "@/lib/utils";
 
-export function ProtocolSubjects({ protocol_id }: { protocol_id: number }) {
+export function ProtocolSubjects({
+  protocol_id,
+  currProtocol,
+  subjectList,
+}: {
+  protocol_id: number;
+  currProtocol: ProtocolData;
+  subjectList: SubjectData[];
+}) {
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
   const tableData = useTableData<SubjReferredData>(
     protocol_id,
@@ -15,18 +27,102 @@ export function ProtocolSubjects({ protocol_id }: { protocol_id: number }) {
     params,
   );
 
+const subjectSearchList = useMemo(
+  () =>
+    subjectList.reduce(
+      (acc: { [key: number]: string }, subject) => {
+        const FirstName = subject.first_name || "";
+        const MiddleName = subject.middle_name || "";
+        const LastName = subject.last_name || "";
+        const title = `${subject.first_name} ${subject.middle_name} ${subject.last_name}`.trim();
+        acc[subject.id] = title;
+        
+        return acc;
+      },
+      { 0: "" },
+    ),
+  [subjectList],
+);
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
-
   const ENUM_COMBOS = useComboData(comboTableNames);
 
+  const [SubjectAssignedData, setSubjectAssignedData] = useState<SubjReferredData>();
+
+  const missingLabRecordsMap = useMissingLabRecordsMap(protocol_id);
+  type LabTypes = keyof typeof missingLabRecordsMap;
+
+  useEffect(() => {
+    setSubjectAssignedData({
+      ...DefaultSubjReferredData,
+      title: currProtocol.title,
+    });
+  }, [setSubjectAssignedData, protocol_id]);
+
+  let last_non_empty_index: number | null = null;
+
+  (Object.keys(missingLabRecordsMap) as LabTypes[]).forEach((labType, index) => {
+    if (missingLabRecordsMap[labType].length > 0) {
+      last_non_empty_index = index;
+    }
+  });
+
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    subjectDropdown: { [key: number]: string };
+    protocolID: number;
+        params: { queryBy: string };
+    } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, params: params };
+
   return (
-    <section>
-      <DataTable<SubjReferredData>
-        editable
-        initialData={tableData}
-        columns={ProtocolSubjectColumns(ENUM_COMBOS)}
-        endpoint={ENDPOINTS.subject_referred}
-      />
+
+    <section className="mt-[270px]" id="subjectAssignTable">
+      <div className="m-5 space-y-3">
+        <div id="protoSubjectsHeader" className="flex">
+          {last_non_empty_index !== null && (
+            <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">
+              <ExclamationTriangleIcon className="h-7 px-2 " />
+              {(Object.keys(missingLabRecordsMap) as LabTypes[]).map((labType, index) => (
+                <div
+                  className={cn(
+                    `${labType}-tooltip`,
+                    "flex h-full items-center border-l border-red-500 px-2 text-sm first:border-0 last:rounded-r-md hover:bg-red-200",
+                    !missingLabRecordsMap[labType].length && "hidden",
+                  )}
+                  key={labType}
+                >
+                  {labType.toUpperCase()}
+                  <Tooltip className="z-10 py-2" anchorSelect={`.${labType}-tooltip`} place="right">
+                    {labType.toUpperCase()} records <b>MISSING</b> and <b>REQUIRED</b> for the following subjects:
+                    <ul className="list-disc pl-8">
+                      {missingLabRecordsMap[labType].map((subject_id) => (
+                        <li key={subject_id}>{subjectSearchList[subject_id]}</li>
+                      ))}
+                    </ul>
+                    
+                  </Tooltip>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <div>
+        <DataTable<SubjReferredData>
+          editable
+          columns={ProtocolSubjectColumns({ subjectSearchList, ...ENUM_COMBOS })}
+          initialData={tableData}
+          defaultData={SubjectAssignedData}
+          endpoint={ENDPOINTS.subject_referred}
+          subjectID={protocol_id}
+          componentParams={{
+            ...popupParams,
+            subjectList: subjectList, 
+          }}
+          component={ProtocolSubjectsPopUp}
+          usePopup={true}
+          customAddHoverText="add subject"
+        />
+      </div>
     </section>
   );
 }

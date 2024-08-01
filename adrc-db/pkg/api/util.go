@@ -166,6 +166,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
+	addendumClient := db.NewAddendumClient(msClient)
+	addendumHandler := NewAddendumHandler(addendumClient, validate)
+
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
@@ -467,6 +470,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{tbl_name}", comboTblHandler.GetComboTbl)
 	})
 
+	// Route for endpoint: /addendum
+	r.Route(AddendumRoute, func(r chi.Router) {
+		r.Get("/{id}", addendumHandler.GetAddendum)
+	})
 	// Route for endpoint: /Participant
 	r.Route(ParticipantRoute, func(r chi.Router) {
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
@@ -496,6 +503,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	qryConsentAutopsyHandler := NewQueryHandler[domain.QryConsentAutopsy](qryConsentAutopsyClient, validate)
 	r.Route(QueryConsentAutopsy, func(r chi.Router) {
 		r.Get("/", qryConsentAutopsyHandler.GetQuery)
+	})
+
+	qrySubjectLabLPClient := db.NewQueryClient[domain.QrySubjectLabLP](msClient)
+	qrySubjectLabLPHandler := NewQueryHandler[domain.QrySubjectLabLP](qrySubjectLabLPClient, validate)
+	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
+		r.Get("/", qrySubjectLabLPHandler.GetQuery)
 	})
 
 	// Route for endpoint: /contacts_log

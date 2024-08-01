@@ -36,6 +36,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
       COMBOS.language,
       COMBOS.language_degree,
       COMBOS.language_contact_type,
+      COMBOS.education_level,
     ],
     [],
   );
@@ -43,7 +44,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
 
   console.log(subjectDemographicData);
   return (
-    <div className="my-5 lg:flex">
+    <div className="my-5 mt-[300px] lg:flex">
       <div className="w-full lg:flex">
         <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 text-base font-bold">General Demographics</div>
@@ -209,6 +210,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelPrompt="Education Years:"
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-10 text-sm border shadow-sm"
+                pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
                 className="flex-2 flex"
@@ -241,29 +243,15 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 </div>
               </Tooltip>
             </div>
-            <FormField
-              inputType="text"
-              labelName="education_comment"
-              labelPrompt="Education comment:"
-              labelStyles="ml-5 w-fit text-sm pr-3"
-              inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.education_comment}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
-              className="flex flex-1"
-            />
-          </div>
 
-          <div className="flex">
-            <FormField
-              inputType="date"
-              labelName="agreements_last_reviewed"
-              labelPrompt="Agreements last reviewed:"
-              labelStyles="w-fit text-sm pr-3"
+            <Dropdown
+              labelName="education_highest"
+              labelPrompt="What is your highest achieved level of education?"
+              labelStyles="w-[12rem] text-sm pl-5"
+              datalist={COMBO_ENUM_MAP.combo_education_level}
+              defaultValue={subjectDemographicData.education_highest}
               inputStyles="text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.agreements_last_reviewed}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
+              onChange={changeHandler}
               className="flex flex-1"
             />
           </div>

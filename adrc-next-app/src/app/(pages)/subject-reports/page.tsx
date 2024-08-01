@@ -9,6 +9,7 @@ import {
   DefaultSchedulingBeataData,
   DefaultConsentAutopsyData,
   DefaultBeataAlgorithm,
+  DefaultSubjectLabLP,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -60,6 +61,11 @@ export default function SubjectReports() {
       defaultData: DefaultConsentAutopsyData,
       text: "Autopsy Consents",
     },
+    "LP List": {
+      endpoint: ENDPOINTS.subject_lab_lp_qa,
+      defaultData: DefaultSubjectLabLP,
+      text: "LP List"
+    }
   };
 
   const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {
@@ -71,7 +77,7 @@ export default function SubjectReports() {
   };
 
   return (
-    <main className="min-w-[640px] space-y-5 sm:overflow-auto">
+    <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="reportTitle" className="px-5">
         <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
           <h1 className="pl-8 text-white">Subject Reports</h1>

@@ -91,7 +91,7 @@ INSERT INTO adrc.tbl_recruitment (
     referral_is_nonprof_combo, 
     facilitating_program_combo, 
     initial_contact_date, 
-    referring_physician_name, 
+    referring_clinician_name, 
     referral_comments
 ) 
 VALUES (

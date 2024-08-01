@@ -19,7 +19,7 @@ export default function Administration() {
 
   return (
     <main>
-      <div className="mx-5 space-y-5 py-5">
+      <div className="mx-5 mt-[270px] space-y-5 py-5">
         <section id="adminHeader" className="flex items-center justify-between gap-5">
           <h2>Work In Progress</h2>
         </section>

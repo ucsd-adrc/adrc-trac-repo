@@ -12,7 +12,7 @@ ADD COLUMN demographic_race_additional                                 VARCHAR(2
 ADD COLUMN hispanic                                                    VARCHAR(255),
 ADD COLUMN demographic_country_origin                                  VARCHAR(255),
 ADD COLUMN education_level                                             INTEGER,
-ADD COLUMN education_comment                                           TEXT,
+ADD COLUMN education_highest                                           VARCHAR(255),
 ADD COLUMN demographic_language_1                                      VARCHAR(255),
 ADD COLUMN demographic_language_1_degree                               VARCHAR(255),
 ADD COLUMN demographic_language_2                                      VARCHAR(255),
