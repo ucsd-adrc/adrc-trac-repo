@@ -62,7 +62,7 @@ function SearchBar({
         labelName="staffQuery"
         labelPrompt=""
         inputType="text"
-        inputStyles="flex"
+        inputStyles="flex text-sm"
         placeholder="Search by First Name or Last Name"
         className="flex flex-1"
         datalistID={staffDataList.props.id}
@@ -124,7 +124,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   });
 
   return (
-    <div className="my-5 flex w-full flex-co p-5 ">
+    <div className="flex-co my-5 flex w-full p-5 ">
       <div className="mt-[270px] flex w-full flex-row flex-wrap">
         <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 sm:mr-2 lg:w-1/2">
           <div className="flex flex-col gap-6">
