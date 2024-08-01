@@ -495,6 +495,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qryConsentAutopsyHandler.GetQuery)
 	})
 
+	qrySubjectLabMri := db.NewQueryClient[domain.QrySubjectLabMri](msClient)
+	qrySubjectLabMriHandler := NewQueryHandler[domain.QrySubjectLabMri](qrySubjectLabMri, validate)
+	r.Route(QuerySubjectLabMri, func(r chi.Router) {
+		r.Get("/", qrySubjectLabMriHandler.GetQuery)
+	})
+
 	// Route for endpoint: /contacts_log
 	r.Route(ContactsLogRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})

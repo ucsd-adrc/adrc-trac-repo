@@ -16,6 +16,7 @@ const QuerySubjectReferredLabCountRoute = "/qry_subject_referred_lab_record_coun
 const QuerySchedulingBeataRoute = "/qry_scheduling_beata"
 const QueryConsentAutopsy = "/qry_consent_autopsy"
 const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
+const QuerySubjectLabMri = "/qry_subject_lab_mri"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]

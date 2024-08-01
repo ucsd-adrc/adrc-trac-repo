@@ -11,6 +11,7 @@ const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_c
 const schedulingBeataViewname = `qry_scheduling_beata`
 const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
+const subjectLabMriViewName = `qry_subject_lab_mri`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -116,6 +117,14 @@ FROM
 	%s
 `, consentAutopsyViewname)
 
+// TODO: FIX QUERY
+var subjectLabMri = fmt.Sprintf(`
+SELECT 
+	*
+FROM
+	%s
+`, subjectLabMriViewName)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -149,6 +158,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
+	case reflect.TypeOf(domain.QrySubjectLabMri{}):
+		query = subjectLabMri
 	}
 
 	return client.DBClient.DB().Select(dest, query)
