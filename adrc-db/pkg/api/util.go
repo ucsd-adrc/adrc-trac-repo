@@ -505,6 +505,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qryConsentAutopsyHandler.GetQuery)
 	})
 
+	qrySubjectLabLPClient := db.NewQueryClient[domain.QrySubjectLabLP](msClient)
+	qrySubjectLabLPHandler := NewQueryHandler[domain.QrySubjectLabLP](qrySubjectLabLPClient, validate)
+	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
+		r.Get("/", qrySubjectLabLPHandler.GetQuery)
+	})
+
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
 	r.Route(QuerySubjectLabPet, func(r chi.Router) {
