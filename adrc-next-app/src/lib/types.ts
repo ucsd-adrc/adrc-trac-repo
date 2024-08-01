@@ -835,6 +835,46 @@ export const DefaultContactsLogData = {
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
 
+export const DefaultDWSData = {
+  id: "",
+  initials: "",
+  dob: "",
+  dod: "",
+  age: "",
+  yr_in_study: "",
+  exam_date: "",
+  last_psych_date: "",
+  last_diagnosis: "",
+  status: "",
+  status_description: "",
+  coordinator: "",
+  recruitment_referral: "",
+  agree_to_mri: "",
+  last_mri: "",
+  contra_mri: "",
+  agree_to_lp: "",
+  last_lp: "",
+  contra_lp: "",
+  agree_to_pet: "",
+  last_pet: "",
+  contra_pet: "",
+  protocoltitle: "",
+  consent_autopsy: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_pet_note: "",
+};
+
+export type DWSData = typeof DefaultDWSData;
+
+export const DefaultProtocolAssignedData = {
+  protocol_id: 0,
+  subject_referred_status_date: "",
+  subject_referred_status_combo: "",
+};
+
+export type ProtocolAssignedData = typeof DefaultProtocolAssignedData;
+
 export const DefaultAdrcidData = {
   id: 0,
   adrcid: 0,
