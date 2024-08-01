@@ -38,6 +38,7 @@ export const ENDPOINTS = {
   DWS: `${BASE_URL}/dws`,
   Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
   adrcid: `${BASE_URL}/adrcid`,
+  qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
 } as const;
 
 export const COMBOS = {

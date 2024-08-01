@@ -825,6 +825,21 @@ export const DefaultBeataAlgorithm = {
 };
 export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
+export const DefaultSubjectLabPet = {
+  adrcid: 0,
+  demographic_sex_at_birth: "",
+  age: "",
+  last_dx: "",
+  subject_id: 0,
+  protocol_id: 0,
+  scanned_date: "",
+  combo_scan_available: "",
+  combo_pet_image_type: "",
+  title: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_date: "",
+}
+
 export const DefaultContactsLogData = {
   id: 0,
   subject_id: 0,
