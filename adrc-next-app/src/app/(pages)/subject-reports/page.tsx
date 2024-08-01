@@ -66,7 +66,7 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
       text: "LP List"
-    }
+    },
     "PET List": {
       endpoint: ENDPOINTS.qry_subject_lab_pet,
       defaultData: DefaultSubjectLabPet,
