@@ -39,7 +39,7 @@ qry_subject_lab_pet_LEFT AS (
 	A.*,
 	ref.subject_id AS ref_subject_id,
 	ref.protocol_id AS ref_protocol_id,
-	C.title,
+	C.title AS protocol_title,
 	ref.subject_referred_status_combo,
 	ref.subject_referred_status_date
 	FROM adrc.tbl_subject_lab_amyloid AS A
@@ -86,7 +86,7 @@ SELECT adrcid,
     combo_pet_image_type,
     ref_subject_id,
     ref_protocol_id,
-    title,
+    protocol_title,
     subject_referred_status_combo,
     subject_referred_status_date
 FROM qry_subject_pet
