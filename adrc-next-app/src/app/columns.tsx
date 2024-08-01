@@ -23,22 +23,16 @@ const dropdownStyle = "w-32 overflow-ellipsis";
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
-  subjectSearchList
+  subjectSearchList,
 }: {
-  subjectSearchList:{ [key: number]: string };
+  subjectSearchList: { [key: number]: string };
 } & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
-
   return [
     {
-      accessorKey: "subject_id",
-      header: "Subject",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: subjectSearchList,
-        byID: true,
-      },
+      accessorKey: "link",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+      header: "Link to Subject",
+      cell: LinkCell,
     },
     {
       accessorKey: "initial_contact_date",
@@ -76,12 +70,6 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "last_name",
       header: "Last Name",
-    },
-    {
-      accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
-      cell: LinkCell,
     },
     {
       accessorKey: "last_dx",
