@@ -1,16 +1,31 @@
 import Link from "next/link";
 import { MAIN_PAGES } from "../constants";
+import NIH_Logo from "../../../public/nih-nia-logo.svg";
+import UCSD_ADRC_Logo from "../../../public/UCSD-ADRC-logo.jpg";
+import lightbulbImage from "../../../public/homepage-lightbulbhead.png";
+
+import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
-      <section id="homeTitle" className="px-5">
-        <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
-          <h1 className="pl-8 text-white">Shiley-Marcos Alzheimer&apos;s Disease Research Center</h1>
-          <hr className="mx-8 flex-1 border-2 border-white" />
+    <main className="mt-[60px] min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
+      <section id="homeTitle" className="flex flex-col bg-[#FFF]">
+        <section className="container flex flex-row justify-between bg-[#FFF] pb-5 pt-5">
+          <Image className="h-20 w-auto" src={NIH_Logo} alt="NIH Logo" />
+          <Image className="h-20 w-auto" src={UCSD_ADRC_Logo} alt="UCSD ADRC Logo" />
+        </section>
+        <div className="align-center flex h-96 w-full">
+          <Image className="h-full w-full object-cover" src={lightbulbImage} alt="head with lightbulb" />
+          <div className="h-96 overflow-hidden">
+            <div className="align-center absolute inset-x-0 flex w-1/2 items-center justify-center bg-[#1F3845]">
+              <h1 className="container flex-wrap rounded-lg p-5 pl-[2rem] text-6xl text-white">
+                Shiley-Marcos Alzheimer&apos;s Disease Research Center
+              </h1>
+            </div>
+          </div>
         </div>
       </section>
-      <section id="homeNav" className="px-5">
+      <section id="homeNav" className="m-5 ml-[2rem] mr-[2rem] rounded-md bg-[#FFF] p-4 4xl:container">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap">
           {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
             const commonClasses =
