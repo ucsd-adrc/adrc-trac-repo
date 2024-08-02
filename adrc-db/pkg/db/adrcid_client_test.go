@@ -81,14 +81,14 @@ func TestAdrcidClient_Update(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "[1 adrcid update check] id:1 (adrcid => 3909): success",
-			id:             1,
+			name:           "[1 adrcid update check] id:2 (adrcid => 3909): success",
+			id:             2,
 			seq:            "seq_non_hispanic_adrcid",
 			expectedFields: map[string]interface{}{"adrcid": int64(3909)},
 			wantErr:        false,
 		},
 		{
-			name:           "[2 adrcid update check] id:1 (adrcid => 3910): success",
+			name:           "[2 adrcid update check] id:2 (adrcid => 3910): success",
 			id:             2,
 			seq:            "seq_non_hispanic_adrcid",
 			expectedFields: map[string]interface{}{"adrcid": int64(3910)},

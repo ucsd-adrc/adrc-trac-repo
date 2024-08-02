@@ -103,16 +103,16 @@ func TestAdrcidHandler_PatchAdrcid(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 adrcid update check] id:1 (adrcid => 3909): success",
-			id:       1,
+			name:     "[1 adrcid update check] id:2 (adrcid => 3909): success",
+			id:       2,
 			seq:      "non_hispanic_adrcid",
 			payload:  map[string]interface{}{"subject_id": 1},
 			expected: map[string]interface{}{"adrcid": int64(3909)},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:1 (adrcid => 3910): success",
-			id:       1,
+			name:     "[1 idempotency check] id:2 (adrcid => 3910): success",
+			id:       2,
 			seq:      "non_hispanic_adrcid",
 			payload:  map[string]interface{}{"subject_id": 1},
 			expected: map[string]interface{}{"adrcid": int64(3910)},
