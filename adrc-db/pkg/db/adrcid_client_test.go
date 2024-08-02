@@ -50,6 +50,29 @@ func TestAdrcidClient_ReadBySubjectID(t *testing.T) {
 func TestAdrcidClient_Update(t *testing.T) {
 	adrcidClient := db.NewAdrcidClient(testMgr.dbClient)
 
+	tx := testMgr.dbClient.DB().MustBegin()
+	query := `select setval('seq_non_hispanic_adrcid', 3909, false)`
+	namedStmt, err := tx.PrepareNamed(query)
+
+	if err != nil {
+		t.Errorf("adrcidClient.Update UpdateStatement error: %s", err)
+		return
+	}
+
+	if _, err := namedStmt.Exec(domain.Adrcid{}); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			t.Errorf("adrcidClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			return
+		}
+		t.Errorf("adrcidClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		return
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		t.Errorf("UPDATE failure on adrcid! Unable to complete transactions, error: %s", commitErr)
+		return
+	}
+
 	tests := []struct {
 		name           string
 		id             int64
