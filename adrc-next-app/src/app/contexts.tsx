@@ -1,7 +1,7 @@
 "use client";
 import { AUTH_RESTRICTED_PAGES, ENDPOINTS, MAIN_PAGES } from "./constants";
 import { createContext, useState, useContext, useEffect } from "react";
-import { AdUserData, AuthContext, AuthLevelTypes, DefaultAdUserData, DefaultAuthContext, ShibData } from "@/lib/types";
+import { AdUserData, AuthContext, DefaultAdUserData, DefaultAuthContext, ShibData } from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
 import MOCK_SHIB_DATA from "./mock_shib_data.json" assert { type: "json" };
 
@@ -35,10 +35,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .then((json) => setShibData(json))
-      .catch((error) => console.error(`Shibboleth session failure: ${error}`));
+      .catch((error) => console.error(error));
   }, []);
 
   useEffect(() => {
+    if (adUserName === "") return;
+
     fetch(`${ENDPOINTS.aduser}?user=${adUserName}`)
       .then((response) => {
         if (response.ok && response.status === 200) {
