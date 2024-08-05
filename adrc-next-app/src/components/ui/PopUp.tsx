@@ -32,12 +32,15 @@ export function PopUp({
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
-      const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
+      const request = new Request(
+        `${endpoint}/${subjectID}?${componentParams && new URLSearchParams(componentParams.params)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       fetch(request)
         .catch((err) => console.error(err))
