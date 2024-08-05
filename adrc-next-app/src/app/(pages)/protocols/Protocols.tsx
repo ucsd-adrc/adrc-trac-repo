@@ -202,7 +202,6 @@ export default function Protocols({
   );
 
   useEffect(() => {
-    console.log(protocolList[currIndex]);
     setProtocol(protocolList[currIndex]);
   }, [currIndex, protocolList]);
 
@@ -216,11 +215,11 @@ export default function Protocols({
         subjectList={subjectList}
         key={currProtocol.id}
       />
-    ), 
+    ),
   } as const;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto relative">
+    <main className="relative min-w-[640px] sm:overflow-auto">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
