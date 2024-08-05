@@ -37,6 +37,7 @@ export const ENDPOINTS = {
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   contacts_log: `${BASE_URL}/contacts_log`,
   adrcid: `${BASE_URL}/adrcid`,
+  aduser: `${BASE_URL}/aduser`,
 } as const;
 
 export const COMBOS = {

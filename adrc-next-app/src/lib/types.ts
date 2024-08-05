@@ -877,3 +877,15 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
 };
+
+export type AdUserData = {
+  aduser: string,
+  auth_level: AuthLevelTypes,
+  authorized_protocol_ids: number[],
+}
+
+export const DefaultAdUserData: AdUserData = {
+  aduser: "",
+  auth_level: "affiliate",
+  authorized_protocol_ids: []
+}
