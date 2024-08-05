@@ -28,14 +28,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .then((response) => {
         if (response.ok && response.status === 200) {
           return response.json();
-        } else if (process.env.NODE_ENV === "development") {
-          return MOCK_SHIB_DATA;
         } else {
           throw new Error(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
         }
       })
       .then((json) => setShibData(json))
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        if (process.env.NODE_ENV === "development") {
+          setShibData(MOCK_SHIB_DATA);
+          return;
+        }
+        console.error(error);
+      });
   }, []);
 
   useEffect(() => {
@@ -45,8 +49,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .then((response) => {
         if (response.ok && response.status === 200) {
           return response.json();
-        } else if (process.env.NODE_ENV === "development") {
-          return DefaultAdUserData;
         } else {
           throw new Error(
             `Failed to retrieve auth data for aduser [${adUserName}]. [${response.status}] code: ${response.statusText}`,
@@ -56,7 +58,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .then((data: AdUserData) => {
         setAdUserData(data);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        if (process.env.NODE_ENV === "development") {
+          setAdUserData(DefaultAdUserData);
+          return;
+        }
+        console.error(err);
+      });
   }, [adUserName]);
 
   return (
