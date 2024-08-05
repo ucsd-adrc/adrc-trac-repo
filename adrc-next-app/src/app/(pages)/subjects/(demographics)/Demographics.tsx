@@ -60,6 +60,11 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               onBlur={changeHandler}
               onChange={changeHandler}
               className="flex grid-flow-row"
+              max={
+                subjectDemographicData.dod === null
+                  ? new Date().toISOString().split("T")[0]
+                  : subjectDemographicData.dod.split("T")[0]
+              }
             />
             <FormField
               inputType="number"

@@ -12,8 +12,8 @@ SELECT
 	dob,
 	dod,
 	CASE
-        WHEN dod IS NOT NULL THEN AGE(dod, dob)
-        ELSE AGE(dob)
+        WHEN dod IS NOT NULL THEN EXTRACT(YEAR FROM AGE(dod, dob))
+        ELSE EXTRACT(YEAR FROM AGE(dob))
     END 			AS age,
 	demographic_sex_at_birth,
 	demographic_gender,
