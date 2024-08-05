@@ -40,15 +40,10 @@ export function ProtocolSubjectColumns({
 } & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
   return [
     {
-      accessorKey: "subject_id",
-      header: "Subject",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: subjectSearchList,
-        byID: true,
-      },
+      accessorKey: "link",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+      header: "Link to Subject",
+      cell: LinkCell,
     },
     {
       accessorKey: "subject_id_display",
@@ -64,14 +59,6 @@ export function ProtocolSubjectColumns({
       header: "Protocol Subject ID",
     },
     {
-      accessorKey: "demographic_hispanic",
-      header: "Hispanic",
-    },
-    {
-      accessorKey: "demographic_primary_language",
-      header: "Language",
-    },
-    {
       accessorKey: "first_name",
       header: "First Name",
     },
@@ -80,14 +67,32 @@ export function ProtocolSubjectColumns({
       header: "Last Name",
     },
     {
-      accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
-      cell: LinkCell,
+      accessorKey: "initial_contact_date",
+      header: "Initial Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
+    },
+    {
+      accessorKey: "hispanic",
+      header: "Hispanic",
+    },
+    {
+      accessorKey: "demographic_language_1",
+      header: "Language",
     },
     {
       accessorKey: "last_dx",
       header: "Clinical Impression",
+    },
+    {
+      accessorKey: "dx",
+      header: "ADRC Diagnosis",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
     },
     {
       accessorKey: "subject_referred_status_combo",

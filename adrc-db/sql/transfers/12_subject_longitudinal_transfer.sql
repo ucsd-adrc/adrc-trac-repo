@@ -25,6 +25,7 @@ SET
     subject_status_adrc_xfer_name                       =  
     CASE
         WHEN (src.subject_status_adrc_xfer_name = 'San Antonio ADRC') THEN 'South Texas Alzheimer''s Disease Center (San Antonio; Rio Grande Valley)'
+        WHEN (src.subject_status_adrc_xfer_name = 'UCSF') THEN 'University of California, San Francisco'
         ELSE src.subject_status_adrc_xfer_name
     END,
     scheduling_notes                                    =  src."subject_demographic_in_other_UCSD_study_notes", 
