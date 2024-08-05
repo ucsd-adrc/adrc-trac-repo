@@ -31,6 +31,8 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  min,
+  max,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -52,6 +54,8 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  min?: string | number;
+  max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
 
@@ -165,7 +169,8 @@ export default function FormField({
             (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
           }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
-          max={inputType === "date" ? new Date().toISOString().split("T")[0] : undefined}
+          max={max}
+          min={min}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}

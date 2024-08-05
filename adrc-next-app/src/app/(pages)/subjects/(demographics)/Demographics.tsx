@@ -213,8 +213,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
-                className="flex-2 flex"
                 activeValidation
+                className="flex-2 flex"
               />
             </div>
             <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">

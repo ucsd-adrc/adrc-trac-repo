@@ -10,6 +10,7 @@ const subjectDemographicsSelectClause = `
 SELECT
 	id,
 	dob,
+	dod,
 	CASE
         WHEN dod IS NOT NULL THEN AGE(dod, dob)
         ELSE AGE(dob)

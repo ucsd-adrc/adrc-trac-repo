@@ -339,6 +339,7 @@ export type ContactsData = typeof DefaultContactsData;
 export const DefaultSubjectDemographics = {
   id: 0,
   dob: "",
+  dod: "",
   age: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
