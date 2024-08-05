@@ -321,17 +321,3 @@ export function useMissingLabRecordsMap(subject_id: number) {
 
   return missingLabRecordsMap;
 }
-
-/**
- * Hook that alerts clicks outside of the passed ref
- */
-export function useOutsideAlerter(ref: React.RefObject<HTMLElement>, handler: (e: MouseEvent) => void) {
-  useEffect(() => {
-    // Bind the event listener
-    document.addEventListener("mousedown", handler);
-    return () => {
-      // Unbind the event listener on clean up
-      document.removeEventListener("mousedown", handler);
-    };
-  }, [ref, handler]);
-}

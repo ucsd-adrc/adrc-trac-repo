@@ -56,6 +56,8 @@ export default function FormField({
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [zipCodeError, setZipCodeError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const formatPhoneNumber = (value: string): string => {
@@ -81,16 +83,89 @@ export default function FormField({
     }
   }, [defaultValue, inputType, labelName]);
 
+    if (inputType == "radio" || inputType == "checkbox") {
+      const generate_options_map = ({
+        key,
+        label,
+        checked,
+        value,
+      }: {
+        key: string;
+        label: string;
+        checked: boolean;
+        value?: string;
+      }) => (
+        <div
+          key={label}
+          className={cn("flex h-6 gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}
+        >
+          <input
+            readOnly={readOnly}
+            title={label}
+            type={inputType}
+            name={key}
+            value={value}
+            checked={checked}
+            onBlur={onBlur}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+          />
+          <label htmlFor={label}>{label}</label>
+        </div>
+      );
+
+      return (
+        <div className={cn("flex flex-row gap-3", className)}>
+          <div className={labelStyles}>{labelPrompt}</div>
+          <div className="flex flex-wrap gap-5">
+            {inputType == "radio"
+              ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                  return valuesList.map(({ label, value, checked }, _) =>
+                    generate_options_map({
+                      key: key,
+                      label: label,
+                      checked: checked,
+                      value: String(value),
+                    }),
+                  );
+                })
+              : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
+                  generate_options_map({
+                    key: key,
+                    label: label,
+                    checked: checked,
+                  }),
+                )}
+          </div>
+        </div>
+      );
+    }
+
   const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => {
     if (inputType === "tel") {
       if (validator.isMobilePhone(e.target.value, "en-US")) {
         setPhoneError(null);
       } else {
-        console.log("hey");
         setPhoneError("Invalid phone number");
       }
     }
 
+    if (inputType === "email") {
+      if (validator.isEmail(e.target.value)) {
+        setEmailError(null);
+      } else {
+        setEmailError("Invalid email address");
+      }
+    }
+
+    if (inputType === "zip") {
+      if (validator.isPostalCode(e.target.value, "US")) {
+        setZipCodeError(null);
+      } else {
+        setZipCodeError("Invalid ZIP code");
+      }
+    }
+   
     if (onChange) {
       onChange(e);
     }
@@ -165,6 +240,10 @@ export default function FormField({
               defaultChecked={defaultValue.toString().toLowerCase() === "true"}
             />
             {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
+
+            {emailError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{emailError}</div>}
+
+            {zipCodeError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{zipCodeError}</div>}
           </>
         )}
       </div>
