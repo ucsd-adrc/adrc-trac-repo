@@ -8,9 +8,9 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="mt-[60px] min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
-      <section id="homeTitle" className="flex flex-col bg-[#FFF]">
-        <section className="container flex flex-row justify-between overflow-hidden bg-[#FFF] pb-5 pt-5">
+    <main className="min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
+      <section id="homeTitle" className=" flex flex-col bg-[#FFF]">
+        <section className="container flex h-[206px] flex-row items-end justify-between overflow-hidden bg-[#FFF] pb-5 pt-5 lg:h-[180px]">
           <Image className="h-16 w-auto" src={NIH_Logo} alt="NIH Logo" />
           <Image className="h-16 w-auto" src={UCSD_ADRC_Logo} alt="UCSD ADRC Logo" />
         </section>
