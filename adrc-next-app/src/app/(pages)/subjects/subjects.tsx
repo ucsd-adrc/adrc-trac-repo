@@ -29,6 +29,7 @@ import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
+import { useAuthContext } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -284,6 +285,7 @@ export function Subjects({
   const [subjectList, setSubjectList] = useState(subjectlist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList);
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
 
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
@@ -298,9 +300,9 @@ export function Subjects({
   );
 
   useEffect(() => {
-    console.log(subjectList[currIndex]);
+    if (!subjectList[currIndex].id) setIsReadonlyTab(false);
     setSubject(subjectList[currIndex]);
-  }, [currIndex, subjectList]);
+  }, [currIndex, setIsReadonlyTab, subjectList]);
 
   const SUBJECT_TABS: Record<ALLOWED_SUBJECT_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,

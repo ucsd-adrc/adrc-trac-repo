@@ -22,6 +22,7 @@ import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useAuthContext } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -191,6 +192,7 @@ export default function Protocols({
   const [protocolList, setProtocolList] = useState(protocollist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -202,8 +204,9 @@ export default function Protocols({
   );
 
   useEffect(() => {
+    if (!protocolList[currIndex].id) setIsReadonlyTab(false);
     setProtocol(protocolList[currIndex]);
-  }, [currIndex, protocolList]);
+  }, [currIndex, protocolList, setIsReadonlyTab]);
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
