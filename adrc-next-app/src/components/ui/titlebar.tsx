@@ -39,6 +39,33 @@ export default function Titlebar() {
               </li>
             );
           })}
+          <li>
+            <button
+              title="sign out"
+              type="button"
+              className={cn(commonClasses)}
+              onClick={() =>
+                fetch("/api/logout", { method: "DELETE" })
+                  .then((response) => {
+                    if (response.status === 200) {
+                      toast("Session expired", {
+                        description: "Please refresh to complete signout process",
+                        duration: Infinity,
+                        dismissible: false,
+                        action: {
+                          label: "Refresh Now",
+                          onClick: () => window.location.reload(),
+                        },
+                        position: "top-center",
+                      });
+                    }
+                  })
+                  .catch((err) => toast.error(`Encountered error while logging out: ${err}`))
+              }
+            >
+              Sign Out
+            </button>
+          </li>
         </ol>
       </nav>
     </>
