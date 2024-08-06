@@ -11,4 +11,8 @@ VALUES (
     'Jonathan',
     NULL,
     ARRAY [5]
-);
+), (
+    'somemail',
+    'staff',
+    NULL
+)

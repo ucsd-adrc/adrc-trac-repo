@@ -5,7 +5,7 @@ import "github.com/go-chi/render"
 type Aduser struct {
 	Aduser       string     `json:"aduser" validate:"isdefault"`
 	Authlevel    NullString `json:"auth_level"`
-	AuthProtoIds []int64    `json:"authorized_protocol_ids"`
+	AuthProtoIds NullIntArr `json:"authorized_protocol_ids"`
 }
 
 type AduserAccessor interface {
