@@ -87,7 +87,7 @@ combo_scanner_location,
 scan_available,
 notes,
 vmri_analyzed,
-title,
+title AS protocol_title,
 subject_referred_status_combo,
 subject_referred_status_date
 FROM qry_subject_mri

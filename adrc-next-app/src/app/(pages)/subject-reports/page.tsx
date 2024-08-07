@@ -10,6 +10,7 @@ import {
   DefaultConsentAutopsyData,
   DefaultBeataAlgorithm,
   DefaultSubjectLabLP,
+  DefaultSubjectLabMri,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -65,6 +66,11 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
       text: "LP List"
+    },
+    "MRI List" : {
+      endpoint: ENDPOINTS.subject_lab_mri_qa,
+      defaultData: DefaultSubjectLabMri,
+      text: "MRI List"
     }
   };
 

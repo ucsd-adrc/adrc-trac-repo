@@ -39,7 +39,7 @@ type QrySubjectLabMri struct {
 	ScanAvailable         NullString `json:"scan_available"`
 	Notes                 NullString `json:"notes"`
 	VMRIAnalyzed          NullString `json:"vmri_analyzed"`
-	ProtocolTitle         NullString `json:"title"`
+	ProtocolTitle         NullString `json:"protocol_title"`
 	StatusCombo           NullString `json:"subject_referred_status_combo"`
 	StatusDate            NullDate   `json:"subject_referred_status_date"`
 }
