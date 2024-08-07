@@ -8,12 +8,15 @@ export function convertToCSV(arr: Object[]) {
   const headerContent = Object.keys(arr[0]) + "\r\n";
   const dataContent = arr
     .slice(1)
-    .map((obj) => Object.values(obj).join(","))
+    .map((obj, index) => {
+      const values = Object.values(obj);
+      if (values.length !== headerContent.length) {
+        throw new Error(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerContent.length}]`);
+      }
+      return Object.values(obj).join(",");
+    })
     .join("\r\n");
-  
-  if (arr.length !== dataContent.split('\r\n')[0].split(',').length) {
-    throw new Error(`Columns in dataContent [${dataContent.split('\r\n')[0].split(',').length}] does not match columns in arr [${arr.length}]`)
-  }
+
   const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
   return encodeURI(csvContent);
 }
