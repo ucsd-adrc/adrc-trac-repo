@@ -13,7 +13,7 @@ export function convertToCSV(arr: Object[]) {
       if (values.length !== headerContent.length) {
         throw new Error(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerContent.length}]`);
       }
-      return Object.values(obj).join(",");
+      return values.join(",");
     })
     .join("\r\n");
 
