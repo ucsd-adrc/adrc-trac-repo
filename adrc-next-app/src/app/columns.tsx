@@ -40,6 +40,13 @@ export function ProtocolSubjectColumns({
 } & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
   return [
     {
+      accessorKey: "subject_id",
+      header: "Subject",
+      accessorFn: (row) => {
+        return subjectSearchList[row.subject_id];
+      }
+    },
+    {
       accessorKey: "link",
       accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
       header: "Link to Subject",
@@ -97,54 +104,28 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_referred_status,
-      },
     },
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+ 
     },
     {
       accessorKey: "subject_referred_status_reason",
       header: "Status Reason",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "referral_source_combo",
       header: "Referral Source",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_referral_src,
-      },
     },
     {
       accessorKey: "referring_clinician_name",
       header: "Referring Clinician",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
   ];
 }
@@ -158,15 +139,26 @@ export function ProtocolAssignedColumns({
 } & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
   return [
     {
-      accessorKey: "protocol_id",
-      header: "Protocol",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: protocolTitleSearchList,
-        byID: true,
-      },
+accessorKey: "protocol_id",
+header: "Protocol",
+accessorFn: (row) => {
+  const protocolTitle = protocolTitleSearchList[row.protocol_id];
+  return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+},
+cell: (info) => {
+  const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
+  const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+  return (
+    <div className="relative inline-block group">
+      <span className="cursor-pointer">{truncatedTitle}</span>
+      <div className="absolute bottom mb-1 hidden group-hover:block pointer-events-none">
+        <div className="bg-charcoal text-white text-opacity-95 text-sm rounded shadow-lg p-2 whitespace-normal break-words max-w-xl">
+          {protocolTitle}
+        </div>
+      </div>
+    </div>
+  );
+}   
     },
     {
       accessorKey: "link",
@@ -177,63 +169,32 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "referral_source_combo",
       header: "Referral Source",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        options: combo_referral_src,
-        inputStyles: dropdownStyle,
-      },
     },
     {
       accessorKey: "consent_date",
       header: "Consent Date",
-      cell: DateCell,
-      meta: {
-        inputType: "date",
-        disabled: true,
-      },
+      accessorFn: (row) => formatDate(row.consent_date),
     },
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.subject_referred_status_date),
     },
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        options: combo_referred_status,
-        inputStyles: dropdownStyle,
-      },
     },
     {
       accessorKey: "subject_referred_status_reason",
       header: "Status Reason",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "protocol_key",
       header: "Protocol Subject ID",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
   ];
 }
