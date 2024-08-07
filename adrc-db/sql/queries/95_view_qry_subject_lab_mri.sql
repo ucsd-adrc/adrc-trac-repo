@@ -1,3 +1,4 @@
+CREATE OR REPLACE VIEW adrc.qry_subject_lab_mri AS
 WITH qry_subject_referred AS (
 	SELECT A.subject_id,
 	A.protocol_id,
@@ -74,4 +75,19 @@ qry_subject_mri AS (
 	UNION SELECT * FROM qry_subject_lab_mri_RIGHT AS B
 	ORDER BY subject_id, scanned_date
 )
-SELECT * FROM qry_subject_mri
+SELECT adrcid,
+demographic_sex_at_birth,
+age,
+last_dx,
+subject_id,
+protocol_id,
+scanned_date,
+combo_scanner_type,
+combo_scanner_location,
+scan_available,
+notes,
+vmri_analyzed,
+title,
+subject_referred_status_combo,
+subject_referred_status_date
+FROM qry_subject_mri
