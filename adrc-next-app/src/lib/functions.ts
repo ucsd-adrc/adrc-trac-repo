@@ -10,6 +10,10 @@ export function convertToCSV(arr: Object[]) {
     .slice(1)
     .map((obj) => Object.values(obj).join(","))
     .join("\r\n");
+  
+  if (arr.length !== dataContent.split('\r\n')[0].split(',').length) {
+    throw new Error(`Columns in dataContent [${dataContent.split('\r\n')[0].split(',').length}] does not match columns in arr [${arr.length}]`)
+  }
   const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
   return encodeURI(csvContent);
 }
