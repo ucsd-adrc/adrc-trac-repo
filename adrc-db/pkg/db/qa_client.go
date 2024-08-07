@@ -13,6 +13,7 @@ const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
 const subjectLabMriViewname = `qry_subject_lab_mri`
+const subjectLabPetViewname = `qry_subject_lab_pet`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -118,6 +119,23 @@ FROM
 	%s
 `, consentAutopsyViewname)
 
+var subjectLabPet = fmt.Sprintf(`
+SELECT adrcid,
+    demographic_sex_at_birth,
+    age,
+    CONCAT('"', last_dx, '"') AS last_dx,
+    subject_id,
+    protocol_id,
+    scanned_date,
+    combo_scan_available,
+    combo_pet_image_type,
+    CONCAT('"', protocol_title, '"') AS protocol_title,
+    subject_referred_status_combo,
+    subject_referred_status_date
+FROM
+	%s
+`, subjectLabPetViewname)
+
 var subjectLabLP = fmt.Sprintf(`
 SELECT
 	adrcid,
@@ -197,6 +215,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = consentAutopsy
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
+	case reflect.TypeOf(domain.QrySubjectLabPet{}):
+		query = subjectLabPet
 	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):

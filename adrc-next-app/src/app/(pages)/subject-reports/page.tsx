@@ -11,6 +11,7 @@ import {
   DefaultBeataAlgorithm,
   DefaultSubjectLabLP,
   DefaultSubjectLabMri,
+  DefaultSubjectLabPet,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -71,6 +72,11 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.subject_lab_mri_qa,
       defaultData: DefaultSubjectLabMri,
       text: "MRI List"
+    },
+    "PET List": {
+      endpoint: ENDPOINTS.qry_subject_lab_pet,
+      defaultData: DefaultSubjectLabPet,
+      text: "PET List",
     }
   };
 

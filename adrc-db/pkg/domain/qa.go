@@ -44,6 +44,21 @@ type QrySubjectLabMri struct {
 	StatusDate            NullDate   `json:"subject_referred_status_date"`
 }
 
+type QrySubjectLabPet struct {
+	AdrcID                   NullInt64  `json:"adrcid"`
+	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
+	Age                      NullString `json:"age"`
+	LstDx                    NullString `json:"last_dx"`
+	SubjectID                int64      `json:"subject_id"`
+	ProtocolID               NullInt64  `json:"protocol_id"`
+	DateScanned              NullDate   `json:"scanned_date"`
+	ImageAvailable           NullString `json:"combo_scan_available"`
+	ImageType                NullString `json:"combo_pet_image_type"`
+	ProtocolTitle            NullString `json:"protocol_title"`
+	StatusCombo              NullString `json:"subject_referred_status_combo"`
+	StatusDate               NullDate   `json:"subject_referred_status_date"`
+}
+
 type QrySubjectReferredLabCount struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`

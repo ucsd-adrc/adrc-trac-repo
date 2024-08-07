@@ -244,3 +244,34 @@ func TestQueryHandler_GetSubjectLabMri(t *testing.T) {
 		})
 	}
 }
+
+func TestQueryHandler_GetSubjectLabPet(t *testing.T) {
+	type T = domain.QrySubjectLabPet
+	client := db.NewQueryClient[T](testMgr.dbClient)
+	handler := api.NewQueryHandler[T](client, testMgr.v)
+
+	tests := []struct {
+		name           string
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "GET All",
+			expectedFields: map[string]interface{}{},
+			wantErr:        false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			req := GenerateGetRequest(0, 0, t)
+			handler.GetQuery(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
+		})
+	}
+}
