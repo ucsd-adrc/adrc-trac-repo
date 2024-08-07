@@ -153,5 +153,21 @@ func TestQueryAllClient_ReadSubjectLabLP(t *testing.T) {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
 	t.Logf("query sucessful, received: %s", jsonResult)
+}
 
+func TestQueryAllClient_ReadSubjectLabPet(t *testing.T) {
+	t.Parallel()
+	queryClient := db.NewQueryClient[domain.QrySubjectLabPet](testMgr.dbClient)
+	var dest []domain.QrySubjectLabPet
+
+	err := queryClient.ReadAll(&dest)
+	if err != nil {
+		t.Fatalf("query failed, error: %s", err)
+	}
+
+	jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, error: %s", err)
+	}
+	t.Logf("query sucessful, received: %s", jsonResult)
 }
