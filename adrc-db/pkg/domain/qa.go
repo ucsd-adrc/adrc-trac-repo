@@ -31,16 +31,16 @@ type QrySubjectLabMri struct {
 	DemographicSexAtBirth NullString `json:"demographic_sex_at_birth"`
 	Age                   NullInt64  `json:"age"`
 	LastDx                NullString `json:"last_dx"`
-	SubjectID             int64      `json:"subject_id"`
+	SubjectID             NullInt64  `json:"subject_id"`
 	ProtocolID            NullInt64  `json:"protocol_id"`
-	DateScanned           NullDate   `json:"date_scanned"`
+	DateScanned           NullDate   `json:"scanned_date"`
 	ScannerType           NullString `json:"combo_scanner_type"`
 	ScannerLocation       NullString `json:"combo_scanner_location"`
 	ScanAvailable         NullString `json:"scan_available"`
 	Notes                 NullString `json:"notes"`
-	VMRIAnalyzed          NullInt64  `json:"vmri_analyzed"`
-	ProtocolTitle         string     `json:"protocol_title"`
-	Status                string     `json:"subject_referred_status_combo"`
+	VMRIAnalyzed          NullString `json:"vmri_analyzed"`
+	ProtocolTitle         NullString `json:"title"`
+	StatusCombo           NullString `json:"subject_referred_status_combo"`
 	StatusDate            NullDate   `json:"subject_referred_status_date"`
 }
 
