@@ -130,15 +130,15 @@ export function PopUp({
   };
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center backdrop-brightness-50">
-      <div className="flex max-h-screen flex-col overflow-y-auto rounded-md bg-[#DCD2B4] p-4">
+    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center overflow-y-auto backdrop-brightness-50">
+      <div className="mt-20 flex max-h-screen flex-col rounded-md bg-[#DCD2B4] p-4">
         <div className="align-center relative flex flex-row justify-center">
           <div className="py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
           <button title="close" className="l-36 absolute right-0 self-start rounded-3xl text-black" onClick={cancel}>
             <XMarkIcon className="h-8" />
           </button>
         </div>
-        <div className="ml-28 mr-28 max-h-96 overflow-y-auto">
+        <div className="">
           {component == null ? (
             <div>
               <h4> *Customized Component Here* </h4>
