@@ -142,6 +142,8 @@ FROM
 	%s
 `, subjectLabLPViewname)
 
+var subjectLabMri = ""
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -177,6 +179,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = beataAlgorithm
 	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
+	case reflect.TypeOf(domain.QrySubjectLabMri{}):
+		query = subjectLabMri
 	}
 
 	return client.DBClient.DB().Select(dest, query)
