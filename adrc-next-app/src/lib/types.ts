@@ -862,16 +862,28 @@ export type AuthLevelTypes = "affiliate" | "staff" | "admin";
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
-  setAuthLevel: Dispatch<SetStateAction<AuthLevelTypes>>;
   isReadonlyTab: boolean;
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
+  shibData: ShibData;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
-  setAuthLevel: () => {},
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
+  shibData: {},
 };
+
+export type AdUserData = {
+  aduser: string,
+  auth_level: AuthLevelTypes,
+  authorized_protocol_ids: number[],
+}
+
+export const DefaultAdUserData: AdUserData = {
+  aduser: "",
+  auth_level: "affiliate",
+  authorized_protocol_ids: []
+}

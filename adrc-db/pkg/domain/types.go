@@ -289,6 +289,14 @@ func (na *NullIntArr) Scan(data interface{}) error {
 	}
 }
 
+func (na NullIntArr) Value() (driver.Value, error) {
+	if !na.Valid {
+		return nil, nil
+	} else {
+		return json.Marshal(na.Arr)
+	}
+}
+
 func NewNullIntArr(a []int64) NullIntArr {
 	return NullIntArr{Arr: a, Valid: true}
 }

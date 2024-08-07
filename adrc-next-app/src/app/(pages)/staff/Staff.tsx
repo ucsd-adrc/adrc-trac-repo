@@ -28,6 +28,7 @@ import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/fu
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useAuthContext } from "@/app/contexts";
 
 function SearchBar({
   staffList,
@@ -493,6 +494,9 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
   const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
   const [data, setData] = useState<StaffData>(staffList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
+
+  useEffect(() => setIsReadonlyTab(false), [setIsReadonlyTab]);
 
   useEffect(() => {
     console.log(staffList[currIndex]);

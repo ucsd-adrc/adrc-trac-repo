@@ -1,25 +1,9 @@
 "use client";
-import { AUTH_RESTRICTED_PAGES, MAIN_PAGES, SHIB_MOCK_DATA } from "./constants";
-import { createContext, useState, useContext, Dispatch, SetStateAction } from "react";
-import { AuthContext, AuthLevelTypes, DefaultAuthContext, ShibData } from "@/lib/types";
+import { AUTH_RESTRICTED_PAGES, ENDPOINTS, MAIN_PAGES } from "./constants";
+import { createContext, useState, useContext, useEffect } from "react";
+import { AdUserData, AuthContext, DefaultAdUserData, DefaultAuthContext, ShibData } from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
-
-export const shibContext = createContext<{
-  shibData?: ShibData;
-  setShibData?: Dispatch<SetStateAction<ShibData>>;
-}>({});
-
-export function useShibContext() {
-  const { shibData, setShibData } = useContext(shibContext);
-
-  return { shibData, setShibData };
-}
-
-export function ShibProvider({ children }: { children: JSX.Element }) {
-  const [shibData, setShibData] = useState<ShibData>(SHIB_MOCK_DATA);
-
-  return <shibContext.Provider value={{ shibData, setShibData }}>{children}</shibContext.Provider>;
-}
+import MOCK_SHIB_DATA from "./mock_shib_data.json" assert { type: "json" };
 
 const authContext = createContext<AuthContext>(DefaultAuthContext);
 
@@ -28,22 +12,69 @@ export function useAuthContext() {
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [authLevel, setAuthLevel] = useState<AuthLevelTypes>(DefaultAuthContext.authLevel);
+  const [adUserData, setAdUserData] = useState<AdUserData>(DefaultAdUserData);
+  const [shibData, setShibData] = useState<ShibData>({});
   const [isReadonlyTab, setIsReadonlyTab] = useState(DefaultAuthContext.isReadonlyTab);
 
+  const { auth_level, authorized_protocol_ids } = adUserData;
+  const adUserName = shibData?.attributes?.find(({ name }) => name === "ADUSERNAME")?.values[0] ?? "";
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,
-    excludeKeys: AUTH_RESTRICTED_PAGES[authLevel],
+    excludeKeys: AUTH_RESTRICTED_PAGES[auth_level],
   });
+
+  useEffect(() => {
+    fetch("https://localhost/Shibboleth.sso/Session", { mode: "no-cors", cache: "no-store" })
+      .then((response) => {
+        if (response.ok && response.status === 200) {
+          return response.json();
+        } else {
+          throw new Error(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
+        }
+      })
+      .then((json) => setShibData(json))
+      .catch((error) => {
+        if (process.env.NODE_ENV === "development") {
+          setShibData(MOCK_SHIB_DATA);
+          return;
+        }
+        console.error(error);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (adUserName === "") return;
+
+    fetch(`${ENDPOINTS.aduser}?user=${adUserName}`)
+      .then((response) => {
+        if (response.ok && response.status === 200) {
+          return response.json();
+        } else {
+          throw new Error(
+            `Failed to retrieve auth data for aduser [${adUserName}]. [${response.status}] code: ${response.statusText}`,
+          );
+        }
+      })
+      .then((json: { data: AdUserData[] }) => {
+        setAdUserData(json.data[0]);
+      })
+      .catch((err) => {
+        if (process.env.NODE_ENV === "development") {
+          setAdUserData(DefaultAdUserData);
+          return;
+        }
+        console.error(err);
+      });
+  }, [adUserName]);
 
   return (
     <authContext.Provider
       value={{
-        authLevel,
-        setAuthLevel,
+        authLevel: auth_level,
         isReadonlyTab,
         setIsReadonlyTab,
         authPages,
+        shibData,
       }}
     >
       {children}

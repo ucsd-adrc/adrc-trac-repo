@@ -15,4 +15,4 @@ VALUES (
     'somemail',
     'staff',
     NULL
-)
+);

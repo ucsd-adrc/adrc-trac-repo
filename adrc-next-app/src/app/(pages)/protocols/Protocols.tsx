@@ -22,6 +22,7 @@ import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useAuthContext } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -191,6 +192,7 @@ export default function Protocols({
   const [protocolList, setProtocolList] = useState(protocollist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -202,9 +204,9 @@ export default function Protocols({
   );
 
   useEffect(() => {
-    console.log(protocolList[currIndex]);
+    if (!protocolList[currIndex].id) setIsReadonlyTab(false);
     setProtocol(protocolList[currIndex]);
-  }, [currIndex, protocolList]);
+  }, [currIndex, protocolList, setIsReadonlyTab]);
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -216,11 +218,11 @@ export default function Protocols({
         subjectList={subjectList}
         key={currProtocol.id}
       />
-    ), 
+    ),
   } as const;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto relative">
+    <main className="relative min-w-[640px] sm:overflow-auto">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
