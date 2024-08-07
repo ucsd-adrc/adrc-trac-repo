@@ -12,7 +12,7 @@ export function convertToCSV(arr: Object[]) {
     .map((obj, index) => {
       const values = Object.values(obj);
       if (values.length !== headerLength) {
-        throw new Error(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerContent.length}]`);
+        throw new Error(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
       }
       return values.join(",");
     })
