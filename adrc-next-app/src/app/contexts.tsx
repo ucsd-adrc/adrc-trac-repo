@@ -71,6 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <authContext.Provider
       value={{
         authLevel: auth_level,
+        authorized_protocol_ids,
         isReadonlyTab,
         setIsReadonlyTab,
         authPages,

@@ -39,16 +39,20 @@ function Header({
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
+  const { authorized_protocol_ids } = useAuthContext();
+
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">
-        {protocolList.map((protocol) => (
-          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
-        ))}
+        {protocolList
+          .filter(({ id }) => authorized_protocol_ids.includes(id))
+          .map((protocol) => (
+            <option key={protocol.id} value={getProtocolSearchName(protocol)} />
+          ))}
       </datalist>
     ),
-    [protocolList],
+    [protocolList, authorized_protocol_ids],
   );
 
   // handle search for protocol title

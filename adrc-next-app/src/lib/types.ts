@@ -862,6 +862,7 @@ export type AuthLevelTypes = "affiliate" | "staff" | "admin";
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
+  authorized_protocol_ids: number[],
   isReadonlyTab: boolean;
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
@@ -870,6 +871,7 @@ export type AuthContext = {
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
+  authorized_protocol_ids: [],
   isReadonlyTab: true,
   setIsReadonlyTab: () => { },
   authPages: {},
