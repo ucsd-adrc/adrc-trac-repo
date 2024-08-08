@@ -10,6 +10,7 @@ type SubjectDemographics struct {
 	MiddleName             string     `tbl:"tbl_subject" json:"middle_name"`
 	LastName               string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
 	DateOfBirth            NullDate   `tbl:"tbl_subject" json:"dob" validate:"omitempty"`
+	DOD                    NullDate   `tbl:"tbl_subject" json:"dod" validate:"omitempty"`
 	Age                    NullInt64  `tbl:"tbl_subject" json:"age"`
 	SexAtBirth             NullString `tbl:"tbl_subject" json:"demographic_sex_at_birth"`
 	Gender                 NullString `tbl:"tbl_subject" json:"demographic_gender"`
@@ -23,7 +24,7 @@ type SubjectDemographics struct {
 	Hispanic               NullString `tbl:"tbl_subject" json:"hispanic"`
 	HispanicCountryOrigin  NullString `tbl:"tbl_subject" json:"demographic_country_origin"`
 	EducationLevel         NullInt64  `tbl:"tbl_subject" json:"education_level"`
-	EducationComment       NullString `tbl:"tbl_subject" json:"education_comment"`
+	EducationHighest       NullString `tbl:"tbl_subject" json:"education_highest"`
 	Language1              NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	Language1Degree        NullString `tbl:"tbl_subject" json:"demographic_language_1_degree"`
 	Language2              NullString `tbl:"tbl_subject" json:"demographic_language_2"`

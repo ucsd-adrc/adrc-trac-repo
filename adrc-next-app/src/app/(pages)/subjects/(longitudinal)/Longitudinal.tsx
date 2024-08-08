@@ -16,6 +16,8 @@ import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
+import { PrintButton } from "./PrintButton";
+
 import { AddendumButton } from "./AddendumButton";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
@@ -94,7 +96,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
   } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5 mt-[270px]">
+    <div className="mt-[270px] flex w-full flex-col py-5">
       <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitude Consent Version and Signed Date */}
@@ -435,7 +437,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       </div>
       <section id="PrintButtons" className="flex justify-start gap-2 p-1">
         <AddendumButton subject_id={subjectID} />
-        <button className="btn btn-padding self-end">Print DWS Report</button>
+        <PrintButton subject_id={subjectID} />
       </section>
     </div>
   );
