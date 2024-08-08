@@ -45,11 +45,12 @@ function Header({
   const protocolDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">
-        {protocolList
-          .filter(({ id }) => authorized_protocol_ids.includes(id))
-          .map((protocol) => (
-            <option key={protocol.id} value={getProtocolSearchName(protocol)} />
-          ))}
+        {(authLevel === "affiliate"
+          ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
+          : protocolList
+        ).map((protocol) => (
+          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
+        ))}
       </datalist>
     ),
     [protocolList, authorized_protocol_ids],
