@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, formatPhoneNumber } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
   FocusEventHandler,
@@ -59,19 +59,7 @@ export default function FormField({
   const [emailError, setEmailError] = useState<string | null>(null);
   const [zipCodeError, setZipCodeError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-
-  const formatPhoneNumber = (value: string): string => {
-    const cleaned = ("" + value).replace(/\D/g, "");
-    const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
-
-    if (match) {
-      const formatted = `(${match[1]})-${match[2]}-${match[3]}`;
-
-      return formatted;
-    }
-    return value; 
-  };
-
+  
   useEffect(() => {
     if (labelName === "uds_next_date") {
       const today = new Date().toISOString().split("T")[0];
