@@ -6,71 +6,71 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-const adrcidCurrSelectClause = `
+const subjectIdentifierCurrSelectClause = `
 SELECT
 	id,
-	adrcid,
-	(SELECT last_value FROM seq_non_hispanic_adrcid) AS seq_non_hispanic_adrcid,
-	(SELECT last_value FROM seq_hispanic_adrcid) AS seq_hispanic_adrcid,
-	(SELECT last_value FROM seq_young_onset_adrcid) AS seq_young_onset_adrcid
+	adrc_long_id,
+	(SELECT last_value FROM seq_non_hispanic_adrc_long_id) AS seq_non_hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_hispanic_adrc_long_id) AS seq_hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS seq_young_onset_adrc_long_id
 `
 
-var adrcidQueryCurrBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", adrcidCurrSelectClause, subjectTablename, orderClause)
+var subjectIdentifierQueryCurrBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", subjectIdentifierCurrSelectClause, subjectTablename, orderClause)
 
-type adrcidClient struct {
+type subjectIdentifierClient struct {
 	DBClient domain.DBAccessor
 }
 
-func NewAdrcidClient(msc domain.DBAccessor) domain.AdrcidAccessor {
-	return adrcidClient{
+func NewSubjectIdentifierClient(msc domain.DBAccessor) domain.SubjectIdentifierAccessor {
+	return subjectIdentifierClient{
 		DBClient: msc,
 	}
 }
 
-// ReadBySubjectID implements domain.ContactsLogAccessor.
-// Return ContactsLog entry from table by ID.
+// ReadBySubjectID implements domain.SubjectIdentifierAccessor.
+// Return subjectIdentifier entry from table by ID.
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
-func (client adrcidClient) ReadBySubjectID(subjId int64) ([]domain.Adrcid, error) {
-	adrcid := []domain.Adrcid{}
+func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.SubjectIdentifier, error) {
+	subjectIdentifier := []domain.SubjectIdentifier{}
 
-	err := client.DBClient.DB().Select(&adrcid, adrcidQueryCurrBySubjectID, subjId)
+	err := client.DBClient.DB().Select(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
-	return adrcid, err
+	return subjectIdentifier, err
 }
 
-func (client adrcidClient) readBySubjectID(subjId int64) (domain.Adrcid, error) {
-	adrcid := domain.Adrcid{}
+func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.SubjectIdentifier, error) {
+	subjectIdentifier := domain.SubjectIdentifier{}
 
-	err := client.DBClient.DB().Get(&adrcid, adrcidQueryCurrBySubjectID, subjId)
+	err := client.DBClient.DB().Get(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
-	return adrcid, err
+	return subjectIdentifier, err
 }
 
-func (client adrcidClient) Update(subjId int64, seq string) (domain.Adrcid, error) {
-	emptyAdrcid := domain.Adrcid{}
-	oldAdrcid, err := client.readBySubjectID(subjId)
+func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.SubjectIdentifier, error) {
+	emptySubjectIdentifier := domain.SubjectIdentifier{}
+	oldSubjectIdentifier, err := client.readBySubjectID(subjId)
 	if err != nil {
-		return emptyAdrcid, fmt.Errorf("adrcidClient.Update issue looking up by id [%d] %s", subjId, err)
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update issue looking up by id [%d] %s", subjId, err)
 	}
 
 	tx := client.DBClient.DB().MustBegin()
-	query := fmt.Sprintf(`UPDATE %s SET adrcid=nextval('%s') WHERE id=:id`, subjectTablename, seq)
+	query := fmt.Sprintf(`UPDATE %s SET adrc_long_id=nextval('%s') WHERE id=:id`, subjectTablename, seq)
 	namedStmt, err := tx.PrepareNamed(query)
 
 	if err != nil {
-		return emptyAdrcid, fmt.Errorf("adrcidClient.Update UpdateStatement error: %s", err)
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
 	}
 
-	if _, err := namedStmt.Exec(oldAdrcid); err != nil {
+	if _, err := namedStmt.Exec(oldSubjectIdentifier); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return emptyAdrcid, fmt.Errorf("adrcidClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
-		return emptyAdrcid, fmt.Errorf("adrcidClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		return emptyAdrcid, fmt.Errorf("UPDATE failure on adrcid! Unable to complete transactions, error: %s", commitErr)
+		return emptySubjectIdentifier, fmt.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
 	}
 
 	return client.readBySubjectID(subjId)

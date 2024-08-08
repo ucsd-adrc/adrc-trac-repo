@@ -813,14 +813,14 @@ export const DefaultContactsLogData = {
 };
 export type ContactsLogData = typeof DefaultContactsLogData;
 
-export const DefaultAdrcidData = {
+export const DefaultSubjectIdentifierData = {
   id: 0,
-  adrcid: 0,
-  seq_non_hispanic_adrcid: 0,
-  seq_hispanic_adrcid: 0,
-  seq_young_onset_adrcid: 0,
+  adrc_long_id: 0,
+  seq_non_hispanic_adrc_long_id: 0,
+  seq_hispanic_adrc_long_id: 0,
+  seq_young_onset_adrc_long_id: 0,
 };
-export type AdrcidData = typeof DefaultAdrcidData;
+export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
   id: "",

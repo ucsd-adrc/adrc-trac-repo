@@ -4,29 +4,29 @@ import (
 	"github.com/go-chi/render"
 )
 
-type Adrcid struct {
-	ID                int64 `json:"id" validate:"isdefault"`
-	Adrcid            int64 `json:"adrcid"`
-	NonHispanicAdrcid int64 `json:"seq_non_hispanic_adrcid" validate:"isdefault"`
-	HispanicAdrcid    int64 `json:"seq_hispanic_adrcid" validate:"isdefault"`
-	YoungOnsetAdrcid  int64 `json:"seq_young_onset_adrcid" validate:"isdefault"`
+type SubjectIdentifier struct {
+	ID                      int64 `json:"id" validate:"isdefault"`
+	Adrc_long_id            int64 `json:"adrc_long_id"`
+	NonHispanicAdrc_long_id int64 `json:"seq_non_hispanic_adrc_long_id" validate:"isdefault"`
+	HispanicAdrc_long_id    int64 `json:"seq_hispanic_adrc_long_id" validate:"isdefault"`
+	YoungOnsetAdrc_long_id  int64 `json:"seq_young_onset_adrc_long_id" validate:"isdefault"`
 }
 
-type AdrcidAccessor interface {
-	ReadBySubjectID(subjId int64) ([]Adrcid, error)
-	Update(subjId int64, seq string) (Adrcid, error)
+type SubjectIdentifierAccessor interface {
+	ReadBySubjectID(subjId int64) ([]SubjectIdentifier, error)
+	Update(subjId int64, seq string) (SubjectIdentifier, error)
 }
 
-func GetAdrcidRenderer(adrcid []Adrcid) render.Renderer {
-	return &getRenderer[Adrcid]{
-		Data:           adrcid,
+func GetSubjectIdentifierRenderer(subjectIdentifier []SubjectIdentifier) render.Renderer {
+	return &getRenderer[SubjectIdentifier]{
+		Data:           subjectIdentifier,
 		HTTPStatusCode: 200,
 	}
 }
 
-func PatchAdrcidRenderer(adrcid Adrcid) render.Renderer {
-	return &patchRenderer[Adrcid]{
-		Data:           adrcid,
+func PatchSubjectIdentifierRenderer(subjectIdentifier SubjectIdentifier) render.Renderer {
+	return &patchRenderer[SubjectIdentifier]{
+		Data:           subjectIdentifier,
 		HTTPStatusCode: 200,
 	}
 }
