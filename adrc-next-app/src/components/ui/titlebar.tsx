@@ -1,8 +1,27 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { redirect, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuthContext } from "@/app/contexts";
+
+function handleSignOutClick() {
+  fetch("/api/logout", { method: "DELETE" })
+    .then((response) => {
+      if (response.status === 200) {
+        toast("Session expired", {
+          description: "Please refresh to complete signout process",
+          duration: Infinity,
+          dismissible: false,
+          action: {
+            label: "Refresh Now",
+            onClick: () => window.location.reload(),
+          },
+          position: "top-center",
+        });
+      }
+    })
+    .catch((err) => toast.error(`Encountered error while logging out: ${err}`));
+}
 
 export default function Titlebar() {
   const { authPages, isReadonlyTab, authLevel } = useAuthContext();
@@ -40,31 +59,14 @@ export default function Titlebar() {
             );
           })}
           <li>
-            <button
+            <a
               title="sign out"
               type="button"
               className={cn(commonClasses)}
-              onClick={() =>
-                fetch("/api/logout", { method: "DELETE" })
-                  .then((response) => {
-                    if (response.status === 200) {
-                      toast("Session expired", {
-                        description: "Please refresh to complete signout process",
-                        duration: Infinity,
-                        dismissible: false,
-                        action: {
-                          label: "Refresh Now",
-                          onClick: () => window.location.reload(),
-                        },
-                        position: "top-center",
-                      });
-                    }
-                  })
-                  .catch((err) => toast.error(`Encountered error while logging out: ${err}`))
-              }
+              href={"/Shibboleth.sso/Logout?return=https://a4-test.ucsd.edu/testidp/logout?target=https://localhost"}
             >
               Sign Out
-            </button>
+            </a>
           </li>
         </ol>
       </nav>
