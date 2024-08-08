@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
@@ -39,10 +39,12 @@ export default function Navigator<ALLOWED_TABS extends string>({
   // set readonly auth context based off authLevel, page, and tab
   const { authLevel, setIsReadonlyTab } = useAuthContext();
 
-  if (page) {
-    const readonlyTabs = (AUTH_READONLY_TABS[authLevel][page] ?? []) as string[];
-    setIsReadonlyTab(readonlyTabs.includes(currTab));
-  }
+  useEffect(() => {
+    if (page) {
+      const readonlyTabs = (AUTH_READONLY_TABS[authLevel][page] ?? []) as string[];
+      setIsReadonlyTab(readonlyTabs.includes(currTab));
+    }
+  }, [authLevel, currTab, page, setIsReadonlyTab]);
 
   const setTab = (tab: string) => {
     setCurrTab(tab);
@@ -66,7 +68,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 
   return (
     <section>
-        <ul className={className}>
+      <ul className={className}>
         {Object.keys(tabMappings)
           .filter((tab) => tab)
           .map((tab) => (
