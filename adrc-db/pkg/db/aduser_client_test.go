@@ -22,13 +22,19 @@ func TestAduserClient_ReadByAduser(t *testing.T) {
 		{
 			name:           "GET aduser Jo",
 			username:       "Jo",
-			expectedFields: map[string]interface{}{"aduser": "Jo", "auth_level": domain.NewNullString("admin"), "authorized_protocol_ids": []int64{1, 2, 3}},
+			expectedFields: map[string]interface{}{"aduser": "Jo", "auth_level": domain.NewNullString("admin"), "authorized_protocol_ids": domain.NewNullIntArr([]int64{1, 2, 3})},
 			wantErr:        false,
 		},
 		{
 			name:           "GET aduser Jonathan",
 			username:       "Jonathan",
-			expectedFields: map[string]interface{}{"aduser": "Jonathan", "auth_level": domain.NullString{NullString: sql.NullString{String: "", Valid: false}}, "authorized_protocol_ids": []int64{5}},
+			expectedFields: map[string]interface{}{"aduser": "Jonathan", "auth_level": domain.NullString{NullString: sql.NullString{String: "", Valid: false}}, "authorized_protocol_ids": domain.NewNullIntArr([]int64{5})},
+			wantErr:        false,
+		},
+		{
+			name:           "GET aduser somemail",
+			username:       "somemail",
+			expectedFields: map[string]interface{}{"aduser": "somemail", "auth_level": domain.NewNullString("staff"), "authorized_protocol_ids": domain.NullIntArr{Arr: []int64{}, Valid: false}},
 			wantErr:        false,
 		},
 		{
