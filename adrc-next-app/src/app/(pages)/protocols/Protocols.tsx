@@ -39,7 +39,7 @@ function Header({
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
-  const { authorized_protocol_ids } = useAuthContext();
+  const { authLevel, authorized_protocol_ids } = useAuthContext();
 
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
@@ -166,6 +166,7 @@ function Header({
           labelStyles="text-sm"
           inputStyles="text-sm"
           onChange={changeHandler}
+          overrideReadonly={authLevel === "admin"}
         />
       </div>
     </div>

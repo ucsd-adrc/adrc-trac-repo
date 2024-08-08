@@ -32,6 +32,7 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  overrideReadonly = false,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -53,6 +54,7 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  overrideReadonly?: boolean;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const { isReadonlyTab } = useAuthContext();
@@ -117,6 +119,7 @@ export default function FormField({
                   key: key,
                   label: label,
                   checked: checked,
+                  value: String(checked),
                 }),
               )}
         </div>
@@ -159,7 +162,6 @@ export default function FormField({
         />
       ) : (
         <input
-          readOnly={readOnly}
           list={datalistID}
           type={inputType}
           name={labelName}
@@ -186,7 +188,8 @@ export default function FormField({
               currTarget.reportValidity();
             }
           }}
-          disabled={disabled || isReadonlyTab}
+          disabled={overrideReadonly ? false : disabled || isReadonlyTab}
+          readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
         />
       )}
     </label>
