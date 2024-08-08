@@ -32,6 +32,8 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  min,
+  max,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -53,6 +55,8 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  min?: string | number;
+  max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
