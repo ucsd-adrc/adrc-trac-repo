@@ -53,7 +53,7 @@ function Header({
         ))}
       </datalist>
     ),
-    [protocolList, authorized_protocol_ids],
+    [authLevel, protocolList, authorized_protocol_ids],
   );
 
   // handle search for protocol title
