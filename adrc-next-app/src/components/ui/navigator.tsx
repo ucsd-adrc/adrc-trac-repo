@@ -17,6 +17,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass,
   setReload,
   isContactsTab,
+  setContactType,
   id,
   page,
 }: {
@@ -29,6 +30,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   selectionClass?: HTMLProps<HTMLElement>["className"];
   setReload?: Dispatch<SetStateAction<boolean>>;
   isContactsTab?: boolean;
+  setContactType?: Dispatch<SetStateAction<string>>;
   id?: number;
   page?: ALLOWED_MAIN_PAGES;
 }) {
@@ -79,6 +81,10 @@ export default function Navigator<ALLOWED_TABS extends string>({
                 className="w-full truncate"
                 onClick={() => {
                   setTab(tab);
+                  if (isContactsTab) {
+                    setContactType!(tab);
+                    setReload!(false);
+                  }
                 }}
               >
                 {`${wipMapping && wipMapping[tab as ALLOWED_TABS] ? "⚠️" : ""} ${tab}`}

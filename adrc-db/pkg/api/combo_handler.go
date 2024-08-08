@@ -68,6 +68,7 @@ var validComboTbl = []string{
 	"combo_clinical_impression_options_memory_screening",
 	"combo_tau_pet_tracers",
 	"combo_amyloid_pet_tracers",
+	"combo_education_level",
 }
 
 const ComboTblRoute = "/combo"

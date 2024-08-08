@@ -33,6 +33,8 @@ export default function FormField({
   onChange,
   activeValidation,
   overrideReadonly = false,
+  min,
+  max,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -55,6 +57,8 @@ export default function FormField({
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
   overrideReadonly?: boolean;
+  min?: string | number;
+  max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const { isReadonlyTab } = useAuthContext();
@@ -171,6 +175,8 @@ export default function FormField({
             (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
           }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
+          max={max}
+          min={min}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}

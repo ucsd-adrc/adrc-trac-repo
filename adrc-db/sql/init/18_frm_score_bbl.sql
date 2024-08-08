@@ -27,3 +27,30 @@ add column t_moca                               integer,
 add column neuro_dx_other                       varchar(255),
 add column contact_memory_prob                  varchar(255),
 add column contact_memory_prob_onset_yr         date;
+
+CREATE OR REPLACE FUNCTION adrc.fn_tgr_dx()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$ 
+BEGIN
+    IF (NEW.dx = 'FTD') THEN
+      UPDATE adrc.tbl_subject
+      SET ftd_forms = 'Yes'
+      WHERE id = NEW.subject_id;
+    ELSEIF (NEW.dx = 'DLB') THEN
+      UPDATE adrc.tbl_subject
+      SET dlb_forms = 'Yes'
+      WHERE id = NEW.subject_id;
+    ELSEIF (NEW.dx = 'DS') THEN
+      UPDATE adrc.tbl_subject
+      SET downs_module_needed = 'Yes'
+      WHERE id = NEW.subject_id;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER tgr_dx
+BEFORE INSERT OR UPDATE OF dx ON adrc.tbl_visits
+FOR EACH ROW
+EXECUTE FUNCTION adrc.fn_tgr_dx();

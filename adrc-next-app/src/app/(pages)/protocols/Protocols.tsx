@@ -44,12 +44,20 @@ function Header({
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
-      <datalist id="subjectSearchList" className="absolute w-full">
+      <datalist id="protocolSearchList">
         {(authLevel === "affiliate"
           ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
           : protocolList
         ).map((protocol) => (
-          <option key={protocol.id} value={getProtocolSearchName(protocol)} />
+          <option
+            key={protocol.id}
+            value={getProtocolSearchName(protocol)}
+            label={
+              (protocol.primary_investigator && `[PPI: ${protocol.primary_investigator}]  `) +
+              (protocol.secondary_investigator && `[SPI: ${protocol.secondary_investigator}]  `) +
+              (protocol.primary_contact_staff && `[PC: ${protocol.primary_contact_staff}]`)
+            }
+          />
         ))}
       </datalist>
     ),

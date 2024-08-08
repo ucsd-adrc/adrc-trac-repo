@@ -274,7 +274,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onBlur={changeHandler}
             onChange={changeHandler}
             onKeyDown={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_agree_outside_contact"
@@ -284,7 +284,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_agree_outside_contact}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_agree_experimental_medication"
@@ -294,7 +294,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_experimental_medication}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[18rem] grid-flow-row flex-row"
           />
         </div>
 
@@ -309,7 +309,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_consent_autopsy}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_consent_autopsy_eyes "
@@ -319,7 +319,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_consent_autopsy_eyes}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_consent_autopsy_chord"
@@ -329,7 +329,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_consent_autopsy_chord}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[18rem] grid-flow-row flex-row"
           />
         </div>
 
@@ -344,7 +344,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_imaging}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
 
           <Dropdown
@@ -355,10 +355,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
             labelPrompt="MRI NOTE:"
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_note}
@@ -379,7 +379,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_lumbar_puncture}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
 
           <Dropdown
@@ -390,10 +390,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
             labelPrompt="LP NOTE:"
             labelStyles="w-[6rem] text-sm pr-3"
@@ -415,7 +415,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_amyloid_imaging_con"
@@ -425,10 +425,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging_con}
             inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
             labelPrompt="PET NOTE:"
             labelStyles="w-[6rem] text-sm pr-3"
@@ -441,7 +441,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
         <hr />
 
-        <div className="flex flex-row flex-wrap gap-3 py-5 lg:gap-8">
+        <div className="flex flex-row flex-wrap gap-3 py-5 lg:gap-10">
           <Dropdown
             labelName="demographic_procedure_agree_consent_saliva"
             labelPrompt="Agree to Saliva"
@@ -450,7 +450,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_saliva}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_saliva_con"
@@ -460,10 +460,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_con}
             inputStyles="w-[5rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="textarea"
             labelName="demographic_procedure_agree_consent_saliva_note"
             labelPrompt="Saliva NOTE:"
             labelStyles="w-fit text-sm pr-3"
@@ -474,7 +474,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
         </div>
         <hr />
-        <div className="flex flex-row flex-wrap gap-3 pt-5 lg:gap-8">
+        <div className="flex flex-row flex-wrap gap-3 pt-5 lg:gap-10">
           <Dropdown
             labelName="demographic_procedure_agree_consent_stool"
             labelPrompt="Agree to Stool"
@@ -483,7 +483,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_stool}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_tcd_pwv"
@@ -493,7 +493,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_tcd_pwv}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
-            className="flex flex-1 grid-flow-row flex-row"
+            className="flex w-[17rem] grid-flow-row flex-row"
           />
         </div>
       </div>
