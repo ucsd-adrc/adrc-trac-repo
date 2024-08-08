@@ -98,14 +98,14 @@ export const ProtocolSubjectsPopUp: React.FC<{
               onChange={changeHandler}
               className="flex w-fit items-center justify-between"
             />
-            <FormField
-              inputType="text"
+            <Dropdown
               labelName="referring_clinician_name"
               labelPrompt="Referring Clinician"
+              datalist={COMBO_ENUM_MAP[COMBOS.yes_no]}
+              defaultValue={rowData.referring_clinician_name}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
-              onBlur={changeHandler}
-              defaultValue={rowData.referring_clinician_name}
+              onChange={changeHandler}
               className="flex w-fit items-center justify-between"
             />
           </div>
