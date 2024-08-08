@@ -56,7 +56,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .then((json: { data: AdUserData[] }) => {
-        setAdUserData(json.data[0]);
+        const { authorized_protocol_ids, ...adUserData } = json.data[0];
+        setAdUserData({
+          authorized_protocol_ids: authorized_protocol_ids ?? [],
+          ...adUserData,
+        });
       })
       .catch((err) => {
         if (process.env.NODE_ENV === "development") {
