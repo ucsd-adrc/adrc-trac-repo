@@ -10,9 +10,10 @@ const subjectDemographicsSelectClause = `
 SELECT
 	id,
 	dob,
+	dod,
 	CASE
-        WHEN dod IS NOT NULL THEN (dod - dob) / 365
-        ELSE (CURRENT_DATE - dob) / 365
+        WHEN dod IS NOT NULL THEN EXTRACT(YEAR FROM AGE(dod, dob))
+        ELSE EXTRACT(YEAR FROM AGE(dob))
     END 			AS age,
 	demographic_sex_at_birth,
 	demographic_gender,

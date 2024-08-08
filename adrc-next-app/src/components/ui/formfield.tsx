@@ -31,6 +31,8 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  min,
+  max,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -52,20 +54,22 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  min?: string | number;
+  max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
 
   useEffect(() => {
     if (labelName === "uds_next_date") {
-      const today = new Date().toISOString().split("T")[0]
+      const today = new Date().toISOString().split("T")[0];
       if (defaultValue && defaultValue < today) {
-        setIsOverdue(true)
+        setIsOverdue(true);
       } else {
-        setIsOverdue(false)
+        setIsOverdue(false);
       }
     }
-  }, [defaultValue, inputType, labelName])
-  
+  }, [defaultValue, inputType, labelName]);
+
   if (inputType == "radio" || inputType == "checkbox") {
     const generate_options_map = ({
       key,
@@ -159,8 +163,14 @@ export default function FormField({
           list={datalistID}
           type={inputType}
           name={labelName}
-          className={"h-6 min-w-0 flex-1 " + (inputStyles ? inputStyles : "") + (isOverdue ? 'border-2 border-red-500 bg-red-200' : '')} 
+          className={
+            "h-6 min-w-0 flex-1 " +
+            (inputStyles ? inputStyles : "") +
+            (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
+          }
           defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
+          max={max}
+          min={min}
           placeholder={placeholder}
           onBlur={handleBlur}
           onChange={onChange}

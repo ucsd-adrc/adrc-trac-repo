@@ -58,7 +58,13 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               defaultValue={subjectDemographicData.dob}
               onKeyDown={changeHandler}
               onBlur={changeHandler}
+              onChange={changeHandler}
               className="flex grid-flow-row"
+              max={
+                subjectDemographicData.dod === null
+                  ? new Date().toISOString().split("T")[0]
+                  : subjectDemographicData.dod.split("T")[0]
+              }
             />
             <FormField
               inputType="number"
@@ -68,6 +74,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               inputStyles="w-[4rem] text-sm border shadow-sm"
               defaultValue={subjectDemographicData.age}
               onBlur={changeHandler}
+              readOnly
               className="flex grid-flow-row"
             />
           </div>
@@ -211,8 +218,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
-                className="flex-2 flex"
                 activeValidation
+                className="flex-2 flex"
               />
             </div>
             <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">
