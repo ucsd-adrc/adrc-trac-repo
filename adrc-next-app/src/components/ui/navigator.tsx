@@ -40,7 +40,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   const { authLevel, setIsReadonlyTab } = useAuthContext();
 
   if (page) {
-    const readonlyTabs = AUTH_READONLY_TABS[authLevel][page] as string[];
+    const readonlyTabs = (AUTH_READONLY_TABS[authLevel][page] ?? []) as string[];
     setIsReadonlyTab(readonlyTabs.includes(currTab));
   }
 
