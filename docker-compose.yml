@@ -36,8 +36,7 @@ services:
       retries: 5
   api:
     container_name: "adrc-api"
-    build:
-      context: ./adrc-db
+    image: registry.gitlab.com/sdsc-rds/client-repos/adrc/api:latest 
     ports:
       - "${APP_PORT}:${APP_PORT}"
     depends_on:
@@ -55,8 +54,7 @@ services:
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
   web:
     container_name: "adrc-web"
-    build:
-      context: ./adrc-next-app
+    image: registry.gitlab.com/sdsc-rds/client-repos/adrc/web:latest
     ports: 
      - 3000:3000
     depends_on:
@@ -92,8 +90,7 @@ services:
       retries: 10
   http:
     container_name: "adrc-http"
-    build:
-      context: ./adrc-server
+    image: registry.gitlab.com/sdsc-rds/client-repos/adrc/server:latest
     ports:
       - 443:443
       - 80:80
