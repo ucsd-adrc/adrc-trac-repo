@@ -2,7 +2,6 @@ import Link from "next/link";
 import { MAIN_PAGES } from "../constants";
 import NIH_Logo from "../../../public/nih-nia-logo.svg";
 import UCSD_ADRC_Logo from "../../../public/UCSD-ADRC-logo.jpg";
-import lightbulbImage from "../../../public/homepage-lightbulbhead.png";
 
 import Image from "next/image";
 
@@ -14,14 +13,10 @@ export default function Home() {
           <Image className="h-16 w-auto" src={NIH_Logo} alt="NIH Logo" />
           <Image className="h-16 w-auto" src={UCSD_ADRC_Logo} alt="UCSD ADRC Logo" />
         </section>
-        <div className="relative flex h-96 w-full overflow-hidden">
-          <Image className="absolute h-full w-full object-cover" src={lightbulbImage} alt="head with lightbulb" />
-          <div className="absolute inset-0 flex items-center justify-center md:w-2/3 lg:w-1/2">
-            <div className="container">
-              <h1 className="rounded-lg bg-[#1F3845] bg-opacity-25 p-4 text-6xl font-bold text-white">
-                Shiley-Marcos Alzheimer&apos;s Disease Research Center
-              </h1>
-            </div>
+        <div className="flex w-full bg-gradient-to-r from-[#29495B] to-[#579BC1] p-[2rem]">
+          <div className="container">
+            <h1 className="p-4 text-9xl font-bold text-white drop-shadow-md">TRAC</h1>
+            <h1 className="p-4 text-5xl text-white drop-shadow-md">Tracking, Recruitment, and Consents</h1>
           </div>
         </div>
       </section>
