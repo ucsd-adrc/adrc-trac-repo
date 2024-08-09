@@ -3,7 +3,7 @@ SET
     guid                                                        = "GUID",
     ucsd_mrn                                                    = "subject_demographic_UCSD_med_rec_number",
     demographic_study_partner                                   = subject_demographic_study_partner,
-    demographic_study_partner_adrcid                            = "Informant",
+    demographic_study_partner_adrc_long_id                      = "Informant",
     demographic_consent_caregiver                               = subject_demographic_consent_caregiver,
     demographic_agree_consent_surrogate_signed                  = subject_demographic_agree_consent_surrogate_signed,
     surrogate_date                                              = "Surrogate_Date",

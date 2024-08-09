@@ -19,7 +19,7 @@ type QrySchedulingBeata struct {
 	VisitStatus                   string    `json:"visit_status"`
 	Telephone                     NullInt64 `json:"telephone"`
 	StatDesc                      string    `json:"stat_desc"`
-	AdrcID                        NullInt64 `json:"adrcid"`
+	AdrcLongID                    NullInt64 `json:"adrc_long_id"`
 	Informant                     NullInt64 `json:"informant"`
 	LastName                      string    `json:"last_name"`
 	FirstName                     string    `json:"first_name"`
@@ -47,7 +47,7 @@ type QrySchedulingBeata struct {
 }
 
 type QryBeataAlgorithm struct {
-	AdrcID                        NullInt64  `json:"adrcid"`
+	AdrcLongID                    NullInt64  `json:"adrc_long_id"`
 	LastName                      NullString `json:"last_name"`
 	FirstName                     NullString `json:"first_name"`
 	YrInStudy                     NullInt64  `json:"yr_in_study"`
@@ -73,7 +73,7 @@ type QryBeataAlgorithm struct {
 
 type QryConsentAutopsy struct {
 	SubjectID                          int64      `json:"id"`
-	AdrcID                             NullInt64  `json:"adrcid"`
+	AdrcLongID                         NullInt64  `json:"adrc_long_id"`
 	LastName                           NullString `json:"last_name"`
 	FirstName                          NullString `json:"first_name"`
 	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`

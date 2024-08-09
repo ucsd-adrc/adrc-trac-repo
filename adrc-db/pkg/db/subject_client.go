@@ -47,7 +47,7 @@ const subjectSelectClause = `
 			FROM adrc.tbl_subject_referred AS B
 			WHERE A.id = B.subject_id AND B.protocol_id = 55
 		) AS long_id,
-		COALESCE(adrcid, 0) as adrcid,
+		COALESCE(adrc_long_id, 0) as adrc_long_id,
 		initials,
 		(
 			SELECT CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name

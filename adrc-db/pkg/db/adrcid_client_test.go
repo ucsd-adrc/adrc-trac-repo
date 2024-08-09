@@ -69,7 +69,7 @@ func TestSubjectIdentifierClient_Update(t *testing.T) {
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		t.Errorf("UPDATE failure on adrcid! Unable to complete transactions, error: %s", commitErr)
+		t.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
 		return
 	}
 

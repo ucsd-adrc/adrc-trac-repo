@@ -31,14 +31,14 @@ var initSubjects = []domain.Subject{
 	{
 		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     1,
+		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 	},
 	{
 		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     2,
+		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
 	},
@@ -49,7 +49,7 @@ var expectedSubjects = []domain.Subject{
 		ID:         1,
 		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     1,
+		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 		Initials:   domain.NewNullString("JD"),
@@ -58,7 +58,7 @@ var expectedSubjects = []domain.Subject{
 		ID:         2,
 		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     2,
+		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
 		Initials:   domain.NewNullString("JD"),
@@ -318,7 +318,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
-		// TODO: new test - "invalid X(invalid field type: ADRCId)",
+		// TODO: new test - "invalid X(invalid field type: ADRCLongId)",
 		// TODO: new test - "invalid X(unknown field: Initial)",
 	}
 

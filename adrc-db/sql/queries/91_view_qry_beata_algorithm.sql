@@ -1,6 +1,6 @@
 CREATE OR REPLACE VIEW adrc.qry_beata_algorithm AS
 SELECT
-    adrc.tbl_subject.adrcid,
+    adrc.tbl_subject.adrc_long_id,
     adrc.tbl_subject.last_name,
     adrc.tbl_subject.first_name,
     adrc.qry_tbl_visits_with_staff_names.yr_in_study AS yr_in_study,
