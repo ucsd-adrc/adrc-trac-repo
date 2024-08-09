@@ -39,6 +39,7 @@ export const ENDPOINTS = {
   Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
   adrcid: `${BASE_URL}/adrcid`,
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
+  qry_neuro_not_entered_at_sdsc: `${BASE_URL}/qry_neuro_not_entered_at_sdsc`
 } as const;
 
 export const COMBOS = {

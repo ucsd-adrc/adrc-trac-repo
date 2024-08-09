@@ -11,6 +11,7 @@ import {
   DefaultBeataAlgorithm,
   DefaultSubjectLabLP,
   DefaultSubjectLabPet,
+  DefaultNeuroNotEnteredAtSDSC,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -71,6 +72,11 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.qry_subject_lab_pet,
       defaultData: DefaultSubjectLabPet,
       text: "PET List",
+    },
+    "Neuros not at SDSC": {
+      endpoint: ENDPOINTS.qry_neuro_not_entered_at_sdsc,
+      defaultData: DefaultNeuroNotEnteredAtSDSC,
+      text: "Neuros not at SDSC"
     }
   };
 

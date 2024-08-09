@@ -168,7 +168,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	dwsClient := db.NewDwsClient(msClient)
 	DWSHandler := NewDWSHandler(dwsClient, validate)
-	
+
 	addendumClient := db.NewAddendumClient(msClient)
 	addendumHandler := NewAddendumHandler(addendumClient, validate)
 
@@ -526,8 +526,14 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
-	r.Route(QuerySubjectLabPet, func(r chi.Router) {
+	r.Route(QuerySubjectLabPetRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectLabPetHandler.GetQuery)
+	})
+
+	qryNeuroNotEnteredSDSCClient := db.NewQueryClient[domain.QryNeuroNotEnteredAtSDSC](msClient)
+	qryNeuroNotEnteredSDSCHandler := NewQueryHandler[domain.QryNeuroNotEnteredAtSDSC](qryNeuroNotEnteredSDSCClient, validate)
+	r.Route(QueryNeuroNotInSDSCRoute, func(r chi.Router) {
+		r.Get("/", qryNeuroNotEnteredSDSCHandler.GetQuery)
 	})
 
 	// Route for endpoint: /contacts_log
