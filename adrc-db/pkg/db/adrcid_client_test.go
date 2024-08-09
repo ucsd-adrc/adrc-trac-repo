@@ -50,6 +50,29 @@ func TestSubjectIdentifierClient_ReadBySubjectID(t *testing.T) {
 func TestSubjectIdentifierClient_Update(t *testing.T) {
 	subjectIdentifierClient := db.NewSubjectIdentifierClient(testMgr.dbClient)
 
+	tx := testMgr.dbClient.DB().MustBegin()
+	query := `select setval('seq_non_hispanic_adrc_long_id', 3909, false)`
+	namedStmt, err := tx.PrepareNamed(query)
+
+	if err != nil {
+		t.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
+		return
+	}
+
+	if _, err := namedStmt.Exec(domain.SubjectIdentifier{}); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			t.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			return
+		}
+		t.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		return
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		t.Errorf("UPDATE failure on adrcid! Unable to complete transactions, error: %s", commitErr)
+		return
+	}
+
 	tests := []struct {
 		name           string
 		id             int64
@@ -58,14 +81,14 @@ func TestSubjectIdentifierClient_Update(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "[1 adrc_long_id update check] id:1 (adrc_long_id => 3909): success",
-			id:             1,
+			name:           "[1 adrc_long_id update check] id:2 (adrc_long_id => 3909): success",
+			id:             2,
 			seq:            "seq_non_hispanic_adrc_long_id",
 			expectedFields: map[string]interface{}{"adrc_long_id": int64(3909)},
 			wantErr:        false,
 		},
 		{
-			name:           "[2 adrc_long_id update check] id:1 (adrc_long_id => 3910): success",
+			name:           "[2 adrc_long_id update check] id:2 (adrc_long_id => 3910): success",
 			id:             2,
 			seq:            "seq_non_hispanic_adrc_long_id",
 			expectedFields: map[string]interface{}{"adrc_long_id": int64(3910)},
