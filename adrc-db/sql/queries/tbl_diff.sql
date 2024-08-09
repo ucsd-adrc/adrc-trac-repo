@@ -1,0 +1,20 @@
+SELECT CASE WHEN A.adrcid = B.adrcid THEN NULL ELSE (a.adrcid, b.adrcid) END AS adrcid,,
+CASE WHEN A.demographic_sex_at_birth = B.demographic_sex_at_birth THEN NULL ELSE (a.demographic_sex_at_birth, b.demographic_sex_at_birth) END AS demographic_sex_at_birth,,
+CASE WHEN A.age = B.age THEN NULL ELSE (a.age, b.age) END AS age,,
+CASE WHEN A.last_dx = B.last_dx THEN NULL ELSE (a.last_dx, b.last_dx) END AS last_dx,,
+CASE WHEN A.subject_id = B.subject_id THEN NULL ELSE (a.subject_id, b.subject_id) END AS subject_id,,
+CASE WHEN A.protocol_id = B.protocol_id THEN NULL ELSE (a.protocol_id, b.protocol_id) END AS protocol_id,,
+CASE WHEN A.scanned_date = B.scanned_date THEN NULL ELSE (a.scanned_date, b.scanned_date) END AS scanned_date,,
+CASE WHEN A.combo_scanner_type = B.combo_scanner_type THEN NULL ELSE (a.combo_scanner_type, b.combo_scanner_type) END AS combo_scanner_type,,
+CASE WHEN A.combo_scanner_location = B.combo_scanner_location THEN NULL ELSE (a.combo_scanner_location, b.combo_scanner_location) END AS combo_scanner_location,,
+CASE WHEN A.scan_available = B.scan_available THEN NULL ELSE (a.scan_available, b.scan_available) END AS scan_available,,
+CASE WHEN A.notes = B.notes THEN NULL ELSE (a.notes, b.notes) END AS notes,,
+CASE WHEN A.vmri_analyzed = B.vmri_analyzed THEN NULL ELSE (a.vmri_analyzed, b.vmri_analyzed) END AS vmri_analyzed,,
+CASE WHEN A.ref_subject_id = B.ref_subject_id THEN NULL ELSE (a.ref_subject_id, b.ref_subject_id) END AS ref_subject_id,,
+CASE WHEN A.ref_protocol_id = B.ref_protocol_id THEN NULL ELSE (a.ref_protocol_id, b.ref_protocol_id) END AS ref_protocol_id,,
+CASE WHEN A.title = B.title THEN NULL ELSE (a.title, b.title) END AS title,,
+CASE WHEN A.subject_referred_status_combo = B.subject_referred_status_combo THEN NULL ELSE (a.subject_referred_status_combo, b.subject_referred_status_combo) END AS subject_referred_status_combo,,
+CASE WHEN A.subject_referred_status_date = B.subject_referred_status_date THEN NULL ELSE (a.subject_referred_status_date, b.subject_referred_status_date) END AS subject_referred_status_date,
+FROM adrc.qry_subject_lab_mri AS A
+JOIN adrc.tbl_subject_lab_mri_query AS B
+ON A.subject_id = B.subject_id AND A.protocol_id = B.protocol_id
