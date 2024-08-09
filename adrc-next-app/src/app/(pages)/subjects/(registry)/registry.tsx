@@ -41,7 +41,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   return (
-    <div className="flex flex-col gap-2 py-5 mt-[270px]" key={registryData.id}>
+    <div className="mt-[270px] flex flex-col gap-2 py-5" key={registryData.id}>
       {/* NAACCR */}
       <div className="rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Registry Profile</div>
@@ -196,10 +196,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <FormField
             inputType="text"
-            labelName="demographic_study_partner_adrc_id"
-            labelPrompt="Study Partner ADRCID"
+            labelName="demographic_study_partner_adrc_long_id"
+            labelPrompt="Study Partner ADRC LONG ID"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.demographic_study_partner_adrcid}
+            defaultValue={registryData.demographic_study_partner_adrc_long_id}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"

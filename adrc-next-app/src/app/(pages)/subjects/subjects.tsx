@@ -55,8 +55,8 @@ function Header({
               key={subject.id}
               value={subjectName}
               label={
-                (subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                (subject.informant_name ? `[Informant: ${subject.informant_name}]` : "")
+                //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
+                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
               }
             />
           );
@@ -191,7 +191,7 @@ function Header({
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-1 flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="registry_id"
@@ -202,7 +202,7 @@ function Header({
           defaultValue={currSubject.registry_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        />*/}
         <FormField
           readOnly
           inputType="text"
@@ -229,7 +229,7 @@ function Header({
         />
       </div>
       <div className="flex flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="long_id"
@@ -240,7 +240,7 @@ function Header({
           defaultValue={currSubject.long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        />*/}
         <FormField
           readOnly
           inputType="text"
