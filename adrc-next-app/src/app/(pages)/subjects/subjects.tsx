@@ -87,12 +87,12 @@ function Header({
   };
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === "Enter") {
-      const adrcid = (event.target as HTMLInputElement).valueAsNumber;
-      if (adrcid < 0) {
+      const adrc_long_id = (event.target as HTMLInputElement).valueAsNumber;
+      if (adrc_long_id < 0) {
         return;
       }
 
-      const ind = subjectList.findIndex((subject) => subject.adrcid === adrcid);
+      const ind = subjectList.findIndex((subject) => subject.adrc_long_id === adrc_long_id);
       if (ind != -1) {
         setIndex(ind);
       }

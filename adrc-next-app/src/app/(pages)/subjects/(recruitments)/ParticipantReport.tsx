@@ -145,9 +145,9 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             <View style={styles.inputBox}>
               <Text>{ParticpantData.id}</Text>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>ADRC ID:</Text>
+            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>ADRC LONG ID:</Text>
             <View style={styles.inputBox_fixed}>
-              <Text>{ParticpantData.adrcid}</Text>
+              <Text>{ParticpantData.adrc_long_id}</Text>
             </View>
             <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>Date of Birth:</Text>
             <View style={styles.inputBox_fixed}>

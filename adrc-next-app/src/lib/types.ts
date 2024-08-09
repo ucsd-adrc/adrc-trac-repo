@@ -44,7 +44,7 @@ export const DefaultSubjectData = {
   long_status: "",
   registry_date: "",
   long_date: "",
-  adrcid: 0,
+  adrc_long_id: 0,
   initials: "",
   informant_name: "",
 };
@@ -100,7 +100,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  adrcid: 0,
+  adrc_long_id: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   referring_clinician_name: "",
@@ -579,7 +579,7 @@ export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: "",
-  adrcid: "",
+  adrc_long_id: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -611,7 +611,7 @@ export type AutopsyReportData = typeof DefaultAutopsyReportData;
 export const DefaultParticipantReportData = {
   id: "",
   regtry_id: "",
-  adrcid: "",
+  adrc_long_id: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -737,7 +737,7 @@ export const DefaultSchedulingBeataData = {
   visit_status: "",
   telephone: -1,
   stat_desc: "",
-  adrcid: -1,
+  adrc_long_id: -1,
   informant: -1,
   last_name: "",
   first_name: "",
@@ -767,7 +767,7 @@ export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
 export const DefaultConsentAutopsyData = {
   subject_id: NaN,
-  adrcid: "",
+  adrc_long_id: "",
   last_name: "",
   first_name: "",
   demographic_procedure_consent_autopsy: "",
@@ -776,7 +776,7 @@ export const DefaultConsentAutopsyData = {
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
 
 export const DefaultBeataAlgorithm = {
-  adrcid: -1,
+  adrc_long_id: -1,
   last_name: "",
   first_name: "",
   yr_in_study: -1,
@@ -822,7 +822,7 @@ export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
   id: "",
-  adrcid: "",
+  adrc_long_id: "",
   dob: "",
   gender: "",
   race: "",

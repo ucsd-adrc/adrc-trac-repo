@@ -56,8 +56,8 @@ export function ProtocolSubjectColumns({
       accessorFn: (row) => row.subject_id,
     },
     {
-      accessorKey: "adrcid",
-      header: "ADRC ID #",
+      accessorKey: "adrc_long_id",
+      header: "ADRC LONG ID #",
     },
     {
       accessorKey: "protocol_key",
