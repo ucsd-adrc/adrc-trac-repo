@@ -139,15 +139,13 @@ export function PopUp({
               <XMarkIcon className="h-8" />
             </button>
           </div>
-          <div className="">
-            {component == null ? (
-              <div>
-                <h4> *Customized Component Here* </h4>
-              </div>
-            ) : (
-              React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
-            )}
-          </div>
+          {component == null ? (
+            <div>
+              <h4> *Customized Component Here* </h4>
+            </div>
+          ) : (
+            React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
+          )}
           <div className="align-center relative flex flex-row justify-center">
             <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
           </div>
