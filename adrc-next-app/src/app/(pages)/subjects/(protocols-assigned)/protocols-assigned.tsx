@@ -70,7 +70,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     labelPrompt="TRACID:"
                     labelStyles="w-max"
                     inputStyles="w-[5rem] border-2 border-grey"
-                    defaultValue={subjectIdentifierData.adrc_long_id}
+                    defaultValue={subjectIdentifierData.id}
                     disabled={true}
                   />
                   <FormField
