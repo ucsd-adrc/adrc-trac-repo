@@ -7,12 +7,12 @@ import Link from "next/link";
 export default function Titlebar() {
   const pathname = usePathname();
   return (
-    <nav className="fixed top-0 z-[100] h-[60px] min-w-full bg-gunmetal py-4 bg-blend-darken">
-      <ol className="container flex gap-3">
+    <nav className="fixed top-0 z-[100] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
+      <ol className="container flex gap-3 text-center">
         {Object.entries(MAIN_PAGES).map(([page, href]) => {
           const isActive = pathname == href;
           const commonClasses =
-            "p-2 rounded text-white text-lg hover:bg-charcoal " + (isActive && "bg-charcoal font-bold");
+            "p-2 rounded text-white text-lg hover:bg-charcoal flex " + (isActive && "bg-charcoal font-bold");
           return (
             <li key={page} className="">
               {href === MAIN_PAGES.Administration ? (

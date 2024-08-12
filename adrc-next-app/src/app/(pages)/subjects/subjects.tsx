@@ -353,6 +353,7 @@ export function Subjects({
           className="px-5"
           selectionClass="p-5"
           id={currSubject.id}
+          page="Subjects"
         />
       ) : (
         ""

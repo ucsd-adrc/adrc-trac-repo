@@ -4,6 +4,61 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QrySubjectLabLP struct {
+	AdrcLongID               NullInt64  `json:"adrc_long_id"`
+	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
+	Age                      NullString `json:"age"`
+	LstDx                    NullString `json:"last_dx"`
+	SubjectID                int64      `json:"subject_id"`
+	DateExtracted            NullDate   `json:"lp_date_extracted"`
+	ProtocolID               NullInt64  `json:"protocol_id"`
+	CcsExtracted             NullInt64  `json:"lp_ccs_extracted"`
+	Notes                    NullString `json:"notes"`
+	ADRCVis                  NullInt64  `json:"adrc_visit"`
+	CSFID                    NullString `json:"lp_csfid"`
+	Analyzed                 NullString `json:"lp_analyzed"`
+	DateBioStacCollected     NullString `json:"lp_date_ncrad_collected"`
+	DateBioStacSent          NullString `json:"lp_date_ncrad_sent"`
+	DateLocalLabSent         NullString `json:"lp_date_local_lab_sent"`
+	DateScheduled            NullString `json:"lp_date_scheduled"`
+	ProtocolTitle            NullString `json:"protocol_title"`
+	StatusCombo              NullString `json:"subject_referred_status_combo"`
+	StatusDate               NullDate   `json:"subject_referred_status_date"`
+}
+
+type QrySubjectLabMri struct {
+	AdrcLongID            NullInt64  `json:"adrc_long_id"`
+	DemographicSexAtBirth NullString `json:"demographic_sex_at_birth"`
+	Age                   NullInt64  `json:"age"`
+	LastDx                NullString `json:"last_dx"`
+	SubjectID             NullInt64  `json:"subject_id"`
+	ProtocolID            NullInt64  `json:"protocol_id"`
+	DateScanned           NullDate   `json:"scanned_date"`
+	ScannerType           NullString `json:"combo_scanner_type"`
+	ScannerLocation       NullString `json:"combo_scanner_location"`
+	ScanAvailable         NullString `json:"scan_available"`
+	Notes                 NullString `json:"notes"`
+	VMRIAnalyzed          NullString `json:"vmri_analyzed"`
+	ProtocolTitle         NullString `json:"protocol_title"`
+	StatusCombo           NullString `json:"subject_referred_status_combo"`
+	StatusDate            NullDate   `json:"subject_referred_status_date"`
+}
+
+type QrySubjectLabPet struct {
+	AdrcLongID               NullInt64  `json:"adrc_long_id"`
+	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
+	Age                      NullString `json:"age"`
+	LstDx                    NullString `json:"last_dx"`
+	SubjectID                int64      `json:"subject_id"`
+	ProtocolID               NullInt64  `json:"protocol_id"`
+	DateScanned              NullDate   `json:"scanned_date"`
+	ImageAvailable           NullString `json:"combo_scan_available"`
+	ImageType                NullString `json:"combo_pet_image_type"`
+	ProtocolTitle            NullString `json:"protocol_title"`
+	StatusCombo              NullString `json:"subject_referred_status_combo"`
+	StatusDate               NullDate   `json:"subject_referred_status_date"`
+}
+
 type QrySubjectReferredLabCount struct {
 	SubjectID   int64      `json:"subject_id" validate:"required"`
 	ProtocolID  NullInt64  `json:"protocol_id"`
