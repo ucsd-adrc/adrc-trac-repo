@@ -11,12 +11,12 @@ export default function Titlebar() {
   return (
     <>
       <h1>Current tab is readonly: {isReadonlyTab ? "yes" : "no"}</h1>
-      <nav className="fixed top-0 z-[1000] h-[60px] min-w-full bg-gunmetal py-4 bg-blend-darken">
-        <ol className="container flex gap-3">
+      <nav className="fixed top-0 z-[100] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
+        <ol className="container flex gap-3 text-center">
           {Object.entries(authPages).map(([page, href]) => {
             const isActive = pathname == href;
             const commonClasses =
-              "p-2 rounded text-white text-lg hover:bg-charcoal " + (isActive && "bg-charcoal font-bold");
+              "p-2 rounded text-white text-lg hover:bg-charcoal flex " + (isActive && "bg-charcoal font-bold");
             return (
               <li key={page} className="">
                 {href === authPages.Administration ? (

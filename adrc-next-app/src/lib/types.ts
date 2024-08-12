@@ -800,6 +800,24 @@ export const DefaultSubjectLabLP = {
   subject_referred_status_date: 0,
 };
 
+export const DefaultSubjectLabMri = {
+  adrcid: 0,
+  demographic_sex_at_birth: "",
+  age: 0,
+  last_dx: "",
+  subject_id: 0,
+  protocol_id: 0,
+  scanned_date: "",
+  combo_scanner_type: "",
+  combo_scanner_location: "",
+  scan_available: "",
+  notes: "",
+  vmri_analyzed: "",
+  protocol_title: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_date: "",
+}
+
 export const DefaultBeataAlgorithm = {
   adrcid: -1,
   last_name: "",

@@ -36,6 +36,7 @@ export const ENDPOINTS = {
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   subject_lab_lp_qa: `${BASE_URL}/qry_subject_lab_lp`,
+  subject_lab_mri_qa: `${BASE_URL}/qry_subject_lab_mri`,
   contacts_log: `${BASE_URL}/contacts_log`,
   DWS: `${BASE_URL}/dws`,
   Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
