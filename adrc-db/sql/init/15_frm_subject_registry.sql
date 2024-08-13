@@ -3,7 +3,7 @@ ADD COLUMN naccid                                                      VARCHAR(1
 ADD COLUMN guid                                                        VARCHAR(255),
 ADD COLUMN ucsd_mrn                                                    VARCHAR(255),
 ADD COLUMN demographic_study_partner                                   VARCHAR(255),
-ADD COLUMN demographic_study_partner_adrcid                            INTEGER,
+ADD COLUMN demographic_study_partner_adrc_long_id                      INTEGER,
 ADD COLUMN demographic_consent_caregiver                               VARCHAR(255),
 ADD COLUMN demographic_agree_consent_surrogate_signed                  VARCHAR(255),
 ADD COLUMN surrogate_date                                              VARCHAR(255),

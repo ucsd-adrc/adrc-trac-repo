@@ -178,8 +178,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	contactsLogClient := db.NewContactsLogClient(msClient)
 	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
 
-	adrcidClient := db.NewAdrcidClient(msClient)
-	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
+	subjectIdentifierClient := db.NewSubjectIdentifierClient(msClient)
+	subjectIdentifierHandler := NewSubjectIdentifierHandler(subjectIdentifierClient, validate)
 
 	r := chi.NewRouter()
 
@@ -523,6 +523,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectLabLPHandler.GetQuery)
 	})
+	
+	qrySubjectLabMri := db.NewQueryClient[domain.QrySubjectLabMri](msClient)
+	qrySubjectLabMriHandler := NewQueryHandler[domain.QrySubjectLabMri](qrySubjectLabMri, validate)
+	r.Route(QuerySubjectLabMri, func(r chi.Router) {
+		r.Get("/", qrySubjectLabMriHandler.GetQuery)
+	})
 
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
@@ -553,17 +559,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
 	})
 
-	// Route for endpoint: /adrcid
-	r.Route(AdrcidRoute, func(r chi.Router) {
+	// Route for endpoint: /subject_identifier
+	r.Route(SubjectIdentifierRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", adrcidHandler.GetAdrcid)
+		r.Get("/", subjectIdentifierHandler.GetSubjectIdentifier)
 
-		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
+		r.Get("/{subject_id}", subjectIdentifierHandler.GetSubjectIdentifier)
 
-		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
+		r.Patch("/{subject_id}", subjectIdentifierHandler.PatchSubjectIdentifier)
 	})
 
 	return r

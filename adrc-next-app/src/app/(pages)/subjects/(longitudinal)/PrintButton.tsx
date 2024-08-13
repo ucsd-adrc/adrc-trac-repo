@@ -7,9 +7,8 @@ import { getDataByID } from "@/lib/functions";
 import { DWSData, DefaultDWSData, ProtocolAssignedData, DefaultProtocolAssignedData } from "@/lib/types";
 
 export function PrintButton({ subject_id }: { subject_id: number }) {
-  const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
   const [data, setData] = useState<DWSData>(DefaultDWSData);
-  const filename = `DWS_${current_datestr}.pdf`;
+  const filename = `DWS_${data.id}_${data.yr_in_study}.pdf`;
 
   const [protocol_data, protocol_setData] = useState<ProtocolAssignedData[]>([DefaultProtocolAssignedData]);
 

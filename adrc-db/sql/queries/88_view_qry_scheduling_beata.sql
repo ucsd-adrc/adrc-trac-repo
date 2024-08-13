@@ -9,7 +9,7 @@ SELECT
 		WHEN adrc.tbl_subject.subject_status_description='Telephone Int' THEN 1 ELSE 0 
 		END AS telephone,
 	adrc.tbl_subject.subject_status_description AS stat_desc, 
-	adrc.tbl_subject.adrcid, 
+	adrc.tbl_subject.adrc_long_id, 
 	adrc.tbl_subject.informant, 
 	adrc.tbl_subject.last_name AS last_name, 
 	adrc.tbl_subject.first_name AS first_name, 

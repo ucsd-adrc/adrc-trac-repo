@@ -10,6 +10,7 @@ import {
   DefaultConsentAutopsyData,
   DefaultBeataAlgorithm,
   DefaultSubjectLabLP,
+  DefaultSubjectLabMri,
   DefaultSubjectLabPet,
   DefaultNeuroNotEnteredAtSDSC,
 } from "@/lib/types";
@@ -67,6 +68,11 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
       text: "LP List"
+    },
+    "MRI List" : {
+      endpoint: ENDPOINTS.subject_lab_mri_qa,
+      defaultData: DefaultSubjectLabMri,
+      text: "MRI List"
     },
     "PET List": {
       endpoint: ENDPOINTS.qry_subject_lab_pet,

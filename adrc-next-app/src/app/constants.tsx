@@ -34,10 +34,12 @@ export const ENDPOINTS = {
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
   subject_lab_lp_qa: `${BASE_URL}/qry_subject_lab_lp`,
+  subject_lab_mri_qa: `${BASE_URL}/qry_subject_lab_mri`,
   contacts_log: `${BASE_URL}/contacts_log`,
   DWS: `${BASE_URL}/dws`,
   Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
-  adrcid: `${BASE_URL}/adrcid`,
+  subject_identifier: `${BASE_URL}/subject_identifier`,
+  aduser: `${BASE_URL}/aduser`,
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
   qry_neuro_not_entered_at_sdsc: `${BASE_URL}/qry_neuro_not_entered_at_sdsc`
 } as const;

@@ -17,6 +17,7 @@ const QuerySchedulingBeataRoute = "/qry_scheduling_beata"
 const QueryConsentAutopsy = "/qry_consent_autopsy"
 const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
 const QuerySubjectLabLPRoute = "/qry_subject_lab_lp"
+const QuerySubjectLabMri = "/qry_subject_lab_mri"
 const QuerySubjectLabPetRoute = "/qry_subject_lab_pet"
 const QueryNeuroNotInSDSCRoute = "/qry_neuro_not_entered_at_sdsc"
 
