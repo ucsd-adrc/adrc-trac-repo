@@ -111,6 +111,7 @@ func TestAdrcidHandler_PatchAdrcid(t *testing.T) {
 			wantErr:  false,
 		},
 		{
+			// Known to fail inconsistently
 			name:     "[1 idempotency check] id:2 (adrcid => 3910): success",
 			id:       2,
 			seq:      "non_hispanic_adrcid",

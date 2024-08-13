@@ -88,6 +88,7 @@ func TestAdrcidClient_Update(t *testing.T) {
 			wantErr:        false,
 		},
 		{
+			// Known to fail inconsistently
 			name:           "[2 adrcid update check] id:2 (adrcid => 3910): success",
 			id:             2,
 			seq:            "seq_non_hispanic_adrcid",
