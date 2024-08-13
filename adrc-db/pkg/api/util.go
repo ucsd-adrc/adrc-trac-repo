@@ -178,8 +178,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	contactsLogClient := db.NewContactsLogClient(msClient)
 	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
 
-	adrcidClient := db.NewAdrcidClient(msClient)
-	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
+	subjectIdentifierClient := db.NewSubjectIdentifierClient(msClient)
+	subjectIdentifierHandler := NewSubjectIdentifierHandler(subjectIdentifierClient, validate)
 
 	aduserClient := db.NewAduserClient(msClient)
 	aduserHandler := NewAduserHandler(aduserClient, validate)
@@ -556,17 +556,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
 	})
 
-	// Route for endpoint: /adrcid
-	r.Route(AdrcidRoute, func(r chi.Router) {
+	// Route for endpoint: /subject_identifier
+	r.Route(SubjectIdentifierRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", adrcidHandler.GetAdrcid)
+		r.Get("/", subjectIdentifierHandler.GetSubjectIdentifier)
 
-		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
+		r.Get("/{subject_id}", subjectIdentifierHandler.GetSubjectIdentifier)
 
-		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
+		r.Patch("/{subject_id}", subjectIdentifierHandler.PatchSubjectIdentifier)
 	})
 
 	// Route for endpoint: /aduser

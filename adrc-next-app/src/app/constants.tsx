@@ -40,7 +40,7 @@ export const ENDPOINTS = {
   contacts_log: `${BASE_URL}/contacts_log`,
   DWS: `${BASE_URL}/dws`,
   Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
-  adrcid: `${BASE_URL}/adrcid`,
+  subject_identifier: `${BASE_URL}/subject_identifier`,
   aduser: `${BASE_URL}/aduser`,
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
 } as const;

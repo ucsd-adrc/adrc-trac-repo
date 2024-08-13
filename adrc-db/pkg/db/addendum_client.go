@@ -7,7 +7,7 @@ import (
 var addendumQueryByID = `
 SELECT 
   tbl_subject.id AS id, 
-  tbl_subject.adrcid as adrcid,
+  tbl_subject.adrc_long_id as adrc_long_id,
   tbl_subject.dob AS dob, 
   tbl_subject.demographic_gender AS gender, 
   tbl_subject.demographic_race AS race, 

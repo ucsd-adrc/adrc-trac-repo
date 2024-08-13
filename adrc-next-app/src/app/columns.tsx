@@ -23,12 +23,12 @@ const dropdownStyle = "w-32 overflow-ellipsis";
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
   if (isNaN(date.getTime())) {
-      return "";
+    return "";
   }
   return new Intl.DateTimeFormat("en-US", {
-      month: "2-digit",
-      day: "2-digit",
-      year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
   }).format(date);
 }
 export function ProtocolSubjectColumns({
@@ -54,12 +54,12 @@ export function ProtocolSubjectColumns({
     },
     {
       accessorKey: "subject_id_display",
-      header: "Subject ID #",
+      header: "TRACID #",
       accessorFn: (row) => row.subject_id,
     },
     {
-      accessorKey: "adrcid",
-      header: "ADRC ID #",
+      accessorKey: "adrc_long_id",
+      header: "ADRC LONG ID #",
     },
     {
       accessorKey: "protocol_key",
@@ -616,7 +616,7 @@ export function VisitsColumns({
       header: "MD Name",
       accessorFn: (row) => {
         return clinicianSearchList[row.visit_md];
-      }
+      },
     },
     {
       accessorKey: "md_location",
@@ -632,7 +632,7 @@ export function VisitsColumns({
       header: "Psychometrist",
       accessorFn: (row) => {
         return clinicianSearchList[row.visit_psychometrist];
-      }
+      },
     },
     {
       accessorKey: "psychometrist_location",
@@ -648,12 +648,12 @@ export function VisitsColumns({
       header: "Biometrist",
       accessorFn: (row) => {
         return clinicianSearchList[row.visit_biometrist];
-      }
+      },
     },
     {
       accessorKey: "ncrad_date_collected",
       header: "NCRAD Collected",
-      accessorFn: (row) => formatDate(row.ncrad_date_collected), 
+      accessorFn: (row) => formatDate(row.ncrad_date_collected),
     },
     {
       accessorKey: "ncrad_date_sent",
@@ -667,7 +667,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "notes",
-      header: "Note", 
+      header: "Note",
     },
     {
       accessorKey: "diagnosis_call_made",
@@ -679,7 +679,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "diagnosis_letter_sent",
-      header: "Diagnosis Letter Sent",  
+      header: "Diagnosis Letter Sent",
     },
     {
       accessorKey: "feedback_letter_sent",
@@ -692,9 +692,7 @@ export function VisitsColumns({
     {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
-      cell: ({ row }) => (
-        <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />
-      )
+      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
     },
     {
       accessorKey: "compensation_made",
