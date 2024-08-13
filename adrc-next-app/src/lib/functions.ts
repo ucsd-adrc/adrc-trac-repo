@@ -7,17 +7,21 @@ import { NamedData, StaffData } from "./types";
 export function convertToCSV(arr: Object[]) {
   const headerContent = Object.keys(arr[0]) + "\r\n";
   const headerLength =  Object.keys(arr[0]).length;
+  const errorLists: String[] = []
   const dataContent = arr
     .slice(1)
     .map((obj, index) => {
       const values = Object.values(obj);
       if (values.length !== headerLength) {
-        throw new Error(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
+        errorLists.push(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
       }
       return values.join(",");
     })
     .join("\r\n");
-
+  
+  if (errorLists.length > 0) {
+    console.error(errorLists);
+  }
   const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
   return encodeURI(csvContent);
 }
