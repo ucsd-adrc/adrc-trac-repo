@@ -32,7 +32,7 @@ WITH qry_subject_referred AS (
 	ON E.id = A.protocol_id
 ),
 qry_subject_lab_pet_LEFT AS (
-	SELECT B.adrcid,
+	SELECT B.adrc_long_id,
 	B.demographic_sex_at_birth,
 	EXTRACT(YEAR FROM (AGE(CURRENT_DATE, B.dob))) AS age,
 	B.last_dx,
@@ -51,7 +51,7 @@ qry_subject_lab_pet_LEFT AS (
 	ON A.protocol_id = C.id
 ),
 qry_subject_lab_pet_RIGHT AS (
-	SELECT A.adrcid,
+	SELECT A.adrc_long_id,
 	A.demographic_sex_at_birth,
 	EXTRACT(YEAR FROM (AGE(CURRENT_DATE, A.dob))) AS age,
 	A.last_dx,
@@ -75,7 +75,7 @@ qry_subject_pet AS (
 	UNION SELECT * FROM qry_subject_lab_pet_RIGHT AS B
 	ORDER BY subject_id, scanned_date
 )
-SELECT adrcid,
+SELECT adrc_long_id,
     demographic_sex_at_birth,
     age,
     last_dx,

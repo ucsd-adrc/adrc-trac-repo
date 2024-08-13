@@ -9,7 +9,7 @@ import (
 var autopsyQueryByID = fmt.Sprintf(`
 SELECT
 	subject.id,
-	subject.adrcid,
+	subject.adrc_long_id,
 	subject.first_name,
 	subject.last_name,
 	subject.middle_name,

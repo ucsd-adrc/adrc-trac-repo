@@ -108,8 +108,8 @@ export default function NACCForm({ data }: { data: AddendumData }) {
           <View style={styles.row}>
             <Text style={[styles.text, styles.questionContainer]}>Center: </Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.id ? "UC San Diego" : ""}</Text>
-            <Text style={[styles.text, styles.questionContainer]}>ADRCID:</Text>
-            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.adrcid}</Text>
+            <Text style={[styles.text, styles.questionContainer]}>ADRC LONG ID:</Text>
+            <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.adrc_long_id}</Text>
             <Text style={[styles.text, styles.questionContainer]}>Form Date:</Text>
             <Text style={[styles.text, styles.questionContainer, styles.bold]}>{data.exam}</Text>
           </View>

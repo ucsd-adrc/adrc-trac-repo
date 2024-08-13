@@ -55,8 +55,8 @@ function Header({
               key={subject.id}
               value={subjectName}
               label={
-                (subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                (subject.informant_name ? `[Informant: ${subject.informant_name}]` : "")
+                //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
+                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
               }
             />
           );
@@ -87,12 +87,12 @@ function Header({
   };
   const handleAdrcLookup: KeyboardEventHandler = (event: React.KeyboardEvent) => {
     if (event.key === "Enter") {
-      const adrcid = (event.target as HTMLInputElement).valueAsNumber;
-      if (adrcid < 0) {
+      const adrc_long_id = (event.target as HTMLInputElement).valueAsNumber;
+      if (adrc_long_id < 0) {
         return;
       }
 
-      const ind = subjectList.findIndex((subject) => subject.adrcid === adrcid);
+      const ind = subjectList.findIndex((subject) => subject.adrc_long_id === adrc_long_id);
       if (ind != -1) {
         setIndex(ind);
       }
@@ -191,7 +191,7 @@ function Header({
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-1 flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="registry_id"
@@ -202,7 +202,7 @@ function Header({
           defaultValue={currSubject.registry_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        />*/}
         <FormField
           readOnly
           inputType="text"
@@ -229,7 +229,7 @@ function Header({
         />
       </div>
       <div className="flex flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="long_id"
@@ -240,7 +240,7 @@ function Header({
           defaultValue={currSubject.long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        />*/}
         <FormField
           readOnly
           inputType="text"

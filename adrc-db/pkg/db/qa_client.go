@@ -50,7 +50,7 @@ SELECT
 	visit_status,
 	telephone,
 	COALESCE(stat_desc,'')												AS stat_desc,
-	adrcid,
+	adrc_long_id,
 	informant,
 	last_name,
 	first_name,
@@ -81,7 +81,7 @@ FROM
 
 var beataAlgorithm = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	yr_in_study,
@@ -110,7 +110,7 @@ FROM
 var consentAutopsy = fmt.Sprintf(`
 SELECT
 	id,
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	demographic_procedure_consent_autopsy,
@@ -120,7 +120,7 @@ FROM
 `, consentAutopsyViewname)
 
 var subjectLabPet = fmt.Sprintf(`
-SELECT adrcid,
+SELECT adrc_long_id,
     demographic_sex_at_birth,
     age,
     CONCAT('"', last_dx, '"') AS last_dx,
@@ -138,7 +138,7 @@ FROM
 
 var subjectLabLP = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	demographic_sex_at_birth,
 	age,
 	CONCAT('"', last_dx, '"') AS last_dx,
@@ -163,7 +163,7 @@ FROM
 
 var subjectLabMri = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	demographic_sex_at_birth,
 	age,
 	CONCAT('"', last_dx, '"') AS last_dx,

@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW adrc.qry_tbl_visits_with_staff_names AS
 SELECT 
 	adrc.tbl_visits.*, 
-	adrc.tbl_subject.adrcid, 
+	adrc.tbl_subject.adrc_long_id, 
 	adrc.tbl_subject.initials, 
 	adrc.tbl_staff.first_name AS nurse_first_name, 
 
