@@ -22,6 +22,7 @@ export function convertToCSV(arr: Object[]) {
   
   if (errorLists.length > 0) {
     console.error(errorLists);
+    throw new Error(`Found ${errorLists.length} rows with incorrect number of columns in output CSV.`)
   }
   const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
   return encodeURI(csvContent);
