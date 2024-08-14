@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { HeaderComponent } from "@/components/ui/Header";
-import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
+import { ALLOWED_SUBJECT_TABS, ENDPOINTS, QUALTRICS_URL, SUBJECT_TABS_WIP_MAP } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
@@ -29,7 +29,7 @@ import Registry from "@/app/(pages)/subjects/(registry)/registry";
 import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
-import { ShibProvider } from "@/app/contexts";
+import { useAuthContext } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -270,15 +270,13 @@ function Header({
   );
 
   return (
-    <ShibProvider>
-      <HeaderComponent
-        leftFields={leftFields}
-        rightFields={rightFields}
-        welcomeHeader={welcomeHeader}
-        dataID={currSubject.id}
-        staffHeader
-      />
-    </ShibProvider>
+    <HeaderComponent
+      leftFields={leftFields}
+      rightFields={rightFields}
+      welcomeHeader={welcomeHeader}
+      dataID={currSubject.id}
+      staffHeader
+    />
   );
 }
 
@@ -296,6 +294,7 @@ export function Subjects({
   const [subjectList, setSubjectList] = useState(subjectlist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList);
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
 
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
@@ -310,19 +309,19 @@ export function Subjects({
   );
 
   useEffect(() => {
-    console.log(subjectList[currIndex]);
+    if (!subjectList[currIndex].id) setIsReadonlyTab(false);
     setSubject(subjectList[currIndex]);
-  }, [currIndex, subjectList]);
+  }, [currIndex, setIsReadonlyTab, subjectList]);
 
-  const SUBJECT_TABS = {
+  const SUBJECT_TABS: Record<ALLOWED_SUBJECT_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
-    "⚠ Contacts": () => <Contacts subjectID={currSubject.id} />,
-    "⚠ Demographics": () => <Demographics subjectID={currSubject.id} key={currSubject.id} />,
+    Contacts: () => <Contacts subjectID={currSubject.id} />,
+    Demographics: () => <Demographics subjectID={currSubject.id} key={currSubject.id} />,
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id} />,
-    "⚠ Cognitive Profile": () => <Cognitive subject_id={currSubject.id} />,
-    "⚠ Registry": () => <Registry subjectID={currSubject.id} key={currSubject.id} />,
-    "⚠ Longitudinal": () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id} />,
-    "⚠ Procedure": () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
+    "Cognitive Profile": () => <Cognitive subject_id={currSubject.id} />,
+    Registry: () => <Registry subjectID={currSubject.id} key={currSubject.id} />,
+    Longitudinal: () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id} />,
+    Procedure: () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
     "Protocols Assigned": () => (
       <ProtocolsAssigned
         subject_id={currSubject.id}
@@ -333,7 +332,6 @@ export function Subjects({
     ),
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist} />,
   } as const;
-  type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS;
 
   return (
     <main className="min-w-[640px] sm:overflow-auto">
@@ -348,8 +346,9 @@ export function Subjects({
       {/* TODO: make the tabs more intuitive */}
       {currSubject.id ? (
         <Navigator<ALLOWED_SUBJECT_TABS>
-          defaultTab={currSubject.id ? "⚠ Registry" : ""}
+          defaultTab={currSubject.id ? "Registry" : ""}
           tabMappings={SUBJECT_TABS}
+          wipMapping={SUBJECT_TABS_WIP_MAP}
           className="px-5"
           selectionClass="p-5"
           id={currSubject.id}
