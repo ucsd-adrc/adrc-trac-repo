@@ -931,5 +931,5 @@ export const REG_CHECKS = {
   moca_mis: "^(\\d|1[012345])$",
   mmse: "^([12]?\\d|30)$",
   moca: "^([12]?\\d|30)$",
-  education_level: "^(1?\\d|20)$",
+  education_level: "^(0|[1-9]\\d*)$",
 };
