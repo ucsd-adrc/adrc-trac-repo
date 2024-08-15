@@ -60,7 +60,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
     isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
   className = cn(
-    "flex bg-charcoal",
+    "flex bg-charcoal z-20",
     page ? "fixed mt-[14rem] h-[40px] w-full left-0 right-0" : "",
     className ? className : " ",
   );
