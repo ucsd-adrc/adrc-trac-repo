@@ -6,14 +6,14 @@ import { getDataByID } from "@/lib/functions";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
-import { useShibContext } from "@/app/contexts";
+import { useAuthContext } from "@/app/contexts";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
   const [communicationsLogData, setCommunicationsLogData] = useState<CommunicationsLogData[]>([]);
   const [defaultCommunicationsLogData, setDefaultCommunicationsLogData] =
     useState<CommunicationsLogData>(DefaultCommunicationsLogData);
-  const { shibData } = useShibContext();
+  const { shibData } = useAuthContext();
 
   useEffect(() => {
     const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];

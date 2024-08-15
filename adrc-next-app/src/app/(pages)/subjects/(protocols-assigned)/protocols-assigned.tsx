@@ -135,7 +135,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       id="young_onset_adrc_long_id"
                     >
                       {" "}
-                      Young Onset (90000&apos;s)
+                      Young Onset (19000&apos;s)
                     </button>
                     <FormField
                       readOnly
