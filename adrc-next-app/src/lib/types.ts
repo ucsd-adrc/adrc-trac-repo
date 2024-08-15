@@ -960,7 +960,7 @@ export type AuthLevelTypes = "affiliate" | "staff" | "admin";
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
-  authorized_protocol_ids: number[],
+  authorized_protocol_ids: number[];
   isReadonlyTab: boolean;
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
@@ -971,19 +971,25 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
 };
 
 export type AdUserData = {
-  aduser: string,
-  auth_level: AuthLevelTypes,
-  authorized_protocol_ids: number[],
-}
+  aduser: string;
+  auth_level: AuthLevelTypes;
+  authorized_protocol_ids: number[];
+};
 
 export const DefaultAdUserData: AdUserData = {
   aduser: "",
   auth_level: "affiliate",
-  authorized_protocol_ids: []
-}
+  authorized_protocol_ids: [],
+};
+
+export const LocalDevAdUserData: AdUserData = {
+  aduser: "adrc_developer",
+  auth_level: "admin",
+  authorized_protocol_ids: [],
+};
