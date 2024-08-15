@@ -1,7 +1,14 @@
 "use client";
 import { AUTH_RESTRICTED_PAGES, ENDPOINTS, MAIN_PAGES } from "./constants";
 import { createContext, useState, useContext, useEffect } from "react";
-import { AdUserData, AuthContext, DefaultAdUserData, DefaultAuthContext, ShibData } from "@/lib/types";
+import {
+  AdUserData,
+  AuthContext,
+  DefaultAdUserData,
+  DefaultAuthContext,
+  LocalDevAdUserData,
+  ShibData,
+} from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
 import MOCK_SHIB_DATA from "./mock_shib_data.json" assert { type: "json" };
 
