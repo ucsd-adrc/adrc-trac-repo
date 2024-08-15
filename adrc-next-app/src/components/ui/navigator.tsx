@@ -1,14 +1,16 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
-import { ALLOWED_MAIN_PAGES } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
+import { ALLOWED_MAIN_PAGES, AUTH_READONLY_TABS } from "@/app/constants";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
   tabMappings,
+  wipMapping,
   className,
   tabClasses,
   currTabClass,
@@ -21,6 +23,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 }: {
   defaultTab: ALLOWED_TABS;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
+  wipMapping?: { [key in ALLOWED_TABS]: boolean };
   className?: HTMLProps<HTMLElement>["className"];
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
@@ -34,6 +37,16 @@ export default function Navigator<ALLOWED_TABS extends string>({
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
   const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs);
+
+  // set readonly auth context based off authLevel, page, and tab
+  const { authLevel, setIsReadonlyTab } = useAuthContext();
+
+  useEffect(() => {
+    if (page) {
+      const readonlyTabs = (AUTH_READONLY_TABS[authLevel][page] ?? []) as string[];
+      setIsReadonlyTab(readonlyTabs.includes(currTab));
+    }
+  }, [authLevel, currTab, page, setIsReadonlyTab]);
 
   const setTab = (tab: string) => {
     setCurrTab(tab);
@@ -78,7 +91,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
                   }
                 }}
               >
-                {tab}
+                {`${wipMapping && wipMapping[tab as ALLOWED_TABS] ? "⚠️" : ""} ${tab}`}
               </button>
             </li>
           ))}

@@ -13,12 +13,14 @@ import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
 import { AutopsyReportButton } from "./AutopsyReportButton";
+import { useAuthContext } from "@/app/contexts";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
     DefaultSubjectRegistry,
     ENDPOINTS.subject_registry,
   );
+  const { authLevel } = useAuthContext();
 
   useEffect(() => {
     (async () => {
@@ -66,6 +68,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                 labelName="exclude_all_date"
                 labelPrompt="Date Excluded"
                 disabled
+                overrideReadonly={authLevel === "admin"}
                 labelStyles="w-[fit] text-sm pr-3"
                 inputStyles="w-[16rem] text-sm border shadow-sm"
                 defaultValue={registryData.exclude_all_date}
@@ -161,6 +164,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.enrollment_date}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             disabled
+            overrideReadonly={authLevel === "admin"}
             onBlur={changeHandler}
             onChange={changeHandler}
             onKeyDown={changeHandler}
@@ -178,6 +182,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
             disabled
+            overrideReadonly={authLevel === "admin"}
           />
         </div>
 

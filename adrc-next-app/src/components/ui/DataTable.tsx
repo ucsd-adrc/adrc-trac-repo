@@ -17,6 +17,7 @@ import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
+import { useAuthContext } from "@/app/contexts";
 
 export default function DataTable<TData extends { id: number }>({
   initialData,
@@ -43,7 +44,7 @@ export default function DataTable<TData extends { id: number }>({
   componentParams?: any;
   usePopup?: boolean;
   readonlyRowDeterminer?: (data: TData) => boolean;
-  customAddHoverText?: string,
+  customAddHoverText?: string;
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -61,6 +62,9 @@ export default function DataTable<TData extends { id: number }>({
   // * serverData - tracks state of ColumnData within the database
   const [localData, setLocalData] = useState<TData[]>([]);
   const [serverData, setServerData] = useState<TData[]>([]);
+
+  // useAuthContext to decide whether to disable the edit/add buttons
+  const { isReadonlyTab } = useAuthContext();
 
   // Refresh data when initialData changes
   // - relies on encapsulating component to handle API calls for data refresh
@@ -287,7 +291,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="first"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.setPageIndex(0)}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {"<<"}
               </button>
@@ -296,7 +300,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="previous"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.previousPage()}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {"< "}
               </button>
@@ -305,7 +309,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="next"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.nextPage()}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {" >"}
               </button>
@@ -314,7 +318,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="last"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {">>"}
               </button>
@@ -324,9 +328,10 @@ export default function DataTable<TData extends { id: number }>({
         {editable && (
           <button
             type="button"
-            title= {addButtonHoverText}
+            title={addButtonHoverText}
+            disabled={isReadonlyTab}
             onClick={() => setShowPopup(true)}
-            className="rounded border p-1 px-4 hover:bg-slate-50"
+            className="rounded border p-1 px-4 hover:enabled:bg-slate-50 disabled:text-slate-300"
           >
             +
           </button>

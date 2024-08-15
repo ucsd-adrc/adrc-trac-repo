@@ -3,13 +3,7 @@ import { useMemo, useEffect } from "react";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import {
-  ENUM_YES_NO,
-  CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
-  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
-  ENUM_COMBO_YES_NO_MAYBE,
-  ENUM_COMBO_TRANSFER,
-} from "@/app/constants";
+import { CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
