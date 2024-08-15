@@ -168,15 +168,15 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	dwsClient := db.NewDwsClient(msClient)
 	DWSHandler := NewDWSHandler(dwsClient, validate)
-	
+
 	addendumClient := db.NewAddendumClient(msClient)
 	addendumHandler := NewAddendumHandler(addendumClient, validate)
 
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
-	contactsLogClient := db.NewContactsLogClient(msClient)
-	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
+	communicationsLogClient := db.NewCommunicationsLogClient(msClient)
+	communicationsLogHandler := NewCommunicationsLogHandler(communicationsLogClient, validate)
 
 	subjectIdentifierClient := db.NewSubjectIdentifierClient(msClient)
 	subjectIdentifierHandler := NewSubjectIdentifierHandler(subjectIdentifierClient, validate)
@@ -523,7 +523,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectLabLPHandler.GetQuery)
 	})
-	
+
 	qrySubjectLabMri := db.NewQueryClient[domain.QrySubjectLabMri](msClient)
 	qrySubjectLabMriHandler := NewQueryHandler[domain.QrySubjectLabMri](qrySubjectLabMri, validate)
 	r.Route(QuerySubjectLabMri, func(r chi.Router) {
@@ -536,21 +536,21 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qrySubjectLabPetHandler.GetQuery)
 	})
 
-	// Route for endpoint: /contacts_log
-	r.Route(ContactsLogRoute, func(r chi.Router) {
+	// Route for endpoint: /communications_log
+	r.Route(CommunicationsLogRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", contactsLogHandler.GetContactsLog)
+		r.Get("/", communicationsLogHandler.GetCommunicationsLog)
 
-		r.Get("/{subject_id}", contactsLogHandler.GetContactsLog)
+		r.Get("/{subject_id}", communicationsLogHandler.GetCommunicationsLog)
 
-		r.Patch("/{id}", contactsLogHandler.PatchContactsLog)
+		r.Patch("/{id}", communicationsLogHandler.PatchCommunicationsLog)
 
-		r.Post("/", contactsLogHandler.PostContactsLog)
+		r.Post("/", communicationsLogHandler.PostCommunicationsLog)
 
-		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
+		r.Delete("/{id}", communicationsLogHandler.DeleteCommunicationsLog)
 	})
 
 	// Route for endpoint: /subject_identifier

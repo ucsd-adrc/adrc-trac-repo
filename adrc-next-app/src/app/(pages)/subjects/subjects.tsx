@@ -8,7 +8,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { ENDPOINTS, QUALTRICS_URL } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
-import { ContactsButton, Recruitments } from "./(recruitments)/recruitments";
+import { Recruitments } from "./(recruitments)/recruitments";
 import { ProtocolsAssigned } from "./(protocols-assigned)/protocols-assigned";
 import { Medical } from "./(med_record)/med_record";
 
@@ -30,6 +30,7 @@ import { Lab_Testing } from "./(lab-testing)/lab_testing";
 import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { ShibProvider } from "@/app/contexts";
+import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 
 function Header({
   currIndex,
@@ -183,7 +184,7 @@ function Header({
         </div>
       </div>
       <div className="w-1/4">
-        <ContactsButton subjectID={currSubject.id} />
+        <CommunicationsLogButton subjectID={currSubject.id} />
       </div>
     </div>
   );
