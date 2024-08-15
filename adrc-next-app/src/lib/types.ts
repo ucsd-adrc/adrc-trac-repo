@@ -857,7 +857,7 @@ export const DefaultSubjectLabPet = {
   subject_referred_status_date: "",
 };
 
-export const DefaultContactsLogData = {
+export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
   username: "",
@@ -865,7 +865,7 @@ export const DefaultContactsLogData = {
   reason: "",
   result: "",
 };
-export type ContactsLogData = typeof DefaultContactsLogData;
+export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",

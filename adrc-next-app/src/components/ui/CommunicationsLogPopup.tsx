@@ -1,10 +1,10 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { ContactsLogData } from "@/lib/types";
+import { CommunicationsLogData } from "@/lib/types";
 
-export const ContactsLogPopup: React.FC<{
+export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  rowData: ContactsLogData;
+  rowData: CommunicationsLogData;
 }> = ({ changeHandler, rowData }) => {
   return (
     <div className="flex flex-col space-y-3">
