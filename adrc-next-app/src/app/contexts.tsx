@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })
       .catch((err) => {
         if (process.env.NODE_ENV === "development") {
-          setAdUserData(DefaultAdUserData);
+          setAdUserData(LocalDevAdUserData);
           return;
         }
         console.error(err);
