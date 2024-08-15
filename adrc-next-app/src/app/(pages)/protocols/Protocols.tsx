@@ -222,6 +222,7 @@ export default function Protocols({
         protocol_id={currProtocol.id}
         currProtocol={currProtocol}
         subjectList={subjectList}
+        staffList={staffList}
         key={currProtocol.id}
       />
     ),
@@ -229,7 +230,7 @@ export default function Protocols({
   type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto relative">
+    <main className="relative min-w-[640px] sm:overflow-auto">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}

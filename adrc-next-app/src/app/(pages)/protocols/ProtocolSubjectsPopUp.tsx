@@ -12,7 +12,8 @@ export const ProtocolSubjectsPopUp: React.FC<{
   rowID?: Number;
   subjectList: SubjectData[];
   protocolID: number;
-}> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID }) => {
+  staffList: { [key: number]: string };
+}> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID, staffList }) => {
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
@@ -101,11 +102,12 @@ export const ProtocolSubjectsPopUp: React.FC<{
             <Dropdown
               labelName="referring_clinician_name"
               labelPrompt="Referring Clinician"
-              datalist={COMBO_ENUM_MAP[COMBOS.yes_no]}
+              datalist={staffList}
               defaultValue={rowData.referring_clinician_name}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
+              byID
               className="flex w-fit items-center justify-between"
             />
           </div>
