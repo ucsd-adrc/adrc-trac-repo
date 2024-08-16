@@ -48,7 +48,7 @@ type Participant struct {
 	AdSymptomaticMemo                                        NullString `json:"ad_symptomatic_memo"`
 	MsFamilyHistoryAd                                        NullString `json:"ms_famhxad"`
 	AdhxComment                                              NullString `json:"adhx_comment"`
-	AdrcId                                                   NullInt64  `json:"adrcid"`
+	AdrcLongId                                               NullInt64  `json:"adrc_long_id"`
 	Initials                                                 string     `json:"initials" validate:"isdefault"`
 	Demographic_procedure_agree_consent_autopsy_signed       NullString `json:"demographic_procedure_agree_consent_autopsy_signed"`
 	Demographic_procedure_agree_consent_imaging              NullString `json:"demographic_procedure_agree_consent_imaging"`

@@ -2,15 +2,14 @@
 import DataTable from "@/components/ui/DataTable";
 import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
-import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
   SubjectData,
   ProtocolData,
   DefaultProtoAssignedData,
   ProtoAssignedData,
-  AdrcidData,
-  DefaultAdrcidData,
+  SubjectIdentifierData,
+  DefaultSubjectIdentifierData,
   DefaultProtocolData,
 } from "@/lib/types";
 import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
@@ -20,9 +19,13 @@ import { cn } from "@/lib/utils";
 import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
+import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
-  const [Adrcid, setAdrcid, changeHandler] = useChangeHandler<AdrcidData>(DefaultAdrcidData, ENDPOINTS.adrcid);
+  const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
+    DefaultSubjectIdentifierData,
+    ENDPOINTS.subject_identifier,
+  );
   let [isOpen, setIsOpen] = useState(false);
 
   const buttonChangeHandler = (event: React.MouseEvent) => {
@@ -34,17 +37,17 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
 
   useEffect(() => {
     (async () => {
-      const adrcidInfo = await getDataByID(subjectID, ENDPOINTS.adrcid, {
-        ...DefaultAdrcidData,
+      const subjectIdentifierInfo = await getDataByID(subjectID, ENDPOINTS.subject_identifier, {
+        ...DefaultSubjectIdentifierData,
         id: subjectID,
       });
 
-      setAdrcid(adrcidInfo[0]);
+      setSubjectIdentifierData(subjectIdentifierInfo[0]);
     })();
-  }, [setAdrcid, subjectID]);
+  }, [setSubjectIdentifierData, subjectID]);
 
   return (
-    <div key={Adrcid.adrcid}>
+    <div key={subjectIdentifierData.adrc_long_id}>
       <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)}>
         ADRC #
       </button>
@@ -64,10 +67,10 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     readOnly
                     inputType="number"
                     labelName="id"
-                    labelPrompt="Subject ID:"
+                    labelPrompt="TRACID:"
                     labelStyles="w-max"
                     inputStyles="w-[5rem] border-2 border-grey"
-                    defaultValue={Adrcid.adrcid}
+                    defaultValue={subjectIdentifierData.id}
                     disabled={true}
                   />
                   <FormField
@@ -87,7 +90,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="non_hispanic_adrcid"
+                      id="non_hispanic_adrc_long_id"
                     >
                       {" "}
                       Not Hispanic (3000&apos;s)
@@ -100,7 +103,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelStyles="w-[5rem]"
                       className="border-grey w-[5rem] border-2"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_non_hispanic_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_non_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -108,7 +111,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="hispanic_adrcid"
+                      id="hispanic_adrc_long_id"
                     >
                       {" "}
                       Hispanic (8000&apos;s)
@@ -121,7 +124,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelStyles="w-[5rem]"
                       className="border-grey w-[5rem] border-2"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_hispanic_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -129,10 +132,10 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="young_onset_adrcid"
+                      id="young_onset_adrc_long_id"
                     >
                       {" "}
-                      Young Onset (90000&apos;s)
+                      Young Onset (19000&apos;s)
                     </button>
                     <FormField
                       readOnly
@@ -142,7 +145,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelStyles="w-[5rem]"
                       className="border-grey w-[5rem] border-2"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_young_onset_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_young_onset_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -208,12 +211,12 @@ export function ProtocolsAssigned({
       last_non_empty_index = index;
     }
   });
-    const popupParams: {
-      togglePopup?: (show: boolean) => void;
-      protocolDropdown: { [key: number]: string };
-      subjectID: number;
-      params: { queryBy: string };
-    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
   return (
     <div className="m-5 mt-[270px] space-y-3">
       <div id="protoAssignHeader" className="flex">
@@ -244,7 +247,7 @@ export function ProtocolsAssigned({
           </div>
         )}
         <div className="ml-auto flex gap-2">
-          <ContactsButton subjectID={subject_id} />
+          <CommunicationsLogButton subjectID={subject_id} />
           <ADRCButton subjectID={subject_id} />
         </div>
       </div>

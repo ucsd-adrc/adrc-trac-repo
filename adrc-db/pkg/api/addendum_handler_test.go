@@ -24,19 +24,19 @@ func TestAddendumHandler_GetAddendum(t *testing.T) {
 		{
 			name:     "OK_1",
 			id:       1,
-			expected: map[string]interface{}{"id": int64(1), "adrcid": domain.NewNullInt64(8352)},
+			expected: map[string]interface{}{"id": int64(1), "adrc_long_id": domain.NewNullInt64(8352)},
 			wantErr:  false,
 		},
 		{
 			name:     "OK_4",
 			id:       4,
-			expected: map[string]interface{}{"id": int64(4), "adrcid": domain.NewNullInt64(4)},
+			expected: map[string]interface{}{"id": int64(4), "adrc_long_id": domain.NewNullInt64(4)},
 			wantErr:  false,
 		},
 		{
 			name:     "OK_13552",
 			id:       13552,
-			expected: map[string]interface{}{"id": int64(13552), "adrcid": domain.NullInt64{NullInt64: sql.NullInt64{Int64: 0, Valid: false}}},
+			expected: map[string]interface{}{"id": int64(13552), "adrc_long_id": domain.NullInt64{NullInt64: sql.NullInt64{Int64: 0, Valid: false}}},
 			wantErr:  false,
 		},
 		{

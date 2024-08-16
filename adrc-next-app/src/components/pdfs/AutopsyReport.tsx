@@ -83,8 +83,8 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
         <Text style={styles.label}>Demographics</Text>
         <View style={styles.box}>
           <View style={styles.row}>
-              <Text style={styles.firstLabel}>First Name:</Text>
-              <Text style={styles.inputBox}>{data.first_name}</Text>
+            <Text style={styles.firstLabel}>First Name:</Text>
+            <Text style={styles.inputBox}>{data.first_name}</Text>
 
             <View style={styles.field}>
               <Text style={styles.label}>Middle Name:</Text>
@@ -99,7 +99,7 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
 
           <View style={styles.row}>
             <Text style={styles.firstLabel}>Registry ID:</Text>
-            <Text style={[styles.inputBox]}>{data.adrcid}</Text>
+            <Text style={[styles.inputBox]}>{data.adrc_long_id}</Text>
           </View>
 
           <View style={styles.row}>

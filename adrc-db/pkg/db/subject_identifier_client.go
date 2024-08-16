@@ -1,0 +1,77 @@
+package db
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const subjectIdentifierCurrSelectClause = `
+SELECT
+	id,
+	adrc_long_id,
+	(SELECT last_value FROM seq_non_hispanic_adrc_long_id) AS seq_non_hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_hispanic_adrc_long_id) AS seq_hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS seq_young_onset_adrc_long_id
+`
+
+var subjectIdentifierQueryCurrBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", subjectIdentifierCurrSelectClause, subjectTablename, orderClause)
+
+type subjectIdentifierClient struct {
+	DBClient domain.DBAccessor
+}
+
+func NewSubjectIdentifierClient(msc domain.DBAccessor) domain.SubjectIdentifierAccessor {
+	return subjectIdentifierClient{
+		DBClient: msc,
+	}
+}
+
+// ReadBySubjectID implements domain.SubjectIdentifierAccessor.
+// Return subjectIdentifier entry from table by ID.
+// Return result as either single entry in array or empty array.
+// Return error if query is unsuccessful.
+func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.SubjectIdentifier, error) {
+	subjectIdentifier := []domain.SubjectIdentifier{}
+
+	err := client.DBClient.DB().Select(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
+
+	return subjectIdentifier, err
+}
+
+func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.SubjectIdentifier, error) {
+	subjectIdentifier := domain.SubjectIdentifier{}
+
+	err := client.DBClient.DB().Get(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
+
+	return subjectIdentifier, err
+}
+
+func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.SubjectIdentifier, error) {
+	emptySubjectIdentifier := domain.SubjectIdentifier{}
+	oldSubjectIdentifier, err := client.readBySubjectID(subjId)
+	if err != nil {
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update issue looking up by id [%d] %s", subjId, err)
+	}
+
+	tx := client.DBClient.DB().MustBegin()
+	query := fmt.Sprintf(`UPDATE %s SET adrc_long_id=nextval('%s') WHERE id=:id`, subjectTablename, seq)
+	namedStmt, err := tx.PrepareNamed(query)
+
+	if err != nil {
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
+	}
+
+	if _, err := namedStmt.Exec(oldSubjectIdentifier); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+		}
+		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		return emptySubjectIdentifier, fmt.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	return client.readBySubjectID(subjId)
+}

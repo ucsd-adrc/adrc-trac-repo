@@ -9,8 +9,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func TestAdrcidClient_ReadBySubjectID(t *testing.T) {
-	adrcidClient := db.NewAdrcidClient(testMgr.dbClient)
+func TestSubjectIdentifierClient_ReadBySubjectID(t *testing.T) {
+	subjectIdentifierClient := db.NewSubjectIdentifierClient(testMgr.dbClient)
 
 	tests := []struct {
 		name string
@@ -32,7 +32,7 @@ func TestAdrcidClient_ReadBySubjectID(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := adrcidClient.ReadBySubjectID(tc.id)
+			got, err := subjectIdentifierClient.ReadBySubjectID(tc.id)
 			if err != nil && err != sql.ErrNoRows {
 				t.Fatalf("query failed, error: %s", err)
 			}
@@ -47,29 +47,29 @@ func TestAdrcidClient_ReadBySubjectID(t *testing.T) {
 	}
 }
 
-func TestAdrcidClient_Update(t *testing.T) {
-	adrcidClient := db.NewAdrcidClient(testMgr.dbClient)
+func TestSubjectIdentifierClient_Update(t *testing.T) {
+	subjectIdentifierClient := db.NewSubjectIdentifierClient(testMgr.dbClient)
 
 	tx := testMgr.dbClient.DB().MustBegin()
-	query := `select setval('seq_non_hispanic_adrcid', 3909, false)`
+	query := `select setval('seq_non_hispanic_adrc_long_id', 3909, false)`
 	namedStmt, err := tx.PrepareNamed(query)
 
 	if err != nil {
-		t.Errorf("adrcidClient.Update UpdateStatement error: %s", err)
+		t.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
 		return
 	}
 
-	if _, err := namedStmt.Exec(domain.Adrcid{}); err != nil {
+	if _, err := namedStmt.Exec(domain.SubjectIdentifier{}); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			t.Errorf("adrcidClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+			t.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			return
 		}
-		t.Errorf("adrcidClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+		t.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		return
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		t.Errorf("UPDATE failure on adrcid! Unable to complete transactions, error: %s", commitErr)
+		t.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
 		return
 	}
 
@@ -81,24 +81,23 @@ func TestAdrcidClient_Update(t *testing.T) {
 		wantErr        bool
 	}{
 		{
-			name:           "[1 adrcid update check] id:2 (adrcid => 3909): success",
+			name:           "[1 adrc_long_id update check] id:2 (adrc_long_id => 3909): success",
 			id:             2,
-			seq:            "seq_non_hispanic_adrcid",
-			expectedFields: map[string]interface{}{"adrcid": int64(3909)},
+			seq:            "seq_non_hispanic_adrc_long_id",
+			expectedFields: map[string]interface{}{"adrc_long_id": int64(3909)},
 			wantErr:        false,
 		},
 		{
-			// Known to fail inconsistently
-			name:           "[2 adrcid update check] id:2 (adrcid => 3910): success",
+			name:           "[2 adrc_long_id update check] id:2 (adrc_long_id => 3910): success",
 			id:             2,
-			seq:            "seq_non_hispanic_adrcid",
-			expectedFields: map[string]interface{}{"adrcid": int64(3910)},
+			seq:            "seq_non_hispanic_adrc_long_id",
+			expectedFields: map[string]interface{}{"adrc_long_id": int64(3910)},
 			wantErr:        false,
 		},
 		{
-			name:           "[3 check invalid id] id:0 (adrcid => 3909): err no rows",
+			name:           "[3 check invalid id] id:0 (adrc_long_id => 3909): err no rows",
 			id:             0,
-			seq:            "seq_non_hispanic_adrcid",
+			seq:            "seq_non_hispanic_adrc_long_id",
 			expectedFields: map[string]interface{}{},
 			wantErr:        true,
 		},
@@ -106,7 +105,7 @@ func TestAdrcidClient_Update(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := adrcidClient.Update(tc.id, tc.seq)
+			got, err := subjectIdentifierClient.Update(tc.id, tc.seq)
 			if (err != nil) != tc.wantErr {
 				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
 				return
@@ -119,7 +118,7 @@ func TestAdrcidClient_Update(t *testing.T) {
 			// t.Logf("query sucessful, received: %s", jsonResult)
 
 			if !tc.wantErr {
-				ValidateQueryResponse[domain.Adrcid](got, tc.expectedFields, t)
+				ValidateQueryResponse[domain.SubjectIdentifier](got, tc.expectedFields, t)
 			}
 		})
 	}
