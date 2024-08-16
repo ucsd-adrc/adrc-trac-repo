@@ -1,4 +1,4 @@
-INSERT INTO adrc.tbl_contacts (
+INSERT INTO adrc.tbl_communications_log (
     subject_id, 
     username,
     date,
@@ -12,7 +12,7 @@ VALUES (
     'nothing',
     'nothing'
 ), (
-    1,
+    2,
     'G',
     '2024-01-01',
     'something',

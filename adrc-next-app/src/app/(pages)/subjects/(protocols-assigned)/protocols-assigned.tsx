@@ -2,7 +2,6 @@
 import DataTable from "@/components/ui/DataTable";
 import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
-import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
   SubjectData,
@@ -20,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
+import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
@@ -135,7 +135,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       id="young_onset_adrc_long_id"
                     >
                       {" "}
-                      Young Onset (90000&apos;s)
+                      Young Onset (19000&apos;s)
                     </button>
                     <FormField
                       readOnly
@@ -247,7 +247,7 @@ export function ProtocolsAssigned({
           </div>
         )}
         <div className="ml-auto flex gap-2">
-          <ContactsButton subjectID={subject_id} />
+          <CommunicationsLogButton subjectID={subject_id} />
           <ADRCButton subjectID={subject_id} />
         </div>
       </div>

@@ -207,7 +207,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               className="flex flex-1"
             />
           </div>
-          <div className="mb-4 flex flex-1 flex-row flex-wrap items-center">
+          <div className="mb-4 flex flex-1 flex-row flex-wrap items-center gap-5">
             <div className="flex-2 flex w-fit pr-2">
               <FormField
                 inputType="number"
@@ -222,42 +222,16 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 className="flex-2 flex"
               />
             </div>
-            <div className="moca-anchor-element flex h-4 w-4 items-center justify-center rounded-full border border-black text-xs font-semibold">
-              {"i"}
-              <Tooltip anchorSelect=".moca-anchor-element" place="bottom">
-                <div>To Note For Education Level:</div>
-                <div className="flex flex-row gap-3">
-                  <div className="text-right">
-                    0-11 <br />
-                    12
-                    <br />
-                    13-15 <br />
-                    16
-                    <br />
-                    18 <br />
-                    20
-                  </div>
-                  <div>
-                    Less than HS <br />
-                    HS or GED <br />
-                    Some college <br />
-                    Bachelor&apos;s degree <br />
-                    Master&apos;s degree <br />
-                    Doctorate
-                  </div>
-                </div>
-              </Tooltip>
-            </div>
 
             <Dropdown
               labelName="education_highest"
               labelPrompt="What is your highest achieved level of education?"
-              labelStyles="w-[12rem] text-sm pl-5"
+              labelStyles="text-sm whitespace-normal"
               datalist={COMBO_ENUM_MAP.combo_education_level}
               defaultValue={subjectDemographicData.education_highest}
-              inputStyles="text-sm border shadow-sm"
+              inputStyles="text-sm border shadow-sm min-w-fit"
               onChange={changeHandler}
-              className="flex flex-1"
+              className="flex min-w-[400px] flex-1 gap-3"
             />
           </div>
         </div>

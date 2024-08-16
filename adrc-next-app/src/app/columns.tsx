@@ -13,7 +13,7 @@ import {
   VisitsData,
   ProtoAssignedData,
   CognitiveData,
-  ContactsLogData,
+  CommunicationsLogData,
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
@@ -44,7 +44,7 @@ export function ProtocolSubjectColumns({
       header: "Subject",
       accessorFn: (row) => {
         return subjectSearchList[row.subject_id];
-      }
+      },
     },
     {
       accessorKey: "link",
@@ -109,7 +109,6 @@ export function ProtocolSubjectColumns({
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
       accessorFn: (row) => formatDate(row.subject_referred_status_date),
- 
     },
     {
       accessorKey: "subject_referred_status_reason",
@@ -139,26 +138,26 @@ export function ProtocolAssignedColumns({
 } & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
   return [
     {
-accessorKey: "protocol_id",
-header: "Protocol",
-accessorFn: (row) => {
-  const protocolTitle = protocolTitleSearchList[row.protocol_id];
-  return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
-},
-cell: (info) => {
-  const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
-  const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
-  return (
-    <div className="relative inline-block group">
-      <span className="cursor-pointer">{truncatedTitle}</span>
-      <div className="absolute bottom mb-1 hidden group-hover:block pointer-events-none">
-        <div className="bg-charcoal text-white text-opacity-95 text-sm rounded shadow-lg p-2 whitespace-normal break-words max-w-xl">
-          {protocolTitle}
-        </div>
-      </div>
-    </div>
-  );
-}   
+      accessorKey: "protocol_id",
+      header: "Protocol",
+      accessorFn: (row) => {
+        const protocolTitle = protocolTitleSearchList[row.protocol_id];
+        return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+      },
+      cell: (info) => {
+        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
+        const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        return (
+          <div className="group relative inline-block">
+            <span className="cursor-pointer">{truncatedTitle}</span>
+            <div className="bottom pointer-events-none absolute mb-1 hidden group-hover:block">
+              <div className="max-w-xl whitespace-normal break-words rounded bg-charcoal p-2 text-sm text-white text-opacity-95 shadow-lg">
+                {protocolTitle}
+              </div>
+            </div>
+          </div>
+        );
+      },
     },
     {
       accessorKey: "link",
@@ -857,7 +856,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
   ];
 }
 
-export function ContactsLogColumns(): ColumnDef<ContactsLogData>[] {
+export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
   return [
     {
       accessorKey: "username",
