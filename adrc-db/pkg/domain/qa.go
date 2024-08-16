@@ -5,7 +5,7 @@ import (
 )
 
 type QryNeuroNotEnteredAtSDSC struct {
-	AdrcID    NullInt64  `json:"adrcid"`
+	AdrcID    NullInt64  `json:"adrc_long_id"`
 	SubjectID int64      `json:"subject_id"`
 	YrInStudy NullInt64  `json:"yr_in_study"`
 	NeuroDate NullDate   `json:"neuro_date"`

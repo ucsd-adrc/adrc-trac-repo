@@ -185,7 +185,7 @@ FROM
 
 var neuroNotEnteredSDSC = fmt.Sprintf(`
 SELECT 
-	adrcid, 
+	adrc_long_id, 
 	subject_id, 
 	yr_in_study, 
 	neuro_date, 
