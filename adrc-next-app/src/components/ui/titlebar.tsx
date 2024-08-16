@@ -3,6 +3,9 @@
 import { redirect, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuthContext } from "@/app/contexts";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import { SHIB_LOGOUT_URL } from "@/app/constants";
 
 function handleSignOutClick() {
   fetch("/api/logout", { method: "DELETE" })
@@ -59,12 +62,7 @@ export default function Titlebar() {
             );
           })}
           <li>
-            <a
-              title="sign out"
-              type="button"
-              className={cn(commonClasses)}
-              href={"/Shibboleth.sso/Logout?return=https://a4-test.ucsd.edu/testidp/logout?target=https://localhost"}
-            >
+            <a title="sign out" type="button" className={cn(commonClasses)} href={SHIB_LOGOUT_URL}>
               Sign Out
             </a>
           </li>
