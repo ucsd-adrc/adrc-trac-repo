@@ -52,11 +52,25 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+  dev:
+    container_name: "adrc-dev"
+    build:
+      context: ./adrc-next-app
+      target: dev
+      args:
+        NEXT_PORT: ${NEXT_DEV_PORT}
+    ports:
+     - "${NEXT_DEV_PORT}:${NEXT_DEV_PORT}"
+    volumes:
+      - ./adrc-next-app:/app
+      - /app/node_modules
+      - ./adrc-next-app/.env.production:/app/.env.development
+      - ./adrc-next-app/next.config.dev.js:/app/next.config.js
   web:
     container_name: "adrc-web"
     image: registry.gitlab.com/sdsc-rds/client-repos/adrc/web:latest
     ports: 
-     - 3000:3000
+     - "${NEXT_PORT}:${NEXT_PORT}"
     depends_on:
      api:
         condition: service_started
@@ -94,6 +108,9 @@ services:
     ports:
       - 443:443
       - 80:80
+    environment:
+      NEXT_CONTAINER: adrc-web
+      NEXT_PORT: ${NEXT_PORT}
     volumes:
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
       - ./adrc-server/shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml

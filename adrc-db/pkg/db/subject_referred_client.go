@@ -16,7 +16,7 @@ SELECT
 	C.initial_contact_date              AS initial_contact_date,
 	A.subject_id                        AS subject_id,
   A.protocol_id                     	AS protocol_id,
-	B.adrcid                         		AS adrcid,
+	B.adrc_long_id                      AS adrc_long_id,
 	A.protocol_key                      AS protocol_key,
 	B.hispanic                          AS hispanic,
 	B.demographic_language_1            AS demographic_language_1,
@@ -40,13 +40,13 @@ LEFT JOIN   %s as D ON D.subject_id = B.id
 var subjectReferredQueryByProtocolID = fmt.Sprintf(`
 %s
 WHERE       protocol_id = $1
-ORDER BY    B.adrcid
+ORDER BY    B.adrc_long_id
 `, subjectReferredQuerySelectClause)
 
 var subjectReferredQueryByID = fmt.Sprintf(`
 %s
 WHERE       A.id = $1
-ORDER BY    B.adrcid
+ORDER BY    B.adrc_long_id
 `, subjectReferredQuerySelectClause)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
@@ -63,7 +63,7 @@ SELECT
 	COALESCE(A.protocol_key, '')																AS protocol_key,
 	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,
 	A.consent_date,				
-	B.adrcid                         														AS adrcid,
+	B.adrc_long_id                         											AS adrc_long_id,
 	B.first_name                        												AS first_name,
 	B.last_name                         												AS last_name
 FROM        %s as A

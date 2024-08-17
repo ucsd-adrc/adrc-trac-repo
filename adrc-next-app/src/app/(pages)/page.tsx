@@ -1,11 +1,14 @@
+"use client";
 import Link from "next/link";
-import { MAIN_PAGES } from "../constants";
+import { useAuthContext } from "../contexts";
 import NIH_Logo from "../../../public/nih-nia-logo.svg";
 import UCSD_ADRC_Logo from "../../../public/UCSD-ADRC-logo.jpg";
 
 import Image from "next/image";
 
 export default function Home() {
+  const { authPages } = useAuthContext();
+
   return (
     <main className="min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
       <section id="homeTitle" className=" flex flex-col bg-[#FFF]">
@@ -22,14 +25,14 @@ export default function Home() {
       </section>
       <section id="homeNav" className="m-5 ml-[2rem] mr-[2rem] rounded-md bg-[#FFF] p-4 4xl:container">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap">
-          {Object.entries(MAIN_PAGES).map(([tabName, link]) => {
+          {Object.entries(authPages).map(([tabName, link]) => {
             const commonClasses =
               "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
               (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
 
             return (
               <div key={tabName} className={link.match(/\/$|\#/) ? "hidden" : "flex-initial space-y-2"}>
-                {link === MAIN_PAGES.Administration ? (
+                {link === authPages.Administration ? (
                   <a
                     title="admin login"
                     target="_blank"

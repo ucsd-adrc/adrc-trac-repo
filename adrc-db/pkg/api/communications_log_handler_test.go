@@ -12,13 +12,13 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedContactsLogBody(client domain.ContactsLogAccessor, subjectID int64, t *testing.T) string {
-	contactsLog, err := client.ReadBySubjectID(subjectID)
+func generateExpectedCommunicationsLogBody(client domain.CommunicationsLogAccessor, subjectID int64, t *testing.T) string {
+	communicationsLog, err := client.ReadBySubjectID(subjectID)
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
 	}
 
-	response, err := json.Marshal(domain.GetContactsLogRenderer(contactsLog))
+	response, err := json.Marshal(domain.GetCommunicationsLogRenderer(communicationsLog))
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
 	}
@@ -26,51 +26,51 @@ func generateExpectedContactsLogBody(client domain.ContactsLogAccessor, subjectI
 	return string(response)
 }
 
-func TestContactsLogHandler_GetContactsLog(t *testing.T) {
-	client := db.NewContactsLogClient(testMgr.dbClient)
-	handler := api.NewContactsLogHandler(client, testMgr.v)
+func TestCommunicationsLogHandler_GetCommunicationsLog(t *testing.T) {
+	client := db.NewCommunicationsLogClient(testMgr.dbClient)
+	handler := api.NewCommunicationsLogHandler(client, testMgr.v)
 
 	tests := []handlerTestCase{
 		{
 			name: "OK_1",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/contacts_log/1", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/communications_log/1", nil), map[string]string{
 				"subject_id": "1",
 			}),
-			expectedBody:   generateExpectedContactsLogBody(client, 1, t),
+			expectedBody:   generateExpectedCommunicationsLogBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name: "OK_EMPTY_2",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/contacts_log/2", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/communications_log/2", nil), map[string]string{
 				"subject_id": "2",
 			}),
-			expectedBody:   generateExpectedContactsLogBody(client, 2, t),
+			expectedBody:   generateExpectedCommunicationsLogBody(client, 2, t),
 			expectedHeader: jsonHeader,
 		},
 		{
 			name: "OK_EMPTY_0",
 			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("GET", "/contacts_log/0", nil), map[string]string{
+			req: AddChiUrlParams(httptest.NewRequest("GET", "/communications_log/0", nil), map[string]string{
 				"subject_id": "0",
 			}),
-			expectedBody:   generateExpectedContactsLogBody(client, 0, t),
+			expectedBody:   generateExpectedCommunicationsLogBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			handler.GetContactsLog(tc.rec, tc.req)
+			handler.GetCommunicationsLog(tc.rec, tc.req)
 			ValidateHandlerResponse(tc, t)
 		})
 	}
 }
 
-func TestContactsLogHandler_PatchContactsLog(t *testing.T) {
-	client := db.NewContactsLogClient(testMgr.dbClient)
-	handler := api.NewContactsLogHandler(client, testMgr.v)
+func TestCommunicationsLogHandler_PatchCommunicationsLog(t *testing.T) {
+	client := db.NewCommunicationsLogClient(testMgr.dbClient)
+	handler := api.NewCommunicationsLogHandler(client, testMgr.v)
 
 	tests := []struct {
 		name     string
@@ -136,20 +136,20 @@ func TestContactsLogHandler_PatchContactsLog(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.ContactsLogRoute, "PATCH", tc.payload, params, t)
-			handler.PatchContactsLog(rec, req)
+			req := GenerateRequest(api.CommunicationsLogRoute, "PATCH", tc.payload, params, t)
+			handler.PatchCommunicationsLog(rec, req)
 
 			res := rec.Result()
 			defer res.Body.Close()
 
-			ValidateHandlerResponseV3[domain.ContactsLog](res, tc.expected, tc.wantErr, t)
+			ValidateHandlerResponseV3[domain.CommunicationsLog](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }
 
-func TestContactsLogHandler_PostContactsLog(t *testing.T) {
-	client := db.NewContactsLogClient(testMgr.dbClient)
-	handler := api.NewContactsLogHandler(client, testMgr.v)
+func TestCommunicationsLogHandler_PostCommunicationsLog(t *testing.T) {
+	client := db.NewCommunicationsLogClient(testMgr.dbClient)
+	handler := api.NewCommunicationsLogHandler(client, testMgr.v)
 
 	tests := []struct {
 		name     string
@@ -159,16 +159,16 @@ func TestContactsLogHandler_PostContactsLog(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[text upload check] id:1 (username => something): success",
-			id:       1,
-			payload:  map[string]interface{}{"subject_id": 1, "username": domain.NewNullString("something")},
+			name:     "[text upload check] id:3 (username => something): success",
+			id:       3,
+			payload:  map[string]interface{}{"subject_id": 3, "username": domain.NewNullString("something")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
-			name:     "[date upload check] id:2 (date => testDate): success",
-			id:       2,
-			payload:  map[string]interface{}{"subject_id": 2, "date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			name:     "[date upload check] id:4 (date => testDate): success",
+			id:       4,
+			payload:  map[string]interface{}{"subject_id": 4, "date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
@@ -181,23 +181,23 @@ func TestContactsLogHandler_PostContactsLog(t *testing.T) {
 				"id": fmt.Sprintf("%d", tc.id),
 			}
 			rec := httptest.NewRecorder()
-			req := GenerateRequest(api.ContactsLogRoute, "POST", tc.payload, params, t)
+			req := GenerateRequest(api.CommunicationsLogRoute, "POST", tc.payload, params, t)
 
 			// get expected id
 			var expectedId int64
-			if err := getNextID(&expectedId, "tbl_contacts"); err != nil {
+			if err := getNextID(&expectedId, "tbl_communications_log"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
 			tc.expected["id"] = expectedId
 
 			// Execute the request
-			handler.PostContactsLog(rec, req)
+			handler.PostCommunicationsLog(rec, req)
 			res := rec.Result()
 			defer res.Body.Close()
 
 			// Validate response w/ expected
 			// -- POST only expects ID to be returned
-			ValidateHandlerResponseV3[domain.ContactsLog](res, tc.expected, tc.wantErr, t)
+			ValidateHandlerResponseV3[domain.CommunicationsLog](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
 			if err := client.DeleteByID(expectedId); err != nil {
