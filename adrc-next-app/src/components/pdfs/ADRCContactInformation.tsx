@@ -222,7 +222,7 @@ export default function AddenumPDF() {
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel mainLabel="Birth Date:" sublabels={["Month/Date/Year"]} widthVal={140} />
-            <Entry label="Language of Testing:" bold={true} />
+            <Entry label="Language of Testing:" />
           </View>
         </View>
         {/*Section 2*/}
