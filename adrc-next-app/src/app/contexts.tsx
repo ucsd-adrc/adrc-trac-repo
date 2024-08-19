@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    fetch("https://localhost/Shibboleth.sso/Session", { mode: "no-cors", cache: "no-store" })
+    fetch("/Shibboleth.sso/Session", { mode: "no-cors", cache: "no-store" })
       .then((response) => {
         if (response.ok && response.status === 200) {
           return response.json();
