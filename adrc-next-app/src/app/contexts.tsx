@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const adUserName = shibData?.attributes?.find(({ name }) => name === "ADUSERNAME")?.values[0] ?? "";
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,
-    excludeKeys: AUTH_RESTRICTED_PAGES[auth_level] ?? [],
+    excludeKeys: AUTH_RESTRICTED_PAGES[auth_level] ?? AUTH_RESTRICTED_PAGES["affiliate"],
   });
 
   useEffect(() => {
