@@ -545,12 +545,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qryNeuroNotEnteredSDSCHandler.GetQuery)
 	})
 
-	qryNeuroNotEnteredSDSCClient := db.NewQueryClient[domain.QryNeuroNotEnteredAtSDSC](msClient)
-	qryNeuroNotEnteredSDSCHandler := NewQueryHandler[domain.QryNeuroNotEnteredAtSDSC](qryNeuroNotEnteredSDSCClient, validate)
-	r.Route(QueryNeuroNotInSDSCRoute, func(r chi.Router) {
-		r.Get("/", qryNeuroNotEnteredSDSCHandler.GetQuery)
-	})
-
 	// Route for endpoint: /communications_log
 	r.Route(CommunicationsLogRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
