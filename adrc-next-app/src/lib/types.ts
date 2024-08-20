@@ -956,7 +956,8 @@ export type ShibData = {
   }[];
 };
 
-export type AuthLevelTypes = "affiliate" | "staff" | "admin";
+export const ValidAuthLevels = ["affiliate", "staff", "admin"] as const;
+export type AuthLevelTypes = typeof ValidAuthLevels[number];
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
@@ -971,7 +972,7 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
 };
