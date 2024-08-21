@@ -19,6 +19,7 @@ const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
 const QuerySubjectLabLPRoute = "/qry_subject_lab_lp"
 const QuerySubjectLabMri = "/qry_subject_lab_mri"
 const QuerySubjectLabPet = "/qry_subject_lab_pet"
+const QueryOldPendingProtocols = "/qry_old_pending_protocols"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]

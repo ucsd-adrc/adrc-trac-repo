@@ -43,6 +43,7 @@ export const ENDPOINTS = {
   subject_identifier: `${BASE_URL}/subject_identifier`,
   aduser: `${BASE_URL}/aduser`,
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
+  qry_old_pending_protocols: `${BASE_URL}/qry_old_pending_protocols`,
 } as const;
 
 export const COMBOS = {

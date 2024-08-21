@@ -539,6 +539,13 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qrySubjectLabPetHandler.GetQuery)
 	})
 
+	qryOldPendingProtocolsClient := db.NewQueryClient[domain.QryOldPendingProtocols](msClient)
+	qryOldPendingProtocolsHandler := NewQueryHandler[domain.QryOldPendingProtocols](qryOldPendingProtocolsClient, validate)
+	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
+		r.Get("/{id}", qryOldPendingProtocolsHandler.GetQueryById)
+		r.Get("/", qryOldPendingProtocolsHandler.GetQuery)
+	})
+
 	// Route for endpoint: /communications_log
 	r.Route(CommunicationsLogRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})

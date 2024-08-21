@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { convertToCSV, getData } from "@/lib/functions";
+import { convertToCSV, getData, getDataByID } from "@/lib/functions";
 import {
   DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
@@ -15,21 +15,34 @@ import {
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
-type DownloadButtonProps<Data> = {
+export type DownloadButtonProps<Data> = {
   className?: string;
+  subject_id?: number;
   endpoint: ValueOf<typeof ENDPOINTS>;
   defaultData: Data;
   text: string;
 };
 
-function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
+export function DownloadButton<Data extends Object>({
+  className,
+  subject_id,
+  endpoint,
+  defaultData,
+  text,
+}: DownloadButtonProps<Data>) {
   // download report data as CSV
   const [csvUrl, setCsvUrl] = useState<string>("");
 
   useEffect(() => {
-    getData<Data>(endpoint, defaultData)
-      .then(convertToCSV)
-      .then((CSV) => setCsvUrl(CSV));
+    if (subject_id) {
+      getDataByID<Data>(subject_id, endpoint, defaultData)
+        .then((data) => (data[0] === defaultData ? convertToCSV(data) : convertToCSV([defaultData, ...data])))
+        .then((CSV) => setCsvUrl(CSV));
+    } else {
+      getData<Data>(endpoint, defaultData)
+        .then(convertToCSV)
+        .then((CSV) => setCsvUrl(CSV));
+    }
   }, [endpoint, defaultData]);
 
   // programatically set CSV download name based off button text
@@ -66,18 +79,18 @@ export default function SubjectReports() {
     "LP List": {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
-      text: "LP List"
+      text: "LP List",
     },
-    "MRI List" : {
+    "MRI List": {
       endpoint: ENDPOINTS.subject_lab_mri_qa,
       defaultData: DefaultSubjectLabMri,
-      text: "MRI List"
+      text: "MRI List",
     },
     "PET List": {
       endpoint: ENDPOINTS.qry_subject_lab_pet,
       defaultData: DefaultSubjectLabPet,
       text: "PET List",
-    }
+    },
   };
 
   const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {

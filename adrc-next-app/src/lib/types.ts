@@ -857,6 +857,24 @@ export const DefaultSubjectLabPet = {
   subject_referred_status_date: "",
 };
 
+export const DefaultOldPendingProtocols = {
+  protocol_id: 0,
+  title: "",
+  referral_source_combo: "",
+  consent_date: "",
+  subject_referred_status_date: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_reason: "",
+  subject_referred_status_comment: "",
+  protocol_key: 0,
+  data_age_month: 0,
+  subject_id: 0,
+  first_name: "",
+  last_name: "",
+  adrc_long_id: 0,
+};
+export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
+
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,

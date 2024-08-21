@@ -14,6 +14,7 @@ const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
 const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
+const oldPendingProtocolsname = `qry_old_pending_protocols`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -182,6 +183,48 @@ FROM
 	%s
 `, subjectLabMriViewname)
 
+var oldPendingProtocolsQueryByID = fmt.Sprintf(`
+SELECT
+	protocol_id,
+	title,
+	referral_source_combo,
+	consent_date,
+	subject_referred_status_date,
+	subject_referred_status_combo,
+	subject_referred_status_reason,
+	subject_referred_status_comment,
+	protocol_key,
+	data_age_month,
+	subject_id,
+	first_name,
+	last_name,
+	adrc_long_id
+FROM
+	%s
+WHERE
+	subject_id = $1
+`, oldPendingProtocolsname)
+
+var oldPendingProtocols = fmt.Sprintf(`
+SELECT
+	protocol_id,
+	title,
+	referral_source_combo,
+	consent_date,
+	subject_referred_status_date,
+	subject_referred_status_combo,
+	subject_referred_status_reason,
+	subject_referred_status_comment,
+	protocol_key,
+	data_age_month,
+	subject_id,
+	first_name,
+	last_name,
+	adrc_long_id
+FROM
+	%s
+`, oldPendingProtocolsname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -198,6 +241,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
 		query = subjectRequiredLabCountQueryByID
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocolsQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -221,6 +266,8 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):
 		query = subjectLabMri
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocols
 	}
 
 	return client.DBClient.DB().Select(dest, query)

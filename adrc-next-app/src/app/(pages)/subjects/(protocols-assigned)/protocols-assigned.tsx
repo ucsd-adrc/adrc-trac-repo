@@ -1,6 +1,6 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
-import { useMemo, useEffect, useState } from "react";
+import { useMemo, useEffect, useState, ReactNode } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
@@ -11,6 +11,7 @@ import {
   SubjectIdentifierData,
   DefaultSubjectIdentifierData,
   DefaultProtocolData,
+  DefaultOldPendingProtocols,
 } from "@/lib/types";
 import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
 import FormField from "@/components/ui/formfield";
@@ -20,6 +21,7 @@ import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { DownloadButton, DownloadButtonProps } from "@/app/(pages)/subject-reports/page";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
@@ -217,6 +219,15 @@ export function ProtocolsAssigned({
     subjectID: number;
     params: { queryBy: string };
   } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+
+  const OLD_PENDING_PROTOCOLS: Partial<Record<"Old Pending Protocols Assigned", DownloadButtonProps<any>>> = {
+    "Old Pending Protocols Assigned": {
+      subject_id: subject_id,
+      endpoint: ENDPOINTS.qry_old_pending_protocols,
+      defaultData: DefaultOldPendingProtocols,
+      text: "Old Pending Protocols Assigned",
+    },
+  };
   return (
     <div className="m-5 mt-[270px] space-y-3">
       <div id="protoAssignHeader" className="flex">
@@ -247,6 +258,19 @@ export function ProtocolsAssigned({
           </div>
         )}
         <div className="ml-auto flex gap-2">
+          <div>
+            {Object.entries(OLD_PENDING_PROTOCOLS).map(([tabName, protocols_data]) => {
+              const commonClasses = cn(
+                "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
+                tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
+              );
+              return (
+                <div key={tabName} className="flex-initial space-y-2">
+                  <DownloadButton className={commonClasses} {...protocols_data} />
+                </div>
+              );
+            })}
+          </div>
           <CommunicationsLogButton subjectID={subject_id} />
           <ADRCButton subjectID={subject_id} />
         </div>
