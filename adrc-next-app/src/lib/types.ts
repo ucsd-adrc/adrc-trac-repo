@@ -109,6 +109,7 @@ export const DefaultSubjReferredData = {
   last_dx: "",
   contact_dx: "",
   consent_date: "",
+  data_age_month: 0,
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 

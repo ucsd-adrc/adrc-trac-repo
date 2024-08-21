@@ -190,6 +190,7 @@ export function ProtocolsAssigned({
       ),
     [protocolList],
   );
+
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
 
