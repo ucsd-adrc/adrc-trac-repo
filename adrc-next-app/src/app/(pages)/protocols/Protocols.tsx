@@ -230,6 +230,7 @@ export default function Protocols({
         protocol_id={currProtocol.id}
         currProtocol={currProtocol}
         subjectList={subjectList}
+        staffList={staffList}
         key={currProtocol.id}
       />
     ),

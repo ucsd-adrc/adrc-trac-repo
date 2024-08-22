@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     padding: 36,
   },
   section: {
-    paddingTop: 10,
+    paddingTop: 8,
     borderTop: 2,
     paddingBottom: 5,
     borderTopStyle: "dashed",
@@ -200,15 +200,18 @@ export default function AddenumPDF() {
         {/*Section 1*/}
         <View style={[styles.section, styles.text]}>
           <View style={styles.row}>
-            <Entry label="ADRC Registry ID#:" isFirstInRow={true} bold={true} />
+            <Entry label="ADRC Long ID:" isFirstInRow={true} bold={true} />
+            <Entry label="TRAC ID:" bold={true} />
+          </View>
+          <View style={styles.row}>
+            <Entry label="ADRC Visit Number:" bold={true} isFirstInRow={true} />
             <EntryWithLineLabel
               mainLabel="Date:"
               sublabels={["Month/Date/Year"]}
               bold={true}
-              widthVal={100}
+              widthVal={115}
               paddingLeft={4}
             />
-            <Entry label="Exam No.:" bold={true} />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
@@ -218,8 +221,8 @@ export default function AddenumPDF() {
             />
           </View>
           <View style={styles.row}>
-            <EntryWithLineLabel mainLabel="Birth Date:" sublabels={["Month/Date/Year"]} widthVal={130} />
-            <Entry label="Subject Rec ID#:" bold={true} />
+            <EntryWithLineLabel mainLabel="Birth Date:" sublabels={["Month/Date/Year"]} widthVal={140} />
+            <Entry label="Language of Testing:" />
           </View>
         </View>
         {/*Section 2*/}
@@ -283,7 +286,7 @@ export default function AddenumPDF() {
           <View style={styles.row}>
             <Text style={styles.bold}>Who to contact for appointment:</Text>
           </View>
-          <View style={styles.row}>
+          <View style={[styles.row, { marginBottom: 0 }]}>
             <Entry label="1.) SUBJECT" widthVal={100} />
             <Entry label="2.) INFORMANT" widthVal={115} />
             <Entry label="3.) NEXT OF KIN" widthVal={120} />
@@ -315,7 +318,7 @@ export default function AddenumPDF() {
             <Entry label="Home Phone:" isFirstInRow={true} />
             <Entry label="Email:" isFirstInRow={false} />
           </View>
-          <View style={styles.row}>
+          <View style={[styles.row, { marginBottom: 0 }]}>
             <Entry label="Office Phone:" isFirstInRow={true} />
             <Entry label="Other Phone:" isFirstInRow={false} />
           </View>

@@ -8,6 +8,7 @@ import {
   DefaultAuthContext,
   LocalDevAdUserData,
   ShibData,
+  ValidAuthLevels,
 } from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
 import MOCK_SHIB_DATA from "./mock_shib_data.json" assert { type: "json" };
@@ -63,10 +64,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .then((json: { data: AdUserData[] }) => {
-        const { authorized_protocol_ids, ...adUserData } = json.data[0];
+        let { authorized_protocol_ids, auth_level, aduser } = json.data[0];
+
+        if (!ValidAuthLevels.includes(auth_level)) {
+          console.warn("adUserData includes invalid auth_level:", auth_level);
+          console.warn("coalescing invalid adUserData auth_level to 'affiliate'");
+          auth_level = "affiliate";
+        }
+
         setAdUserData({
           authorized_protocol_ids: authorized_protocol_ids ?? [],
-          ...adUserData,
+          auth_level,
+          aduser,
         });
       })
       .catch((err) => {
