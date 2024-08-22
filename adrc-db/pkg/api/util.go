@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -12,6 +13,20 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
+
+// Processes query types sent into qa handler's GetQuery
+// Returns Middleware fnction to set specified query type into request context
+// Usage: for queries that utilize same structs but have different queries, used
+//
+//	to differentiate between the different queries to store into the struct
+func setQueryType(queryType string) func(http.Handler) http.Handler {
+	return func(h http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			ctx := context.WithValue(r.Context(), "queryType", queryType)
+			h.ServeHTTP(w, r.WithContext(ctx))
+		})
+	}
+}
 
 // Process payloads sent into POST - parsing and validating.
 // Parse request body with JSON decoder, dissallowing unknown fields.
@@ -168,7 +183,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	dwsClient := db.NewDwsClient(msClient)
 	DWSHandler := NewDWSHandler(dwsClient, validate)
-	
+
 	addendumClient := db.NewAddendumClient(msClient)
 	addendumHandler := NewAddendumHandler(addendumClient, validate)
 
@@ -523,7 +538,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectLabLPHandler.GetQuery)
 	})
-	
+
 	qrySubjectLabMri := db.NewQueryClient[domain.QrySubjectLabMri](msClient)
 	qrySubjectLabMriHandler := NewQueryHandler[domain.QrySubjectLabMri](qrySubjectLabMri, validate)
 	r.Route(QuerySubjectLabMri, func(r chi.Router) {
@@ -533,7 +548,19 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
 	r.Route(QuerySubjectLabPet, func(r chi.Router) {
-		r.Get("/", qrySubjectLabPetHandler.GetQuery)
+		r.With(setQueryType("subjectLabPet")).Get("/", qrySubjectLabPetHandler.GetQuery)
+	})
+
+	qryMailingListClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHandler := NewQueryHandler[domain.QryMailingList](qryMailingListClient, validate)
+	r.Route(QueryMailingList, func(r chi.Router) {
+		r.With(setQueryType("mailingList")).Get("/", qryMailingListHandler.GetQuery)
+	})
+
+	qryMailingListHispanicClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHispanicHandler := NewQueryHandler[domain.QryMailingList](qryMailingListHispanicClient, validate)
+	r.Route(QueryMailingListHispanic, func(r chi.Router) {
+		r.With(setQueryType("mailingListHispanic")).Get("/", qryMailingListHispanicHandler.GetQuery)
 	})
 
 	// Route for endpoint: /contacts_log

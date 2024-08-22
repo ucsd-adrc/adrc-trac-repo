@@ -4,6 +4,29 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QryMailingList struct {
+	ContactType                  NullString `json:"contact_type"`
+	AdrcID                       NullInt64  `json:"adrcid"`
+	LastName                     NullString `json:"last_name"`
+	FirstName                    NullString `json:"first_name"`
+	ContactLastName              NullString `json:"contact_last_name"`
+	ContactFirstName             NullString `json:"contact_first_name"`
+	MiddleName                   NullString `json:"middle_name"`
+	Salutation                   NullString `json:"salutation"`
+	AddressStreet1               NullString `json:"address_street1"`
+	AddressStreet2               NullString `json:"address_street2"`
+	AddressCity                  NullString `json:"address_city"`
+	AddressState                 NullString `json:"address_state"`
+	AddressZip                   NullString `json:"address_zip"`
+	MailingAddress               NullString `json:"is_mailing_address_combo"`
+	SubjectStatus                NullString `json:"subject_status"`
+	DemographicLanguage1         NullString `json:"demographic_language_1"`
+	DemographicLanguage2         NullString `json:"demographic_language_2"`
+	DemographicLanguageTesting   NullString `json:"demographic_language_testing"`
+	DemographicLanguageCaregiver NullString `json:"demographic_language_caregiver"`
+	EmailPrimary                 NullString `json:"email_primary"`
+}
+
 type QrySubjectLabLP struct {
 	AdrcID                   NullInt64  `json:"adrcid"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
@@ -137,7 +160,7 @@ type QryConsentAutopsy struct {
 
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
-	ReadAll(*[]T) error
+	ReadAll(*[]T, string) error
 }
 
 func GetQueryRenderer[T any](data []T) render.Renderer {

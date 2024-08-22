@@ -14,6 +14,8 @@ const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
 const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
+const mailingListViewname = `qry_mailing_list`
+const mailingListHispanicViewname = `qry_mailing_list_hispanic`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -182,6 +184,58 @@ FROM
 	%s
 `, subjectLabMriViewname)
 
+var mailingList = fmt.Sprintf(`
+SELECT
+	contact_type,
+    adrcid,
+    last_name,
+    first_name,
+    last_name AS contact_last_name,
+    first_name AS contact_first_name,
+    middle_name,
+    salutation,
+    address_street1,
+    address_street2,
+    address_city,
+    address_state,
+    address_zip,
+    is_mailing_address_combo,
+    subject_status,
+    demographic_language_1,
+    demographic_language_2,
+    demographic_language_testing,
+    demographic_language_caregiver,
+    email_primary
+FROM
+	%s
+`, mailingListViewname)
+
+var mailingListHispanic = fmt.Sprintf(`
+SELECT
+	contact_type,
+    adrcid,
+    last_name,
+    first_name,
+    last_name AS contact_last_name,
+    first_name AS contact_first_name,
+    middle_name,
+    salutation,
+    address_street1,
+    address_street2,
+    address_city,
+    address_state,
+    address_zip,
+    is_mailing_address_combo,
+    subject_status,
+    demographic_language_1,
+    demographic_language_2,
+    demographic_language_testing,
+    demographic_language_caregiver,
+    email_primary
+FROM
+	%s
+`, mailingListHispanicViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -203,7 +257,7 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	return client.DBClient.DB().Select(dest, query, id)
 }
 
-func (client queryClient[T]) ReadAll(dest *[]T) error {
+func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
@@ -216,11 +270,19 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
 	case reflect.TypeOf(domain.QrySubjectLabPet{}):
-		query = subjectLabPet
+		if queryType == "subjectLabPet" {
+			query = subjectLabPet
+		}
 	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):
 		query = subjectLabMri
+	case reflect.TypeOf(domain.QryMailingList{}):
+		if queryType == "mailingList" {
+			query = mailingList
+		} else if queryType == "mailingListHispanic" {
+			query = mailingListHispanic
+		}
 	}
 
 	return client.DBClient.DB().Select(dest, query)

@@ -19,6 +19,8 @@ const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
 const QuerySubjectLabLPRoute = "/qry_subject_lab_lp"
 const QuerySubjectLabMri = "/qry_subject_lab_mri"
 const QuerySubjectLabPet = "/qry_subject_lab_pet"
+const QueryMailingList = "/qry_mailing_list"
+const QueryMailingListHispanic = "/qry_mailing_list_hispanic"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
@@ -56,7 +58,13 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 
 func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
 	var results []T
-	if err := handler.queryClient.ReadAll(&results); err != nil {
+	queryType, statusOk := r.Context().Value("queryType").(string)
+
+	if !statusOk || queryType == "" {
+		queryType = "any"
+	}
+
+	if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetQueryRenderer[T](results))
 			return
