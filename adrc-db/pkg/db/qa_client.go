@@ -185,42 +185,28 @@ FROM
 
 var oldPendingProtocolsQueryByID = fmt.Sprintf(`
 SELECT
-	protocol_id,
-	title,
-	referral_source_combo,
-	consent_date,
-	subject_referred_status_date,
-	subject_referred_status_combo,
-	subject_referred_status_reason,
-	subject_referred_status_comment,
-	protocol_key,
-	data_age_month,
-	subject_id,
-	first_name,
-	last_name,
-	adrc_long_id
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
 FROM
 	%s
 WHERE
-	subject_id = $1
+	tracid = $1
 `, oldPendingProtocolsname)
 
 var oldPendingProtocols = fmt.Sprintf(`
 SELECT
-	protocol_id,
-	title,
-	referral_source_combo,
-	consent_date,
-	subject_referred_status_date,
-	subject_referred_status_combo,
-	subject_referred_status_reason,
-	subject_referred_status_comment,
-	protocol_key,
-	data_age_month,
-	subject_id,
-	first_name,
-	last_name,
-	adrc_long_id
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
 FROM
 	%s
 `, oldPendingProtocolsname)
