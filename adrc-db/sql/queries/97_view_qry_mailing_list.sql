@@ -1,5 +1,5 @@
 CREATE OR REPLACE VIEW adrc.qry_mailing_list AS (
-SELECT
+  SELECT
     A.contact_type,
     B.adrcid,
     B.last_name,
@@ -20,11 +20,11 @@ SELECT
     B.demographic_language_testing,
     B.demographic_language_caregiver,
     A.email_primary
-FROM adrc.tbl_subject_contacts AS A
-LEFT JOIN adrc.tbl_subject AS B ON A.id = B.id
-WHERE (A.is_mailing_address_combo = 'Yes')
-  AND (UPPER(B.demographic_language_testing) <> 'SPANISH'
-       OR B.demographic_language_testing IS NULL)
-  AND B.subject_status = 'Active'
-ORDER BY B.adrcid
+  FROM adrc.tbl_subject_contacts AS A
+  LEFT JOIN adrc.tbl_subject AS B ON A.subject_id = B.id
+  WHERE (A.is_mailing_address_combo = 'Yes')
+    AND (UPPER(B.demographic_language_testing) <> 'SPANISH'
+        OR B.demographic_language_testing IS NULL)
+    AND B.subject_status = 'Active'
+  ORDER BY B.adrcid
 )
