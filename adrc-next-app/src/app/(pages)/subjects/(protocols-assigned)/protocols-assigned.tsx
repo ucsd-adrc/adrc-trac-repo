@@ -21,7 +21,7 @@ import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
-import { DownloadButton, DownloadButtonProps } from "@/app/(pages)/subject-reports/page";
+import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
