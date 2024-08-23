@@ -4,6 +4,15 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QryNeuroNotEnteredAtSDSC struct {
+	AdrcID    NullInt64  `json:"adrc_long_id"`
+	SubjectID int64      `json:"subject_id"`
+	YrInStudy NullInt64  `json:"yr_in_study"`
+	NeuroDate NullDate   `json:"neuro_date"`
+	VisitMD   NullInt64  `json:"visit_md"`
+	NeuroDx   NullString `json:"neuro_dx"`
+}
+
 type QrySubjectLabLP struct {
 	AdrcLongID               NullInt64  `json:"adrc_long_id"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`

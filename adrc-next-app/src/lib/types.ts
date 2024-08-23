@@ -857,6 +857,15 @@ export const DefaultSubjectLabPet = {
   subject_referred_status_date: "",
 };
 
+export const DefaultNeuroNotEnteredAtSDSC = {
+  adrcid: 0,
+  subject_id: 0,
+  yr_in_study: 0,
+  neuro_date: "",
+  visit_md: 0,
+  neuro_dx: "",
+}
+
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
