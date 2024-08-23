@@ -21,6 +21,7 @@ import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
@@ -58,12 +59,22 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
           className="fixed inset-0 z-50 bg-black/80"
           onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
         >
-          <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 border border-slate-200 bg-white p-6 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
-            <div className="flex flex-col space-x-2 space-y-3">
-              <div>
-                <h2>ADRC #</h2>
+          <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
+            <div className="flex flex-col space-y-3">
+              <div className="align-center relative flex flex-row justify-center">
+                <div>
+                  <h2>ADRC #</h2>
+                </div>
+                <button
+                  title="close"
+                  className="l-36 absolute right-0 self-start rounded-3xl text-black"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {" "}
+                  <XMarkIcon className="h-8" />{" "}
+                </button>
               </div>
-              <div className="flex flex-col space-y-7">
+              <div className="flex w-fit flex-col items-center space-y-5 rounded-md border border-black bg-[#FFF] p-4 text-sm">
                 <div className="flex flex-row items-center space-x-3">
                   <FormField
                     readOnly
@@ -71,7 +82,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     labelName="id"
                     labelPrompt="TRACID:"
                     labelStyles="w-max"
-                    inputStyles="w-[5rem] border-2 border-grey"
+                    inputStyles="w-[5rem] border shadow-sm"
                     defaultValue={subjectIdentifierData.id}
                     disabled={true}
                   />
@@ -81,7 +92,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     labelName="demo"
                     labelPrompt="Subject Demographic hispanic:"
                     labelStyles="w-max"
-                    inputStyles="w-[5rem] border-2 border-grey"
+                    inputStyles="w-[5rem] border shadow-sm"
                     defaultValue={"No"}
                     disabled={true}
                   />
@@ -103,7 +114,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="not_hispanic"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
                       defaultValue={subjectIdentifierData.seq_non_hispanic_adrc_long_id + 1}
                       disabled={true}
@@ -124,7 +135,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="hispanic"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
                       defaultValue={subjectIdentifierData.seq_hispanic_adrc_long_id + 1}
                       disabled={true}
@@ -145,7 +156,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="young_onset"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
                       defaultValue={subjectIdentifierData.seq_young_onset_adrc_long_id + 1}
                       disabled={true}

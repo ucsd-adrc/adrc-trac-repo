@@ -6,10 +6,24 @@ import { NamedData, StaffData } from "./types";
 
 export function convertToCSV(arr: Object[]) {
   const headerContent = Object.keys(arr[0]) + "\r\n";
+  const headerLength =  Object.keys(arr[0]).length;
+  const errorLists: String[] = []
   const dataContent = arr
     .slice(1)
-    .map((obj) => Object.values(obj).join(","))
+    .map((obj, index) => {
+      const values = Object.values(obj);
+      const commaJoined = values.join(",")
+      if (commaJoined.split(",").length !== headerLength) {
+        errorLists.push(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
+      }
+      return commaJoined;
+    })
     .join("\r\n");
+  
+  if (errorLists.length > 0) {
+    console.error(errorLists);
+    throw new Error(`Found ${errorLists.length} rows with incorrect number of columns in output CSV.`)
+  }
   const csvContent = "data:text/csv;charset=utf-8," + headerContent + dataContent;
   return encodeURI(csvContent);
 }

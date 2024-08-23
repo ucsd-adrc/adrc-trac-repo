@@ -858,6 +858,15 @@ export const DefaultSubjectLabPet = {
   subject_referred_status_date: "",
 };
 
+export const DefaultNeuroNotEnteredAtSDSC = {
+  adrcid: 0,
+  subject_id: 0,
+  yr_in_study: 0,
+  neuro_date: "",
+  visit_md: 0,
+  neuro_dx: "",
+};
+
 export const DefaultOldPendingProtocols = {
   protocol: "",
   tracid: 0,
@@ -968,7 +977,8 @@ export type ShibData = {
   }[];
 };
 
-export type AuthLevelTypes = "affiliate" | "staff" | "admin";
+export const ValidAuthLevels = ["affiliate", "staff", "admin"] as const;
+export type AuthLevelTypes = (typeof ValidAuthLevels)[number];
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
