@@ -1,4 +1,4 @@
-package main
+package script
 
 import (
 	"bytes"
@@ -8,7 +8,7 @@ import (
 	"net/url"
 )
 
-func main() {
+func RedcapGetRecords() ([]byte, error) {
 	// Define the API endpoint
 	URL := "https://redcap.ucsd.edu/api/"
 
@@ -48,7 +48,7 @@ func main() {
 	resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
 		fmt.Println("Error sending request:", err)
-		return
+		return []byte{}, err
 	}
 	defer resp.Body.Close()
 
@@ -56,16 +56,17 @@ func main() {
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		fmt.Println("Error reading response body:", err)
-		return
+		return body, err
 	}
 
 	// Check if the response status is successful
 	if resp.StatusCode != http.StatusOK {
 		fmt.Println("Received bad response:", resp.StatusCode)
 		fmt.Println("Response body:", string(body))
-		return
+		return body, err
 	}
 
 	// Print the response body
 	fmt.Println("Response body:", string(body))
+	return body, nil
 }
