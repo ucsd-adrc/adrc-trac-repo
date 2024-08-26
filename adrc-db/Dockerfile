@@ -2,7 +2,7 @@
 
 FROM golang:1.21 AS build
 
-RUN apt-get install -y ca-certificates
+RUN apt-get install -y ca-certificates && update-ca-certificates
 
 ENV APP_HOME /app
 WORKDIR ${APP_HOME}
