@@ -31,5 +31,6 @@ func (handler *RedcapRecordsHandler) GetRecords(w http.ResponseWriter, r *http.R
 		return
 	}
 
-	render.JSON(w, r, body)
+	w.Header().Set("Content-Type", "application/json")
+	render.Data(w, r, body)
 }
