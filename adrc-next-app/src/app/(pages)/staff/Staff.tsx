@@ -28,6 +28,8 @@ import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/fu
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useRouter } from "next/navigation";
+
 
 function SearchBar({
   staffList,
@@ -38,6 +40,7 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
   placeholder?: string;
 }) {
+  //creates the options for the search bar
   const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">
@@ -55,6 +58,8 @@ function SearchBar({
     searchNameResolver: getStaffSearchName,
     setIndex: setIndex,
   });
+
+
 
   return (
     <search className="flex-1">
@@ -74,6 +79,9 @@ function SearchBar({
   );
 }
 
+
+
+
 const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLButtonElement>>(
   ({ className, ...props }, ref) => (
     <div className="ml-3 space-y-3">
@@ -86,14 +94,22 @@ const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLBut
     </div>
   ),
 );
+
 ADRCPhoneListButton.displayName = "Button";
 
+
+
+
+
+//fetchs staff depending on staffId, given by the staff
+//this also allows the form to be editable
 const StaffInfo = ({ staffId }: { staffId: number }) => {
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
     DefaultStaffInfoData,
     ENDPOINTS.staff,
   );
 
+  //gets staff, stores staff in staffData
   useEffect(() => {
     (async () => {
       const staffInfo = await getDataByID<StaffInfoData>(staffId, ENDPOINTS.staff, {
@@ -106,6 +122,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
 
   console.log(staffData);
 
+  //these are what populate the dropdowns
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
@@ -489,9 +506,14 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   );
 };
 
+
+
 export default function Staff({ initialIndex, stafflist }: { initialIndex: number; stafflist: StaffData[] }) {
   const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
+
+  //current index of staff member being displayed
   const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
+  //data is changed when currIndex is changed
   const [data, setData] = useState<StaffData>(staffList[currIndex]);
 
   useEffect(() => {
@@ -504,6 +526,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     ENDPOINTS.staff,
   );
 
+  //when data.id changes it updates staffData
   useEffect(() => {
     (async () => {
       const staffInfo = await getDataByID<StaffInfoData>(data.id, ENDPOINTS.staff, {
@@ -514,18 +537,30 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     })();
   }, [data.id, setStaffData]);
 
+  //handling page change to add contact
+
+  const router = useRouter();
+
+  const addContactHandler = () => {
+    router.push("/staff?page=add-contact");
+  };
+
+  //updating the currIndex when they go through search bar
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
       <div className="mx-80 flex flex-row items-center gap-8">
         <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
         <div>
-          <button className="btn btn-padding w-fit text-sm">Add New Professional Contact</button>
+          <button className="btn btn-padding w-fit text-sm" onClick={addContactHandler}>
+            Add New Professional Contact
+          </button>
         </div>
       </div>
     </div>
   );
 
+  //header
   const leftFields = (
     <div className="space-y-3 lg:col-span-3">
       <div className="flex flex-1 flex-col flex-wrap gap-5">
@@ -571,6 +606,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     </div>
   );
 
+  //header
   const rightFields = (
     <div className="flex-1 space-y-3">
       <div className="flex flex-1 flex-row gap-2">
@@ -599,7 +635,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           disabled
           onChange={changeHandler}
         />
-        <FormField
+        {/* <FormField
           readOnly
           inputType="text"
           labelName="status"
@@ -610,7 +646,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           onBlur={changeHandler}
           onKeyDown={changeHandler}
           defaultValue={staffData.status}
-        />
+        /> */}
         <FormField
           readOnly
           inputType="date"
@@ -627,6 +663,7 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     </div>
   );
 
+  //StaffInfo is displayed if data.id is present
   return (
     <main>
       <div className="">

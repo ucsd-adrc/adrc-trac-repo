@@ -223,6 +223,57 @@ export function useChangeHandler<Data extends { id: number }>(
   return [data, setData, changeHandler];
 }
 
+
+
+export function usePostHandler<Data extends { id?: number }>(
+  initialData: Data,
+  endpoint: string,
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  () => void
+] {
+  const [data, setData] = useState(initialData);
+  const postHandler = () => {
+    // Make a POST request to create a new resource
+    const request = new Request(
+      endpoint,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      }
+    );
+
+    fetch(request)
+      .catch((err) => console.error(err))
+      .then((res) => {
+        if (!res?.ok) {
+          console.error(
+            `${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`
+          );
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+        }
+        return res?.json();
+      })
+      .then((responseData) =>
+        responseData.id
+          ? setData({
+              ...data,
+              id: (responseData as { id: number }).id,
+            })
+          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
+      );
+  };
+
+  return [data, setData, postHandler];
+}
+
+
+
 /**
  * Custom hook that manages the state of an index value and updates the URL query parameter.
  *
