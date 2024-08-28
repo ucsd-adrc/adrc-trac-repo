@@ -184,7 +184,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	aduserClient := db.NewAduserClient(msClient)
 	aduserHandler := NewAduserHandler(aduserClient, validate)
 
-	redcapRecordsHandler := NewRedcapRecordsHandler(validate)
+	redcapClient := db.NewRedcapRecordsClient(msClient)
+	redcapRecordsHandler := NewRedcapRecordsHandler(redcapClient, validate)
 
 	r := chi.NewRouter()
 
@@ -577,7 +578,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	})
 
 	r.Route(RedcapRecordsRoute, func(r chi.Router) {
-		r.Get("/", redcapRecordsHandler.GetRecords)
+		r.Get("/", redcapRecordsHandler.GetAllRedcapRecords)
 	})
 
 	return r

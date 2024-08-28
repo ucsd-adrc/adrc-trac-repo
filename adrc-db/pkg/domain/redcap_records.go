@@ -1,0 +1,64 @@
+package domain
+
+import (
+	"github.com/go-chi/render"
+)
+
+type RedcapRecords struct {
+	ID                     int64      `tbl:"tbl_redcap_records" json:"id" validate:"isdefault"`
+	RecordId               string     `tbl:"tbl_redcap_records" json:"record_id" validate:"required"`
+	HowHear                NullString `tbl:"tbl_redcap_records" json:"how_hear"`
+	PleaseSpecifyOther     NullString `tbl:"tbl_redcap_records" json:"please_specify_other"`
+	Consent                NullString `tbl:"tbl_redcap_records" json:"consent"`
+	Newsletter             NullString `tbl:"tbl_redcap_records" json:"newsletter"`
+	NewsletterEmail        NullString `tbl:"tbl_redcap_records" json:"newsletter_email"`
+	EndSurvey              NullString `tbl:"tbl_redcap_records" json:"end_survey"`
+	FirstName              NullString `tbl:"tbl_redcap_records" json:"first_name"`
+	LastName               NullString `tbl:"tbl_redcap_records" json:"last_name"`
+	Email                  NullString `tbl:"tbl_redcap_records" json:"email"`
+	PhoneNumber            NullString `tbl:"tbl_redcap_records" json:"phone_number"`
+	PhoneType              NullString `tbl:"tbl_redcap_records" json:"phone_type"`
+	Veteran                NullString `tbl:"tbl_redcap_records" json:"veteran"`
+	Latino                 NullString `tbl:"tbl_redcap_records" json:"latino"`
+	Sex                    NullString `tbl:"tbl_redcap_records" json:"sex"`
+	SpecifySex             NullString `tbl:"tbl_redcap_records" json:"specify_sex"`
+	BirthMonth             NullString `tbl:"tbl_redcap_records" json:"birth_month"`
+	BirthYear              NullString `tbl:"tbl_redcap_records" json:"birth_year"`
+	MailingAddress         NullString `tbl:"tbl_redcap_records" json:"mailing_address"`
+	Zip                    NullString `tbl:"tbl_redcap_records" json:"zip"`
+	StudyPartner           NullString `tbl:"tbl_redcap_records" json:"study_partner"`
+	PartnerName            NullString `tbl:"tbl_redcap_records" json:"partner_name"`
+	PartnerRelationship    NullString `tbl:"tbl_redcap_records" json:"partner_relationship"`
+	PartnerEmail           NullString `tbl:"tbl_redcap_records" json:"partner_email"`
+	PartnerNumber          NullString `tbl:"tbl_redcap_records" json:"partner_number"`
+	PrefPersContact        NullString `tbl:"tbl_redcap_records" json:"pref_pers_contact"`
+	AlzHistory             NullString `tbl:"tbl_redcap_records" json:"alz_history"`
+	AlzDescription         NullString `tbl:"tbl_redcap_records" json:"alz_description"`
+	MmCondition            NullString `tbl:"tbl_redcap_records" json:"mm_condition"`
+	MmDescription          NullString `tbl:"tbl_redcap_records" json:"mm_description"`
+	MetalPacemaker         NullString `tbl:"tbl_redcap_records" json:"metal_pacemaker"`
+	Stroke                 NullString `tbl:"tbl_redcap_records" json:"stroke"`
+	BloodThinner           NullString `tbl:"tbl_redcap_records" json:"blood_thinner"`
+	Insulin                NullString `tbl:"tbl_redcap_records" json:"insulin"`
+	BrainScan              NullString `tbl:"tbl_redcap_records" json:"brain_scan"`
+	ParticipateOos         NullString `tbl:"tbl_redcap_records" json:"participate_oos"`
+	ClinicalTrials         NullString `tbl:"tbl_redcap_records" json:"clinical_trials"`
+	BloodDraw              NullString `tbl:"tbl_redcap_records" json:"blood_draw"`
+	MriScan                NullString `tbl:"tbl_redcap_records" json:"mri_scan"`
+	LumbarPuncture         NullString `tbl:"tbl_redcap_records" json:"lumbar_puncture"`
+	PetScan                NullString `tbl:"tbl_redcap_records" json:"pet_scan"`
+	BrainAutopsy           NullString `tbl:"tbl_redcap_records" json:"brain_autopsy"`
+	ShileyQuestionComplete NullString `tbl:"tbl_redcap_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
+}
+
+type RedcapRecordsAccessor interface {
+	GetRecords() ([]RedcapRecords, error)
+	IngestRecords() ([]RedcapRecords, error)
+}
+
+func GetRedcapRecordsRenderer(redcapRecords []RedcapRecords) render.Renderer {
+	return &getRenderer[RedcapRecords]{
+		Data:           redcapRecords,
+		HTTPStatusCode: 200,
+	}
+}
