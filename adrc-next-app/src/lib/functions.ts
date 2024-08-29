@@ -48,7 +48,9 @@ export function getInitials(data: NamedData) {
 }
 
 export function getSubjectSearchName(data: { id: number } & NamedData) {
-  return data.id ? `${data.id}) ${([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ")}` : "";
+  return data.id
+    ? `${data.id}) ${([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ")}`
+    : "";
 }
 
 export function getProtocolSearchName(data: { id: number; title: string }) {
@@ -316,10 +318,10 @@ export function filterObjectEntries<T extends Object>({
   object,
   excludeKeys,
 }: {
-  object: T,
-  excludeKeys: (keyof T)[]
+  object: T;
+  excludeKeys: (keyof T)[];
 }): Partial<T> {
-  const filteredObject = { ...object }
-  excludeKeys.forEach(key => delete filteredObject[key])
+  const filteredObject = { ...object };
+  excludeKeys.forEach((key) => delete filteredObject[key]);
   return filteredObject;
 }
