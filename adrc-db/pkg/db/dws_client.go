@@ -14,6 +14,7 @@ const subjectLastVisitViewname = `qry_last_visit`
 var dwsQueryByID = fmt.Sprintf(`
 SELECT 
   A.id, 
+  A.adrc_long_id,
   A.initials,
   A.dob,
   A.dod,
