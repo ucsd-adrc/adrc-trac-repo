@@ -68,6 +68,7 @@ SELECT
     visits.mmse,
     visits.cdr_glob,
     visits.visit_date,
+    (SELECT MAX(yr_in_study) FROM tbl_visits WHERE subject_id = tbl_subject.id) AS current_yr_in_study FROM tbl_subject AS yr_in_study,
     visits.lm_date,
     visits.lm_immediate_recall,
     visits.lm_delayed_recall,

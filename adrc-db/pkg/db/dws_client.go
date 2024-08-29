@@ -9,11 +9,12 @@ import (
 var dwsQueryByID = fmt.Sprintf(`
 SELECT
     tbl_subject.id,
+    tbl_subject.adrc_long_id,
     tbl_subject.initials,
     tbl_subject.dob,
     tbl_subject.dod,
     (tbl_subject.dod - tbl_subject.dob) / 365 AS age,
-    tbl_visits.yr_in_study AS yr_in_study,
+    (SELECT MAX(yr_in_study) FROM tbl_visits WHERE subject_id = tbl_subject.id) AS current_yr_in_study FROM tbl_subject AS yr_in_study,
     tbl_visits.exam_date AS exam_date,
     tbl_visits.psych_date AS last_psych_date,
     COALESCE(tbl_subject.last_dx, tbl_subject_screen.contact_dx) AS last_diagnosis,
