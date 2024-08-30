@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"regexp"
 )
 
 func RedcapGetRecords() ([]byte, error) {
@@ -66,7 +67,11 @@ func RedcapGetRecords() ([]byte, error) {
 		return body, err
 	}
 
-	// Print the response body
-	fmt.Println("Response body:", string(body))
+	// Run regex to parse record_id from string to int
+	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
+	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
+
+	fmt.Println(string(body))
+
 	return body, nil
 }

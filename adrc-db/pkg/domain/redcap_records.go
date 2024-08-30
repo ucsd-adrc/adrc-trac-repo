@@ -6,7 +6,7 @@ import (
 
 type RedcapRecords struct {
 	ID                     int64      `tbl:"tbl_redcap_records" json:"id" validate:"isdefault"`
-	RecordId               string     `tbl:"tbl_redcap_records" json:"record_id" validate:"required"`
+	RecordId               int64      `tbl:"tbl_redcap_records" json:"record_id" validate:"required"`
 	HowHear                NullString `tbl:"tbl_redcap_records" json:"how_hear"`
 	PleaseSpecifyOther     NullString `tbl:"tbl_redcap_records" json:"please_specify_other"`
 	Consent                NullString `tbl:"tbl_redcap_records" json:"consent"`
