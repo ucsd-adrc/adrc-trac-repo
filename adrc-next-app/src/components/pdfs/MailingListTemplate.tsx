@@ -5,19 +5,21 @@ import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
 const styles = StyleSheet.create({
   page: {
     flexDirection: "column",
-    padding: 18,
+    padding: 9,
+    paddingTop: "0.75in",
+    paddingBottom: "0.75in",
     fontSize: 12,
   },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    height: "10%",
+    height: "1in",
   },
   entry: {
-    border: 1,
+    border: 0.5,
     borderRadius: 10,
     borderColor: "#000000",
-    width: "33%",
+    width: "2.625in",
     flexDirection: "column",
     justifyContent: "space-between",
     textAlign: "center",
@@ -63,9 +65,7 @@ for (let i = 0; i < 10; i++) {
 export default function MailingListTemplate() {
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
-        {rows}
-      </Page>
+      <Page style={styles.page}>{rows}</Page>
     </Document>
   );
 }
