@@ -23,7 +23,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   page,
 }: {
   defaultTab: ALLOWED_TABS;
-  reloadTab?: ALLOWED_TABS;
+  reloadTab?: string;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
   wipMapping?: { [key in ALLOWED_TABS]: boolean };
   className?: HTMLProps<HTMLElement>["className"];
