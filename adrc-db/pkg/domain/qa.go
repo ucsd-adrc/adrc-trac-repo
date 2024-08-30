@@ -144,6 +144,16 @@ type QryConsentAutopsy struct {
 	SubjectStatus                      NullString `json:"subject_status"`
 }
 
+type QryOldPendingProtocols struct {
+	ProtocolTitle NullString `json:"protocol"`
+	TRACID        int64      `json:"tracid"`
+	AdrcLongId    NullInt64  `json:"adrc_long_id"`
+	StatusCombo   NullString `json:"status"`
+	StatusDate    NullDate   `json:"status_date"`
+	StatusReason  NullString `json:"status_reason"`
+	StatusComment NullString `json:"status_comment"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T) error
