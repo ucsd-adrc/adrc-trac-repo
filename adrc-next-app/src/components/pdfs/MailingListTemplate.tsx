@@ -47,9 +47,10 @@ Entry.defaultProps = {
   line3: "",
 };
 
-let labelsData = [];
+// Each horizontal row has 3 labels
+let rows = [];
 for (let i = 0; i < 10; i++) {
-  labelsData.push(
+  rows.push(
     <View style={styles.row} key={i}>
       <Entry />
       <Entry />
@@ -63,7 +64,7 @@ export default function MailingListTemplate() {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        {labelsData}
+        {rows}
       </Page>
     </Document>
   );
