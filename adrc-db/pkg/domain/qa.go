@@ -4,6 +4,15 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QryNeuroNotEnteredAtSDSC struct {
+	AdrcID    NullInt64  `json:"adrc_long_id"`
+	SubjectID int64      `json:"subject_id"`
+	YrInStudy NullInt64  `json:"yr_in_study"`
+	NeuroDate NullDate   `json:"neuro_date"`
+	VisitMD   NullInt64  `json:"visit_md"`
+	NeuroDx   NullString `json:"neuro_dx"`
+}
+
 type QrySubjectLabLP struct {
 	AdrcLongID               NullInt64  `json:"adrc_long_id"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
@@ -133,6 +142,16 @@ type QryConsentAutopsy struct {
 	FirstName                          NullString `json:"first_name"`
 	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
 	SubjectStatus                      NullString `json:"subject_status"`
+}
+
+type QryOldPendingProtocols struct {
+	ProtocolTitle NullString `json:"protocol"`
+	TRACID        int64      `json:"tracid"`
+	AdrcLongId    NullInt64  `json:"adrc_long_id"`
+	StatusCombo   NullString `json:"status"`
+	StatusDate    NullDate   `json:"status_date"`
+	StatusReason  NullString `json:"status_reason"`
+	StatusComment NullString `json:"status_comment"`
 }
 
 type QueryAccessor[T any] interface {

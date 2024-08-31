@@ -14,6 +14,8 @@ const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
 const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
+const neuroNotEnteredSDSCViewname = `qry_neuro_not_entered_at_sdsc`
+const oldPendingProtocolsname = `qry_old_pending_protocols`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -182,6 +184,46 @@ FROM
 	%s
 `, subjectLabMriViewname)
 
+var neuroNotEnteredSDSC = fmt.Sprintf(`
+SELECT 
+	adrc_long_id, 
+	subject_id, 
+	yr_in_study, 
+	neuro_date, 
+	visit_md, 
+	neuro_dx
+FROM
+	%s
+`, neuroNotEnteredSDSCViewname)
+
+var oldPendingProtocolsQueryByID = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+WHERE
+	tracid = $1
+`, oldPendingProtocolsname)
+
+var oldPendingProtocols = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+`, oldPendingProtocolsname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -198,6 +240,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
 		query = subjectRequiredLabCountQueryByID
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocolsQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -221,6 +265,10 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):
 		query = subjectLabMri
+	case reflect.TypeOf(domain.QryNeuroNotEnteredAtSDSC{}):
+		query = neuroNotEnteredSDSC
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocols
 	}
 
 	return client.DBClient.DB().Select(dest, query)

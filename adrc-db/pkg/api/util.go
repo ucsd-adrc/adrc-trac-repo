@@ -535,8 +535,21 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
-	r.Route(QuerySubjectLabPet, func(r chi.Router) {
+	r.Route(QuerySubjectLabPetRoute, func(r chi.Router) {
 		r.Get("/", qrySubjectLabPetHandler.GetQuery)
+	})
+
+	qryNeuroNotEnteredSDSCClient := db.NewQueryClient[domain.QryNeuroNotEnteredAtSDSC](msClient)
+	qryNeuroNotEnteredSDSCHandler := NewQueryHandler[domain.QryNeuroNotEnteredAtSDSC](qryNeuroNotEnteredSDSCClient, validate)
+	r.Route(QueryNeuroNotInSDSCRoute, func(r chi.Router) {
+		r.Get("/", qryNeuroNotEnteredSDSCHandler.GetQuery)
+	})
+
+	qryOldPendingProtocolsClient := db.NewQueryClient[domain.QryOldPendingProtocols](msClient)
+	qryOldPendingProtocolsHandler := NewQueryHandler[domain.QryOldPendingProtocols](qryOldPendingProtocolsClient, validate)
+	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
+		r.Get("/{id}", qryOldPendingProtocolsHandler.GetQueryById)
+		r.Get("/", qryOldPendingProtocolsHandler.GetQuery)
 	})
 
 	// Route for endpoint: /communications_log
