@@ -348,7 +348,6 @@ export function Subjects({
       {currSubject.id ? (
         <Navigator<ALLOWED_SUBJECT_TABS>
           defaultTab={currSubject.id ? "Registry" : ""}
-          reloadTab="Contacts"
           tabMappings={SUBJECT_TABS}
           wipMapping={SUBJECT_TABS_WIP_MAP}
           className="px-5"
