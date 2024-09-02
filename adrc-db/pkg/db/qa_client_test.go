@@ -122,7 +122,7 @@ func TestQueryAllClient_ReadSubjectReferredLabCountClient(t *testing.T) {
 
 	t.Run("GET ALL", func(t *testing.T) {
 		var dest []domain.QrySubjectReferredLabCount
-		err := queryClient.ReadAll(&dest)
+		err := queryClient.ReadAll(&dest, "")
 
 		jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
 		if err != nil {
@@ -143,7 +143,7 @@ func TestQueryAllClient_ReadSchedulingBeata(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QrySchedulingBeata](testMgr.dbClient)
 	var dest []domain.QrySchedulingBeata
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -161,7 +161,7 @@ func TestQueryAllClient_ReadBeataAlgorithm(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QryBeataAlgorithm](testMgr.dbClient)
 	var dest []domain.QryBeataAlgorithm
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -179,7 +179,7 @@ func TestQueryAllClient_ReadConsentAutopsy(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QryConsentAutopsy](testMgr.dbClient)
 	var dest []domain.QryConsentAutopsy
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -197,7 +197,7 @@ func TestQueryAllClient_ReadSubjectLabLP(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QrySubjectLabLP](testMgr.dbClient)
 	var dest []domain.QrySubjectLabLP
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -214,7 +214,7 @@ func TestQueryAllClient_ReadSubjectLabPet(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QrySubjectLabPet](testMgr.dbClient)
 	var dest []domain.QrySubjectLabPet
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
@@ -231,7 +231,7 @@ func TestQueryAllClient_ReadSubjectLabMri(t *testing.T) {
 	queryClient := db.NewQueryClient[domain.QrySubjectLabMri](testMgr.dbClient)
 	var dest []domain.QrySubjectLabMri
 
-	err := queryClient.ReadAll(&dest)
+	err := queryClient.ReadAll(&dest, "")
 	if err != nil {
 		t.Fatalf("query failed, error: %s", err)
 	}
