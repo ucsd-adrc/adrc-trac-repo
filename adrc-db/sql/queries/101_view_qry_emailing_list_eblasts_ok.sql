@@ -35,5 +35,5 @@ CREATE OR REPLACE VIEW adrc.qry_emailing_list_eblasts_ok AS (
     FROM adrc.tbl_subject AS A
     RIGHT JOIN qry_emailing_list_no_lang AS B
     ON A.id = B.subject_id
-    WHERE include_in_email_blasts = True;
+    WHERE include_in_email_blasts = True
 )

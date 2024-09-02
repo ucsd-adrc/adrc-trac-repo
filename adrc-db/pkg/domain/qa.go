@@ -14,8 +14,8 @@ type QrySubjectsContactsList struct {
 	ContactType               NullString `json:"contact_type"`
 	RelationshipWithSubject   NullString `json:"relationship_with_subject"`
 	LiveWithSubject           NullBool   `json:"live_with_subject"`
-	IsMailingAddressCombo     NullBool   `json:"is_mailing_address_combo"`
-	AgreeContactForScheduling NullBool   `json:"agree_contact_for_scheduling_combo"`
+	IsMailingAddressCombo     NullString `json:"is_mailing_address_combo"`
+	AgreeContactForScheduling NullString `json:"agree_contact_for_scheduling_combo"`
 	AutopsyContact            NullBool   `json:"autopsy_contact"`
 	FirstName                 NullString `json:"first_name"`
 	MiddleName                NullString `json:"middle_name"`

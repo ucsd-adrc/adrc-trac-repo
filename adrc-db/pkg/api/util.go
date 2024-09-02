@@ -591,8 +591,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.With(setQueryType("emailingListEBlastsOKNoLong")).Get("/", QueryEmailingListEBlastsOKNoLongHandler.GetQuery)
 	})
 
-	QueryEmailingStaffClient := db.NewQueryClient[domain.QryEmailingList](msClient)
-	QueryEmailingStaffHandler := NewQueryHandler[domain.QryEmailingList](QueryEmailingStaffClient, validate)
+	QueryEmailingStaffClient := db.NewQueryClient[domain.QryEmailingStaff](msClient)
+	QueryEmailingStaffHandler := NewQueryHandler[domain.QryEmailingStaff](QueryEmailingStaffClient, validate)
 	r.Route(QueryEmailingStaff, func(r chi.Router) {
 		r.Get("/", QueryEmailingStaffHandler.GetQuery)
 	})

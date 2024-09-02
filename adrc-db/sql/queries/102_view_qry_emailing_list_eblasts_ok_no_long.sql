@@ -36,5 +36,5 @@ CREATE OR REPLACE VIEW adrc.qry_emailing_list_eblasts_ok_no_long AS (
     RIGHT JOIN qry_emailing_list_no_lang AS B
     ON A.id = B.subject_id
     WHERE (include_in_email_blasts = True OR include_in_email_blasts IS NULL) 
-    AND (B.subject_status IS NULL OR (B.subject_status <> 'Active' AND B.subject_status <> 'Deceased'));
+    AND (B.subject_status IS NULL OR (B.subject_status <> 'Active' AND B.subject_status <> 'Deceased'))
 )

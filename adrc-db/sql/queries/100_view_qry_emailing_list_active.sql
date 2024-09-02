@@ -33,5 +33,5 @@ CREATE OR REPLACE VIEW adrc.qry_emailing_list_active AS(
         A.demographic_language_2_degree
     FROM adrc.tbl_subject AS A
     RIGHT JOIN qry_emailing_list_active_no_lang AS B
-    ON A.id = B.subject_id;
+    ON A.id = B.subject_id
 )

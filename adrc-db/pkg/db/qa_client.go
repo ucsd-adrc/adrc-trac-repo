@@ -276,7 +276,7 @@ FROM
 `, subjectContactsListViewname)
 
 func getEmailingListQuery(tableName string) string {
-	query := fmt.Sprintf(`
+	query = fmt.Sprintf(`
     SELECT
         email_primary,
         subject_id,
