@@ -1,0 +1,26 @@
+stages: 
+  - build
+
+api:
+  image: docker:25.0.5
+  stage: build
+  services:
+    - docker:25.0.5-dind
+  script:
+    - cd adrc-db && docker build .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - changes:
+      - ./adrc-db/*.go
+
+web:
+  image: docker:25.0.5
+  stage: build
+  services:
+    - docker:25.0.5-dind
+  script:
+    - cd adrc-next-app && docker build .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - changes:
+      - ./adrc-next-app/*.{tsx,ts,json,js}
