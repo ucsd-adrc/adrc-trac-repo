@@ -29,6 +29,7 @@ import { useChangeHandler, useIndexState, useComboData, useCustomComboData } fro
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useRouter } from "next/navigation";
+import { useAuthContext } from "@/app/contexts";
 
 
 function SearchBar({
@@ -515,6 +516,9 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
   //data is changed when currIndex is changed
   const [data, setData] = useState<StaffData>(staffList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
+
+  useEffect(() => setIsReadonlyTab(false), [setIsReadonlyTab]);
 
   useEffect(() => {
     console.log(staffList[currIndex]);

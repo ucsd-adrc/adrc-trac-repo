@@ -62,6 +62,60 @@ func TestQueryByIdClient_ReadSubjectReferredLabCountClient(t *testing.T) {
 	}
 }
 
+func TestQueryByIdClient_ReadOldPendingProtocolsClient(t *testing.T) {
+	t.Parallel()
+	queryClient := db.NewQueryClient[domain.QryOldPendingProtocols](testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "GET id 39",
+			id:             39,
+			expectedFields: map[string]interface{}{"subject_id": int64(39)},
+			wantErr:        false,
+		},
+		{
+			name:           "GET id 624",
+			id:             624,
+			expectedFields: map[string]interface{}{"subject_id": int64(624)},
+			wantErr:        false,
+		},
+		{
+			name:           "GET id 0 (empty)",
+			id:             0,
+			expectedFields: map[string]interface{}{},
+			wantErr:        false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			var dest []domain.QryOldPendingProtocols
+			err := queryClient.ReadByID(&dest, tc.id)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("expected error: %t, got: %s", tc.wantErr, err)
+			}
+
+			jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+
+			t.Logf("query sucessful, received:\n%s", jsonResult)
+
+			if !tc.wantErr {
+				for _, got := range dest {
+					ValidateQueryResponse[domain.QryOldPendingProtocols](got, tc.expectedFields, t)
+				}
+			}
+		})
+	}
+}
+
 func TestQueryAllClient_ReadSubjectReferredLabCountClient(t *testing.T) {
 	t.Parallel()
 	queryClient := db.NewQueryClient[domain.QrySubjectReferredLabCount](testMgr.dbClient)
@@ -170,4 +224,22 @@ func TestQueryAllClient_ReadSubjectLabPet(t *testing.T) {
 		t.Fatalf("json encoding failed, error: %s", err)
 	}
 	t.Logf("query sucessful, received: %s", jsonResult)
+}
+
+func TestQueryAllClient_ReadSubjectLabMri(t *testing.T) {
+	t.Parallel()
+	queryClient := db.NewQueryClient[domain.QrySubjectLabMri](testMgr.dbClient)
+	var dest []domain.QrySubjectLabMri
+
+	err := queryClient.ReadAll(&dest)
+	if err != nil {
+		t.Fatalf("query failed, error: %s", err)
+	}
+
+	jsonResult, err := json.MarshalIndent(dest, "\n", "  ")
+	if err != nil {
+		t.Fatalf("json encoding failed, error: %s", err)
+	}
+	t.Logf("query sucessful, received: %s", jsonResult)
+
 }

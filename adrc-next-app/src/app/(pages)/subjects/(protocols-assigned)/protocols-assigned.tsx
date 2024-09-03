@@ -1,17 +1,17 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
-import { useMemo, useEffect, useState } from "react";
+import { useMemo, useEffect, useState, ReactNode } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
-import { ContactsButton } from "../(recruitments)/recruitments";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
   SubjectData,
   ProtocolData,
   DefaultProtoAssignedData,
   ProtoAssignedData,
-  AdrcidData,
-  DefaultAdrcidData,
+  SubjectIdentifierData,
+  DefaultSubjectIdentifierData,
   DefaultProtocolData,
+  DefaultOldPendingProtocols,
 } from "@/lib/types";
 import { useTableData, useComboData, useMissingLabRecordsMap, useChangeHandler } from "@/lib/hooks";
 import FormField from "@/components/ui/formfield";
@@ -20,9 +20,15 @@ import { cn } from "@/lib/utils";
 import { Tooltip } from "react-tooltip";
 import { getDataByID } from "@/lib/functions";
 import { ProtocolPopUp } from "./ProtocolPopUp";
+import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { XMarkIcon } from "@heroicons/react/24/solid";
+import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
-  const [Adrcid, setAdrcid, changeHandler] = useChangeHandler<AdrcidData>(DefaultAdrcidData, ENDPOINTS.adrcid);
+  const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
+    DefaultSubjectIdentifierData,
+    ENDPOINTS.subject_identifier,
+  );
   let [isOpen, setIsOpen] = useState(false);
 
   const buttonChangeHandler = (event: React.MouseEvent) => {
@@ -34,17 +40,17 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
 
   useEffect(() => {
     (async () => {
-      const adrcidInfo = await getDataByID(subjectID, ENDPOINTS.adrcid, {
-        ...DefaultAdrcidData,
+      const subjectIdentifierInfo = await getDataByID(subjectID, ENDPOINTS.subject_identifier, {
+        ...DefaultSubjectIdentifierData,
         id: subjectID,
       });
 
-      setAdrcid(adrcidInfo[0]);
+      setSubjectIdentifierData(subjectIdentifierInfo[0]);
     })();
-  }, [setAdrcid, subjectID]);
+  }, [setSubjectIdentifierData, subjectID]);
 
   return (
-    <div key={Adrcid.adrcid}>
+    <div key={subjectIdentifierData.adrc_long_id}>
       <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)}>
         ADRC #
       </button>
@@ -53,21 +59,31 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
           className="fixed inset-0 z-50 bg-black/80"
           onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
         >
-          <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 border border-slate-200 bg-white p-6 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
-            <div className="flex flex-col space-x-2 space-y-3">
-              <div>
-                <h2>ADRC #</h2>
+          <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
+            <div className="flex flex-col space-y-3">
+              <div className="align-center relative flex flex-row justify-center">
+                <div>
+                  <h2>ADRC #</h2>
+                </div>
+                <button
+                  title="close"
+                  className="l-36 absolute right-0 self-start rounded-3xl text-black"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {" "}
+                  <XMarkIcon className="h-8" />{" "}
+                </button>
               </div>
-              <div className="flex flex-col space-y-7">
+              <div className="flex w-fit flex-col items-center space-y-5 rounded-md border border-black bg-[#FFF] p-4 text-sm">
                 <div className="flex flex-row items-center space-x-3">
                   <FormField
                     readOnly
                     inputType="number"
                     labelName="id"
-                    labelPrompt="Subject ID:"
+                    labelPrompt="TRACID:"
                     labelStyles="w-max"
-                    inputStyles="w-[5rem] border-2 border-grey"
-                    defaultValue={Adrcid.adrcid}
+                    inputStyles="w-[5rem] border shadow-sm"
+                    defaultValue={subjectIdentifierData.id}
                     disabled={true}
                   />
                   <FormField
@@ -76,7 +92,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     labelName="demo"
                     labelPrompt="Subject Demographic hispanic:"
                     labelStyles="w-max"
-                    inputStyles="w-[5rem] border-2 border-grey"
+                    inputStyles="w-[5rem] border shadow-sm"
                     defaultValue={"No"}
                     disabled={true}
                   />
@@ -87,7 +103,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="non_hispanic_adrcid"
+                      id="non_hispanic_adrc_long_id"
                     >
                       {" "}
                       Not Hispanic (3000&apos;s)
@@ -98,9 +114,9 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="not_hispanic"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_non_hispanic_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_non_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -108,7 +124,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="hispanic_adrcid"
+                      id="hispanic_adrc_long_id"
                     >
                       {" "}
                       Hispanic (8000&apos;s)
@@ -119,9 +135,9 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="hispanic"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_hispanic_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -129,10 +145,10 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <button
                       className="btn btn-padding max-w-[10rem] self-end"
                       onClick={buttonChangeHandler}
-                      id="young_onset_adrcid"
+                      id="young_onset_adrc_long_id"
                     >
                       {" "}
-                      Young Onset (90000&apos;s)
+                      Young Onset (19000&apos;s)
                     </button>
                     <FormField
                       readOnly
@@ -140,9 +156,9 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                       labelName="young_onset"
                       labelPrompt=""
                       labelStyles="w-[5rem]"
-                      className="border-grey w-[5rem] border-2"
+                      className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={Adrcid.seq_young_onset_adrcid + 1}
+                      defaultValue={subjectIdentifierData.seq_young_onset_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -185,6 +201,7 @@ export function ProtocolsAssigned({
       ),
     [protocolList],
   );
+
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -208,12 +225,21 @@ export function ProtocolsAssigned({
       last_non_empty_index = index;
     }
   });
-    const popupParams: {
-      togglePopup?: (show: boolean) => void;
-      protocolDropdown: { [key: number]: string };
-      subjectID: number;
-      params: { queryBy: string };
-    } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+
+  const OLD_PENDING_PROTOCOLS: Partial<Record<"Old Pending Protocols Assigned", DownloadButtonProps<any>>> = {
+    "Old Pending Protocols Assigned": {
+      subject_id: subject_id,
+      endpoint: ENDPOINTS.qry_old_pending_protocols,
+      defaultData: DefaultOldPendingProtocols,
+      text: "Old Pending Protocols Assigned",
+    },
+  };
   return (
     <div className="m-5 mt-[270px] space-y-3">
       <div id="protoAssignHeader" className="flex">
@@ -244,7 +270,20 @@ export function ProtocolsAssigned({
           </div>
         )}
         <div className="ml-auto flex gap-2">
-          <ContactsButton subjectID={subject_id} />
+          <div>
+            {Object.entries(OLD_PENDING_PROTOCOLS).map(([tabName, protocols_data]) => {
+              const commonClasses = cn(
+                "btn btn-padding bg-charcoal hover:bg-gunmetal text-white ",
+                tabName.length > 21 ? "whitespace-break-spaces text-center" : "",
+              );
+              return (
+                <div key={tabName} className="flex-initial space-y-2">
+                  <DownloadButton className={commonClasses} {...protocols_data} />
+                </div>
+              );
+            })}
+          </div>
+          <CommunicationsLogButton subjectID={subject_id} />
           <ADRCButton subjectID={subject_id} />
         </div>
       </div>

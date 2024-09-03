@@ -305,9 +305,14 @@ export function useIndexState<Data extends { id: number }>(
  *
  * @param defaultTab - The default tab value.
  * @param allowedTabs - An array of allowed tab values.
+ * @param reloadTab - (Optional) The tab loaded after reload
  * @returns A tuple containing the current tab value and a function to update the tab value.
  */
-export function useTabState(defaultTab: string, allowedTabs: string[]): [string, Dispatch<SetStateAction<string>>] {
+export function useTabState(
+  defaultTab: string,
+  allowedTabs: string[],
+  reloadTab?: string,
+): [string, Dispatch<SetStateAction<string>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
 
@@ -316,7 +321,7 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   const [tab, setTab] = useState(initialTab);
 
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", String(value));
+    searchParams.set("tab", reloadTab ? reloadTab : String(value));
     router.push(`?${searchParams.toString()}`);
     setTab(value);
   };
