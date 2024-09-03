@@ -10,8 +10,8 @@ api:
     - cd adrc-db && docker build .
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - changes:
-      - ./adrc-db/*.go
+      changes:
+        - ./adrc-db/*.go
 
 web:
   image: docker:25.0.5
@@ -22,5 +22,5 @@ web:
     - cd adrc-next-app && docker build .
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - changes:
-      - ./adrc-next-app/*.{tsx,ts,json,js}
+      changes:
+        - ./adrc-next-app/*.{tsx,ts,json,js}
