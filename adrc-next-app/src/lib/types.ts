@@ -1,7 +1,7 @@
-import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { COMBOS, ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import { RowData } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
-import { HTMLInputTypeAttribute, HTMLProps } from "react";
+import { Dispatch, HTMLInputTypeAttribute, HTMLProps, SetStateAction } from "react";
 
 // https://tanstack.com/table/v8/docs/api/core/column-def#meta
 declare module "@tanstack/react-table" {
@@ -44,9 +44,7 @@ export const DefaultSubjectData = {
   long_status: "",
   registry_date: "",
   long_date: "",
-  registry_id: 0,
-  long_id: 0,
-  adrcid: 0,
+  adrc_long_id: 0,
   initials: "",
   informant_name: "",
 };
@@ -102,7 +100,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  adrcid: 0,
+  adrc_long_id: 0,
   initial_contact_date: "",
   referral_source_combo: "",
   referring_clinician_name: "",
@@ -111,6 +109,7 @@ export const DefaultSubjReferredData = {
   last_dx: "",
   contact_dx: "",
   consent_date: "",
+  data_age_month: 0,
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
@@ -379,7 +378,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrcid: 0,
+  demographic_study_partner_adrc_long_id: 0,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -582,7 +581,7 @@ export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: "",
-  adrcid: "",
+  adrc_long_id: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -614,7 +613,7 @@ export type AutopsyReportData = typeof DefaultAutopsyReportData;
 export const DefaultParticipantReportData = {
   id: "",
   regtry_id: "",
-  adrcid: "",
+  adrc_long_id: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -740,7 +739,7 @@ export const DefaultSchedulingBeataData = {
   visit_status: "",
   telephone: -1,
   stat_desc: "",
-  adrcid: -1,
+  adrc_long_id: -1,
   informant: -1,
   last_name: "",
   first_name: "",
@@ -770,7 +769,7 @@ export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
 export const DefaultConsentAutopsyData = {
   subject_id: NaN,
-  adrcid: "",
+  adrc_long_id: "",
   last_name: "",
   first_name: "",
   demographic_procedure_consent_autopsy: "",
@@ -779,7 +778,7 @@ export const DefaultConsentAutopsyData = {
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
 
 export const DefaultSubjectLabLP = {
-  adrcid: -1,
+  adrc_long_id: -1,
   demographic_sex_at_birth: "",
   age: "",
   last_dx: "",
@@ -800,8 +799,26 @@ export const DefaultSubjectLabLP = {
   subject_referred_status_date: 0,
 };
 
+export const DefaultSubjectLabMri = {
+  adrc_long_id: 0,
+  demographic_sex_at_birth: "",
+  age: 0,
+  last_dx: "",
+  subject_id: 0,
+  protocol_id: 0,
+  scanned_date: "",
+  combo_scanner_type: "",
+  combo_scanner_location: "",
+  scan_available: "",
+  notes: "",
+  vmri_analyzed: "",
+  protocol_title: "",
+  subject_referred_status_combo: "",
+  subject_referred_status_date: "",
+};
+
 export const DefaultBeataAlgorithm = {
-  adrcid: -1,
+  adrc_long_id: -1,
   last_name: "",
   first_name: "",
   yr_in_study: -1,
@@ -827,7 +844,7 @@ export const DefaultBeataAlgorithm = {
 export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
 export const DefaultSubjectLabPet = {
-  adrcid: 0,
+  adrc_long_id: 0,
   demographic_sex_at_birth: "",
   age: "",
   last_dx: "",
@@ -839,9 +856,29 @@ export const DefaultSubjectLabPet = {
   title: "",
   subject_referred_status_combo: "",
   subject_referred_status_date: "",
-}
+};
 
-export const DefaultContactsLogData = {
+export const DefaultNeuroNotEnteredAtSDSC = {
+  adrcid: 0,
+  subject_id: 0,
+  yr_in_study: 0,
+  neuro_date: "",
+  visit_md: 0,
+  neuro_dx: "",
+};
+
+export const DefaultOldPendingProtocols = {
+  protocol: "",
+  tracid: 0,
+  adrc_long_id: 0,
+  status: "",
+  status_date: "",
+  status_reason: "",
+  status_comment: "",
+};
+export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
+
+export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
   username: "",
@@ -849,7 +886,7 @@ export const DefaultContactsLogData = {
   reason: "",
   result: "",
 };
-export type ContactsLogData = typeof DefaultContactsLogData;
+export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
@@ -891,18 +928,18 @@ export const DefaultProtocolAssignedData = {
 
 export type ProtocolAssignedData = typeof DefaultProtocolAssignedData;
 
-export const DefaultAdrcidData = {
+export const DefaultSubjectIdentifierData = {
   id: 0,
-  adrcid: 0,
-  seq_non_hispanic_adrcid: 0,
-  seq_hispanic_adrcid: 0,
-  seq_young_onset_adrcid: 0,
+  adrc_long_id: 0,
+  seq_non_hispanic_adrc_long_id: 0,
+  seq_hispanic_adrc_long_id: 0,
+  seq_young_onset_adrc_long_id: 0,
 };
-export type AdrcidData = typeof DefaultAdrcidData;
+export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
   id: "",
-  adrcid: "",
+  adrc_long_id: "",
   dob: "",
   gender: "",
   race: "",
@@ -938,4 +975,43 @@ export type ShibData = {
     name: string;
     values: string[];
   }[];
+};
+
+export const ValidAuthLevels = ["affiliate", "staff", "admin"] as const;
+export type AuthLevelTypes = (typeof ValidAuthLevels)[number];
+
+export type AuthContext = {
+  authLevel: AuthLevelTypes;
+  authorized_protocol_ids: number[];
+  isReadonlyTab: boolean;
+  setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
+  authPages: Partial<typeof MAIN_PAGES>;
+  shibData: ShibData;
+};
+
+export const DefaultAuthContext: AuthContext = {
+  authLevel: "affiliate",
+  authorized_protocol_ids: [],
+  isReadonlyTab: true,
+  setIsReadonlyTab: () => {},
+  authPages: {},
+  shibData: {},
+};
+
+export type AdUserData = {
+  aduser: string;
+  auth_level: AuthLevelTypes;
+  authorized_protocol_ids: number[];
+};
+
+export const DefaultAdUserData: AdUserData = {
+  aduser: "",
+  auth_level: "affiliate",
+  authorized_protocol_ids: [],
+};
+
+export const LocalDevAdUserData: AdUserData = {
+  aduser: "adrc_developer",
+  auth_level: "admin",
+  authorized_protocol_ids: [],
 };

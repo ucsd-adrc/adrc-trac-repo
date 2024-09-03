@@ -3,47 +3,18 @@ import { useEffect, useState } from "react";
 import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { convertToCSV, getData } from "@/lib/functions";
+import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
 import {
   DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
   DefaultConsentAutopsyData,
   DefaultBeataAlgorithm,
   DefaultSubjectLabLP,
+  DefaultSubjectLabMri,
   DefaultSubjectLabPet,
+  DefaultNeuroNotEnteredAtSDSC,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
-
-type DownloadButtonProps<Data> = {
-  className?: string;
-  endpoint: ValueOf<typeof ENDPOINTS>;
-  defaultData: Data;
-  text: string;
-};
-
-function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
-  // download report data as CSV
-  const [csvUrl, setCsvUrl] = useState<string>("");
-
-  useEffect(() => {
-    getData<Data>(endpoint, defaultData)
-      .then(convertToCSV)
-      .then((CSV) => setCsvUrl(CSV));
-  }, [endpoint, defaultData]);
-
-  // programatically set CSV download name based off button text
-  const downloadName = text
-    ?.toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")
-    .trim()
-    .replace(/\s+/g, "_");
-
-  return (
-    <a className={className} download={downloadName} href={csvUrl}>
-      {text}
-    </a>
-  );
-}
 
 export default function SubjectReports() {
   const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
@@ -65,13 +36,23 @@ export default function SubjectReports() {
     "LP List": {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
-      text: "LP List"
+      text: "LP List",
+    },
+    "MRI List": {
+      endpoint: ENDPOINTS.subject_lab_mri_qa,
+      defaultData: DefaultSubjectLabMri,
+      text: "MRI List",
     },
     "PET List": {
       endpoint: ENDPOINTS.qry_subject_lab_pet,
       defaultData: DefaultSubjectLabPet,
       text: "PET List",
-    }
+    },
+    "Neuros not at SDSC": {
+      endpoint: ENDPOINTS.qry_neuro_not_entered_at_sdsc,
+      defaultData: DefaultNeuroNotEnteredAtSDSC,
+      text: "Neuros not at SDSC",
+    },
   };
 
   const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {

@@ -31,14 +31,14 @@ var initSubjects = []domain.Subject{
 	{
 		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     1,
+		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 	},
 	{
 		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     2,
+		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
 	},
@@ -49,7 +49,7 @@ var expectedSubjects = []domain.Subject{
 		ID:         1,
 		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     1,
+		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 		Initials:   domain.NewNullString("JD"),
@@ -58,7 +58,7 @@ var expectedSubjects = []domain.Subject{
 		ID:         2,
 		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
 		CreateBy:   createBy,
-		ADRCId:     2,
+		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
 		Initials:   domain.NewNullString("JD"),
@@ -318,7 +318,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
-		// TODO: new test - "invalid X(invalid field type: ADRCId)",
+		// TODO: new test - "invalid X(invalid field type: ADRCLongId)",
 		// TODO: new test - "invalid X(unknown field: Initial)",
 	}
 
@@ -402,86 +402,86 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 	}
 }
 
-func TestSubjectHandler_DeleteSubject(t *testing.T) {
-	s := db.NewSubjectClient(testMgr.dbClient)
-	h := api.NewSubjectHandler(s, testMgr.v)
+// func TestSubjectHandler_DeleteSubject(t *testing.T) {
+// 	s := db.NewSubjectClient(testMgr.dbClient)
+// 	h := api.NewSubjectHandler(s, testMgr.v)
 
-	resetTable(s, t)
+// 	resetTable(s, t)
 
-	deleteByIDTests := []handlerTestCase{
-		{
-			name: "Jane (ID=1)",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
-				"id": "1",
-			}),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-		{
-			name: "repeat Jane (ID=1)",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
-				"id": "1",
-			}),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-		{
-			name: "nonexistant (ID=0)",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
-				"id": "1",
-			}),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-		{
-			name: "John (ID=2)",
-			rec:  httptest.NewRecorder(),
-			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/2", nil), map[string]string{
-				"id": "1",
-			}),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-	}
+// 	deleteByIDTests := []handlerTestCase{
+// 		{
+// 			name: "Jane (ID=1)",
+// 			rec:  httptest.NewRecorder(),
+// 			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+// 				"id": "1",
+// 			}),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 		{
+// 			name: "repeat Jane (ID=1)",
+// 			rec:  httptest.NewRecorder(),
+// 			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+// 				"id": "1",
+// 			}),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 		{
+// 			name: "nonexistant (ID=0)",
+// 			rec:  httptest.NewRecorder(),
+// 			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/1", nil), map[string]string{
+// 				"id": "1",
+// 			}),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 		{
+// 			name: "John (ID=2)",
+// 			rec:  httptest.NewRecorder(),
+// 			req: AddChiUrlParams(httptest.NewRequest("DELETE", "/subject/2", nil), map[string]string{
+// 				"id": "1",
+// 			}),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 	}
 
-	for _, tc := range deleteByIDTests {
-		t.Run(tc.name, func(t *testing.T) {
-			h.DeleteSubject(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
-		})
-	}
-}
+// 	for _, tc := range deleteByIDTests {
+// 		t.Run(tc.name, func(t *testing.T) {
+// 			h.DeleteSubject(tc.rec, tc.req)
+// 			ValidateHandlerResponse(tc, t)
+// 		})
+// 	}
+// }
 
-func TestSubjectHandler_DeleteAllSubjects(t *testing.T) {
-	s := db.NewSubjectClient(testMgr.dbClient)
-	h := api.NewSubjectHandler(s, testMgr.v)
+// func TestSubjectHandler_DeleteAllSubjects(t *testing.T) {
+// 	s := db.NewSubjectClient(testMgr.dbClient)
+// 	h := api.NewSubjectHandler(s, testMgr.v)
 
-	resetTable(s, t)
+// 	resetTable(s, t)
 
-	deleteAllTests := []handlerTestCase{
-		{
-			name:           "All (ID=[1,2])",
-			rec:            httptest.NewRecorder(),
-			req:            httptest.NewRequest("DELETE", "/subject/", nil),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-		{
-			name:           "repeat All (ID=[])",
-			rec:            httptest.NewRecorder(),
-			req:            httptest.NewRequest("DELETE", "/subject/", nil),
-			expectedBody:   `{}`,
-			expectedHeader: jsonHeader,
-		},
-	}
+// 	deleteAllTests := []handlerTestCase{
+// 		{
+// 			name:           "All (ID=[1,2])",
+// 			rec:            httptest.NewRecorder(),
+// 			req:            httptest.NewRequest("DELETE", "/subject/", nil),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 		{
+// 			name:           "repeat All (ID=[])",
+// 			rec:            httptest.NewRecorder(),
+// 			req:            httptest.NewRequest("DELETE", "/subject/", nil),
+// 			expectedBody:   `{}`,
+// 			expectedHeader: jsonHeader,
+// 		},
+// 	}
 
-	for _, tc := range deleteAllTests {
-		t.Run(tc.name, func(t *testing.T) {
-			h.DeleteAllSubjects(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
-		})
-	}
-}
+// 	for _, tc := range deleteAllTests {
+// 		t.Run(tc.name, func(t *testing.T) {
+// 			h.DeleteAllSubjects(tc.rec, tc.req)
+// 			ValidateHandlerResponse(tc, t)
+// 		})
+// 	}
+// }

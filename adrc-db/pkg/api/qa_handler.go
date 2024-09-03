@@ -17,7 +17,10 @@ const QuerySchedulingBeataRoute = "/qry_scheduling_beata"
 const QueryConsentAutopsy = "/qry_consent_autopsy"
 const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
 const QuerySubjectLabLPRoute = "/qry_subject_lab_lp"
-const QuerySubjectLabPet = "/qry_subject_lab_pet"
+const QuerySubjectLabMri = "/qry_subject_lab_mri"
+const QuerySubjectLabPetRoute = "/qry_subject_lab_pet"
+const QueryNeuroNotInSDSCRoute = "/qry_neuro_not_entered_at_sdsc"
+const QueryOldPendingProtocols = "/qry_old_pending_protocols"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]

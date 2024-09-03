@@ -19,7 +19,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const contacts = useRef<{ [key: string]: ContactsData }>({
     Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
-    "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
+    "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
   });
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
@@ -36,7 +36,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       contacts.current = {
         Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
-        "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
+        "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
       };
 
       const contactsInfo = await getDataByID(subjectID, ENDPOINTS.contacts, {
@@ -45,7 +45,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       contactsInfo.forEach((contact) => {
-        updateContacts(contact.contact_type === "Next of Kin" ? "Autopsy Contact" : contact.contact_type, contact);
+        updateContacts(contact.contact_type === "Autopsy Contact" ? "Autopsy Contact" : contact.contact_type, contact);
       });
 
       setContactsData(contacts.current[contactType]);
@@ -88,7 +88,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         SetReload={setReload}
         subjectID={subjectID}
         reload={reload}
-        state={"Next of Kin"}
+        state={"Autopsy Contact"}
         currContacts={contactsData}
         changeHandler={changeHandler}
       />
@@ -97,9 +97,10 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   type ALLOWED_CONTACTS_TABS = keyof typeof CONTACT_TABS;
 
   return (
-    <div className="my-5 space-y-5 mt-[300px]">
+    <div className="my-5 mt-[300px] space-y-5">
       <Navigator<ALLOWED_CONTACTS_TABS>
         defaultTab={"Subject"}
+        reloadTab="Contacts"
         tabMappings={CONTACT_TABS}
         className="w-full bg-transparent px-5"
         selectionClass=""
@@ -423,7 +424,7 @@ export function PopupWindow({
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
                   className="flex flex-1 "
                 />
-                {(state === "Informant" || state === "Next of Kin") && (
+                {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown
                     labelName="autopsy_contact"
                     labelPrompt="Autopsy Contact"

@@ -4,8 +4,17 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QryNeuroNotEnteredAtSDSC struct {
+	AdrcID    NullInt64  `json:"adrc_long_id"`
+	SubjectID int64      `json:"subject_id"`
+	YrInStudy NullInt64  `json:"yr_in_study"`
+	NeuroDate NullDate   `json:"neuro_date"`
+	VisitMD   NullInt64  `json:"visit_md"`
+	NeuroDx   NullString `json:"neuro_dx"`
+}
+
 type QrySubjectLabLP struct {
-	AdrcID                   NullInt64  `json:"adrcid"`
+	AdrcLongID               NullInt64  `json:"adrc_long_id"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
 	Age                      NullString `json:"age"`
 	LstDx                    NullString `json:"last_dx"`
@@ -26,8 +35,26 @@ type QrySubjectLabLP struct {
 	StatusDate               NullDate   `json:"subject_referred_status_date"`
 }
 
+type QrySubjectLabMri struct {
+	AdrcLongID            NullInt64  `json:"adrc_long_id"`
+	DemographicSexAtBirth NullString `json:"demographic_sex_at_birth"`
+	Age                   NullInt64  `json:"age"`
+	LastDx                NullString `json:"last_dx"`
+	SubjectID             NullInt64  `json:"subject_id"`
+	ProtocolID            NullInt64  `json:"protocol_id"`
+	DateScanned           NullDate   `json:"scanned_date"`
+	ScannerType           NullString `json:"combo_scanner_type"`
+	ScannerLocation       NullString `json:"combo_scanner_location"`
+	ScanAvailable         NullString `json:"scan_available"`
+	Notes                 NullString `json:"notes"`
+	VMRIAnalyzed          NullString `json:"vmri_analyzed"`
+	ProtocolTitle         NullString `json:"protocol_title"`
+	StatusCombo           NullString `json:"subject_referred_status_combo"`
+	StatusDate            NullDate   `json:"subject_referred_status_date"`
+}
+
 type QrySubjectLabPet struct {
-	AdrcID                   NullInt64  `json:"adrcid"`
+	AdrcLongID               NullInt64  `json:"adrc_long_id"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
 	Age                      NullString `json:"age"`
 	LstDx                    NullString `json:"last_dx"`
@@ -53,38 +80,38 @@ type QrySubjectReferredLabCount struct {
 }
 
 type QrySchedulingBeata struct {
-	VisitStatus                   string     `json:"visit_status"`
-	Telephone                     NullInt64  `json:"telephone"`
-	StatDesc                      string     `json:"stat_desc"`
-	AdrcID                        NullInt64  `json:"adrcid"`
-	Informant                     NullInt64  `json:"informant"`
-	LastName                      string     `json:"last_name"`
-	FirstName                     string     `json:"first_name"`
-	MmaxOfYrInStudy               NullInt64  `json:"mmax_of_yr_in_study"`
-	ExamDate                      NullDate   `json:"exam_date"`
-	Nurse                         string     `json:"nurse"`
-	Md                            string     `json:"md"`
-	NeuroDate                     NullDate   `json:"neuro_date"`
-	Psychometrist                 string     `json:"psychometrist"`
-	PsychDate                     NullDate   `json:"psych_date"`
-	Notes                         string     `json:"notes"`
-	Hispanic                      string     `json:"hispanic"`
-	Language1                     string     `json:"demographic_language_1"`
-	Language2                     string     `json:"demographic_language_2"`
-	LanguageTesting               string     `json:"demographic_language_testing"`
-	LstDrs                        NullInt64  `json:"lst_drs"`
-	LstDrsDat                     NullDate   `json:"lst_drs_dat"`
-	LstDx                         NullString `json:"last_dx"`
-	LstDxDat                      NullDate   `json:"lst_dx_dat"`
-	ProcedureAgreeLumbarPuncture  string     `json:"demographic_procedure_agree_lumbar_puncture_signed"`
-	ProcedureAgreeConsentImaging  string     `json:"demographic_procedure_agree_consent_imaging_signed"`
-	Age                           NullInt64  `json:"age"`
-	NcradBlood                    string     `json:"ncrad_blood"`
-	AgreeToReleaseAddressToDriver Bool       `json:"demographic_agree_to_release_address_to_driver"`
+	VisitStatus                   string    `json:"visit_status"`
+	Telephone                     NullInt64 `json:"telephone"`
+	StatDesc                      string    `json:"stat_desc"`
+	AdrcLongID                    NullInt64 `json:"adrc_long_id"`
+	Informant                     NullInt64 `json:"informant"`
+	LastName                      string    `json:"last_name"`
+	FirstName                     string    `json:"first_name"`
+	MmaxOfYrInStudy               NullInt64 `json:"mmax_of_yr_in_study"`
+	ExamDate                      NullDate  `json:"exam_date"`
+	Nurse                         string    `json:"nurse"`
+	Md                            string    `json:"md"`
+	NeuroDate                     NullDate  `json:"neuro_date"`
+	Psychometrist                 string    `json:"psychometrist"`
+	PsychDate                     NullDate  `json:"psych_date"`
+	Notes                         string    `json:"notes"`
+	Hispanic                      string    `json:"hispanic"`
+	Language1                     string    `json:"demographic_language_1"`
+	Language2                     string    `json:"demographic_language_2"`
+	LanguageTesting               string    `json:"demographic_language_testing"`
+	LstDrs                        NullInt64 `json:"lst_drs"`
+	LstDrsDat                     NullDate  `json:"lst_drs_dat"`
+	LstDx                         string    `json:"last_dx"`
+	LstDxDat                      NullDate  `json:"lst_dx_dat"`
+	ProcedureAgreeLumbarPuncture  string    `json:"demographic_procedure_agree_lumbar_puncture_signed"`
+	ProcedureAgreeConsentImaging  string    `json:"demographic_procedure_agree_consent_imaging_signed"`
+	Age                           NullInt64 `json:"age"`
+	NcradBlood                    string    `json:"ncrad_blood"`
+	AgreeToReleaseAddressToDriver Bool      `json:"demographic_agree_to_release_address_to_driver"`
 }
 
 type QryBeataAlgorithm struct {
-	AdrcID                        NullInt64  `json:"adrcid"`
+	AdrcLongID                    NullInt64  `json:"adrc_long_id"`
 	LastName                      NullString `json:"last_name"`
 	FirstName                     NullString `json:"first_name"`
 	YrInStudy                     NullInt64  `json:"yr_in_study"`
@@ -110,11 +137,21 @@ type QryBeataAlgorithm struct {
 
 type QryConsentAutopsy struct {
 	SubjectID                          int64      `json:"id"`
-	AdrcID                             NullInt64  `json:"adrcid"`
+	AdrcLongID                         NullInt64  `json:"adrc_long_id"`
 	LastName                           NullString `json:"last_name"`
 	FirstName                          NullString `json:"first_name"`
 	DemographicProcedureConsentAutopsy NullString `json:"demographic_procedure_consent_autopsy"`
 	SubjectStatus                      NullString `json:"subject_status"`
+}
+
+type QryOldPendingProtocols struct {
+	ProtocolTitle NullString `json:"protocol"`
+	TRACID        int64      `json:"tracid"`
+	AdrcLongId    NullInt64  `json:"adrc_long_id"`
+	StatusCombo   NullString `json:"status"`
+	StatusDate    NullDate   `json:"status_date"`
+	StatusReason  NullString `json:"status_reason"`
+	StatusComment NullString `json:"status_comment"`
 }
 
 type QueryAccessor[T any] interface {

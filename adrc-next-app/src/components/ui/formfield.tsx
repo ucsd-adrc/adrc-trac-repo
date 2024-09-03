@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/app/contexts";
 import { cn, formatPhoneNumber } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
@@ -32,6 +33,7 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  overrideReadonly = false,
   min,
   max,
 }: {
@@ -55,6 +57,7 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  overrideReadonly?: boolean;
   min?: string | number;
   max?: string | number;
 }): React.JSX.Element {
@@ -64,6 +67,8 @@ export default function FormField({
   const [zipCodeError, setZipCodeError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   
+  const { isReadonlyTab } = useAuthContext();
+
   useEffect(() => {
     if (labelName === "uds_next_date") {
       const today = new Date().toISOString().split("T")[0];
@@ -75,36 +80,34 @@ export default function FormField({
     }
   }, [defaultValue, inputType, labelName]);
 
-    if (inputType == "radio" || inputType == "checkbox") {
-      const generate_options_map = ({
-        key,
-        label,
-        checked,
-        value,
-      }: {
-        key: string;
-        label: string;
-        checked: boolean;
-        value?: string;
-      }) => (
-        <div
-          key={label}
-          className={cn("flex h-6 gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}
-        >
-          <input
-            readOnly={readOnly}
-            title={label}
-            type={inputType}
-            name={key}
-            value={value}
-            checked={checked}
-            onBlur={onBlur}
-            onChange={onChange}
-            onKeyDown={onKeyDown}
-          />
-          <label htmlFor={label}>{label}</label>
-        </div>
-      );
+  if (inputType == "radio" || inputType == "checkbox") {
+    const generate_options_map = ({
+      key,
+      label,
+      checked,
+      value,
+    }: {
+      key: string;
+      label: string;
+      checked: boolean;
+      value?: string;
+    }) => (
+      <div key={label} className={cn("flex h-6 gap-1", inputStyles, flipped && "flex-row-reverse justify-self-start")}>
+        <input
+          readOnly={readOnly}
+          title={label}
+          type={inputType}
+          name={key}
+          value={value}
+          checked={checked}
+          onBlur={onBlur}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
+        />
+        <label htmlFor={label}>{label}</label>
+      </div>
+    );
 
       return (
         <div className={cn("flex flex-row gap-3", className)}>
@@ -126,6 +129,7 @@ export default function FormField({
                     key: key,
                     label: label,
                     checked: checked,
+                    value: String(checked),
                   }),
                 )}
           </div>
@@ -207,12 +211,12 @@ export default function FormField({
             onBlur={onBlur}
             onChange={onChange}
             onKeyDown={onKeyDown}
+            disabled={isReadonlyTab}
           />
         ) : (
           <>
             <input
               ref={inputRef}
-              readOnly={readOnly}
               list={datalistID}
               type={inputType}
               name={labelName}
@@ -221,14 +225,33 @@ export default function FormField({
                 (inputStyles ? inputStyles : "") +
                 (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
               }
+              defaultValue={
+                inputType === "date"
+                  ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
+                  : formatDefaultValueForInput(defaultValue, inputType)
+              }
+              max={max}
+              min={min}
               placeholder={placeholder}
               onBlur={handleBlur}
               onChange={handleChange}
               onKeyDown={onKeyDown}
               onFocus={handleFocus}
               pattern={pattern}
-              disabled={disabled}
-              defaultValue={formatDefaultValueForInput(defaultValue, inputType)}
+              onInput={(e) => {
+                const currTarget = e.currentTarget;
+                if (inputType === "number") {
+                  const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+                  if (!isValid) {
+                    currTarget.setCustomValidity("Invalid input");
+                  } else {
+                    currTarget.setCustomValidity("");
+                  }
+                  currTarget.reportValidity();
+                }
+              }}
+              disabled={overrideReadonly ? false : disabled || isReadonlyTab}
+              readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
               defaultChecked={defaultValue.toString().toLowerCase() === "true"}
             />
             {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}

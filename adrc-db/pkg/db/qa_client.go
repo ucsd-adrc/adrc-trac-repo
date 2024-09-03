@@ -12,7 +12,10 @@ const schedulingBeataViewname = `qry_scheduling_beata`
 const consentAutopsyViewname = `qry_consent_autopsy`
 const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
+const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
+const neuroNotEnteredSDSCViewname = `qry_neuro_not_entered_at_sdsc`
+const oldPendingProtocolsname = `qry_old_pending_protocols`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -49,7 +52,7 @@ SELECT
 	visit_status,
 	telephone,
 	COALESCE(stat_desc,'')												AS stat_desc,
-	adrcid,
+	adrc_long_id,
 	informant,
 	last_name,
 	first_name,
@@ -80,7 +83,7 @@ FROM
 
 var beataAlgorithm = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	yr_in_study,
@@ -109,7 +112,7 @@ FROM
 var consentAutopsy = fmt.Sprintf(`
 SELECT
 	id,
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	demographic_procedure_consent_autopsy,
@@ -119,7 +122,7 @@ FROM
 `, consentAutopsyViewname)
 
 var subjectLabPet = fmt.Sprintf(`
-SELECT adrcid,
+SELECT adrc_long_id,
     demographic_sex_at_birth,
     age,
     CONCAT('"', last_dx, '"') AS last_dx,
@@ -137,7 +140,7 @@ FROM
 
 var subjectLabLP = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	demographic_sex_at_birth,
 	age,
 	CONCAT('"', last_dx, '"') AS last_dx,
@@ -160,6 +163,67 @@ FROM
 	%s
 `, subjectLabLPViewname)
 
+var subjectLabMri = fmt.Sprintf(`
+SELECT
+	adrc_long_id,
+	demographic_sex_at_birth,
+	age,
+	CONCAT('"', last_dx, '"') AS last_dx,
+	subject_id,
+	protocol_id,
+	scanned_date,
+	combo_scanner_type,
+	combo_scanner_location,
+	scan_available,
+	CONCAT('"', notes, '"') AS notes,
+	vmri_analyzed,
+	CONCAT('"', protocol_title, '"') AS protocol_title,
+	subject_referred_status_combo,
+	subject_referred_status_date
+FROM
+	%s
+`, subjectLabMriViewname)
+
+var neuroNotEnteredSDSC = fmt.Sprintf(`
+SELECT 
+	adrc_long_id, 
+	subject_id, 
+	yr_in_study, 
+	neuro_date, 
+	visit_md, 
+	neuro_dx
+FROM
+	%s
+`, neuroNotEnteredSDSCViewname)
+
+var oldPendingProtocolsQueryByID = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+WHERE
+	tracid = $1
+`, oldPendingProtocolsname)
+
+var oldPendingProtocols = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+`, oldPendingProtocolsname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -176,6 +240,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
 		query = subjectRequiredLabCountQueryByID
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocolsQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -197,6 +263,12 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectLabPet
 	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
+	case reflect.TypeOf(domain.QrySubjectLabMri{}):
+		query = subjectLabMri
+	case reflect.TypeOf(domain.QryNeuroNotEnteredAtSDSC{}):
+		query = neuroNotEnteredSDSC
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocols
 	}
 
 	return client.DBClient.DB().Select(dest, query)
