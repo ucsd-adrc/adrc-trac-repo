@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/app/contexts";
 import { cn } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
@@ -31,6 +32,7 @@ export default function FormField({
   onKeyDown,
   onChange,
   activeValidation,
+  overrideReadonly = false,
   min,
   max,
 }: {
@@ -54,10 +56,12 @@ export default function FormField({
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
+  overrideReadonly?: boolean;
   min?: string | number;
   max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
+  const { isReadonlyTab } = useAuthContext();
 
   useEffect(() => {
     if (labelName === "uds_next_date") {
@@ -93,6 +97,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
         />
         <label htmlFor={label}>{label}</label>
       </div>
@@ -118,6 +123,7 @@ export default function FormField({
                   key: key,
                   label: label,
                   checked: checked,
+                  value: String(checked),
                 }),
               )}
         </div>
@@ -156,10 +162,10 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
         />
       ) : (
         <input
-          readOnly={readOnly}
           list={datalistID}
           type={inputType}
           name={labelName}
@@ -188,7 +194,8 @@ export default function FormField({
               currTarget.reportValidity();
             }
           }}
-          disabled={disabled}
+          disabled={overrideReadonly ? false : disabled || isReadonlyTab}
+          readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
         />
       )}
     </label>

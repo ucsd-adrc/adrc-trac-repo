@@ -1,18 +1,20 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import { ContactsLogData } from "@/lib/types";
+import { CommunicationsLogData } from "@/lib/types";
 
-export const ContactsLogPopup: React.FC<{
+export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  rowData: ContactsLogData;
+  rowData: CommunicationsLogData;
 }> = ({ changeHandler, rowData }) => {
   return (
-    <div className="flex flex-col space-y-3">
+    <div className="flex w-96 flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
+      {/*flex w-fit flex-col items-center space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm*/}
       <FormField
         inputType="text"
         labelName="username"
         labelPrompt="Username"
         labelStyles="text-base text-black"
+        inputStyles="shadow-sm border"
         className="grid gap-1"
         defaultValue={rowData.username}
         onBlur={changeHandler}
@@ -23,6 +25,7 @@ export const ContactsLogPopup: React.FC<{
         labelName="date"
         labelPrompt="Date"
         labelStyles="text-base text-black"
+        inputStyles="shadow-sm border"
         className="grid gap-1"
         onBlur={changeHandler}
       />
@@ -31,6 +34,7 @@ export const ContactsLogPopup: React.FC<{
         labelName="reason"
         labelPrompt="Reason"
         labelStyles="text-base text-black"
+        inputStyles="shadow-sm border"
         className="grid gap-1"
         onBlur={changeHandler}
       />
@@ -39,6 +43,7 @@ export const ContactsLogPopup: React.FC<{
         labelName="result"
         labelPrompt="Result"
         labelStyles="text-base text-black"
+        inputStyles="shadow-sm border"
         className="grid gap-1"
         onBlur={changeHandler}
       />

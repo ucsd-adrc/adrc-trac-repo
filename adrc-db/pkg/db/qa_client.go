@@ -16,6 +16,8 @@ const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
 const mailingListViewname = `qry_mailing_list`
 const mailingListHispanicViewname = `qry_mailing_list_hispanic`
+const neuroNotEnteredSDSCViewname = `qry_neuro_not_entered_at_sdsc`
+const oldPendingProtocolsname = `qry_old_pending_protocols`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -52,7 +54,7 @@ SELECT
 	visit_status,
 	telephone,
 	COALESCE(stat_desc,'')												AS stat_desc,
-	adrcid,
+	adrc_long_id,
 	informant,
 	last_name,
 	first_name,
@@ -83,7 +85,7 @@ FROM
 
 var beataAlgorithm = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	yr_in_study,
@@ -112,7 +114,7 @@ FROM
 var consentAutopsy = fmt.Sprintf(`
 SELECT
 	id,
-	adrcid,
+	adrc_long_id,
 	last_name,
 	first_name,
 	demographic_procedure_consent_autopsy,
@@ -122,7 +124,7 @@ FROM
 `, consentAutopsyViewname)
 
 var subjectLabPet = fmt.Sprintf(`
-SELECT adrcid,
+SELECT adrc_long_id,
     demographic_sex_at_birth,
     age,
     CONCAT('"', last_dx, '"') AS last_dx,
@@ -140,7 +142,7 @@ FROM
 
 var subjectLabLP = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	demographic_sex_at_birth,
 	age,
 	CONCAT('"', last_dx, '"') AS last_dx,
@@ -165,7 +167,7 @@ FROM
 
 var subjectLabMri = fmt.Sprintf(`
 SELECT
-	adrcid,
+	adrc_long_id,
 	demographic_sex_at_birth,
 	age,
 	CONCAT('"', last_dx, '"') AS last_dx,
@@ -235,6 +237,45 @@ SELECT
 FROM
 	%s
 `, mailingListHispanicViewname)
+var neuroNotEnteredSDSC = fmt.Sprintf(`
+SELECT 
+	adrc_long_id, 
+	subject_id, 
+	yr_in_study, 
+	neuro_date, 
+	visit_md, 
+	neuro_dx
+FROM
+	%s
+`, neuroNotEnteredSDSCViewname)
+
+var oldPendingProtocolsQueryByID = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+WHERE
+	tracid = $1
+`, oldPendingProtocolsname)
+
+var oldPendingProtocols = fmt.Sprintf(`
+SELECT
+	protocol,
+	tracid,
+	adrc_long_id,
+	status,
+	status_date,
+	status_reason,
+	status_comment
+FROM
+	%s
+`, oldPendingProtocolsname)
 
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
@@ -252,6 +293,8 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	switch reflect.TypeOf(dest).Elem().Elem() {
 	case reflect.TypeOf(domain.QrySubjectReferredLabCount{}):
 		query = subjectRequiredLabCountQueryByID
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocolsQueryByID
 	}
 
 	return client.DBClient.DB().Select(dest, query, id)
@@ -283,6 +326,10 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 		} else if queryType == "mailingListHispanic" {
 			query = mailingListHispanic
 		}
+	case reflect.TypeOf(domain.QryNeuroNotEnteredAtSDSC{}):
+		query = neuroNotEnteredSDSC
+	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
+		query = oldPendingProtocols
 	}
 
 	return client.DBClient.DB().Select(dest, query)

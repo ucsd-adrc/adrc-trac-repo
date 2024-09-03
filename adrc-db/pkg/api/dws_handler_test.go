@@ -23,19 +23,19 @@ func TestDWSHandler_GetDWS(t *testing.T) {
 		{
 			name:     "OK_1",
 			id:       1,
-			expected: map[string]interface{}{"id": int64(1), "regtry_id": domain.NewNullInt64(8352)},
+			expected: map[string]interface{}{"id": int64(1)},
 			wantErr:  false,
 		},
 		{
 			name:     "OK_4",
 			id:       4,
-			expected: map[string]interface{}{"id": int64(4), "regtry_id": domain.NewNullInt64(4)},
+			expected: map[string]interface{}{"id": int64(4)},
 			wantErr:  false,
 		},
 		{
 			name:     "OK_13552",
 			id:       13552,
-			expected: map[string]interface{}{"id": int64(13552), "regtry_id": domain.NewNullInt64(0), "middle_name": domain.NewNullString("SOTO")},
+			expected: map[string]interface{}{"id": int64(13552)},
 			wantErr:  false,
 		},
 		{

@@ -21,6 +21,8 @@ const QuerySubjectLabMri = "/qry_subject_lab_mri"
 const QuerySubjectLabPet = "/qry_subject_lab_pet"
 const QueryMailingList = "/qry_mailing_list"
 const QueryMailingListHispanic = "/qry_mailing_list_hispanic"
+const QueryNeuroNotInSDSCRoute = "/qry_neuro_not_entered_at_sdsc"
+const QueryOldPendingProtocols = "/qry_old_pending_protocols"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]

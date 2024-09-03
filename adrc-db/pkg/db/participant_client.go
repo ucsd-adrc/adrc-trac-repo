@@ -9,7 +9,7 @@ import (
 var participantQueryByID = fmt.Sprintf(`
 SELECT
 	subject.id,
-    subject.adrcid,
+    subject.adrc_long_id,
     subject.initials,
 	subject.first_name,
 	subject.last_name,
