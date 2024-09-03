@@ -4,6 +4,8 @@ stages:
 api:
   image: docker:25.0.5
   stage: build
+  tags: 
+    - build
   services:
     - docker:25.0.5-dind
   script:
@@ -16,6 +18,8 @@ api:
 web:
   image: docker:25.0.5
   stage: build
+  tags:
+    - build
   services:
     - docker:25.0.5-dind
   script:

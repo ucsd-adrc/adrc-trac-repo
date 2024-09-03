@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "ADRC DBS",
-  description: "Web interface frontend for the Shiley-Marcos Alzheimer's Disease Research Center Database System",
+  description: "Web interface front for the Shiley-Marcos Alzheimer's Disease Research Center Database System",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
