@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW adrc.qry_mailing_list_hispanic AS (
   SELECT
     A.contact_type,
-    B.adrcid,
+    B.adrc_long_id,
     B.last_name,
     B.first_name,
     A.last_name AS contact_last_name,
@@ -26,5 +26,5 @@ CREATE OR REPLACE VIEW adrc.qry_mailing_list_hispanic AS (
     AND (UPPER(B.demographic_language_testing) = 'SPANISH'
         OR B.demographic_language_testing IS NULL)
     AND B.subject_status = 'Active'
-  ORDER BY B.adrcid
+  ORDER BY B.adrc_long_id
 )

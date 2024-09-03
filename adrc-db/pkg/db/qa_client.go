@@ -189,7 +189,7 @@ FROM
 var mailingList = fmt.Sprintf(`
 SELECT
 	contact_type,
-    adrcid,
+    adrc_long_id,
     last_name,
     first_name,
     last_name AS contact_last_name,
@@ -215,7 +215,7 @@ FROM
 var mailingListHispanic = fmt.Sprintf(`
 SELECT
 	contact_type,
-    adrcid,
+    adrc_long_id,
     last_name,
     first_name,
     last_name AS contact_last_name,

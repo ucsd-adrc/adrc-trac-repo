@@ -6,7 +6,7 @@ import (
 
 type QryMailingList struct {
 	ContactType                  NullString `json:"contact_type"`
-	AdrcID                       NullInt64  `json:"adrcid"`
+	AdrcID                       NullInt64  `json:"adrc_long_id"`
 	LastName                     NullString `json:"last_name"`
 	FirstName                    NullString `json:"first_name"`
 	ContactLastName              NullString `json:"contact_last_name"`
