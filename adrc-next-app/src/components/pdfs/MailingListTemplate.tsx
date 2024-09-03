@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
     padding: 9,
     paddingTop: "0.75in",
     paddingBottom: "0.75in",
-    fontSize: 12,
+    fontSize: 10,
   },
   row: {
     flexDirection: "row",
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     borderColor: "#000000",
     width: "2.625in",
     flexDirection: "column",
-    justifyContent: "space-between",
+    justifyContent: "space-around",
     textAlign: "center",
     padding: 10,
   },
@@ -29,24 +29,20 @@ const styles = StyleSheet.create({
 
 // Mailing Label Component
 interface EntryProps {
-  line1?: string;
-  line2?: string;
-  line3?: string;
+  stringData?: string[];
 }
-const Entry: React.FC<EntryProps> = ({ line1, line2, line3 }) => {
+const Entry: React.FC<EntryProps> = ({ stringData }) => {
   return (
     <View style={styles.entry}>
-      <Text>{line1}</Text>
-      <Text>{line2}</Text>
-      <Text>{line3}</Text>
+      {stringData.map((item) => (
+        <Text key={item}>{item}</Text>
+      ))}
     </View>
   );
 };
 
 Entry.defaultProps = {
-  line1: "",
-  line2: "",
-  line3: "",
+  stringData: [],
 };
 
 // Each horizontal row has 3 labels
