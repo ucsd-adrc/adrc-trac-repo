@@ -100,6 +100,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     <div className="my-5 mt-[300px] space-y-5">
       <Navigator<ALLOWED_CONTACTS_TABS>
         defaultTab={"Subject"}
+        reloadTab="Contacts"
         tabMappings={CONTACT_TABS}
         className="w-full bg-transparent px-5"
         selectionClass=""
