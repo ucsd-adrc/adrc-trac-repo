@@ -585,6 +585,18 @@ CREATE TABLE transfer.tbl_subject_contacts (
 ALTER TABLE transfer.tbl_subject_contacts OWNER TO "adrc-admin";
 
 --
+-- Name: tbl_subject_contacts_list; Type: TABLE; Schema: transfer; Owner: adrc-admin
+--
+
+CREATE TABLE transfer.tbl_subject_contacts_list (
+    "ID" integer,
+    "REGTRYID" double precision
+);
+
+
+ALTER TABLE transfer.tbl_subject_contacts_list OWNER TO "adrc-admin";
+
+--
 -- Name: tbl_subject_lab_amyloid; Type: TABLE; Schema: transfer; Owner: adrc-admin
 --
 
@@ -17250,6 +17262,24 @@ COPY transfer.tbl_subject_contacts (newcontactinfo_rec_id, contact_for_schedulin
 \N	\N	13394	Yes	\N	\N	Doe	David	\N	\N	\N	Informant	101 Maple St	\N	Greenville	CA	77889	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
 \N	\N	13395	Yes	\N	\N	Doe	John	\N	\N	\N	Informant	202 Birch Ln	\N	Springfield	CA	77889	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
 \N	\N	13491	Yes	\N	\N	Brown	David	\N	\N	\N	Informant	456 Oak Ave	\N	Hillsboro	IL	11223	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+\.
+
+
+--
+-- Data for Name: tbl_subject_contacts_list; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
+--
+
+COPY transfer.tbl_subject_contacts_list ("ID", "REGTRYID") FROM stdin;
+1	3866
+2	3869
+3	3838
+4	3756
+5	3762
+6	3763
+7	3768
+8	3771
+9	3580
+10	3355
 \.
 
 
