@@ -386,9 +386,7 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 	case reflect.TypeOf(domain.QryBeataAlgorithm{}):
 		query = beataAlgorithm
 	case reflect.TypeOf(domain.QrySubjectLabPet{}):
-		if queryType == "subjectLabPet" {
-			query = subjectLabPet
-		}
+		query = subjectLabPet
 	case reflect.TypeOf(domain.QrySubjectLabLP{}):
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):

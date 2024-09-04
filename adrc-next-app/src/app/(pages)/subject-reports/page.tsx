@@ -16,6 +16,7 @@ import {
   DefaultEmailData,
   DefaultEmailingStaff,
   DefaultSubjectsContactsList,
+  DefaultMailingData,
 } from "@/lib/types";
 
 export default function SubjectReports() {
@@ -58,6 +59,16 @@ export default function SubjectReports() {
   };
 
   const MAILING_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_MAILING, DownloadButtonProps<any>>> = {
+    "Mailing List English": {
+      endpoint: ENDPOINTS.mailing_list_english,
+      defaultData: DefaultMailingData,
+      text: "Mailing List English",
+    },
+    "Mailing List Spanish": {
+      endpoint: ENDPOINTS.mailing_list_hispanic,
+      defaultData: DefaultMailingData,  
+      text: "Mailing List Spanish",
+    },
     "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
       endpoint: ENDPOINTS.email_list_active,
       defaultData: DefaultEmailData, 
@@ -83,7 +94,7 @@ export default function SubjectReports() {
       defaultData: DefaultEmailingStaff, 
       text: "Email List \n Professional Contacts",
     },
-    tbl_subject_contacts_list: {
+    "tbl_subject_contacts_list": {
       endpoint: ENDPOINTS.subject_contacts_list,
       defaultData: DefaultSubjectsContactsList, 
       text: "tbl_subject_contacts_list",
