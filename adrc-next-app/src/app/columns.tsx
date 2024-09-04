@@ -656,7 +656,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "ncrad_date_sent",
-      header: "MCRAD Sent",
+      header: "NCRAD Sent",
       accessorFn: (row) => formatDate(row.ncrad_date_sent),
     },
     {
