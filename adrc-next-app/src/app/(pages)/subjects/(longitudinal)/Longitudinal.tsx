@@ -360,7 +360,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 />
                 <Dropdown
                   labelName="downs_module_needed"
-                  labelPrompt="DOWN's Module Needed:"
+                  labelPrompt="Down Syndrome Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
                   datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["downs_module_needed"]}

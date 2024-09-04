@@ -17,6 +17,7 @@ import {
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
+import { formatPhoneNumber } from "@/lib/utils";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
@@ -31,6 +32,7 @@ function formatDate(dateString: string): string {
     year: "numeric",
   }).format(date);
 }
+
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
@@ -215,6 +217,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: "tel_primary",
     header: "Telephone",
+    accessorFn: (row) => formatPhoneNumber(row.tel_primary),
   },
   {
     accessorKey: "fax_primary",
@@ -656,7 +659,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "ncrad_date_sent",
-      header: "MCRAD Sent",
+      header: "NCRAD Sent",
       accessorFn: (row) => formatDate(row.ncrad_date_sent),
     },
     {
