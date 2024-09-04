@@ -17,7 +17,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const firstUpdate = useRef<boolean>(true);
   const [reload, setReload] = useState(true);
   const contacts = useRef<{ [key: string]: ContactsData }>({
-    Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Participant" },
+    Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
     "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
   });
@@ -34,7 +34,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   useEffect(() => {
     (async () => {
       contacts.current = {
-        Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Participant" },
+        Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
         "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
       };
@@ -45,7 +45,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       contactsInfo.forEach((contact) => {
-        updateContacts(contact.contact_type === "Autopsy Contact" ? "Autopsy Contact" : contact.contact_type, contact);
+        updateContacts(contact.contact_type === "Subject" ? "Participant" : contact.contact_type, contact);
       });
 
       setContactsData(contacts.current[contactType]);
@@ -68,7 +68,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         SetReload={setReload}
         subjectID={subjectID}
         reload={reload}
-        state={"Participant"}
+        state={"Subject"}
         currContacts={contactsData}
         changeHandler={changeHandler}
       />
