@@ -23,6 +23,12 @@ const QueryMailingList = "/qry_mailing_list"
 const QueryMailingListHispanic = "/qry_mailing_list_hispanic"
 const QueryNeuroNotInSDSCRoute = "/qry_neuro_not_entered_at_sdsc"
 const QueryOldPendingProtocols = "/qry_old_pending_protocols"
+const QueryEmailingListActive = "/qry_emailing_list_active"
+const QueryEmailingList = "/qry_emailing_list"
+const QueryEmailingListEBlastsOK = "/qry_emailing_list_eblasts_ok"
+const QueryEmailingListEBlastsOKNoLong = "/qry_emailing_list_eblasts_ok_no_long"
+const QueryEmailingStaff = "/qry_emailing_staff"
+const QuerySubjectContactsList = "/qry_subjects_contacts_list"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
