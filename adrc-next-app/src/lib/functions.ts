@@ -11,6 +11,7 @@ export function convertToCSV(arr: Object[]) {
   const dataContent = arr
     .slice(1)
     .map((obj, index) => {
+      if (!obj) return;
       const values = Object.values(obj);
       const commaJoined = values.join(",")
       if (values.length !== headerLength) {
