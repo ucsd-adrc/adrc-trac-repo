@@ -577,6 +577,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", aduserHandler.GetAduser)
 	})
 
+	// Route for endpoint: /redcap_records
 	r.Route(RedcapRecordsRoute, func(r chi.Router) {
 		r.Get("/", redcapRecordsHandler.GetAllRedcapRecords)
 	})
