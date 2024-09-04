@@ -99,9 +99,9 @@ export const COMBOS = {
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
-  Subjects: "/subjects",
+  Participants: "/subjects",
   "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
+  "Participant Reports": "/subject-reports",
   Administration: ADMIN_URL!,
 } as const;
 
@@ -110,7 +110,7 @@ export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]> = {
   admin: [],
   staff: ["Administration"],
-  affiliate: ["Administration", "Subject Reports", "Subjects"],
+  affiliate: ["Administration", "Participant Reports", "Participants"],
 };
 
 export const SUBJECT_TABS_WIP_MAP = {
@@ -128,7 +128,7 @@ export const SUBJECT_TABS_WIP_MAP = {
 
 export type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS_WIP_MAP;
 
-export const PROTOCOL_TABS = ["", "Protocol Subjects", "Protocol Info"] as const;
+export const PROTOCOL_TABS = ["", "Protocol Participants", "Protocol Info"] as const;
 
 export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 
@@ -136,7 +136,7 @@ export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 // Enforce "Subjects" to list Subject tabs
 // Enforce "Protocols" to list Protocol tabs
 type ReadonlyTabsMap = {
-  [k in ALLOWED_MAIN_PAGES]?: k extends "Subjects"
+  [k in ALLOWED_MAIN_PAGES]?: k extends "Participants"
     ? ALLOWED_SUBJECT_TABS[]
     : k extends "Protocols"
       ? ALLOWED_PROTOCOL_TABS[]
@@ -147,7 +147,7 @@ type ReadonlyTabsMap = {
 export const AUTH_READONLY_TABS: Record<AuthLevelTypes, ReadonlyTabsMap> = {
   affiliate: {
     Protocols: ["Protocol Info"],
-    Subjects: ["Longitudinal", "Protocols Assigned"],
+    Participants: ["Longitudinal", "Protocols Assigned"],
   },
   staff: {},
   admin: {},

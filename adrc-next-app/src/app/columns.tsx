@@ -41,15 +41,15 @@ export function ProtocolSubjectColumns({
   return [
     {
       accessorKey: "subject_id",
-      header: "Subject",
+      header: "Participant",
       accessorFn: (row) => {
         return subjectSearchList[row.subject_id];
       },
     },
     {
       accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Participants}?id=${subject_id}`,
+      header: "Link to Participant",
       cell: LinkCell,
     },
     {
@@ -63,7 +63,7 @@ export function ProtocolSubjectColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
+      header: "Protocol Participant ID",
     },
     {
       accessorKey: "first_name",
@@ -193,7 +193,7 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
+      header: "Protocol Participant ID",
     },
   ];
 }
