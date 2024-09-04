@@ -817,6 +817,65 @@ export const DefaultSubjectLabMri = {
   subject_referred_status_date: "",
 };
 
+export const DefaultEmailData = {
+  email_primary: "",
+  subject_id: "",
+  contact_type: "",
+  subject_status: "",
+  subject_demographic_consent_contact: "",
+  subject_demographic_consent_date: "",
+  include_in_email_blasts: "",
+  hispanic: "",
+  last_dx: "",
+  demographic_language_1: "",
+  demographic_language_1_degree: "",
+  demographic_language_2: "",
+  demographic_language_2_degree: "",
+};
+export type EmailData = typeof DefaultEmailData;
+
+export const DefaultEmailingStaff = {
+  email_primary: "",
+  last_name: "",
+  first_name: "",
+  is_active: "",
+  is_from_ucsd: "",
+  has_clinician: "",
+};
+export type EmailingStaff = typeof DefaultEmailingStaff;
+
+export const DefaultSubjectsContactsList = {
+  adrc_long_id: "",
+  email_primary: "",
+  id: "",
+  create_date: "",
+  create_by: "",
+  subject_id: "",
+  contact_type: "",
+  relationship_with_subject: "",
+  live_with_subject: "",
+  is_mailing_address_combo: "",
+  agree_contact_for_scheduling_combo: "",
+  autopsy_contact: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  salutation: "",
+  include_in_email_blasts: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  comment: "",
+  email_secondary: "",
+  phone_primary: "",
+  phone_primary_mobile: "",
+  phone_alt: "",
+  phone_alt_mobile: "",
+};
+export type SubjectsContactsList = typeof DefaultSubjectsContactsList;
+
 export const DefaultBeataAlgorithm = {
   adrc_long_id: -1,
   last_name: "",
