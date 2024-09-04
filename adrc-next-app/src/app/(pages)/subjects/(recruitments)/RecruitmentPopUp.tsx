@@ -37,11 +37,62 @@ export const RecruitmentPopUp: React.FC<{
 
         <div className="flex flex-1 flex-row gap-5">
           <FormField
+            inputType="text"
+            labelName="organization"
+            labelPrompt="Organization"
+            labelStyles="w-[13rem] text-sm"
+            defaultValue={rowData.organization}
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            className="flex flex-1"
+            onChange={changeHandler}
+          />
+        </div>
+
+        <div className="flex flex-1 flex-row gap-5">
+          <FormField
+            inputType="text"
+            labelName="department"
+            labelPrompt="Department"
+            labelStyles="w-[13rem] text-sm"
+            inputStyles="text-sm border shadow-sm"
+            defaultValue={rowData.department}
+            onBlur={changeHandler}
+            className="flex flex-1"
+          />
+        </div>
+
+        <div className="flex flex-1 flex-row gap-5">
+          <FormField
+            inputType="text"
+            labelName="tel_primary"
+            labelPrompt="Telephone"
+            labelStyles="w-[13rem] text-sm"
+            defaultValue={rowData.tel_primary}
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            className="flex flex-1"
+            onChange={changeHandler}
+          />
+        </div>
+
+        <div className="flex flex-1 flex-row gap-5">
+          <FormField
+            inputType="text"
+            labelName="fax_primary"
+            labelPrompt="Fax"
+            labelStyles="w-[13rem] text-sm"
+            defaultValue={rowData.fax_primary}
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            className="flex flex-1"
+            onChange={changeHandler}
+          />
+        </div>
+        <div className="flex flex-1 flex-row gap-5">
+          <FormField
             inputType="date"
             labelName="request_date"
             labelPrompt="Request Date"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.vmri_analyzed}
+            defaultValue={rowData.request_date}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -54,7 +105,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="response_date"
             labelPrompt="Response Date"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.vmri_analyzed}
+            defaultValue={rowData.response_date}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -67,7 +118,7 @@ export const RecruitmentPopUp: React.FC<{
             labelPrompt="Request Note"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            // defaultValue={rowData.notes}
+            defaultValue={rowData.request_note}
             onBlur={changeHandler}
             className="flex flex-1"
           />
