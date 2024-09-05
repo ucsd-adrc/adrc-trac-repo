@@ -1,10 +1,6 @@
 UPDATE adrc.tbl_subject_contacts AS dest
 SET
-    contact_type                        = 
-    CASE
-        WHEN (src.subject_contact_address1_type = 'Subject') THEN 'Participant'
-        ELSE src.subject_contact_address1_type
-    END,
+    contact_type                        = src.subject_contact_address1_type,
     relationship_with_subject           = src.subject_contact_type,
     live_with_subject                   = src.subject_contact_live_with_subject,
     is_mailing_address_combo            = src.subject_contact_mailing_address,
