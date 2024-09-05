@@ -861,33 +861,74 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 
 export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
   return [
+    /* The old Communications Log Columns were replaced with the below new fields */
     {
-      accessorKey: "username",
-      header: "Username",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "date",
-      header: "Date",
+      accessorKey: "contact_date",
+      header: "Contact Date",
       cell: InputCell,
       meta: {
         inputType: "date",
       },
     },
     {
-      accessorKey: "reason",
-      header: "Reason",
+      accessorKey: "contacted_by",
+      header: "Contacted By",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
     },
     {
-      accessorKey: "result",
-      header: "Result",
+      accessorKey: "method_of_contact",
+      header: "Method of Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "contact_type",
+      header: "Contact Type",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "spoke_to",
+      header: "Spoke to",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "regarding",
+      header: "Regarding",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "outcome",
+      header: "Outcome",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "comments",
+      header: "Comments",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "protocol_status",
+      header: "Protocol Status",
       cell: InputCell,
       meta: {
         inputType: "text",

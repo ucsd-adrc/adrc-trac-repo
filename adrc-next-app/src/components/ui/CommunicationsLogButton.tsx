@@ -49,7 +49,7 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
 
       {open && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black/80">
-          <div className="flex w-fit flex-col items-stretch space-y-3 rounded-md bg-[#DCD2B4] p-4 shadow-lg">
+          <div className="flex w-fit flex-col items-stretch space-y-3 overflow-auto rounded-md bg-[#DCD2B4] p-4 shadow-lg">
             <div className="flex flex-row">
               <div className="w-8"></div>
               <div className="flex grow flex-col items-center">
