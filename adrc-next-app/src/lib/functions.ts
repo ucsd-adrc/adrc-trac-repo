@@ -11,10 +11,11 @@ export function convertToCSV(arr: Object[]) {
   const dataContent = arr
     .slice(1)
     .map((obj, index) => {
+      if(!obj) return;
       const values = Object.values(obj);
       const commaJoined = values.join(",")
-      if (commaJoined.split(",").length !== headerLength) {
-        errorLists.push(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
+      if (values.length !== headerLength) {
+        errorLists.push(`Columns in row [${index}] has length [${commaJoined.split(",").length}] does not match number of header columns [${headerLength}]`);
       }
       return commaJoined;
     })
