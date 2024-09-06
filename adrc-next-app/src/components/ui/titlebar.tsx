@@ -1,6 +1,6 @@
 "use client";
 
-import { redirect, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuthContext } from "@/app/contexts";
 import { cn } from "@/lib/utils";
@@ -27,17 +27,14 @@ function handleSignOutClick() {
 }
 
 export default function Titlebar() {
-  const { authPages, isReadonlyTab, authLevel } = useAuthContext();
+  const { authPages } = useAuthContext();
 
   const pathname = usePathname();
   const commonClasses = "p-2 rounded text-white text-lg hover:bg-charcoal flex ";
   const activeClasses = "bg-charcoal font-bold";
   return (
     <>
-      <h1>Current tab is readonly: {isReadonlyTab ? "yes" : "no"}</h1>
-      <h1>AuthLevel: {authLevel}</h1>
-      {/* <nav className="fixed top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken"> */}
-      <nav className="bg-gunmetal py-4 bg-blend-darken">
+      <nav className="fixed top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
         <ol className="container flex gap-3 text-center">
           {Object.entries(authPages).map(([page, href]) => {
             const isActive = pathname == href;
