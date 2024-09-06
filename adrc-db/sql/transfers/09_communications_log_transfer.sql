@@ -1,10 +1,10 @@
 INSERT INTO adrc.tbl_communications_log (
-    subject_id, 
+    subject_id,
     username,
     date,
     reason,
     result
-) 
+)
 VALUES (
     1,
     'Joe',
