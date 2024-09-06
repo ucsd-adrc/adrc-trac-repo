@@ -16,7 +16,6 @@ cloud-api-build:
     - docker push $CI_REGISTRY_IMAGE/api:latest
   rules:
     - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+.*/
-
 cloud-web-build:
   image: docker:25.0.5
   stage: build
@@ -48,3 +47,29 @@ cloud-server-build:
   rules:
     - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+.*/
 
+api:
+  image: docker:25.0.5
+  stage: build
+  tags: 
+    - build
+  services:
+    - docker:25.0.5-dind
+  script:
+    - cd adrc-db && docker build .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
+      changes:
+        - adrc-db/**/*.go
+web:
+  image: docker:25.0.5
+  stage: build
+  tags:
+    - build
+  services:
+    - docker:25.0.5-dind
+  script:
+    - cd adrc-next-app && docker build .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
+      changes:
+        - adrc-next-app/**/*.{tsx,ts,json,js}

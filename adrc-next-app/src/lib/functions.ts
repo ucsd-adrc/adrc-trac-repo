@@ -11,10 +11,11 @@ export function convertToCSV(arr: Object[]) {
   const dataContent = arr
     .slice(1)
     .map((obj, index) => {
+      if(!obj) return;
       const values = Object.values(obj);
       const commaJoined = values.join(",")
-      if (commaJoined.split(",").length !== headerLength) {
-        errorLists.push(`Columns in row [${index}] has length [${values.length}] does not match number of header columns [${headerLength}]`);
+      if (values.length !== headerLength) {
+        errorLists.push(`Columns in row [${index}] has length [${commaJoined.split(",").length}] does not match number of header columns [${headerLength}]`);
       }
       return commaJoined;
     })
@@ -48,7 +49,9 @@ export function getInitials(data: NamedData) {
 }
 
 export function getSubjectSearchName(data: { id: number } & NamedData) {
-  return data.id ? `${data.id}) ${([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ")}` : "";
+  return data.id
+    ? `${data.id}) ${([data.first_name, data.middle_name, data.last_name] as string[]).filter((a) => a).join(" ")}`
+    : "";
 }
 
 export function getProtocolSearchName(data: { id: number; title: string }) {
@@ -316,10 +319,10 @@ export function filterObjectEntries<T extends Object>({
   object,
   excludeKeys,
 }: {
-  object: T,
-  excludeKeys: (keyof T)[]
+  object: T;
+  excludeKeys: (keyof T)[];
 }): Partial<T> {
-  const filteredObject = { ...object }
-  excludeKeys.forEach(key => delete filteredObject[key])
+  const filteredObject = { ...object };
+  excludeKeys.forEach((key) => delete filteredObject[key]);
   return filteredObject;
 }

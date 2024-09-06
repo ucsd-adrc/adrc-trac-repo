@@ -4,6 +4,71 @@ import (
 	"github.com/go-chi/render"
 )
 
+type QrySubjectsContactsList struct {
+	AdrcID                    NullInt64  `json:"adrc_long_id"`
+	Email                     NullString `json:"email_primary"`
+	ID                        int64      `json:"id"`
+	CreateDate                NullDate   `json:"create_date"`
+	CreateBy                  NullString `json:"create_by"`
+	SubjectID                 int64      `json:"subject_id"`
+	ContactType               NullString `json:"contact_type"`
+	RelationshipWithSubject   NullString `json:"relationship_with_subject"`
+	LiveWithSubject           NullBool   `json:"live_with_subject"`
+	IsMailingAddressCombo     NullString `json:"is_mailing_address_combo"`
+	AgreeContactForScheduling NullString `json:"agree_contact_for_scheduling_combo"`
+	AutopsyContact            NullBool   `json:"autopsy_contact"`
+	FirstName                 NullString `json:"first_name"`
+	MiddleName                NullString `json:"middle_name"`
+	LastName                  NullString `json:"last_name"`
+	Salutation                NullString `json:"salutation"`
+	IncludeInEmailBlasts      NullBool   `json:"include_in_email_blasts"`
+	AddressStreet1            NullString `json:"address_street1"`
+	AddressStreet2            NullString `json:"address_street2"`
+	AddressCity               NullString `json:"address_city"`
+	AddressState              NullString `json:"address_state"`
+	AddressZip                NullString `json:"address_zip"`
+	Comment                   NullString `json:"comment"`
+	EmailSecondary            NullString `json:"email_secondary"`
+	PhonePrimary              NullString `json:"phone_primary"`
+	PhonePrimaryMobile        NullString `json:"phone_primary_mobile"`
+	PhoneAlt                  NullString `json:"phone_alt"`
+	PhoneAltMobile            NullString `json:"phone_alt_mobile"`
+}
+
+type QryEmailingStaff struct {
+	Email        NullString `json:"email_primary"`
+	LastName     NullString `json:"last_name"`
+	FirstName    NullString `json:"first_name"`
+	IsActive     NullBool   `json:"is_active"`
+	IsFromUCSD   NullBool   `json:"is_from_ucsd"`
+	HasClinician NullBool   `json:"has_clinician"`
+}
+
+type QryEmailingList struct {
+	Email                            NullString `json:"email_primary"`
+	SubjectID                        NullInt64  `json:"subject_id"`
+	ContactType                      NullString `json:"contact_type"`
+	SubjectStatus                    NullString `json:"subject_status"`
+	SubjectDemographicConsentContact NullString `json:"subject_demographic_consent_contact"`
+	SubjectDemographicConsentDate    NullDate   `json:"subject_demographic_consent_date"`
+	IncludeInEmailBlasts             NullBool   `json:"include_in_email_blasts"`
+	Hispanic                         NullString `json:"hispanic"`
+	LastDx                           NullString `json:"last_dx"`
+	Language1                        NullString `json:"demographic_language_1"`
+	Language1Degree                  NullString `json:"demographic_language_1_degree"`
+	Language2                        NullString `json:"demographic_language_2"`
+	Language2Degree                  NullString `json:"demographic_language_2_degree"`
+}
+
+type QryNeuroNotEnteredAtSDSC struct {
+	AdrcID    NullInt64  `json:"adrc_long_id"`
+	SubjectID int64      `json:"subject_id"`
+	YrInStudy NullInt64  `json:"yr_in_study"`
+	NeuroDate NullDate   `json:"neuro_date"`
+	VisitMD   NullInt64  `json:"visit_md"`
+	NeuroDx   NullString `json:"neuro_dx"`
+}
+
 type QrySubjectLabLP struct {
 	AdrcLongID               NullInt64  `json:"adrc_long_id"`
 	SubjectDemographicGender NullString `json:"demographic_sex_at_birth"`
@@ -135,9 +200,19 @@ type QryConsentAutopsy struct {
 	SubjectStatus                      NullString `json:"subject_status"`
 }
 
+type QryOldPendingProtocols struct {
+	ProtocolTitle NullString `json:"protocol"`
+	TRACID        int64      `json:"tracid"`
+	AdrcLongId    NullInt64  `json:"adrc_long_id"`
+	StatusCombo   NullString `json:"status"`
+	StatusDate    NullDate   `json:"status_date"`
+	StatusReason  NullString `json:"status_reason"`
+	StatusComment NullString `json:"status_comment"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
-	ReadAll(*[]T) error
+	ReadAll(*[]T, string) error
 }
 
 func GetQueryRenderer[T any](data []T) render.Renderer {

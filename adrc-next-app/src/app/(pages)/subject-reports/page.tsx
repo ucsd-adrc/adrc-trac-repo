@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { REPORT_BUTTONS_SUBJECTS, REPORT_BUTTONS_MAILING, REPORT_QA, ENDPOINTS } from "../../constants";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { convertToCSV, getData } from "@/lib/functions";
+import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
 import {
   DefaultReferredLabCountData,
   DefaultSchedulingBeataData,
@@ -12,39 +12,11 @@ import {
   DefaultSubjectLabLP,
   DefaultSubjectLabMri,
   DefaultSubjectLabPet,
+  DefaultNeuroNotEnteredAtSDSC,
+  DefaultEmailData,
+  DefaultEmailingStaff,
+  DefaultSubjectsContactsList,
 } from "@/lib/types";
-import { ValueOf } from "next/dist/shared/lib/constants";
-
-type DownloadButtonProps<Data> = {
-  className?: string;
-  endpoint: ValueOf<typeof ENDPOINTS>;
-  defaultData: Data;
-  text: string;
-};
-
-function DownloadButton<Data extends Object>({ className, endpoint, defaultData, text }: DownloadButtonProps<Data>) {
-  // download report data as CSV
-  const [csvUrl, setCsvUrl] = useState<string>("");
-
-  useEffect(() => {
-    getData<Data>(endpoint, defaultData)
-      .then(convertToCSV)
-      .then((CSV) => setCsvUrl(CSV));
-  }, [endpoint, defaultData]);
-
-  // programatically set CSV download name based off button text
-  const downloadName = text
-    ?.toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")
-    .trim()
-    .replace(/\s+/g, "_");
-
-  return (
-    <a className={className} download={downloadName} href={csvUrl}>
-      {text}
-    </a>
-  );
-}
 
 export default function SubjectReports() {
   const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
@@ -66,18 +38,56 @@ export default function SubjectReports() {
     "LP List": {
       endpoint: ENDPOINTS.subject_lab_lp_qa,
       defaultData: DefaultSubjectLabLP,
-      text: "LP List"
+      text: "LP List",
     },
-    "MRI List" : {
+    "MRI List": {
       endpoint: ENDPOINTS.subject_lab_mri_qa,
       defaultData: DefaultSubjectLabMri,
-      text: "MRI List"
+      text: "MRI List",
     },
     "PET List": {
       endpoint: ENDPOINTS.qry_subject_lab_pet,
       defaultData: DefaultSubjectLabPet,
       text: "PET List",
-    }
+    },
+    "Neuros not at SDSC": {
+      endpoint: ENDPOINTS.qry_neuro_not_entered_at_sdsc,
+      defaultData: DefaultNeuroNotEnteredAtSDSC,
+      text: "Neuros not at SDSC",
+    },
+  };
+
+  const MAILING_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_MAILING, DownloadButtonProps<any>>> = {
+    "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
+      endpoint: ENDPOINTS.email_list_active,
+      defaultData: DefaultEmailData, 
+      text: "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes",
+    },
+    "Email List \n consent_contact=Yes": {
+      endpoint: ENDPOINTS.email_list,
+      defaultData: DefaultEmailData, 
+      text: "Email List \n consent_contact=Yes",
+    },
+    "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": {
+      endpoint: ENDPOINTS.email_list_eblasts,
+      defaultData: DefaultEmailData, 
+      text: "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes",
+    },
+    "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
+      endpoint: ENDPOINTS.email_list_eblasts_no_long,
+      defaultData: DefaultEmailData, 
+      text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
+    },
+    "Email List \n Professional Contacts": {
+      endpoint: ENDPOINTS.email_list_staff,
+      defaultData: DefaultEmailingStaff, 
+      text: "Email List \n Professional Contacts",
+    },
+    tbl_subject_contacts_list: {
+      endpoint: ENDPOINTS.subject_contacts_list,
+      defaultData: DefaultSubjectsContactsList, 
+      text: "tbl_subject_contacts_list",
+    },
   };
 
   const QA_REPORTS: Partial<Record<keyof typeof REPORT_QA, DownloadButtonProps<any>>> = {
@@ -121,15 +131,13 @@ export default function SubjectReports() {
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2 ">
-              {Object.entries(REPORT_BUTTONS_MAILING).map(([tabName, link]) => {
+              {Object.entries(MAILING_REPORTS).map(([tabName, props]) => {
                 const commonClasses =
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
                   (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
                 return (
-                  <div key={tabName} className={link.match(/\/$|\#/) ? "hidden" : "flex-initial space-y-2"}>
-                    <Link href={link} className={commonClasses}>
-                      {tabName}
-                    </Link>
+                  <div key={tabName} className="flex-initial space-y-2">
+                    <DownloadButton className={commonClasses} {...props} />
                   </div>
                 );
               })}

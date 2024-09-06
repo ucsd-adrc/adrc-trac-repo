@@ -33,7 +33,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
   };
 
   return (
-    <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4] p-4">
+    <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex w-fit flex-col gap-3 rounded border border-black bg-white p-4">
         <div className="flex w-fit flex-col gap-4">
           <div className="flex w-fit flex-col gap-2">
