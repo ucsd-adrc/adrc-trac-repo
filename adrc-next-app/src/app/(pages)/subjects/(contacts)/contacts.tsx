@@ -68,7 +68,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         SetReload={setReload}
         subjectID={subjectID}
         reload={reload}
-        state={"Subject"}
+        state={"Participant"}
         currContacts={contactsData}
         changeHandler={changeHandler}
       />
