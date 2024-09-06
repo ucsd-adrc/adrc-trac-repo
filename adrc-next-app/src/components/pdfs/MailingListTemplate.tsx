@@ -32,12 +32,14 @@ interface EntryProps {
   stringData?: string[];
 }
 const Entry: React.FC<EntryProps> = ({ stringData }) => {
-  return (
+  return stringData ? (
     <View style={styles.entry}>
       {stringData.map((item) => (
         <Text key={item}>{item}</Text>
       ))}
     </View>
+  ) : (
+    <View style={styles.entry} />
   );
 };
 
@@ -45,23 +47,62 @@ Entry.defaultProps = {
   stringData: [],
 };
 
-// Each horizontal row has 3 labels
-let rows = [];
-for (let i = 0; i < 10; i++) {
-  rows.push(
-    <View style={styles.row} key={i}>
-      <Entry />
-      <Entry />
-      <Entry />
-    </View>,
-  );
-}
-
 // Final Rendered PDF
 export default function MailingListTemplate() {
   return (
     <Document>
-      <Page style={styles.page}>{rows}</Page>
+      <Page style={styles.page}>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+        <View style={styles.row}>
+          <Entry />
+          <Entry />
+          <Entry />
+        </View>
+      </Page>
     </Document>
   );
 }
