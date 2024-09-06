@@ -76,23 +76,20 @@ export function ProfileMenu({
 }) {
   const { adUserName } = useAuthContext();
   const [isHovered, setIsHover] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
 
   return (
     <li className="relative ml-auto">
       <button
         title="profile"
         type="button"
-        className={"flex items-center space-x-2 " + commonClasses + (isFocused ? activeClasses : "")}
+        className={"flex items-center space-x-2 " + commonClasses}
         onMouseEnter={() => setIsHover(true)}
         onMouseLeave={() => setIsHover(false)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
       >
         <UserCircleIcon className="h-8 w-8 text-gray-300" />
         <span>{adUserName}</span>
       </button>
-      {(isHovered || isFocused) && (
+      {isHovered && (
         <div
           className="absolute right-0 w-48 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5"
           onMouseEnter={() => setIsHover(true)}
