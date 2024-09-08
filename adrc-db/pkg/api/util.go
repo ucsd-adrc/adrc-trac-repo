@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -12,6 +13,20 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
+
+// Processes query types sent into qa handler's GetQuery
+// Returns Middleware fnction to set specified query type into request context
+// Usage: for queries that utilize same structs but have different queries, used
+//
+//	to differentiate between the different queries to store into the struct
+func setQueryType(queryType string) func(http.Handler) http.Handler {
+	return func(h http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			ctx := context.WithValue(r.Context(), "queryType", queryType)
+			h.ServeHTTP(w, r.WithContext(ctx))
+		})
+	}
+}
 
 // Process payloads sent into POST - parsing and validating.
 // Parse request body with JSON decoder, dissallowing unknown fields.
@@ -550,6 +565,42 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
 		r.Get("/{id}", qryOldPendingProtocolsHandler.GetQueryById)
 		r.Get("/", qryOldPendingProtocolsHandler.GetQuery)
+	})
+
+	qryEmailingListActiveClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	qryEmailingListActiveHandler := NewQueryHandler[domain.QryEmailingList](qryEmailingListActiveClient, validate)
+	r.Route(QueryEmailingListActive, func(r chi.Router) {
+		r.With(setQueryType("emailingListActive")).Get("/", qryEmailingListActiveHandler.GetQuery)
+	})
+
+	qryEmailingListClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	qryEmailingListHandler := NewQueryHandler[domain.QryEmailingList](qryEmailingListClient, validate)
+	r.Route(QueryEmailingList, func(r chi.Router) {
+		r.With(setQueryType("emailingList")).Get("/", qryEmailingListHandler.GetQuery)
+	})
+
+	QueryEmailingListEBlastsOKClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	QueryEmailingListEBlastsOKHandler := NewQueryHandler[domain.QryEmailingList](QueryEmailingListEBlastsOKClient, validate)
+	r.Route(QueryEmailingListEBlastsOK, func(r chi.Router) {
+		r.With(setQueryType("emailingListEBlastsOK")).Get("/", QueryEmailingListEBlastsOKHandler.GetQuery)
+	})
+
+	QueryEmailingListEBlastsOKNoLongClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	QueryEmailingListEBlastsOKNoLongHandler := NewQueryHandler[domain.QryEmailingList](QueryEmailingListEBlastsOKNoLongClient, validate)
+	r.Route(QueryEmailingListEBlastsOKNoLong, func(r chi.Router) {
+		r.With(setQueryType("emailingListEBlastsOKNoLong")).Get("/", QueryEmailingListEBlastsOKNoLongHandler.GetQuery)
+	})
+
+	QueryEmailingStaffClient := db.NewQueryClient[domain.QryEmailingStaff](msClient)
+	QueryEmailingStaffHandler := NewQueryHandler[domain.QryEmailingStaff](QueryEmailingStaffClient, validate)
+	r.Route(QueryEmailingStaff, func(r chi.Router) {
+		r.Get("/", QueryEmailingStaffHandler.GetQuery)
+	})
+
+	QuerySubjectsContactsListClient := db.NewQueryClient[domain.QrySubjectsContactsList](msClient)
+	QuerySubjectsContactsListHandler := NewQueryHandler[domain.QrySubjectsContactsList](QuerySubjectsContactsListClient, validate)
+	r.Route(QuerySubjectContactsList, func(r chi.Router) {
+		r.Get("/", QuerySubjectsContactsListHandler.GetQuery)
 	})
 
 	// Route for endpoint: /communications_log

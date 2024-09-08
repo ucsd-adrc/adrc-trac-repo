@@ -159,7 +159,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           <div className="flex flex-col lg:gap-6 -lg:gap-5">
             <Dropdown
               labelName="wants_diagnosis"
-              labelPrompt="Subject wants to know Dx:"
+              labelPrompt="Participant wants to know Dx:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_diagnosis"]}
@@ -169,7 +169,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="wants_neuropsych"
-              labelPrompt="Subject wants to know Neuropsych:"
+              labelPrompt="Participant wants to know Neuropsych:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_neuropsych"]}
@@ -180,7 +180,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="text"
               labelName="feedback_to"
-              labelPrompt="Subject feedback to:"
+              labelPrompt="Participant feedback to:"
               labelStyles="w-[13rem] text-sm pr-3"
               defaultValue={subjectLongitudinal["feedback_to"]}
               inputStyles="text-sm border shadow-sm"
@@ -190,7 +190,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="feedback_by_email"
-              labelPrompt="Subject feedback by e-mail:"
+              labelPrompt="Participant feedback by e-mail:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["feedback_by_email"]}
@@ -360,7 +360,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 />
                 <Dropdown
                   labelName="downs_module_needed"
-                  labelPrompt="DOWN's Module Needed:"
+                  labelPrompt="Down Syndrome Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
                   datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["downs_module_needed"]}

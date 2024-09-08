@@ -102,7 +102,7 @@ function Header({
 
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
-      <div className="text-center text-3xl font-bold text-white">Welcome to Subjects</div>
+      <div className="text-center text-3xl font-bold text-white">Welcome to Participants</div>
       <div className="mx-80 flex flex-row items-center gap-8">
         <div id="protocolSearch" className="flex flex-1">
           <FormField
@@ -112,7 +112,7 @@ function Header({
             labelStyles="text-sm"
             inputStyles="text-sm"
             className="flex flex-1 gap-0"
-            placeholder="Search by Subject Name / Informant Name / TRACID / LONGID"
+            placeholder="Search by Participant Name / Informant Name / TRACID / LONGID"
             datalistID={subjectDataList.props.id}
             onChange={handleSearch as ChangeEventHandler}
             onKeyDown={handleSearch as KeyboardEventHandler}
@@ -120,7 +120,7 @@ function Header({
           {subjectDataList}
         </div>
         <div className="w-1/4">
-          <button className="btn btn-padding w-fit text-sm">Add New Subject</button>
+          <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
         </div>
       </div>
     </div>
@@ -353,7 +353,7 @@ export function Subjects({
           className="px-5"
           selectionClass="p-5"
           id={currSubject.id}
-          page="Subjects"
+          page="Participants"
         />
       ) : (
         ""
