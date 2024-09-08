@@ -585,18 +585,6 @@ CREATE TABLE transfer.tbl_subject_contacts (
 ALTER TABLE transfer.tbl_subject_contacts OWNER TO "adrc-admin";
 
 --
--- Name: tbl_subject_contacts_list; Type: TABLE; Schema: transfer; Owner: adrc-admin
---
-
-CREATE TABLE transfer.tbl_subject_contacts_list (
-    "ID" integer,
-    "REGTRYID" double precision
-);
-
-
-ALTER TABLE transfer.tbl_subject_contacts_list OWNER TO "adrc-admin";
-
---
 -- Name: tbl_subject_lab_amyloid; Type: TABLE; Schema: transfer; Owner: adrc-admin
 --
 
@@ -16858,24 +16846,6 @@ COPY transfer.tbl_subject_contacts (newcontactinfo_rec_id, contact_for_schedulin
 51	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Informant	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
 52	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Next of Kin	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	t	f	t
 53	Unknown	12753	\N	\N	\N	\N	\N	\N	\N	\N	Subject	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	mock data for testing - inserted by SDSC	f	\N	\N	\N	\N	\N	f	\N	f	\N	f	f	t
-\.
-
-
---
--- Data for Name: tbl_subject_contacts_list; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
---
-
-COPY transfer.tbl_subject_contacts_list ("ID", "REGTRYID") FROM stdin;
-1	3866
-2	3869
-3	3838
-4	3756
-5	3762
-6	3763
-7	3768
-8	3771
-9	3580
-10	3355
 \.
 
 

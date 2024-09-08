@@ -36,8 +36,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
   }, [setRecruitmentData, subjectID]);
 
-  const params = useMemo(() => ({ queryBy: "subject" }), []);
-  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData, params);
+  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
 
   const clinicianSearchList = useMemo(
     () =>
@@ -65,13 +64,11 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  
-const popupParams: {
-    togglePopup?: (show: boolean) => void;
-    subjectID: number;
+  // for temp popup
+  const popupParams: {
     clinicianDropdown: { [key: number]: string };
-        params: { queryBy: string };
-    } = { subjectID: subjectID, clinicianDropdown: clinicianIdSearchList, params: params };
+  } = { clinicianDropdown: clinicianIdSearchList };
+
   const communicationsLogBtn = <CommunicationsLogButton subjectID={subjectID} />;
 
   const downloadFaxSheet = () => {
@@ -267,7 +264,6 @@ const popupParams: {
           subjectID={subjectID}
           component={RecruitmentPopUp}
           componentParams={popupParams}
-          usePopup={true}
         />
       </section>
     </div>

@@ -63,7 +63,7 @@ export const PopupWindow: React.FC<{
       labelName: "ncrad_date_collected",
     },
     {
-      labelPrompt: "NCRAD Sent",
+      labelPrompt: "MCRAD Sent",
       labelName: "ncrad_date_sent",
     },
     {

@@ -45,12 +45,6 @@ export const ENDPOINTS = {
   qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
   qry_neuro_not_entered_at_sdsc: `${BASE_URL}/qry_neuro_not_entered_at_sdsc`,
   qry_old_pending_protocols: `${BASE_URL}/qry_old_pending_protocols`,
-  email_list_active: `${BASE_URL}/qry_emailing_list_active`,
-  email_list: `${BASE_URL}/qry_emailing_list`,
-  email_list_eblasts: `${BASE_URL}/qry_emailing_list_eblasts_ok`,
-  email_list_eblasts_no_long: `${BASE_URL}/qry_emailing_list_eblasts_ok_no_long`,
-  email_list_staff: `${BASE_URL}/qry_emailing_staff`,
-  subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
 } as const;
 
 export const COMBOS = {
@@ -105,9 +99,9 @@ export const COMBOS = {
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
-  Participants: "/subjects",
+  Subjects: "/subjects",
   "Professional Contacts": "/staff",
-  "Participant Reports": "/subject-reports",
+  "Subject Reports": "/subject-reports",
   Administration: ADMIN_URL!,
 } as const;
 
@@ -116,7 +110,7 @@ export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
 export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]> = {
   admin: [],
   staff: ["Administration"],
-  affiliate: ["Administration", "Participant Reports", "Participants"],
+  affiliate: ["Administration", "Subject Reports", "Subjects"],
 };
 
 export const SUBJECT_TABS_WIP_MAP = {
@@ -134,7 +128,7 @@ export const SUBJECT_TABS_WIP_MAP = {
 
 export type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS_WIP_MAP;
 
-export const PROTOCOL_TABS = ["", "Protocol Participants", "Protocol Info"] as const;
+export const PROTOCOL_TABS = ["", "Protocol Subjects", "Protocol Info"] as const;
 
 export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 
@@ -142,7 +136,7 @@ export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
 // Enforce "Subjects" to list Subject tabs
 // Enforce "Protocols" to list Protocol tabs
 type ReadonlyTabsMap = {
-  [k in ALLOWED_MAIN_PAGES]?: k extends "Participants"
+  [k in ALLOWED_MAIN_PAGES]?: k extends "Subjects"
     ? ALLOWED_SUBJECT_TABS[]
     : k extends "Protocols"
       ? ALLOWED_PROTOCOL_TABS[]
@@ -153,7 +147,7 @@ type ReadonlyTabsMap = {
 export const AUTH_READONLY_TABS: Record<AuthLevelTypes, ReadonlyTabsMap> = {
   affiliate: {
     Protocols: ["Protocol Info"],
-    Participants: ["Longitudinal", "Protocols Assigned"],
+    Subjects: ["Longitudinal", "Protocols Assigned"],
   },
   staff: {},
   admin: {},

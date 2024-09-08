@@ -17,7 +17,6 @@ import {
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
-import { formatPhoneNumber } from "@/lib/utils";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
@@ -32,7 +31,6 @@ function formatDate(dateString: string): string {
     year: "numeric",
   }).format(date);
 }
-
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
@@ -43,15 +41,15 @@ export function ProtocolSubjectColumns({
   return [
     {
       accessorKey: "subject_id",
-      header: "Participant",
+      header: "Subject",
       accessorFn: (row) => {
         return subjectSearchList[row.subject_id];
       },
     },
     {
       accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Participants}?id=${subject_id}`,
-      header: "Link to Participant",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
+      header: "Link to Subject",
       cell: LinkCell,
     },
     {
@@ -65,7 +63,7 @@ export function ProtocolSubjectColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Participant ID",
+      header: "Protocol Subject ID",
     },
     {
       accessorKey: "first_name",
@@ -195,7 +193,7 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Participant ID",
+      header: "Protocol Subject ID",
     },
   ];
 }
@@ -217,7 +215,6 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: "tel_primary",
     header: "Telephone",
-    accessorFn: (row) => formatPhoneNumber(row.tel_primary),
   },
   {
     accessorKey: "fax_primary",
@@ -659,7 +656,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "ncrad_date_sent",
-      header: "NCRAD Sent",
+      header: "MCRAD Sent",
       accessorFn: (row) => formatDate(row.ncrad_date_sent),
     },
     {
@@ -861,74 +858,33 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 
 export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
   return [
-    /* The old Communications Log Columns were replaced with the below new fields */
     {
-      accessorKey: "contact_date",
-      header: "Contact Date",
+      accessorKey: "username",
+      header: "Username",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "date",
+      header: "Date",
       cell: InputCell,
       meta: {
         inputType: "date",
       },
     },
     {
-      accessorKey: "contacted_by",
-      header: "Contacted By",
+      accessorKey: "reason",
+      header: "Reason",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
     },
     {
-      accessorKey: "method_of_contact",
-      header: "Method of Contact",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "contact_type",
-      header: "Contact Type",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "spoke_to",
-      header: "Spoke to",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "regarding",
-      header: "Regarding",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "outcome",
-      header: "Outcome",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "comments",
-      header: "Comments",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "protocol_status",
-      header: "Protocol Status",
+      accessorKey: "result",
+      header: "Result",
       cell: InputCell,
       meta: {
         inputType: "text",

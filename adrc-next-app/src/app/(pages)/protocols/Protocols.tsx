@@ -225,7 +225,7 @@ export default function Protocols({
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
     "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
-    "Protocol Participants": () => (
+    "Protocol Subjects": () => (
       <ProtocolSubjects
         protocol_id={currProtocol.id}
         currProtocol={currProtocol}

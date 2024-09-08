@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useRef, HTMLInputTypeAttribute } from "react";
+import { useEffect, useState, useRef } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
@@ -12,12 +12,12 @@ import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
-  const [contactType, setContactType] = useState("Participant");
-  const prevContactType = useRef<string>("Participant");
+  const [contactType, setContactType] = useState("Subject");
+  const prevContactType = useRef<string>("Subject");
   const firstUpdate = useRef<boolean>(true);
   const [reload, setReload] = useState(true);
   const contacts = useRef<{ [key: string]: ContactsData }>({
-    Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+    Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
     "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
   });
@@ -34,7 +34,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   useEffect(() => {
     (async () => {
       contacts.current = {
-        Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+        Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
         "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
       };
@@ -45,7 +45,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       contactsInfo.forEach((contact) => {
-        updateContacts(contact.contact_type === "Subject" ? "Participant" : contact.contact_type, contact);
+        updateContacts(contact.contact_type === "Autopsy Contact" ? "Autopsy Contact" : contact.contact_type, contact);
       });
 
       setContactsData(contacts.current[contactType]);
@@ -63,12 +63,12 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   }, [contactType]);
 
   const CONTACT_TABS = {
-    Participant: () => (
+    Subject: () => (
       <PopupWindow
         SetReload={setReload}
         subjectID={subjectID}
         reload={reload}
-        state={"Participant"}
+        state={"Subject"}
         currContacts={contactsData}
         changeHandler={changeHandler}
       />
@@ -99,8 +99,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   return (
     <div className="my-5 mt-[300px] space-y-5">
       <Navigator<ALLOWED_CONTACTS_TABS>
-        defaultTab={"Participant"}
-        reloadTab="Contacts"
+        defaultTab={"Subject"}
         tabMappings={CONTACT_TABS}
         className="w-full bg-transparent px-5"
         selectionClass=""
@@ -141,37 +140,29 @@ export function PopupWindow({
       <div className="flex w-full">
         {reload && (
           <div className="z-0 -mt-1 w-fit flex-1 flex-col flex-wrap space-y-6 rounded-md border border-black bg-white p-4 lg:flex">
-            <div className="flex flex-row flex-wrap">
-              <div className="w-[7rem] text-sm">Contact Type</div>
-              <div className="flex flex-1 flex-row flex-wrap gap-5">
-                <div className="flex flex-1 flex-row gap-4">
-                  <FormField
-                    inputType="text"
-                    labelName="contact_type"
-                    labelPrompt=""
-                    placeholder="Subject"
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
-                    inputStyles="w-full text-sm border shadow-sm"
-                    defaultValue={state}
-                    className="flex-1"
-                    disabled
-                  />
-                </div>
-                <div className="flex flex-1 items-center justify-end">
-                  <div className="w-[10rem] pr-3 text-sm">Salutation</div>
-                  <Dropdown
-                    labelName={"salutation"}
-                    labelPrompt={""}
-                    defaultValue={currContacts["salutation"]}
-                    datalist={ENUM_CONTACTS_SALUTATION}
-                    onChange={changeHandler}
-                    inputStyles="w-32 text-sm border shadow-sm"
-                    className="flex-shrink-0"
-                    placeholder="Salutation"
-                  />
-                </div>
-              </div>
+            <div className="flex flex-row gap-5">
+              <FormField
+                inputType="text"
+                labelName="contact_type"
+                labelPrompt="Contact Type"
+                labelStyles="w-[7rem] text-sm pr-3"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-fit border shadow-sm text-sm"
+                defaultValue={state}
+                className="flex flex-1"
+                disabled
+              />
+              <Dropdown
+                labelName={"salutation"}
+                labelPrompt={"Salutation"}
+                defaultValue={currContacts["salutation"]}
+                datalist={ENUM_CONTACTS_SALUTATION}
+                onChange={changeHandler}
+                labelStyles="w-[10rem] text-sm pr-3"
+                inputStyles="w-32 text-clip overflow-hidden text-sm border shadow-sm"
+                className={"flex-2 flex"}
+              />
             </div>
             {state !== "Subject" && (
               <div className="flex flex-row">
@@ -235,7 +226,7 @@ export function PopupWindow({
               <div className="w-[7rem] text-sm">Address</div>
               <div className="flex flex-1 flex-row flex-wrap gap-5">
                 <div className="flex flex-1 flex-col gap-2">
-                  <div className="flex flex-row gap-4">
+                  <div className="flex flex-row gap-2">
                     <FormField
                       inputType="text"
                       labelName="address_street1"
@@ -243,10 +234,10 @@ export function PopupWindow({
                       placeholder="Street 1"
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
-                      inputStyles="w-full text-sm border shadow-sm"
+                      inputStyles="w-[7rem] text-sm border shadow-sm"
                       labelStyles=""
                       defaultValue={currContacts["address_street1"]}
-                      className="flex-1"
+                      className="flex flex-1"
                     />
                     <FormField
                       inputType="text"
@@ -255,54 +246,48 @@ export function PopupWindow({
                       placeholder="Street 2"
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
-                      inputStyles="w-full text-sm border shadow-sm"
+                      inputStyles="w-[4rem] text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
                       defaultValue={currContacts["address_street2"]}
-                      className="flex-1"
+                      className="flex flex-1"
                     />
                   </div>
-                  <div className="flex flex-row items-stretch gap-4">
-                    <div className="flex flex-1 items-stretch">
-                      <FormField
-                        inputType="text"
-                        labelName="address_city"
-                        labelPrompt=""
-                        placeholder="City"
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                        inputStyles="w-full text-sm border shadow-sm"
-                        labelStyles="text-sm"
-                        defaultValue={currContacts["address_city"]}
-                        className="flex-1"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <Dropdown
-                        labelName={"address_state"}
-                        labelPrompt={""}
-                        defaultValue={currContacts["address_state"]}
-                        datalist={ENUM_STATES_ABBREV}
-                        onChange={changeHandler}
-                        inputStyles="w-full text-sm border shadow-sm"
-                        labelStyles="text-sm"
-                        className="w-full"
-                        placeholder="State"
-                      />
-                    </div>
-                    <div className="flex flex-1 items-stretch">
-                      <FormField
-                        inputType="zip"
-                        labelName="address_zip"
-                        labelPrompt=""
-                        placeholder="Zip"
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
-                        inputStyles="w-full text-sm border shadow-sm"
-                        labelStyles="text-sm"
-                        defaultValue={currContacts["address_zip"]}
-                        className="flex-1"
-                      />
-                    </div>
+                  <div className="flex flex-row gap-2">
+                    <FormField
+                      inputType="text"
+                      labelName="address_city"
+                      labelPrompt=""
+                      placeholder="City"
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      inputStyles="w-[4rem] text-sm border shadow-sm"
+                      labelStyles="text-sm"
+                      defaultValue={currContacts["address_city"]}
+                      className="flex flex-1"
+                    />
+                    <Dropdown
+                      labelName={"address_state"}
+                      labelPrompt={""}
+                      defaultValue={currContacts["address_state"]}
+                      datalist={ENUM_STATES_ABBREV}
+                      onChange={changeHandler}
+                      inputStyles="w-14 text-clip overflow-hidden text-sm border shadow-sm"
+                      labelStyles="text-sm"
+                      className="gap-0"
+                      placeholder="State"
+                    />
+                    <FormField
+                      inputType="number"
+                      labelName="address_zip"
+                      labelPrompt=""
+                      placeholder="Zip"
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      inputStyles="w-[4rem] text-sm border shadow-sm"
+                      labelStyles="w-fit text-sm"
+                      defaultValue={currContacts["address_zip"]}
+                      className="gap-0"
+                    />
                   </div>
                 </div>
                 <div className="flex flex-col justify-end gap-2">
@@ -317,10 +302,10 @@ export function PopupWindow({
                     className="flex-2 flex justify-end align-bottom"
                   />
 
-                  {state !== "Participant" && (
+                  {state !== "Subject" && (
                     <Dropdown
                       labelName="live_with_subject"
-                      labelPrompt="Living with participant"
+                      labelPrompt="Living with subject"
                       labelStyles="w-[10rem] text-sm pr-3"
                       datalist={Object.values(ENUM_YES_NO)}
                       defaultValue={Number(currContacts["live_with_subject"])}
@@ -337,9 +322,9 @@ export function PopupWindow({
             <div className="flex w-full flex-row">
               <div className="w-[7rem] text-sm">Contact</div>
               <div className="flex flex-1 flex-col flex-wrap gap-2">
-                <div className="mb-4 flex flex-row gap-5">
+                <div className="flex flex-row gap-5">
                   <FormField
-                    inputType="email"
+                    inputType="text"
                     labelName="email_primary"
                     labelPrompt="Email"
                     onBlur={changeHandler}
@@ -361,9 +346,9 @@ export function PopupWindow({
                     byID
                   />
                 </div>
-                <div className="mb-4 flex flex-1 flex-row gap-5">
+                <div className="flex flex-1 flex-row gap-5">
                   <FormField
-                    inputType="tel"
+                    inputType="text"
                     labelName="phone_primary"
                     labelPrompt="Phone Primary"
                     onBlur={changeHandler}
@@ -387,7 +372,7 @@ export function PopupWindow({
                 </div>
                 <div className="flex flex-1 flex-row gap-5">
                   <FormField
-                    inputType="tel"
+                    inputType="text"
                     labelName="phone_alt"
                     labelPrompt="Phone Alt"
                     onBlur={changeHandler}

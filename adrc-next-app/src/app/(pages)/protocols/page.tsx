@@ -2,14 +2,7 @@ import { ENDPOINTS, MAIN_PAGES } from "@/app/constants";
 import Protocols from "./Protocols";
 import { redirect } from "next/navigation";
 import { resolveParam } from "@/lib/utils";
-import {
-  DefaultProtocolData,
-  DefaultStaffData,
-  DefaultSubjectData,
-  ProtocolData,
-  StaffData,
-  SubjectData,
-} from "@/lib/types";
+import { DefaultProtocolData, DefaultStaffData, DefaultSubjectData, ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { getData } from "@/lib/functions";
 
 export default async function Wrapper({
@@ -27,17 +20,18 @@ export default async function Wrapper({
     redirect(MAIN_PAGES.Protocols);
   }
 
-  const protocolId = parseInt(resolveParam("protocolId", searchParams) ?? "0");
-  let protocolIndex = protocolList.findIndex((protocol) => protocol.id === protocolId);
-  if (protocolIndex == -1) {
-    redirect(MAIN_PAGES.Protocols);
-  }
+    const protocolId = parseInt(resolveParam("protocolId", searchParams) ?? "0");
+    let protocolIndex = protocolList.findIndex((protocol) => protocol.id === protocolId);
+    if (protocolIndex == -1) {
+      redirect(MAIN_PAGES.Protocols);
+    }
 
-  const subjectId = parseInt(resolveParam("subjectId", searchParams) ?? "0");
-  let subjectIndex = subjectList.findIndex((subject) => subject.id === subjectId);
-  if (subjectIndex == -1) {
-    redirect(MAIN_PAGES.Participants);
-  }
+     const subjectId = parseInt(resolveParam("subjectId", searchParams) ?? "0");
+     let subjectIndex = subjectList.findIndex((subject) => subject.id === subjectId);
+     if (subjectIndex == -1) {
+       redirect(MAIN_PAGES.Subjects);
+     }
 
-  return <Protocols initialIndex={index} protocollist={protocolList} staffList={staffList} subjectList={subjectList} />;
+
+  return <Protocols initialIndex={index} protocollist={protocolList} staffList={staffList} subjectList = {subjectList} />;
 }
