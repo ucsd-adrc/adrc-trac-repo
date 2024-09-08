@@ -8,7 +8,7 @@ import { DWSData, DefaultDWSData, ProtocolAssignedData, DefaultProtocolAssignedD
 
 export function PrintButton({ subject_id }: { subject_id: number }) {
   const [data, setData] = useState<DWSData>(DefaultDWSData);
-  const filename = `DWS_${data.adrc_long_id}_${data.yr_in_study}.pdf`;
+  const filename = `DWS_${data.adrc_long_id}_${null}.pdf`;
 
   const [protocol_data, protocol_setData] = useState<ProtocolAssignedData[]>([DefaultProtocolAssignedData]);
 

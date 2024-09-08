@@ -668,7 +668,6 @@ export const DefaultParticipantReportData = {
   demographic_procedure_agree_consent_imaging: "",
   demographic_procedure_agree_lumbar_puncture: "",
   visit_date: "",
-  yr_in_study: 0,
   lm_date: "",
   lm_immediate_recall: 0,
   lm_delayed_recall: 0,
@@ -978,7 +977,7 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
-  adrc_long_id: 0,
+  adrc_long_id: "",
   initials: "",
   dob: "",
   dod: "",
