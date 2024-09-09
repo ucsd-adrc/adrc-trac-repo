@@ -58,7 +58,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <section className="w-full space-y-2 mt-[270px]">
+    <section className="mt-[270px] w-full space-y-2">
       <div className="w-full rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Protocol Info</div>
         <div className="flex flex-col flex-wrap gap-5 pb-5 pt-3">
@@ -270,7 +270,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               <FormField
                 inputType="number"
                 labelName="assigned_subjects_count"
-                labelPrompt="Target number of Subjects"
+                labelPrompt="Target number of Participants"
                 labelStyles="w-[8rem] text-sm"
                 inputStyles="w-14 text-sm border shadow-sm"
                 defaultValue={protocolInfoData.assigned_subjects_count}
@@ -284,7 +284,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
       </div>
       <div className="flex w-full flex-row flex-wrap">
         <div className="flex w-full flex-col rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
-          <div className="text-base font-bold">Types of Subjects Being Recruited:</div>
+          <div className="text-base font-bold">Types of Participants Being Recruited:</div>
           <div className="flex flex-col gap-5  pt-3">
             <FormField
               inputType="radio"
