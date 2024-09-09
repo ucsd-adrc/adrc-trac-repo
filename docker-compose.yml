@@ -124,5 +124,15 @@ services:
       - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
       - ./adrc-server/apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
 
+  sql-lint:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: lint .
+    volumes:
+      - ./adrc-db/sql:/sql
+  sql-fix:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: fix .
+    volumes:
+      - ./adrc-db/sql:/sql
 volumes:
   shib_data:
