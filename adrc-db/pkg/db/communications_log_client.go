@@ -14,10 +14,15 @@ SELECT
 	create_date,
 	create_by,
 	subject_id,
-	username,
-	date,
-	reason,
-	result
+	contact_date,
+	contacted_by,
+	method_of_contact,
+	contact_type,
+	spoke_to,
+	regarding,
+	outcome,
+	comments,
+	protocol_status
 `
 
 var communicationsLogQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", communicationsLogSelectClause, communicationsLogTablename, orderClause)
