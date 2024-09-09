@@ -1046,15 +1046,17 @@ export type AuthContext = {
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
+  adUserName: string;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
+  adUserName: "",
 };
 
 export type AdUserData = {
