@@ -881,10 +881,15 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
-  username: "",
-  date: "",
-  reason: "",
-  result: "",
+  contact_date: "",
+  contacted_by: "",
+  method_of_contact: "",
+  contact_type: "",
+  spoke_to: "",
+  regarding: "",
+  outcome: "",
+  comments: "",
+  protocol_status: "",
 };
 export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
