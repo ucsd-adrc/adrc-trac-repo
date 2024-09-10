@@ -186,11 +186,11 @@ export function ProtocolAssignedColumns({
       header: "Status",
       cell: (info) => {
         const status = info.row.original.subject_referred_status_combo;
-        const invalid = info.row.original.data_age_month >= 6 && status === "PENDING";
+        const valid = info.row.original.valid;
         return (
           <div className="group relative inline-block">
             <span className="cursor-pointer">{status}</span>
-            {invalid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>}
+            {!valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>}
           </div>
         );
       },
