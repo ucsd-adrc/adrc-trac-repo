@@ -10,12 +10,13 @@ export const CommunicationsLogPopup: React.FC<{
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <FormField
         inputType="date"
-        labelName="contact date"
+        labelName="contact_date"
         labelPrompt="Contact Date/Time"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
         onBlur={changeHandler}
+        defaultValue={rowData.contact_date}
       />
       <Dropdown
         labelName="contacted_by"
@@ -25,7 +26,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.contacted_by}
       />
       <Dropdown
         labelName="method_of_contact"
@@ -35,7 +36,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.method_of_contact}
       />
       <Dropdown
         labelName="contact_type"
@@ -45,7 +46,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.contact_type}
       />
       <Dropdown
         labelName="spoke_to"
@@ -55,7 +56,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.spoke_to}
       />
       <FormField
         inputType="text"
@@ -65,6 +66,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="shadow-sm border text-sm"
         className="flex flex-row"
         onBlur={changeHandler}
+        defaultValue={rowData.regarding}
       />
       <Dropdown
         labelName="outcome"
@@ -74,7 +76,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.outcome}
       />
       <FormField
         inputType="textarea"
@@ -84,6 +86,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="shadow-sm border text-sm"
         className="flex flex-row"
         onBlur={changeHandler}
+        defaultValue={rowData.comments}
       />
       <Dropdown
         labelName="protocol_status"
@@ -93,7 +96,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
-        byID
+        defaultValue={rowData.protocol_status}
       />
     </div>
   );

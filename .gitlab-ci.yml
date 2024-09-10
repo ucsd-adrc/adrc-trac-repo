@@ -14,7 +14,19 @@ api:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:
         - adrc-db/**/*.go
-
+sql-lint:
+  image: 
+    name: sqlfluff/sqlfluff:3.1.1
+    entrypoint: [""]
+  stage: build
+  tags:
+    - build
+  script:
+    - cd adrc-db/sql && sqlfluff lint .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
+      changes:
+        - adrc-db/**/*.sql
 web:
   image: docker:25.0.5
   stage: build
