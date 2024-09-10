@@ -12,12 +12,12 @@ import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
-  const [contactType, setContactType] = useState("Subject");
-  const prevContactType = useRef<string>("Subject");
+  const [contactType, setContactType] = useState("Participant");
+  const prevContactType = useRef<string>("Participant");
   const firstUpdate = useRef<boolean>(true);
   const [reload, setReload] = useState(true);
   const contacts = useRef<{ [key: string]: ContactsData }>({
-    Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+    Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
     "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
   });
@@ -34,7 +34,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   useEffect(() => {
     (async () => {
       contacts.current = {
-        Subject: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
+        Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
         "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
       };
@@ -45,7 +45,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       contactsInfo.forEach((contact) => {
-        updateContacts(contact.contact_type === "Autopsy Contact" ? "Autopsy Contact" : contact.contact_type, contact);
+        updateContacts(contact.contact_type === "Subject" ? "Participant" : contact.contact_type, contact);
       });
 
       setContactsData(contacts.current[contactType]);
@@ -63,12 +63,12 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   }, [contactType]);
 
   const CONTACT_TABS = {
-    Subject: () => (
+    Participant: () => (
       <PopupWindow
         SetReload={setReload}
         subjectID={subjectID}
         reload={reload}
-        state={"Subject"}
+        state={"Participant"}
         currContacts={contactsData}
         changeHandler={changeHandler}
       />
@@ -99,7 +99,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   return (
     <div className="my-5 mt-[300px] space-y-5">
       <Navigator<ALLOWED_CONTACTS_TABS>
-        defaultTab={"Subject"}
+        defaultTab={"Participant"}
         reloadTab="Contacts"
         tabMappings={CONTACT_TABS}
         className="w-full bg-transparent px-5"
@@ -317,10 +317,10 @@ export function PopupWindow({
                     className="flex-2 flex justify-end align-bottom"
                   />
 
-                  {state !== "Subject" && (
+                  {state !== "Participant" && (
                     <Dropdown
                       labelName="live_with_subject"
-                      labelPrompt="Living with subject"
+                      labelPrompt="Living with participant"
                       labelStyles="w-[10rem] text-sm pr-3"
                       datalist={Object.values(ENUM_YES_NO)}
                       defaultValue={Number(currContacts["live_with_subject"])}

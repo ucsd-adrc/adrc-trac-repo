@@ -6,24 +6,12 @@ import { getDataByID } from "@/lib/functions";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
-import { useAuthContext } from "@/app/contexts";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
   const [open, setOpen] = useState(false);
   const [communicationsLogData, setCommunicationsLogData] = useState<CommunicationsLogData[]>([]);
   const [defaultCommunicationsLogData, setDefaultCommunicationsLogData] =
     useState<CommunicationsLogData>(DefaultCommunicationsLogData);
-  const { shibData } = useAuthContext();
-
-  useEffect(() => {
-    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
-    for (let att of attributes) {
-      if (att.name === "ADUSERNAME") {
-        setDefaultCommunicationsLogData({ ...defaultCommunicationsLogData, username: att.values[0] });
-        break;
-      }
-    }
-  }, []);
 
   useEffect(() => {
     getDataByID<CommunicationsLogData>(subjectID, ENDPOINTS.communications_log, DefaultCommunicationsLogData).then(

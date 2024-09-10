@@ -102,13 +102,13 @@ export default function SubjectReports() {
     <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="reportTitle" className="px-5">
         <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
-          <h1 className="pl-8 text-white">Subject Reports</h1>
+          <h1 className="pl-8 text-white">Participant Reports</h1>
           <hr className="mx-8 flex-1 border-2 border-white" />
         </div>
       </section>
       <section id="reportNav" className="flex justify-around">
         <div className="inline-block pl-8 pr-8 text-black">
-          <h2 className="pl-2">Subject</h2>
+          <h2 className="pl-2">Participant</h2>
           <hr className="m-2 w-64 flex-auto border-2 border-black" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] ">
             <div className="gap-4 space-y-4 whitespace-nowrap p-2">

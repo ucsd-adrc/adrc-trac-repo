@@ -1,3 +1,4 @@
+import { cookies } from "next/dist/client/components/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
@@ -64,6 +65,16 @@ export async function PATCH(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+    try {
+        const { pathname } = new URL(request.url);
+        if (/^\/api\/logout$/.test(pathname)) {
+            LogOut()
+            return NextResponse.json({ msg: "Successfully cleared cookies" }, { status: 200 })
+        }
+    } catch (error) {
+        return NextResponse.json({ error: error }, { status: 500 })
+    }
+
     const targetUrl = resolveURL(request);
 
     const res = await fetch(targetUrl, {
@@ -75,4 +86,11 @@ export async function DELETE(request: NextRequest) {
 
     const data = await res.json();
     return NextResponse.json(data, { status: res.status });
+}
+
+function LogOut() {
+    const cookiesStore = cookies()
+    cookiesStore.getAll()
+        .filter(({ name }) => /(_saml_idp)|(_shibsession_)/.test(name))
+        .forEach((cookie) => cookiesStore.set({ ...cookie, expires: 0 }))
 }
