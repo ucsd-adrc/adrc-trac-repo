@@ -96,6 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsReadonlyTab,
         authPages,
         shibData,
+        adUserName,
       }}
     >
       {children}

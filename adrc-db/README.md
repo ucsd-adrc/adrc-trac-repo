@@ -150,6 +150,32 @@ TODO: fill out
 [1]: https://stackoverflow.com/questions/68544611/what-is-the-purpose-of-go-mod-vendor-command
 [2]: https://stackoverflow.com/questions/19998250/proper-package-naming-for-testing-with-the-go-language
 
+## Linting and Formatting SQL Files
+There are 2 services in the `docker-compose.yml` file called: `sql-lint` and `sql-fix`.
+
+The `sql-lint` service will run `sqlfluff` on all of the SQL files (excluding dump files).
+
+`sqlfluff` will print out any possible errors (includes styling) in the SQL file that need to be fixed. Use this tool to ensure that
+the you write SQL with the corrct syntax.
+
+`sql-fix` will attempt for fix any autofixable errors found by `sqlfluff`. Both services use `sqlfluff`.
+
+NOTE: After running, `sql-fix`, please run `sql-lint` again to ensure that the errors are gone. You have need to
+manually fix the files if they are not autofixable
+
+### How to Run
+
+For `sql-lint`
+
+```bash
+docker comopse run --rm sql-lint
+```
+
+For `sql-fix`
+```bash
+docker comopse run --rm sql-fix
+
+```
 
 ### Run locally using Air
 1. Install [Air](https://github.com/cosmtrek/air)

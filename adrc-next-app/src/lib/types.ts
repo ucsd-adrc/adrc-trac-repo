@@ -940,10 +940,15 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
-  username: "",
-  date: "",
-  reason: "",
-  result: "",
+  contact_date: "",
+  contacted_by: "",
+  method_of_contact: "",
+  contact_type: "",
+  spoke_to: "",
+  regarding: "",
+  outcome: "",
+  comments: "",
+  protocol_status: "",
 };
 export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
@@ -1046,15 +1051,17 @@ export type AuthContext = {
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
+  adUserName: string;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
+  adUserName: "",
 };
 
 export type AdUserData = {

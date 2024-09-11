@@ -1,11 +1,11 @@
 CREATE OR REPLACE VIEW adrc.qry_subjects_contacts_list AS (
     SELECT
-        A.adrc_long_id,
-        C.*
-    FROM adrc.tbl_subject_contacts_list AS A
-	LEFT JOIN adrc.tbl_subject AS B
-	ON A.adrc_long_id = B.adrc_long_id
-    LEFT JOIN adrc.tbl_subject_contacts AS C 
-    ON B.id = C.subject_id
-    WHERE C.contact_type = 'Subject' OR C.contact_type = 'Informant'
+        a.adrc_long_id,
+        c.*
+    FROM adrc.tbl_subject_contacts_list AS a
+    LEFT JOIN adrc.tbl_subject AS b
+        ON a.adrc_long_id = b.adrc_long_id
+    LEFT JOIN adrc.tbl_subject_contacts AS c
+        ON b.id = c.subject_id
+    WHERE c.contact_type = 'Subject' OR c.contact_type = 'Informant'
 )
