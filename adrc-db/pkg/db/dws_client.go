@@ -14,6 +14,7 @@ SELECT
     tbl_subject.dob,
     tbl_subject.dod,
     (tbl_subject.dod - tbl_subject.dob) / 365 AS age,
+    (SELECT MAX(yr_in_study) FROM tbl_visits WHERE subject_id = tbl_subject.id) AS yr_in_study,
     tbl_visits.exam_date AS exam_date,
     tbl_visits.psych_date AS last_psych_date,
     COALESCE(tbl_subject.last_dx, tbl_subject_screen.contact_dx) AS last_diagnosis,
