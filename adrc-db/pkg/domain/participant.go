@@ -12,6 +12,7 @@ type Participant struct {
 	DateOfBirth                                              NullDate   `json:"dob" validate:"omitempty"`
 	DateOfDeath                                              NullDate   `json:"dod" validate:"omitempty"`
 	Age                                                      NullInt64  `json:"age"`
+	YrInStudyLast                                       	 NullInt64  `json:"yr_in_study"`
 	EducationLevel                                           NullString `json:"education_level"`
 	Hispanic                                                 NullString `json:"hispanic"`
 	CountryOfOrigin                                          NullString `json:"demographic_country_origin"`
