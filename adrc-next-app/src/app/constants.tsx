@@ -122,13 +122,13 @@ export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]>
 
 export const SUBJECT_TABS_WIP_MAP = {
   "": false,
-  Contacts: true,
-  Demographics: true,
+  Contacts: false,
+  Demographics: false,
   "Medical Hx": false,
-  "Cognitive Profile": true,
-  Registry: true,
-  Longitudinal: true,
-  Procedure: true,
+  "Cognitive Profile": false,
+  Registry: false,
+  Longitudinal: false,
+  Procedure: false,
   "Protocols Assigned": false,
   Recruitment: false,
 } as const;
