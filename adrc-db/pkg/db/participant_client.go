@@ -16,6 +16,7 @@ SELECT
 	subject.middle_name,
 	subject.dob,
 	(dod-dob)/365                        AS age,
+    (SELECT MAX(yr_in_study) FROM tbl_visits WHERE subject_id = subject.id) AS yr_in_study,
 	subject.dod,
 	subject.demographic_country_origin,
     subject.hispanic,
