@@ -223,19 +223,26 @@ export function useChangeHandler<Data extends { id: number }>(
   return [data, setData, changeHandler];
 }
 
+/**
+ * Custom hook that handles post request for Professional Contacts page.
+ *
+ * @template Data - The type of data being handled by the hook.
+ * @param initialData - The data to initialize Internal data state to.
+ * @param endpoint - The endpoint for making API requests.
+ * @returns - [data, setData, postHandler]
+ */
 
-
-export function usePostHandler<Data extends { id?: number }>(
+export function usePostHandler<Data extends { id?: number; }>(
   initialData: Data,
   endpoint: string,
 ): [
   Data,
   Dispatch<SetStateAction<Data>>,
-  () => void
+  (apiData: Data) => void 
 ] {
   const [data, setData] = useState(initialData);
-  const postHandler = () => {
-    // Make a POST request to create a new resource
+
+  const postHandler = (apiData: Data) => {
     const request = new Request(
       endpoint,
       {
@@ -243,7 +250,7 @@ export function usePostHandler<Data extends { id?: number }>(
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(apiData), 
       }
     );
 
@@ -262,7 +269,7 @@ export function usePostHandler<Data extends { id?: number }>(
       .then((responseData) =>
         responseData.id
           ? setData({
-              ...data,
+              ...apiData, 
               id: (responseData as { id: number }).id,
             })
           : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
@@ -271,8 +278,6 @@ export function usePostHandler<Data extends { id?: number }>(
 
   return [data, setData, postHandler];
 }
-
-
 
 /**
  * Custom hook that manages the state of an index value and updates the URL query parameter.

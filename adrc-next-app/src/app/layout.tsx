@@ -5,6 +5,7 @@ import Titlebar from "@/components/ui/titlebar";
 import { Toaster } from "sonner";
 import { DataContextProvider } from '@/contexts/DataContext';
 import { AuthProvider } from "./contexts";
+import { ContactProvider } from "@/contexts/ContactContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,8 +20,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <AuthProvider>
           <DataContextProvider>
+            <ContactProvider>
             <Titlebar />
             <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+            </ContactProvider>
           </DataContextProvider>
         </AuthProvider>
         <Toaster richColors visibleToasts={9} closeButton position="top-right" pauseWhenPageIsHidden />

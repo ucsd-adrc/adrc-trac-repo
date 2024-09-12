@@ -6,6 +6,7 @@ import { StaffData, DefaultStaffData } from "@/lib/types";
 
 interface DataContextType {
   staffList: StaffData[];
+  setStaffList: (staffList: StaffData[]) => void;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -23,7 +24,7 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, []);
 
   return (
-    <DataContext.Provider value={{ staffList }}>
+    <DataContext.Provider value={{ staffList, setStaffList }}>
       {children}
     </DataContext.Provider>
   );
