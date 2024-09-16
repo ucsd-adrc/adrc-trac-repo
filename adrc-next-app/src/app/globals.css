@@ -58,6 +58,9 @@
   input:invalid {
     @apply border-2 border-red-500 bg-red-200
   }
+  select:invalid {
+    @apply border-2 border-red-500 bg-red-200
+  }
 }
 
 @layer components {
