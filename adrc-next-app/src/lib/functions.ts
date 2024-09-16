@@ -6,12 +6,12 @@ import { NamedData, StaffData } from "./types";
 
 export function convertToCSV(arr: Object[]) {
   const headerContent = Object.keys(arr[0]) + "\r\n";
-  const headerLength =  Object.keys(arr[0]).length;
+  const headerLength = Object.keys(arr[0]).length;
   const errorLists: String[] = []
   const dataContent = arr
     .slice(1)
     .map((obj, index) => {
-      if(!obj) return;
+      if (!obj) return;
       const values = Object.values(obj);
       const commaJoined = values.join(",")
       if (values.length !== headerLength) {
@@ -20,7 +20,7 @@ export function convertToCSV(arr: Object[]) {
       return commaJoined;
     })
     .join("\r\n");
-  
+
   if (errorLists.length > 0) {
     console.error(errorLists);
     throw new Error(`Found ${errorLists.length} rows with incorrect number of columns in output CSV.`)

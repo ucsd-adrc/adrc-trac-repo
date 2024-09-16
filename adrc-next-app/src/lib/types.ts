@@ -817,6 +817,29 @@ export const DefaultSubjectLabMri = {
   subject_referred_status_date: "",
 };
 
+export const DefaultMailingData = {
+  contact_type: "",
+  adrc_long_id: "",
+  last_name: "",
+  first_name: "",
+  contact_last_name: "",
+  contact_first_name: "",
+  middle_name: "",
+  salutation: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  is_mailing_address_combo: "",
+  subject_status: "",
+  demographic_language_1: "",
+  demographic_language_2: "",
+  demographic_language_testing: "",
+  demographic_language_caregiver: "",
+  email_primary: "",
+};
+
 export const DefaultEmailData = {
   email_primary: "",
   subject_id: "",
