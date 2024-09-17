@@ -5,9 +5,9 @@ INSERT INTO adrc.tbl_recruitment
     subject_id
 )
 SELECT
-    src.create_date         AS create_date,
-    src.create_by           AS create_by,
-    src.subject_rec_id      AS subject_id
+    src.create_date,
+    src.create_by,
+    src.subject_rec_id AS subject_id
 FROM transfer.tbl_recruitment AS src
 ORDER BY src.subject_rec_id;
 

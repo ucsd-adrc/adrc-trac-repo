@@ -18,9 +18,17 @@ const QueryConsentAutopsy = "/qry_consent_autopsy"
 const QueryBeataAlgorithmRoute = "/qry_beata_algorithm"
 const QuerySubjectLabLPRoute = "/qry_subject_lab_lp"
 const QuerySubjectLabMri = "/qry_subject_lab_mri"
-const QuerySubjectLabPetRoute = "/qry_subject_lab_pet"
+const QuerySubjectLabPet = "/qry_subject_lab_pet"
+const QueryMailingList = "/qry_mailing_list"
+const QueryMailingListHispanic = "/qry_mailing_list_hispanic"
 const QueryNeuroNotInSDSCRoute = "/qry_neuro_not_entered_at_sdsc"
 const QueryOldPendingProtocols = "/qry_old_pending_protocols"
+const QueryEmailingListActive = "/qry_emailing_list_active"
+const QueryEmailingList = "/qry_emailing_list"
+const QueryEmailingListEBlastsOK = "/qry_emailing_list_eblasts_ok"
+const QueryEmailingListEBlastsOKNoLong = "/qry_emailing_list_eblasts_ok_no_long"
+const QueryEmailingStaff = "/qry_emailing_staff"
+const QuerySubjectContactsList = "/qry_subjects_contacts_list"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
@@ -58,7 +66,13 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 
 func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
 	var results []T
-	if err := handler.queryClient.ReadAll(&results); err != nil {
+	queryType, statusOk := r.Context().Value("queryType").(string)
+
+	if !statusOk || queryType == "" {
+		queryType = "any"
+	}
+
+	if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
 		if err == sql.ErrNoRows {
 			render.Render(w, r, domain.GetQueryRenderer[T](results))
 			return

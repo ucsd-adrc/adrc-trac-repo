@@ -29,7 +29,7 @@ type SubjectReferred struct {
 	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
 	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
 	ConsentDate            NullDate   `tbl:"tbl_subject_referred" json:"consent_date"`
-	DataAgeMonth           NullInt64  `tbl:"tbl_subject_referred" json:"data_age_month" validate:"omitempty"`
+	Valid                  Bool       `json:"valid" validate:"omitempty"`
 }
 
 type SubjectReferredAccessor interface {

@@ -118,8 +118,21 @@ services:
       NEXT_CONTAINER: adrc-web
       NEXT_PORT: ${NEXT_PORT}
     volumes:
+      - shib_data:/etc/shibboleth
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
-      - ./adrc-server/shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
       - ./adrc-server/certs/:/adrc/tls
       - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
       - ./adrc-server/apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
+
+  sql-lint:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: lint .
+    volumes:
+      - ./adrc-db/sql:/sql
+  sql-fix:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: fix .
+    volumes:
+      - ./adrc-db/sql:/sql
+volumes:
+  shib_data:

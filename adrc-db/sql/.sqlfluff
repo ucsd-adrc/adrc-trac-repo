@@ -1,0 +1,5 @@
+[sqlfluff]
+rules = core
+dialect = postgres
+max_line_length = 145
+exclude_rules = RF01
