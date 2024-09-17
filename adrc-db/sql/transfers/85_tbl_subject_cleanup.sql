@@ -5,4 +5,4 @@
 --          is created, this update statement cleans up all values. 
 
 UPDATE adrc.tbl_subject
-set demographic_last_agreement_update_date = NULL;
+SET demographic_last_agreement_update_date = NULL;

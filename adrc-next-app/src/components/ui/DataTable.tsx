@@ -19,7 +19,7 @@ import React from "react";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
 import { useAuthContext } from "@/app/contexts";
 
-export default function DataTable<TData extends { id: number }>({
+export default function DataTable<TData extends { id: number; valid?: boolean }>({
   initialData,
   columns,
   endpoint,
@@ -246,7 +246,13 @@ export default function DataTable<TData extends { id: number }>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map((row) => (
-            <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
+            <TableRow
+              ref={rowRef}
+              key={row.id + editedRows[row.id] + row.original.id}
+              className={
+                row.original.valid != undefined && !row.original.valid ? "bg-red-200" : "" + " hover:bg-slate-200"
+              }
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id + cell.getValue()}
