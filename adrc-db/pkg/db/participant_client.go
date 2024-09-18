@@ -31,10 +31,6 @@ SELECT
     contact.contact_type,
     contact.email_primary,
     contact.email_secondary,
-    contact.tel_home,
-    contact.tel_work,
-    contact.tel_mobile,
-    contact.preferred_phone,
     screen.ms_stroke,
     screen.ms_stroke_memo,
     screen.ms_cancer,
@@ -75,12 +71,7 @@ SELECT
     visits.cs_date,
     visits.cs_immediate_recall,
     visits.cs_delayed_recall,
-    visits.source_protocol,
-    visits.subjective_complaint_date,
-    visits.subjective_complaint,
-    visits.cog_comment,
-    visits.moca_mis,
-    visits.t_moca
+    visits.source_protocol
 FROM %s AS subject
 LEFT JOIN %s AS recruitment ON subject.id = recruitment.subject_id
 LEFT JOIN %s AS contact ON subject.id = contact.subject_id
