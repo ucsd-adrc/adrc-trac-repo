@@ -69,7 +69,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto mt-[270px]">
+    <main className="mt-[270px] min-w-[640px] sm:overflow-auto">
       <div className="my-5 rounded lg:flex">
         <div id="Left Condition Block" className="flex-1 rounded  border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 flex flex-row gap-3">
@@ -93,7 +93,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 {field.defaultValue !== "" ? (
                   <FormField
                     className="grid flex-1"
-                    inputType="text"
+                    inputType="textarea"
                     labelName={field.defaultValue}
                     labelPrompt=""
                     labelStyles="w-[1rem] text-sm"
@@ -129,7 +129,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   />
                   <FormField
                     className="grid flex-1"
-                    inputType="text"
+                    inputType="textarea"
                     labelName="ad_disease_modifying_memo"
                     labelPrompt=""
                     labelStyles="w-[1rem]"
@@ -154,7 +154,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   />
                   <FormField
                     className="grid flex-1"
-                    inputType="text"
+                    inputType="textarea"
                     labelName="ad_symptomatic_memo"
                     labelPrompt=""
                     labelStyles="w-[1rem]"
@@ -188,7 +188,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 />
                 <FormField
                   className="grid flex-1"
-                  inputType="text"
+                  inputType="textarea"
                   labelName="procedure_agree_consent_lumbar_puncture_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
@@ -210,7 +210,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 />
                 <FormField
                   className="grid flex-1"
-                  inputType="text"
+                  inputType="textarea"
                   labelName="procedure_agree_consent_imaging_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
@@ -232,7 +232,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 />
                 <FormField
                   className="grid flex-1"
-                  inputType="text"
+                  inputType="textarea"
                   labelName="procedure_agree_consent_pet_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
@@ -258,7 +258,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
               />
               <FormField
-                inputType="text"
+                inputType="textarea"
                 labelName="adhx_comment"
                 labelPrompt="Family Hx Details:"
                 labelStyles="w-[16rem] text-sm "
