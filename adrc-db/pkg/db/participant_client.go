@@ -71,7 +71,10 @@ SELECT
     visits.cs_date,
     visits.cs_immediate_recall,
     visits.cs_delayed_recall,
-    visits.source_protocol
+    visits.source_protocol,
+    visits.cog_comment,
+    visits.moca_mis,
+    visits.t_moca
 FROM %s AS subject
 LEFT JOIN %s AS recruitment ON subject.id = recruitment.subject_id
 LEFT JOIN %s AS contact ON subject.id = contact.subject_id
