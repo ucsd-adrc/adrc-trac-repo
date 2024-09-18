@@ -96,6 +96,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     inputType="textarea"
                     labelName={field.defaultValue}
                     labelPrompt=""
+                    rows={1}
                     labelStyles="w-[1rem] text-sm"
                     defaultValue={SubjectMedicalData[field.defaultValue as keyof typeof SubjectMedicalData]}
                     onBlur={changeHandler}
@@ -132,6 +133,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     inputType="textarea"
                     labelName="ad_disease_modifying_memo"
                     labelPrompt=""
+                    rows={1}
                     labelStyles="w-[1rem]"
                     defaultValue={SubjectMedicalData["ad_disease_modifying_memo"]}
                     onBlur={changeHandler}
@@ -156,6 +158,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                     className="grid flex-1"
                     inputType="textarea"
                     labelName="ad_symptomatic_memo"
+                    rows={1}
                     labelPrompt=""
                     labelStyles="w-[1rem]"
                     defaultValue={SubjectMedicalData["ad_symptomatic_memo"]}
@@ -191,11 +194,12 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   inputType="textarea"
                   labelName="procedure_agree_consent_lumbar_puncture_note"
                   labelPrompt=""
+                  rows={1}
                   labelStyles="w-[1rem]"
                   defaultValue={SubjectMedicalData["procedure_agree_consent_lumbar_puncture_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  inputStyles="text-sm border shadow-sm"
+                  inputStyles="text-sm border shadow-sm "
                 />
               </div>
               <div className="flex gap-11">
@@ -212,6 +216,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   className="grid flex-1"
                   inputType="textarea"
                   labelName="procedure_agree_consent_imaging_note"
+                  rows= {1}
                   labelPrompt=""
                   labelStyles="w-[1rem]"
                   defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}
@@ -236,6 +241,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="procedure_agree_consent_pet_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
+                  rows={1}
                   defaultValue={SubjectMedicalData["procedure_agree_consent_pet_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
@@ -260,8 +266,9 @@ export function Medical({ subject_id }: { subject_id: number }) {
               <FormField
                 inputType="textarea"
                 labelName="adhx_comment"
+                rows={1}
                 labelPrompt="Family Hx Details:"
-                labelStyles="w-[16rem] text-sm "
+                labelStyles="w-[16rem] text-sm"
                 defaultValue={SubjectMedicalData["adhx_comment"]}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}
