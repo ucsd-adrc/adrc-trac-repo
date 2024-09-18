@@ -29,7 +29,7 @@ export default function Dropdown({
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
-      <select
+      <select required
         name={labelName}
         id={labelName}
         className={
@@ -39,21 +39,12 @@ export default function Dropdown({
           " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
-            : "")
+            : "") +
+          (!isValid ? "border-red-500" : "")
         }
         placeholder={placeholder}
         value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
-        onInput={(e) => {
-          const currTarget = e.currentTarget;
-          const isValid = Object.values(datalist).includes(String(defaultValue))
-          if (!isValid) {
-            currTarget.setCustomValidity("Invalid input");
-          } else {
-            currTarget.setCustomValidity("");
-          }
-          currTarget.reportValidity();
-        }}
       >
         {Object.entries(datalist).map(([id, val], _) => (
           <option key={id} value={byID ? Number(id) : val}>
