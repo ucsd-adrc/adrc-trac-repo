@@ -1,5 +1,5 @@
 import { useAuthContext } from "@/app/contexts";
-import { cn } from "@/lib/utils";
+import { cn, formatPhoneNumber } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
   FocusEventHandler,
@@ -10,7 +10,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-
+import validator from "validator";
 export default function FormField({
   labelName,
   labelPrompt,
@@ -177,6 +177,27 @@ export default function FormField({
       onBlur(e);
     }
   };
+
+  const handleBlur: FocusEventHandler<HTMLInputElement> = (e) => {
+    if (inputType === "tel") {
+      if (phoneError === null) {
+        e.target.value = formatPhoneNumber(e.target.value as string);
+      }
+    }
+
+    if (onBlur) {
+      onBlur(e);
+    }
+  };
+
+  function formatDefaultValueForInput(
+    defaultValue: string | number | readonly string[],
+    inputType: string,
+  ): string | number | readonly string[] {
+    if (inputType === "date") return (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "");
+
+    return defaultValue;
+  }
 
   return (
     <label className={className ? className : "flex flex-col gap-2"}>

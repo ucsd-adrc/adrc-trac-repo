@@ -36,6 +36,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
   }, [setRecruitmentData, subjectID]);
 
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
   const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
 
   const clinicianSearchList = useMemo(
