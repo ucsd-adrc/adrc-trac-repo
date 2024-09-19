@@ -122,7 +122,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <Text style={styles.label}>Last MRI:</Text>
           <Text style={styles.inputBox}>{data.last_mri}</Text>
           <Text style={[styles.label, { paddingLeft: "5" }]}>MRI Protocol:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.mri_protocol_title}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "25" }]}>
@@ -143,7 +143,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <Text style={styles.label}>Last LP:</Text>
           <Text style={styles.inputBox}>{data.last_lp}</Text>
           <Text style={[styles.label, { paddingLeft: "5" }]}>LP Protocol:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.inputBox}>{data.lp_protocol_title}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "25" }]}>
@@ -154,23 +154,42 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           </Text>
         </View>
 
-        {/* Section 8: PET */}
+        {/* Section 8.1: PET Amyloid*/}
         <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to PET:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_pet}</Text>
+          <Text style={styles.label}>Agree to PET Amyloid:</Text>
+          <Text style={styles.inputBox}>{data.agree_to_pet_amy}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Last PET:</Text>
-          <Text style={styles.inputBox}>{data.last_pet}</Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Protocol:</Text>
-          <Text style={styles.inputBox}></Text>
+          <Text style={styles.label}>Last PET Amyloid:</Text>
+          <Text style={styles.inputBox}>{data.last_pet_amy}</Text>
+          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Amyloid Protocol:</Text>
+          <Text style={styles.inputBox}>{data.pet_amy_protocol_title}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra PET:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>{data.demographic_procedure_agree_consent_pet_note}</Text>
+          <Text style={[styles.label]}>Contra PET Amyloid:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet_amy}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>{data.pet_amy_note}</Text>
+        </View>
+
+        {/* Section 8.2: PET Tau*/}
+        <View style={[styles.row, { marginBottom: "0" }]}>
+          <Text style={styles.label}>Agree to PET Tau:</Text>
+          <Text style={styles.inputBox}>{data.agree_to_pet_tau}</Text>
+        </View>
+
+        <View style={[styles.row, { marginBottom: "0" }]}>
+          <Text style={styles.label}>Last PET Tau:</Text>
+          <Text style={styles.inputBox}>{data.last_pet_tau}</Text>
+          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Tau Protocol:</Text>
+          <Text style={styles.inputBox}>{data.pet_tau_protocol_title}</Text>
+        </View>
+
+        <View style={[styles.row, { marginBottom: "25" }]}>
+          <Text style={[styles.label]}>Contra PET Tau:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet_tau}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>{data.pet_tau_note}</Text>
         </View>
 
         {/* Section 9: Autopsy */}
