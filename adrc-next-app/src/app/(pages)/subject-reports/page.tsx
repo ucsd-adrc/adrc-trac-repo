@@ -13,6 +13,10 @@ import {
   DefaultSubjectLabMri,
   DefaultSubjectLabPet,
   DefaultNeuroNotEnteredAtSDSC,
+  DefaultEmailData,
+  DefaultEmailingStaff,
+  DefaultSubjectsContactsList,
+  DefaultMailingData,
 } from "@/lib/types";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -52,6 +56,49 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.qry_neuro_not_entered_at_sdsc,
       defaultData: DefaultNeuroNotEnteredAtSDSC,
       text: "Neuros not at SDSC",
+    },
+  };
+
+  const MAILING_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_MAILING, DownloadButtonProps<any>>> = {
+    "Mailing List English": {
+      endpoint: ENDPOINTS.mailing_list_english,
+      defaultData: DefaultMailingData,
+      text: "Mailing List English",
+    },
+    "Mailing List Spanish": {
+      endpoint: ENDPOINTS.mailing_list_hispanic,
+      defaultData: DefaultMailingData,
+      text: "Mailing List Spanish",
+    },
+    "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
+      endpoint: ENDPOINTS.email_list_active,
+      defaultData: DefaultEmailData,
+      text: "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes",
+    },
+    "Email List \n consent_contact=Yes": {
+      endpoint: ENDPOINTS.email_list,
+      defaultData: DefaultEmailData,
+      text: "Email List \n consent_contact=Yes",
+    },
+    "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": {
+      endpoint: ENDPOINTS.email_list_eblasts,
+      defaultData: DefaultEmailData,
+      text: "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes",
+    },
+    "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
+      endpoint: ENDPOINTS.email_list_eblasts_no_long,
+      defaultData: DefaultEmailData,
+      text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
+    },
+    "Email List \n Professional Contacts": {
+      endpoint: ENDPOINTS.email_list_staff,
+      defaultData: DefaultEmailingStaff,
+      text: "Email List \n Professional Contacts",
+    },
+    tbl_subject_contacts_list: {
+      endpoint: ENDPOINTS.subject_contacts_list,
+      defaultData: DefaultSubjectsContactsList,
+      text: "tbl_subject_contacts_list",
     },
   };
 

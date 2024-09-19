@@ -64,17 +64,18 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  // for temp popup
   const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    subjectID: number;
     clinicianDropdown: { [key: number]: string };
-  } = { clinicianDropdown: clinicianIdSearchList };
-
+    params: { queryBy: string };
+  } = { subjectID: subjectID, clinicianDropdown: clinicianIdSearchList, params: params };
   const communicationsLogBtn = <CommunicationsLogButton subjectID={subjectID} />;
 
   const downloadFaxSheet = () => {
     const fileName = "2024-Template_Fax_Cover_Sheet.docx";
 
-    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+    const filePath = `/${fileName}`;
 
     const a = document.createElement("a");
     a.href = filePath;

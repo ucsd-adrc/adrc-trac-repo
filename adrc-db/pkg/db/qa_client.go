@@ -14,6 +14,8 @@ const beataAlgorithmViewname = `qry_beata_algorithm`
 const subjectLabLPViewname = `qry_subject_lab_lp`
 const subjectLabMriViewname = `qry_subject_lab_mri`
 const subjectLabPetViewname = `qry_subject_lab_pet`
+const mailingListViewname = `qry_mailing_list`
+const mailingListHispanicViewname = `qry_mailing_list_hispanic`
 const neuroNotEnteredSDSCViewname = `qry_neuro_not_entered_at_sdsc`
 const oldPendingProtocolsname = `qry_old_pending_protocols`
 
@@ -184,6 +186,57 @@ FROM
 	%s
 `, subjectLabMriViewname)
 
+var mailingList = fmt.Sprintf(`
+SELECT
+	contact_type,
+    adrc_long_id,
+    last_name,
+    first_name,
+    last_name AS contact_last_name,
+    first_name AS contact_first_name,
+    middle_name,
+    salutation,
+    address_street1,
+    address_street2,
+    address_city,
+    address_state,
+    address_zip,
+    is_mailing_address_combo,
+    subject_status,
+    demographic_language_1,
+    demographic_language_2,
+    demographic_language_testing,
+    demographic_language_caregiver,
+    email_primary
+FROM
+	%s
+`, mailingListViewname)
+
+var mailingListHispanic = fmt.Sprintf(`
+SELECT
+	contact_type,
+    adrc_long_id,
+    last_name,
+    first_name,
+    last_name AS contact_last_name,
+    first_name AS contact_first_name,
+    middle_name,
+    salutation,
+    address_street1,
+    address_street2,
+    address_city,
+    address_state,
+    address_zip,
+    is_mailing_address_combo,
+    subject_status,
+    demographic_language_1,
+    demographic_language_2,
+    demographic_language_testing,
+    demographic_language_caregiver,
+    email_primary
+FROM
+	%s
+`, mailingListHispanicViewname)
 var neuroNotEnteredSDSC = fmt.Sprintf(`
 SELECT 
 	adrc_long_id, 
@@ -265,6 +318,12 @@ func (client queryClient[T]) ReadAll(dest *[]T) error {
 		query = subjectLabLP
 	case reflect.TypeOf(domain.QrySubjectLabMri{}):
 		query = subjectLabMri
+	case reflect.TypeOf(domain.QryMailingList{}):
+		if queryType == "mailingList" {
+			query = mailingList
+		} else if queryType == "mailingListHispanic" {
+			query = mailingListHispanic
+		}
 	case reflect.TypeOf(domain.QryNeuroNotEnteredAtSDSC{}):
 		query = neuroNotEnteredSDSC
 	case reflect.TypeOf(domain.QryOldPendingProtocols{}):

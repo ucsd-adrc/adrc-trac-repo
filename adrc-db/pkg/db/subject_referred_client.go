@@ -30,6 +30,13 @@ SELECT
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	A.referral_source_combo             AS referral_source_combo,
 	A.consent_date,
+	(CASE 
+		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
+			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 
+			AND A.subject_referred_status_combo = 'PENDING'
+		THEN FALSE
+		ELSE TRUE
+	END)																AS valid,
 	C.referring_clinician_name          AS referring_clinician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
@@ -63,8 +70,13 @@ SELECT
 	COALESCE(A.protocol_key, '')																AS protocol_key,
 	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,
 	A.consent_date,
-	EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
-	+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))			AS data_age_month,			
+	(CASE 
+		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
+			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 
+			AND A.subject_referred_status_combo = 'PENDING'
+		THEN FALSE
+		ELSE TRUE
+	END)																												AS valid,			
 	B.adrc_long_id                         											AS adrc_long_id,
 	B.first_name                        												AS first_name,
 	B.last_name                         												AS last_name

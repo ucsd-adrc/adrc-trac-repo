@@ -535,8 +535,20 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
 	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
-	r.Route(QuerySubjectLabPetRoute, func(r chi.Router) {
+	r.Route(QuerySubjectLabPet, func(r chi.Router) {
 		r.Get("/", qrySubjectLabPetHandler.GetQuery)
+	})
+
+	qryMailingListClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHandler := NewQueryHandler[domain.QryMailingList](qryMailingListClient, validate)
+	r.Route(QueryMailingList, func(r chi.Router) {
+		r.With(setQueryType("mailingList")).Get("/", qryMailingListHandler.GetQuery)
+	})
+
+	qryMailingListHispanicClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHispanicHandler := NewQueryHandler[domain.QryMailingList](qryMailingListHispanicClient, validate)
+	r.Route(QueryMailingListHispanic, func(r chi.Router) {
+		r.With(setQueryType("mailingListHispanic")).Get("/", qryMailingListHispanicHandler.GetQuery)
 	})
 
 	qryNeuroNotEnteredSDSCClient := db.NewQueryClient[domain.QryNeuroNotEnteredAtSDSC](msClient)
