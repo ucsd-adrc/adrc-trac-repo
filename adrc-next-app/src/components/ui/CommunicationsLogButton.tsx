@@ -6,9 +6,10 @@ import { getDataByID } from "@/lib/functions";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
+import { useModal } from "@/contexts/ModalContext";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
-  const [open, setOpen] = useState(false);
+  const { isOpen, openModal, closeModal } = useModal();
   const [communicationsLogData, setCommunicationsLogData] = useState<CommunicationsLogData[]>([]);
   const [defaultCommunicationsLogData, setDefaultCommunicationsLogData] =
     useState<CommunicationsLogData>(DefaultCommunicationsLogData);
@@ -16,26 +17,23 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
   useEffect(() => {
     getDataByID<CommunicationsLogData>(subjectID, ENDPOINTS.communications_log, DefaultCommunicationsLogData).then(
       (responseData) => {
-        // getDataByID returns defaultData if response is empty (useful for form pages)
-        // empty results should be displayed as such by tables though
         if (JSON.stringify(responseData) === JSON.stringify([DefaultCommunicationsLogData])) {
           setCommunicationsLogData([]);
           return;
         }
 
-        // do a deep copy to ensure states track separate references
         setCommunicationsLogData(responseData);
       },
     );
-  }, [subjectID, open]);
+  }, [subjectID]);
 
   return (
     <div>
-      <button className="btn btn-padding w-full text-sm" onClick={() => setOpen(true)}>
+      <button className="btn btn-padding w-full text-sm" onClick={openModal}>
         Communications Log
       </button>
 
-      {open && (
+      {isOpen && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black/80">
           <div className="flex w-fit flex-col items-stretch space-y-3 overflow-auto rounded-md bg-[#DCD2B4] p-4 shadow-lg">
             <div className="flex flex-row">
@@ -43,7 +41,7 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
               <div className="flex grow flex-col items-center">
                 <h2> Communications Log </h2>
               </div>
-              <button title="close" className="self-end rounded-3xl text-black " onClick={() => setOpen(false)}>
+              <button title="close" className="self-end rounded-3xl text-black " onClick={closeModal}>
                 {" "}
                 <XMarkIcon className="h-8" />{" "}
               </button>
@@ -64,3 +62,4 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
     </div>
   );
 }
+

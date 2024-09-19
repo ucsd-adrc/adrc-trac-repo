@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { DataContextProvider } from '@/contexts/DataContext';
 import { AuthProvider } from "./contexts";
 import { ContactProvider } from "@/contexts/ContactContext";
+import { ModalProvider } from "@/contexts/ModalContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <DataContextProvider>
             <ContactProvider>
+              <ModalProvider>
             <Titlebar />
             <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+            </ModalProvider>
             </ContactProvider>
           </DataContextProvider>
         </AuthProvider>
