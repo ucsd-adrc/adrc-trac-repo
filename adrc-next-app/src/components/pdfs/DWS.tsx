@@ -154,10 +154,10 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           </Text>
         </View>
 
-        {/* Section 8.1: PET Amyloid*/}
+        {/* Section 8: PET*/}
         <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to PET Amyloid:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_pet_amy}</Text>
+          <Text style={styles.label}>Agree to PET:</Text>
+          <Text style={styles.inputBox}>{data.agree_to_pet}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "0" }]}>
@@ -165,18 +165,6 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <Text style={styles.inputBox}>{data.last_pet_amy}</Text>
           <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Amyloid Protocol:</Text>
           <Text style={styles.inputBox}>{data.pet_amy_protocol_title}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra PET Amyloid:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet_amy}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>{data.pet_amy_note}</Text>
-        </View>
-
-        {/* Section 8.2: PET Tau*/}
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to PET Tau:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_pet_tau}</Text>
         </View>
 
         <View style={[styles.row, { marginBottom: "0" }]}>
@@ -187,9 +175,9 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         </View>
 
         <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra PET Tau:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet_tau}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>{data.pet_tau_note}</Text>
+          <Text style={[styles.label]}>Contra PET:</Text>
+          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet}</Text>
+          <Text style={[styles.inputBox, { width: "250" }]}>{data.demographic_procedure_agree_consent_pet_note}</Text>
         </View>
 
         {/* Section 9: Autopsy */}

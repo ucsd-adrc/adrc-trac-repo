@@ -9,4 +9,3 @@ SELECT DISTINCT ON (subject_id)
     LAST_VALUE(scanned_date) OVER (PARTITION BY subject_id) AS tau_scanned_date
 FROM adrc.qry_subject_lab_pet
 WHERE adrc.qry_subject_lab_pet.combo_pet_image_type = 'Tau'
-ORDER BY subject_id, scanned_date DESC
