@@ -21,7 +21,7 @@ SET
     procedure_agree_consent_lumbar_puncture_note = src.subject_demographic_procedure_agree_consent_lumbar_puncture_note,
     procedure_agree_consent_imaging_con = src.subject_demographic_procedure_agree_consent_imaging_con,
     procedure_agree_consent_imaging_note = src.subject_demographic_procedure_agree_consent_imaging_note,
-    procedure_agree_consent_amyloid_imaging_con = src.subject_demographic_procedure_agree_consent_amyloid_imaging_con,
+    procedure_agree_consent_pet_imaging_con = src.subject_demographic_procedure_agree_consent_amyloid_imaging_con,
     procedure_agree_consent_pet_note = src.subject_demographic_procedure_agree_consent_pet_note
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;

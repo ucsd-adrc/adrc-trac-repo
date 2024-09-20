@@ -102,12 +102,3 @@ SELECT
     subject_referred_status_combo,
     subject_referred_status_date
 FROM qry_subject_pet;
-
-CREATE OR REPLACE VIEW adrc.qry_subject_lab_pet_full AS
-SELECT
-    a.*,
-    b.demographic_procedure_agree_consent_amyloid_imaging,
-    b.demographic_procedure_agree_consent_amyloid_imaging_con,
-    b.demographic_procedure_agree_consent_pet_note
-FROM adrc.qry_subject_lab_pet AS a
-LEFT JOIN adrc.tbl_subject AS b ON a.subject_id = b.id
