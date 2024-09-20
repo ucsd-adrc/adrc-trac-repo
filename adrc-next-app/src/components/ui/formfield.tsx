@@ -66,7 +66,7 @@ export default function FormField({
   const [emailError, setEmailError] = useState<string | null>(null);
   const [zipCodeError, setZipCodeError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  
+
   const { isReadonlyTab } = useAuthContext();
 
   useEffect(() => {
@@ -109,33 +109,33 @@ export default function FormField({
       </div>
     );
 
-      return (
-        <div className={cn("flex flex-row gap-3", className)}>
-          <div className={labelStyles}>{labelPrompt}</div>
-          <div className="flex flex-wrap gap-5">
-            {inputType == "radio"
-              ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
-                  return valuesList.map(({ label, value, checked }, _) =>
-                    generate_options_map({
-                      key: key,
-                      label: label,
-                      checked: checked,
-                      value: String(value),
-                    }),
-                  );
-                })
-              : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
+    return (
+      <div className={cn("flex flex-row gap-3", className)}>
+        <div className={labelStyles}>{labelPrompt}</div>
+        <div className="flex flex-wrap gap-5">
+          {inputType == "radio"
+            ? Object.entries(radioOptionsMap).map(([key, valuesList], _) => {
+                return valuesList.map(({ label, value, checked }, _) =>
                   generate_options_map({
                     key: key,
                     label: label,
                     checked: checked,
-                    value: String(checked),
+                    value: String(value),
                   }),
-                )}
-          </div>
+                );
+              })
+            : Object.entries(checkOptionsMap).map(([key, { label, checked }], _) =>
+                generate_options_map({
+                  key: key,
+                  label: label,
+                  checked: checked,
+                  value: String(checked),
+                }),
+              )}
         </div>
-      );
-    }
+      </div>
+    );
+  }
 
   const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => {
     if (inputType === "tel") {
@@ -161,7 +161,7 @@ export default function FormField({
         setZipCodeError("Invalid ZIP code");
       }
     }
-   
+
     if (onChange) {
       onChange(e);
     }
@@ -199,69 +199,67 @@ export default function FormField({
   return (
     <label className={className ? className : "flex flex-col gap-2"}>
       <div className={labelStyles}>{labelPrompt}</div>
-      <div className="flex w-full flex-col">
-        {inputType === "textarea" ? (
-          <textarea
-            readOnly={readOnly}
+      {inputType === "textarea" ? (
+        <textarea
+          readOnly={readOnly}
+          name={labelName}
+          rows={rows}
+          className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
+          defaultValue={defaultValue}
+          placeholder={placeholder}
+          onBlur={onBlur}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
+          disabled={isReadonlyTab}
+        />
+      ) : (
+        <>
+          <input
+            ref={inputRef}
+            list={datalistID}
+            type={inputType}
             name={labelName}
-            rows={rows}
-            className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
-            defaultValue={defaultValue}
+            className={
+              "h-6 min-w-0 flex-1 " +
+              (inputStyles ? inputStyles : "") +
+              (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
+            }
+            defaultValue={
+              inputType === "date"
+                ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
+                : formatDefaultValueForInput(defaultValue, inputType)
+            }
+            max={max}
+            min={min}
             placeholder={placeholder}
-            onBlur={onBlur}
-            onChange={onChange}
+            onBlur={handleBlur}
+            onChange={handleChange}
             onKeyDown={onKeyDown}
-            disabled={isReadonlyTab}
-          />
-        ) : (
-          <>
-            <input
-              ref={inputRef}
-              list={datalistID}
-              type={inputType}
-              name={labelName}
-              className={
-                "h-6 min-w-0 flex-1 " +
-                (inputStyles ? inputStyles : "") +
-                (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
-              }
-              defaultValue={
-                inputType === "date"
-                  ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
-                  : formatDefaultValueForInput(defaultValue, inputType)
-              }
-              max={max}
-              min={min}
-              placeholder={placeholder}
-              onBlur={handleBlur}
-              onChange={handleChange}
-              onKeyDown={onKeyDown}
-              onFocus={handleFocus}
-              pattern={pattern}
-              onInput={(e) => {
-                const currTarget = e.currentTarget;
-                if (inputType === "number") {
-                  const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
-                  if (!isValid) {
-                    currTarget.setCustomValidity("Invalid input");
-                  } else {
-                    currTarget.setCustomValidity("");
-                  }
-                  currTarget.reportValidity();
+            onFocus={handleFocus}
+            pattern={pattern}
+            onInput={(e) => {
+              const currTarget = e.currentTarget;
+              if (inputType === "number") {
+                const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+                if (!isValid) {
+                  currTarget.setCustomValidity("Invalid input");
+                } else {
+                  currTarget.setCustomValidity("");
                 }
-              }}
-              disabled={overrideReadonly ? false : disabled || isReadonlyTab}
-              readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
-              defaultChecked={defaultValue.toString().toLowerCase() === "true"}
-            />
-            {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
+                currTarget.reportValidity();
+              }
+            }}
+            disabled={overrideReadonly ? false : disabled || isReadonlyTab}
+            readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
+            defaultChecked={defaultValue.toString().toLowerCase() === "true"}
+          />
+          {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
 
-            {emailError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{emailError}</div>}
+          {emailError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{emailError}</div>}
 
-            {zipCodeError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{zipCodeError}</div>}
-          </>
-        )}
-      </div>
+          {zipCodeError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{zipCodeError}</div>}
+        </>
+      )}
     </label>
   );
 }

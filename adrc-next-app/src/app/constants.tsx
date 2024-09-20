@@ -52,6 +52,8 @@ export const ENDPOINTS = {
   email_list_eblasts_no_long: `${BASE_URL}/qry_emailing_list_eblasts_ok_no_long`,
   email_list_staff: `${BASE_URL}/qry_emailing_staff`,
   subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
+  mailing_list_english: `${BASE_URL}/qry_mailing_list`,
+  mailing_list_hispanic: `${BASE_URL}/qry_mailing_list_hispanic`,
 } as const;
 
 export const COMBOS = {
@@ -122,13 +124,13 @@ export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]>
 
 export const SUBJECT_TABS_WIP_MAP = {
   "": false,
-  Contacts: true,
-  Demographics: true,
+  Contacts: false,
+  Demographics: false,
   "Medical Hx": false,
-  "Cognitive Profile": true,
-  Registry: true,
-  Longitudinal: true,
-  Procedure: true,
+  "Cognitive Profile": false,
+  Registry: false,
+  Longitudinal: false,
+  Procedure: false,
   "Protocols Assigned": false,
   Recruitment: false,
 } as const;
