@@ -5,6 +5,7 @@ import Titlebar from "@/components/ui/titlebar";
 import { Toaster } from "sonner";
 import { AuthProvider } from "./contexts";
 import { ModalProvider } from "@/contexts/ModalContext";
+import { CommunicationsLogModal } from "./(pages)/subjects/CommunicationsLogModal";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Titlebar />
             {/* TODO: form separated from background + borders */}
             <div className="!max-w-screen-3xl !px-0 4xl:container"> {children} </div>
+            <CommunicationsLogModal />
           </ModalProvider>
         </AuthProvider>
         <Toaster richColors visibleToasts={9} closeButton position="top-right" pauseWhenPageIsHidden />
