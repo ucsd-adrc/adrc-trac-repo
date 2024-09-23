@@ -1,12 +1,12 @@
 -- Create the admin role with full privileges
-CREATE ROLE role_admin 
-    NOLOGIN  -- This role is not meant for direct login, but for assignment to users
-    SUPERUSER  -- Gives full superuser rights
-    CREATEDB  -- Allows the role to create databases
-    CREATEROLE  -- Allows the role to create and manage roles
-    INHERIT  -- Role inherits rights from any roles it is granted
-    REPLICATION  -- Allows replication and backups
-    BYPASSRLS;  -- Allows bypassing row-level security policies
+CREATE ROLE role_admin
+NOLOGIN  -- This role is not meant for direct login, but for assignment to users
+SUPERUSER  -- Gives full superuser rights
+CREATEDB  -- Allows the role to create databases
+CREATEROLE  -- Allows the role to create and manage roles
+INHERIT  -- Role inherits rights from any roles it is granted
+REPLICATION  -- Allows replication and backups
+BYPASSRLS;  -- Allows bypassing row-level security policies
 
 -- Step 1: Create the combo table modifier role with NOLOGIN
 CREATE ROLE role_combo_modifier NOLOGIN;
