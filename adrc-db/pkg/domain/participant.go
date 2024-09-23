@@ -12,7 +12,7 @@ type Participant struct {
 	DateOfBirth                                              NullDate   `json:"dob" validate:"omitempty"`
 	DateOfDeath                                              NullDate   `json:"dod" validate:"omitempty"`
 	Age                                                      NullInt64  `json:"age"`
-	YrInStudyLast                                       	 NullInt64  `json:"yr_in_study"`
+	YrInStudyLast                                            NullInt64  `json:"yr_in_study"`
 	EducationLevel                                           NullString `json:"education_level"`
 	Hispanic                                                 NullString `json:"hispanic"`
 	CountryOfOrigin                                          NullString `json:"demographic_country_origin"`
@@ -66,7 +66,6 @@ type Participant struct {
 	Mmse                                                     NullInt64  `tbl:"tbl_visits" json:"mmse"`
 	Cdr_glob                                                 NullInt64  `tbl:"tbl_visits" json:"cdr_glob"`
 	Visit_date                                               NullDate   `tbl:"tbl_visits" json:"visit_date"`
-	Yr_in_study                   							 int64      `tbl:"tbl_visits" json:"yr_in_study"`
 	Lm_date                                                  NullDate   `tbl:"tbl_visits" json:"lm_date"`
 	Lm_immediate_recall                                      NullInt64  `tbl:"tbl_visits" json:"lm_immediate_recall"`
 	Lm_delayed_recall                                        NullInt64  `tbl:"tbl_visits" json:"lm_delayed_recall"`
