@@ -5,7 +5,7 @@ import (
 )
 
 type Staff struct {
-	ID                 int64      `json:"id" validate:"isdefault"`
+	ID                 int64      `json:"id"`
 	CreateDate         NullDate   `json:"create_date" validate:"omitempty"`
 	CreateBy           NullString `json:"create_by" validate:"omitempty"`
 	FirstName          NullString `json:"first_name" validate:"required"`
@@ -42,8 +42,8 @@ type Staff struct {
 	Address1Zip        NullString `json:"address1_zip"`
 	OutreachVisitDate  NullDate   `json:"outreach_visit_date"`
 	VisitNotes         NullString `json:"visit_notes"`
-	Status             NullString `json:"status"`
-	StatusDate         NullDate   `json:"status_date"`
+	Status             NullString `json:"status" validate:"omitempty"`
+	StatusDate         NullDate   `json:"status_date" validate:"omitempty"`
 }
 
 type StaffLookup struct {
@@ -53,6 +53,7 @@ type StaffLookup struct {
 	FirstName   NullString `json:"first_name" validate:"required"`
 	Credentials NullString `json:"credentials"`
 	IsActive    bool       `json:"is_active"`
+	EmailPrimary       NullString `json:"email_primary"`
 }
 
 type StaffAccessor interface {
