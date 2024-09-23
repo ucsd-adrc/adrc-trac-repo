@@ -168,12 +168,12 @@ manually fix the files if they are not autofixable
 For `sql-lint`
 
 ```bash
-docker comopse run --rm sql-lint
+docker compose run --rm sql-lint
 ```
 
 For `sql-fix`
 ```bash
-docker comopse run --rm sql-fix
+docker compose run --rm sql-fix
 
 ```
 

@@ -39,7 +39,7 @@ SELECT
 	A.demographic_procedure_agree_lumbar_puncture,
 	A.demographic_procedure_agree_lumbar_puncture_con,
 	A.demographic_procedure_agree_consent_lumbar_puncture_note,
-	A.demographic_procedure_agree_consent_amyloid_imaging_con,
+	A.demographic_procedure_agree_consent_pet_imaging_con,
 	A.demographic_procedure_agree_consent_pet_note,
 	A.demographic_procedure_agree_consent_saliva,
 	A.demographic_procedure_agree_consent_saliva_con,

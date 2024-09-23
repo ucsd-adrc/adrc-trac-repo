@@ -22,8 +22,8 @@ ADD COLUMN demographic_procedure_agree_consent_imaging_note TEXT,
 ADD COLUMN demographic_procedure_agree_lumbar_puncture VARCHAR(255),
 ADD COLUMN demographic_procedure_agree_lumbar_puncture_con VARCHAR(255),
 ADD COLUMN demographic_procedure_agree_consent_lumbar_puncture_note TEXT,
-ADD COLUMN demographic_procedure_agree_consent_amyloid_imaging VARCHAR(255),
-ADD COLUMN demographic_procedure_agree_consent_amyloid_imaging_con VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_pet_imaging VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_pet_imaging_con VARCHAR(255),
 ADD COLUMN demographic_procedure_agree_consent_pet_note TEXT,
 ADD COLUMN demographic_procedure_agree_consent_saliva VARCHAR(255),
 ADD COLUMN demographic_procedure_agree_consent_saliva_con VARCHAR(255),
@@ -111,8 +111,8 @@ WHEN
     new.demographic_procedure_agree_lumbar_puncture IS NOT NULL OR
     new.demographic_procedure_agree_lumbar_puncture_con IS NOT NULL OR
     new.demographic_procedure_agree_consent_lumbar_puncture_note IS NOT NULL OR
-    new.demographic_procedure_agree_consent_amyloid_imaging IS NOT NULL OR
-    new.demographic_procedure_agree_consent_amyloid_imaging_con IS NOT NULL OR
+    new.demographic_procedure_agree_consent_pet_imaging IS NOT NULL OR
+    new.demographic_procedure_agree_consent_pet_imaging_con IS NOT NULL OR
     new.demographic_procedure_agree_consent_pet_note IS NOT NULL OR
     new.demographic_procedure_agree_consent_saliva IS NOT NULL OR
     new.demographic_procedure_agree_consent_saliva_con IS NOT NULL OR
@@ -134,8 +134,8 @@ demographic_procedure_agree_consent_imaging_note,
 demographic_procedure_agree_lumbar_puncture,
 demographic_procedure_agree_lumbar_puncture_con,
 demographic_procedure_agree_consent_lumbar_puncture_note,
-demographic_procedure_agree_consent_amyloid_imaging,
-demographic_procedure_agree_consent_amyloid_imaging_con,
+demographic_procedure_agree_consent_pet_imaging,
+demographic_procedure_agree_consent_pet_imaging_con,
 demographic_procedure_agree_consent_pet_note,
 demographic_procedure_agree_consent_saliva,
 demographic_procedure_agree_consent_saliva_con,
@@ -156,8 +156,8 @@ WHEN
     old.demographic_procedure_agree_lumbar_puncture IS DISTINCT FROM new.demographic_procedure_agree_lumbar_puncture OR
     old.demographic_procedure_agree_lumbar_puncture_con IS DISTINCT FROM new.demographic_procedure_agree_lumbar_puncture_con OR
     old.demographic_procedure_agree_consent_lumbar_puncture_note IS DISTINCT FROM new.demographic_procedure_agree_consent_lumbar_puncture_note OR
-    old.demographic_procedure_agree_consent_amyloid_imaging IS DISTINCT FROM new.demographic_procedure_agree_consent_amyloid_imaging OR
-    old.demographic_procedure_agree_consent_amyloid_imaging_con IS DISTINCT FROM new.demographic_procedure_agree_consent_amyloid_imaging_con OR
+    old.demographic_procedure_agree_consent_pet_imaging IS DISTINCT FROM new.demographic_procedure_agree_consent_pet_imaging OR
+    old.demographic_procedure_agree_consent_pet_imaging_con IS DISTINCT FROM new.demographic_procedure_agree_consent_pet_imaging_con OR
     old.demographic_procedure_agree_consent_pet_note IS DISTINCT FROM new.demographic_procedure_agree_consent_pet_note OR
     old.demographic_procedure_agree_consent_saliva IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva OR
     old.demographic_procedure_agree_consent_saliva_con IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva_con OR

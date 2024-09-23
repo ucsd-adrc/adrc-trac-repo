@@ -57,9 +57,9 @@ type Participant struct {
 	Demographic_procedure_agree_lumbar_puncture              NullString `json:"demographic_procedure_agree_lumbar_puncture"`
 	Demographic_procedure_agree_lumbar_puncture_con          NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
 	Demographic_procedure_agree_consent_lumbar_puncture_note NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
-	Demographic_procedure_agree_consent_amyloid_imaging      NullString `json:"demographic_procedure_agree_consent_amyloid_imaging"`
+	Demographic_procedure_agree_consent_pet_imaging          NullString `json:"demographic_procedure_agree_consent_pet_imaging"`
 	Demographic_procedure_agree_consent_pet_note             NullString `json:"demographic_procedure_agree_consent_pet_note"`
-	Demographic_procedure_agree_consent_amyloid_imaging_con  NullString `json:"demographic_procedure_agree_consent_amyloid_imaging_con"`
+	Demographic_procedure_agree_consent_pet_imaging_con      NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
 	Drs                                                      NullInt64  `tbl:"tbl_visits" json:"drs"`
 	Moca                                                     NullInt64  `tbl:"tbl_visits" json:"moca"`
 	Mmse                                                     NullInt64  `tbl:"tbl_visits" json:"mmse"`
