@@ -650,7 +650,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             <Text style={styles.consentsLabel}>{/* Consents: */} Agree to PET Scan</Text>
             <View style={styles.inputBox}>
               {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging}</Text>
+              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_imaging}</Text>
             </View>
           </View>
 
@@ -658,7 +658,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             <Text style={styles.consentsLabel}>{/* Consents: */} PET Contraindication</Text>
             <View style={styles.inputBox}>
               {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging_con}</Text>
+              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_imaging_con}</Text>
             </View>
           </View>
         </View>

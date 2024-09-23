@@ -16,9 +16,9 @@ SET
     demographic_procedure_agree_lumbar_puncture = 'Yes',
     demographic_procedure_agree_lumbar_puncture_con = 'Yes',
     demographic_procedure_agree_consent_lumbar_puncture_note = 'Yes',
-    demographic_procedure_agree_consent_amyloid_imaging = 'Yes',
+    demographic_procedure_agree_consent_pet_imaging = 'Yes',
     demographic_procedure_agree_consent_pet_note = 'Yes',
-    demographic_procedure_agree_consent_amyloid_imaging_con = 'Yes'
+    demographic_procedure_agree_consent_pet_imaging_con = 'Yes'
 WHERE id = 101;
 
 INSERT INTO adrc.tbl_subject_contacts (
