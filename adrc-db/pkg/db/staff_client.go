@@ -66,7 +66,8 @@ SELECT
 	middle_name,
 	first_name,
 	credentials,
-	is_active
+	is_active,
+	email_primary
 `
 
 var staffQueryAll = fmt.Sprintf(`%s

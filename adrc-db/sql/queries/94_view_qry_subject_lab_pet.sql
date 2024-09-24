@@ -101,4 +101,4 @@ SELECT
     protocol_title,
     subject_referred_status_combo,
     subject_referred_status_date
-FROM qry_subject_pet
+FROM qry_subject_pet;

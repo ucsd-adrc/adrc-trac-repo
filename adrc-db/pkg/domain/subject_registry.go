@@ -36,8 +36,8 @@ type SubjectRegistry struct {
 	ProcedureAgreeLumbarPuncture                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture" validate:"omitempty"`
 	ProcedureAgreeLumbarPunctureCon             NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con" validate:"omitempty"`
 	ProcedureAgreeConsentLumbarPunctureNote     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
-	ProcedureAgreeConsentAmyloidImaging         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_amyloid_imaging" validate:"omitempty"`
-	ProcedureAgreeConsentAmyloidImagingCon      NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_amyloid_imaging_con" validate:"omitempty"`
+	ProcedureAgreeConsentPetImaging             NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging" validate:"omitempty"`
+	ProcedureAgreeConsentPetImagingCon          NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con" validate:"omitempty"`
 	ProcedureAgreeConsentPetNote                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note" validate:"omitempty"`
 	ProcedureAgreeConsentSaliva                 NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_saliva" validate:"omitempty"`
 	ProcedureAgreeConsentSalivaCon              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_saliva_con" validate:"omitempty"`
