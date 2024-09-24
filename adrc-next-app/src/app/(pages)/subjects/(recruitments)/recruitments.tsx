@@ -34,6 +34,10 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
       ...DefaultRecruitmentInfoData,
       subject_id: subjectID,
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
+
+    getDataByID(subjectID, ENDPOINTS.participant, DefaultParticipantReportData).then((participantData) =>
+      setData(participantData[0]),
+    );
   }, [setRecruitmentData, subjectID]);
 
   const params = useMemo(() => ({ queryBy: "subject" }), []);
