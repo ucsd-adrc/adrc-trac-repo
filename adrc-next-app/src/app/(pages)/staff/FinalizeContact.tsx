@@ -17,6 +17,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { useData } from "@/contexts/DataContext";
 import { useContact } from "@/contexts/ContactContext";
 import validator from "validator";
+import { useAuthContext } from "@/app/contexts";
 
 export default function FinalizeContact() {
   const router = useRouter();
@@ -24,6 +25,7 @@ export default function FinalizeContact() {
   const { contactData, setContactData } = useContact();
 
   const [staffData, setStaffData, postHandler] = usePostHandler<StaffInfoData>(DefaultStaffInfoData, ENDPOINTS.staff);
+  const { adUserName } = useAuthContext();
 
   useEffect(() => {
     if (contactData) {
@@ -207,6 +209,7 @@ export default function FinalizeContact() {
   const convertForAPI = (data: StaffInfoData) => {
     return {
       ...data,
+      create_by: adUserName,
       outreach_visit_date: toRFC3339(data.outreach_visit_date),
       inactive_date: toRFC3339(data.inactive_date),
     };
@@ -220,7 +223,7 @@ export default function FinalizeContact() {
     }
     try {
       const apiData = convertForAPI(staffData);
-      postHandler(apiData);
+      await postHandler(apiData);
 
       const response = await fetch(ENDPOINTS.staff);
       if (!response.ok) throw new Error("Failed to fetch staff list");
