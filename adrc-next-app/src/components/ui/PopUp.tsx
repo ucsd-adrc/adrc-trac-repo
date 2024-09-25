@@ -15,6 +15,7 @@ export function PopUp({
   component,
   componentParams,
   toggleEdit,
+  hasRequiredFields,
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (rowData: any) => void;
@@ -25,10 +26,12 @@ export function PopUp({
   component?: React.FC<any>;
   componentParams?: any;
   toggleEdit?: (rowId: string) => void;
+  hasRequiredFields?: boolean;
 }) {
   type RData = typeof defaultData;
 
   const [rowData, setRowData] = useState<RData>({ ...defaultData, subject_id: subjectID });
+  const [isValid, setIsValid] = useState<boolean | undefined>(hasRequiredFields ? !hasRequiredFields : true);
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
@@ -91,35 +94,40 @@ export function PopUp({
     });
 
     // push changes to db using passed in endpoint's PATCH handler
-    fetch(request)
-      .catch((err) => console.error(err))
-      .then((res) => {
-        if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
-        } else {
-          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
-        }
-        return res ? res.json() : null;
-      })
-      .then((res_data) => {
-        if (res_data) {
-          if ("data" in res_data) {
-            setLocalData({ ...rowData, ...res_data.data });
-          } else if ("id" in res_data) {
-            setLocalData({ ...rowData, id: res_data.id });
+    if (isValid) {
+      fetch(request)
+        .catch((err) => console.error(err))
+        .then((res) => {
+          if (!res?.ok) {
+            console.error(
+              `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
+            );
+          } else {
+            console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
           }
-        } else {
-          setLocalData(rowData);
-        }
-      });
+          return res ? res.json() : null;
+        })
+        .then((res_data) => {
+          if (res_data) {
+            if ("data" in res_data) {
+              setLocalData({ ...rowData, ...res_data.data });
+            } else if ("id" in res_data) {
+              setLocalData({ ...rowData, id: res_data.id });
+            }
+          } else {
+            setLocalData(rowData);
+          }
+        });
 
-    if (toggleEdit !== undefined && rowID) {
-      toggleEdit(rowID.toString());
+      if (toggleEdit !== undefined && rowID) {
+        toggleEdit(rowID.toString());
+      }
+      // Close the popup
+      togglePopup(false);
+      if (hasRequiredFields) {
+        setIsValid(false);
+      }
     }
-    // Close the popup
-    togglePopup(false);
   };
   const cancel = () => {
     if (toggleEdit !== undefined && rowID) {
@@ -144,7 +152,7 @@ export function PopUp({
               <h4> *Customized Component Here* </h4>
             </div>
           ) : (
-            React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
+            React.createElement(component, { changeHandler, rowData, rowID, ...componentParams, isValid, setIsValid })
           )}
           <div className="align-center relative flex flex-row justify-center">
             <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
