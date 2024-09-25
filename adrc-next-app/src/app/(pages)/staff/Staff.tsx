@@ -28,6 +28,7 @@ import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/fu
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useRouter } from "next/navigation";
 import { useAuthContext } from "@/app/contexts";
 
 function SearchBar({
@@ -39,6 +40,19 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
   placeholder?: string;
 }) {
+
+  useEffect(() => {
+    const hasRefreshed = localStorage.getItem('hasRefreshed');
+
+    if (!hasRefreshed) {
+      localStorage.setItem('hasRefreshed', 'true');
+      window.location.reload();
+    }
+    return () => {
+      localStorage.removeItem('hasRefreshed');
+    };
+  }, []);
+
   const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">
@@ -50,7 +64,6 @@ function SearchBar({
     [staffList],
   );
 
-  // handle search for staff name
   const handleSearch = generateSearchHandler({
     searchList: staffList,
     searchNameResolver: getStaffSearchName,
@@ -75,6 +88,9 @@ function SearchBar({
   );
 }
 
+
+
+
 const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLButtonElement>>(
   ({ className, ...props }, ref) => (
     <div className="ml-3 space-y-3">
@@ -87,6 +103,7 @@ const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLBut
     </div>
   ),
 );
+
 ADRCPhoneListButton.displayName = "Button";
 
 const StaffInfo = ({ staffId }: { staffId: number }) => {
@@ -104,8 +121,6 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
       setStaffData(staffInfo[0]);
     })();
   }, [staffId, setStaffData]);
-
-  console.log(staffData);
 
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
@@ -499,7 +514,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   useEffect(() => setIsReadonlyTab(false), [setIsReadonlyTab]);
 
   useEffect(() => {
-    console.log(staffList[currIndex]);
     setData(staffList[currIndex]);
   }, [currIndex, staffList]);
 
@@ -518,13 +532,21 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     })();
   }, [data.id, setStaffData]);
 
+  const router = useRouter();
+
+  const addContactHandler = () => {
+    router.push("/staff?page=add-contact");
+  };
+
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
       <div className="mx-80 flex flex-row items-center gap-8">
         <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
         <div>
-          <button className="btn btn-padding w-fit text-sm">Add New Professional Contact</button>
+          <button className="btn btn-padding w-fit text-sm" onClick={addContactHandler}>
+            Add New Professional Contact
+          </button>
         </div>
       </div>
     </div>
@@ -602,30 +624,6 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
           defaultValue={staffData.id}
           disabled
           onChange={changeHandler}
-        />
-        <FormField
-          readOnly
-          inputType="text"
-          labelName="status"
-          labelPrompt="Prof Status"
-          labelStyles="text-sm"
-          inputStyles="text-sm"
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-          defaultValue={staffData.status}
-        />
-        <FormField
-          readOnly
-          inputType="date"
-          labelName="status_date"
-          labelPrompt="Prof Status Date"
-          labelStyles="text-sm "
-          inputStyles="text-sm"
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-          defaultValue={staffData.status_date}
         />
       </div>
     </div>

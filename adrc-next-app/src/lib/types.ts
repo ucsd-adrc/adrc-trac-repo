@@ -487,7 +487,7 @@ export const DefaultVisitsData = {
 export type VisitsData = typeof DefaultVisitsData;
 
 export const DefaultStaffInfoData = {
-  create_data: "",
+  // create_data: "",
   id: 0,
   create_date: "",
   create_by: "",
@@ -525,7 +525,7 @@ export const DefaultStaffInfoData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
-  status: "",
+  // status: "",
   status_date: "",
 };
 export type StaffInfoData = typeof DefaultStaffInfoData;
@@ -1079,6 +1079,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
+  setAdUserName: (username: string) => void; 
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1089,6 +1090,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
+  setAdUserName: () => {},
 };
 
 export type AdUserData = {

@@ -21,11 +21,11 @@ export function useAuthContext() {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [adUserData, setAdUserData] = useState<AdUserData>(DefaultAdUserData);
-  const [shibData, setShibData] = useState<ShibData>({});
+  const [shibData, setShibData] = useState<ShibData>({ attributes: [] });
   const [isReadonlyTab, setIsReadonlyTab] = useState(DefaultAuthContext.isReadonlyTab);
+  const [adUserName, setAdUserName] = useState("");
 
   const { auth_level, authorized_protocol_ids } = adUserData;
-  const adUserName = shibData?.attributes?.find(({ name }) => name === "ADUSERNAME")?.values[0] ?? "";
   const authPages = filterObjectEntries({
     object: MAIN_PAGES,
     excludeKeys: AUTH_RESTRICTED_PAGES[auth_level],
@@ -40,10 +40,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           throw new Error(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
         }
       })
-      .then((json) => setShibData(json))
+      .then((json) => {
+        setShibData(json)
+        const username = json.attributes?.find(
+          (attribute: { name: string; values: string[] }) => attribute.name === "ADUSERNAME"
+        )?.values[0] ?? "";
+        setAdUserName(username);
+      })
       .catch((error) => {
         if (process.env.NODE_ENV === "development") {
           setShibData(MOCK_SHIB_DATA);
+          const username = MOCK_SHIB_DATA.attributes?.find(
+            (attribute: { name: string; values: string[] }) => attribute.name === "ADUSERNAME"
+          )?.values[0] ?? "";
+          setAdUserName(username);
           return;
         }
         console.error(error);
@@ -97,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         authPages,
         shibData,
         adUserName,
+        setAdUserName, 
       }}
     >
       {children}

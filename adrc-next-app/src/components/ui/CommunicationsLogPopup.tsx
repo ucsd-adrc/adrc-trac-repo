@@ -8,6 +8,15 @@ export const CommunicationsLogPopup: React.FC<{
 }> = ({ changeHandler, rowData }) => {
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
+      <Dropdown
+        labelName="protocol"
+        labelPrompt="Protocol"
+        labelStyles="w-[13rem] text-sm"
+        datalist={["option 1", "option 2", "option 3"]}
+        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        className="flex flex-1"
+        onChange={changeHandler}
+      />
       <FormField
         inputType="date"
         labelName="contact_date"
