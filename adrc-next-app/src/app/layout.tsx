@@ -5,8 +5,9 @@ import Titlebar from "@/components/ui/titlebar";
 import { Toaster } from "sonner";
 import { DataContextProvider } from '@/contexts/DataContext';
 import { AuthProvider } from "./contexts";
-import { ContactProvider } from "@/contexts/ContactContext";
 import { ModalProvider } from "@/contexts/ModalContext";
+import { CommunicationsLogModal } from "./(pages)/subjects/CommunicationsLogModal";
+import { ContactProvider } from "@/contexts/ContactContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,7 +26,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ModalProvider>
             <Titlebar />
             <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
-            </ModalProvider>
+            <CommunicationsLogModal />
+              </ModalProvider>
             </ContactProvider>
           </DataContextProvider>
         </AuthProvider>

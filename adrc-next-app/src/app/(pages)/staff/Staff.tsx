@@ -40,6 +40,19 @@ function SearchBar({
   setIndex: Dispatch<SetStateAction<number>>;
   placeholder?: string;
 }) {
+
+  useEffect(() => {
+    const hasRefreshed = localStorage.getItem('hasRefreshed');
+
+    if (!hasRefreshed) {
+      localStorage.setItem('hasRefreshed', 'true');
+      window.location.reload();
+    }
+    return () => {
+      localStorage.removeItem('hasRefreshed');
+    };
+  }, []);
+
   const staffDataList = useMemo(
     () => (
       <datalist id="subjectSearchList" className="absolute w-full">

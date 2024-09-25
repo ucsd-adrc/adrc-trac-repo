@@ -138,30 +138,6 @@ export default function FormField({
   }
 
   const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => {
-    if (inputType === "tel") {
-      if (validator.isMobilePhone(e.target.value, "en-US")) {
-        setPhoneError(null);
-      } else {
-        setPhoneError("Invalid phone number");
-      }
-    }
-
-    if (inputType === "email") {
-      if (validator.isEmail(e.target.value)) {
-        setEmailError(null);
-      } else {
-        setEmailError("Invalid email address");
-      }
-    }
-
-    if (inputType === "zip") {
-      if (validator.isPostalCode(e.target.value, "US")) {
-        setZipCodeError(null);
-      } else {
-        setZipCodeError("Invalid ZIP code");
-      }
-    }
-
     if (onChange) {
       onChange(e);
     }

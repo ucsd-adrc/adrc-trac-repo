@@ -408,21 +408,21 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
         <div className="flex flex-row flex-wrap gap-3 py-5 lg:gap-10">
           <Dropdown
-            labelName="demographic_procedure_agree_consent_amyloid_imaging"
+            labelName="demographic_procedure_agree_consent_pet_imaging"
             labelPrompt="Agree to PET Scan"
             labelStyles="w-[9rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-            defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging}
+            defaultValue={registryData.demographic_procedure_agree_consent_pet_imaging}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
-            labelName="demographic_procedure_agree_consent_amyloid_imaging_con"
+            labelName="demographic_procedure_agree_consent_pet_imaging_con"
             labelPrompt="PET contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-            defaultValue={registryData.demographic_procedure_agree_consent_amyloid_imaging_con}
+            defaultValue={registryData.demographic_procedure_agree_consent_pet_imaging_con}
             inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
