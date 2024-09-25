@@ -17,6 +17,7 @@ import {
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
+import { formatPhoneNumber } from "@/lib/utils";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
@@ -31,6 +32,7 @@ function formatDate(dateString: string): string {
     year: "numeric",
   }).format(date);
 }
+
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
@@ -41,15 +43,15 @@ export function ProtocolSubjectColumns({
   return [
     {
       accessorKey: "subject_id",
-      header: "Subject",
+      header: "Participant",
       accessorFn: (row) => {
         return subjectSearchList[row.subject_id];
       },
     },
     {
       accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Participants}?id=${subject_id}`,
+      header: "Link to Participant",
       cell: LinkCell,
     },
     {
@@ -63,7 +65,7 @@ export function ProtocolSubjectColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
+      header: "Protocol Participant ID",
     },
     {
       accessorKey: "first_name",
@@ -182,6 +184,16 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
+      cell: (info) => {
+        const status = info.row.original.subject_referred_status_combo;
+        const valid = info.row.original.valid;
+        return (
+          <div className="group relative inline-block">
+            <span className="cursor-pointer">{status}</span>
+            {!valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>}
+          </div>
+        );
+      },
     },
     {
       accessorKey: "subject_referred_status_reason",
@@ -193,7 +205,7 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
+      header: "Protocol Participant ID",
     },
   ];
 }
@@ -215,6 +227,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: "tel_primary",
     header: "Telephone",
+    accessorFn: (row) => formatPhoneNumber(row.tel_primary),
   },
   {
     accessorKey: "fax_primary",
@@ -656,7 +669,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "ncrad_date_sent",
-      header: "MCRAD Sent",
+      header: "NCRAD Sent",
       accessorFn: (row) => formatDate(row.ncrad_date_sent),
     },
     {
@@ -858,33 +871,74 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 
 export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
   return [
+    /* The old Communications Log Columns were replaced with the below new fields */
     {
-      accessorKey: "username",
-      header: "Username",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
-    },
-    {
-      accessorKey: "date",
-      header: "Date",
+      accessorKey: "contact_date",
+      header: "Contact Date",
       cell: InputCell,
       meta: {
         inputType: "date",
       },
     },
     {
-      accessorKey: "reason",
-      header: "Reason",
+      accessorKey: "contacted_by",
+      header: "Contacted By",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
     },
     {
-      accessorKey: "result",
-      header: "Result",
+      accessorKey: "method_of_contact",
+      header: "Method of Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "contact_type",
+      header: "Contact Type",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "spoke_to",
+      header: "Spoke to",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "regarding",
+      header: "Regarding",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "outcome",
+      header: "Outcome",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "comments",
+      header: "Comments",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "protocol_status",
+      header: "Protocol Status",
       cell: InputCell,
       meta: {
         inputType: "text",

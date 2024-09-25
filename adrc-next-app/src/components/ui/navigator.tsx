@@ -9,6 +9,7 @@ import { ALLOWED_MAIN_PAGES, AUTH_READONLY_TABS } from "@/app/constants";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
+  reloadTab,
   tabMappings,
   wipMapping,
   className,
@@ -22,6 +23,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   page,
 }: {
   defaultTab: ALLOWED_TABS;
+  reloadTab?: string;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
   wipMapping?: { [key in ALLOWED_TABS]: boolean };
   className?: HTMLProps<HTMLElement>["className"];
@@ -36,7 +38,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
-  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs);
+  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs, reloadTab);
 
   // set readonly auth context based off authLevel, page, and tab
   const { authLevel, setIsReadonlyTab } = useAuthContext();

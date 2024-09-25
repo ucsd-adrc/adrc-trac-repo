@@ -224,6 +224,62 @@ export function useChangeHandler<Data extends { id: number }>(
 }
 
 /**
+ * Custom hook that handles post request for Professional Contacts page.
+ *
+ * @template Data - The type of data being handled by the hook.
+ * @param initialData - The data to initialize Internal data state to.
+ * @param endpoint - The endpoint for making API requests.
+ * @returns - [data, setData, postHandler]
+ */
+
+export function usePostHandler<Data extends { id?: number; }>(
+  initialData: Data,
+  endpoint: string,
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (apiData: Data) => void 
+] {
+  const [data, setData] = useState(initialData);
+
+  const postHandler = (apiData: Data) => {
+    const request = new Request(
+      endpoint,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(apiData), 
+      }
+    );
+
+    fetch(request)
+      .catch((err) => console.error(err))
+      .then((res) => {
+        if (!res?.ok) {
+          console.error(
+            `${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`
+          );
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+        }
+        return res?.json();
+      })
+      .then((responseData) =>
+        responseData.id
+          ? setData({
+              ...apiData, 
+              id: (responseData as { id: number }).id,
+            })
+          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
+      );
+  };
+
+  return [data, setData, postHandler];
+}
+
+/**
  * Custom hook that manages the state of an index value and updates the URL query parameter.
  *
  * @template Data - The type of the data object (must contains an `id` property).
@@ -254,9 +310,14 @@ export function useIndexState<Data extends { id: number }>(
  *
  * @param defaultTab - The default tab value.
  * @param allowedTabs - An array of allowed tab values.
+ * @param reloadTab - (Optional) The tab loaded after reload
  * @returns A tuple containing the current tab value and a function to update the tab value.
  */
-export function useTabState(defaultTab: string, allowedTabs: string[]): [string, Dispatch<SetStateAction<string>>] {
+export function useTabState(
+  defaultTab: string,
+  allowedTabs: string[],
+  reloadTab?: string,
+): [string, Dispatch<SetStateAction<string>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
 
@@ -265,7 +326,7 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   const [tab, setTab] = useState(initialTab);
 
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", String(value));
+    searchParams.set("tab", reloadTab ? reloadTab : String(value));
     router.push(`?${searchParams.toString()}`);
     setTab(value);
   };

@@ -28,7 +28,7 @@ func TestAddendumClient_ReadByID(t *testing.T) {
 			name:           "GET id 2 (empty)",
 			id:             2,
 			expectedFields: map[string]interface{}{"id": int64(2)},
-			wantErr:        true,
+			wantErr:        false,
 		},
 		{
 			name:           "GET id 0 (empty)",

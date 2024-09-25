@@ -6,44 +6,58 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
+const subjectLabLPLastViewname = `qry_subject_lab_lp_last`
+const subjectLabMriLastViewname = `qry_subject_lab_mri_last`
+const subjectLabPetAmyLastViewname = `qry_subject_lab_pet_amy_last`
+const subjectLabPetTauLastViewname = `qry_subject_lab_pet_tau_last`
+const subjectLastVisitViewname = `qry_last_visit`
+
 var dwsQueryByID = fmt.Sprintf(`
-SELECT
-    tbl_subject.id,
-    tbl_subject.initials,
-    tbl_subject.dob,
-    tbl_subject.dod,
-    (tbl_subject.dod - tbl_subject.dob) / 365 AS age,
-    tbl_visits.yr_in_study AS yr_in_study,
-    tbl_visits.exam_date AS exam_date,
-    tbl_visits.psych_date AS last_psych_date,
-    COALESCE(tbl_subject.last_dx, tbl_subject_screen.contact_dx) AS last_diagnosis,
-    tbl_subject.subject_status AS status,
-    tbl_subject.subject_status_description AS status_description,
-    tbl_visits.visit_coordinator AS coordinator,
-    tbl_recruitment.referral_source_combo AS recruitment_referral,
-    tbl_subject.demographic_procedure_agree_consent_imaging AS agree_to_mri,
-    tbl_subject_lab_mri.scanned_date AS last_mri,
-    tbl_subject.demographic_procedure_agree_consent_imaging_con AS contra_mri,
-    tbl_subject.demographic_procedure_agree_lumbar_puncture AS agree_to_lp,
-    tbl_subject_lab_lp.extracted_date AS last_lp,
-    tbl_subject.demographic_procedure_agree_lumbar_puncture_con AS contra_lp,
-    tbl_subject.demographic_procedure_agree_consent_amyloid_imaging AS agree_to_pet,
-    tbl_subject_lab_amyloid.scanned_date AS last_pet,
-    tbl_subject.demographic_procedure_agree_consent_pet_note AS contra_pet,
-    tbl_subject.demographic_procedure_consent_autopsy AS consent_autopsy,
-    tbl_subject.demographic_procedure_agree_consent_imaging_note,
-    tbl_subject.demographic_procedure_agree_consent_lumbar_puncture_note,
-    tbl_subject.demographic_procedure_agree_consent_pet_note
-FROM tbl_subject
-LEFT JOIN tbl_visits ON tbl_subject.id = tbl_visits.subject_id
-LEFT JOIN tbl_subject_lab_mri ON tbl_subject.id = tbl_subject_lab_mri.subject_id
-LEFT JOIN tbl_subject_lab_lp ON tbl_subject.id = tbl_subject_lab_lp.subject_id
-LEFT JOIN tbl_subject_lab_amyloid ON tbl_subject.id = tbl_subject_lab_amyloid.subject_id
-LEFT JOIN tbl_recruitment ON tbl_subject.id = tbl_recruitment.subject_id
-LEFT JOIN tbl_subject_screen ON tbl_subject.id = tbl_subject_screen.subject_id
-WHERE tbl_subject.id = $1
-ORDER BY tbl_subject.id;
-`)
+SELECT 
+  A.id, 
+  A.initials,
+  A.dob,
+  A.dod,
+  (A.dod - A.dob) / 365 AS age,
+  B.nurse AS coordinator, 
+  B.exam_date AS exam_date, 
+  B.psych_date AS last_psych_date, 
+  B.yr_in_study_nursing AS yr_in_study, 
+  A.demographic_procedure_agree_lumbar_puncture AS agree_to_lp, 
+  A.demographic_procedure_agree_consent_imaging AS agree_to_mri, 
+  A.demographic_procedure_agree_consent_pet_imaging AS agree_to_pet,
+  A.demographic_procedure_agree_consent_lumbar_puncture_note, 
+  A.demographic_procedure_agree_consent_imaging_note, 
+  A.demographic_procedure_agree_consent_pet_note,
+  A.demographic_procedure_agree_lumbar_puncture_con AS contra_lp,  
+  A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
+  A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
+  A.demographic_procedure_consent_autopsy AS consent_autopsy,
+  A.subject_status AS status, 
+  A.subject_status_description AS status_description, 
+  C.lp_date_extracted AS last_lp,
+  C.lp_protocol_title,
+  D.scanned_date AS last_mri, 
+  D.mri_protocol_title,
+  E.amy_scanned_date AS last_pet_amy,
+  E.amy_protocol_title AS pet_amy_protocol_title,
+  F.tau_scanned_date AS last_pet_tau,
+  F.tau_protocol_title AS pet_tau_protocol_title,
+  G.referral_source_combo AS recruitment_referral, 
+  COALESCE(A.last_dx, H.contact_dx) AS last_diagnosis 
+FROM %s AS A
+LEFT JOIN %s AS B ON A.id = B.subject_id
+LEFT JOIN %s AS C ON A.id = C.subject_id
+LEFT JOIN %s AS D ON A.id = D.subject_id
+LEFT JOIN %s AS E ON A.id = E.subject_id
+LEFT JOIN %s AS F ON A.id = F.subject_id
+LEFT JOIN %s AS G ON A.id = G.subject_id
+LEFT JOIN %s AS H ON A.id = H.subject_id
+WHERE 
+  A.id = $1
+ORDER BY 
+  A.id;
+`, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
 
 type dwsClient struct {
 	DBClient domain.DBAccessor
@@ -63,11 +77,11 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	return dws, err
 }
 
-var query = fmt.Sprintf(`
+var query = `
 SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
 FROM tbl_subject_referred
 WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND protocol_id = $1
-`)
+`
 
 func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
 	sub_dws := []domain.DWSSubjectReferred{}

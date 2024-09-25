@@ -109,6 +109,7 @@ export const DefaultSubjReferredData = {
   last_dx: "",
   contact_dx: "",
   consent_date: "",
+  valid: true,
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
 
@@ -395,8 +396,8 @@ export const DefaultSubjectRegistry = {
   demographic_procedure_agree_lumbar_puncture: "",
   demographic_procedure_agree_lumbar_puncture_con: "",
   demographic_procedure_agree_consent_lumbar_puncture_note: "",
-  demographic_procedure_agree_consent_amyloid_imaging: "",
-  demographic_procedure_agree_consent_amyloid_imaging_con: "",
+  demographic_procedure_agree_consent_pet_imaging: "",
+  demographic_procedure_agree_consent_pet_imaging_con: "",
   demographic_procedure_agree_consent_pet_note: "",
   demographic_procedure_agree_consent_saliva: "",
   demographic_procedure_agree_consent_saliva_con: "",
@@ -486,7 +487,7 @@ export const DefaultVisitsData = {
 export type VisitsData = typeof DefaultVisitsData;
 
 export const DefaultStaffInfoData = {
-  create_data: "",
+  // create_data: "",
   id: 0,
   create_date: "",
   create_by: "",
@@ -524,7 +525,7 @@ export const DefaultStaffInfoData = {
   address1_zip: "",
   outreach_visit_date: "",
   visit_notes: "",
-  status: "",
+  // status: "",
   status_date: "",
 };
 export type StaffInfoData = typeof DefaultStaffInfoData;
@@ -659,11 +660,11 @@ export const DefaultParticipantReportData = {
   demographic_procedure_agree_consent_imaging_note: "",
   demographic_procedure_agree_consent_lumbar_puncture_note: "",
   demographic_procedure_agree_consent_pet_note: "",
-  demographic_procedure_agree_consent_amyloid_imaging_con: "",
+  demographic_procedure_agree_consent_pet_imaging_con: "",
   demographic_procedure_agree_lumbar_puncture_con: "",
   demographic_procedure_agree_consent_imaging_con: "",
   demographic_procedure_agree_consent_autopsy_signed: "",
-  demographic_procedure_agree_consent_amyloid_imaging: "",
+  demographic_procedure_agree_consent_pet_imaging: "",
   demographic_procedure_agree_consent_imaging: "",
   demographic_procedure_agree_lumbar_puncture: "",
   visit_date: "",
@@ -816,6 +817,88 @@ export const DefaultSubjectLabMri = {
   subject_referred_status_date: "",
 };
 
+export const DefaultMailingData = {
+  contact_type: "",
+  adrc_long_id: "",
+  last_name: "",
+  first_name: "",
+  contact_last_name: "",
+  contact_first_name: "",
+  middle_name: "",
+  salutation: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  is_mailing_address_combo: "",
+  subject_status: "",
+  demographic_language_1: "",
+  demographic_language_2: "",
+  demographic_language_testing: "",
+  demographic_language_caregiver: "",
+  email_primary: "",
+};
+
+export const DefaultEmailData = {
+  email_primary: "",
+  subject_id: "",
+  contact_type: "",
+  subject_status: "",
+  subject_demographic_consent_contact: "",
+  subject_demographic_consent_date: "",
+  include_in_email_blasts: "",
+  hispanic: "",
+  last_dx: "",
+  demographic_language_1: "",
+  demographic_language_1_degree: "",
+  demographic_language_2: "",
+  demographic_language_2_degree: "",
+};
+export type EmailData = typeof DefaultEmailData;
+
+export const DefaultEmailingStaff = {
+  email_primary: "",
+  last_name: "",
+  first_name: "",
+  is_active: "",
+  is_from_ucsd: "",
+  has_clinician: "",
+};
+export type EmailingStaff = typeof DefaultEmailingStaff;
+
+export const DefaultSubjectsContactsList = {
+  adrc_long_id: "",
+  email_primary: "",
+  id: "",
+  create_date: "",
+  create_by: "",
+  subject_id: "",
+  contact_type: "",
+  relationship_with_subject: "",
+  live_with_subject: "",
+  is_mailing_address_combo: "",
+  agree_contact_for_scheduling_combo: "",
+  autopsy_contact: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  salutation: "",
+  include_in_email_blasts: "",
+  address_street1: "",
+  address_street2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  comment: "",
+  email_secondary: "",
+  phone_primary: "",
+  phone_primary_mobile: "",
+  phone_alt: "",
+  phone_alt_mobile: "",
+};
+export type SubjectsContactsList = typeof DefaultSubjectsContactsList;
+
 export const DefaultBeataAlgorithm = {
   adrc_long_id: -1,
   last_name: "",
@@ -857,13 +940,38 @@ export const DefaultSubjectLabPet = {
   subject_referred_status_date: "",
 };
 
+export const DefaultNeuroNotEnteredAtSDSC = {
+  adrcid: 0,
+  subject_id: 0,
+  yr_in_study: 0,
+  neuro_date: "",
+  visit_md: 0,
+  neuro_dx: "",
+};
+
+export const DefaultOldPendingProtocols = {
+  protocol: "",
+  tracid: 0,
+  adrc_long_id: 0,
+  status: "",
+  status_date: "",
+  status_reason: "",
+  status_comment: "",
+};
+export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
+
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
-  username: "",
-  date: "",
-  reason: "",
-  result: "",
+  contact_date: "",
+  contacted_by: "",
+  method_of_contact: "",
+  contact_type: "",
+  spoke_to: "",
+  regarding: "",
+  outcome: "",
+  comments: "",
+  protocol_status: "",
 };
 export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
@@ -883,14 +991,18 @@ export const DefaultDWSData = {
   recruitment_referral: "",
   agree_to_mri: "",
   last_mri: "",
+  mri_protocol_title: "",
   contra_mri: "",
   agree_to_lp: "",
   last_lp: "",
+  lp_protocol_title: "",
   contra_lp: "",
   agree_to_pet: "",
-  last_pet: "",
+  last_pet_amy: "",
+  last_pet_tau: "",
+  pet_amy_protocol_title: "",
+  pet_tau_protocol_title: "",
   contra_pet: "",
-  protocoltitle: "",
   consent_autopsy: "",
   demographic_procedure_agree_consent_imaging_note: "",
   demographic_procedure_agree_consent_lumbar_puncture_note: "",
@@ -956,7 +1068,8 @@ export type ShibData = {
   }[];
 };
 
-export type AuthLevelTypes = "affiliate" | "staff" | "admin";
+export const ValidAuthLevels = ["affiliate", "staff", "admin"] as const;
+export type AuthLevelTypes = (typeof ValidAuthLevels)[number];
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
@@ -965,6 +1078,7 @@ export type AuthContext = {
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
+  adUserName: string;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -974,6 +1088,7 @@ export const DefaultAuthContext: AuthContext = {
   setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
+  adUserName: "",
 };
 
 export type AdUserData = {

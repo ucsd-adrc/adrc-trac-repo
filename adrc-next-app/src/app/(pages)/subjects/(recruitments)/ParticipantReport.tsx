@@ -631,14 +631,6 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           <View style={styles.row}>
-            <Text style={styles.consentsLabel}>{/* Consents: */} MRI NOTE</Text>
-            <View style={styles.inputBox}>
-              {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_imaging_note}</Text>
-            </View>
-          </View>
-
-          <View style={styles.row}>
             <Text style={styles.consentsLabel}>{/* Consents: */} Agree to LP </Text>
             <View style={styles.inputBox}>
               {/* Family Hx of Dementia */}
@@ -655,18 +647,10 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           </View>
 
           <View style={styles.row}>
-            <Text style={styles.consentsLabel}>{/* Consents: */} LP NOTE</Text>
-            <View style={styles.inputBox}>
-              {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_lumbar_puncture_note}</Text>
-            </View>
-          </View>
-
-          <View style={styles.row}>
             <Text style={styles.consentsLabel}>{/* Consents: */} Agree to PET Scan</Text>
             <View style={styles.inputBox}>
               {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging}</Text>
+              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_imaging}</Text>
             </View>
           </View>
 
@@ -674,15 +658,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             <Text style={styles.consentsLabel}>{/* Consents: */} PET Contraindication</Text>
             <View style={styles.inputBox}>
               {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_amyloid_imaging_con}</Text>
-            </View>
-          </View>
-
-          <View style={styles.row}>
-            <Text style={styles.consentsLabel}>{/* Consents: */} PET NOTE</Text>
-            <View style={styles.inputBox}>
-              {/* Family Hx of Dementia */}
-              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_note}</Text>
+              <Text>{ParticpantData.demographic_procedure_agree_consent_pet_imaging_con}</Text>
             </View>
           </View>
         </View>

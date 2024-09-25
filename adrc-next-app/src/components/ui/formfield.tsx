@@ -1,5 +1,5 @@
 import { useAuthContext } from "@/app/contexts";
-import { cn } from "@/lib/utils";
+import { cn, formatPhoneNumber } from "@/lib/utils";
 import React, {
   ChangeEventHandler,
   FocusEventHandler,
@@ -10,6 +10,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import validator from "validator";
 
 export default function FormField({
   labelName,
@@ -61,6 +62,11 @@ export default function FormField({
   max?: string | number;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [zipCodeError, setZipCodeError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
   const { isReadonlyTab } = useAuthContext();
 
   useEffect(() => {
@@ -131,27 +137,45 @@ export default function FormField({
     );
   }
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    if (activeValidation) {
-      const tgt = e.currentTarget;
+  const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => {
+    if (onChange) {
+      onChange(e);
+    }
+  };
 
-      // Revert to original value if invalid
-      if (!tgt.validity.valid) {
-        tgt.value = "" + defaultValue;
-        tgt.setCustomValidity("");
-        tgt.reportValidity();
+  const handleFocus: FocusEventHandler<HTMLInputElement> = (e) => {
+    if (inputType === "tel") {
+      if (phoneError === null) {
+        e.target.value = (e.target.value as string).replace(/\D/g, "");
       }
     }
-    // Invoke onBlur handler if provided
+  };
+
+  const handleBlur: FocusEventHandler<HTMLInputElement> = (e) => {
+    if (inputType === "tel") {
+      if (phoneError === null) {
+        e.target.value = formatPhoneNumber(e.target.value as string);
+      }
+    }
+
     if (onBlur) {
       onBlur(e);
     }
   };
 
+  function formatDefaultValueForInput(
+    defaultValue: string | number | readonly string[],
+    inputType: string,
+  ): string | number | readonly string[] {
+    if (inputType === "date") return (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "");
+
+    return defaultValue;
+  }
+
   return (
-    <label className={className ? className : "flex justify-between gap-3 "}>
-      <div className={labelStyles}> {labelPrompt}</div>
-      {inputType == "textarea" ? (
+    <label className={className ? className : "flex flex-col gap-2"}>
+      <div className={labelStyles}>{labelPrompt}</div>
+      {inputType === "textarea" ? (
         <textarea
           readOnly={readOnly}
           name={labelName}
@@ -165,38 +189,52 @@ export default function FormField({
           disabled={isReadonlyTab}
         />
       ) : (
-        <input
-          list={datalistID}
-          type={inputType}
-          name={labelName}
-          className={
-            "h-6 min-w-0 flex-1 " +
-            (inputStyles ? inputStyles : "") +
-            (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
-          }
-          defaultValue={inputType === "date" ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "") : defaultValue}
-          max={max}
-          min={min}
-          placeholder={placeholder}
-          onBlur={handleBlur}
-          onChange={onChange}
-          onKeyDown={onKeyDown}
-          pattern={pattern}
-          onInput={(e) => {
-            const currTarget = e.currentTarget;
-            if (inputType === "number") {
-              const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
-              if (!isValid) {
-                currTarget.setCustomValidity("Invalid input");
-              } else {
-                currTarget.setCustomValidity("");
-              }
-              currTarget.reportValidity();
+        <>
+          <input
+            ref={inputRef}
+            list={datalistID}
+            type={inputType}
+            name={labelName}
+            className={
+              "h-6 min-w-0 flex-1 " +
+              (inputStyles ? inputStyles : "") +
+              (isOverdue ? "border-2 border-red-500 bg-red-200" : "")
             }
-          }}
-          disabled={overrideReadonly ? false : disabled || isReadonlyTab}
-          readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
-        />
+            defaultValue={
+              inputType === "date"
+                ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
+                : formatDefaultValueForInput(defaultValue, inputType)
+            }
+            max={max}
+            min={min}
+            placeholder={placeholder}
+            onBlur={handleBlur}
+            onChange={handleChange}
+            onKeyDown={onKeyDown}
+            onFocus={handleFocus}
+            pattern={pattern}
+            onInput={(e) => {
+              const currTarget = e.currentTarget;
+              if (inputType === "number") {
+                const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
+                if (!isValid) {
+                  currTarget.setCustomValidity("Invalid input");
+                } else {
+                  currTarget.setCustomValidity("");
+                }
+                currTarget.reportValidity();
+              }
+            }}
+            disabled={overrideReadonly ? false : disabled || isReadonlyTab}
+            readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
+            defaultChecked={defaultValue.toString().toLowerCase() === "true"}
+          />
+          {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
+
+          {emailError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{emailError}</div>}
+
+          {zipCodeError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{zipCodeError}</div>}
+        </>
       )}
     </label>
   );

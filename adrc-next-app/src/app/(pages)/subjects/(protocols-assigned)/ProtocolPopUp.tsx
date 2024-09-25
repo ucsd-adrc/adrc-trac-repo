@@ -14,6 +14,9 @@ export const ProtocolPopUp: React.FC<{
 }> = ({ changeHandler, rowData, protocolDropdown }) => {
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
+  if (rowData.subject_referred_status_combo === "") {
+    rowData.subject_referred_status_combo = "PENDING";
+  }
 
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
