@@ -7,11 +7,24 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"time"
 )
 
-func RedcapGetRecords() ([]byte, error) {
+func RedcapGetRecords(last_modified string) ([]byte, error) {
 	// Define the API endpoint
 	URL := "https://redcap.ucsd.edu/api/"
+
+	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
+	formattedTime := ""
+
+	if last_modified != "" {
+		parsedTime, err := time.Parse(time.RFC3339, last_modified)
+		if err != nil {
+			fmt.Println("Error parsing date:", err)
+			return []byte{}, err
+		}
+		formattedTime = parsedTime.Format("2006-01-02 15:04:05")
+	}
 
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
@@ -27,22 +40,15 @@ func RedcapGetRecords() ([]byte, error) {
 		"exportSurveyFields":     "false",
 		"exportDataAccessGroups": "false",
 		"returnFormat":           "json",
+		"filterLogic":            "[shileymarcos_adrc_registry_questionnaire_complete] = \"2\"",
+		"dateRangeBegin":         formattedTime,
 	}
 
 	// Convert the map to form
 	form := url.Values{}
-	form.Add("token", requestData["token"])
-	form.Add("content", requestData["content"])
-	form.Add("action", requestData["action"])
-	form.Add("format", requestData["format"])
-	form.Add("type", requestData["type"])
-	form.Add("csvDelimiter", requestData["csvDelimiter"])
-	form.Add("rawOrLabel", requestData["rawOrLabel"])
-	form.Add("rawOrLabelHeaders", requestData["rawOrLabelHeaders"])
-	form.Add("exportCheckboxLabel", requestData["exportCheckboxLabel"])
-	form.Add("exportSurveyFields", requestData["exportSurveyFields"])
-	form.Add("exportDataAccessGroups", requestData["exportDataAccessGroups"])
-	form.Add("returnFormat", requestData["returnFormat"])
+	for k, v := range requestData {
+		form.Add(k, v)
+	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	// Send the POST request with the JSON data

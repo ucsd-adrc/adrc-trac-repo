@@ -7,6 +7,7 @@ import (
 type RedcapRecords struct {
 	ID                     int64      `tbl:"tbl_redcap_records" json:"id" validate:"isdefault"`
 	RecordId               int64      `tbl:"tbl_redcap_records" json:"record_id" validate:"required"`
+	LastModified           NullString `tbl:"tbl_redcap_records" json:"last_modified" validate:"isdefault"`
 	HowHear                NullString `tbl:"tbl_redcap_records" json:"how_hear"`
 	PleaseSpecifyOther     NullString `tbl:"tbl_redcap_records" json:"please_specify_other"`
 	Consent                NullString `tbl:"tbl_redcap_records" json:"consent"`
@@ -49,6 +50,10 @@ type RedcapRecords struct {
 	PetScan                NullString `tbl:"tbl_redcap_records" json:"pet_scan"`
 	BrainAutopsy           NullString `tbl:"tbl_redcap_records" json:"brain_autopsy"`
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
+}
+
+type LatestModifiedDate struct {
+	LatestModified NullString `json:"latest_modified"`
 }
 
 type RedcapRecordsAccessor interface {
