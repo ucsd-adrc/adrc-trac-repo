@@ -873,6 +873,14 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
     {
+      accessorKey: "protocol",
+      header: "Protocol",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
       accessorKey: "contact_date",
       header: "Contact Date",
       cell: InputCell,
