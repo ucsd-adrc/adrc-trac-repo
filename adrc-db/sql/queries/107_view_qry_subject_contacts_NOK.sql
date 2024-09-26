@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW adrc.qry_subject_contacts_MOK AS (
+CREATE OR REPLACE VIEW adrc.qry_subject_contacts_NOK AS (
 SELECT
 	subject_id AS subject_rec_id,
 	first_name AS nFname,
