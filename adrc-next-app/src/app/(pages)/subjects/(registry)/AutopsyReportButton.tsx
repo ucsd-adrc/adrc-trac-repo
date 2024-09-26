@@ -6,9 +6,8 @@ import { getDataByID } from "@/lib/functions";
 import { AutopsyReportData, DefaultAutopsyReportData } from "@/lib/types";
 
 export function AutopsyReportButton({ subject_id }: { subject_id: number }) {
-  const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
   const [data, setData] = useState<AutopsyReportData>(DefaultAutopsyReportData);
-  const filename = `autopsy_report_${data.last_name}_${data.first_name}_${data.middle_name}_${current_datestr}.pdf`;
+  const filename = `autopsy_report_${data.adrc_long_id}.pdf`;
 
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.autopsy, DefaultAutopsyReportData).then((responseData) =>
