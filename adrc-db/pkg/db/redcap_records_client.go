@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"reflect"
-	"strings"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/script"
@@ -71,45 +69,20 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 		return oldRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
-	// Insert query
-	structTypes := reflect.TypeOf(domain.RedcapRecords{})
-	structValues := reflect.ValueOf(domain.RedcapRecords{})
-
-	var (
-		fields   []string
-		bindVars []string
-	)
-
-	for index := 0; index < structTypes.NumField(); index++ {
-		tags := structTypes.Field(index).Tag
-		dbTag := tags.Get("json")
-		valTag := tags.Get("validate")
-		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
-			continue
-		}
-
-		fields = append(fields, fmt.Sprintf("\"%s\"", dbTag))
-		bindVars = append(bindVars, ":"+dbTag)
-	}
-
-	fieldList := strings.Join(fields, ",")
-	bindVarList := strings.Join(bindVars, ",")
-	insertQuery := fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) ON CONFLICT (record_id) DO NOTHING", redcapRecordsTablename, fieldList, bindVarList)
-
 	// Run insert query
 	tx := client.DBClient.DB().MustBegin()
 
 	for _, record := range redcapRecords {
-		if _, err := tx.NamedExec(insertQuery, record); err != nil {
-			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				return oldRedcapRecords, fmt.Errorf("contactsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-			}
-			return oldRedcapRecords, fmt.Errorf("contactsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
+			redcapRecordsTablename: {{"record_id", "record_id"}},
+		}, false)
+		if err != nil {
+			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 		}
 	}
 
-	if commitErr := tx.Commit(); commitErr != nil {
-		return oldRedcapRecords, fmt.Errorf("contactsClient.Create commit transaction error: %s", commitErr)
+	if err := tx.Commit(); err != nil {
+		return oldRedcapRecords, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
 
 	return client.GetRecords()
