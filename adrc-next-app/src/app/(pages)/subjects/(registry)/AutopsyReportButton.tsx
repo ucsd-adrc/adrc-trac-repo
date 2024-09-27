@@ -10,16 +10,16 @@ export function AutopsyReportButton({ subject_id }: { subject_id: number }) {
   const filename = `autopsy_report_${data.adrc_long_id}.pdf`;
 
   useEffect(() => {
-    getDataByID(subject_id, ENDPOINTS.autopsy, DefaultAutopsyReportData).then((responseData) =>
-      setData(responseData[0]),
-    );
+    getDataByID(subject_id, ENDPOINTS.autopsy, DefaultAutopsyReportData).then((responseData) => {
+      setData(responseData[0]);
+    });
   }, [subject_id]);
 
   return (
     <PDFDownloadLink document={<AutopsyReport data={data} />} fileName={filename}>
       {({ blob, url, loading, error }) => (
         // Conditionally render based on loading state
-        <button className="w-[12rem] rounded border border-gray-400 bg-white py-3 font-semibold text-black shadow">
+        <button disabled={!data.id} className="btn bg-gray-100 p-3 disabled:text-gray-400">
           {loading ? "Loading document..." : "Print Autopsy Report"}
         </button>
       )}
