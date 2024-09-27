@@ -580,13 +580,13 @@ export const DefaultComboStaffLocationData = {
 export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
-  age: "",
+  age: 0,
   dod: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
@@ -1087,7 +1087,7 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",
