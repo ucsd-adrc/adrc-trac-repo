@@ -7,9 +7,8 @@ import { AddendumData, DefaultAddendumData } from "@/lib/types";
 import AddenumPDF from "@/components/pdfs/ADRCContactInformation";
 
 export function AddendumButton({ subject_id }: { subject_id: number }) {
-  const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
   const [data, setData] = useState<AddendumData>(DefaultAddendumData);
-  const filename = `Addendum_${current_datestr}.pdf`;
+  const filename = `Addendum_${data.adrc_long_id}_${null}.pdf`;
 
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.addendum, DefaultAddendumData).then((responseData) => setData(responseData[0]));

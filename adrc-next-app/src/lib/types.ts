@@ -620,6 +620,7 @@ export const DefaultParticipantReportData = {
   dob: "",
   dod: "",
   age: "",
+  yr_in_study: "",
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -977,6 +978,7 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
+  adrc_long_id: "",
   initials: "",
   dob: "",
   dod: "",
