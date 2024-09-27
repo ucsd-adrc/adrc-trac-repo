@@ -14,9 +14,7 @@ CREATE TABLE adrc.tbl_subject
             COALESCE("left"((middle_name)::TEXT, 1), ''::TEXT)
         ) ||
         COALESCE("left"((last_name)::TEXT, 1), ''::TEXT)
-    )) STORED,
-    CONSTRAINT tbl_subject_name
-    UNIQUE (first_name, last_name)
+    )) STORED
 );
 
 ALTER TABLE adrc.tbl_subject
