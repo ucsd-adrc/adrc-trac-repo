@@ -189,7 +189,7 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
       title={labelName + rowIndex}
       name={labelName}
       className={inputStyles}
-      defaultValue={value as string}
+      value={byID ? Number(value) : (value as string)}
       onChange={tableStateHandler}
     >
       {Object.entries(options!).map(([id, val], _) => (
