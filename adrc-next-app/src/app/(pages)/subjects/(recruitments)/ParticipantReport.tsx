@@ -109,7 +109,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
   const [ParticpantData, setParticpantData] = useState<ParticipantReportData>(DefaultParticipantReportData);
   useEffect(() => {
     (async () => {
-      const ParticpantInfo = await getDataByID(101, ENDPOINTS.participant, DefaultParticipantReportData);
+      const ParticpantInfo = await getDataByID(subject_id, ENDPOINTS.participant, DefaultParticipantReportData);
 
       setParticpantData(ParticpantInfo[0]);
     })();
