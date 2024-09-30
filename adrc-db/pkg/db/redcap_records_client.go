@@ -9,7 +9,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/script"
 )
 
-const redcapRecordsTablename = `tbl_redcap_records`
+const redcapRecordsTablename = `tbl_redcap_registry_records`
 
 var redcapRecordsQueryAll = fmt.Sprintf("SELECT * FROM %s\n%s", redcapRecordsTablename, orderClause)
 var redcapRecordsLatestModitifed = fmt.Sprintf("SELECT MAX(last_modified) AS latest_modified FROM %s", redcapRecordsTablename)
