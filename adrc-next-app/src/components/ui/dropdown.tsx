@@ -24,13 +24,14 @@ export default function Dropdown({
   byID?: boolean;
   onChange?: ChangeEventHandler;
 }): React.JSX.Element {
-  const isValid = Object.values(datalist).includes(String(defaultValue))
+  const isValid = Object.values(datalist).includes(String(defaultValue));
   return (
     <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
-      <select required
+      <select
+        required
         name={labelName}
         id={labelName}
         className={
