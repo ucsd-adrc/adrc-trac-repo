@@ -633,11 +633,20 @@ export const DefaultParticipantReportData = {
   referral_comments: "",
   comments: "",
   contact_type: "",
-  email_primary: "",
-  email_secondary: "",
-  tel_home: "",
-  tel_work: "",
-  tel_mobile: "",
+  p_agree_contact: "",
+  p_email_primary: "",
+  p_email_secondary: "",
+  p_phone_primary: "",
+  p_phone_primary_mobile: null,
+  p_phone_alt: "",
+  p_phone_alt_mobile: null,
+  i_agree_contact: "",
+  i_email_primary: "",
+  i_email_secondary: "",
+  i_phone_primary: "",
+  i_phone_primary_mobile: null,
+  i_phone_alt: "",
+  i_phone_alt_mobile: null,
   preferred_phone: "",
   ms_stroke: "",
   ms_stroke_memo: "",
@@ -1081,7 +1090,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void; 
+  setAdUserName: (username: string) => void;
 };
 
 export const DefaultAuthContext: AuthContext = {
