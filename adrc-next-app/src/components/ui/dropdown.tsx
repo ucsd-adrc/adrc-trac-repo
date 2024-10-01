@@ -47,6 +47,9 @@ export default function Dropdown({
         value={byID ? Number(defaultValue as string) : defaultValue}
         onChange={onChange}
       >
+        <option selected={!defaultValue} disabled>
+          -- please select an option --
+        </option>
         {Object.entries(datalist).map(([id, val], _) => (
           <option key={id} value={byID ? Number(id) : val}>
             {val}
