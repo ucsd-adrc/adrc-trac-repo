@@ -188,17 +188,21 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
+      id={labelName + rowIndex}
       className={inputStyles}
       value={byID ? Number(value) : (value as string)}
       onChange={tableStateHandler}
     >
+      <option selected={!value} disabled>
+        -- please select an option --
+      </option>
       {Object.entries(options!).map(([id, val], _) => (
         <option key={id} value={byID ? Number(id) : val}>
           {val}
         </option>
       ))}
       {!Object.values(options!).includes(value as string) && (
-        <option hidden value={value as string}>
+        <option hidden value={byID ? 0 : (value as string)}>
           {value as string}
         </option>
       )}
