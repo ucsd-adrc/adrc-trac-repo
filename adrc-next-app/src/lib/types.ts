@@ -325,6 +325,12 @@ export const DefaultContactsData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  has_different_mailing_address: false,
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
@@ -1081,14 +1087,14 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void; 
+  setAdUserName: (username: string) => void;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
