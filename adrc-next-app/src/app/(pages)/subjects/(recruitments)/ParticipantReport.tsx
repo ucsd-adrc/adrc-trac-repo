@@ -300,7 +300,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Participant Email 1:</Text>
+                <Text style={styles.smallerLabel}>Participant Email:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isInformatContact ? "" : ParticpantData.p_email_primary}</Text>
                 </View>
@@ -355,7 +355,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Informant Email 1:</Text>
+                <Text style={styles.smallerLabel}>Informant Email:</Text>
                 <View style={styles.inputBox}>
                   <Text>{isSubjectContact ? "" : ParticpantData.i_email_primary}</Text>
                 </View>
