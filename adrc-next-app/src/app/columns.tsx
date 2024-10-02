@@ -878,6 +878,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -886,6 +887,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "date",
+        inputStyles: "w-[7.5rem]",
       },
     },
     {
@@ -894,6 +896,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -902,6 +905,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -910,6 +914,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -918,6 +923,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -926,6 +932,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -934,6 +941,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -942,6 +950,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
     {
@@ -950,6 +959,7 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       cell: InputCell,
       meta: {
         inputType: "text",
+        inputStyles: "w-28",
       },
     },
   ];
