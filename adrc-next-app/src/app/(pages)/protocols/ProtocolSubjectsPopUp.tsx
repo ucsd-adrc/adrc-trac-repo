@@ -40,7 +40,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
             <input type="hidden" name="protocol_id" value={protocolID} onChange={changeHandler} />
             <Dropdown
               labelName="subject_id"
-              labelPrompt="Subject"
+              labelPrompt="Participant"
               datalist={subjectDropdown}
               defaultValue={rowData.subject_id.toString()}
               labelStyles="text-sm w-40"
