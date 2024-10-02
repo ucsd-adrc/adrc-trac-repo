@@ -16,6 +16,16 @@ INHERIT  -- User inherits the rights of any roles they are granted
 REPLICATION  -- Allows the user to initiate streaming replication and backups
 BYPASSRLS;  -- Allows the user to bypass row-level security policies (for superusers)
 
+CREATE USER user_christina WITH PASSWORD 'christina'
+LOGIN  -- Allows the user to log in
+SUPERUSER  -- Gives the user superuser rights (all privileges, overriding GRANTs)
+CREATEDB  -- Allows the user to create databases
+CREATEROLE  -- Allows the user to create and manage roles
+INHERIT  -- User inherits the rights of any roles they are granted
+REPLICATION  -- Allows the user to initiate streaming replication and backups
+BYPASSRLS;  -- Allows the user to bypass row-level security policies (for superusers)
+
 -- Grant the admin role to user_lawrence and user_savannah
 GRANT role_admin TO user_lawrence WITH ADMIN OPTION;
 GRANT role_admin TO user_savannah WITH ADMIN OPTION;
+GRANT role_admin TO user_christina WITH ADMIN OPTION;
