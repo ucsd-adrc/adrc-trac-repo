@@ -512,6 +512,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               onChange={changeHandler}
               onKeyDown={changeHandler}
               inputStyles="text-sm w-[8rem] border shadow-sm"
+              className="flex flex-1 grid-flow-row flex-row"
             />
             <Dropdown
               labelName="autopsy"
@@ -521,6 +522,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               defaultValue={registryData.autopsy}
               inputStyles="w-[9.3rem] text-clip overflow-hidden border text-sm shadow-sm"
               onChange={changeHandler}
+              className="flex flex-1 grid-flow-row flex-row"
             />
           </div>
           <div className="flex flex-1 flex-col gap-3">
@@ -532,6 +534,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputStyles="text-sm w-[10rem] border shadow-sm"
               defaultValue={registryData.time_died}
               onChange={changeHandler}
+              className="flex flex-1 grid-flow-row flex-row"
             />
             <FormField
               inputType="date"
@@ -543,6 +546,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
+              className="flex flex-1 grid-flow-row flex-row"
             />
           </div>
           <div className="flex flex-1 flex-col gap-3">
@@ -554,6 +558,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputStyles="text-sm border shadow-sm"
               defaultValue={registryData.cause_of_death}
               onChange={changeHandler}
+              className="flex flex-1 grid-flow-row flex-row"
             />
             <Dropdown
               labelName="demographic_procedure_agree_body_donation"
@@ -574,6 +579,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputStyles="text-sm border shadow-sm"
               defaultValue={registryData.where_died}
               onChange={changeHandler}
+              className="flex grid-flow-row flex-row"
             />
             <div className="flow-row flex">
               <FormField

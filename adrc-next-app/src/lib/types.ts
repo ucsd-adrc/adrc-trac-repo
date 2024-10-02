@@ -580,13 +580,13 @@ export const DefaultComboStaffLocationData = {
 export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
-  age: "",
+  age: 0,
   dod: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
@@ -620,6 +620,7 @@ export const DefaultParticipantReportData = {
   dob: "",
   dod: "",
   age: "",
+  yr_in_study: "",
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -977,6 +978,7 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
+  adrc_long_id: "",
   initials: "",
   dob: "",
   dod: "",
@@ -1086,7 +1088,7 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",
