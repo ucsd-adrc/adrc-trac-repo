@@ -351,7 +351,7 @@ export function PopupWindow({
                   />
                   <Dropdown
                     labelName="include_in_email_blasts"
-                    labelPrompt="Email blast OK?"
+                    labelPrompt="OK to Email?"
                     labelStyles="w-[10rem] text-sm pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
                     onChange={changeHandler}
@@ -375,7 +375,7 @@ export function PopupWindow({
                   />
                   <Dropdown
                     labelName="phone_primary_mobile"
-                    labelPrompt="Phone Primary Mobile"
+                    labelPrompt="OK to Text?"
                     labelStyles="w-[10rem] text-sm pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
                     defaultValue={resolveBoolDropdown(currContacts.phone_primary_mobile)}
@@ -399,7 +399,7 @@ export function PopupWindow({
                   />
                   <Dropdown
                     labelName="phone_alt_mobile"
-                    labelPrompt="Phone Alt Mobile"
+                    labelPrompt="OK to Text?"
                     labelStyles="w-[10rem] text-sm pr-3"
                     defaultValue={resolveBoolDropdown(currContacts.phone_alt_mobile)}
                     datalist={Object.values(ENUM_YES_NO)}

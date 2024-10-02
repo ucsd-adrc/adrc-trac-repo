@@ -34,6 +34,10 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
       ...DefaultRecruitmentInfoData,
       subject_id: subjectID,
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
+
+    getDataByID(subjectID, ENDPOINTS.participant, DefaultParticipantReportData).then((participantData) =>
+      setData(participantData[0]),
+    );
   }, [setRecruitmentData, subjectID]);
 
   const params = useMemo(() => ({ queryBy: "subject" }), []);
@@ -90,7 +94,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     <div className="preview-report-btn-container self-end">
       <PDFDownloadLink
         document={<ParticipantReport subject_id={subjectID} data={data} />}
-        fileName="rpt_coversheet.pdf"
+        fileName={`rpt_${data.adrc_long_id}_${data.yr_in_study}.pdf`}
       >
         <button className="btn btn-padding self-end">
           Participant

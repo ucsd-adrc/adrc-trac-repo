@@ -580,13 +580,13 @@ export const DefaultComboStaffLocationData = {
 export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
-  age: "",
+  age: 0,
   dod: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
@@ -620,6 +620,7 @@ export const DefaultParticipantReportData = {
   dob: "",
   dod: "",
   age: "",
+  yr_in_study: "",
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -632,11 +633,20 @@ export const DefaultParticipantReportData = {
   referral_comments: "",
   comments: "",
   contact_type: "",
-  email_primary: "",
-  email_secondary: "",
-  tel_home: "",
-  tel_work: "",
-  tel_mobile: "",
+  p_agree_contact: "",
+  p_email_primary: "",
+  p_email_secondary: "",
+  p_phone_primary: "",
+  p_phone_primary_mobile: null,
+  p_phone_alt: "",
+  p_phone_alt_mobile: null,
+  i_agree_contact: "",
+  i_email_primary: "",
+  i_email_secondary: "",
+  i_phone_primary: "",
+  i_phone_primary_mobile: null,
+  i_phone_alt: "",
+  i_phone_alt_mobile: null,
   preferred_phone: "",
   ms_stroke: "",
   ms_stroke_memo: "",
@@ -977,6 +987,7 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
+  adrc_long_id: "",
   initials: "",
   dob: "",
   dod: "",
@@ -1079,14 +1090,14 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void; 
+  setAdUserName: (username: string) => void;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",

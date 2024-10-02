@@ -16,6 +16,7 @@ SELECT
 	subject.middle_name,
 	subject.dob,
 	(dod-dob)/365                        AS age,
+    (SELECT MAX(yr_in_study) FROM tbl_visits WHERE subject_id = subject.id) AS yr_in_study,
 	subject.dod,
 	subject.demographic_country_origin,
     subject.hispanic,
@@ -28,12 +29,20 @@ SELECT
     recruitment.referring_clinician_name,
     recruitment.referral_comments,
     contact.contact_type,
-    contact.email_primary,
-    contact.email_secondary,
-    contact.tel_home,
-    contact.tel_work,
-    contact.tel_mobile,
-    contact.preferred_phone,
+    contact_p.p_agree_contact,
+    contact_p.p_email_primary,
+    contact_p.p_email_secondary,
+    contact_p.p_phone_primary,
+	contact_p.p_phone_primary_mobile,
+	contact_p.p_phone_alt,
+	contact_p.p_phone_alt_mobile,
+    contact_i.i_agree_contact,
+    contact_i.i_email_primary,
+    contact_i.i_email_secondary,
+    contact_i.i_phone_primary,
+	contact_i.i_phone_primary_mobile,
+	contact_i.i_phone_alt,
+	contact_i.i_phone_alt_mobile,
     screen.ms_stroke,
     screen.ms_stroke_memo,
     screen.ms_cancer,
@@ -75,21 +84,42 @@ SELECT
     visits.cs_immediate_recall,
     visits.cs_delayed_recall,
     visits.source_protocol,
-    visits.subjective_complaint_date,
-    visits.subjective_complaint,
     visits.cog_comment,
     visits.moca_mis,
     visits.t_moca
 FROM %s AS subject
 LEFT JOIN %s AS recruitment ON subject.id = recruitment.subject_id
 LEFT JOIN %s AS contact ON subject.id = contact.subject_id
+LEFT JOIN (
+    SELECT
+        subject_id,
+        agree_contact_for_scheduling_combo AS p_agree_contact,
+        email_primary AS p_email_primary,
+        email_secondary AS p_email_secondary,
+        phone_primary AS p_phone_primary,
+        phone_primary_mobile AS p_phone_primary_mobile,
+        phone_alt AS p_phone_alt,
+        phone_alt_mobile AS p_phone_alt_mobile
+    FROM tbl_subject_contacts
+    WHERE tbl_subject_contacts.contact_type = 'Subject'
+) AS contact_p ON subject.id = contact_p.subject_id
+LEFT JOIN (
+    SELECT
+        subject_id,
+        agree_contact_for_scheduling_combo AS i_agree_contact,
+        email_primary AS i_email_primary,
+        email_secondary AS i_email_secondary,
+        phone_primary AS i_phone_primary,
+        phone_primary_mobile AS i_phone_primary_mobile,
+        phone_alt AS i_phone_alt,
+        phone_alt_mobile AS i_phone_alt_mobile
+    FROM tbl_subject_contacts
+    WHERE tbl_subject_contacts.contact_type = 'Informant'
+) AS contact_i ON subject.id = contact_i.subject_id
 LEFT JOIN %s AS screen ON subject.id = screen.subject_id
 LEFT JOIN %s AS visits ON subject.id = visits.subject_id    
 WHERE
-    recruitment.subject_id = $1
-    AND contact.subject_id = $1
-    AND screen.subject_id = $1
-    AND visits.subject_id = $1   
+    subject.id = $1  
 ORDER BY
     subject.id;
 `, subjectTablename, recruitmentTableName, contactsTablename, subjectScreenTableName, scoreBblTablename)
