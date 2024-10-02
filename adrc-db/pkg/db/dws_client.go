@@ -1,0 +1,93 @@
+package db
+
+import (
+	"fmt"
+
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+)
+
+const subjectLabLPLastViewname = `qry_subject_lab_lp_last`
+const subjectLabMriLastViewname = `qry_subject_lab_mri_last`
+const subjectLabPetAmyLastViewname = `qry_subject_lab_pet_amy_last`
+const subjectLabPetTauLastViewname = `qry_subject_lab_pet_tau_last`
+const subjectLastVisitViewname = `qry_last_visit`
+
+var dwsQueryByID = fmt.Sprintf(`
+SELECT 
+  A.id, 
+  A.adrc_long_id,
+  A.initials,
+  A.dob,
+  A.dod,
+  (A.dod - A.dob) / 365 AS age,
+  B.nurse AS coordinator, 
+  B.exam_date AS exam_date, 
+  B.psych_date AS last_psych_date, 
+  B.yr_in_study_nursing AS yr_in_study, 
+  A.demographic_procedure_agree_lumbar_puncture AS agree_to_lp, 
+  A.demographic_procedure_agree_consent_imaging AS agree_to_mri, 
+  A.demographic_procedure_agree_consent_pet_imaging AS agree_to_pet,
+  A.demographic_procedure_agree_consent_lumbar_puncture_note, 
+  A.demographic_procedure_agree_consent_imaging_note, 
+  A.demographic_procedure_agree_consent_pet_note,
+  A.demographic_procedure_agree_lumbar_puncture_con AS contra_lp,  
+  A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
+  A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
+  A.demographic_procedure_consent_autopsy AS consent_autopsy,
+  A.subject_status AS status, 
+  A.subject_status_description AS status_description, 
+  C.lp_date_extracted AS last_lp,
+  C.lp_protocol_title,
+  D.scanned_date AS last_mri, 
+  D.mri_protocol_title,
+  E.amy_scanned_date AS last_pet_amy,
+  E.amy_protocol_title AS pet_amy_protocol_title,
+  F.tau_scanned_date AS last_pet_tau,
+  F.tau_protocol_title AS pet_tau_protocol_title,
+  G.referral_source_combo AS recruitment_referral, 
+  COALESCE(A.last_dx, H.contact_dx) AS last_diagnosis 
+FROM %s AS A
+LEFT JOIN %s AS B ON A.id = B.subject_id
+LEFT JOIN %s AS C ON A.id = C.subject_id
+LEFT JOIN %s AS D ON A.id = D.subject_id
+LEFT JOIN %s AS E ON A.id = E.subject_id
+LEFT JOIN %s AS F ON A.id = F.subject_id
+LEFT JOIN %s AS G ON A.id = G.subject_id
+LEFT JOIN %s AS H ON A.id = H.subject_id
+WHERE 
+  A.id = $1
+ORDER BY 
+  A.id;
+`, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+
+type dwsClient struct {
+	DBClient domain.DBAccessor
+}
+
+func NewDwsClient(msc domain.DBAccessor) domain.DWSAccessor {
+	return dwsClient{
+		DBClient: msc,
+	}
+}
+
+func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
+	dws := domain.DWS{}
+
+	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
+
+	return dws, err
+}
+
+var query = `
+SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
+FROM tbl_subject_referred
+WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND protocol_id = $1
+`
+
+func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
+	sub_dws := []domain.DWSSubjectReferred{}
+
+	err := c.DBClient.DB().Select(&sub_dws, query, id)
+
+	return sub_dws, err
+}

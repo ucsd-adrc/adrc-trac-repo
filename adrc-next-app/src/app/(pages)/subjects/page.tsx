@@ -26,7 +26,7 @@ export default async function Wrapper({
   const id = parseInt(resolveParam("id", searchParams) ?? "0");
   let index = subjectList.findIndex((subject) => subject.id === id);
   if (index == -1) {
-    redirect(MAIN_PAGES.Subjects);
+    redirect(MAIN_PAGES.Participants);
   }
 
   return <Subjects initialIndex={index} subjectlist={subjectList} stafflist={staffList} protocollist={protocolList} />;

@@ -18,16 +18,12 @@ type Longitudinal struct {
 	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
 	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
 	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
-	Release_records_physician                          NullString `tbl:"tbl_subject" json:"release_records_physician"`
-	Anniversary_mo                                     NullString `tbl:"tbl_subject" json:"anniversary_mo"`
-	Anniversary_day                                    NullString `tbl:"tbl_subject" json:"anniversary_day"`
-	Anniversary_yr                                     NullString `tbl:"tbl_subject" json:"anniversary_yr"`
-	Next_appointment_mo                                NullString `tbl:"tbl_subject" json:"next_appointment_mo"`
-	Next_appointment_yr                                NullString `tbl:"tbl_subject" json:"next_appointment_yr"`
-	NiaStatus                                          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
-	NiaStatusReason                                    NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_reason"`
-	NiaStatusDate                                      NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date"`
-	Subject_status_adrc_xfer                           NullBool   `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
+	Release_records_clinician                          NullString `tbl:"tbl_subject" json:"release_records_clinician"`
+	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
+	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
+	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
+	Subject_status_adrc_xfer                           NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
+	Subject_status_adrc_xfer_dir                       NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_direction"`
 	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
 	SchedulingNotes                                    NullString `tbl:"tbl_subject" json:"scheduling_notes"`
 	Visit_notes                                        NullString `tbl:"tbl_subject" json:"visit_notes"`
@@ -46,7 +42,6 @@ type LongitudinalAccessor interface {
 	Update(id int64, longitudinal Longitudinal, fields []string) (Longitudinal, error)
 	Create(longitudinal Longitudinal) (int64, error)
 	DeleteByID(id int64) error
-	DeleteBySubjectID(subjID int64) error
 }
 
 func GetLongitudinalRenderer(longitudinal []Longitudinal) render.Renderer {

@@ -12,12 +12,22 @@ SELECT
 	id,
 	create_date,
 	create_by,
-	primary_contact_staff_id,
-	primary_investigator_id,
-	secondary_investigator_id,
+	(
+		SELECT CONCAT(last_name, ', ', first_name, ' ', middle_name, ' ', credentials)
+		FROM tbl_staff
+		WHERE id = tbl_protocol.primary_contact_staff_id
+	) AS primary_contact_staff,
+	(
+		SELECT CONCAT(last_name, ', ', first_name, ' ', middle_name, ' ', credentials)
+		FROM tbl_staff
+		WHERE id = tbl_protocol.primary_investigator_id
+	) AS primary_investigator,
+	(
+		SELECT CONCAT(last_name, ', ', first_name, ' ', middle_name, ' ', credentials)
+		FROM tbl_staff
+		WHERE id = tbl_protocol.secondary_investigator_id
+	) AS secondary_investigator,
 	status_combo,
-	start_date,
-	end_date,
 	title,
 	abbreviation
 `

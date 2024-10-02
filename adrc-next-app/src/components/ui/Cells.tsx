@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/app/contexts";
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
@@ -9,14 +10,28 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   row,
   table,
 }: CellContext<TData, TValue>) => {
-  const { endpoint, editedRows, serverData, toggleRowEdit, saveServerData, revertLocalData, deleteRow } =
-    table.options.meta!;
+  const {
+    endpoint,
+    editedRows,
+    serverData,
+    popUpMode,
+    toggleRowEdit,
+    saveServerData,
+    revertLocalData,
+    deleteRow,
+    updateLocalData,
+  } = table.options.meta!;
   const data = row.original;
   const rowNo = row.index + 1;
+  const { isReadonlyTab } = useAuthContext();
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
     if (e.currentTarget.name === "edit") {
-      toggleRowEdit(row.id);
+      if (popUpMode) {
+        toggleRowEdit(row.original.id.toString());
+      } else {
+        toggleRowEdit(row.id);
+      }
     }
 
     if (e.currentTarget.name === "save") {
@@ -44,8 +59,18 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
           } else {
             saveServerData(row.index);
             toggleRowEdit(row.id);
-            return `Sucessfully saved row ${rowNo}`;
+            return res ? res.json() : null;
           }
+        })
+        .then((res_data) => {
+          if (res_data) {
+            if ("data" in res_data) {
+              for (const [key, value] of Object.entries(res_data.data)) {
+                updateLocalData(row.index, key, value);
+              }
+            }
+          }
+          return `Sucessfully saved row ${rowNo}`;
         });
 
       toast.promise(promise, {
@@ -88,7 +113,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   return (
     <div className="flex justify-end">
       {" "}
-      {editedRows[row.id] ? (
+      {editedRows[row.id] && !popUpMode ? (
         <>
           <button
             className="border px-3 hover:text-green-500"
@@ -111,22 +136,14 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
       ) : (
         <>
           <button
-            className="border px-3 hover:text-green-500"
+            className="border px-3 hover:enabled:text-green-500 disabled:text-slate-300"
             aria-label="Edit"
             name="edit"
             type="button"
             onClick={handleEditEvent}
+            disabled={isReadonlyTab}
           >
             <PencilSquareIcon className="h-5" />
-          </button>
-          <button
-            className="border px-3 hover:text-red-500"
-            aria-label="Delete"
-            name="delete"
-            type="button"
-            onClick={handleEditEvent}
-          >
-            <TrashIcon className="h-5" />
           </button>
         </>
       )}
@@ -171,17 +188,21 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
+      id={labelName + rowIndex}
       className={inputStyles}
-      defaultValue={value as string}
+      value={byID ? Number(value) : (value as string)}
       onChange={tableStateHandler}
     >
+      <option selected={!value} disabled>
+        -- please select an option --
+      </option>
       {Object.entries(options!).map(([id, val], _) => (
         <option key={id} value={byID ? Number(id) : val}>
           {val}
         </option>
       ))}
       {!Object.values(options!).includes(value as string) && (
-        <option hidden value={value as string}>
+        <option hidden value={byID ? 0 : (value as string)}>
           {value as string}
         </option>
       )}
@@ -202,11 +223,14 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
 };
 
 export const DateCell = <T extends unknown>(info: CellContext<T, unknown>) => {
+  const { disabled } = info.column.columnDef.meta ?? { disabled: undefined };
+
   return (
     <input
       title={info.column.columnDef.header as string}
       type="date"
       defaultValue={(info.getValue() as string)?.replace(/T\d\d(:\d\d)*$/, "")}
+      disabled={disabled}
     />
   );
 };

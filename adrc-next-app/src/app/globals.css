@@ -87,6 +87,6 @@
   }
 
   .btn:disabled {
-    @apply cursor-not-allowed bg-gray-100 text-opacity-25;
+    @apply bg-gray-100 text-opacity-25;
   }
 }

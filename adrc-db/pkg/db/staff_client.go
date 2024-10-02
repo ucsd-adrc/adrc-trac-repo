@@ -26,7 +26,7 @@ SELECT
 	A.ucsd_mail_code,
 	A.inactive_date,
 	A.is_active,
-	A.has_physician,
+	A.has_clinician,
 	A.is_from_ucsd,
 	A.is_from_adrc,
 	A.is_promatora,
@@ -46,7 +46,15 @@ SELECT
 	A.address1_state,
 	A.address1_zip,
 	A.outreach_visit_date,
-	A.visit_notes
+	A.visit_notes,
+	(CASE
+		WHEN A.inactive_date IS NOT NULL THEN 'INACTIVE'
+	 	WHEN A.create_date IS NOT NULL THEN 'ACTIVE'
+	 END) AS status,
+	(CASE
+		WHEN A.inactive_date IS NOT NULL THEN A.inactive_date
+	 	WHEN A.create_date IS NOT NULL THEN A.create_date
+	 END) AS status_date
 FROM %s AS A
 WHERE id = $1
 %s`, staffTablename, orderClause)
@@ -58,7 +66,8 @@ SELECT
 	middle_name,
 	first_name,
 	credentials,
-	is_active
+	is_active,
+	email_primary
 `
 
 var staffQueryAll = fmt.Sprintf(`%s

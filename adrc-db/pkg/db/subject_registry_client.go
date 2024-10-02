@@ -20,7 +20,7 @@ SELECT
 	C.enrollment_date,
 	C.subject_referred_status_date,
 	A.demographic_study_partner,
-	A.demographic_study_partner_adrcid,
+	A.demographic_study_partner_adrc_long_id,
 	A.demographic_consent_caregiver,
 	A.demographic_agree_consent_surrogate_signed,
 	A.surrogate_date,
@@ -39,7 +39,7 @@ SELECT
 	A.demographic_procedure_agree_lumbar_puncture,
 	A.demographic_procedure_agree_lumbar_puncture_con,
 	A.demographic_procedure_agree_consent_lumbar_puncture_note,
-	A.demographic_procedure_agree_consent_amyloid_imaging_con,
+	A.demographic_procedure_agree_consent_pet_imaging_con,
 	A.demographic_procedure_agree_consent_pet_note,
 	A.demographic_procedure_agree_consent_saliva,
 	A.demographic_procedure_agree_consent_saliva_con,
@@ -57,7 +57,8 @@ SELECT
 	A.demographic_procedure_agree_body_donation,
 	A.path_id,
 	A.non_adc_autopsy,
-	A.death_autopsy_notes
+	A.death_autopsy_notes,
+	A.demographic_last_agreement_update_date
 FROM 
 	%s AS A LEFT JOIN
 	%s AS B ON A.id = B.subject_id LEFT JOIN

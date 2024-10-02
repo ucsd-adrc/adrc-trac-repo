@@ -3,18 +3,16 @@ import { useMemo, useEffect } from "react";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import {
-  ENUM_YES_NO,
-  CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
-  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
-} from "@/app/constants";
-import { ENUM_COMBO_YES_NO_MAYBE } from "@/app/constants";
+import { CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
-import { getDataByID, getRefPhysicianName, getRefPhysicianIdName } from "@/lib/functions";
+import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
+import { PrintButton } from "./PrintButton";
+
+import { AddendumButton } from "./AddendumButton";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
@@ -33,24 +31,24 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
-  const physicianSearchList = useMemo(
+  const clinicianSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianName)
+        .map(getRefClinicianName)
         .sort(),
     [staffList],
   );
 
-  const physicianIdSearchList = useMemo(
+  const clinicianIdSearchList = useMemo(
     () =>
       staffList
         .filter((staff) => staff.is_active)
-        .map(getRefPhysicianIdName)
+        .map(getRefClinicianIdName)
         .sort((a, b) => (a.name >= b.name ? 1 : -1))
         .reduce(
-          (acc: { [key: number]: string }, physician) => {
-            acc[physician.id] = physician.name;
+          (acc: { [key: number]: string }, clinician) => {
+            acc[clinician.id] = clinician.name;
             return acc;
           },
           { 0: "" },
@@ -58,10 +56,13 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData, params);
 
   const comboTableNames = useMemo(
     () => [
+      COMBOS.yes_no,
       COMBOS.yes_no_na,
       COMBOS.yes_no_maybe,
       COMBOS.feedback_letter_send,
@@ -71,6 +72,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       COMBOS.psych_loc,
       COMBOS.visits_comp_made,
       COMBOS.consent_version,
+      COMBOS.xfer_direction,
     ],
     [],
   );
@@ -81,16 +83,17 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    setLocalData?: (newRow: VisitsData) => void;
-    physicianDropdown: { [key: number]: string };
+    setLocalData?: (rowData: VisitsData) => void;
+    clinicianDropdown: { [key: number]: string };
     subjectID: number;
-  } = { physicianDropdown: physicianIdSearchList, subjectID: subjectID };
+    params: { queryBy: string };
+  } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5">
-      <div className="mb-2 rounded border border-black bg-white p-4">
+    <div className="mt-[270px] flex w-full flex-col py-5">
+      <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
-        {/* Longitud Consent Version and Signed Date */}
+        {/* Longitude Consent Version and Signed Date */}
         <div className="flex flex-row flex-wrap gap-5">
           <Dropdown
             labelName="demographic_consent_version"
@@ -98,28 +101,29 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
-            inputStyles="w-[18rem] text-clip overflow-hidden border shadow-sm text-sm"
+            inputStyles="w-[15rem] text-clip overflow-hidden border shadow-sm text-sm"
             onChange={changeHandler}
-            className=" flex flex-1 "
+            className="flex flex-1 "
           />
           <FormField
             inputType="date"
             labelName="demographic_consent_version_date"
             labelPrompt="Signed Date:"
             labelStyles="w-fit text-sm pr-2"
-            inputStyles="w-[5rem] text-sm border shadow-sm"
+            inputStyles="text-sm border shadow-sm"
             defaultValue={subjectLongitudinal["demographic_consent_version_date"]}
             onChange={changeHandler}
-            className="flex flex-1"
+            className="flex"
           />
           <Dropdown
             labelName="demographic_procedure_agree_consent_autopsy_signed"
             labelPrompt="Autopsy Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed"]}
             inputStyles=" text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* MRI */}
@@ -127,10 +131,11 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_procedure_agree_consent_imaging_signed"
             labelPrompt="MRI Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_imaging_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
 
           {/* LP */}
@@ -138,24 +143,25 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             labelName="demographic_procedure_agree_lumbar_puncture_signed"
             labelPrompt="LP Consent Signed:"
             labelStyles="w-fit text-sm pr-2"
-            datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+            datalist={ENUM_COMBOS.combo_yes_no_maybe}
             defaultValue={subjectLongitudinal["demographic_procedure_agree_lumbar_puncture_signed"]}
             inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
+            className="flex"
           />
         </div>
       </div>
 
-      <div className="flex-1 flex-row lg:flex lg:flex-wrap">
+      <div className="flex-1 flex-row lg:flex lg:flex-nowrap">
         <div className="mb-2 flex w-full flex-col rounded border border-black bg-white p-4 lg:mr-2 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Feedback Preferences</div>
 
           <div className="flex flex-col lg:gap-6 -lg:gap-5">
             <Dropdown
               labelName="wants_diagnosis"
-              labelPrompt="Subject wants to know Dx:"
+              labelPrompt="Participant wants to know Dx:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_diagnosis"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -163,9 +169,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="wants_neuropsych"
-              labelPrompt="Subject wants to know Neuropsych:"
+              labelPrompt="Participant wants to know Neuropsych:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_neuropsych"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -174,7 +180,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="text"
               labelName="feedback_to"
-              labelPrompt="Subject feedback to:"
+              labelPrompt="Participant feedback to:"
               labelStyles="w-[13rem] text-sm pr-3"
               defaultValue={subjectLongitudinal["feedback_to"]}
               inputStyles="text-sm border shadow-sm"
@@ -184,9 +190,9 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="feedback_by_email"
-              labelPrompt="Subject feedback by e-mail:"
+              labelPrompt="Participant feedback by e-mail:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["feedback_by_email"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
@@ -194,20 +200,20 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="release_records_signed"
-              labelPrompt="ADRC records/summary report to physician:"
+              labelPrompt="ADRC records/summary report to clinician:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={Object.values(ENUM_COMBO_YES_NO_MAYBE)}
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["release_records_signed"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
               className="flex flex-1"
             />
             <Dropdown
-              labelName="release_records_physician"
-              labelPrompt="Physician authorized to receive records/summary report:"
+              labelName="release_records_clinician"
+              labelPrompt="Clinician authorized to receive records/summary report:"
               labelStyles="w-[13rem] text-sm pr-3"
-              datalist={physicianSearchList}
-              defaultValue={subjectLongitudinal["release_records_physician"]}
+              datalist={clinicianSearchList}
+              defaultValue={subjectLongitudinal["release_records_clinician"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
               className="flex flex-1"
@@ -215,50 +221,56 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           </div>
         </div>
 
-        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-2/3">
+        <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 lg:w-1/3">
           <div className="mb-3 text-base font-bold">Scheduling Details</div>
           <div className="flex lg:flex-row -lg:flex-col -lg:flex-wrap">
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               {/* Mini Section */}
               <div className="flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Enrollment Date:</div>
+                <div className="w-[8rem] text-sm">UDS Entry Date:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_enrollment_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_enrollment_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
               <div className="my-5 flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Last Visit Date:</div>
+                <div className="w-[9rem] text-sm">Last Visit Date:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-4">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_last_visit_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_last_visit_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
               <div className="mb-5 flex flex-row gap-3">
-                <div className="w-[8rem] text-sm">Next Appointment:</div>
+                <div className="w-[9rem] text-sm">Next Appointment:</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <FormField
                     inputType="date"
-                    labelName=""
+                    labelName="uds_next_date"
                     labelPrompt=""
                     labelStyles="w-fit text-sm"
                     inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["uds_next_date"]}
                     onChange={changeHandler}
                     className="flex flex-1"
+                    readOnly
                   />
                 </div>
               </div>
@@ -267,8 +279,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   inputType="text"
                   labelName="adrc_year"
                   labelPrompt="Next ADRC Year #:"
-                  labelStyles="w-[8rem] text-sm"
-                  inputStyles="text-sm border shadow-sm"
+                  labelStyles="w-[9rem] text-sm"
+                  inputStyles="w-[5rem] text-sm border shadow-sm"
                   defaultValue={""}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
@@ -279,16 +291,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               <hr />
 
               <div className=" mt-5 flex flex-col flex-wrap gap-5">
-                <Dropdown
-                  labelName="visit_location"
-                  labelPrompt="Preferred Visit Location:"
-                  labelStyles="w-[7rem] text-sm pr-3"
-                  defaultValue={""}
-                  inputStyles="w-[8rem] text-clip overflow-hidden text-sm border shadow-sm"
-                  onChange={changeHandler}
-                  className="flex flex-1"
-                />
-
                 <FormField
                   inputType="textarea"
                   labelName="visit_notes"
@@ -305,10 +307,11 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
             <div className="lg:mx-5 lg:border-l lg:border-black"></div>
 
-            <div className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col lg:w-1/3">
               <div className="mb-4 flex -lg:mt-5 ">
                 <FormField
-                  inputType="text"
+                  key={subjectLongitudinal["informant"]}
+                  inputType="number"
                   labelName="informant"
                   labelPrompt="Study partner ADRC#:"
                   labelStyles="w-[7rem] text-sm pr-3"
@@ -316,7 +319,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   defaultValue={subjectLongitudinal["informant"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
-                  className="flex flex-1"
+                  className="flex w-full flex-1"
                 />
               </div>
 
@@ -339,30 +342,28 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   labelName="ftd_forms"
                   labelPrompt="FTD Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
+                  datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["ftd_forms"]}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
-
                 <Dropdown
                   labelName="dlb_forms"
                   labelPrompt="DLB Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
+                  datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["dlb_forms"]}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
                 />
-
                 <Dropdown
-                  labelName="downs_module_need"
-                  labelPrompt="DOWN's Module Needed:"
+                  labelName="downs_module_needed"
+                  labelPrompt="Down Syndrome Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
-                  datalist={Object.values(ENUM_YES_NO)}
-                  defaultValue={""}
+                  datalist={ENUM_COMBOS.combo_yes_no}
+                  defaultValue={subjectLongitudinal["downs_module_needed"]}
                   inputStyles="text-sm border shadow-sm"
                   onChange={changeHandler}
                   className="flex flex-1 grid-flow-row"
@@ -373,25 +374,33 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
 
               <div className="flex flex-col">
                 <div className="my-5 flex flex-1 flex-col gap-5">
-                  <FormField
-                    inputType="checkbox"
-                    labelName="subject_status_adrc_xfer"
-                    labelPrompt=""
-                    labelStyles="text-sm"
-                    inputStyles="text-sm "
-                    checkOptionsMap={CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP({
-                      transfered_to_diff_adrc: subjectLongitudinal["subject_status_adrc_xfer"],
-                    })}
-                    onChange={changeHandler}
-                    className="-gap-5 -mb-2 flex"
-                  />
                   <Dropdown
                     labelName="subject_status_adrc_xfer_name"
-                    labelPrompt="CENTER:"
-                    labelStyles="w-[5rem] text-sm"
+                    labelPrompt="Affiliated Center Name:"
+                    labelStyles="w-[12rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
-                    datalist={COMBO_ENUM_MAP.combo_center}
+                    datalist={COMBO_ENUM_MAP.combo_xfer_center}
                     defaultValue={subjectLongitudinal["subject_status_adrc_xfer_name"]}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <Dropdown
+                    labelName="subject_status_adrc_xfer"
+                    labelPrompt="Affiliated with another center?"
+                    labelStyles="w-[12rem] text-sm pr-3"
+                    datalist={ENUM_COMBOS.combo_yes_no}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer"]}
+                    inputStyles="text-sm border shadow-sm"
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                  <Dropdown
+                    labelName="subject_status_adrc_xfer_direction"
+                    labelPrompt="Affiliation Type:"
+                    labelStyles="w-[12rem] text-sm pr-3"
+                    datalist={ENUM_COMBOS.combo_xfer_direction}
+                    defaultValue={subjectLongitudinal["subject_status_adrc_xfer_direction"]}
+                    inputStyles="text-sm border shadow-sm"
                     onChange={changeHandler}
                     className="flex flex-1"
                   />
@@ -408,18 +417,21 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             initialData={visitsTableData}
             columns={VisitsColumns({
               ...ENUM_COMBOS,
-              physicianSearchList: physicianIdSearchList,
+              clinicianSearchList: clinicianIdSearchList,
             })}
             editable={true}
+            endpoint={ENDPOINTS.visits}
+            subjectID={subjectID}
+            defaultData={DefaultVisitsData}
             component={PopupWindow}
             componentParams={popupParams}
-            className={"mb-2 w-full flex-1 rounded border border-black bg-white p-4"}
+            usePopup={true}
           />
         </div>
       </div>
       <section id="PrintButtons" className="flex justify-start gap-2 p-1">
-        <button className="btn btn-padding self-end">Print A1 Addendum</button>
-        <button className="btn btn-padding self-end">Print DWS Report</button>
+        <AddendumButton subject_id={subjectID} />
+        <PrintButton subject_id={subjectID} />
       </section>
     </div>
   );

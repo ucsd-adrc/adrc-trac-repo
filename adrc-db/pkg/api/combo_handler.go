@@ -60,11 +60,15 @@ var validComboTbl = []string{
 	"combo_staff_type",
 	"combo_usps_state_abbrev",
 	"combo_staff_location",
-	"combo_center",
+	"combo_xfer_center",
+	"combo_xfer_direction",
 	"combo_salutation",
 	"combo_source_protocol",
 	"combo_clinical_impression_options",
 	"combo_clinical_impression_options_memory_screening",
+	"combo_tau_pet_tracers",
+	"combo_amyloid_pet_tracers",
+	"combo_education_level",
 }
 
 const ComboTblRoute = "/combo"

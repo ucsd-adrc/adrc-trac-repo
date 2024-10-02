@@ -1,4 +1,4 @@
-import { InputCell, LinkCell } from "@/components/ui/Cells";
+import { InputCell, LinkCell, DateCell } from "@/components/ui/Cells";
 import { ColumnDef } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { MAIN_PAGES } from "./constants";
@@ -12,43 +12,60 @@ import {
   SubjReferredData,
   VisitsData,
   ProtoAssignedData,
+  CognitiveData,
+  CommunicationsLogData,
 } from "@/lib/types";
 import { getClinicianName } from "@/lib/functions";
+import { Tooltip } from "react-tooltip";
+import { formatPhoneNumber } from "@/lib/utils";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) {
+    return "";
+  }
+  return new Intl.DateTimeFormat("en-US", {
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+  }).format(date);
+}
 
 export function ProtocolSubjectColumns({
   combo_referral_src,
   combo_referred_status,
-}: ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
+  subjectSearchList,
+}: {
+  subjectSearchList: { [key: number]: string };
+} & ComboEnumMap): ColumnDef<SubjReferredData, ValueOf<SubjReferredData>>[] {
   return [
     {
-      accessorKey: "initial_contact_date",
-      header: "Initial Contact",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
+      accessorKey: "subject_id",
+      header: "Participant",
+      accessorFn: (row) => {
+        return subjectSearchList[row.subject_id];
       },
     },
     {
-      accessorKey: "subject_id",
-      header: "Subject ID #",
+      accessorKey: "link",
+      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Participants}?id=${subject_id}`,
+      header: "Link to Participant",
+      cell: LinkCell,
     },
     {
-      accessorKey: "adrcid",
-      header: "ADRC ID #",
+      accessorKey: "subject_id_display",
+      header: "TRACID #",
+      accessorFn: (row) => row.subject_id,
+    },
+    {
+      accessorKey: "adrc_long_id",
+      header: "ADRC LONG ID #",
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
-    },
-    {
-      accessorKey: "demographic_hispanic",
-      header: "Hispanic",
-    },
-    {
-      accessorKey: "demographic_primary_language",
-      header: "Language",
+      header: "Protocol Participant ID",
     },
     {
       accessorKey: "first_name",
@@ -59,66 +76,57 @@ export function ProtocolSubjectColumns({
       header: "Last Name",
     },
     {
-      accessorKey: "link",
-      accessorFn: ({ subject_id }) => `${MAIN_PAGES.Subjects}?id=${subject_id}`,
-      header: "Link to Subject",
-      cell: LinkCell,
-    },
-    {
-      accessorKey: "last_dx",
-      header: "Clinical Impression",
-    },
-    {
-      accessorKey: "subject_referred_status_combo",
-      header: "Status",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_referred_status,
-      },
-    },
-    {
-      accessorKey: "subject_referred_status_date",
-      header: "Status Date",
+      accessorKey: "initial_contact_date",
+      header: "Initial Contact",
       cell: InputCell,
       meta: {
         inputType: "date",
       },
     },
     {
-      accessorKey: "subject_referred_status_reason",
-      header: "Status Reason",
+      accessorKey: "hispanic",
+      header: "Hispanic",
+    },
+    {
+      accessorKey: "demographic_language_1",
+      header: "Language",
+    },
+    {
+      accessorKey: "last_dx",
+      header: "Clinical Impression",
+    },
+    {
+      accessorKey: "dx",
+      header: "ADRC Diagnosis",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
+    },
+    {
+      accessorKey: "subject_referred_status_combo",
+      header: "Status",
+    },
+    {
+      accessorKey: "subject_referred_status_date",
+      header: "Status Date",
+      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+    },
+    {
+      accessorKey: "subject_referred_status_reason",
+      header: "Status Reason",
     },
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "referral_source_combo",
       header: "Referral Source",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_referral_src,
-      },
     },
     {
-      accessorKey: "referring_physician_name",
-      header: "Referring Physician",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
+      accessorKey: "referring_clinician_name",
+      header: "Referring Clinician",
     },
   ];
 }
@@ -134,12 +142,23 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "protocol_id",
       header: "Protocol",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: protocolTitleSearchList,
-        byID: true,
+      accessorFn: (row) => {
+        const protocolTitle = protocolTitleSearchList[row.protocol_id];
+        return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+      },
+      cell: (info) => {
+        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
+        const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        return (
+          <div className="group relative inline-block">
+            <span className="cursor-pointer">{truncatedTitle}</span>
+            <div className="bottom pointer-events-none absolute mb-1 hidden group-hover:block">
+              <div className="max-w-xl whitespace-normal break-words rounded bg-charcoal p-2 text-sm text-white text-opacity-95 shadow-lg">
+                {protocolTitle}
+              </div>
+            </div>
+          </div>
+        );
       },
     },
     {
@@ -151,61 +170,49 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "referral_source_combo",
       header: "Referral Source",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        options: combo_referral_src,
-        inputStyles: dropdownStyle,
-      },
+    },
+    {
+      accessorKey: "consent_date",
+      header: "Consent Date",
+      accessorFn: (row) => formatDate(row.consent_date),
     },
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.subject_referred_status_date),
     },
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        options: combo_referred_status,
-        inputStyles: dropdownStyle,
+      cell: (info) => {
+        const status = info.row.original.subject_referred_status_combo;
+        const valid = info.row.original.valid;
+        return (
+          <div className="group relative inline-block">
+            <span className="cursor-pointer">{status}</span>
+            {!valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>}
+          </div>
+        );
       },
     },
     {
       accessorKey: "subject_referred_status_reason",
       header: "Status Reason",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
     },
     {
       accessorKey: "protocol_key",
-      header: "Protocol Subject ID",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-      },
+      header: "Protocol Participant ID",
     },
   ];
 }
 
 export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordData>>[] = [
   {
-    accessorKey: "physicianName",
+    accessorKey: "clinicianName",
     accessorFn: getClinicianName,
     header: "Name",
   },
@@ -220,6 +227,7 @@ export const MedicalRecordsColumns: ColumnDef<MedRecordData, ValueOf<MedRecordDa
   {
     accessorKey: "tel_primary",
     header: "Telephone",
+    accessorFn: (row) => formatPhoneNumber(row.tel_primary),
   },
   {
     accessorKey: "fax_primary",
@@ -381,7 +389,7 @@ export function LabLpColumns({
       header: "CC Extracted (99 = Unknown)",
       cell: InputCell,
       meta: {
-        inputType: "text",
+        inputType: "number",
         inputStyles: "w-20",
       },
     },
@@ -442,7 +450,6 @@ export function LabLpColumns({
         inputType: "select",
         inputStyles: dropdownStyle,
         options: clinician_list,
-        byID: true,
       },
     },
     {
@@ -568,7 +575,7 @@ export function LabPulseColumns({
 }
 
 export function VisitsColumns({
-  physicianSearchList,
+  clinicianSearchList,
   combo_yes_no_na,
   combo_yes_no_maybe,
   combo_feedback_letter_sent,
@@ -577,7 +584,7 @@ export function VisitsColumns({
   combo_md_location,
   combo_psych_location,
 }: {
-  physicianSearchList: { [key: number]: string };
+  clinicianSearchList: { [key: number]: string };
   combo_yes_no_na: string[];
   combo_yes_no_maybe: string[];
   combo_feedback_letter_sent: string[];
@@ -590,230 +597,369 @@ export function VisitsColumns({
     {
       accessorKey: "yr_in_study",
       header: "ADRC Year",
-      cell: InputCell,
-      meta: {
-        inputType: "number",
-        inputStyles: "w-10",
-      },
     },
     {
       accessorKey: "uds_yr",
       header: "UDS Year",
-      cell: InputCell,
-      meta: {
-        inputType: "number",
-        inputStyles: "w-10",
-      },
     },
     {
       accessorKey: "exam_date",
       header: "Coordinator Exam Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.exam_date),
     },
     {
       accessorKey: "visit_coordinator",
       header: "Coordinator",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: physicianSearchList,
-        byID: true,
+      accessorFn: (row) => {
+        return clinicianSearchList[row.visit_coordinator];
       },
     },
     {
       accessorKey: "coordinator_location",
       header: "Coordinator Visit Location",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_coordinator_location,
-      },
     },
     {
       accessorKey: "neuro_date",
       header: "Neuro Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.neuro_date),
     },
     {
       accessorKey: "visit_md",
       header: "MD Name",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: physicianSearchList,
-        byID: true,
+      accessorFn: (row) => {
+        return clinicianSearchList[row.visit_md];
       },
     },
     {
       accessorKey: "md_location",
       header: "Neurology Visit Location",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_md_location,
-      },
     },
     {
       accessorKey: "psych_date",
       header: "Psychometry Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.psych_date),
     },
     {
       accessorKey: "visit_psychometrist",
       header: "Psychometrist",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: physicianSearchList,
-        byID: true,
+      accessorFn: (row) => {
+        return clinicianSearchList[row.visit_psychometrist];
       },
     },
     {
       accessorKey: "psychometrist_location",
       header: "Psychometry Visit Location",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_psych_location,
-      },
     },
     {
       accessorKey: "biometrics_date",
       header: "Biometrics Date",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.biometrics_date),
     },
     {
       accessorKey: "visit_biometrist",
       header: "Biometrist",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: physicianSearchList,
-        byID: true,
+      accessorFn: (row) => {
+        return clinicianSearchList[row.visit_biometrist];
       },
     },
     {
       accessorKey: "ncrad_date_collected",
       header: "NCRAD Collected",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.ncrad_date_collected),
     },
     {
       accessorKey: "ncrad_date_sent",
-      header: "MCRAD Sent",
-      cell: InputCell,
-      meta: {
-        inputType: "date",
-      },
+      header: "NCRAD Sent",
+      accessorFn: (row) => formatDate(row.ncrad_date_sent),
     },
     {
       accessorKey: "local_lab_date_sent",
       header: "Local Lab Sent",
-      cell: InputCell,
+      accessorFn: (row) => formatDate(row.local_lab_date_sent),
+    },
+    {
+      accessorKey: "notes",
+      header: "Note",
+    },
+    {
+      accessorKey: "diagnosis_call_made",
+      header: "Diagnosis Call Made",
+    },
+    {
+      accessorKey: "diagnosis_call_note",
+      header: "Diagnosis Call Note",
+    },
+    {
+      accessorKey: "diagnosis_letter_sent",
+      header: "Diagnosis Letter Sent",
+    },
+    {
+      accessorKey: "feedback_letter_sent",
+      header: "Feedback Letter Sent",
+    },
+    {
+      accessorKey: "apt_letter_sent",
+      header: "Appointment Letter Sent",
+    },
+    {
+      accessorKey: "visit_transportation_provided",
+      header: "Transportation Provided",
+      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
+    },
+    {
+      accessorKey: "compensation_made",
+      header: "Compensation Made",
+    },
+    {
+      accessorKey: "compensation_note",
+      header: "Compendation Note",
+    },
+  ];
+}
+
+export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
+  return [
+    {
+      accessorKey: "yr_in_study",
+      header: "ADRC Visit #",
+    },
+    {
+      accessorKey: "visit_date",
+      header: "Date",
       meta: {
         inputType: "date",
       },
     },
     {
-      accessorKey: "notes",
-      header: "Note",
+      accessorKey: "contact_memory_prob",
+      header: "Subjective Complaint",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
     },
     {
-      accessorKey: "diagnosis_call_made",
-      header: "Diagnosis Call Made",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_yes_no_na,
-      },
-    },
-    {
-      accessorKey: "diagnosis_call_note",
-      header: "Diagnosis Call Note",
+      accessorKey: "neuro_dx",
+      header: "Clinical Impression",
       cell: InputCell,
       meta: {
         inputType: "text",
       },
     },
     {
-      accessorKey: "diagnosis_letter_sent",
-      header: "Diagnosis Letter Sent",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_yes_no_na,
-      },
-    },
-    {
-      accessorKey: "feedback_letter_sent",
-      header: "Feedback Letter Sent",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        options: combo_feedback_letter_sent,
-      },
-    },
-    {
-      accessorKey: "apt_letter_sent",
-      header: "Appointment Letter Sent",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_yes_no_maybe,
-      },
-    },
-    {
-      accessorKey: "visit_transportation_provided",
-      header: "Transportation Provided",
-      cell: InputCell,
-      meta: {
-        inputType: "checkbox",
-      },
-    },
-    {
-      accessorKey: "compensation_made",
-      header: "Compensation Made",
-      cell: InputCell,
-      meta: {
-        inputType: "select",
-        inputStyles: dropdownStyle,
-        options: combo_accepted_rejected,
-      },
-    },
-    {
-      accessorKey: "compensation_note",
-      header: "Compendation Note",
+      accessorKey: "dx",
+      header: "ADRC Diagnosis",
       cell: InputCell,
       meta: {
         inputType: "text",
+      },
+    },
+    {
+      accessorKey: "mmse",
+      header: (props) => (
+        <span className="mmse-anchor-element">
+          {"MMSE"}
+          <Tooltip anchorSelect=".mmse-anchor-element">
+            <div>Mini Mental Status Exam</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "moca",
+      header: (props) => (
+        <span className="moca-anchor-element">
+          {"MoCA"}
+          <Tooltip anchorSelect=".moca-anchor-element">
+            <div>Montreal Cognitive Assessment</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "moca_mis",
+      header: (props) => (
+        <span className="moca-mis-anchor-element">
+          {"MoCA MIS"}
+          <Tooltip anchorSelect=".moca-mis-anchor-element">
+            <div>MoCA MIS</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "t_moca",
+      header: (props) => (
+        <span className="t-moca-anchor-element">
+          {"T-MoCA"}
+          <Tooltip anchorSelect=".t-moca-anchor-element">
+            <div>T-MoCA</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "drs",
+      header: (props) => (
+        <span className="drs-anchor-element">
+          {"DRS"}
+          <Tooltip anchorSelect=".drs-anchor-element">
+            <div>Dementia Rating Scale</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "cdr_glob",
+      header: (props) => (
+        <span className="cdr-anchor-element">
+          {"CDR"}
+          <Tooltip anchorSelect=".cdr-anchor-element">
+            <div>Clinical Dementia Rating</div>
+          </Tooltip>
+        </span>
+      ),
+      cell: InputCell,
+      meta: {
+        inputType: "number",
+        inputStyles: "w-10",
+      },
+    },
+    {
+      accessorKey: "source_protocol",
+      header: "Source Protocol",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+    {
+      accessorKey: "cog_comment",
+      header: "Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+      },
+    },
+  ];
+}
+
+export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
+  return [
+    /* The old Communications Log Columns were replaced with the below new fields */
+    {
+      accessorKey: "protocol",
+      header: "Protocol",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "contact_date",
+      header: "Contact Date",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+        inputStyles: "w-[7.5rem]",
+      },
+    },
+    {
+      accessorKey: "contacted_by",
+      header: "Contacted By",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "method_of_contact",
+      header: "Method of Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "contact_type",
+      header: "Contact Type",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "spoke_to",
+      header: "Spoke to",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "regarding",
+      header: "Regarding",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "outcome",
+      header: "Outcome",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "comments",
+      header: "Comments",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "protocol_status",
+      header: "Protocol Status",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
       },
     },
   ];

@@ -18,7 +18,7 @@ SELECT
     COALESCE(referral_is_nonprof_combo, '')         AS referral_is_nonprof_combo,
     COALESCE(facilitating_program_combo, '')        AS facilitating_program_combo,
     initial_contact_date                            AS initial_contact_date,
-	referring_physician_name                        AS referring_physician_name,
+		referring_clinician_name                        AS referring_clinician_name,
     COALESCE(referral_comments, '')                 AS referral_comments,
     COALESCE(comments, '')                          AS comments,
     med_record_packet_mailed_date_1                 AS med_record_packet_mailed_date_1,

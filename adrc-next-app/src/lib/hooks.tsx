@@ -3,7 +3,14 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
-import { ComboData, ComboDataMap, ComboEnumMap, ComboTableName, DefaultComboData } from "./types";
+import {
+  ComboData,
+  ComboDataMap,
+  ComboEnumMap,
+  ComboTableName,
+  DefaultComboData,
+  DefaultReferredLabCountData,
+} from "./types";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -149,10 +156,17 @@ export function useTableData<Data extends { id: number }>(
 export function useChangeHandler<Data extends { id: number }>(
   initialData: Data,
   endpoint: ValueOf<typeof ENDPOINTS>,
-): [Data, Dispatch<SetStateAction<Data>>, (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void] {
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent, params?: any) => void,
+] {
   const [data, setData] = useState(initialData);
 
-  const changeHandler = (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+  const changeHandler = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+    params?: any,
+  ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
     if (!fieldname) {
       return;
@@ -165,13 +179,16 @@ export function useChangeHandler<Data extends { id: number }>(
     };
 
     // conditionally generate a POST/PATCH request
-    const request = new Request(`${endpoint}/${data.id !== 0 ? data.id : ""}`, {
-      method: data.id ? "PATCH" : "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const request = new Request(
+      `${endpoint}/${data.id !== 0 ? data.id : ""}${params && params.queryBy ? `/?queryBy=${params.queryBy}` : ""}`,
+      {
+        method: data.id ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
       },
-      body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
-    });
+    );
 
     // push changes to db using passed in endpoint's PATCH handler
     fetch(request)
@@ -207,6 +224,62 @@ export function useChangeHandler<Data extends { id: number }>(
 }
 
 /**
+ * Custom hook that handles post request for Professional Contacts page.
+ *
+ * @template Data - The type of data being handled by the hook.
+ * @param initialData - The data to initialize Internal data state to.
+ * @param endpoint - The endpoint for making API requests.
+ * @returns - [data, setData, postHandler]
+ */
+
+export function usePostHandler<Data extends { id?: number; }>(
+  initialData: Data,
+  endpoint: string,
+): [
+  Data,
+  Dispatch<SetStateAction<Data>>,
+  (apiData: Data) => void 
+] {
+  const [data, setData] = useState(initialData);
+
+  const postHandler = (apiData: Data) => {
+    const request = new Request(
+      endpoint,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(apiData), 
+      }
+    );
+
+    fetch(request)
+      .catch((err) => console.error(err))
+      .then((res) => {
+        if (!res?.ok) {
+          console.error(
+            `${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`
+          );
+        } else {
+          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+        }
+        return res?.json();
+      })
+      .then((responseData) =>
+        responseData.id
+          ? setData({
+              ...apiData, 
+              id: (responseData as { id: number }).id,
+            })
+          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
+      );
+  };
+
+  return [data, setData, postHandler];
+}
+
+/**
  * Custom hook that manages the state of an index value and updates the URL query parameter.
  *
  * @template Data - The type of the data object (must contains an `id` property).
@@ -237,9 +310,14 @@ export function useIndexState<Data extends { id: number }>(
  *
  * @param defaultTab - The default tab value.
  * @param allowedTabs - An array of allowed tab values.
+ * @param reloadTab - (Optional) The tab loaded after reload
  * @returns A tuple containing the current tab value and a function to update the tab value.
  */
-export function useTabState(defaultTab: string, allowedTabs: string[]): [string, Dispatch<SetStateAction<string>>] {
+export function useTabState(
+  defaultTab: string,
+  allowedTabs: string[],
+  reloadTab?: string,
+): [string, Dispatch<SetStateAction<string>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
 
@@ -248,10 +326,59 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   const [tab, setTab] = useState(initialTab);
 
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", String(value));
+    searchParams.set("tab", reloadTab ? reloadTab : String(value));
     router.push(`?${searchParams.toString()}`);
     setTab(value);
   };
 
   return [tab, setTabState];
+}
+
+/**
+ * Helper function to retrieve a list of protocols for which the subject is missing
+ * lab records for (if required by the protocol).
+ * Used specifically by the Procedures and Protocols Assigned tabs under the
+ * Subjects page to populate QA related tooltips.
+ *
+ * @param subject_id subject id to query by
+ */
+export function useMissingLabRecordsMap(subject_id: number) {
+  // query endpoint for requiredLabRecord data and transform into useful data structure
+  const defaultMap = useMemo(
+    () => ({
+      mri: [] as number[],
+      pwv: [] as number[],
+      pet_amyloid: [] as number[],
+      pet_tau: [] as number[],
+      lumbar_puncture: [] as number[],
+    }),
+    [],
+  );
+  const [missingLabRecordsMap, setMissingLabRecordsMap] = useState(defaultMap);
+  useEffect(() => {
+    getDataByID(subject_id, ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
+      .then((arr) =>
+        arr.reduce((acc, { protocol_id, mri_count, pwv_count, amy_count, tau_count, lp_count }) => {
+          if (mri_count === 0) {
+            acc["mri"].push(protocol_id);
+          }
+          if (pwv_count === 0) {
+            acc["pwv"].push(protocol_id);
+          }
+          if (amy_count === 0) {
+            acc["pet_amyloid"].push(protocol_id);
+          }
+          if (tau_count === 0) {
+            acc["pet_tau"].push(protocol_id);
+          }
+          if (lp_count === 0) {
+            acc["lumbar_puncture"].push(protocol_id);
+          }
+          return acc;
+        }, defaultMap),
+      )
+      .then((map) => setMissingLabRecordsMap(map));
+  }, [defaultMap, subject_id]);
+
+  return missingLabRecordsMap;
 }

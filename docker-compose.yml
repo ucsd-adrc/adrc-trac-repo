@@ -53,19 +53,39 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+  dev:
+    container_name: "adrc-dev"
+    build:
+      context: ./adrc-next-app
+      target: dev
+      args:
+        NEXT_PORT: ${NEXT_DEV_PORT}
+    ports:
+     - "${NEXT_DEV_PORT}:${NEXT_DEV_PORT}"
+    volumes:
+      - ./adrc-next-app:/app
+      - /app/node_modules
+      - ./adrc-next-app/.env.production:/app/.env.development
+      - ./adrc-next-app/next.config.dev.js:/app/next.config.js
   web:
     container_name: "adrc-web"
     build:
       context: ./adrc-next-app
+      target: runner
+      args:
+        NEXT_PORT: ${NEXT_PORT}
     ports: 
-     - 3000:3000
+     - "${NEXT_PORT}:${NEXT_PORT}"
     depends_on:
-     - api
+     api:
+        condition: service_started
+     http:
+        condition: service_started
   dashboard:
     container_name: "adrc-pgadmin"
     image: dpage/pgadmin4:7.8
     ports:
-      - ${PGADMIN_PORT}:${PGADMIN_PORT}
+      - ${PGADMIN_PORT}:80
     depends_on:
       db:
         condition: service_healthy
@@ -87,3 +107,32 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  http:
+    container_name: "adrc-http"
+    build:
+      context: ./adrc-server
+    ports:
+      - 443:443
+      - 80:80
+    environment:
+      NEXT_CONTAINER: adrc-web
+      NEXT_PORT: ${NEXT_PORT}
+    volumes:
+      - shib_data:/etc/shibboleth
+      - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
+      - ./adrc-server/certs/:/adrc/tls
+      - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
+      - ./adrc-server/apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
+
+  sql-lint:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: lint .
+    volumes:
+      - ./adrc-db/sql:/sql
+  sql-fix:
+    image: sqlfluff/sqlfluff:3.1.1
+    command: fix .
+    volumes:
+      - ./adrc-db/sql:/sql
+volumes:
+  shib_data:

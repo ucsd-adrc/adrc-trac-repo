@@ -7,9 +7,9 @@ import { useComboData } from "@/lib/hooks";
 
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-  newRow: VisitsData;
-  physicianDropdown: { [key: number]: string };
-}> = ({ changeHandler, newRow, physicianDropdown }) => {
+  rowData: VisitsData;
+  clinicianDropdown: { [key: number]: string };
+}> = ({ changeHandler, rowData, clinicianDropdown }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.yes_no_na,
@@ -63,7 +63,7 @@ export const PopupWindow: React.FC<{
       labelName: "ncrad_date_collected",
     },
     {
-      labelPrompt: "MCRAD Sent",
+      labelPrompt: "NCRAD Sent",
       labelName: "ncrad_date_sent",
     },
     {
@@ -124,16 +124,16 @@ export const PopupWindow: React.FC<{
   ];
 
   return (
-    //<div className="fixed top-0 left-0 w-full h-full flex justify-center items-center z-50">
-    <div className="flex w-fit flex-col items-center space-y-5 rounded-md bg-[#DCD2B4] p-4">
+    <div className="flex w-fit flex-col items-center space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm">
       <div id="frameRow" className="flex flex-row space-x-10">
         <div id="yr_in_study" className="flex-grow-2 space-y-1">
           <FormField
             inputType="number"
             labelName="yr_in_study"
             labelPrompt="ADRC Year"
+            defaultValue={rowData.yr_in_study || ""}
             className="grid gap-1"
-            inputStyles="w-fit"
+            inputStyles="w-fit border shadow-sm"
             onBlur={changeHandler}
           />
         </div>
@@ -142,65 +142,69 @@ export const PopupWindow: React.FC<{
             inputType="number"
             labelName="uds_yr"
             labelPrompt="UDS Year"
+            defaultValue={rowData.uds_yr || ""}
             className="grid gap-1"
-            inputStyles="w-fit"
+            inputStyles="w-fit border shadow-sm"
             onBlur={changeHandler}
           />
         </div>
       </div>
 
-      <div id="mid block" className="flex flex-row gap-16">
-        <div id="left col" className="flex flex-col content-start gap-8">
-          <div className="flex flex-col gap-5">
-            {formFields1.map((field, index) => (
-              <div key={field.labelName1} className="flex flex-row items-end gap-5">
-                <p className="w-[10rem] shrink-0"> {field.labelPrompt} </p>
-                <FormField
-                  inputType="date"
-                  labelName={field.labelName1}
-                  labelPrompt={index == 0 ? "Exam Date" : ""}
-                  labelStyles="text-base"
-                  className={index == 0 ? "grid gap-2" : " "}
-                  onBlur={changeHandler}
-                />
-
-                <Dropdown
-                  labelName={field.labelName2}
-                  labelPrompt={index == 0 ? "Name" : ""}
-                  labelStyles="text-base"
-                  datalist={physicianDropdown}
-                  defaultValue={(newRow as any)[field.labelName2] as number}
-                  inputStyles="w-40 text-clip overflow-hidden"
-                  onChange={changeHandler}
-                  byID
-                  className={index == 0 ? "grid gap-2" : " "}
-                />
-
-                {field.labelName2 !== "visit_biometrist" ? (
-                  <Dropdown
-                    labelName={field.labelName3}
-                    labelPrompt={index == 0 ? "Location" : ""}
-                    labelStyles="text-base"
-                    datalist={field.datalist}
-                    defaultValue={(newRow as any)[field.labelName3]}
-                    inputStyles="w-40 text-clip overflow-hidden"
-                    onChange={changeHandler}
-                    className={index == 0 ? "grid gap-2" : " "}
+      <div id="mid block" className="flex flex-col gap-10 lg:flex-row">
+        <div id="left col" className="flex flex-1 flex-col content-start gap-8">
+          <div className="flex flex-col content-start gap-5">
+            {formFields1.map((field, index) => {
+              return (
+                <div key={field.labelName1} className="grid grid-cols-4 items-center gap-5">
+                  <p className="mt-auto w-[5rem] shrink-0"> {field.labelPrompt} </p>
+                  <FormField
+                    inputType="date"
+                    labelName={field.labelName1}
+                    labelPrompt={index === 0 ? "Exam Date" : ""}
+                    labelStyles="text-base text-sm"
+                    defaultValue={rowData[field.labelName1 as keyof typeof rowData] as string}
+                    className="grid gap-2"
+                    inputStyles="border shadow-sm flex flex-1"
+                    onBlur={changeHandler}
                   />
-                ) : null}
-              </div>
-            ))}
+                  <Dropdown
+                    labelName={field.labelName2}
+                    labelPrompt={index === 0 ? "Name" : ""}
+                    labelStyles="text-base text-sm"
+                    datalist={clinicianDropdown}
+                    defaultValue={(rowData as any)[field.labelName2] as number}
+                    inputStyles="flex-1 flex text-clip overflow-hidden border shadow-sm"
+                    onChange={changeHandler}
+                    byID
+                    className="grid gap-2"
+                  />
+                  {field.labelName2 !== "visit_biometrist" && (
+                    <Dropdown
+                      labelName={field.labelName3}
+                      labelPrompt={index === 0 ? "Location" : ""}
+                      labelStyles="text-base text-sm"
+                      datalist={field.datalist}
+                      defaultValue={(rowData as any)[field.labelName3] as string}
+                      inputStyles="flex flex-1 text-clip overflow-hidden border shadow-sm"
+                      onChange={changeHandler}
+                      className="grid gap-2"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
-
           <div className="flex flex-col content-start gap-5">
             {formFields2.map((field) => (
-              <div key={field.labelName} className="flex flex-row gap-5">
+              <div key={field.labelName} className="flex flex-row items-center gap-5">
                 <FormField
                   inputType="date"
                   labelName={field.labelName}
                   labelPrompt={field.labelPrompt}
-                  labelStyles="text-base w-[10.5rem]"
+                  defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
+                  labelStyles="text-base w-[10.5rem] text-sm"
                   onBlur={changeHandler}
+                  inputStyles="border shadow-sm"
                 />
               </div>
             ))}
@@ -210,25 +214,25 @@ export const PopupWindow: React.FC<{
             inputType="textarea"
             labelName="notes"
             labelPrompt="Note"
-            labelStyles="text-base"
+            defaultValue={rowData["notes" as keyof typeof rowData] as string}
+            labelStyles="text-base text-sm"
             onBlur={changeHandler}
+            inputStyles="border shadow-sm"
           />
         </div>
-
-        <div id="right col" className="flex flex-col content-start gap-8">
-          <div></div>
-          <div id="diagnosis" className="flex flex-col gap-5">
+        <div id="right col" className="flex flex-1 flex-row content-start gap-8">
+          <div id="diagnosis" className="flex flex-1 flex-col gap-5">
             {formFields3.map((field, index) =>
               field.inputType === "dropdown" ? (
                 <div key={field.labelName}>
                   <Dropdown
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
-                    defaultValue={(newRow as any)[field.labelName]}
+                    defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     datalist={field.datalist}
                     onChange={changeHandler}
-                    inputStyles="w-20 text-clip overflow-hidden"
-                    labelStyles="text-base w-[13rem]"
+                    inputStyles="flex flex-1 text-clip overflow-hidden border shadow-sm"
+                    labelStyles="text-base w-[13rem] text-sm"
                   />
                 </div>
               ) : (
@@ -237,12 +241,14 @@ export const PopupWindow: React.FC<{
                     inputType={field.inputType}
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
-                    labelStyles="text-base w-[13rem]"
+                    labelStyles="text-base w-[13rem] text-sm"
+                    defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     onBlur={changeHandler}
                     checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
-                      visit_transportation_provided: (newRow as any)[field.labelName],
+                      visit_transportation_provided: (rowData as any)[field.labelName],
                     })}
                     onChange={field.inputType === "checkbox" ? changeHandler : () => {}}
+                    inputStyles={field.inputType === "checkbox" ? "flex flex-1" : "border shadow-sm flex flex-1"}
                   />
                 </div>
               ),
@@ -251,6 +257,5 @@ export const PopupWindow: React.FC<{
         </div>
       </div>
     </div>
-    //</div>
   );
 };

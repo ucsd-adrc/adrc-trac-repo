@@ -7,14 +7,19 @@ import (
 )
 
 type Subject struct {
-	ID         int64     `json:"id" validate:"isdefault"`
-	CreateDate time.Time `json:"create_date" validate:"omitempty"`
-	CreateBy   string    `json:"create_by" validate:"omitempty"`
-	FirstName  string    `json:"first_name" validate:"required"`
-	MiddleName string    `json:"middle_name"`
-	LastName   string    `json:"last_name" validate:"required"`
-	ADRCId     int64     `json:"adrcid" validate:"omitempty"`
-	Initials   string    `json:"initials" validate:"isdefault"`
+	ID             int64      `json:"id" validate:"omitempty"`
+	CreateDate     time.Time  `json:"create_date" validate:"omitempty"`
+	CreateBy       string     `json:"create_by" validate:"omitempty"`
+	FirstName      string     `json:"first_name" validate:"required"`
+	MiddleName     string     `json:"middle_name"`
+	LastName       string     `json:"last_name" validate:"required"`
+	RegistryStatus NullString `tbl:"tbl_subject" json:"registry_status" validate:"omitempty"`
+	LongStatus     NullString `tbl:"tbl_subject" json:"long_status" validate:"omitempty"`
+	RegistryDate   NullDate   `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
+	LongDate       NullDate   `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
+	ADRCLongId     int64      `json:"adrc_long_id" validate:"omitempty"`
+	Initials       NullString `json:"initials" validate:"isdefault"`
+	InformantName  NullString `tbl:"tbl_contacts" json:"informant_name"`
 }
 
 type SubjectAccessor interface {

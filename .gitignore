@@ -4,3 +4,5 @@ adrc-db/sql/data
 # editor configs ignored
 .idea
 tmp
+adrc-server/certs
+docker-compose-local.yml

@@ -16,7 +16,7 @@ SELECT
 	C.initial_contact_date              AS initial_contact_date,
 	A.subject_id                        AS subject_id,
   A.protocol_id                     	AS protocol_id,
-	B.adrcid                         		AS adrcid,
+	B.adrc_long_id                      AS adrc_long_id,
 	A.protocol_key                      AS protocol_key,
 	B.hispanic                          AS hispanic,
 	B.demographic_language_1            AS demographic_language_1,
@@ -29,7 +29,15 @@ SELECT
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	A.referral_source_combo             AS referral_source_combo,
-	C.referring_physician_name          AS referring_physician_name
+	A.consent_date,
+	(CASE 
+		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
+			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 
+			AND A.subject_referred_status_combo = 'PENDING'
+		THEN FALSE
+		ELSE TRUE
+	END)																AS valid,
+	C.referring_clinician_name          AS referring_clinician_name
 FROM        %s as A
 LEFT JOIN   %s as B ON A.subject_id = B.id
 LEFT JOIN   %s as C ON C.subject_id = B.id
@@ -39,13 +47,13 @@ LEFT JOIN   %s as D ON D.subject_id = B.id
 var subjectReferredQueryByProtocolID = fmt.Sprintf(`
 %s
 WHERE       protocol_id = $1
-ORDER BY    B.adrcid
+ORDER BY    B.adrc_long_id
 `, subjectReferredQuerySelectClause)
 
 var subjectReferredQueryByID = fmt.Sprintf(`
 %s
 WHERE       A.id = $1
-ORDER BY    B.adrcid
+ORDER BY    B.adrc_long_id
 `, subjectReferredQuerySelectClause)
 
 var subjectReferredQueryBySubjectID = fmt.Sprintf(`
@@ -53,19 +61,27 @@ SELECT
 	A.id,
 	A.create_date,
 	A.create_by,
-	A.subject_id                                    AS subject_id,
-	COALESCE(A.protocol_id, 0)                      AS protocol_id,
-	A.subject_referred_status_date                  AS subject_referred_status_date,
-	COALESCE(A.subject_referred_status_combo, '')   AS subject_referred_status_combo,
-	COALESCE(A.subject_referred_status_reason, '')  AS subject_referred_status_reason,
-	COALESCE(A.subject_referred_status_comment, '') AS subject_referred_status_comment,
-	COALESCE(A.protocol_key, '')										AS protocol_key,
-	COALESCE(A.referral_source_combo, '')           AS referral_source_combo,				
-	C.adrcid                         								AS adrcid,
-	C.first_name                        						AS first_name,
-	C.last_name                         						AS last_name
+	A.subject_id                                    						AS subject_id,
+	COALESCE(A.protocol_id, 0)                      						AS protocol_id,
+	A.subject_referred_status_date                  						AS subject_referred_status_date,
+	COALESCE(A.subject_referred_status_combo, '')   						AS subject_referred_status_combo,
+	COALESCE(A.subject_referred_status_reason, '')  						AS subject_referred_status_reason,
+	COALESCE(A.subject_referred_status_comment, '') 						AS subject_referred_status_comment,
+	COALESCE(A.protocol_key, '')																AS protocol_key,
+	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,
+	A.consent_date,
+	(CASE 
+		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
+			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 
+			AND A.subject_referred_status_combo = 'PENDING'
+		THEN FALSE
+		ELSE TRUE
+	END)																												AS valid,			
+	B.adrc_long_id                         											AS adrc_long_id,
+	B.first_name                        												AS first_name,
+	B.last_name                         												AS last_name
 FROM        %s as A
-LEFT JOIN   %s as C ON A.subject_id = C.id
+LEFT JOIN   %s as B ON A.subject_id = B.id
 WHERE       A.subject_id = $1
 ORDER BY    A.protocol_id
 `, subjectReferredTablename, subjectTablename)
@@ -144,7 +160,9 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 // Create implements domain.subjectReferredAccessor.
 // Return ID of subjectReferred inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (int64, error) {
+func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferred) (domain.SubjectReferred, error) {
+	emptySubjectReferred := domain.SubjectReferred{}
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectReferred, map[string][][]string{
@@ -155,10 +173,12 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 		protocolTablename:        {{"id", "protocol_id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("subjectReferredClient.Create: %s", err)
+		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Create: %s", err)
 	}
 
-	return newIDMap[subjectReferredTablename], nil
+	id := newIDMap[subjectReferredTablename]
+
+	return client.readByID(id)
 }
 
 // Need to test
