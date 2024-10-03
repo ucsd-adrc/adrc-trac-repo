@@ -4,7 +4,7 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
-import { ENUM_CONTACTS_SALUTATION } from "@/app/constants";
+import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP, ENUM_CONTACTS_SALUTATION } from "@/app/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
 import { DefaultContactsData, ContactsData, DefaultRecruitmentInfoData } from "@/lib/types";
@@ -126,12 +126,20 @@ export function PopupWindow({
   reload: boolean;
   currContacts: ContactsData;
   state: string;
-  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, params?: any) => void;
 }) {
   useEffect(() => {
     (async () => {
       if (reload == false) {
         SetReload(true);
+      }
+
+      if (!currContacts.has_different_mailing_address) {
+        currContacts.mailing_address_street1 = currContacts.address_street1;
+        currContacts.mailing_address_street2 = currContacts.address_street2;
+        currContacts.mailing_address_city = currContacts.address_city;
+        currContacts.mailing_address_state = currContacts.address_state;
+        currContacts.mailing_address_zip = currContacts.address_zip;
       }
     })();
   }, [subjectID, reload]);
@@ -230,7 +238,6 @@ export function PopupWindow({
                 </div>
               </div>
             )}
-
             <div className="flex flex-row flex-wrap">
               <div className="w-[7rem] text-sm">Address</div>
               <div className="flex flex-1 flex-row flex-wrap gap-5">
@@ -241,8 +248,20 @@ export function PopupWindow({
                       labelName="address_street1"
                       labelPrompt=""
                       placeholder="Street 1"
-                      onBlur={changeHandler}
-                      onKeyDown={changeHandler}
+                      onBlur={
+                        !currContacts.has_different_mailing_address
+                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                              changeHandler!(event, { extraField: "mailing_address_street1" });
+                            }
+                          : changeHandler
+                      }
+                      onKeyDown={
+                        !currContacts.has_different_mailing_address
+                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                              changeHandler!(event, { extraField: "mailing_address_street1" });
+                            }
+                          : changeHandler
+                      }
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
                       defaultValue={currContacts["address_street1"]}
@@ -253,8 +272,20 @@ export function PopupWindow({
                       labelName="address_street2"
                       labelPrompt=""
                       placeholder="Street 2"
-                      onBlur={changeHandler}
-                      onKeyDown={changeHandler}
+                      onBlur={
+                        !currContacts.has_different_mailing_address
+                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                              changeHandler!(event, { extraField: "mailing_address_street2" });
+                            }
+                          : changeHandler
+                      }
+                      onKeyDown={
+                        !currContacts.has_different_mailing_address
+                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                              changeHandler!(event, { extraField: "mailing_address_street2" });
+                            }
+                          : changeHandler
+                      }
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
                       defaultValue={currContacts["address_street2"]}
@@ -268,8 +299,20 @@ export function PopupWindow({
                         labelName="address_city"
                         labelPrompt=""
                         placeholder="City"
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
+                        onBlur={
+                          !currContacts.has_different_mailing_address
+                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                                changeHandler!(event, { extraField: "mailing_address_city" });
+                              }
+                            : changeHandler
+                        }
+                        onKeyDown={
+                          !currContacts.has_different_mailing_address
+                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                                changeHandler!(event, { extraField: "mailing_address_city" });
+                              }
+                            : changeHandler
+                        }
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         defaultValue={currContacts["address_city"]}
@@ -282,7 +325,13 @@ export function PopupWindow({
                         labelPrompt={""}
                         defaultValue={currContacts["address_state"]}
                         datalist={ENUM_STATES_ABBREV}
-                        onChange={changeHandler}
+                        onChange={
+                          !currContacts.has_different_mailing_address
+                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                                changeHandler!(event, { extraField: "mailing_address_state" });
+                              }
+                            : changeHandler
+                        }
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         className="w-full"
@@ -295,8 +344,20 @@ export function PopupWindow({
                         labelName="address_zip"
                         labelPrompt=""
                         placeholder="Zip"
-                        onBlur={changeHandler}
-                        onKeyDown={changeHandler}
+                        onBlur={
+                          !currContacts.has_different_mailing_address
+                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                                changeHandler!(event, { extraField: "mailing_address_zip" });
+                              }
+                            : changeHandler
+                        }
+                        onKeyDown={
+                          !currContacts.has_different_mailing_address
+                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
+                                changeHandler!(event, { extraField: "mailing_address_zip" });
+                              }
+                            : changeHandler
+                        }
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         defaultValue={currContacts["address_zip"]}
@@ -306,6 +367,17 @@ export function PopupWindow({
                   </div>
                 </div>
                 <div className="flex flex-col justify-end gap-2">
+                  <FormField
+                    inputType="checkbox"
+                    labelName="has_different_mailing_address"
+                    labelPrompt="Different mailing address?"
+                    labelStyles="w-[9.3rem] text-sm"
+                    inputStyles="text-sm"
+                    checkOptionsMap={CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP({
+                      has_diff_mailing_address: currContacts.has_different_mailing_address,
+                    })}
+                    onChange={changeHandler}
+                  />
                   <Dropdown
                     labelName={"is_mailing_address_combo"}
                     labelPrompt={"Send ADRC Mail Here"}
@@ -333,6 +405,86 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
+
+            {currContacts.has_different_mailing_address && (
+              <div className="flex flex-row flex-wrap">
+                <div className="w-[7rem] text-sm">Mailing Address</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-5">
+                  <div className="flex flex-1 flex-col gap-2">
+                    <div className="flex flex-row gap-4">
+                      <FormField
+                        inputType="text"
+                        labelName="mailing_address_street1"
+                        labelPrompt=""
+                        placeholder="Street 1"
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
+                        inputStyles="w-full text-sm border shadow-sm"
+                        labelStyles=""
+                        defaultValue={currContacts["mailing_address_street1"]}
+                        className="flex-1"
+                      />
+                      <FormField
+                        inputType="text"
+                        labelName="mailing_address_street2"
+                        labelPrompt=""
+                        placeholder="Street 2"
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
+                        inputStyles="w-full text-sm border shadow-sm"
+                        labelStyles="w-fit text-sm"
+                        defaultValue={currContacts["mailing_address_street2"]}
+                        className="flex-1"
+                      />
+                    </div>
+                    <div className="flex flex-row items-stretch gap-4">
+                      <div className="flex flex-1 items-stretch">
+                        <FormField
+                          inputType="text"
+                          labelName="mailing_address_city"
+                          labelPrompt=""
+                          placeholder="City"
+                          onBlur={changeHandler}
+                          onKeyDown={changeHandler}
+                          inputStyles="w-full text-sm border shadow-sm"
+                          labelStyles="text-sm"
+                          defaultValue={currContacts["mailing_address_city"]}
+                          className="flex-1"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <Dropdown
+                          labelName={"mailing_address_state"}
+                          labelPrompt={""}
+                          defaultValue={currContacts["mailing_address_state"]}
+                          datalist={ENUM_STATES_ABBREV}
+                          onChange={changeHandler}
+                          inputStyles="w-full text-sm border shadow-sm"
+                          labelStyles="text-sm"
+                          className="w-full"
+                          placeholder="State"
+                        />
+                      </div>
+                      <div className="flex flex-1 items-stretch">
+                        <FormField
+                          inputType="zip"
+                          labelName="mailing_address_zip"
+                          labelPrompt=""
+                          placeholder="Zip"
+                          onBlur={changeHandler}
+                          onKeyDown={changeHandler}
+                          inputStyles="w-full text-sm border shadow-sm"
+                          labelStyles="text-sm"
+                          defaultValue={currContacts["mailing_address_zip"]}
+                          className="flex-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex w-[18rem] flex-col justify-end gap-2"> </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex w-full flex-row">
               <div className="w-[7rem] text-sm">Contact</div>
@@ -411,7 +563,6 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
-
             <div className="flex flex-col flex-wrap gap-5">
               <div className="flex flex-1 flex-row gap-5">
                 <Dropdown
