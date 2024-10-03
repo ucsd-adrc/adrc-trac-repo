@@ -29,11 +29,11 @@ SELECT
 	contact.last_name                    AS contact_last_name,
 	contact.contact_type,
 	contact.relationship_with_subject,
-	contact.address_street1,
-	contact.address_street2,
-	contact.address_city,
-	contact.address_state,
-	contact.address_zip
+	contact.mailing_address_street1,
+	contact.mailing_address_street2,
+	contact.mailing_address_city,
+	contact.mailing_address_state,
+	contact.mailing_address_zip
 FROM        %s AS subject
 LEFT JOIN   %s AS contact ON subject.id = contact.subject_id
 WHERE

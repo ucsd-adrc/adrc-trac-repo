@@ -173,10 +173,17 @@ export function useChangeHandler<Data extends { id: number }>(
     }
 
     // use spread operator to deep copy, modifying the changed field
-    const newData = {
-      ...data,
-      [fieldname]: newVal,
-    };
+    const newData =
+      params && params.extraField
+        ? {
+            ...data,
+            [fieldname]: newVal,
+            [params.extraField]: newVal,
+          }
+        : {
+            ...data,
+            [fieldname]: newVal,
+          };
 
     // conditionally generate a POST/PATCH request
     const request = new Request(
@@ -186,7 +193,13 @@ export function useChangeHandler<Data extends { id: number }>(
         headers: {
           "Content-Type": "application/json",
         },
-        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
+        body: data.id
+          ? JSON.stringify(
+              params && params.extraField
+                ? { [fieldname]: newVal, [params.extraField]: newVal }
+                : { [fieldname]: newVal },
+            )
+          : JSON.stringify(newData),
       },
     );
 
@@ -232,34 +245,27 @@ export function useChangeHandler<Data extends { id: number }>(
  * @returns - [data, setData, postHandler]
  */
 
-export function usePostHandler<Data extends { id?: number; }>(
+export function usePostHandler<Data extends { id?: number }>(
   initialData: Data,
   endpoint: string,
-): [
-  Data,
-  Dispatch<SetStateAction<Data>>,
-  (apiData: Data) => void 
-] {
+): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => void] {
   const [data, setData] = useState(initialData);
 
   const postHandler = (apiData: Data) => {
-    const request = new Request(
-      endpoint,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(apiData), 
-      }
-    );
+    const request = new Request(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(apiData),
+    });
 
     fetch(request)
       .catch((err) => console.error(err))
       .then((res) => {
         if (!res?.ok) {
           console.error(
-            `${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`
+            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
           );
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
@@ -269,10 +275,10 @@ export function usePostHandler<Data extends { id?: number; }>(
       .then((responseData) =>
         responseData.id
           ? setData({
-              ...apiData, 
+              ...apiData,
               id: (responseData as { id: number }).id,
             })
-          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
+          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`),
       );
   };
 

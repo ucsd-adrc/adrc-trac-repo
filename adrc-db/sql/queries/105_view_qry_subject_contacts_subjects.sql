@@ -1,11 +1,11 @@
 CREATE OR REPLACE VIEW adrc.qry_subject_contacts_subjects AS (
     SELECT
         sc.subject_id,
-        sc.address_street1 AS street1,
-        sc.address_street2 AS street2,
-        sc.address_city AS city,
-        sc.address_state AS state,
-        sc.address_zip AS zip,
+        sc.mailing_address_street1 AS street1,
+        sc.mailing_address_street2 AS street2,
+        sc.mailing_address_city AS city,
+        sc.mailing_address_state AS state,
+        sc.mailing_address_zip AS zip,
         sc.phone_primary AS home,
         sc.phone_alt AS work,
         sc.phone_primary_mobile AS mobile,
