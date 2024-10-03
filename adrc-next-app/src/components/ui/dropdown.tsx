@@ -45,8 +45,8 @@ export default function Dropdown({
           " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
-            : "") +
-          (!isValid ? "border-red-500" : "")
+            : "") + 
+            (!isValid ? "border-red-500 bg-red-200" : "")
         }
         placeholder={placeholder}
         value={byID ? Number(defaultValue) : defaultValue}
