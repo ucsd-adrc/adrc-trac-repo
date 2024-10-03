@@ -53,8 +53,8 @@ export default function Dropdown({
           " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
-            : "") +
-          (!isValid ? "border-red-500" : "")
+            : "") + 
+            (!isValid ? "border-red-500 bg-red-200" : "")
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
