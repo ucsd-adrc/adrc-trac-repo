@@ -24,9 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <DataContextProvider>
             <ContactProvider>
               <ModalProvider>
-            <Titlebar />
-            <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
-            <CommunicationsLogModal />
+                <Titlebar />
+                <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+                <CommunicationsLogModal />
               </ModalProvider>
             </ContactProvider>
           </DataContextProvider>

@@ -21,8 +21,8 @@ export default async function Wrapper({
     return <AddContact />;
   }
 
-  if (page === "finalize-contact"){
-    return <FinalizeContact/>;
+  if (page === "finalize-contact") {
+    return <FinalizeContact />;
   }
 
   let index = staffList.findIndex((staff) => staff.id === id);
@@ -32,4 +32,3 @@ export default async function Wrapper({
 
   return <Staff initialIndex={index} stafflist={staffList} />;
 }
-
