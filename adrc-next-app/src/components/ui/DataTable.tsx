@@ -18,6 +18,8 @@ import { PopUp } from "./PopUp";
 import React from "react";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
 import { useAuthContext } from "@/app/contexts";
+import { useRouter } from "next/navigation";
+import { usePopupContext } from "@/contexts/PopupContext";
 
 export default function DataTable<TData extends { id: number; valid?: boolean }>({
   initialData,
@@ -32,6 +34,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   readonlyRowDeterminer,
   usePopup,
   customAddHoverText,
+  redirectTo
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -45,7 +48,11 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   usePopup?: boolean;
   readonlyRowDeterminer?: (data: TData) => boolean;
   customAddHoverText?: string;
+  redirectTo?: string;
 }) {
+  const router = useRouter();
+  const { openPopup, setOpenPopup } = usePopupContext();
+  
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -209,6 +216,17 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   //sets the add button's hover text to a custom value if one is declared, if none declared then set to default "add row"
   const addButtonHoverText = customAddHoverText == undefined ? "add row" : customAddHoverText;
 
+
+
+  useEffect(() => {
+    if (openPopup) {
+      setShowPopup(true);
+      setOpenPopup(false);
+    }
+  }, [showPopup]);
+
+
+
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div
@@ -336,7 +354,13 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             type="button"
             title={addButtonHoverText}
             disabled={isReadonlyTab}
-            onClick={() => setShowPopup(true)}
+            onClick={() => {
+              if (redirectTo) {
+                router.push(redirectTo); 
+              } else {
+                setShowPopup(true); 
+              }
+            }}
             className="rounded border p-1 px-4 hover:enabled:bg-slate-50 disabled:text-slate-300"
           >
             +
