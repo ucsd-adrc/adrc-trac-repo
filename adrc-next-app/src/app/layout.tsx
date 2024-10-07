@@ -8,6 +8,9 @@ import { AuthProvider } from "./contexts";
 import { ModalProvider } from "@/contexts/ModalContext";
 import { CommunicationsLogModal } from "./(pages)/subjects/CommunicationsLogModal";
 import { ContactProvider } from "@/contexts/ContactContext";
+import { ParticipantProvider } from "@/contexts/ParticipantContext";
+import { ProtocolProvider } from "@/contexts/ProtocolContext";
+import { PopupProvider } from "@/contexts/PopupContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -23,11 +26,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <DataContextProvider>
             <ContactProvider>
+              <PopupProvider>
+              <ProtocolProvider>
+              <ParticipantProvider>
               <ModalProvider>
             <Titlebar />
             <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
             <CommunicationsLogModal />
               </ModalProvider>
+              </ParticipantProvider>
+              </ProtocolProvider>
+              </PopupProvider>
             </ContactProvider>
           </DataContextProvider>
         </AuthProvider>

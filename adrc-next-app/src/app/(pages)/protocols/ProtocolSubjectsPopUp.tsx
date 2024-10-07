@@ -1,6 +1,7 @@
 import { COMBOS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
+import { useParticipant } from "@/contexts/ParticipantContext";
 import { useComboData } from "@/lib/hooks";
 import { SubjectData, SubjReferredData } from "@/lib/types";
 import { useMemo, useState } from "react";
@@ -14,6 +15,9 @@ export const ProtocolSubjectsPopUp: React.FC<{
   protocolID: number;
   staffList: { [key: number]: string };
 }> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID, staffList }) => {
+
+  const { participantData } = useParticipant();
+
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
