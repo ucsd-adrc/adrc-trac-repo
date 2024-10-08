@@ -575,7 +575,7 @@ export function PopupWindow({
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
                   className="flex flex-1 "
                   alertCheck={currContacts.valid}
-                  alertMessage="Schedule is blank for both 'Participant' and 'Informant'"
+                  alertMessage="Field is blank for both 'Participant' and 'Informant'"
                 />
                 {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown
