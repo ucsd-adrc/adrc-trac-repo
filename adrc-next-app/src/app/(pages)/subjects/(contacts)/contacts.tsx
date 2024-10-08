@@ -563,17 +563,28 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
-            <div className="flex flex-col flex-wrap gap-5">
-              <div className="flex flex-1 flex-row gap-5">
+            <div className="flex flex-1 flex-row gap-5">
+              <FormField
+                inputType="textarea"
+                labelName="comment"
+                labelPrompt="Comment"
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
+                inputStyles="w-full min-h-[5rem] text-sm border shadow-sm"
+                labelStyles="w-[7rem] text-sm pr-3"
+                defaultValue={currContacts["comment"]}
+                className="flex flex-1"
+              />
+              <div className="flex-2 flex flex-col gap-2">
                 <Dropdown
                   labelName={"agree_contact_for_scheduling_combo"}
                   labelPrompt={"Contact This Person For Scheduling?"}
-                  labelStyles="w-[7rem] text-sm pr-3"
+                  labelStyles="w-[10rem] text-sm pr-3"
                   defaultValue={currContacts.agree_contact_for_scheduling_combo}
                   datalist={ENUM_COMBO_YES_NO_UNKNOWN}
                   onChange={changeHandler}
-                  inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
-                  className="flex flex-1 "
+                  inputStyles="text-clip overflow-hidden text-sm border shadow-sm w-32"
+                  className="flex"
                 />
                 {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown
@@ -584,23 +595,10 @@ export function PopupWindow({
                     defaultValue={Number(currContacts["autopsy_contact"])}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
-                    className="flex-2 flex"
+                    className="flex"
                     byID
                   />
                 )}
-              </div>
-              <div className="flex flex-col">
-                <FormField
-                  inputType="textarea"
-                  labelName="comment"
-                  labelPrompt="Comment"
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  inputStyles="w-full min-h-[5rem] text-sm border shadow-sm"
-                  labelStyles="w-[7rem] text-sm pr-3"
-                  defaultValue={currContacts["comment"]}
-                  className="flex flex-1"
-                />
               </div>
             </div>
           </div>
