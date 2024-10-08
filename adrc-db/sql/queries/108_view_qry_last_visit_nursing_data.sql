@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW transfer.qry_last_visit_nursing_data AS (
+CREATE OR REPLACE VIEW adrc.qry_last_visit_nursing_data AS (
     SELECT
         lvn.subject_id,
         staff.first_name AS nurse,

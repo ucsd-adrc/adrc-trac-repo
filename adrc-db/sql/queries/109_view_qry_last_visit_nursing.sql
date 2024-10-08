@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW transfer.qry_last_visit_nursing AS (
+CREATE OR REPLACE VIEW adrc.qry_last_visit_nursing AS (
     SELECT
         subject_id,
         MAX(v1.exam_date) AS edate
