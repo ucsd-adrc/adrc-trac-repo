@@ -48,9 +48,17 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         updateContacts(contact.contact_type === "Subject" ? "Participant" : contact.contact_type, contact);
       });
 
+      if (
+        contacts.current.Participant.agree_contact_for_scheduling_combo == "" &&
+        contacts.current.Informant.agree_contact_for_scheduling_combo == ""
+      ) {
+        contacts.current.Participant.valid = false;
+        contacts.current.Informant.valid = false;
+      }
+
       setContactsData(contacts.current[contactType]);
     })();
-  }, [setContactsData, subjectID]);
+  }, [setContactsData, subjectID, contactsData.agree_contact_for_scheduling_combo]);
 
   useEffect(() => {
     if (!firstUpdate.current) {
@@ -132,14 +140,6 @@ export function PopupWindow({
     (async () => {
       if (reload == false) {
         SetReload(true);
-      }
-
-      if (!currContacts.has_different_mailing_address) {
-        currContacts.mailing_address_street1 = currContacts.address_street1;
-        currContacts.mailing_address_street2 = currContacts.address_street2;
-        currContacts.mailing_address_city = currContacts.address_city;
-        currContacts.mailing_address_state = currContacts.address_state;
-        currContacts.mailing_address_zip = currContacts.address_zip;
       }
     })();
   }, [subjectID, reload]);
@@ -574,6 +574,8 @@ export function PopupWindow({
                   onChange={changeHandler}
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm"
                   className="flex flex-1 "
+                  alertCheck={currContacts.valid}
+                  alertMessage="Schedule is blank for both 'Participant' and 'Informant'"
                 />
                 {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown

@@ -13,6 +13,8 @@ export default function Dropdown({
   defaultValue = "",
   byID = false,
   onChange,
+  alertCheck = true,
+  alertMessage,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -24,6 +26,8 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   byID?: boolean;
   onChange?: ChangeEventHandler;
+  alertCheck?: boolean;
+  alertMessage?: string;
 }): React.JSX.Element {
   const { isReadonlyTab } = useAuthContext();
 
@@ -41,10 +45,13 @@ export default function Dropdown({
           " " +
           (inputStyles ? inputStyles : "") +
           " " +
+          (alertCheck ? "" : "border-2 border-red-500 bg-red-200 ") +
+          " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
             : "")
         }
+        title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
         value={byID ? Number(defaultValue) : defaultValue}
         onChange={onChange}

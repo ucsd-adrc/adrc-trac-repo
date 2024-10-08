@@ -338,6 +338,7 @@ export const DefaultContactsData = {
   phone_alt: "",
   phone_alt_mobile: null,
   comment: "",
+  valid: true,
 };
 export type ContactsData = typeof DefaultContactsData;
 

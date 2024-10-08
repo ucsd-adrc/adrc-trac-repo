@@ -40,6 +40,7 @@ type Contacts struct {
 	Phone_primary_mobile           NullBool   `json:"phone_primary_mobile"`
 	Phone_alt                      NullString `json:"phone_alt"`
 	Phone_alt_mobile               NullBool   `json:"phone_alt_mobile"`
+	Valid                          Bool       `json:"valid" validate:"omitempty"`
 }
 
 type ContactsAccessor interface {

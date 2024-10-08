@@ -41,7 +41,18 @@ SELECT
 	phone_primary,
 	phone_primary_mobile,
 	phone_alt,
-	phone_alt_mobile
+	phone_alt_mobile,
+	CASE
+		WHEN EXISTS (
+			SELECT 1
+			FROM tbl_subject_contacts
+			WHERE subject_id = $1
+				AND contact_type in ('Informant', 'Subject')
+				AND (agree_contact_for_scheduling_combo IS NOT NULL AND agree_contact_for_scheduling_combo != '')
+		) 
+		THEN true
+		ELSE false
+	END AS valid
 `
 
 var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
