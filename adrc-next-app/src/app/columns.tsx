@@ -882,12 +882,12 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       },
     },
     {
-      accessorKey: "contact_date",
-      header: "Contact Date",
+      accessorKey: "contact_date_and_time",
+      header: "Contact Date/Time",
       cell: InputCell,
       meta: {
-        inputType: "date",
-        inputStyles: "w-[7.5rem]",
+        inputType: "datetime-local",
+        inputStyles: "w-[13rem]",
       },
     },
     {
