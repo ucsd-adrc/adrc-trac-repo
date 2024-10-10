@@ -16,6 +16,7 @@ export function PopUp({
   componentParams,
   toggleEdit,
   hasRequiredFields,
+  hasDateTimeLocal,
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (rowData: any) => void;
@@ -27,6 +28,7 @@ export function PopUp({
   componentParams?: any;
   toggleEdit?: (rowId: string) => void;
   hasRequiredFields?: boolean;
+  hasDateTimeLocal?: boolean;
 }) {
   type RData = typeof defaultData;
 
@@ -82,6 +84,19 @@ export function PopUp({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
+    let rData = { ...rowData };
+    if (hasDateTimeLocal) {
+      for (const k in rowData) {
+        if (k.endsWith("date_and_time")) {
+          const currTime = new Date().toLocaleString("sv-SE").replace(" ", "T");
+          rData = {
+            ...rowData,
+            [k]: new Date(rowData[k] === "" ? currTime : rowData[k]).toISOString().split(".")[0],
+          };
+        }
+      }
+    }
+
     const request = new Request(`${endpoint}/${rowID && rowID !== 0 ? rowID : ""}`, {
       method: rowID ? "PATCH" : "POST",
       headers: {
@@ -89,8 +104,8 @@ export function PopUp({
       },
       body:
         rowID && rowID !== 0
-          ? JSON.stringify(Object.fromEntries(Object.entries(rowData).filter(([key]) => key !== "id")))
-          : JSON.stringify(rowData),
+          ? JSON.stringify(Object.fromEntries(Object.entries(rData).filter(([key]) => key !== "id")))
+          : JSON.stringify(rData),
     });
 
     // push changes to db using passed in endpoint's PATCH handler
@@ -110,12 +125,12 @@ export function PopUp({
         .then((res_data) => {
           if (res_data) {
             if ("data" in res_data) {
-              setLocalData({ ...rowData, ...res_data.data });
+              setLocalData({ ...rData, ...res_data.data });
             } else if ("id" in res_data) {
-              setLocalData({ ...rowData, id: res_data.id });
+              setLocalData({ ...rData, id: res_data.id });
             }
           } else {
-            setLocalData(rowData);
+            setLocalData(rData);
           }
         });
 

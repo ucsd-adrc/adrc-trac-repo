@@ -38,6 +38,7 @@ export function CommunicationsLogModal() {
             component={CommunicationsLogPopup}
             subjectID={subjectId}
             defaultData={DefaultCommunicationsLogData}
+            hasDateTimeLocal
           />
         </div>
       </div>

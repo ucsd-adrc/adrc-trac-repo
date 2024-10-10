@@ -2,17 +2,15 @@ import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
 
-function getCurrentDate() {
-  const today = new Date().toISOString().split(".")[0];
-  return today;
+function getCurrentDateTime() {
+  const now = new Date().toLocaleString("sv-SE").replace(" ", "T");
+  return now;
 }
 
 export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
 }> = ({ changeHandler, rowData }) => {
-  rowData.contact_date_and_time = getCurrentDate();
-
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
@@ -32,7 +30,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
         onBlur={changeHandler}
-        defaultValue={rowData.contact_date_and_time}
+        defaultValue={getCurrentDateTime()}
       />
       <Dropdown
         labelName="contacted_by"

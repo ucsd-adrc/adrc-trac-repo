@@ -889,6 +889,11 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
         inputType: "datetime-local",
         inputStyles: "w-[13rem]",
       },
+      accessorFn: (row) => {
+        return row.contact_date_and_time
+          ? new Date(row.contact_date_and_time + ".000Z").toLocaleString("sv-SE").replace(" ", "T")
+          : "";
+      },
     },
     {
       accessorKey: "contacted_by",
