@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 interface ParticipantData {
   id: number; 
   firstName: string;
+  middleName: string;
   lastName: string;
 }
 
@@ -18,6 +19,7 @@ export const ParticipantProvider: React.FC<{ children: ReactNode }> = ({ childre
   const [participantData, setParticipantData] = useState<ParticipantData>({
     id: 0,
     firstName: '',
+    middleName: '',
     lastName: '',
   });
 

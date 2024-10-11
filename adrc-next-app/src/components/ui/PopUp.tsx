@@ -4,6 +4,9 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { parseEvent } from "@/lib/functions";
 import React from "react";
+import { useParticipant } from "@/contexts/ParticipantContext";
+import { usePopupContext } from "@/contexts/PopupContext";
+import { useData } from "@/contexts/DataContext";
 
 export function PopUp({
   togglePopup,
@@ -29,6 +32,9 @@ export function PopUp({
   type RData = typeof defaultData;
 
   const [rowData, setRowData] = useState<RData>({ ...defaultData, subject_id: subjectID });
+  const { participantData, setParticipantData } = useParticipant();
+  const {subjectSelected, setSubjectSelected } = usePopupContext();
+  const {staffList, setStaffList} = useData();
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
@@ -107,6 +113,7 @@ export function PopUp({
         if (res_data) {
           if ("data" in res_data) {
             setLocalData({ ...rowData, ...res_data.data });
+            setSubjectSelected(false)
           } else if ("id" in res_data) {
             setLocalData({ ...rowData, id: res_data.id });
           }

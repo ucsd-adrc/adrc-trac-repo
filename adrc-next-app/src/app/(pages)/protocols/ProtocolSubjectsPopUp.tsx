@@ -2,9 +2,10 @@ import { COMBOS } from "@/app/constants";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { useParticipant } from "@/contexts/ParticipantContext";
+import { usePopupContext } from "@/contexts/PopupContext";
 import { useComboData } from "@/lib/hooks";
 import { SubjectData, SubjReferredData } from "@/lib/types";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export const ProtocolSubjectsPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
@@ -17,6 +18,8 @@ export const ProtocolSubjectsPopUp: React.FC<{
 }> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID, staffList }) => {
 
   const { participantData } = useParticipant();
+  const { subjectSelected, setSubjectSelected } = usePopupContext();
+
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
@@ -26,6 +29,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
     const selectedSubject = subjectList.find((subject) => subject.id === selectedId);
 
     if (selectedSubject) {
+      
       rowData.subject_id = selectedId;
       rowData.first_name = selectedSubject.first_name;
       rowData.last_name = selectedSubject.last_name;
@@ -41,18 +45,17 @@ export const ProtocolSubjectsPopUp: React.FC<{
       <div className="flex w-fit flex-col gap-3 rounded border border-black bg-white p-4">
         <div className="flex w-fit flex-col gap-4">
           <div className="flex w-fit flex-col gap-2">
-            <input type="hidden" name="protocol_id" value={protocolID} onChange={changeHandler} />
-            <Dropdown
+          <FormField
+              inputType="text"
               labelName="subject_id"
               labelPrompt="Subject"
-              datalist={subjectDropdown}
-              defaultValue={rowData.subject_id.toString()}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
-              onChange={handleSubjectChange}
+              onBlur={changeHandler}
+              defaultValue={participantData.firstName + " " + participantData.middleName + " " + participantData.lastName}
               className="flex w-fit items-center justify-between"
-              byID
-            />
+              readOnly
+            />  
             <Dropdown
               labelName="subject_referred_status_combo"
               labelPrompt="Status"
@@ -111,7 +114,6 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
-              byID
               className="flex w-fit items-center justify-between"
             />
           </div>
