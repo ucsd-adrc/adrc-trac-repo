@@ -3,16 +3,19 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
+import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
 import { DefaultSubjectData, SubjectData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
+import { getInitials } from "@/lib/functions";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
-  const { subjectList } = useData();
+  const { setSubjectList, subjectList } = useData();
   const [firstName, setFirstName] = useState("");
+  const [middleName, setMiddleName] = useState("");
   const [lastName, setLastName] = useState("");
 
   const { setParticipantData } = useParticipant();
@@ -39,16 +42,6 @@ function getTodayRFC3339(): string {
   return new Date().toISOString();;
 }
 
-  // function toRFC3339(dateString: string): string {
-  //   const date = new Date(dateString);
-  //   const year = date.getUTCFullYear();
-  //   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  //   const day = String(date.getUTCDate()).padStart(2, "0");
-  //   const hours = String(date.getUTCHours()).padStart(2, "0");
-  //   const minutes = String(date.getUTCMinutes()).padStart(2, "0");
-
-  //   return `${year}-${month}-${day}T${hours}:${minutes}`;
-  // }
 function toRFC3339(dateString: string): string {
   const date = new Date(dateString);
 
@@ -56,97 +49,117 @@ function toRFC3339(dateString: string): string {
   if (isNaN(date.getTime())) {
     throw new Error("Invalid date string");
   }
-
   const year = date.getUTCFullYear();
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   const day = String(date.getUTCDate()).padStart(2, "0");
   const hours = String(date.getUTCHours()).padStart(2, "0");
   const minutes = String(date.getUTCMinutes()).padStart(2, "0");
-
-
   return `${year}-${month}-${day}T${hours}:${minutes}:00Z`; 
 }
 
 
 
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  setSubmitted(true);
+  setError("");
+  setDuplicates([]);
 
+  const lowerMiddleName = middleName.toLowerCase();
+  const lowerLastName = lastName.toLowerCase();
+  const nameDuplicates = subjectList.filter((subject) => {
+    const subjectFirstName = subject.first_name?.toLowerCase() || "";
+    const subjectLastName = subject.last_name?.toLowerCase() || "";
+    return subjectFirstName === lowerFirstName && subjectLastName === lowerLastName;
+  });
 
-
-
-
-
-
-
-  
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setError("");
-    setDuplicates([]);
-
-
-    const lowerFirstName = firstName.toLowerCase();
-    const lowerLastName = lastName.toLowerCase();
-    const nameDuplicates = subjectList.filter((subject) => {
-      const subjectFirstName = subject.first_name?.toLowerCase() || "";
-      const subjectLastName = subject.last_name?.toLowerCase() || "";
-      return subjectFirstName === lowerFirstName && subjectLastName === lowerLastName;
-    });
-
-    if (nameDuplicates.length > 0) {
-      const formattedDuplicates = nameDuplicates.map((subject) => ({
-        id: subject.id,
-        firstName: subject.first_name || "",
-        lastName: subject.last_name || "",
+  if (nameDuplicates.length > 0) {
+    const formattedDuplicates = nameDuplicates.map((subject) => ({
+      id: subject.id,
+      firstName: subject.first_name || "",
+      middleName: subject.middle_name || "",
+      lastName: subject.last_name || "",
     }));
 
     setDuplicates(formattedDuplicates);
-    console.log("Duplicate participants found:", formattedDuplicates); 
-      setError("Duplicate participants found.");
-      setShowConfirmation(true);
-      return;
-    }
+    console.log("Duplicate participants found:", formattedDuplicates);
+    setError("Duplicate participants found.");
+    return; 
+  }
 
-    const newSubjectData = {
-      ...subjectData,
-      id: defaultID,
-      first_name: firstName,
-      middle_name: "H",
-      last_name: lastName,
-      create_date: "2024-09-25T00:00:00Z",
-      initials: "KHF",
-    };
-
-
-
-    setSubjectData(newSubjectData);
-
-      postHandler(newSubjectData);
-
-    
-  };
-
-
-
-  const handleConfirm = () => {
-    setShowConfirmation(false);
-    // setParticipantData({ firstName, lastName });
-    setOpenPopup(true);
     setSubjectSelected(true);
-    router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+    setOpenPopup(true);
+   createNewSubject();
+};
+
+const createNewSubject = () => {
+  const newSubjectData = {
+    ...subjectData,
+    id: defaultID,
+    first_name: firstName,
+    middle_name: middleName,
+    last_name: lastName,
+    create_date: getTodayRFC3339(),
   };
 
+  const updatedSubjectList = [...subjectList, newSubjectData];
+  setSubjectList(updatedSubjectList);
+  setSubjectData(newSubjectData);
+  setParticipantData({
+    id: newSubjectData.id,
+    firstName: newSubjectData.first_name,
+    middleName: newSubjectData.middle_name,
+    lastName: newSubjectData.last_name,
+  });
+
+  postHandler(newSubjectData);
+  setSubjectSelected(true);
+  router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+};
+
+const handleConfirm = () => {
+  setShowConfirmation(false);
+  createNewSubject(); 
+};
+
+  const handleUseDuplicate = () => {
+  if (selectedParticipantId !== null) {
+    const duplicate = duplicates.find((dup) => dup.id === selectedParticipantId);
+    if (duplicate) {
+      setParticipantData({
+        id: duplicate.id,
+        firstName: duplicate.firstName,
+        middleName: "", 
+        lastName: duplicate.lastName,
+      });
+      setOpenPopup(true);
+      setSubjectSelected(true);
+      router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+    }
+  }
+};
+
+const resetForm = () => {
+setFirstName("");
+setMiddleName("");
+setLastName("");
+setSubmitted(false);
+setDuplicates([]);
+setError("");
+}
 
 
-  const handleCancel = () => {
+
+const handleCancel = () => {
     setShowConfirmation(false);
   };
 
+const [selectedParticipantId, setSelectedParticipantId] = useState<number | null>(null);
   return (
     <div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-200 bg-white p-4 shadow-md">
-      <h2 className="mb-4 text-xl font-bold">Finalize Participant</h2>
+      <h2 className="mb-4 text-xl font-bold">Create New Participant</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
+        <div>
           <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
             First Name
           </label>
@@ -158,6 +171,20 @@ function toRFC3339(dateString: string): string {
               setFirstName(e.target.value);
             }}
             required
+            className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !firstName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          />
+        </div>
+        <div>
+          <label htmlFor="middleName" className="block text-sm font-medium text-gray-700">
+            Middle Name
+          </label>
+          <input
+            id="middleName"
+            type="text"
+            value={middleName}
+            onChange={(e) => {
+              setMiddleName(e.target.value);
+            }}
             className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !firstName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
           />
         </div>
@@ -184,10 +211,19 @@ function toRFC3339(dateString: string): string {
                 <h3 className="text-lg font-semibold">Existing Participants:</h3>
                 <ul className="list-disc pl-5">
                   {duplicates.map((dup) => (
-                    <li key={dup.id}>
-                      {/* <a href={`/staff?page=staff&id=${dup.id}`} className="text-indigo-600 hover:text-indigo-800"> */}
+                    <li key={dup.id} className="flex items-center">
+                      <input
+                        type="radio"
+                        id={`participant-${dup.id}`}
+                        name="participant"
+                        value={dup.id}
+                        checked={selectedParticipantId === dup.id}
+                        onChange={() => setSelectedParticipantId(dup.id)}
+                        className="mr-2"
+                      />
+                      <label htmlFor={`participant-${dup.id}`} className="cursor-pointer">
                         {dup.firstName} {dup.lastName} {protocolId}
-                      {/* </a> */}
+                      </label>
                     </li>
                   ))}
                 </ul>
@@ -195,12 +231,34 @@ function toRFC3339(dateString: string): string {
             )}
           </div>
         )}
-        <button
-          type="submit"
-          className="w-full rounded-lg bg-charcoal px-4 py-2 font-semibold text-white shadow-md hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        >
-          Finalize Subject
-        </button>
+        {duplicates.length > 0 && (
+          <button
+            type="button"
+            onClick={handleUseDuplicate}
+            className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+            Use Duplicate Subject
+          </button>
+        )}
+        {duplicates.length > 0 && (
+          <button
+            type="button"
+            onClick={resetForm}
+            className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+          >
+            Create New Participant 
+          </button>
+        )}
+
+
+        {duplicates.length === 0 && (
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-charcoal px-4 py-2 font-semibold text-white shadow-md hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            Create New Participant
+          </button>
+        )}
       </form>
       {showConfirmation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-50">

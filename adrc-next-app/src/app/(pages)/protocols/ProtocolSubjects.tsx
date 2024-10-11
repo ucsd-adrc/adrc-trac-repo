@@ -26,11 +26,6 @@ export function ProtocolSubjects({
   staffList: StaffData[];
 }) {
 
-    // Log the subjectList whenever it changes
-    useEffect(() => {
-      console.log("Subject List:", subjectList);
-    }, [subjectList]);
-  
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
   const tableData = useTableData<SubjReferredData>(
     protocol_id,
@@ -39,15 +34,8 @@ export function ProtocolSubjects({
     params,
   );
 
-
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
-
-  useEffect(() => {
-    console.log("Setting protocol ID to:", protocol_id);
-    setProtocolId(protocol_id);
-  }, [protocol_id, setProtocolId]);
-
  
   const subjectSearchList = useMemo(
     () =>
