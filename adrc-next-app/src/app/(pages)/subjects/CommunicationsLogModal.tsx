@@ -1,4 +1,5 @@
 "use client";
+import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
@@ -6,9 +7,24 @@ import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
 import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+
+  const { protocolList, setProtocolList } = useData();
+
+  const protocolTitleSearchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.title;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
 
   return (
     isOpen && (
@@ -32,7 +48,7 @@ export function CommunicationsLogModal() {
 
           <DataTable<CommunicationsLogData>
             initialData={data}
-            columns={CommunicationsLogColumns()}
+            columns={CommunicationsLogColumns({ protocolTitleSearchList })}
             editable={true}
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
