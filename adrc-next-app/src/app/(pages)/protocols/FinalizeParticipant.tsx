@@ -65,6 +65,7 @@ const handleSubmit = (e: React.FormEvent) => {
   setError("");
   setDuplicates([]);
 
+  const lowerFirstName = firstName.toLowerCase();
   const lowerMiddleName = middleName.toLowerCase();
   const lowerLastName = lastName.toLowerCase();
   const nameDuplicates = subjectList.filter((subject) => {
