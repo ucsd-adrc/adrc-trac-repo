@@ -53,16 +53,6 @@ export const CommunicationsLogPopup: React.FC<{
         defaultValue={rowData.method_of_contact}
       />
       <Dropdown
-        labelName="contact_type"
-        labelPrompt="Contact Type"
-        labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
-        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
-        className="flex flex-1"
-        onChange={changeHandler}
-        defaultValue={rowData.contact_type}
-      />
-      <Dropdown
         labelName="spoke_to"
         labelPrompt="Spoke to"
         labelStyles="w-[13rem] text-sm"

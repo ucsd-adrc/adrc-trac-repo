@@ -15,6 +15,7 @@ SELECT
 	create_by,
 	subject_id,
 	contact_date,
+	documented_by,
 	contacted_by,
 	method_of_contact,
 	contact_type,

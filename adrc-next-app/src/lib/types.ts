@@ -981,6 +981,7 @@ export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
   contact_date: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",

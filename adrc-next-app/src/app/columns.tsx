@@ -909,15 +909,6 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       },
     },
     {
-      accessorKey: "contact_type",
-      header: "Contact Type",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-        inputStyles: "w-28",
-      },
-    },
-    {
       accessorKey: "spoke_to",
       header: "Spoke to",
       cell: InputCell,
