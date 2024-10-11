@@ -9,7 +9,7 @@ import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useData } from "@/contexts/DataContext";
 
-export function CommunicationsLogModal() {
+export function CommunicationsLogModal({ currSubject }: { currSubject: CommunicationsLogData }) {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
 
   const { protocolList, setProtocolList } = useData();
@@ -25,6 +25,14 @@ export function CommunicationsLogModal() {
       ),
     [protocolList],
   );
+  const [ProtocolAssignedData, setProtocolAssignedData] = useState<CommunicationsLogData>();
+
+  useEffect(() => {
+    setProtocolAssignedData({
+      ...DefaultCommunicationsLogData,
+      title: subjectId.title,
+    });
+  }, [setProtocolAssignedData, subjectId]);
 
   return (
     isOpen && (
@@ -49,11 +57,12 @@ export function CommunicationsLogModal() {
           <DataTable<CommunicationsLogData>
             initialData={data}
             columns={CommunicationsLogColumns({ protocolTitleSearchList })}
+            defaultData={ProtocolAssignedData}
             editable={true}
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
             subjectID={subjectId}
-            defaultData={DefaultCommunicationsLogData}
+            // defaultData={DefaultCommunicationsLogData}
           />
         </div>
       </div>
