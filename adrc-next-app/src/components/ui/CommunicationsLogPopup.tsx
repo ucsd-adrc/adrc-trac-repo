@@ -32,6 +32,18 @@ export const CommunicationsLogPopup: React.FC<{
         onBlur={changeHandler}
         defaultValue={getCurrentDate()}
       />
+      <FormField
+        inputType="text"
+        labelName="documented_by"
+        labelPrompt="Documented By"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
+        className="flex flex-1"
+        onBlur={changeHandler}
+        defaultValue={rowData.documented_by}
+        readOnly
+        disabled
+      />
       <Dropdown
         labelName="contacted_by"
         labelPrompt="Contacted By"

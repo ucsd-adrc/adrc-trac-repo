@@ -891,6 +891,15 @@ export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
       },
     },
     {
+      accessorKey: "documented_by",
+      header: "Documented By",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
       accessorKey: "contacted_by",
       header: "Contacted By",
       cell: InputCell,

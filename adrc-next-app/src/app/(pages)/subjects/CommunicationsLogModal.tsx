@@ -40,6 +40,7 @@ export function CommunicationsLogModal() {
             component={CommunicationsLogPopup}
             subjectID={subjectId}
             defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
+            usePopup
           />
         </div>
       </div>
