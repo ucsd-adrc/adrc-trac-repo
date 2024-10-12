@@ -48,7 +48,7 @@ SELECT
 			FROM tbl_subject_contacts
 			WHERE subject_id = $1
 				AND contact_type in ('Informant', 'Subject')
-				AND (agree_contact_for_scheduling_combo IS NOT NULL AND agree_contact_for_scheduling_combo != '')
+				AND (agree_contact_for_scheduling_combo = 'Yes')
 		) 
 		THEN true
 		ELSE false
