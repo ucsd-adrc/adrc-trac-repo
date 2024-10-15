@@ -63,6 +63,7 @@ export function CommunicationsLogModal({ currSubject }: { currSubject: Communica
             component={CommunicationsLogPopup}
             componentParams={popupParams}
             subjectID={subjectId}
+            usePopup={true}
             defaultData={DefaultCommunicationsLogData}
           />
         </div>
