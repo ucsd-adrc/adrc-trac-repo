@@ -877,7 +877,7 @@ export function CommunicationsLogColumns({
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
     {
-      accessorKey: "protocol",
+      accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
       meta: {
