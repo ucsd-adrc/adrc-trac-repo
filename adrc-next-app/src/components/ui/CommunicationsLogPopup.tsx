@@ -22,6 +22,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelPrompt="Protocol"
         labelStyles="w-[13rem] text-sm"
         datalist={protocolDropdown}
+        defaultValue={rowData.protocol}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
