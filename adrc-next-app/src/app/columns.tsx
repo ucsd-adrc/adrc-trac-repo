@@ -879,10 +879,28 @@ export function CommunicationsLogColumns({
     {
       accessorKey: "protocol",
       header: "Protocol",
-      cell: InputCell,
-      meta: {
-        inputType: "text",
-        inputStyles: "w-28",
+      // cell: InputCell,
+      // meta: {
+      //   inputType: "text",
+      //   inputStyles: "w-28",
+      // },
+      accessorFn: (row) => {
+        const protocolTitle = protocolTitleSearchList[row.subject_id];
+        return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+      },
+      cell: (info) => {
+        const protocolTitle = protocolTitleSearchList[info.row.original.subject_id];
+        const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        return (
+          <div className="group relative inline-block">
+            <span className="cursor-pointer">{truncatedTitle}</span>
+            <div className="bottom pointer-events-none absolute mb-1 hidden group-hover:block">
+              <div className="max-w-xl whitespace-normal break-words rounded bg-charcoal p-2 text-sm text-white text-opacity-95 shadow-lg">
+                {protocolTitle}
+              </div>
+            </div>
+          </div>
+        );
       },
     },
     {

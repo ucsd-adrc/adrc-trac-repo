@@ -13,6 +13,7 @@ export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
   communicationsDropdown: { [key: number]: string };
+  rowID?: Number;
 }> = ({ changeHandler, rowData, communicationsDropdown }) => {
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
@@ -24,6 +25,7 @@ export const CommunicationsLogPopup: React.FC<{
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
+        byID
       />
       <FormField
         inputType="date"

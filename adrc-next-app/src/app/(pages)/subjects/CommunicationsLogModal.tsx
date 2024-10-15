@@ -25,14 +25,15 @@ export function CommunicationsLogModal({ currSubject }: { currSubject: Communica
       ),
     [protocolList],
   );
-  const [ProtocolAssignedData, setProtocolAssignedData] = useState<CommunicationsLogData>();
 
-  useEffect(() => {
-    setProtocolAssignedData({
-      ...DefaultCommunicationsLogData,
-      title: subjectId.title,
-    });
-  }, [setProtocolAssignedData, subjectId]);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = { protocolDropdown: protocolTitleSearchList, subjectID: subjectId, params: params };
 
   return (
     isOpen && (
@@ -57,12 +58,12 @@ export function CommunicationsLogModal({ currSubject }: { currSubject: Communica
           <DataTable<CommunicationsLogData>
             initialData={data}
             columns={CommunicationsLogColumns({ protocolTitleSearchList })}
-            defaultData={ProtocolAssignedData}
             editable={true}
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
+            componentParams={popupParams}
             subjectID={subjectId}
-            // defaultData={DefaultCommunicationsLogData}
+            defaultData={DefaultCommunicationsLogData}
           />
         </div>
       </div>
