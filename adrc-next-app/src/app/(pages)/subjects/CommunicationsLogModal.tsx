@@ -1,6 +1,7 @@
 "use client";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
@@ -9,6 +10,7 @@ import { XMarkIcon } from "@heroicons/react/24/solid";
 
 export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+  const { adUserName } = useAuthContext();
 
   return (
     isOpen && (
@@ -37,7 +39,8 @@ export function CommunicationsLogModal() {
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
             subjectID={subjectId}
-            defaultData={DefaultCommunicationsLogData}
+            defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
+            usePopup
           />
         </div>
       </div>

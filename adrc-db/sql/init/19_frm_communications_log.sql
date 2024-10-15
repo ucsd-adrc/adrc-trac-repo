@@ -1,5 +1,6 @@
 ALTER TABLE adrc.tbl_communications_log
 ADD COLUMN contact_date DATE,
+ADD COLUMN documented_by VARCHAR(255),
 ADD COLUMN contacted_by VARCHAR(255),
 ADD COLUMN method_of_contact VARCHAR(255),
 ADD COLUMN contact_type VARCHAR(255),
