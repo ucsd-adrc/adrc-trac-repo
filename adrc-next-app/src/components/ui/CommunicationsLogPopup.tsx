@@ -12,16 +12,16 @@ function getCurrentDate() {
 export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
-  communicationsDropdown: { [key: number]: string };
+  protocolDropdown: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData, communicationsDropdown }) => {
+}> = ({ changeHandler, rowData, protocolDropdown }) => {
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
         labelName="protocol"
         labelPrompt="Protocol"
         labelStyles="w-[13rem] text-sm"
-        datalist={communicationsDropdown}
+        datalist={protocolDropdown}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
