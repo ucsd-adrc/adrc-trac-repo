@@ -10,7 +10,8 @@ import (
 )
 
 type psqlClient struct {
-	db *sqlx.DB
+	db          *sqlx.DB
+	defaultUser string
 }
 
 func NewPgDBClient(dsn string) (*psqlClient, error) {
@@ -27,6 +28,10 @@ func NewPgDBClient(dsn string) (*psqlClient, error) {
 	return &psqlClient{
 		db: conn,
 	}, nil
+}
+
+func (pgc *psqlClient) SetDefaultUser(user string) {
+	pgc.defaultUser = user
 }
 
 func (pgc *psqlClient) Ping() error {
