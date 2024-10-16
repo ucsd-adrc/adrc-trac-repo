@@ -14,16 +14,27 @@ type psqlClient struct {
 	defaultUser string
 }
 
-func NewPgDBClient(dsn string) (*psqlClient, error) {
+func newDbConn(dsn string) (*sqlx.DB, error) {
 	conn, err := sqlx.Open("pgx", dsn)
 
 	if err != nil {
 		return nil, err
 	}
+
 	conn.SetConnMaxLifetime(time.Minute * 5)
 	conn.SetMaxIdleConns(15)
 	conn.SetMaxOpenConns(15)
 	conn.Mapper = reflectx.NewMapper("json")
+
+	return conn, err
+}
+
+func NewPgDBClient(dsn string) (*psqlClient, error) {
+	conn, err := newDbConn(dsn)
+
+	if err != nil {
+		return nil, err
+	}
 
 	return &psqlClient{
 		db: conn,
