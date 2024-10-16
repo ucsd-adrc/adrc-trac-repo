@@ -2,6 +2,7 @@
 import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
@@ -11,6 +12,7 @@ import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal({ currSubject }: { currSubject: CommunicationsLogData }) {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+  const { adUserName } = useAuthContext();
 
   const { protocolList, setProtocolList } = useData();
 
@@ -63,8 +65,8 @@ export function CommunicationsLogModal({ currSubject }: { currSubject: Communica
             component={CommunicationsLogPopup}
             componentParams={popupParams}
             subjectID={subjectId}
-            usePopup={true}
-            defaultData={DefaultCommunicationsLogData}
+            defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
+            usePopup
           />
         </div>
       </div>

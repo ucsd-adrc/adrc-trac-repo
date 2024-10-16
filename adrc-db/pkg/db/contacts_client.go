@@ -29,13 +29,30 @@ SELECT
 	address_city,
 	address_state,
 	address_zip,
+	has_different_mailing_address,
+	mailing_address_street1,
+	mailing_address_street2,
+	mailing_address_city,
+	mailing_address_state,
+	mailing_address_zip,
 	comment,
 	email_primary,
 	email_secondary,
 	phone_primary,
 	phone_primary_mobile,
 	phone_alt,
-	phone_alt_mobile
+	phone_alt_mobile,
+	CASE
+		WHEN EXISTS (
+			SELECT 1
+			FROM tbl_subject_contacts
+			WHERE subject_id = $1
+				AND contact_type in ('Informant', 'Subject')
+				AND (agree_contact_for_scheduling_combo IS NOT NULL AND agree_contact_for_scheduling_combo != '')
+		) 
+		THEN true
+		ELSE false
+	END AS valid
 `
 
 var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)

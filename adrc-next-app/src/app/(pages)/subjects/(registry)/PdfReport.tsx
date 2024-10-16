@@ -184,11 +184,11 @@ const MyPdfReport: React.FC<MyPdfReportProps> = ({ subject_id }) => {
 
           <View style={styles.row}>
             <Text style={styles.label}>Mail:</Text>
-            <Text style={styles.inputBox}>{subjectContactData.address_street1}</Text>
-            <Text style={styles.inputBox}>{subjectContactData.address_street2}</Text>
-            <Text style={styles.inputBox}>{subjectContactData.address_city}</Text>
-            <Text style={styles.inputBox}>{subjectContactData.address_state}</Text>
-            <Text style={styles.inputBox}>{subjectContactData.address_zip}</Text>
+            <Text style={styles.inputBox}>{subjectContactData.mailing_address_street1}</Text>
+            <Text style={styles.inputBox}>{subjectContactData.mailing_address_street2}</Text>
+            <Text style={styles.inputBox}>{subjectContactData.mailing_address_city}</Text>
+            <Text style={styles.inputBox}>{subjectContactData.mailing_address_state}</Text>
+            <Text style={styles.inputBox}>{subjectContactData.mailing_address_zip}</Text>
           </View>
         </View>
       </Page>

@@ -38,6 +38,18 @@ export const CommunicationsLogPopup: React.FC<{
         onBlur={changeHandler}
         defaultValue={getCurrentDate()}
       />
+      <FormField
+        inputType="text"
+        labelName="documented_by"
+        labelPrompt="Documented By"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
+        className="flex flex-1"
+        onBlur={changeHandler}
+        defaultValue={rowData.documented_by}
+        readOnly
+        disabled
+      />
       <Dropdown
         labelName="contacted_by"
         labelPrompt="Contacted By"
@@ -57,16 +69,6 @@ export const CommunicationsLogPopup: React.FC<{
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.method_of_contact}
-      />
-      <Dropdown
-        labelName="contact_type"
-        labelPrompt="Contact Type"
-        labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
-        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
-        className="flex flex-1"
-        onChange={changeHandler}
-        defaultValue={rowData.contact_type}
       />
       <Dropdown
         labelName="spoke_to"

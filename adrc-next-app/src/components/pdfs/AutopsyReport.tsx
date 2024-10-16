@@ -133,15 +133,15 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
 
           <View style={styles.row}>
             <Text style={styles.firstLabel}>Mail:</Text>
-            <Text style={styles.inputBox}>{data.address_street1}</Text>
-            <Text style={styles.followingInputBox}>{data.address_street2}</Text>
+            <Text style={styles.inputBox}>{data.mailing_address_street1}</Text>
+            <Text style={styles.followingInputBox}>{data.mailing_address_street2}</Text>
           </View>
 
           <View style={styles.row}>
             <Text style={styles.firstLabel}></Text>
-            <Text style={styles.inputBox}>{data.address_city}</Text>
-            <Text style={styles.followingInputBox}>{data.address_state}</Text>
-            <Text style={styles.followingInputBox}>{data.address_zip}</Text>
+            <Text style={styles.inputBox}>{data.mailing_address_city}</Text>
+            <Text style={styles.followingInputBox}>{data.mailing_address_state}</Text>
+            <Text style={styles.followingInputBox}>{data.mailing_address_zip}</Text>
           </View>
         </View>
         <Text style={styles.label}>Death information</Text>
