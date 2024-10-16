@@ -10,7 +10,7 @@ import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useData } from "@/contexts/DataContext";
 
-export function CommunicationsLogModal({ currSubject }: { currSubject: CommunicationsLogData }) {
+export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
   const { adUserName } = useAuthContext();
 
