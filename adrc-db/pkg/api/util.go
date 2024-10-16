@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"reflect"
 
@@ -200,6 +201,22 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	aduserHandler := NewAduserHandler(aduserClient, validate)
 
 	r := chi.NewRouter()
+
+	// get aduser from header
+	// UpdateSession(user) - refreshes internal mapping
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			X_aduser := r.Header.Get("X_aduser")
+
+			if err := msClient.UpdateSession(X_aduser); err != nil {
+				http.Error(w, err.Error(), http.StatusUnauthorized)
+				return
+			}
+
+			log.Printf("UpdateSesion completed without error - logged in as %s", X_aduser)
+			next.ServeHTTP(w, r)
+		})
+	})
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
 	r.Use(func(next http.Handler) http.Handler {

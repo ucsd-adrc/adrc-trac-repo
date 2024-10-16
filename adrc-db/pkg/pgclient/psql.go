@@ -7,9 +7,11 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/env"
 )
 
 type psqlClient struct {
+	dbConnMap   map[string]*sqlx.DB
 	db          *sqlx.DB
 	defaultUser string
 }
@@ -57,6 +59,33 @@ func (pgc *psqlClient) Close() {
 // Return pointer to underlying DB instance.
 func (pgc *psqlClient) DB() *sqlx.DB {
 	return pgc.db
+}
+
+// Update dbConnMap
+// user parameter passed in will be mapped to either a refreshed conn or a new conn
+// defaults user to defaultUser established during initial connection if not specified
+func (pgc *psqlClient) UpdateSession(user string) error {
+	if user == "" {
+		user = pgc.defaultUser
+	}
+
+	// ping to refresh if user is mapped to a conn
+	if conn, exists := pgc.dbConnMap[user]; exists {
+		return conn.Ping()
+	}
+
+	// else, create a new connection and add it to the dbConnMap
+	dsn := env.GenDSN(false, user, "")
+
+	conn, err := newDbConn(dsn)
+
+	if err != nil {
+		return err
+	}
+
+	pgc.dbConnMap[user] = conn
+
+	return conn.Ping()
 }
 
 // Delete entry from table via ID.
