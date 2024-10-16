@@ -880,6 +880,7 @@ export function CommunicationsLogColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
+      accessorFn: ({ protocol_id }) => protocolTitleSearchList[protocol_id],
       meta: {
         inputType: "text",
         inputStyles: "w-28",
