@@ -980,7 +980,9 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
+  protocol_id: 0,
   contact_date_and_time: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",

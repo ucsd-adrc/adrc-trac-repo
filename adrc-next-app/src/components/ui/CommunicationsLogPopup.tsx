@@ -1,6 +1,8 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
+import { COMBOS } from "@/app/constants";
+import { useComboData } from "@/lib/hooks";
 
 function getCurrentDateTime() {
   const now = new Date().toLocaleString("sv-SE").replace(" ", "T");
@@ -10,17 +12,21 @@ function getCurrentDateTime() {
 export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
-}> = ({ changeHandler, rowData }) => {
+  protocolDropdown: { [key: number]: string };
+  rowID?: Number;
+}> = ({ changeHandler, rowData, protocolDropdown }) => {
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
-        labelName="protocol"
+        labelName="protocol_id"
         labelPrompt="Protocol"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={protocolDropdown}
+        defaultValue={rowData.protocol_id}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
+        byID
       />
       <FormField
         inputType="datetime-local"
@@ -31,6 +37,18 @@ export const CommunicationsLogPopup: React.FC<{
         className="flex flex-1"
         onBlur={changeHandler}
         defaultValue={getCurrentDateTime()}
+      />
+      <FormField
+        inputType="text"
+        labelName="documented_by"
+        labelPrompt="Documented By"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
+        className="flex flex-1"
+        onBlur={changeHandler}
+        defaultValue={rowData.documented_by}
+        readOnly
+        disabled
       />
       <Dropdown
         labelName="contacted_by"
@@ -51,16 +69,6 @@ export const CommunicationsLogPopup: React.FC<{
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.method_of_contact}
-      />
-      <Dropdown
-        labelName="contact_type"
-        labelPrompt="Contact Type"
-        labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
-        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
-        className="flex flex-1"
-        onChange={changeHandler}
-        defaultValue={rowData.contact_type}
       />
       <Dropdown
         labelName="spoke_to"
