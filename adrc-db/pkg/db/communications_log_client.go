@@ -13,6 +13,7 @@ SELECT
 	id,
 	create_date,
 	create_by,
+	protocol_id,
 	subject_id,
 	contact_date,
 	documented_by,

@@ -869,13 +869,18 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
   ];
 }
 
-export function CommunicationsLogColumns(): ColumnDef<CommunicationsLogData>[] {
+export function CommunicationsLogColumns({
+  protocolTitleSearchList,
+}: {
+  protocolTitleSearchList: { [key: number]: string };
+}): ColumnDef<CommunicationsLogData>[] {
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
     {
-      accessorKey: "protocol",
+      accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
+      accessorFn: ({ protocol_id }) => protocolTitleSearchList[protocol_id],
       meta: {
         inputType: "text",
         inputStyles: "w-28",

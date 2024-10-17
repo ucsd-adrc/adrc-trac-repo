@@ -980,6 +980,7 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
+  protocol_id: 0,
   contact_date: "",
   documented_by: "",
   contacted_by: "",
@@ -1109,7 +1110,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserName: () => { },
 };
 
 export type AdUserData = {
