@@ -959,7 +959,9 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
+  protocol_id: 0,
   contact_date: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",
@@ -1075,6 +1077,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
+  setAdUserData: React.Dispatch<React.SetStateAction<any>>;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1085,6 +1088,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {

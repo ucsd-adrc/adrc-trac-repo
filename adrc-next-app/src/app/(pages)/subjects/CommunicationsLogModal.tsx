@@ -1,14 +1,41 @@
 "use client";
+import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
 import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+  const { adUserName } = useAuthContext();
+
+  const { protocolList, setProtocolList } = useData();
+
+  const protocolTitleSearchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.title;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = { protocolDropdown: protocolTitleSearchList, subjectID: subjectId, params: params };
 
   return (
     isOpen && (
@@ -32,12 +59,14 @@ export function CommunicationsLogModal() {
 
           <DataTable<CommunicationsLogData>
             initialData={data}
-            columns={CommunicationsLogColumns()}
+            columns={CommunicationsLogColumns({ protocolTitleSearchList })}
             editable={true}
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
+            componentParams={popupParams}
             subjectID={subjectId}
-            defaultData={DefaultCommunicationsLogData}
+            defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
+            usePopup
           />
         </div>
       </div>
