@@ -10,6 +10,12 @@ import (
 	"time"
 )
 
+type Key string
+
+const (
+	DBConnKey Key = "dbConn"
+)
+
 type Bool struct {
 	bool
 }

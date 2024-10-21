@@ -208,13 +208,16 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			X_aduser := r.Header.Get("X_aduser")
 
-			if err := msClient.UpdateSession(X_aduser); err != nil {
+			newConn, err := msClient.UpdateSession(X_aduser)
+			if err != nil {
 				http.Error(w, err.Error(), http.StatusUnauthorized)
 				return
 			}
 
 			log.Printf("UpdateSesion completed without error - logged in as %s", X_aduser)
-			next.ServeHTTP(w, r)
+			ctx := context.WithValue(r.Context(), domain.DBConnKey, newConn)
+
+			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	})
 

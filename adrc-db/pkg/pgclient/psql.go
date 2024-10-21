@@ -64,14 +64,14 @@ func (pgc *psqlClient) DB() *sqlx.DB {
 // Update dbConnMap
 // user parameter passed in will be mapped to either a refreshed conn or a new conn
 // defaults user to defaultUser established during initial connection if not specified
-func (pgc *psqlClient) UpdateSession(user string) error {
+func (pgc *psqlClient) UpdateSession(user string) (*sqlx.DB, error) {
 	if user == "" {
 		user = pgc.defaultUser
 	}
 
 	// ping to refresh if user is mapped to a conn
 	if conn, exists := pgc.dbConnMap[user]; exists {
-		return conn.Ping()
+		return conn, conn.Ping()
 	}
 
 	// else, create a new connection and add it to the dbConnMap
@@ -80,12 +80,12 @@ func (pgc *psqlClient) UpdateSession(user string) error {
 	conn, err := newDbConn(dsn)
 
 	if err != nil {
-		return err
+		return conn, err
 	}
 
 	pgc.dbConnMap[user] = conn
 
-	return conn.Ping()
+	return conn, conn.Ping()
 }
 
 // Delete entry from table via ID.
