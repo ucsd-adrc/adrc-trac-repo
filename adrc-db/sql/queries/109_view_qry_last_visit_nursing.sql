@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW adrc.qry_last_visit_nursing AS (
     SELECT
         subject_id,
-        MAX(v1.exam_date) AS edate
+        MAX(v1.exam_date) AS exam_date
     FROM
         adrc.tbl_visits v1
     WHERE

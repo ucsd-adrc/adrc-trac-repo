@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW adrc.qry_last_visit_nursing AS (
     SELECT
         lnv.subject_id,
-        lnv.most_recent_neurodate AS edate,
+        lnv.most_recent_neurodate AS exam_date,
         visits.yr_in_study AS yrinstudy_neuro
     FROM
         (
