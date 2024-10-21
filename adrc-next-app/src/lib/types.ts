@@ -338,6 +338,7 @@ export const DefaultContactsData = {
   phone_alt: "",
   phone_alt_mobile: null,
   comment: "",
+  valid: true,
 };
 export type ContactsData = typeof DefaultContactsData;
 
@@ -979,7 +980,9 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
+  protocol_id: 0,
   contact_date: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",
@@ -1107,7 +1110,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserName: () => { },
 };
 
 export type AdUserData = {
