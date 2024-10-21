@@ -8,9 +8,9 @@ type RedcapRecords struct {
 	ID                     int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
 	RecordId               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
 	LastModified           NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
-	HowHear                NullString `tbl:"tbl_redcap_registry_records" json:"how_hear"`
-	PleaseSpecifyOther     NullString `tbl:"tbl_redcap_registry_records" json:"please_specify_other"`
-	Consent                NullString `tbl:"tbl_redcap_registry_records" json:"consent"`
+	HowHear                NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
+	PleaseSpecifyOther     NullString `tbl:"tbl_recruitment" json:"referral_source_other"`
+	Consent                NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
 	NewsletterEmail        NullString `tbl:"tbl_redcap_registry_records" json:"newsletter_email"`
 	EndSurvey              NullString `tbl:"tbl_redcap_registry_records" json:"end_survey"`

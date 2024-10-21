@@ -1,5 +1,6 @@
 ALTER TABLE adrc.tbl_recruitment
 ADD COLUMN referral_source_combo VARCHAR(255),
+ADD COLUMN referral_source_other VARCHAR(255),
 ADD COLUMN referral_is_nonprof_combo VARCHAR(255),
 ADD COLUMN facilitating_program_combo VARCHAR(255),
 ADD COLUMN initial_contact_date DATE,
