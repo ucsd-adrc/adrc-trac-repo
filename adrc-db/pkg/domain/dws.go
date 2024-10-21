@@ -6,6 +6,7 @@ import (
 
 type DWS struct {
 	ID                  int64      `json:"id" validate:"isdefault"`
+	AdrcLongId          NullInt64  `json:"adrc_long_id"`
 	Initials            string     `json:"initials" validate:"isdefault"`
 	DateOfBirth         NullDate   `json:"dob" validate:"omitempty"`
 	DOD                 NullDate   `json:"dod" validate:"omitempty"`

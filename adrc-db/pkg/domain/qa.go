@@ -13,11 +13,11 @@ type QryMailingList struct {
 	ContactFirstName             NullString `json:"contact_first_name"`
 	MiddleName                   NullString `json:"middle_name"`
 	Salutation                   NullString `json:"salutation"`
-	AddressStreet1               NullString `json:"address_street1"`
-	AddressStreet2               NullString `json:"address_street2"`
-	AddressCity                  NullString `json:"address_city"`
-	AddressState                 NullString `json:"address_state"`
-	AddressZip                   NullString `json:"address_zip"`
+	AddressStreet1               NullString `json:"mailing_address_street1"`
+	AddressStreet2               NullString `json:"mailing_address_street2"`
+	AddressCity                  NullString `json:"mailing_address_city"`
+	AddressState                 NullString `json:"mailing_address_state"`
+	AddressZip                   NullString `json:"mailing_address_zip"`
 	MailingAddress               NullString `json:"is_mailing_address_combo"`
 	SubjectStatus                NullString `json:"subject_status"`
 	DemographicLanguage1         NullString `json:"demographic_language_1"`
@@ -45,11 +45,11 @@ type QrySubjectsContactsList struct {
 	LastName                  NullString `json:"last_name"`
 	Salutation                NullString `json:"salutation"`
 	IncludeInEmailBlasts      NullBool   `json:"include_in_email_blasts"`
-	AddressStreet1            NullString `json:"address_street1"`
-	AddressStreet2            NullString `json:"address_street2"`
-	AddressCity               NullString `json:"address_city"`
-	AddressState              NullString `json:"address_state"`
-	AddressZip                NullString `json:"address_zip"`
+	AddressStreet1            NullString `json:"mailing_address_street1"`
+	AddressStreet2            NullString `json:"mailing_address_street2"`
+	AddressCity               NullString `json:"mailing_address_city"`
+	AddressState              NullString `json:"mailing_address_state"`
+	AddressZip                NullString `json:"mailing_address_zip"`
 	Comment                   NullString `json:"comment"`
 	EmailSecondary            NullString `json:"email_secondary"`
 	PhonePrimary              NullString `json:"phone_primary"`

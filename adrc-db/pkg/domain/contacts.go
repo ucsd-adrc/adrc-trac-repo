@@ -27,6 +27,12 @@ type Contacts struct {
 	Address_city                   NullString `json:"address_city"`
 	Address_state                  NullString `json:"address_state"`
 	Address_zip                    NullString `json:"address_zip"`
+	HasDiffMailingAddress          NullBool   `json:"has_different_mailing_address"`
+	Mailing_address_street1        NullString `json:"mailing_address_street1"`
+	Mailing_address_street2        NullString `json:"mailing_address_street2"`
+	Mailing_address_city           NullString `json:"mailing_address_city"`
+	Mailing_address_state          NullString `json:"mailing_address_state"`
+	Mailing_address_zip            NullString `json:"mailing_address_zip"`
 	Comment                        NullString `json:"comment"`
 	Email_primary                  NullString `json:"email_primary" validate:"required"`
 	Email_secondary                NullString `json:"email_secondary"`
@@ -34,6 +40,7 @@ type Contacts struct {
 	Phone_primary_mobile           NullBool   `json:"phone_primary_mobile"`
 	Phone_alt                      NullString `json:"phone_alt"`
 	Phone_alt_mobile               NullBool   `json:"phone_alt_mobile"`
+	Valid                          Bool       `json:"valid" validate:"omitempty"`
 }
 
 type ContactsAccessor interface {

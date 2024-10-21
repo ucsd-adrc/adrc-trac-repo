@@ -325,6 +325,12 @@ export const DefaultContactsData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  has_different_mailing_address: false,
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
@@ -332,6 +338,7 @@ export const DefaultContactsData = {
   phone_alt: "",
   phone_alt_mobile: null,
   comment: "",
+  valid: true,
 };
 export type ContactsData = typeof DefaultContactsData;
 
@@ -580,13 +587,13 @@ export const DefaultComboStaffLocationData = {
 export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
-  age: "",
+  age: 0,
   dod: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
@@ -594,11 +601,11 @@ export const DefaultAutopsyReportData = {
   contact_last_name: "",
   contact_type: "",
   relationship_with_subject: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   time_died: "",
   cause_of_death: "",
   where_died: "",
@@ -620,6 +627,7 @@ export const DefaultParticipantReportData = {
   dob: "",
   dod: "",
   age: "",
+  yr_in_study: "",
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -632,11 +640,20 @@ export const DefaultParticipantReportData = {
   referral_comments: "",
   comments: "",
   contact_type: "",
-  email_primary: "",
-  email_secondary: "",
-  tel_home: "",
-  tel_work: "",
-  tel_mobile: "",
+  p_agree_contact: "",
+  p_email_primary: "",
+  p_email_secondary: "",
+  p_phone_primary: "",
+  p_phone_primary_mobile: null,
+  p_phone_alt: "",
+  p_phone_alt_mobile: null,
+  i_agree_contact: "",
+  i_email_primary: "",
+  i_email_secondary: "",
+  i_phone_primary: "",
+  i_phone_primary_mobile: null,
+  i_phone_alt: "",
+  i_phone_alt_mobile: null,
   preferred_phone: "",
   ms_stroke: "",
   ms_stroke_memo: "",
@@ -826,11 +843,11 @@ export const DefaultMailingData = {
   contact_first_name: "",
   middle_name: "",
   salutation: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   is_mailing_address_combo: "",
   subject_status: "",
   demographic_language_1: "",
@@ -885,11 +902,11 @@ export const DefaultSubjectsContactsList = {
   last_name: "",
   salutation: "",
   include_in_email_blasts: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   comment: "",
   email_secondary: "",
   phone_primary: "",
@@ -963,7 +980,9 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
+  protocol_id: 0,
   contact_date: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",
@@ -977,6 +996,7 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: "",
+  adrc_long_id: "",
   initials: "",
   dob: "",
   dod: "",
@@ -1079,6 +1099,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
+  setAdUserName: (username: string) => void;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1089,6 +1110,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
+  setAdUserName: () => { },
 };
 
 export type AdUserData = {

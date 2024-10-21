@@ -82,6 +82,17 @@ const styles = StyleSheet.create({
   },
 });
 
+export function resolveBoolYesNo(data: boolean | null) {
+  switch (data) {
+    case true:
+      return "Yes";
+    case false:
+      return "No";
+    default:
+      return "";
+  }
+}
+
 function calculateAgeOfDeath(dob: string, dod: string): number | string {
   if (!dob || !dod) {
     // Either dob or dod is not provided, cannot calculate age of death
@@ -109,7 +120,7 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
   const [ParticpantData, setParticpantData] = useState<ParticipantReportData>(DefaultParticipantReportData);
   useEffect(() => {
     (async () => {
-      const ParticpantInfo = await getDataByID(101, ENDPOINTS.participant, DefaultParticipantReportData);
+      const ParticpantInfo = await getDataByID(subject_id, ENDPOINTS.participant, DefaultParticipantReportData);
 
       setParticpantData(ParticpantInfo[0]);
     })();
@@ -242,8 +253,8 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
         {/* Contacts Section */}
         <Text style={styles.label_ex}>Contacts</Text>
         <View style={styles.box}>
-          {/* Subjects Section */}
-          <Text style={styles.label_ex}>Contact-Subject</Text>
+          {/* Participant Section */}
+          <Text style={styles.label_ex}>Contact-Participant</Text>
           <View style={styles.box}>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
@@ -255,43 +266,43 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.contact_type}</Text>
+                  <Text>{isInformatContact ? "" : ParticpantData.p_agree_contact}</Text>
                 </View>
               </View>
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
+                <Text style={styles.smallerLabel}>Follow ups Primary Phone #:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.tel_home}</Text>
+                  <Text>{isInformatContact ? "" : ParticpantData.p_phone_primary}</Text>
                 </View>
               </View>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
+                <Text style={styles.smallerLabel}>Phone Primary Mobile:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.tel_work}</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.row, { justifyContent: "space-between" }]}>
-              <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Mobile Phone #:</Text>
-                <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.tel_mobile}</Text>
+                  <Text>{isInformatContact ? "" : resolveBoolYesNo(ParticpantData.p_phone_primary_mobile)}</Text>
                 </View>
               </View>
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Subject Email 1:</Text>
+                <Text style={styles.smallerLabel}>Follow ups Alt Phone #:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.email_primary}</Text>
+                  <Text>{isInformatContact ? "" : ParticpantData.p_phone_alt}</Text>
                 </View>
               </View>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Subject Email 2:</Text>
+                <Text style={styles.smallerLabel}>Phone Alt Mobile:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isInformatContact ? "" : ParticpantData.email_secondary}</Text>
+                  <Text>{isInformatContact ? "" : resolveBoolYesNo(ParticpantData.p_phone_alt_mobile)}</Text>
+                </View>
+              </View>
+            </View>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
+                <Text style={styles.smallerLabel}>Participant Email:</Text>
+                <View style={styles.inputBox}>
+                  <Text>{isInformatContact ? "" : ParticpantData.p_email_primary}</Text>
                 </View>
               </View>
             </View>
@@ -310,43 +321,43 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
               <View style={{ flexDirection: "row", width: 250 }}>
                 <Text style={styles.smallerLabel}>Contact For Follow-up:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.contact_type}</Text>
+                  <Text>{isSubjectContact ? "" : ParticpantData.i_agree_contact}</Text>
                 </View>
               </View>
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Home Phone #:</Text>
+                <Text style={styles.smallerLabel}>Follow ups Primary Phone #:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.tel_home}</Text>
+                  <Text>{isSubjectContact ? "" : ParticpantData.i_phone_primary}</Text>
                 </View>
               </View>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Work Phone #:</Text>
+                <Text style={styles.smallerLabel}>Phone Primary Mobile:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.tel_work}</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.row, { justifyContent: "space-between" }]}>
-              <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Follow ups Mobile Phone #:</Text>
-                <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.tel_mobile}</Text>
+                  <Text>{isSubjectContact ? "" : resolveBoolYesNo(ParticpantData.i_phone_primary_mobile)}</Text>
                 </View>
               </View>
             </View>
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Informant Email 1:</Text>
+                <Text style={styles.smallerLabel}>Follow ups Alt Phone #:</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.email_primary}</Text>
+                  <Text>{isSubjectContact ? "" : ParticpantData.i_phone_alt}</Text>
                 </View>
               </View>
               <View style={{ flexDirection: "row", width: 250 }}>
-                <Text style={styles.smallerLabel}>Informant Email 2:</Text>
+                <Text style={styles.smallerLabel}>Phone Alt Mobile</Text>
                 <View style={styles.inputBox}>
-                  <Text>{isSubjectContact ? "" : ParticpantData.email_secondary}</Text>
+                  <Text>{isSubjectContact ? "" : resolveBoolYesNo(ParticpantData.i_phone_alt_mobile)}</Text>
+                </View>
+              </View>
+            </View>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 250 }}>
+                <Text style={styles.smallerLabel}>Informant Email:</Text>
+                <View style={styles.inputBox}>
+                  <Text>{isSubjectContact ? "" : ParticpantData.i_email_primary}</Text>
                 </View>
               </View>
             </View>
