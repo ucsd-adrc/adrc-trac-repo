@@ -5,6 +5,10 @@ import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
 
 function getCurrentDateTime() {
+  // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
+  // We replace the space in the formatted datetime string to "T" to mimic the ISO format without the timezone suffix
+  // (using toISOString() would change the user's datetime to UTC timezone)
+  // The "datetime-local" input type uses this format to display datetime
   const now = new Date().toLocaleString("sv-SE").replace(" ", "T");
   return now;
 }
