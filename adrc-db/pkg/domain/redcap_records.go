@@ -4,13 +4,16 @@ import (
 	"github.com/go-chi/render"
 )
 
-type RedcapRecords struct {
-	ID                     int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
-	RecordId               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
-	LastModified           NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
-	HowHear                NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
-	PleaseSpecifyOther     NullString `tbl:"tbl_recruitment" json:"referral_source_other"`
-	Consent                NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
+type RedcapRecordsTemplate struct {
+	ID                 int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
+	RecordId           int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
+	LastModified       NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
+	HowHear            NullString `tbl:"tbl_redcap_registry_records" json:"how_hear"`
+	PleaseSpecifyOther NullString `tbl:"tbl_redcap_registry_records" json:"please_specify_other"`
+	Consent            NullString `tbl:"tbl_redcap_registry_records" json:"consent"`
+	//HowHear                NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
+	//PleaseSpecifyOther     NullString `tbl:"tbl_recruitment" json:"referral_source_other"`
+	//Consent                NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
 	NewsletterEmail        NullString `tbl:"tbl_redcap_registry_records" json:"newsletter_email"`
 	EndSurvey              NullString `tbl:"tbl_redcap_registry_records" json:"end_survey"`
@@ -52,8 +55,24 @@ type RedcapRecords struct {
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 }
 
+type RedcapRecords struct {
+	RedcapRecordsTemplate
+	SubjectID int64 `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
+}
+type RedcapRecordsIdentifier struct {
+	ID         int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
+	RecordId   int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
+	SubjectId  int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
+	FirstName  NullString `tbl:"tbl_redcap_registry_records" json:"first_name"`
+	LastName   NullString `tbl:"tbl_redcap_registry_records" json:"last_name"`
+	BirthMonth NullString `tbl:"tbl_redcap_registry_records" json:"birth_month"`
+	BirthYear  NullString `tbl:"tbl_redcap_registry_records" json:"birth_year"`
+}
 type LatestModifiedDate struct {
 	LatestModified NullString `json:"latest_modified"`
+}
+type SubjectId struct {
+	SubjId NullInt64 `json:"subject_id"`
 }
 
 type RedcapRecordsAccessor interface {
