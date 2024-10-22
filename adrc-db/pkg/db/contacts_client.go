@@ -48,7 +48,7 @@ SELECT
 			FROM tbl_subject_contacts
 			WHERE subject_id = $1
 				AND contact_type in ('Informant', 'Subject')
-				AND (agree_contact_for_scheduling_combo IS NOT NULL AND agree_contact_for_scheduling_combo != '')
+				AND (agree_contact_for_scheduling_combo = 'Yes')
 		) 
 		THEN true
 		ELSE false
@@ -141,27 +141,16 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 // Return ID of contacts inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
-	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
-	query := CreateInsertQuery(contactsTablename, contacts)
-	namedStmt, err := tx.PrepareNamed(query)
+	newIDMap, err := ProcessMultiTableInsert(*tx, contacts, map[string][][]string{
+		contactsTablename: {{"id", "id"}},
+	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("contactsClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
+		return -1, fmt.Errorf("contactsClient.Create: %s", err)
 	}
 
-	if err := namedStmt.Get(&id, contacts); err != nil {
-		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			return -1, fmt.Errorf("contactsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
-		}
-		return -1, fmt.Errorf("contactsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
-	}
-
-	if commitErr := tx.Commit(); commitErr != nil {
-		return -1, fmt.Errorf("contactsClient.Create commit transaction error: %s", commitErr)
-	}
-
-	return id, nil
+	return newIDMap[contactsTablename], nil
 }
 
 // Need to test
