@@ -219,11 +219,14 @@ export default function FinalizeContact() {
     const validationErrors = validateFields();
     if (Object.values(validationErrors).some((error) => error)) {
       setErrors(validationErrors);
-      return; 
+      return;
     }
     try {
       const apiData = convertForAPI(staffData);
-      await postHandler(apiData);
+
+      const postResponse = await postHandler(apiData);
+
+      const { id } = postResponse;
 
       const response = await fetch(ENDPOINTS.staff);
       if (!response.ok) throw new Error("Failed to fetch staff list");
@@ -236,7 +239,7 @@ export default function FinalizeContact() {
         console.error("Updated staff list is not an array:", updatedStaffList);
       }
 
-      router.push(`/staff?id=${defaultID}`);
+      router.push(`/staff?id=${id}`);
     } catch (error) {
       console.error("Error handling submit:", error);
     }
