@@ -38,3 +38,43 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+-- Creating the Trigger Function for log changes on new tables
+CREATE OR REPLACE FUNCTION adrc.fn_log_changes_new_table()
+RETURNS EVENT_TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    obj record;
+    trigger_name TEXT;
+    table_name TEXT;
+BEGIN
+    FOR obj IN
+        SELECT * FROM pg_event_trigger_ddl_commands()
+        WHERE command_tag = 'CREATE TABLE'
+    LOOP
+        -- Extract table name (removing schema part)
+        table_name := split_part(obj.object_identity, '.', 2);
+        
+        -- Generate the trigger name dynamically as 'trg_log_changes_table_name'
+        trigger_name := format('trg_log_changes_%s', table_name);
+        
+		-- Apply only for adrc schema
+		IF obj.object_identity LIKE 'adrc.%' THEN
+        	-- Create the log_changes_trigger for the newly created table with dynamic name
+			EXECUTE format('
+				CREATE TRIGGER %s
+				AFTER INSERT OR UPDATE ON %s
+				FOR EACH ROW
+				EXECUTE FUNCTION adrc.fn_log_changes();
+			', trigger_name, obj.object_identity);
+		END IF;
+    END LOOP;
+END;
+$$;
+
+-- Creating the Event Trigger for log changes on new tables
+CREATE EVENT TRIGGER trg_apply_log_changes -- noqa: PRS
+ON ddl_command_end
+WHEN TAG IN ('CREATE TABLE')
+EXECUTE FUNCTION adrc.fn_log_changes_new_table();
