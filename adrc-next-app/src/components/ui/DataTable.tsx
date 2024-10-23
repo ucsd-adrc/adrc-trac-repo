@@ -33,6 +33,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   usePopup,
   customAddHoverText,
   hasRequiredFields,
+  hasDateTimeLocal,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -47,6 +48,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   readonlyRowDeterminer?: (data: TData) => boolean;
   customAddHoverText?: string;
   hasRequiredFields?: boolean;
+  hasDateTimeLocal?: boolean;
 }) {
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
@@ -356,6 +358,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             componentParams={componentParams}
             toggleEdit={table.options.meta!.toggleRowEdit}
             hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
+            hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
           />
         )}
       </div>

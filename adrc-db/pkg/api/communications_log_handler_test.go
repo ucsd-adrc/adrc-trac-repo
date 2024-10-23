@@ -80,24 +80,24 @@ func TestCommunicationsLogHandler_PatchCommunicationsLog(t *testing.T) {
 		wantErr  bool
 	}{
 		{
-			name:     "[1 date update check] id:1 (contact_date => testDate): success",
+			name:     "[1 date update check] id:1 (contact_date_and_time => testDate): success",
 			id:       1,
-			payload:  map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expected: map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			payload:  map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 idempotency check] id:1 (contact_date => testDate): success",
+			name:     "[1 idempotency check] id:1 (contact_date_and_time => testDate): success",
 			id:       1,
-			payload:  map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expected: map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			payload:  map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:  false,
 		},
 		{
-			name:     "[1 cleanup \\ reset] id:1 (contact_date => ''): success",
+			name:     "[1 cleanup \\ reset] id:1 (contact_date_and_time => ''): success",
 			id:       1,
-			payload:  map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
-			expected: map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			payload:  map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Valid: true}}},
+			expected: map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Valid: true}}},
 			wantErr:  false,
 		},
 		{
@@ -168,7 +168,7 @@ func TestCommunicationsLogHandler_PostCommunicationsLog(t *testing.T) {
 		{
 			name:     "[date upload check] id:4 (contact_date => testDate): success",
 			id:       4,
-			payload:  map[string]interface{}{"subject_id": 4, "contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			payload:  map[string]interface{}{"subject_id": 4, "contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
