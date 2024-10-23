@@ -37,6 +37,10 @@ export function ProtocolSubjects({
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
  
+  useEffect(() => {
+    setProtocolId(protocol_id);
+  }, [protocol_id, setProtocolId]);
+  
   const subjectSearchList = useMemo(
     () =>
       subjectList.reduce(
