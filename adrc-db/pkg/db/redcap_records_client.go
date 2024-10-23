@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/script"
@@ -40,7 +41,7 @@ func (client redcapRecordsClient) getLatestModified() (domain.NullString, error)
 	return latestModifiedDate.LatestModified, err
 }
 
-/*func (client redcapRecordsClient) getSubjectId(fname string, lname string, month string, year string) (int64, error) {
+func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob string) (int64, error) {
 	SubjectId := domain.SubjectId{}
 
 	var recordMatchSubjectIdQuery = fmt.Sprintf(`
@@ -48,19 +49,18 @@ func (client redcapRecordsClient) getLatestModified() (domain.NullString, error)
 		SELECT
 			s.id AS subject_id
 		FROM %s as s
-		WHERE s.first_name = %s AND
-			s.last_name = %s AND
-			date_part('month', s.dob) = %s AND
-			date_part('year', s.dob) = %s
+		WHERE s.first_name = '%s' AND
+			s.last_name = '%s' AND
+			s.dob = '%s'
 	)
 	SELECT
 		COALESCE((SELECT subject_id FROM subject), 0) AS subject_id
-	`, subjectTablename, fname, lname, month, year)
+	`, subjectTablename, fname, lname, dob)
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
 
 	return SubjectId.SubjId.Int64, err
-}*/
+}
 
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error) {
 	redcapRecords := []domain.RedcapRecords{}
@@ -96,18 +96,22 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 
 	for _, record := range redcapRecords {
 		// Extract First_Name, Last_Name, dob, to get matching subject id
-		/*first_name := record.FirstName.String
+		first_name := record.FirstName.String
 		last_name := record.LastName.String
-		birth_month := record.BirthMonth.String
-		birth_year := record.BirthYear.String
+		dob := record.BirthMonth.String
 
-		subject_id, err := client.getSubjectId(first_name, last_name, birth_month, birth_year)
+		if dob == "" {
+			dob = time.Now().Format("2006-01-02")
+		}
+
+		subject_id, err := client.getSubjectId(first_name, last_name, dob)
 		if err != nil {
 			return redcapRecords, fmt.Errorf("redcap get subject_id error: %s", err)
-		}*/
+		}
 
+		record.SubjectID = subject_id
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
-			redcapRecordsTablename: {{"id", "id"}},
+			redcapRecordsTablename: {{"record_id", "record_id"}},
 		}, false)
 		if err != nil {
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)

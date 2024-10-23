@@ -34,6 +34,7 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"format":                 "json",
 		"type":                   "flat",
 		"csvDelimiter":           "",
+		"forms[0]":               "shileymarcos_adrc_registry_questionnaire",
 		"rawOrLabel":             "raw",
 		"rawOrLabelHeaders":      "raw",
 		"exportCheckboxLabel":    "false",
@@ -76,6 +77,12 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 	// Run regex to parse record_id from string to int
 	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
 	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
+	// Run regex again to add subject_id field to all records
+	re = regexp.MustCompile(`}`)
+	body = re.ReplaceAll(body, []byte(`,"subject_id": 0}`))
+	// Run regex to remove "redcap_event_name" field
+	re = regexp.MustCompile(`"redcap_event_name":\s*".*?",`)
+	body = re.ReplaceAll(body, []byte(``))
 
 	fmt.Println(string(body))
 
