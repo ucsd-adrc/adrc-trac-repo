@@ -53,26 +53,11 @@ type RedcapRecords struct {
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
 }
-
-type RedcapRecordsTemplate struct {
-	RedcapRecords
-	SubjectID int64 `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
-}
 type RedcapRecordsIdentifier struct {
-	ID         int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
-	RecordId   int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
-	SubjectId  int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
-	FirstName  NullString `tbl:"tbl_redcap_registry_records" json:"first_name"`
-	LastName   NullString `tbl:"tbl_redcap_registry_records" json:"last_name"`
-	BirthMonth NullString `tbl:"tbl_redcap_registry_records" json:"birth_month"`
-	BirthYear  NullString `tbl:"tbl_redcap_registry_records" json:"birth_year"`
-}
-
-type NewSubject struct {
-	ID        int64      `json:"id" validate:"isdefault"`
-	FirstName NullString `json:"first_name"`
-	LastName  NullString `json:"last_name"`
-	Dob       NullString `json:"dob"`
+	ID        int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName NullString `tbl:"tbl_subject" json:"first_name"`
+	LastName  NullString `tbl:"tbl_subject" json:"last_name"`
+	Dob       NullString `tbl:"tbl_subject" json:"dob"`
 }
 
 type LatestModifiedDate struct {

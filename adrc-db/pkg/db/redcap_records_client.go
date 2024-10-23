@@ -96,17 +96,33 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 
 	for _, record := range redcapRecords {
 		// Extract First_Name, Last_Name, dob, to get matching subject id
-		first_name := record.FirstName.String
-		last_name := record.LastName.String
-		dob := record.BirthMonth.String
-
-		if dob == "" {
-			dob = time.Now().Format("2006-01-02")
+		var identifier = domain.RedcapRecordsIdentifier{
+			FirstName: record.FirstName,
+			LastName:  record.LastName,
+			Dob:       record.BirthMonth,
 		}
 
-		subject_id, err := client.getSubjectId(first_name, last_name, dob)
+		if identifier.Dob.String == "" {
+			identifier.Dob = domain.NewNullString(time.Now().Format("2006-01-02"))
+		}
+
+		subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.LastName.String, identifier.Dob.String)
 		if err != nil {
-			return redcapRecords, fmt.Errorf("redcap get subject_id error: %s", err)
+			return oldRedcapRecords, fmt.Errorf("redcap get subject_id error: %s", err)
+		}
+
+		// Create new subject with fname, lname, and dob, if subject doesn't exist in db
+		if subject_id == 0 {
+			tx2 := client.DBClient.DB().MustBegin()
+
+			newIDMap, err := ProcessMultiTableInsert(*tx2, identifier, map[string][][]string{
+				subjectTablename: {{"id", "id"}},
+			}, false)
+			if err != nil {
+				return oldRedcapRecords, fmt.Errorf("longitudinalClient.Create: %s", err)
+			}
+
+			subject_id = newIDMap[subjectTablename]
 		}
 
 		record.SubjectID = subject_id
