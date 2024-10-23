@@ -13,14 +13,16 @@ import { getInitials } from "@/lib/functions";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
-  const { setSubjectList, subjectList } = useData();
+
   const [firstName, setFirstName] = useState("");
   const [middleName, setMiddleName] = useState("");
   const [lastName, setLastName] = useState("");
 
+  const { setSubjectList, subjectList } = useData();
   const { setParticipantData } = useParticipant();
   const { protocolId } = useProtocolContext();
   const { setOpenPopup, setSubjectSelected } = usePopupContext();
+
   const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectData>(DefaultSubjectData, ENDPOINTS.subjects);
 
   const [error, setError] = useState("");
@@ -41,23 +43,6 @@ const FinalizeParticipant = () => {
 function getTodayRFC3339(): string {
   return new Date().toISOString();;
 }
-
-function toRFC3339(dateString: string): string {
-  const date = new Date(dateString);
-
-
-  if (isNaN(date.getTime())) {
-    throw new Error("Invalid date string");
-  }
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const hours = String(date.getUTCHours()).padStart(2, "0");
-  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day}T${hours}:${minutes}:00Z`; 
-}
-
-
 
 const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();
@@ -83,11 +68,9 @@ const handleSubmit = (e: React.FormEvent) => {
     }));
 
     setDuplicates(formattedDuplicates);
-    console.log("Duplicate participants found:", formattedDuplicates);
     setError("Duplicate participants found.");
     return; 
   }
-
     setSubjectSelected(true);
     setOpenPopup(true);
    createNewSubject();
@@ -148,8 +131,6 @@ setSubmitted(false);
 setDuplicates([]);
 setError("");
 }
-
-
 
 const handleCancel = () => {
     setShowConfirmation(false);
@@ -223,7 +204,7 @@ const [selectedParticipantId, setSelectedParticipantId] = useState<number | null
                         className="mr-2"
                       />
                       <label htmlFor={`participant-${dup.id}`} className="cursor-pointer">
-                        {dup.firstName} {dup.lastName} {protocolId}
+                        {dup.firstName} {dup.lastName}
                       </label>
                     </li>
                   ))}

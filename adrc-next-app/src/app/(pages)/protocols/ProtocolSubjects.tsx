@@ -150,12 +150,9 @@ export function ProtocolSubjects({
           component={ProtocolSubjectsPopUp}
           usePopup={true}
           customAddHoverText="add subject"
-          // redirectTo={`/protocols?page=finalize-participant`}
           redirectTo={!subjectSelected ? `/protocols?page=finalize-participant` : undefined}
         />
       </div>
-
-    
     </section>
   );
 }

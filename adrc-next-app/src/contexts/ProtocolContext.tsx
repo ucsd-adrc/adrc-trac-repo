@@ -2,14 +2,14 @@
 import React, { createContext, useContext, useState } from 'react';
 
 interface ProtocolContextType {
-  protocolId: number | null;
+  protocolId: number;
   setProtocolId: (id: number) => void;
 }
 
 const ProtocolContext = createContext<ProtocolContextType | undefined>(undefined);
 
 export const ProtocolProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [protocolId, setProtocolId] = useState<number | null>(null);
+  const [protocolId, setProtocolId] = useState<number>(0);
 
   return (
     <ProtocolContext.Provider value={{ protocolId, setProtocolId }}>
