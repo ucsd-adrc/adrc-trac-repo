@@ -124,8 +124,9 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 
 			subject_id = newIDMap[subjectTablename]
 		}
-
 		record.SubjectID = subject_id
+
+		// Insert record into redcap table
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
 			redcapRecordsTablename: {{"record_id", "record_id"}},
 		}, false)
