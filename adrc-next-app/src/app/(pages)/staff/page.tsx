@@ -30,6 +30,6 @@ export default async function Wrapper({
     redirect(MAIN_PAGES["Professional Contacts"]);
   }
 
-  return <Staff initialIndex={index} stafflist={staffList} />;
+  return <Staff initialIndex={index} />;
 }
 
