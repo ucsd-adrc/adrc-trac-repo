@@ -86,7 +86,7 @@ func (pgc *psqlClient) DB() *sqlx.DB {
 // Update dbConnMap
 // user parameter passed in will be mapped to either a refreshed conn or a new conn
 // defaults user to defaultUser established during initial connection if not specified
-func (pgc *psqlClient) UpdateSession(user string) (*sqlx.DB, error) {
+func (pgc *psqlClient) UpdateSession(user string, is_test bool) (*sqlx.DB, error) {
 	if user == "" {
 		user = pgc.defaultUser
 	}
@@ -97,7 +97,7 @@ func (pgc *psqlClient) UpdateSession(user string) (*sqlx.DB, error) {
 	}
 
 	// else, create a new connection and add it to the dbConnMap
-	dsn := env.GenDSN(false, user, "")
+	dsn := env.GenDSN(is_test, user, "test")
 
 	conn, err := newDbConn(dsn)
 

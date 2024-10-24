@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"reflect"
+	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
@@ -125,8 +126,17 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			X_aduser := r.Header.Get("X_aduser")
+			test_header := r.Header.Get("is_test")
+			is_test := false
+			if test_header != "" {
+				parse_val, err := strconv.ParseBool(test_header)
+				is_test = parse_val
+				if err != nil {
+					is_test = false
+				}
+			}
 
-			newConn, err := psqlClient.UpdateSession(X_aduser)
+			newConn, err := psqlClient.UpdateSession(X_aduser, is_test)
 			if err != nil {
 				http.Error(w, err.Error(), http.StatusUnauthorized)
 				return
