@@ -215,6 +215,7 @@ export default function FinalizeContact() {
     };
   };
 
+
   const handleSubmit = async () => {
     const validationErrors = validateFields();
     if (Object.values(validationErrors).some((error) => error)) {
