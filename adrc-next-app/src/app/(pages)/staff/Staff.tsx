@@ -504,16 +504,6 @@ export default function Staff({ initialIndex }: { initialIndex: number; }) {
   const id = searchParams.get("id");
 
   useEffect(() => setIsReadonlyTab(false), [setIsReadonlyTab]);
-
-  // useEffect(() => {
-  //   setData(staffList[currIndex]);
-  // }, [currIndex, staffList]);
-  // useEffect(() => {
-  //   if (staffList && staffList.length > 0 && currIndex < staffList.length) {
-  //     setData(staffList[currIndex]);
-  //   }
-  // }, [currIndex, staffList]);
-
     useEffect(() => {
       if (id && staffList && staffList.length > 0) {
         const index = staffList.findIndex((staff) => staff.id === Number(id));
@@ -538,16 +528,6 @@ export default function Staff({ initialIndex }: { initialIndex: number; }) {
     DefaultStaffInfoData,
     ENDPOINTS.staff,
   );
-
-  // useEffect(() => {
-  //   (async () => {
-  //     const staffInfo = await getDataByID<StaffInfoData>(data.id, ENDPOINTS.staff, {
-  //       ...DefaultStaffInfoData,
-  //       id: data.id,
-  //     });
-  //     setStaffData(staffInfo[0]);
-  //   })();
-  // }, [data.id, setStaffData]);
 
    useEffect(() => {
      if (data && data.id) {
@@ -668,20 +648,6 @@ export default function Staff({ initialIndex }: { initialIndex: number; }) {
   );
 
   return (
-    // <main>
-    //   <div className="">
-    //     <HeaderComponent
-    //       leftFields={leftFields}
-    //       rightFields={rightFields}
-    //       welcomeHeader={welcomeHeader}
-    //       dataID={staffList[currIndex].id}
-    //       staffHeader
-    //     />
-    //     <section className={data.id ? "" : "p-5"} id="staffInfo">
-    //       {data.id ? <StaffInfo key={staffList[currIndex].id} staffId={staffList[currIndex].id} /> : <DefaultTab />}
-    //     </section>
-    //   </div>
-    // </main>
     <main>
       <div className="">
         {staffList && staffList.length > 0 && staffList[currIndex] ? (
