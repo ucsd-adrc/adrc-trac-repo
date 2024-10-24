@@ -1095,7 +1095,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void;
+  setAdUserData: React.Dispatch<React.SetStateAction<any>>;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1106,7 +1106,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {

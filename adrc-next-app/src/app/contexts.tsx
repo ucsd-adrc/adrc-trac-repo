@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         authPages,
         shibData,
         adUserName,
-        setAdUserData
+        setAdUserData,  
       }}
     >
       {children}
