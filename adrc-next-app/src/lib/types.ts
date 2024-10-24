@@ -40,13 +40,9 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  registry_status: "",
-  long_status: "",
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
-  initials: "",
-  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -1099,7 +1095,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void;
+  setAdUserData: React.Dispatch<React.SetStateAction<any>>;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1110,7 +1106,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {
