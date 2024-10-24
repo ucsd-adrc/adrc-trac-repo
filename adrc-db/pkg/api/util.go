@@ -153,6 +153,22 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 	}
 }
 
+// Generate a generic wrapper handler that will
+// 1. grab routeClient from request context (uses a request-specific db conn holding current ADuser in context)
+// 2. create a routeHandler
+// 3. call passed in handler func using newly created routeHandler
+func withClientHandler[clientAccessor any, clientHandler any](
+	validate *validator.Validate,
+	handlerConstructor func(clientAccessor, *validator.Validate) *clientHandler,
+	handlerFunc func(h *clientHandler, w http.ResponseWriter, r *http.Request),
+) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		routeClient := r.Context().Value(domain.RouteClientKey).(clientAccessor)
+		routeHandler := handlerConstructor(routeClient, validate)
+
+		handlerFunc(routeHandler, w, r)
+	}
+}
 
 // Initialize chi.router to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
@@ -160,9 +176,6 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 // Return http Handler (chi Mux) upon successful initialization
 // Exit if unable to read configs or uncaught http errors occur
 func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) *chi.Mux {
-	subjectClient := db.NewSubjectClient(msClient)
-	subjectHandler := NewSubjectHandler(subjectClient, validate)
-
 	recruitmentInfoClient := db.NewRecruitmentInfoClient(msClient)
 	recruitmentInfoHandler := NewRecruitmentInfoHandler(recruitmentInfoClient, validate)
 
@@ -257,17 +270,41 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", subjectHandler.GetSubjects)
+		r.Get("/", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).GetSubjects,
+		))
 
-		r.Get("/{id}", subjectHandler.GetSubject)
+		r.Get("/{id}", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).GetSubject,
+		))
 
-		r.Post("/", subjectHandler.PostSubject)
+		r.Post("/", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).PostSubject,
+		))
 
-		r.Patch("/{id}", subjectHandler.PatchSubject)
+		r.Patch("/{id}", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).PatchSubject,
+		))
 
-		r.Delete("/", subjectHandler.DeleteAllSubjects)
+		r.Delete("/", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).DeleteAllSubjects,
+		))
 
-		r.Delete("/{id}", subjectHandler.DeleteSubject)
+		r.Delete("/{id}", withClientHandler[domain.SubjectAccessor, SubjectHandler](
+			validate,
+			NewSubjectHandler,
+			(*SubjectHandler).DeleteSubject,
+		))
 	})
 
 	// Route for endpoint: /subject_recruitment_info
