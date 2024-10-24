@@ -13,7 +13,7 @@ import (
 type Key string
 
 const (
-	DBConnKey Key = "dbConn"
+	DBConnKey      Key = "dbConn"
 )
 
 type Bool struct {

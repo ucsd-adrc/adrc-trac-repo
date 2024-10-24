@@ -1,12 +1,14 @@
 package pgclient
 
 import (
+	"context"
 	"fmt"
 	"time"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/env"
 )
 
@@ -14,6 +16,7 @@ type psqlClient struct {
 	dbConnMap   map[string]*sqlx.DB
 	db          *sqlx.DB
 	defaultUser string
+	ctx         context.Context
 }
 
 func newDbConn(dsn string) (*sqlx.DB, error) {
@@ -39,8 +42,19 @@ func NewPgDBClient(dsn string) (*psqlClient, error) {
 	}
 
 	return &psqlClient{
-		db: conn,
+		dbConnMap: map[string]*sqlx.DB{},
+		db:        conn,
 	}, nil
+}
+
+// Create copy of current psqlClient w/ added context
+func (pgc *psqlClient) NewCopyWithContext(ctx context.Context) domain.DBAccessor {
+	return &psqlClient{
+		dbConnMap:   pgc.dbConnMap,
+		db:          pgc.db,
+		defaultUser: pgc.defaultUser,
+		ctx:         ctx,
+	}
 }
 
 func (pgc *psqlClient) SetDefaultUser(user string) {
@@ -57,7 +71,15 @@ func (pgc *psqlClient) Close() {
 }
 
 // Return pointer to underlying DB instance.
+// Try to use context to use pre-mapped conn for current AdUser if possible
 func (pgc *psqlClient) DB() *sqlx.DB {
+	if pgc.ctx == nil {
+		return pgc.db
+	}
+	mappedConn, ok := pgc.ctx.Value(domain.DBConnKey).(*sqlx.DB)
+	if ok {
+		return mappedConn
+	}
 	return pgc.db
 }
 
