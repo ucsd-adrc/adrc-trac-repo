@@ -14,6 +14,7 @@ type Key string
 
 const (
 	DBConnKey      Key = "dbConn"
+	RouteClientKey Key = "routeClient"
 )
 
 type Bool struct {

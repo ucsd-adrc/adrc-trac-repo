@@ -12,5 +12,6 @@ type DBAccessor interface {
 	DB() *sqlx.DB
 	DeleteByID(id int64, tablename string) error
 	DeleteAll(tablename string) error
+	UpdateSession(string) (*sqlx.DB, error)
 	NewCopyWithContext(context.Context) DBAccessor
 }

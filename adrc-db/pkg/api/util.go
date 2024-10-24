@@ -116,6 +116,34 @@ func InitializeValidator() *validator.Validate {
 	return validate
 }
 
+// Initialize RouteClient middleware func that will
+// 1. parse adUser from header
+// 2. update dbAccessor session (either create or refresh)
+// 3. create a copy of the dbAccessor w/ request-specific context (refreshed db conn)
+// 4. initialize the endpoint client on a per-request basis using context driven dbAccessor
+func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, clientConstructor func(domain.DBAccessor) clientAccessor) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			X_aduser := r.Header.Get("X_aduser")
+
+			newConn, err := psqlClient.UpdateSession(X_aduser)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusUnauthorized)
+				return
+			}
+
+			log.Printf("UpdateSesion completed without error - logged in as %s", X_aduser)
+			dbContext := context.WithValue(r.Context(), domain.DBConnKey, newConn)
+
+			routeClient := clientConstructor(psqlClient.NewCopyWithContext(dbContext))
+			routeContext := context.WithValue(r.Context(), domain.RouteClientKey, routeClient)
+
+			next.ServeHTTP(w, r.WithContext(routeContext))
+		})
+	}
+}
+
+
 // Initialize chi.router to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
 // Setup routes with their respective handler functions
@@ -202,25 +230,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	r := chi.NewRouter()
 
-	// get aduser from header
-	// UpdateSession(user) - refreshes internal mapping
-	r.Use(func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			X_aduser := r.Header.Get("X_aduser")
-
-			newConn, err := msClient.UpdateSession(X_aduser)
-			if err != nil {
-				http.Error(w, err.Error(), http.StatusUnauthorized)
-				return
-			}
-
-			log.Printf("UpdateSesion completed without error - logged in as %s", X_aduser)
-			ctx := context.WithValue(r.Context(), domain.DBConnKey, newConn)
-
-			next.ServeHTTP(w, r.WithContext(ctx))
-		})
-	})
-
 	// Ugly CORS "middleware" to handle CORS headers for browser
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -234,6 +243,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.SubjectAccessor](msClient, db.NewSubjectClient))
+
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Get("/", subjectHandler.GetSubjects)
