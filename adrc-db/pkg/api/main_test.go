@@ -210,7 +210,7 @@ func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *t
 func GenerateRequest(endpoint string, method string, payloadMap map[string]interface{}, params map[string]string, t *testing.T) *http.Request {
 	payload, err := json.Marshal(payloadMap)
 	if err != nil {
-		t.Fatalf("GeneratePatchRequestV2: issue encountered while generating payload: %s", err)
+		t.Fatalf("GenerateRequest: issue encountered while generating payload: %s", err)
 	}
 
 	ctx := chi.NewRouteContext()
@@ -229,8 +229,11 @@ func ValidateHandlerResponseV3[T any](res *http.Response, expectedMap map[string
 }
 
 func ValidateHandlerResponseV4[T any](res *http.Response, expectedMap map[string]interface{}, expectedErr bool, expectedEmpty bool, t *testing.T) {
+	ValidateHandlerResponseV5[T](res, expectedMap, expectedErr, expectedEmpty, true, t)
+}
+func ValidateHandlerResponseV5[T any](res *http.Response, expectedMap map[string]interface{}, expectedErr bool, expectedEmpty bool, validateHeader bool, t *testing.T) {
 	// Validate HTTP repsonse headers first
-	if !reflect.DeepEqual(res.Header, jsonHeader) {
+	if validateHeader && !reflect.DeepEqual(res.Header, jsonHeader) {
 		t.Errorf("expected header: %s\ngot: %s", jsonHeader, res.Header)
 	}
 
