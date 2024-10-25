@@ -58,24 +58,24 @@ func TestCommunicationsLogClient_Update(t *testing.T) {
 		wantErr           bool
 	}{
 		{
-			name:              "[1 date update check] id:1 (contact_date => testDate): success",
+			name:              "[1 date update check] id:1 (contact_date_and_time => testDate): success",
 			id:                1,
-			communicationsLog: domain.CommunicationsLog{ContactDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expectedFields:    map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			communicationsLog: domain.CommunicationsLog{ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:    map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:           false,
 		},
 		{
-			name:              "[1 idempotency check] id:1 (contact_date => testDate): success",
+			name:              "[1 idempotency check] id:1 (contact_date_and_time => testDate): success",
 			id:                1,
-			communicationsLog: domain.CommunicationsLog{ContactDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
-			expectedFields:    map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			communicationsLog: domain.CommunicationsLog{ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expectedFields:    map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:           false,
 		},
 		{
-			name:              "[1 cleanup \\ reset] id:1 (contact_date => Unknown): success",
+			name:              "[1 cleanup \\ reset] id:1 (contact_date_and_time => Unknown): success",
 			id:                1,
-			communicationsLog: domain.CommunicationsLog{ContactDate: domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
-			expectedFields:    map[string]interface{}{"contact_date": domain.NullDate{NullTime: sql.NullTime{Valid: true}}},
+			communicationsLog: domain.CommunicationsLog{ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Valid: true}}},
+			expectedFields:    map[string]interface{}{"contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Valid: true}}},
 			wantErr:           false,
 		},
 		{
@@ -149,7 +149,7 @@ func TestCommunicationsLogClient_Create(t *testing.T) {
 		},
 		{
 			name:              "New - Date -> testDate",
-			communicationsLog: domain.CommunicationsLog{SubjectID: 1, ContactDate: domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			communicationsLog: domain.CommunicationsLog{SubjectID: 1, ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:           false,
 		},
 	}

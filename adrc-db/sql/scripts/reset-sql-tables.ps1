@@ -11,6 +11,10 @@ if (-not $skipADRC) {
     # Drop entire ADRC schema and recreate (fastest way to drop all tables)
     Invoke-Expression "`"DROP SCHEMA adrc CASCADE;`" | $exec"
     Invoke-Expression "`"CREATE SCHEMA adrc;`" | $exec"
+
+    # Also drop any users and roles created so they can properly be recreated if needed
+    Invoke-Expression "$exec -file $PSScriptRoot\drop-users.sql"
+    Invoke-Expression "$exec -file $PSScriptRoot\drop-roles.sql"
 }
 
 # Re-initialize the transfers dump

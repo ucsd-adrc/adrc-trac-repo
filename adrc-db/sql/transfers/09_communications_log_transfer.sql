@@ -1,7 +1,7 @@
 INSERT INTO adrc.tbl_communications_log (
     subject_id,
     protocol_id,
-    contact_date,
+    contact_date_and_time,
     documented_by,
     contacted_by,
     method_of_contact,

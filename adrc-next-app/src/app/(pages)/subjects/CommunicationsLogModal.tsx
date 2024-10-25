@@ -101,6 +101,7 @@ export function CommunicationsLogModal() {
             subjectID={subjectId}
             defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
             usePopup
+            hasDateTimeLocal
           />
         </div>
       </div>

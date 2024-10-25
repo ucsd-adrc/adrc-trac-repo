@@ -4,9 +4,13 @@ import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
 
-function getCurrentDate() {
-  const today = new Date().toISOString().split("T")[0];
-  return today;
+function getCurrentDateTime() {
+  // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
+  // We replace the space in the formatted datetime string to "T" to mimic the ISO format without the timezone suffix
+  // (using toISOString() would change the user's datetime to UTC timezone)
+  // The "datetime-local" input type uses this format to display datetime
+  const now = new Date().toLocaleString("sv-SE").replace(" ", "T");
+  return now;
 }
 
 export const CommunicationsLogPopup: React.FC<{
@@ -30,14 +34,14 @@ export const CommunicationsLogPopup: React.FC<{
         byID
       />
       <FormField
-        inputType="date"
-        labelName="contact_date"
+        inputType="datetime-local"
+        labelName="contact_date_and_time"
         labelPrompt="Contact Date/Time"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
         onBlur={changeHandler}
-        defaultValue={getCurrentDate()}
+        defaultValue={getCurrentDateTime()}
       />
       <FormField
         inputType="text"

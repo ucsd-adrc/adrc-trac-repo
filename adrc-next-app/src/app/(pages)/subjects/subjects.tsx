@@ -57,7 +57,8 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : "" 
+                ""
               }
             />
           );
@@ -169,7 +170,7 @@ function Header({
           />
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
-          <FormField
+          {/* <FormField
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -180,7 +181,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
-          />
+          /> */}
         </div>
       </div>
       <div className="w-1/4">
@@ -204,7 +205,7 @@ function Header({
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />*/}
-        <FormField
+        {/* <FormField
           readOnly
           inputType="text"
           labelName="registry_status"
@@ -215,7 +216,7 @@ function Header({
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        /> */}
         <FormField
           readOnly
           inputType="date"
@@ -242,7 +243,7 @@ function Header({
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />*/}
-        <FormField
+        {/* <FormField
           readOnly
           inputType="text"
           labelName="long_status"
@@ -253,7 +254,7 @@ function Header({
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        /> */}
         <FormField
           readOnly
           inputType="date"
@@ -304,7 +305,7 @@ export function Subjects({
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
-      data.initials = getInitials(data);
+      // data.initials = getInitials(data);
     },
     setSubjectList,
   );

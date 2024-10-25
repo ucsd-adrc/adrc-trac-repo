@@ -145,16 +145,6 @@ function Header({
           className="grid flex-1 gap-1"
           defaultValue={currProtocol.id}
         />
-        <FormField
-          readOnly
-          inputType="number"
-          labelName="prof_id"
-          labelPrompt="Prof ID"
-          className="grid flex-1 gap-1"
-          labelStyles="text-sm"
-          inputStyles="text-sm"
-          onChange={changeHandler}
-        />
       </div>
       <div className="flex flex-1 flex-row gap-2">
         <Dropdown

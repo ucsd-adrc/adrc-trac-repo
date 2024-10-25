@@ -51,8 +51,8 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       if (
-        contacts.current.Participant.agree_contact_for_scheduling_combo == "" &&
-        contacts.current.Informant.agree_contact_for_scheduling_combo == ""
+        contacts.current.Participant.agree_contact_for_scheduling_combo !== "Yes" &&
+        contacts.current.Informant.agree_contact_for_scheduling_combo !== "Yes"
       ) {
         contacts.current.Participant.valid = false;
         contacts.current.Informant.valid = false;
@@ -589,7 +589,7 @@ export function PopupWindow({
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm w-32"
                   className="flex"
                   alertCheck={currContacts.valid}
-                  alertMessage="Field is blank for both 'Participant' and 'Informant'"
+                  alertMessage="Must have at least one 'Yes' among 'Participant' and 'Informant'"
                 />
                 {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown
