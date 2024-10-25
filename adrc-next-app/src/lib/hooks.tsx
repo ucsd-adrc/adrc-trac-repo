@@ -11,6 +11,7 @@ import {
   DefaultComboData,
   DefaultReferredLabCountData,
 } from "./types";
+import { useAuthContext } from "@/app/contexts";
 
 /**
  * Custom hook that handles data retrieval and transformation for combo options
@@ -162,6 +163,7 @@ export function useChangeHandler<Data extends { id: number }>(
   (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent, params?: any) => void,
 ] {
   const [data, setData] = useState(initialData);
+  const { adUserName } = useAuthContext();
 
   const changeHandler = (
     event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
@@ -192,6 +194,7 @@ export function useChangeHandler<Data extends { id: number }>(
         method: data.id ? "PATCH" : "POST",
         headers: {
           "Content-Type": "application/json",
+          X_aduser: adUserName,
         },
         body: data.id
           ? JSON.stringify(
@@ -250,12 +253,14 @@ export function usePostHandler<Data extends { id?: number }>(
   endpoint: string,
 ): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => void] {
   const [data, setData] = useState(initialData);
+  const { adUserName } = useAuthContext();
 
   const postHandler = (apiData: Data) => {
     const request = new Request(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        X_aduser: adUserName,
       },
       body: JSON.stringify(apiData),
     });
