@@ -96,7 +96,7 @@ func (pgc *psqlClient) UpdateSession(user string, is_test bool) (*sqlx.DB, error
 	}
 
 	// else, create a new connection and add it to the dbConnMap
-	dsn := env.GenDSN(is_test, user, "test")
+	dsn := env.GenDSN(is_test, user, "adrc_pw")
 
 	conn, err := newDbConn(dsn)
 
