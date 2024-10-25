@@ -126,6 +126,10 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			X_aduser := r.Header.Get("X_aduser")
+			if X_aduser == "" {
+				X_aduser = psqlClient.GetDefaultUser()
+			}
+
 			test_header := r.Header.Get("is_test")
 			is_test := false
 			if test_header != "" {
@@ -142,7 +146,7 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 				return
 			}
 
-			log.Printf("UpdateSesion completed without error - logged in as %s", X_aduser)
+			log.Printf("InitialiazeRouteClient - Successfully refreshed connection as %s [test mode: %t]", X_aduser, is_test)
 			dbContext := context.WithValue(r.Context(), domain.DBConnKey, newConn)
 
 			routeClient := clientConstructor(psqlClient.NewCopyWithContext(dbContext))
@@ -176,9 +180,6 @@ func withClientHandler[clientAccessor any, clientHandler any](
 // Return http Handler (chi Mux) upon successful initialization
 // Exit if unable to read configs or uncaught http errors occur
 func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) *chi.Mux {
-	recruitmentInfoClient := db.NewRecruitmentInfoClient(msClient)
-	recruitmentInfoHandler := NewRecruitmentInfoHandler(recruitmentInfoClient, validate)
-
 	medrecordClient := db.NewMedRecordClient(msClient)
 	medrecordHandler := NewMedRecordHandler(medrecordClient, validate)
 
@@ -260,6 +261,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			w.Header().Add("Access-Control-Allow-Methods", "OPTIONS, GET, POST, PATCH, DELETE")
 			w.Header().Add("Access-Control-Allow-Headers", "Content-Type,Accept,Authorization")
 
+			if r.Method == http.MethodOptions {
+				w.WriteHeader(http.StatusOK)
+				return
+			}
+
 			next.ServeHTTP(w, r)
 		})
 	})
@@ -313,11 +319,23 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/{subject_id}", recruitmentInfoHandler.GetRecruitmentInfo)
+		r.Get("/{subject_id}", withClientHandler[domain.RecruitmentInfoAccessor](
+			validate,
+			NewRecruitmentInfoHandler,
+			(*RecruitmentInfoHandler).GetRecruitmentInfo,
+		))
 
-		r.Post("/", recruitmentInfoHandler.PostRecruitmentInfo)
+		r.Post("/", withClientHandler[domain.RecruitmentInfoAccessor](
+			validate,
+			NewRecruitmentInfoHandler,
+			(*RecruitmentInfoHandler).PostRecruitmentInfo,
+		))
 
-		r.Patch("/{id}", recruitmentInfoHandler.PatchRecruitmentInfo)
+		r.Patch("/{id}", withClientHandler[domain.RecruitmentInfoAccessor](
+			validate,
+			NewRecruitmentInfoHandler,
+			(*RecruitmentInfoHandler).PatchRecruitmentInfo,
+		))
 	})
 
 	// Route for endpoint: /med_record

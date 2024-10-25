@@ -14,4 +14,5 @@ type DBAccessor interface {
 	DeleteAll(tablename string) error
 	UpdateSession(string, bool) (*sqlx.DB, error)
 	NewCopyWithContext(context.Context) DBAccessor
+	GetDefaultUser() string
 }
