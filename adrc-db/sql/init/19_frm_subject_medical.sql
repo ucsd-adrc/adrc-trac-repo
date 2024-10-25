@@ -25,7 +25,7 @@ ADD COLUMN procedure_agree_lumbar_puncture_con VARCHAR(255),
 ADD COLUMN procedure_agree_consent_lumbar_puncture_note TEXT,
 ADD COLUMN procedure_agree_consent_imaging_con VARCHAR(255),
 ADD COLUMN procedure_agree_consent_imaging_note TEXT,
-ADD COLUMN procedure_agree_consent_amyloid_imaging_con VARCHAR(255),
+ADD COLUMN procedure_agree_consent_pet_imaging_con VARCHAR(255),
 ADD COLUMN procedure_agree_consent_pet_note TEXT;
 
 
