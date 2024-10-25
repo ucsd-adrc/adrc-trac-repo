@@ -173,6 +173,19 @@ func GeneratePostRequest(data any, endpoint string, t *testing.T) *http.Request 
 }
 
 func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *testing.T) *http.Request {
+	payloadMap := GenerateRequestPayloadMap[T](fields, data)
+	payload, err := json.Marshal(payloadMap)
+	if err != nil {
+		t.Fatalf("issue encountered while generating payload: %s", err)
+	}
+
+	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
+	req.Header.Set("content-type", "application/json")
+
+	return req
+}
+
+func GenerateRequestPayloadMap[T any](fields []string, data *T) map[string]interface{} {
 	structValues := reflect.ValueOf(data).Elem()
 	structTypes := structValues.Type()
 
@@ -196,18 +209,14 @@ func GeneratePatchRequest[T any](fields []string, data *T, endpoint string, t *t
 		}
 	}
 
-	payload, err := json.Marshal(payloadMap)
-	if err != nil {
-		t.Fatalf("issue encountered while generating payload: %s", err)
-	}
-
-	req := httptest.NewRequest("PATCH", endpoint, bytes.NewReader(payload))
-	req.Header.Set("content-type", "application/json")
-
-	return req
+	return payloadMap
 }
 
 func GenerateRequest(endpoint string, method string, payloadMap map[string]interface{}, params map[string]string, t *testing.T) *http.Request {
+	return GenerateRequestV2(endpoint, method, payloadMap, params, map[string]string{}, t)
+}
+
+func GenerateRequestV2(endpoint string, method string, payloadMap map[string]interface{}, params map[string]string, headers map[string]string, t *testing.T) *http.Request {
 	payload, err := json.Marshal(payloadMap)
 	if err != nil {
 		t.Fatalf("GenerateRequest: issue encountered while generating payload: %s", err)
@@ -220,6 +229,10 @@ func GenerateRequest(endpoint string, method string, payloadMap map[string]inter
 
 	req := httptest.NewRequest(method, endpoint, bytes.NewReader(payload))
 	req.Header.Set("content-type", "application/json")
+
+	for key, value := range headers {
+		req.Header.Set(key, value)
+	}
 
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
 }
