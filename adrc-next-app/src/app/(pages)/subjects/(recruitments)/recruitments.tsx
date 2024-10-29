@@ -15,13 +15,10 @@ import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/f
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 import dynamic from "next/dynamic";
-const PDFDownloadLink = dynamic(
-  () => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink),
-  {
-    ssr: false,
-    loading: () => <p>Loading...</p>,
-  },
-);
+const PDFDownloadLink = dynamic(() => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink), {
+  ssr: false,
+  loading: () => <p>Loading...</p>,
+});
 import ParticipantReport from "./ParticipantReport";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";
@@ -103,11 +100,15 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
         document={<ParticipantReport subject_id={subjectID} data={data} />}
         fileName={`rpt_${data.adrc_long_id}_${data.yr_in_study}.pdf`}
       >
-        <button className="btn btn-padding self-end">
-          Participant
-          <br />
-          summary sheet
-        </button>
+        {({ loading }) => (
+          <button
+            title={data ? "Download Participant Summary Sheet" : "No Report Data Available"}
+            disabled={!data}
+            className="btn bg-gray-100 p-3 disabled:text-gray-400"
+          >
+            {loading ? "Loading document..." : "Participant Summary Sheet"}
+          </button>
+        )}
       </PDFDownloadLink>
     </div>
   );
