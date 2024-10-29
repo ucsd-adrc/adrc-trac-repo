@@ -51,7 +51,7 @@ export function CommunicationsLogModal() {
           }
           return acc;
         },
-        { 0: "" },
+        { 0: "Other (specify type below)" },
       ),
     [contactsInfo],
   );

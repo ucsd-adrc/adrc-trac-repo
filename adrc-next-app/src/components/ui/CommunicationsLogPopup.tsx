@@ -3,6 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
+import { useState } from "react";
 
 function getCurrentDateTime() {
   // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
@@ -20,6 +21,35 @@ export const CommunicationsLogPopup: React.FC<{
   contactsMethodDropdown: { [key: number]: string };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, contactsMethodDropdown }) => {
+  const emailPattern =
+    "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
+  const spokeToDatalist = ["Participant", "Informant", "Autopsy Contact"];
+
+  const [typeOfContactDD, setTypeOfContactDD] = useState([""]);
+
+  const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.value;
+    if (selected.includes("Informant")) {
+      rowData.spoke_to = "Informant";
+    } else if (selected.includes("Subject")) {
+      rowData.spoke_to = "Participant";
+    }
+
+    if (RegExp(emailPattern).test(selected)) {
+      setTypeOfContactDD(["email"]);
+      rowData.contact_type = "email";
+    } else if (selected === "Other (specify type below)") {
+      setTypeOfContactDD(["", "mail", "in-person"]);
+      rowData.contact_type = "";
+      rowData.spoke_to = "";
+    } else {
+      setTypeOfContactDD(["blank", "text", "call"]);
+      rowData.contact_type = "blank";
+    }
+
+    changeHandler(e);
+  };
+
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
@@ -72,18 +102,29 @@ export const CommunicationsLogPopup: React.FC<{
         datalist={contactsMethodDropdown}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
-        onChange={changeHandler}
+        onChange={handleMethodOfContact}
         defaultValue={rowData.method_of_contact}
+      />
+      <Dropdown
+        labelName="contact_type"
+        labelPrompt="Type of Contact"
+        labelStyles="w-[13rem] text-sm"
+        datalist={typeOfContactDD}
+        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        className="flex flex-1"
+        onChange={changeHandler}
+        defaultValue={rowData.contact_type}
       />
       <Dropdown
         labelName="spoke_to"
         labelPrompt="Spoke to"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={spokeToDatalist}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.spoke_to}
+        disabled={rowData.method_of_contact !== "Other (specify type below)"}
       />
       <FormField
         inputType="text"
