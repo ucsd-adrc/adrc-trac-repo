@@ -33,7 +33,7 @@ export function CommunicationsLogModal() {
       contactsInfo.reduce(
         (acc: { [key: number]: string }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
-            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type})`;
+            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
             if (contacts.phone_primary !== "") {
               acc[Object.keys(acc).length] =
                 `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;

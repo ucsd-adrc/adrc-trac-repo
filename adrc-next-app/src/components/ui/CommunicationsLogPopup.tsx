@@ -31,7 +31,7 @@ export const CommunicationsLogPopup: React.FC<{
     const selected = e.target.value;
     if (selected.includes("Informant")) {
       rowData.spoke_to = "Informant";
-    } else if (selected.includes("Subject")) {
+    } else if (selected.includes("Participant")) {
       rowData.spoke_to = "Participant";
     }
 
