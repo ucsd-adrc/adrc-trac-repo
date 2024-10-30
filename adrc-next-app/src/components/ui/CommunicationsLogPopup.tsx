@@ -4,6 +4,7 @@ import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
 import { useState } from "react";
+import { useState } from "react";
 
 function getCurrentDateTime() {
   // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
@@ -21,6 +22,19 @@ export const CommunicationsLogPopup: React.FC<{
   contactsMethodDropdown: { [key: number]: string };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, contactsMethodDropdown }) => {
+  const [isContactedByDocumenter, setIsContactedByDocumenter] = useState(false);
+  const [contactedBy, setContactedBy] = useState("");
+
+  const handleContactedByDocumenter = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      setContactedBy(rowData.documented_by);
+      rowData.contacted_by = rowData.documented_by;
+    } else {
+      setContactedBy("");
+    }
+    setIsContactedByDocumenter(e.target.checked);
+  };
+
   const emailPattern =
     "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
   const spokeToDatalist = ["Participant", "Informant", "Autopsy Contact"];
@@ -85,15 +99,26 @@ export const CommunicationsLogPopup: React.FC<{
         readOnly
         disabled
       />
-      <Dropdown
+      <FormField
+        inputType="checkbox"
+        labelName=""
+        labelPrompt="Contacted by Documenter"
+        labelStyles="w-[12.25rem] text-sm"
+        checkOptionsMap={{ key: { label: "", checked: isContactedByDocumenter } }}
+        onChange={handleContactedByDocumenter}
+      />
+      <FormField
+        inputType="text"
         labelName="contacted_by"
         labelPrompt="Contacted By"
-        labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
-        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
-        onChange={changeHandler}
-        defaultValue={rowData.contacted_by}
+        onBlur={changeHandler}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setContactedBy(e.target.value)}
+        defaultValue={contactedBy}
+        value={contactedBy}
+        disabled={isContactedByDocumenter}
       />
       <Dropdown
         labelName="method_of_contact"

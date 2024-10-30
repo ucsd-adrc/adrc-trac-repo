@@ -23,6 +23,7 @@ export default function FormField({
   checkOptionsMap = {},
   radioOptionsMap = {},
   defaultValue = "",
+  value,
   readOnly = false,
   flipped = false,
   disabled = false,
@@ -47,6 +48,7 @@ export default function FormField({
   checkOptionsMap?: { [key: string]: { label: string; checked: boolean } };
   radioOptionsMap?: { [key: string]: { label: string; checked: boolean; value: number }[] };
   defaultValue?: string | number | readonly string[];
+  value?: string | number | readonly string[];
   readOnly?: boolean;
   flipped?: boolean;
   disabled?: boolean;
@@ -205,6 +207,7 @@ export default function FormField({
                 ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
                 : formatDefaultValueForInput(defaultValue, inputType)
             }
+            value={value}
             max={max}
             min={min}
             placeholder={placeholder}
