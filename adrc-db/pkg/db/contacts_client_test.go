@@ -163,7 +163,7 @@ func TestContactsClient_Create(t *testing.T) {
 		},
 		{
 			name:     "Subject 1 - contacts entry (valid - default\\blank)",
-			contacts: domain.Contacts{SubjectID: 1},
+			contacts: domain.Contacts{SubjectID: 1, First_name: domain.NewNullString("Jim"), Last_name: domain.NewNullString("Bo"), Email_primary: domain.NewNullString("Jim@gmail.com")},
 			wantErr:  false,
 		},
 	}

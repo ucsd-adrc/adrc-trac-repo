@@ -1,14 +1,75 @@
 "use client";
+import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
 import { ENDPOINTS } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
-import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types";
+import { CommunicationsLogData, DefaultCommunicationsLogData, DefaultContactsData } from "@/lib/types";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
-  const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+  const { data, isOpen, toggleIsOpen, subjectId, contactsInfo } = useModal();
+  const { adUserName } = useAuthContext();
+
+  const { protocolList, setProtocolList } = useData();
+
+  const protocolTitleSearchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.title;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
+  const contactsMethodList = useMemo(
+    () =>
+      contactsInfo.reduce(
+        (acc: { [key: number]: string }, contacts) => {
+          if (["Subject", "Informant"].includes(contacts.contact_type)) {
+            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type})`;
+            if (contacts.phone_primary !== "") {
+              acc[Object.keys(acc).length] =
+                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;
+            }
+            if (contacts.phone_alt !== "") {
+              acc[Object.keys(acc).length] =
+                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${person}`;
+            }
+            if (contacts.email_primary !== "") {
+              acc[Object.keys(acc).length] = `${contacts.email_primary} ${person}`;
+            }
+            if (contacts.email_secondary !== "") {
+              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${person}`;
+            }
+          }
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [contactsInfo],
+  );
+
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+
+  const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    protocolDropdown: { [key: number]: string };
+    contactsMethodDropdown: { [key: number]: string };
+    subjectID: number;
+    params: { queryBy: string };
+  } = {
+    protocolDropdown: protocolTitleSearchList,
+    contactsMethodDropdown: contactsMethodList,
+    subjectID: subjectId,
+    params: params,
+  };
 
   return (
     isOpen && (
@@ -32,12 +93,15 @@ export function CommunicationsLogModal() {
 
           <DataTable<CommunicationsLogData>
             initialData={data}
-            columns={CommunicationsLogColumns()}
+            columns={CommunicationsLogColumns({ protocolTitleSearchList })}
             editable={true}
             endpoint={ENDPOINTS.communications_log}
             component={CommunicationsLogPopup}
+            componentParams={popupParams}
             subjectID={subjectId}
-            defaultData={DefaultCommunicationsLogData}
+            defaultData={{ ...DefaultCommunicationsLogData, documented_by: adUserName }}
+            usePopup
+            hasDateTimeLocal
           />
         </div>
       </div>

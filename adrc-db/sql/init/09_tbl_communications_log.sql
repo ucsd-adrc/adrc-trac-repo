@@ -4,6 +4,7 @@ CREATE TABLE adrc.tbl_communications_log
     PRIMARY KEY,
     create_date DATE DEFAULT CURRENT_DATE,
     create_by VARCHAR(255) DEFAULT ''::CHARACTER VARYING,
+    protocol_id INTEGER,
     subject_id INTEGER
     CONSTRAINT tbl_contacts_subject_id_fk
     REFERENCES adrc.tbl_subject

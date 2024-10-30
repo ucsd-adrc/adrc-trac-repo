@@ -134,7 +134,7 @@ function Header({
 
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-1 flex-row gap-2">
+      <div className="flex w-1/2 flex-1 flex-row gap-2">
         <FormField
           readOnly
           inputType="number"
@@ -142,18 +142,8 @@ function Header({
           labelPrompt="Protocol ID"
           labelStyles="text-sm"
           inputStyles="text-sm"
-          className="grid flex-1 gap-1"
+          className="grid flex-1 gap-1 pr-1"
           defaultValue={currProtocol.id}
-        />
-        <FormField
-          readOnly
-          inputType="number"
-          labelName="prof_id"
-          labelPrompt="Prof ID"
-          className="grid flex-1 gap-1"
-          labelStyles="text-sm"
-          inputStyles="text-sm"
-          onChange={changeHandler}
         />
       </div>
       <div className="flex flex-1 flex-row gap-2">

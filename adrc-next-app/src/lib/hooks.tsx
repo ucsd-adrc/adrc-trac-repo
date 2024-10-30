@@ -173,10 +173,17 @@ export function useChangeHandler<Data extends { id: number }>(
     }
 
     // use spread operator to deep copy, modifying the changed field
-    const newData = {
-      ...data,
-      [fieldname]: newVal,
-    };
+    const newData =
+      params && params.extraField
+        ? {
+            ...data,
+            [fieldname]: newVal,
+            [params.extraField]: newVal,
+          }
+        : {
+            ...data,
+            [fieldname]: newVal,
+          };
 
     // conditionally generate a POST/PATCH request
     const request = new Request(
@@ -186,7 +193,13 @@ export function useChangeHandler<Data extends { id: number }>(
         headers: {
           "Content-Type": "application/json",
         },
-        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
+        body: data.id
+          ? JSON.stringify(
+              params && params.extraField
+                ? { [fieldname]: newVal, [params.extraField]: newVal }
+                : { [fieldname]: newVal },
+            )
+          : JSON.stringify(newData),
       },
     );
 
@@ -224,7 +237,7 @@ export function useChangeHandler<Data extends { id: number }>(
 }
 
 /**
- * Custom hook that handles post request for Professional Contacts page.
+ * Custom hook that handles post request for Professional Contacts page and -----.
  *
  * @template Data - The type of data being handled by the hook.
  * @param initialData - The data to initialize Internal data state to.
@@ -232,48 +245,49 @@ export function useChangeHandler<Data extends { id: number }>(
  * @returns - [data, setData, postHandler]
  */
 
-export function usePostHandler<Data extends { id?: number; }>(
+export function usePostHandler<Data extends { id?: number }>(
   initialData: Data,
   endpoint: string,
-): [
-  Data,
-  Dispatch<SetStateAction<Data>>,
-  (apiData: Data) => void 
-] {
+): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => Promise<Data>] {
   const [data, setData] = useState(initialData);
 
-  const postHandler = (apiData: Data) => {
-    const request = new Request(
-      endpoint,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(apiData), 
-      }
-    );
+  const postHandler = async (apiData: Data): Promise<Data> => {
+    const request = new Request(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(apiData),
+    });
 
-    fetch(request)
-      .catch((err) => console.error(err))
-      .then((res) => {
-        if (!res?.ok) {
-          console.error(
-            `${res?.status ?? 'NO STATUS'} ${res?.statusText ?? 'NO STATUS TEXT'} - failed ${request.method} request [${request.body}]`
-          );
-        } else {
-          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
-        }
-        return res?.json();
-      })
-      .then((responseData) =>
-        responseData.id
-          ? setData({
-              ...apiData, 
-              id: (responseData as { id: number }).id,
-            })
-          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`)
-      );
+    try {
+      const res = await fetch(request);
+
+      if (!res.ok) {
+        console.error(`${res.status} ${res.statusText} - failed ${request.method} request [${request.body}]`);
+        throw new Error(`Failed to POST data: ${res.statusText}`);
+      } else {
+        console.log(`${res.status} ${res.statusText} - successful ${request.method} request [${request.body}]`);
+      }
+
+      const responseData = await res.json();
+
+      if (responseData.id) {
+        const newData = {
+          ...apiData,
+          id: (responseData as { id: number }).id,
+        };
+        setData(newData);
+
+        return newData;
+      } else {
+        console.error(`Unexpected responseData format: ${JSON.stringify(responseData)}`);
+        throw new Error("Unexpected response data format");
+      }
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
   };
 
   return [data, setData, postHandler];

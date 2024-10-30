@@ -63,6 +63,9 @@ exec="$script_dir/run-query.sh -asAdmin"
 if [ "$skipADRC" = false ] ; then
     echo "DROP SCHEMA adrc CASCADE;" | $exec
     echo "CREATE SCHEMA adrc;" | $exec
+
+    $exec -file $script_dir/drop-users.sql
+    $exec -file $script_dir/drop-roles.sql
 fi
 
 if [ "$dump" = true ] ; then

@@ -156,9 +156,7 @@ ALTER TABLE adrc.combo_referred_status
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_referred_status (enum)
-VALUES (''),
-       ('NA'),
-       ('PENDING'),
+VALUES ('PENDING'),
        ('PI EXCLUDED'),
        ('Participant DECLINED'),
        ('ENROLLED/CONSENTED'),

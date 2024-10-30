@@ -17274,30 +17274,12 @@ COPY transfer.tbl_subject_contacts_list ("ID", "REGTRYID") FROM stdin;
 2	3869
 3	3838
 4	3756
-5	3762
-6	3763
-7	3768
 8	3771
 9	3580
 10	3355
-\.
-
-
---
--- Data for Name: tbl_subject_contacts_list; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
---
-
-COPY transfer.tbl_subject_contacts_list ("ID", "REGTRYID") FROM stdin;
-1	3866
-2	3869
-3	3838
-4	3756
 5	3762
 6	3763
 7	3768
-8	3771
-9	3580
-10	3355
 \.
 
 

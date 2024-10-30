@@ -13,6 +13,8 @@ export default function Dropdown({
   defaultValue = "",
   byID = false,
   onChange,
+  alertCheck,
+  alertMessage,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -24,6 +26,8 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   byID?: boolean;
   onChange?: ChangeEventHandler;
+  alertCheck?: boolean;
+  alertMessage?: string;
 }): React.JSX.Element {
   const isValid = Object.values(datalist).includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
