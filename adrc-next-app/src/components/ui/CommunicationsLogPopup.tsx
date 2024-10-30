@@ -24,7 +24,7 @@ export const CommunicationsLogPopup: React.FC<{
   const emailPattern =
     "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
   const spokeToDatalist = ["Participant", "Informant", "Autopsy Contact"];
-  const regardingDD = [
+  const regardingDatalist = [
     "Screening- All contact before enrollment",
     "Scheduling",
     "ADRC Informant Only Call",
@@ -40,8 +40,8 @@ export const CommunicationsLogPopup: React.FC<{
     "Procedure follow up (post LP call, post skin biopsy call)",
   ];
 
-  const [typeOfContactDD, setTypeOfContactDD] = useState([""]);
-  const [outcomeDD, setOutcomeDD] = useState([""]);
+  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState([""]);
+  const [outcomeDatalist, setOutcomeDatalist] = useState([""]);
 
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
@@ -52,17 +52,17 @@ export const CommunicationsLogPopup: React.FC<{
     }
 
     if (RegExp(emailPattern).test(selected)) {
-      setTypeOfContactDD(["email"]);
-      setOutcomeDD(["Email/Text Sent", "Email/Text Received"]);
+      setTypeOfContactDatalist(["email"]);
+      setOutcomeDatalist(["Email/Text Sent", "Email/Text Received"]);
       rowData.contact_type = "email";
     } else if (selected === "Other (specify type below)") {
-      setTypeOfContactDD(["", "mail", "in-person"]);
-      setOutcomeDD(["Spoke to person", "Sent Physical Mail/Letter", "Received Physical Mail/Letter", "Other"]);
+      setTypeOfContactDatalist(["", "mail", "in-person"]);
+      setOutcomeDatalist(["Spoke to person", "Sent Physical Mail/Letter", "Received Physical Mail/Letter", "Other"]);
       rowData.contact_type = "";
       rowData.spoke_to = "";
     } else {
-      setTypeOfContactDD(["blank", "text", "call"]);
-      setOutcomeDD(["Spoke to person", "Left Voicemail", "Voicemail Received", "Other"]);
+      setTypeOfContactDatalist(["blank", "text", "call"]);
+      setOutcomeDatalist(["Spoke to person", "Left Voicemail", "Voicemail Received", "Other"]);
       rowData.contact_type = "blank";
     }
 
@@ -128,7 +128,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="contact_type"
         labelPrompt="Type of Contact"
         labelStyles="w-[13rem] text-sm"
-        datalist={typeOfContactDD}
+        datalist={typeOfContactDatalist}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -150,7 +150,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelPrompt="Regarding"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
-        datalist={regardingDD}
+        datalist={regardingDatalist}
         className="flex flex-row"
         onChange={changeHandler}
         defaultValue={rowData.regarding}
@@ -159,7 +159,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="outcome"
         labelPrompt="Outcome"
         labelStyles="w-[13rem] text-sm"
-        datalist={outcomeDD}
+        datalist={outcomeDatalist}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
