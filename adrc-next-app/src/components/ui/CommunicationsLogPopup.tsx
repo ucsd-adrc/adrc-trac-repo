@@ -4,7 +4,6 @@ import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
 import { useState } from "react";
-import { useState } from "react";
 
 function getCurrentDateTime() {
   // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
