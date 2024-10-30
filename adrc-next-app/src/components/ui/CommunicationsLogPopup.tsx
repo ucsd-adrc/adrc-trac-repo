@@ -24,8 +24,24 @@ export const CommunicationsLogPopup: React.FC<{
   const emailPattern =
     "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
   const spokeToDatalist = ["Participant", "Informant", "Autopsy Contact"];
+  const regardingDD = [
+    "Screening- All contact before enrollment",
+    "Scheduling",
+    "ADRC Informant Only Call",
+    "Brain Donation",
+    "Information sent during/after visit",
+    "Check-in/Psychosocial Pathway",
+    "Adverse Events",
+    "Study Retention Events",
+    "Media Opportunities",
+    "Moving Enrollment Groups",
+    "Participant moving from one group to another (in person to victual participation)",
+    "MRI- Imaging Core",
+    "Procedure follow up (post LP call, post skin biopsy call)",
+  ];
 
   const [typeOfContactDD, setTypeOfContactDD] = useState([""]);
+  const [outcomeDD, setOutcomeDD] = useState([""]);
 
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
@@ -37,13 +53,16 @@ export const CommunicationsLogPopup: React.FC<{
 
     if (RegExp(emailPattern).test(selected)) {
       setTypeOfContactDD(["email"]);
+      setOutcomeDD(["Email/Text Sent", "Email/Text Received"]);
       rowData.contact_type = "email";
     } else if (selected === "Other (specify type below)") {
       setTypeOfContactDD(["", "mail", "in-person"]);
+      setOutcomeDD(["Spoke to person", "Sent Physical Mail/Letter", "Received Physical Mail/Letter", "Other"]);
       rowData.contact_type = "";
       rowData.spoke_to = "";
     } else {
       setTypeOfContactDD(["blank", "text", "call"]);
+      setOutcomeDD(["Spoke to person", "Left Voicemail", "Voicemail Received", "Other"]);
       rowData.contact_type = "blank";
     }
 
@@ -126,21 +145,21 @@ export const CommunicationsLogPopup: React.FC<{
         defaultValue={rowData.spoke_to}
         disabled={rowData.method_of_contact !== "Other (specify type below)"}
       />
-      <FormField
-        inputType="text"
+      <Dropdown
         labelName="regarding"
         labelPrompt="Regarding"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
+        datalist={regardingDD}
         className="flex flex-row"
-        onBlur={changeHandler}
+        onChange={changeHandler}
         defaultValue={rowData.regarding}
       />
       <Dropdown
         labelName="outcome"
         labelPrompt="Outcome"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={outcomeDD}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
