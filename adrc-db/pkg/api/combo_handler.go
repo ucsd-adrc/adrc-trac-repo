@@ -69,6 +69,10 @@ var validComboTbl = []string{
 	"combo_tau_pet_tracers",
 	"combo_amyloid_pet_tracers",
 	"combo_education_level",
+	"combo_communications_log_regarding",
+	"combo_communications_log_outcome",
+	"combo_communications_log_spoke_to",
+	"combo_communications_log_type_of_contact",
 }
 
 const ComboTblRoute = "/combo"

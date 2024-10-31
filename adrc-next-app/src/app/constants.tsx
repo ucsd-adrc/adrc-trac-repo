@@ -103,6 +103,10 @@ export const COMBOS = {
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
   education_level: "combo_education_level",
+  type_of_contact: "combo_communications_log_type_of_contact",
+  spoke_to: "combo_communications_log_spoke_to",
+  regarding: "combo_communications_log_regarding",
+  outcome: "combo_communications_log_outcome",
 } as const;
 
 export const MAIN_PAGES = {

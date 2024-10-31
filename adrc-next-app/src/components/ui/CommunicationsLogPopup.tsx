@@ -3,7 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 function getCurrentDateTime() {
   // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
@@ -21,27 +21,19 @@ export const CommunicationsLogPopup: React.FC<{
   contactsMethodDropdown: { [key: number]: string };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, contactsMethodDropdown }) => {
+  const ComboTablenames = useMemo(
+    () => [COMBOS.type_of_contact, COMBOS.spoke_to, COMBOS.regarding, COMBOS.outcome],
+    [],
+  );
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+
   const emailPattern =
     "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
-  const spokeToDatalist = ["Participant", "Informant", "Autopsy Contact"];
-  const regardingDatalist = [
-    "Screening- All contact before enrollment",
-    "Scheduling",
-    "ADRC Informant Only Call",
-    "Brain Donation",
-    "Information sent during/after visit",
-    "Check-in/Psychosocial Pathway",
-    "Adverse Events",
-    "Study Retention Events",
-    "Media Opportunities",
-    "Moving Enrollment Groups",
-    "Participant moving from one group to another (in person to victual participation)",
-    "MRI- Imaging Core",
-    "Procedure follow up (post LP call, post skin biopsy call)",
-  ];
 
-  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState([""]);
-  const [outcomeDatalist, setOutcomeDatalist] = useState([""]);
+  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState(
+    COMBO_ENUM_MAP.combo_communications_log_type_of_contact,
+  );
+  const [outcomeDatalist, setOutcomeDatalist] = useState(COMBO_ENUM_MAP.combo_communications_log_outcome);
 
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
@@ -138,7 +130,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="spoke_to"
         labelPrompt="Spoke to"
         labelStyles="w-[13rem] text-sm"
-        datalist={spokeToDatalist}
+        datalist={COMBO_ENUM_MAP.combo_communications_log_spoke_to}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -150,7 +142,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelPrompt="Regarding"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
-        datalist={regardingDatalist}
+        datalist={COMBO_ENUM_MAP.combo_communications_log_regarding}
         className="flex flex-row"
         onChange={changeHandler}
         defaultValue={rowData.regarding}
