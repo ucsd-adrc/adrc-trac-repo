@@ -28,14 +28,32 @@ export function CommunicationsLogModal() {
     [protocolList],
   );
 
+  const protocolStatusMatchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: string]: string }, protocol) => {
+          acc[protocol.title] = protocol.status_combo;
+          return acc;
+        },
+        { "": "" },
+      ),
+    [protocolList],
+  );
+
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
+    protocolStatusList: { [key: string]: string };
     subjectID: number;
     params: { queryBy: string };
-  } = { protocolDropdown: protocolTitleSearchList, subjectID: subjectId, params: params };
+  } = {
+    protocolDropdown: protocolTitleSearchList,
+    protocolStatusList: protocolStatusMatchList,
+    subjectID: subjectId,
+    params: params,
+  };
 
   return (
     isOpen && (

@@ -17,6 +17,7 @@ export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
   protocolDropdown: { [key: number]: string };
+  protocolStatusList: { [key: string]: string };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown }) => {
   return (
