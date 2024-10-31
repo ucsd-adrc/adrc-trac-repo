@@ -17,9 +17,15 @@ export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
   protocolDropdown: { [key: number]: string };
-  protocolStatusList: { [key: string]: string };
+  protocolStatusList: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData, protocolDropdown }) => {
+}> = ({ changeHandler, rowData, protocolDropdown, protocolStatusList }) => {
+  const handleProtocol = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.value;
+    rowData.protocol_status = protocolStatusList[selected as any];
+    changeHandler(e);
+  };
+
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
@@ -30,7 +36,7 @@ export const CommunicationsLogPopup: React.FC<{
         defaultValue={rowData.protocol_id}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
-        onChange={changeHandler}
+        onChange={handleProtocol}
         byID
       />
       <FormField

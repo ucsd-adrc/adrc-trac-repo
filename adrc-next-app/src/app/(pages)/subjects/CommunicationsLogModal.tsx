@@ -31,11 +31,11 @@ export function CommunicationsLogModal() {
   const protocolStatusMatchList = useMemo(
     () =>
       protocolList.reduce(
-        (acc: { [key: string]: string }, protocol) => {
-          acc[protocol.title] = protocol.status_combo;
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.status_combo;
           return acc;
         },
-        { "": "" },
+        { 0: "" },
       ),
     [protocolList],
   );
@@ -45,7 +45,7 @@ export function CommunicationsLogModal() {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
-    protocolStatusList: { [key: string]: string };
+    protocolStatusList: { [key: number]: string };
     subjectID: number;
     params: { queryBy: string };
   } = {
