@@ -54,11 +54,12 @@ export default function MailingListTemplate({ entries }: { entries: MailingData[
   const chunks = [];
   const paddedEntries = [...entries];
   const NUM_LABELS = 30;
+  paddedEntries.shift();
 
   for (let i = paddedEntries.length; i < NUM_LABELS; i++) {
     paddedEntries.push(DefaultMailingData);
   }
-  paddedEntries.shift()
+
 
   console.log(paddedEntries);
   for (let i = 0; i < NUM_LABELS; i += 3) {
