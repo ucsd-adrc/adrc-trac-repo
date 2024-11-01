@@ -50,7 +50,6 @@ Entry.defaultProps = {
 
 // Final Rendered PDF
 export default function MailingListTemplate({ entries }: { entries: MailingData[] }) {
-  console.log(entries)
   const chunks = [];
   const paddedEntries = [...entries];
   const NUM_LABELS = 30;
@@ -60,13 +59,10 @@ export default function MailingListTemplate({ entries }: { entries: MailingData[
     paddedEntries.push(DefaultMailingData);
   }
 
-
-  console.log(paddedEntries);
   for (let i = 0; i < NUM_LABELS; i += 3) {
     chunks.push(paddedEntries.slice(i, i + 3));
   }
-  console.log(chunks);
-  console.log(paddedEntries[0].mailing_address_street1 !== "")
+
   return (
     <Document>
       <Page style={styles.page}>
