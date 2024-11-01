@@ -24,4 +24,7 @@
     "editor.formatOnPaste": true
   },
   "editor.detectIndentation": true,
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
 }

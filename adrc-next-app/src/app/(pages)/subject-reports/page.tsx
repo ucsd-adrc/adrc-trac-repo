@@ -18,6 +18,7 @@ import {
   DefaultSubjectsContactsList,
   DefaultMailingData,
 } from "@/lib/types";
+import { MailingLabelsPDFButton } from "./mailingLabelsPDF";
 
 export default function SubjectReports() {
   const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
@@ -59,6 +60,16 @@ export default function SubjectReports() {
   };
 
   const MAILING_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_MAILING, DownloadButtonProps<any>>> = {
+    "Mailing List English Labels": {
+      endpoint: ENDPOINTS.mailing_list_english,
+      defaultData: DefaultMailingData,
+      text: "Mailing List English Labels",
+    },
+    "Mailing List Spanish Labels": {
+      endpoint: ENDPOINTS.mailing_list_hispanic,
+      defaultData: DefaultMailingData,
+      text: "Mailing List Spanish Labels",
+    },
     "Mailing List English": {
       endpoint: ENDPOINTS.mailing_list_english,
       defaultData: DefaultMailingData,
@@ -66,37 +77,37 @@ export default function SubjectReports() {
     },
     "Mailing List Spanish": {
       endpoint: ENDPOINTS.mailing_list_hispanic,
-      defaultData: DefaultMailingData,  
+      defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
     },
     "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
       endpoint: ENDPOINTS.email_list_active,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes",
     },
     "Email List \n consent_contact=Yes": {
       endpoint: ENDPOINTS.email_list,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List \n consent_contact=Yes",
     },
     "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": {
       endpoint: ENDPOINTS.email_list_eblasts,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes",
     },
     "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
       endpoint: ENDPOINTS.email_list_eblasts_no_long,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
     },
     "Email List \n Professional Contacts": {
       endpoint: ENDPOINTS.email_list_staff,
-      defaultData: DefaultEmailingStaff, 
+      defaultData: DefaultEmailingStaff,
       text: "Email List \n Professional Contacts",
     },
     "tbl_subject_contacts_list": {
       endpoint: ENDPOINTS.subject_contacts_list,
-      defaultData: DefaultSubjectsContactsList, 
+      defaultData: DefaultSubjectsContactsList,
       text: "tbl_subject_contacts_list",
     },
   };
@@ -146,6 +157,13 @@ export default function SubjectReports() {
                 const commonClasses =
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
                   (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
+                if (tabName === "Mailing List English Labels" || tabName === "Mailing List Spanish Labels") {
+                  return (
+                    <div key={tabName} className="flex-initial space-y-2">
+                      <MailingLabelsPDFButton className={commonClasses} {...props} />
+                    </div>
+                  )
+                }
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
                     <DownloadButton className={commonClasses} {...props} />
