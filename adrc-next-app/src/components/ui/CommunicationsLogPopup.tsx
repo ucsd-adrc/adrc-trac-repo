@@ -22,40 +22,49 @@ export const CommunicationsLogPopup: React.FC<{
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, contactsMethodDropdown }) => {
   const ComboTablenames = useMemo(
-    () => [COMBOS.type_of_contact, COMBOS.spoke_to, COMBOS.regarding, COMBOS.outcome],
+    () => [
+      COMBOS.type_of_contact_email,
+      COMBOS.type_of_contact_phone,
+      COMBOS.type_of_contact_other,
+      COMBOS.spoke_to,
+      COMBOS.regarding,
+      COMBOS.outcome_email,
+      COMBOS.outcome_phone,
+      COMBOS.outcome_other,
+    ],
     [],
   );
-  const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
   const emailPattern =
-    "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*";
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/;
+  const phonePattern = /^(?:\d{3}|\(\d{3}\))([-/.]?)\d{3}/;
 
-  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState(
-    COMBO_ENUM_MAP.combo_communications_log_type_of_contact,
-  );
-  const [outcomeDatalist, setOutcomeDatalist] = useState(COMBO_ENUM_MAP.combo_communications_log_outcome);
+  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState([""]);
+  const [outcomeDatalist, setOutcomeDatalist] = useState([""]);
 
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
-    if (selected.includes("Informant")) {
-      rowData.spoke_to = "Informant";
-    } else if (selected.includes("Participant")) {
-      rowData.spoke_to = "Participant";
+    const spoke_to = selected.slice(selected.lastIndexOf(" ") + 1, -1);
+    if (COMBO_ENUM_MAP.combo_communications_log_spoke_to.includes(spoke_to)) {
+      rowData.spoke_to = spoke_to;
     }
 
+    //"tbl_combo_field_condition" format for dropdown options naming in endpoint (Add this info to wiki)
+
     if (RegExp(emailPattern).test(selected)) {
-      setTypeOfContactDatalist(["email"]);
-      setOutcomeDatalist(["Email/Text Sent", "Email/Text Received"]);
-      rowData.contact_type = "email";
-    } else if (selected === "Other (specify type below)") {
-      setTypeOfContactDatalist(["", "mail", "in-person"]);
-      setOutcomeDatalist(["Spoke to person", "Sent Physical Mail/Letter", "Received Physical Mail/Letter", "Other"]);
-      rowData.contact_type = "";
-      rowData.spoke_to = "";
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_email);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email[0];
+    } else if (RegExp(phonePattern).test(selected)) {
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_phone);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone[0];
     } else {
-      setTypeOfContactDatalist(["blank", "text", "call"]);
-      setOutcomeDatalist(["Spoke to person", "Left Voicemail", "Voicemail Received", "Other"]);
-      rowData.contact_type = "blank";
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_other);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other[0];
+      rowData.spoke_to = "";
     }
 
     changeHandler(e);
