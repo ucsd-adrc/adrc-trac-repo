@@ -78,15 +78,11 @@ export function CommunicationsLogModal() {
     subjectID: number;
     params: { queryBy: string };
   } = {
-   
     protocolDropdown: protocolTitleSearchList,
     protocolStatusList: protocolStatusMatchList,
-   
     contactsMethodDropdown: contactsMethodList,
     subjectID: subjectId,
-   
     params: params,
- ,
   };
 
   return (
