@@ -63,8 +63,6 @@ export const CommunicationsLogPopup: React.FC<{
       rowData.spoke_to = spoke_to;
     }
 
-    //"tbl_combo_field_condition" format for dropdown options naming in endpoint (Add this info to wiki)
-
     if (RegExp(emailPattern).test(selected)) {
       setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email);
       setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_email);
