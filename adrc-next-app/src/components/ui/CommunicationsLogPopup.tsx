@@ -22,12 +22,14 @@ export const CommunicationsLogPopup: React.FC<{
   contactsMethodDropdown: { [key: number]: string };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, protocolStatusList, contactsMethodDropdown }) => {
+  // Handle auto-populating protocol status
   const handleProtocol = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
     rowData.protocol_status = protocolStatusList[selected as any];
     changeHandler(e);
   };
 
+  // Handle checkbox for choosing whether the contacter is the documenter
   const [isContactedByDocumenter, setIsContactedByDocumenter] = useState(false);
   const [contactedBy, setContactedBy] = useState("");
 
@@ -41,6 +43,7 @@ export const CommunicationsLogPopup: React.FC<{
     setIsContactedByDocumenter(e.target.checked);
   };
 
+  // dropdown options for "Type of Contact", "Spoke To", "Regarding", "Outcome"
   const ComboTablenames = useMemo(
     () => [
       COMBOS.type_of_contact_email,
@@ -56,6 +59,7 @@ export const CommunicationsLogPopup: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
+  // For handling dropdown options conditional on the selected "Method of Contact"
   const emailPattern =
     /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/;
   const phonePattern = /^(?:\d{3}|\(\d{3}\))([-/.]?)\d{3}/;
@@ -209,11 +213,11 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="protocol_status"
         labelPrompt="Protocol Status"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.protocol_status}
+        disabled
       />
     </div>
   );
