@@ -43,7 +43,7 @@ export const CommunicationsLogPopup: React.FC<{
     setIsContactedByDocumenter(e.target.checked);
   };
 
-  // dropdown options for "Type of Contact", "Spoke To", "Regarding", "Outcome"
+  // dropdown options for "Type of Contact", "Spoke To", "Regarding", "Outcome", "Protocol Status"
   const ComboTablenames = useMemo(
     () => [
       COMBOS.type_of_contact_email,
@@ -54,6 +54,7 @@ export const CommunicationsLogPopup: React.FC<{
       COMBOS.outcome_email,
       COMBOS.outcome_phone,
       COMBOS.outcome_other,
+      COMBOS.protocol_status,
     ],
     [],
   );
@@ -214,10 +215,10 @@ export const CommunicationsLogPopup: React.FC<{
         labelPrompt="Protocol Status"
         labelStyles="w-[13rem] text-sm"
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        datalist={COMBO_ENUM_MAP.combo_protocol_status}
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.protocol_status}
-        disabled
       />
     </div>
   );
