@@ -28,6 +28,18 @@ export function CommunicationsLogModal() {
     [protocolList],
   );
 
+  const protocolStatusMatchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.status_combo;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
@@ -61,11 +73,13 @@ export function CommunicationsLogModal() {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
+    protocolStatusList: { [key: number]: string };
     contactsMethodDropdown: { [key: number]: string };
     subjectID: number;
     params: { queryBy: string };
   } = {
     protocolDropdown: protocolTitleSearchList,
+    protocolStatusList: protocolStatusMatchList,
     contactsMethodDropdown: contactsMethodList,
     subjectID: subjectId,
     params: params,
