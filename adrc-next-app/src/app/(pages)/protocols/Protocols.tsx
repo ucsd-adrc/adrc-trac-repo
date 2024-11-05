@@ -23,6 +23,7 @@ import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
+import { useRouter, useSearchParams } from "next/navigation";
 
 function Header({
   currIndex,
@@ -41,7 +42,6 @@ function Header({
 }) {
   const { authLevel, authorized_protocol_ids } = useAuthContext();
 
-  // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
       <datalist id="protocolSearchList">
@@ -75,6 +75,11 @@ function Header({
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
+  const router = useRouter();
+  const addProtocolHandler = () => {
+    router.push("/protocols?page=add-protocol");
+  };
+
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Protocols</div>
@@ -95,7 +100,7 @@ function Header({
           {protocolDataList}
         </div>
         <div>
-          <button className="btn btn-padding w-fit text-sm">Add New Protocol</button>
+          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler}>Add New Protocol</button>
         </div>
       </div>
     </div>
@@ -197,7 +202,6 @@ export default function Protocols({
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
-
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,

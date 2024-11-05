@@ -248,38 +248,61 @@ export function useChangeHandler<Data extends { id: number }>(
 export function usePostHandler<Data extends { id?: number }>(
   initialData: Data,
   endpoint: string,
-): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => void] {
+): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => Promise<any>] {
   const [data, setData] = useState(initialData);
 
-  const postHandler = (apiData: Data) => {
-    const request = new Request(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(apiData),
-    });
+  const postHandler = async (apiData: Data) => {
+    try {
+      console.log("POST Request to:", endpoint);
+      console.log("Payload being sent:", apiData);
 
-    fetch(request)
-      .catch((err) => console.error(err))
-      .then((res) => {
-        if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
-        } else {
-          console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
-        }
-        return res?.json();
-      })
-      .then((responseData) =>
-        responseData.id
-          ? setData({
-              ...apiData,
-              id: (responseData as { id: number }).id,
-            })
-          : console.error(`unexpected responseData format: ${JSON.stringify(responseData)}`),
-      );
+      const request = new Request(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(apiData),
+      });
+
+      console.log("Constructed request:", request);
+
+      const response = await fetch(request);
+
+      console.log("Response received:", response);
+
+      if (!response.ok) {
+        console.error(
+          `${response.status} ${response.statusText} - failed ${request.method} request [${request.body}]`
+        );
+        return; 
+      }
+
+      console.log(`${response.status} ${response.statusText} - successful ${request.method} request [${request.body}]`);
+
+      if (response.status === 204 || response.headers.get('content-length') === '0') {
+        console.log("No content in response");
+        return; 
+      }
+
+      const responseData = await response.json();
+
+      console.log("Parsed response data:", responseData);
+
+      if (responseData?.id) {
+        console.log("Response contains valid ID:", responseData.id);
+        setData({
+          ...apiData,
+          id: (responseData as { id: number }).id,
+        });
+      } else {
+        console.error(`Unexpected responseData format: ${JSON.stringify(responseData)}`);
+      }
+
+      return responseData; 
+    } catch (error) {
+      console.error('Error during POST request:', error);
+      throw error;
+    }
   };
 
   return [data, setData, postHandler];

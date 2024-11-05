@@ -172,8 +172,8 @@ export type LabPwvData = typeof DefaultLabPwvData;
 export const DefaultProtocolData = {
   id: 0,
   status_combo: "",
-  start_date: "",
-  end_date: "",
+  // start_date: "",
+  // end_date: "",
   title: "",
   abbreviation: "",
   primary_contact_staff: "",
