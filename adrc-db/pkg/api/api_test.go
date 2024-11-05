@@ -105,7 +105,7 @@ func Test_ConcurrentUpdateLogging_GetSubjectRoute(t *testing.T) {
 	var wg sync.WaitGroup
 
 	// Toggle adrc/test schema
-	is_test := false
+	is_test := true
 
 	// Setup requests
 	subject_id := 10
