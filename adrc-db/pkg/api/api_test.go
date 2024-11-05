@@ -49,9 +49,63 @@ func sendConcurrentRequest(
 	ValidateHandlerResponseV5[domain.Subject](res, expectedResult, false, false, false, t)
 }
 
-func TestGetSubjectRouteConcurrency(t *testing.T) {
+func validateChangelog(t *testing.T, adUser string, expOperation string, expectedResult map[string]interface{}, isTest bool) {
+	// setup using params and global test manager
+	schema := "adrc"
+	if isTest {
+		schema = "test"
+	}
+	db := testMgr.dbClient.DB()
+
+	// Iterate through expected results
+	for field, expValue := range expectedResult {
+		// Check changelog for the most recent update to the expected field
+		query := fmt.Sprintf(`
+			SELECT * FROM %s.tbl_changelog
+			WHERE username = $1
+			AND operation = '%s'
+			AND field_name = $2
+			ORDER BY id DESC LIMIT 1
+		`, schema, expOperation)
+
+		// Run the query to check the change log
+		var (
+			id        int
+			timestamp string
+			username  string
+			tableID   int
+			tableName string
+			fieldName string
+			operation string
+			oldValue  string
+			newValue  string
+		)
+
+		err := db.QueryRow(query, adUser, field).Scan(&id, &timestamp, &username, &tableID, &tableName, &fieldName, &operation, &oldValue, &newValue)
+		if err != nil {
+			t.Errorf("Failed to query changelog for user %s: %v", adUser, err)
+			continue
+		}
+
+		// Check if the correct field has been updated
+		if fieldName != field {
+			t.Errorf("Expected field_name '%s', but got '%s'", field, fieldName)
+		}
+		if expOperation != "U" {
+			t.Errorf("Expected operation '%s', but got '%s'", expOperation, operation)
+		}
+		if expValue != fmt.Sprintf("%v", newValue) {
+			t.Errorf("Expected new_value '%v', but got '%v'", expValue, newValue)
+		}
+	}
+}
+
+func Test_ConcurrentUpdateLogging_GetSubjectRoute(t *testing.T) {
 	// Setup concurrency
 	var wg sync.WaitGroup
+
+	// Toggle adrc/test schema
+	is_test := false
 
 	// Setup requests
 	subject_id := 10
@@ -94,7 +148,7 @@ func TestGetSubjectRouteConcurrency(t *testing.T) {
 
 		headers := map[string]string{
 			"X_aduser": adUsers[i%len(adUsers)],
-			"is_test":  "false",
+			"is_test":  fmt.Sprintf("%t", is_test),
 		}
 
 		request := requests[i]
@@ -106,4 +160,11 @@ func TestGetSubjectRouteConcurrency(t *testing.T) {
 
 	// Block until all requests have finished
 	wg.Wait()
+
+	// validate logging for each user w/ expected results
+	for i := 0; i < len(requests); i++ {
+		request := requests[i]
+		adUser := adUsers[i%len(adUsers)]
+		validateChangelog(t, adUser, "U", request.expectedResults, is_test)
+	}
 }
