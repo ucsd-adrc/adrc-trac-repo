@@ -17,3 +17,13 @@ pg_dump --table="$POSTGRES_SCHEMA.*" --dbname="$POSTGRES_DB" \
             -e "s/$POSTGRES_SCHEMA.\(tbl\|combo\|seq\)/$POSTGRES_TEST_SCHEMA.\1/" \
             -e "s/$POSTGRES_SUPER_USER/$POSTGRES_ADD_USER/" \
     | psql --dbname="$POSTGRES_DB"
+
+psql -v ON_ERROR_STOP=1 <<-EOSQL
+GRANT USAGE ON SCHEMA test TO e1flastname;
+GRANT ALL ON ALL TABLES IN SCHEMA test TO e1flastname;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA test TO e1flastname;
+
+GRANT USAGE ON SCHEMA test TO e2flastname;
+GRANT ALL ON ALL TABLES IN SCHEMA test TO e2flastname;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA test TO e2flastname;
+EOSQL
