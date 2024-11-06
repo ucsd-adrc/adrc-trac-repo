@@ -64,7 +64,7 @@ type dwsClient struct {
 	DBClient domain.DBAccessor
 }
 
-func NewDwsClient(msc domain.DBAccessor) domain.DWSAccessor {
+func NewDWSClient(msc domain.DBAccessor) domain.DWSAccessor {
 	return dwsClient{
 		DBClient: msc,
 	}
