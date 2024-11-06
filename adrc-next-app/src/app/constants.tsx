@@ -103,6 +103,14 @@ export const COMBOS = {
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
   education_level: "combo_education_level",
+  type_of_contact_email: "combo_communications_log_type_of_contact_email",
+  type_of_contact_phone: "combo_communications_log_type_of_contact_phone",
+  type_of_contact_other: "combo_communications_log_type_of_contact_other",
+  spoke_to: "combo_communications_log_spoke_to",
+  regarding: "combo_communications_log_regarding",
+  outcome_email: "combo_communications_log_outcome_email",
+  outcome_phone: "combo_communications_log_outcome_phone",
+  outcome_other: "combo_communications_log_outcome_other",
 } as const;
 
 export const MAIN_PAGES = {
@@ -537,6 +545,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
 
 export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({ non_adc_autopsy }: { non_adc_autopsy: boolean }) => ({
   non_adc_autopsy: { label: "non-ADRC Autopsy", checked: non_adc_autopsy },
+});
+
+export const CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP = ({
+  has_diff_mailing_address,
+}: {
+  has_diff_mailing_address: boolean;
+}) => ({
+  has_different_mailing_address: {
+    label: "",
+    checked: has_diff_mailing_address,
+  },
 });
 
 export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;

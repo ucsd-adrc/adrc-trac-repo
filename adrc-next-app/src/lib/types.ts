@@ -40,13 +40,9 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  registry_status: "",
-  long_status: "",
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
-  initials: "",
-  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -325,6 +321,12 @@ export const DefaultContactsData = {
   address_city: "",
   address_state: "",
   address_zip: "",
+  has_different_mailing_address: false,
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
@@ -332,6 +334,7 @@ export const DefaultContactsData = {
   phone_alt: "",
   phone_alt_mobile: null,
   comment: "",
+  valid: true,
 };
 export type ContactsData = typeof DefaultContactsData;
 
@@ -594,11 +597,11 @@ export const DefaultAutopsyReportData = {
   contact_last_name: "",
   contact_type: "",
   relationship_with_subject: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   time_died: "",
   cause_of_death: "",
   where_died: "",
@@ -836,11 +839,11 @@ export const DefaultMailingData = {
   contact_first_name: "",
   middle_name: "",
   salutation: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   is_mailing_address_combo: "",
   subject_status: "",
   demographic_language_1: "",
@@ -895,11 +898,11 @@ export const DefaultSubjectsContactsList = {
   last_name: "",
   salutation: "",
   include_in_email_blasts: "",
-  address_street1: "",
-  address_street2: "",
-  address_city: "",
-  address_state: "",
-  address_zip: "",
+  mailing_address_street1: "",
+  mailing_address_street2: "",
+  mailing_address_city: "",
+  mailing_address_state: "",
+  mailing_address_zip: "",
   comment: "",
   email_secondary: "",
   phone_primary: "",
@@ -973,7 +976,9 @@ export type OldPendingProtocolsData = typeof DefaultOldPendingProtocols;
 export const DefaultCommunicationsLogData = {
   id: 0,
   subject_id: 0,
-  contact_date: "",
+  protocol_id: 0,
+  contact_date_and_time: "",
+  documented_by: "",
   contacted_by: "",
   method_of_contact: "",
   contact_type: "",
@@ -1090,18 +1095,18 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void;
+  setAdUserData: React.Dispatch<React.SetStateAction<any>>;
 };
 
 export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {

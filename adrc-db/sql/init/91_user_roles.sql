@@ -71,3 +71,56 @@ GRANT SELECT ON ALL TABLES IN SCHEMA adrc TO role_read_only;
 
 -- Step 3: Ensure future tables created in the schema also allow read-only access
 ALTER DEFAULT PRIVILEGES IN SCHEMA adrc GRANT SELECT ON TABLES TO role_read_only;
+
+-- Creating trigger functions and event triggers to auto-update role_combo_modifier 
+-- and role_query_executor with new combo tables and new queries respectively
+
+-- Creating the Trigger Function for role_combo_modifier
+CREATE OR REPLACE FUNCTION adrc.fn_grant_privileges_on_new_combo_table()
+RETURNS event_trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    obj record;
+BEGIN
+    FOR obj IN
+        SELECT * FROM pg_event_trigger_ddl_commands()
+        WHERE command_tag = 'CREATE TABLE'
+    LOOP
+        IF obj.object_identity LIKE 'adrc.combo_%' THEN
+            EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE %s TO role_combo_modifier;', obj.object_identity);
+        END IF;
+    END LOOP;
+END;
+$$;
+
+-- Creating the Trigger Function for role_query_executor
+CREATE OR REPLACE FUNCTION adrc.fn_grant_select_on_new_view()
+RETURNS event_trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    obj record;
+BEGIN
+    FOR obj IN
+        SELECT * FROM pg_event_trigger_ddl_commands()
+        WHERE command_tag = 'CREATE VIEW'
+    LOOP
+        IF obj.object_identity LIKE 'adrc.%' THEN
+            EXECUTE format('GRANT SELECT ON %s TO role_query_executor;', obj.object_identity);
+        END IF;
+    END LOOP;
+END;
+$$;
+
+-- Creating the Event Trigger for role_combo_modifier
+CREATE EVENT TRIGGER trg_grant_privileges_on_new_combo_table -- noqa: PRS
+ON ddl_command_end
+WHEN TAG IN ('CREATE TABLE')
+EXECUTE FUNCTION adrc.fn_grant_privileges_on_new_combo_table();
+
+-- Creating the Event Trigger for role_query_executor
+CREATE EVENT TRIGGER trg_grant_select_on_new_view -- noqa: PRS
+ON ddl_command_end
+WHEN TAG IN ('CREATE VIEW')
+EXECUTE FUNCTION adrc.fn_grant_select_on_new_view();

@@ -1,6 +1,8 @@
 INSERT INTO adrc.tbl_communications_log (
     subject_id,
-    contact_date,
+    protocol_id,
+    contact_date_and_time,
+    documented_by,
     contacted_by,
     method_of_contact,
     contact_type,
@@ -12,7 +14,9 @@ INSERT INTO adrc.tbl_communications_log (
 )
 VALUES (
     1,
+    1,
     '2024-05-05',
+    'Johnner',
     'Joe',
     'nothing',
     'nothing',
@@ -23,7 +27,9 @@ VALUES (
     'nothing'
 ), (
     2,
+    2,
     '2024-01-01',
+    'Jeese',
     'G',
     'something',
     'something',

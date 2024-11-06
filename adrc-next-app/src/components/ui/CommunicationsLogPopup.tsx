@@ -1,62 +1,169 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
+import { COMBOS } from "@/app/constants";
+import { useComboData } from "@/lib/hooks";
+import { useState, useMemo } from "react";
 
-function getCurrentDate() {
-  const today = new Date().toISOString().split("T")[0];
-  return today;
+function getCurrentDateTime() {
+  // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
+  // We replace the space in the formatted datetime string to "T" to mimic the ISO format without the timezone suffix
+  // (using toISOString() would change the user's datetime to UTC timezone)
+  // The "datetime-local" input type uses this format to display datetime
+  const now = new Date().toLocaleString("sv-SE").replace(" ", "T");
+  return now;
 }
 
 export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
-}> = ({ changeHandler, rowData }) => {
+  protocolDropdown: { [key: number]: string };
+  protocolStatusList: { [key: number]: string };
+  contactsMethodDropdown: { [key: number]: string };
+  rowID?: Number;
+}> = ({ changeHandler, rowData, protocolDropdown, protocolStatusList, contactsMethodDropdown }) => {
+  // Handle auto-populating protocol status
+  const handleProtocol = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.value;
+    rowData.protocol_status = protocolStatusList[selected as any];
+    changeHandler(e);
+  };
+
+  // Handle checkbox for choosing whether the contacter is the documenter
+  const [isContactedByDocumenter, setIsContactedByDocumenter] = useState(false);
+  const [contactedBy, setContactedBy] = useState("");
+
+  const handleContactedByDocumenter = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      setContactedBy(rowData.documented_by);
+      rowData.contacted_by = rowData.documented_by;
+    } else {
+      setContactedBy("");
+    }
+    setIsContactedByDocumenter(e.target.checked);
+  };
+
+  // dropdown options for "Type of Contact", "Spoke To", "Regarding", "Outcome", "Protocol Status"
+  const ComboTablenames = useMemo(
+    () => [
+      COMBOS.type_of_contact_email,
+      COMBOS.type_of_contact_phone,
+      COMBOS.type_of_contact_other,
+      COMBOS.spoke_to,
+      COMBOS.regarding,
+      COMBOS.outcome_email,
+      COMBOS.outcome_phone,
+      COMBOS.outcome_other,
+      COMBOS.protocol_status,
+    ],
+    [],
+  );
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
+
+  // For handling dropdown options conditional on the selected "Method of Contact"
+  const emailPattern =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/;
+  const phonePattern = /^(?:\d{3}|\(\d{3}\))([-/.]?)\d{3}/;
+
+  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState([""]);
+  const [outcomeDatalist, setOutcomeDatalist] = useState([""]);
+
+  const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.value;
+    const spoke_to = selected.slice(selected.lastIndexOf(" ") + 1, -1);
+    if (COMBO_ENUM_MAP.combo_communications_log_spoke_to.includes(spoke_to)) {
+      rowData.spoke_to = spoke_to;
+    }
+
+    if (RegExp(emailPattern).test(selected)) {
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_email);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email[0];
+    } else if (RegExp(phonePattern).test(selected)) {
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_phone);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone[0];
+    } else {
+      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other);
+      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_other);
+      rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other[0];
+      rowData.spoke_to = "";
+    }
+
+    changeHandler(e);
+  };
+
   return (
     <div className="flex w-[60vw] flex-col space-y-5 rounded rounded-md border border-black bg-[#FFF] p-4 text-sm text-sm">
       <Dropdown
-        labelName="protocol"
+        labelName="protocol_id"
         labelPrompt="Protocol"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={protocolDropdown}
+        defaultValue={rowData.protocol_id}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
-        onChange={changeHandler}
+        onChange={handleProtocol}
+        byID
       />
       <FormField
-        inputType="date"
-        labelName="contact_date"
+        inputType="datetime-local"
+        labelName="contact_date_and_time"
         labelPrompt="Contact Date/Time"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
         onBlur={changeHandler}
-        defaultValue={getCurrentDate()}
+        defaultValue={getCurrentDateTime()}
       />
-      <Dropdown
+      <FormField
+        inputType="text"
+        labelName="documented_by"
+        labelPrompt="Documented By"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
+        className="flex flex-1"
+        onBlur={changeHandler}
+        defaultValue={rowData.documented_by}
+        readOnly
+        disabled
+      />
+      <FormField
+        inputType="checkbox"
+        labelName=""
+        labelPrompt="Contacted by Documenter"
+        labelStyles="w-[12.25rem] text-sm"
+        checkOptionsMap={{ key: { label: "", checked: isContactedByDocumenter } }}
+        onChange={handleContactedByDocumenter}
+      />
+      <FormField
+        inputType="text"
         labelName="contacted_by"
         labelPrompt="Contacted By"
-        labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
-        inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        labelStyles="text-base text-black w-[13rem] text-sm"
+        inputStyles="shadow-sm border text-sm"
         className="flex flex-1"
-        onChange={changeHandler}
-        defaultValue={rowData.contacted_by}
+        onBlur={changeHandler}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setContactedBy(e.target.value)}
+        defaultValue={contactedBy}
+        value={contactedBy}
+        disabled={isContactedByDocumenter}
       />
       <Dropdown
         labelName="method_of_contact"
         labelPrompt="Method of Contact"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={contactsMethodDropdown}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
-        onChange={changeHandler}
+        onChange={handleMethodOfContact}
         defaultValue={rowData.method_of_contact}
       />
       <Dropdown
         labelName="contact_type"
-        labelPrompt="Contact Type"
+        labelPrompt="Type of Contact"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={typeOfContactDatalist}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -66,27 +173,28 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="spoke_to"
         labelPrompt="Spoke to"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={COMBO_ENUM_MAP.combo_communications_log_spoke_to}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.spoke_to}
+        disabled={rowData.method_of_contact !== "Other (specify type below)"}
       />
-      <FormField
-        inputType="text"
+      <Dropdown
         labelName="regarding"
         labelPrompt="Regarding"
         labelStyles="text-base text-black w-[13rem] text-sm"
         inputStyles="shadow-sm border text-sm"
+        datalist={COMBO_ENUM_MAP.combo_communications_log_regarding}
         className="flex flex-row"
-        onBlur={changeHandler}
+        onChange={changeHandler}
         defaultValue={rowData.regarding}
       />
       <Dropdown
         labelName="outcome"
         labelPrompt="Outcome"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
+        datalist={outcomeDatalist}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -106,8 +214,8 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="protocol_status"
         labelPrompt="Protocol Status"
         labelStyles="w-[13rem] text-sm"
-        datalist={["option 1", "option 2", "option 3"]}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+        datalist={COMBO_ENUM_MAP.combo_protocol_status}
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.protocol_status}
