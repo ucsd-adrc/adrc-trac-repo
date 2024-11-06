@@ -77,7 +77,7 @@ func validateChangelog(t *testing.T, adUser string, expOperation string, expecte
 			tableName string
 			fieldName string
 			operation string
-			oldValue  string
+			oldValue  domain.NullString
 			newValue  string
 		)
 
@@ -91,7 +91,7 @@ func validateChangelog(t *testing.T, adUser string, expOperation string, expecte
 		if fieldName != field {
 			t.Errorf("Expected field_name '%s', but got '%s'", field, fieldName)
 		}
-		if expOperation != "U" {
+		if expOperation != operation {
 			t.Errorf("Expected operation '%s', but got '%s'", expOperation, operation)
 		}
 		if expValue != fmt.Sprintf("%v", newValue) {
@@ -166,5 +166,63 @@ func Test_ConcurrentUpdateLogging_GetSubjectRoute(t *testing.T) {
 		request := requests[i]
 		adUser := adUsers[i%len(adUsers)]
 		validateChangelog(t, adUser, "U", request.expectedResults, is_test)
+	}
+}
+
+func Test_Logging_PostRecruitmentRoute(t *testing.T) {
+	// Toggle adrc/test schema
+	is_test := true
+
+	// Setup requests
+	adUsers := []string{"e1flastname", "e2flastname"}
+	requests := []struct {
+		endpoint        string
+		payload         map[string]interface{}
+		params          map[string]string
+		expectedResults map[string]interface{}
+	}{
+		{
+			endpoint:        api.RecruitmentInfoRoute,
+			payload:         GenerateRequestPayloadMap[domain.RecruitmentInfo]([]string{"subject_id", "referral_source_combo"}, &domain.RecruitmentInfo{SubjectID: 1, ReferralSourceCombo: "Other"}),
+			params:          map[string]string{},
+			expectedResults: map[string]interface{}{"subject_id": 1},
+		},
+		{
+			endpoint:        api.RecruitmentInfoRoute,
+			payload:         GenerateRequestPayloadMap[domain.RecruitmentInfo]([]string{"subject_id", "referral_source_combo"}, &domain.RecruitmentInfo{SubjectID: 12, ReferralSourceCombo: "Other"}),
+			params:          map[string]string{},
+			expectedResults: map[string]interface{}{"subject_id": 12},
+		},
+		{
+			endpoint:        api.RecruitmentInfoRoute,
+			payload:         GenerateRequestPayloadMap[domain.RecruitmentInfo]([]string{"subject_id", "referral_source_combo"}, &domain.RecruitmentInfo{SubjectID: 26, ReferralSourceCombo: "Other"}),
+			params:          map[string]string{},
+			expectedResults: map[string]interface{}{"subject_id": 26},
+		},
+	}
+
+	// Generate/Send requests
+	for i := 0; i < len(requests); i++ {
+		headers := map[string]string{
+			"X_aduser": adUsers[i%len(adUsers)],
+			"is_test":  fmt.Sprintf("%t", is_test),
+		}
+
+		request := requests[i]
+
+		req := GenerateRequestV2(request.endpoint, "POST", request.payload, request.params, headers, t)
+
+		rec := httptest.NewRecorder()
+		testMgr.r.ServeHTTP(rec, req)
+
+		res := rec.Result()
+		defer res.Body.Close()
+	}
+
+	// validate logging for each user w/ expected results
+	for i := 0; i < len(requests); i++ {
+		request := requests[i]
+		adUser := adUsers[i%len(adUsers)]
+		validateChangelog(t, adUser, "I", request.expectedResults, is_test)
 	}
 }
