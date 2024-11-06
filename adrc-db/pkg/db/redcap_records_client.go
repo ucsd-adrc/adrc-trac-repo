@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/script"
@@ -34,32 +33,86 @@ func (client redcapRecordsClient) GetRecords() ([]domain.RedcapRecords, error) {
 }
 
 func (client redcapRecordsClient) getLatestModified() (domain.NullString, error) {
-	latestModifiedDate := domain.LatestModifiedDate{}
+	var latestModifiedDate domain.NullString
 
 	err := client.DBClient.DB().Get(&latestModifiedDate, redcapRecordsLatestModified)
 
-	return latestModifiedDate.LatestModified, err
+	return latestModifiedDate, err
 }
 
-func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob string) (int64, error) {
-	SubjectId := domain.SubjectId{}
+func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
+	var SubjectId int64
+	var recordMatchSubjectIdQuery string
 
-	var recordMatchSubjectIdQuery = fmt.Sprintf(`
-	WITH subject AS (
+	if dob == "" {
+		recordMatchSubjectIdQuery = fmt.Sprintf(`
+		WITH subject AS (
+			SELECT
+				s.id AS subject_id
+			FROM %s as s
+			WHERE s.first_name = '%s' AND
+				s.middle_name = '%s' AND
+				s.last_name = '%s'
+		)
 		SELECT
-			s.id AS subject_id
-		FROM %s as s
-		WHERE s.first_name = '%s' AND
-			s.last_name = '%s' AND
-			s.dob = '%s'
-	)
-	SELECT
-		COALESCE((SELECT subject_id FROM subject), 0) AS subject_id
-	`, subjectTablename, fname, lname, dob)
+			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
+		`, subjectTablename, fname, mname, lname)
+	} else {
+		recordMatchSubjectIdQuery = fmt.Sprintf(`
+		WITH subject AS (
+			SELECT
+				s.id AS subject_id
+			FROM %s as s
+			WHERE s.first_name = '%s' AND
+				s.middle_name = '%s' AND
+				s.last_name = '%s' AND
+				s.dob = '%s'
+		)
+		SELECT
+			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
+		`, subjectTablename, fname, mname, lname, dob)
+	}
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
 
-	return SubjectId.SubjId.Int64, err
+	return SubjectId, err
+}
+
+func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
+	if identifier.Dob.String == "" {
+		identifier.Dob = domain.NullString{}
+	}
+
+	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String)
+	if err != nil {
+		return 0, fmt.Errorf("redcap get subject_id error: %s", err)
+	}
+
+	// Create new subject with fname, lname, and dob, if subject doesn't exist in db
+	if subject_id == 0 {
+		tx2 := client.DBClient.DB().MustBegin()
+
+		newIDMap, err := ProcessMultiTableInsert(*tx2, identifier, map[string][][]string{
+			subjectTablename: {{"id", "id"}},
+		}, false)
+		if err != nil {
+			return 0, fmt.Errorf("redcap create subject error: %s", err)
+		}
+
+		subject_id = newIDMap[subjectTablename]
+	}
+
+	return subject_id, nil
+}
+
+func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBool {
+	if val.String == "Yes" {
+		return domain.NewNullBool(true)
+	} else if val.String == "No" {
+		return domain.NewNullBool(false)
+	} else {
+		return domain.NullBool{}
+	}
 }
 
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error) {
@@ -96,35 +149,41 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 
 	for _, record := range redcapRecords {
 		// Extract First_Name, Last_Name, dob, to get matching subject id
-		var identifier = domain.RedcapRecordsIdentifier{
-			FirstName: record.FirstName,
-			LastName:  record.LastName,
-			Dob:       record.BirthMonth,
+		var participantIdentifier = domain.RedcapIdentifier{
+			FirstName:  record.FirstName,
+			MiddleName: domain.NewNullString(""),
+			LastName:   record.LastName,
+			Dob:        record.Dob,
 		}
 
-		if identifier.Dob.String == "" {
-			identifier.Dob = domain.NewNullString(time.Now().Format("2006-01-02"))
-		}
-
-		subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.LastName.String, identifier.Dob.String)
+		subject_id, err := client.extractSubjectId(participantIdentifier)
 		if err != nil {
-			return oldRedcapRecords, fmt.Errorf("redcap get subject_id error: %s", err)
+			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.ExtractSubjectId: %s", err)
 		}
 
-		// Create new subject with fname, lname, and dob, if subject doesn't exist in db
-		if subject_id == 0 {
-			tx2 := client.DBClient.DB().MustBegin()
-
-			newIDMap, err := ProcessMultiTableInsert(*tx2, identifier, map[string][][]string{
-				subjectTablename: {{"id", "id"}},
-			}, false)
-			if err != nil {
-				return oldRedcapRecords, fmt.Errorf("longitudinalClient.Create: %s", err)
-			}
-
-			subject_id = newIDMap[subjectTablename]
-		}
 		record.SubjectID = subject_id
+
+		// Extract First_Name, Middle_Name, Last_Name, to get matching subject id
+		var informantInfo = domain.RedcapInformantInfo{
+			SubjectID:           record.SubjectID,
+			ContactType:         "Informant",
+			PartnerFirstName:    record.PartnerFirstName,
+			PartnerMiddleName:   record.PartnerMiddleName,
+			PartnerLastName:     record.PartnerLastName,
+			PartnerRelationship: record.PartnerRelationship,
+			PartnerEmail:        record.PartnerEmail,
+			PartnerEmailConsent: client.parseBool(record.PartnerEmailConsent),
+			PartnerNumber:       record.PartnerNumber,
+			PartnerPhoneMobile:  client.parseBool(record.PartnerPhoneMobile),
+		}
+
+		// Insert Informant into contacts table
+		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfo, map[string][][]string{
+			contactsTablename: {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
+		}, false)
+		if err != nil {
+			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
+		}
 
 		// Insert record into redcap table
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{

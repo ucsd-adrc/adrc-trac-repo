@@ -35,7 +35,7 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"type":                   "flat",
 		"csvDelimiter":           "",
 		"forms[0]":               "shileymarcos_adrc_registry_questionnaire",
-		"rawOrLabel":             "raw",
+		"rawOrLabel":             "label",
 		"rawOrLabelHeaders":      "raw",
 		"exportCheckboxLabel":    "false",
 		"exportSurveyFields":     "false",
