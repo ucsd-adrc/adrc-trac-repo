@@ -28,7 +28,7 @@ func NewRedcapRecordsHandler(redcapRecordsClient domain.RedcapRecordsAccessor, v
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, r *http.Request) {
-	var redcapRecords []domain.RedcapRecords
+	var redcapRecords []domain.RedcapRecordsFromDb
 	var err error
 
 	if !r.URL.Query().Has("queryBy") {
@@ -40,7 +40,7 @@ func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, 
 
 	switch queryBy {
 	case "get":
-		redcapRecords, err = handler.redcapRecordsClient.GetRecords()
+		redcapRecords, err = handler.redcapRecordsClient.GetDBRecords()
 	case "ingest":
 		redcapRecords, err = handler.redcapRecordsClient.IngestRecords()
 	default:

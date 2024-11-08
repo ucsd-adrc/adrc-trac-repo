@@ -2,6 +2,7 @@ package db
 
 import (
 	"bytes"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 
@@ -13,6 +14,69 @@ const redcapRecordsTablename = `tbl_redcap_registry_records`
 
 var redcapRecordsQueryAll = fmt.Sprintf("SELECT * FROM %s\n%s", redcapRecordsTablename, orderClause)
 var redcapRecordsLatestModified = fmt.Sprintf("SELECT MAX(last_modified) AS latest_modified FROM %s", redcapRecordsTablename)
+var redcapRecordsQueryAllFromTables = fmt.Sprintf(`
+SELECT
+	Record.record_id,
+    Record.subject_id,
+    Record.last_modified,
+    Recruitment.referral_source_combo,
+    Referred1.subject_referred_status_combo AS status,
+    Record.newsletter,
+    Record.newsletter_email,
+    Record.end_survey,
+    Subject.first_name,
+    Subject.last_name,
+    Contact1.email_primary,
+    Contact1.include_in_email_blasts AS consent_email,
+    Contact1.phone_primary,
+    Contact1.phone_primary_mobile,
+    Record.consent_phone,
+    Subject.veteran,
+    Subject.hispanic,
+    Subject.dob,
+    Contact1.address_street1,
+    Contact1.address_zip,
+    Subject.demographic_study_partner,
+    Contact2.first_name AS study_partner_fn,
+    Contact2.middle_name AS study_partner_mn,
+    Contact2.last_name AS study_partner_ln,
+    Contact2.relationship_with_subject AS partner_relationship,
+    Contact2.email_primary AS partner_email,
+    Contact2.include_in_email_blasts AS consent_email_partner,
+    Contact2.phone_primary AS partner_number,
+    Contact2.phone_primary_mobile AS study_partner_phone_mobile,
+    Record.consent_phone_partner,
+    Medical.ms_dementia_dx,
+    Medical.ms_dementia_dx_memo,
+    Subject.procedure_agree_consent_imaging_con AS metal_pacemaker,
+	Subject.procedure_agree_consent_imaging_note AS metal_pacemaker_note,
+    Medical.ms_stroke,
+    Medical.ms_cancer,
+    Medical.ms_diabetes_insulindep,
+    Medical.ms_headtraum_wloss,
+    Medical.ms_psychiatric_dx,
+    Medical.ms_mci_dx,
+    Subject.procedure_agree_lumbar_puncture_con AS blood_thinner,
+	Subject.procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
+    Referred2.subject_referred_status_combo AS participate_oos,
+    Subject.demographic_procedure_agree_experimental_medication,
+    Subject.procedure_agree_consent_imaging_con,
+    Subject.procedure_agree_lumbar_puncture_con,
+    Subject.procedure_agree_consent_amyloid_imaging_con,
+    Subject.demographic_procedure_consent_autopsy,
+    Record.shileymarcos_adrc_registry_questionnaire_complete
+FROM 
+	%s Record
+	LEFT JOIN %s Subject ON Record.subject_id = Subject.id
+	LEFT JOIN %s Recruitment ON Record.subject_id = Recruitment.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Subject') Contact1 ON Record.subject_id = Contact1.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Informant') Contact2 ON Record.subject_id = Contact2.subject_id
+	LEFT JOIN %s Medical ON Record.subject_id = Medical.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 346) Referred1 ON Record.subject_id = Referred1.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Record.subject_id = Referred2.subject_id
+`, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, subjectReferredTablename, subjectReferredTablename)
+
+var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1", redcapRecordsQueryAllFromTables)
 
 type redcapRecordsClient struct {
 	DBClient domain.DBAccessor
@@ -38,6 +102,22 @@ func (client redcapRecordsClient) getLatestModified() (domain.NullString, error)
 	err := client.DBClient.DB().Get(&latestModifiedDate, redcapRecordsLatestModified)
 
 	return latestModifiedDate, err
+}
+
+func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, error) {
+	dbRecords := []domain.RedcapRecordsFromDb{}
+
+	err := client.DBClient.DB().Select(&dbRecords, redcapRecordsQueryAllFromTables)
+
+	return dbRecords, err
+}
+
+func (client redcapRecordsClient) getDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
+	dbRecord := domain.RedcapRecordsFromDb{}
+
+	err := client.DBClient.DB().Get(&dbRecord, redcapRecordsQueryFromTables, subject_id)
+
+	return dbRecord, err
 }
 
 func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
@@ -115,19 +195,14 @@ func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBo
 	}
 }
 
-func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error) {
+func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
 	redcapRecords := []domain.RedcapRecords{}
-
-	// Get the records currently in the db
-	oldRedcapRecords, err := client.GetRecords()
-	if err != nil {
-		return redcapRecords, fmt.Errorf("redcap get old records error: %s", err)
-	}
+	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 
 	// Get the latest modified date
 	latest_modified, err := client.getLatestModified()
 	if err != nil {
-		return redcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
+		return oldRedcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
 	}
 
 	// Get the response body from the POST request to Redcap
@@ -162,9 +237,17 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 		}
 
 		record.SubjectID = subject_id
+		dbRecord, err := client.getDBRecord(subject_id)
+		if err != nil {
+			if err == sql.ErrNoRows {
+				dbRecord = domain.RedcapRecordsFromDb{}
+			} else {
+				return oldRedcapRecords, fmt.Errorf("redcap get old records error: %s", err)
+			}
+		}
 
-		// Extract First_Name, Middle_Name, Last_Name, to get matching subject id
-		var informantInfo = domain.RedcapInformantInfo{
+		// Prepare informant info
+		var informantInfoProcNotes = domain.InformantProcNotesStatus{
 			SubjectID:           record.SubjectID,
 			ContactType:         "Informant",
 			PartnerFirstName:    record.PartnerFirstName,
@@ -177,17 +260,74 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 			PartnerPhoneMobile:  client.parseBool(record.PartnerPhoneMobile),
 		}
 
-		// Insert Informant into contacts table
-		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfo, map[string][][]string{
-			contactsTablename: {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
+		// Prepare procedure notes
+		if record.MetalPacemaker.String == "Yes" {
+			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
+			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
+		}
+		if record.BloodThinner.String == "Yes" {
+			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
+			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
+		}
+
+		// Prepare ParticipateOos status
+		informantInfoProcNotes.ProtocolID = 55
+		if record.ParticipateOos.String == "Yes" && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
+			informantInfoProcNotes.Status = domain.NewNullString("Pending")
+		}
+
+		// Insert Informant contacts info and procedure notes into db
+		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{
+			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
+			subjectTablename:         {{"id", "subject_id"}},
+			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, false)
 		if err != nil {
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
 
+		// Prepare Subject contacts info and status
+		var SubjectInfoStatus = domain.SubjectContactsStatus{
+			SubjectID:      record.SubjectID,
+			ContactType:    "Subject",
+			FirstName:      record.FirstName,
+			LastName:       record.LastName,
+			Email:          record.Email,
+			EmailConsent:   client.parseBool(record.EmailConsent),
+			PhoneNumber:    record.PhoneNumber,
+			PhoneMobile:    client.parseBool(record.PhoneMobile),
+			MailingAddress: record.MailingAddress,
+			Zip:            record.Zip,
+		}
+
+		// Prepare status
+		SubjectInfoStatus.ProtocolID = 346
+		if record.Status.String == "Yes" {
+			SubjectInfoStatus.Status = domain.NewNullString("ENROLLED/CONSENTED")
+		} else {
+			SubjectInfoStatus.Status = domain.NewNullString("Participant DECLINED")
+		}
+
+		// Insert Subject contacts info and status into db
+		_, err = ProcessMultiTableInsertTxNoCommit(*tx, SubjectInfoStatus, map[string][][]string{
+			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
+			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
+		}, false)
+		if err != nil {
+			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
+		}
+
+		// Prepare referral_source_combo value
+		if record.ReferralSource.String == "Other (specify)" {
+			record.ReferralSource = domain.NewNullString(fmt.Sprintf("OTHER - %s", record.ReferralSourceOther.String))
+		}
+
 		// Insert record into redcap table
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
-			redcapRecordsTablename: {{"record_id", "record_id"}},
+			redcapRecordsTablename:   {{"record_id", "record_id"}},
+			subjectTablename:         {{"id", "subject_id"}},
+			subjectScreenTableName:   {{"subject_id", "subject_id"}},
+			recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 		}, false)
 		if err != nil {
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)
@@ -198,5 +338,5 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecords, error
 		return oldRedcapRecords, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
 
-	return client.GetRecords()
+	return client.GetDBRecords()
 }
