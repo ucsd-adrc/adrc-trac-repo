@@ -20,7 +20,7 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 	if last_modified != "" {
 		parsedTime, err := time.Parse(time.RFC3339, last_modified)
 		if err != nil {
-			fmt.Println("Error parsing date:", err)
+			err = fmt.Errorf("error parsing date: %s", err)
 			return []byte{}, err
 		}
 		formattedTime = parsedTime.Format("2006-01-02 15:04:05")
@@ -55,7 +55,7 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 	// Send the POST request with the JSON data
 	resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
-		fmt.Println("Error sending request:", err)
+		err = fmt.Errorf("error sending request: %s", err)
 		return []byte{}, err
 	}
 	defer resp.Body.Close()
@@ -63,14 +63,13 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 	// Read the response body
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		fmt.Println("Error reading response body:", err)
+		err = fmt.Errorf("error reading response body: %s", err)
 		return body, err
 	}
 
 	// Check if the response status is successful
 	if resp.StatusCode != http.StatusOK {
-		fmt.Println("Received bad response:", resp.StatusCode)
-		fmt.Println("Response body:", string(body))
+		err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
 		return body, err
 	}
 
