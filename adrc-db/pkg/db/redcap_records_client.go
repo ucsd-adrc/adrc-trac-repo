@@ -30,6 +30,7 @@ SELECT
     Contact1.include_in_email_blasts AS consent_email,
     Contact1.phone_primary,
     Contact1.phone_primary_mobile,
+	Contact1.agree_contact_for_scheduling_combo AS prefer_contact_participant,
     Record.consent_phone,
     Subject.veteran,
     Subject.hispanic,
@@ -45,6 +46,7 @@ SELECT
     Contact2.include_in_email_blasts AS consent_email_partner,
     Contact2.phone_primary AS partner_number,
     Contact2.phone_primary_mobile AS study_partner_phone_mobile,
+	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
     Record.consent_phone_partner,
     Medical.ms_dementia_dx,
     Medical.ms_dementia_dx_memo,
@@ -195,29 +197,8 @@ func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBo
 	}
 }
 
-func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
-	redcapRecords := []domain.RedcapRecords{}
+func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, error) {
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
-
-	// Get the latest modified date
-	latest_modified, err := client.getLatestModified()
-	if err != nil {
-		return oldRedcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
-	}
-
-	// Get the response body from the POST request to Redcap
-	body, err := script.RedcapGetRecords(latest_modified.String)
-	if err != nil {
-		return oldRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
-	}
-
-	// Unmarshal body into an array of redcapRecords
-	d := json.NewDecoder(bytes.NewReader(body))
-	//d.DisallowUnknownFields()
-
-	if parseErr := d.Decode(&redcapRecords); parseErr != nil {
-		return oldRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
-	}
 
 	// Run insert query
 	tx := client.DBClient.DB().MustBegin()
@@ -260,13 +241,20 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 			PartnerPhoneMobile:  client.parseBool(record.PartnerPhoneMobile),
 		}
 
+		// Prepare Preferred person to contact
+		if record.PrefPersContact2.String == "Checked" {
+			informantInfoProcNotes.PrefPersContact = domain.NewNullString("Yes")
+		}
+
 		// Prepare procedure notes
 		if record.MetalPacemaker.String == "Yes" {
 			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
+			record.MriScan = domain.NewNullString("Yes")
 			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
 		}
 		if record.BloodThinner.String == "Yes" {
 			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
+			record.LumbarPuncture = domain.NewNullString("Yes")
 			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
 		}
 
@@ -281,7 +269,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
-		}, false)
+		}, true)
 		if err != nil {
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
@@ -300,6 +288,11 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 			Zip:            record.Zip,
 		}
 
+		// Prepare Preferred person to contact
+		if record.PrefPersContact1.String == "Checked" {
+			SubjectInfoStatus.PrefPersContact = domain.NewNullString("Yes")
+		}
+
 		// Prepare status
 		SubjectInfoStatus.ProtocolID = 346
 		if record.Status.String == "Yes" {
@@ -312,7 +305,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, SubjectInfoStatus, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
-		}, false)
+		}, true)
 		if err != nil {
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
@@ -323,13 +316,14 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		}
 
 		// Insert record into redcap table
-		_, err = ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
+		table, err := ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
 			redcapRecordsTablename:   {{"record_id", "record_id"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectScreenTableName:   {{"subject_id", "subject_id"}},
 			recruitmentInfoTablename: {{"subject_id", "subject_id"}},
-		}, false)
+		}, true)
 		if err != nil {
+			fmt.Println(table)
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 		}
 	}
@@ -339,4 +333,31 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	return client.GetDBRecords()
+}
+
+func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
+	redcapRecords := []domain.RedcapRecords{}
+	emptyRedcapRecords := []domain.RedcapRecordsFromDb{}
+
+	// Get the latest modified date
+	latest_modified, err := client.getLatestModified()
+	if err != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
+	}
+
+	// Get the response body from the POST request to Redcap
+	body, err := script.RedcapGetRecords(latest_modified.String)
+	if err != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
+	}
+
+	// Unmarshal body into an array of redcapRecords
+	d := json.NewDecoder(bytes.NewReader(body))
+	//d.DisallowUnknownFields()
+
+	if parseErr := d.Decode(&redcapRecords); parseErr != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
+	}
+
+	return client.InsertRecords(redcapRecords)
 }

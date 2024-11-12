@@ -22,7 +22,7 @@ type RedcapRecords struct {
 	PhoneMobile            NullString `json:"phone_primary_mobile"`
 	PhoneConsent           NullString `json:"consent_phone"`
 	Veteran                NullString `tbl:"tbl_subject" json:"veteran"`
-	Latino                 NullString `tbl:"tbl_subject" json:"hispanic"`
+	Hispanic               NullString `tbl:"tbl_subject" json:"hispanic"`
 	Dob                    NullString `json:"dob"`
 	MailingAddress         NullString `json:"address_street1"`
 	Zip                    NullString `json:"address_zip"`
@@ -64,17 +64,6 @@ type RedcapIdentifier struct {
 	LastName   NullString `tbl:"tbl_subject" json:"last_name"`
 	Dob        NullString `tbl:"tbl_subject" json:"dob"`
 }
-
-type ProcedureNotes struct {
-	ImagingCon  NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_con"`
-	ImagingNote NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_note"`
-	LPCon       NullString `tbl:"tbl_subject" json:"procedure_agree_lumbar_puncture_con"`
-	LPNote      NullString `tbl:"tbl_subject" json:"procedure_agree_consent_lumbar_puncture_note"`
-}
-type SubjectStatusCombo struct {
-	ProtocolID int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
-	Status     NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
-}
 type InformantProcNotesStatus struct {
 	ID                  int64      `tbl:"tbl_subject_contacts" json:"id" validate:"isdefault"`
 	SubjectID           int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
@@ -87,24 +76,29 @@ type InformantProcNotesStatus struct {
 	PartnerEmailConsent NullBool   `tbl:"tbl_subject_contacts" json:"include_in_email_blasts"`
 	PartnerNumber       NullString `tbl:"tbl_subject_contacts" json:"phone_primary"`
 	PartnerPhoneMobile  NullBool   `tbl:"tbl_subject_contacts" json:"phone_primary_mobile"`
-	ProcedureNotes
-	SubjectStatusCombo
+	PrefPersContact     NullString `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo"`
+	ImagingCon          NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_con"`
+	ImagingNote         NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_note"`
+	LPCon               NullString `tbl:"tbl_subject" json:"procedure_agree_lumbar_puncture_con"`
+	LPNote              NullString `tbl:"tbl_subject" json:"procedure_agree_consent_lumbar_puncture_note"`
+	ProtocolID          int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
+	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 }
-
 type SubjectContactsStatus struct {
-	SubjectID      int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
-	ContactType    string     `tbl:"tbl_subject_contacts" json:"contact_type"`
-	FirstName      NullString `tbl:"tbl_subject_contacts" json:"first_name"`
-	LastName       NullString `tbl:"tbl_subject_contacts" json:"last_name"`
-	Email          NullString `tbl:"tbl_subject_contacts" json:"email_primary"`
-	EmailConsent   NullBool   `tbl:"tbl_subject_contacts" json:"include_in_email_blasts"`
-	PhoneNumber    NullString `tbl:"tbl_subject_contacts" json:"phone_primary"`
-	PhoneMobile    NullBool   `tbl:"tbl_subject_contacts" json:"phone_primary_mobile"`
-	MailingAddress NullString `tbl:"tbl_subject_contacts" json:"address_street1"`
-	Zip            NullString `tbl:"tbl_subject_contacts" json:"address_zip"`
-	SubjectStatusCombo
+	SubjectID       int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
+	ContactType     string     `tbl:"tbl_subject_contacts" json:"contact_type"`
+	FirstName       NullString `tbl:"tbl_subject_contacts" json:"first_name"`
+	LastName        NullString `tbl:"tbl_subject_contacts" json:"last_name"`
+	Email           NullString `tbl:"tbl_subject_contacts" json:"email_primary"`
+	EmailConsent    NullBool   `tbl:"tbl_subject_contacts" json:"include_in_email_blasts"`
+	PhoneNumber     NullString `tbl:"tbl_subject_contacts" json:"phone_primary"`
+	PhoneMobile     NullBool   `tbl:"tbl_subject_contacts" json:"phone_primary_mobile"`
+	MailingAddress  NullString `tbl:"tbl_subject_contacts" json:"address_street1"`
+	Zip             NullString `tbl:"tbl_subject_contacts" json:"address_zip"`
+	PrefPersContact NullString `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo"`
+	ProtocolID      int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
+	Status          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 }
-
 type RedcapRecordsFromDb struct {
 	ID                     int64      `json:"id" validate:"isdefault"`
 	RecordId               int64      `json:"record_id" validate:"required"`
@@ -121,8 +115,9 @@ type RedcapRecordsFromDb struct {
 	PhoneNumber            NullString `json:"phone_primary"`
 	PhoneMobile            NullBool   `json:"phone_primary_mobile"`
 	PhoneConsent           NullString `json:"consent_phone"`
+	PrefPersContact1       NullString `json:"prefer_contact_participant"`
 	Veteran                NullString `json:"veteran"`
-	Latino                 NullString `json:"hispanic"`
+	Hispanic               NullString `json:"hispanic"`
 	Dob                    NullString `json:"dob"`
 	MailingAddress         NullString `json:"address_street1"`
 	Zip                    NullString `json:"address_zip"`
@@ -136,8 +131,7 @@ type RedcapRecordsFromDb struct {
 	PartnerNumber          NullString `json:"partner_number"`
 	PartnerPhoneMobile     NullBool   `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
-	PrefPersContact1       NullString `json:"pref_pers_contact__1"`
-	PrefPersContact2       NullString `json:"pref_pers_contact__2"`
+	PrefPersContact2       NullString `json:"prefer_contact_partner"`
 	AlzHistory             NullString `json:"ms_dementia_dx"`
 	AlzDescription         NullString `json:"ms_dementia_dx_memo"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
@@ -163,6 +157,7 @@ type RedcapRecordsFromDb struct {
 type RedcapRecordsAccessor interface {
 	GetRecords() ([]RedcapRecords, error)
 	GetDBRecords() ([]RedcapRecordsFromDb, error)
+	InsertRecords(redcapRecords []RedcapRecords) ([]RedcapRecordsFromDb, error)
 	IngestRecords() ([]RedcapRecordsFromDb, error)
 }
 
