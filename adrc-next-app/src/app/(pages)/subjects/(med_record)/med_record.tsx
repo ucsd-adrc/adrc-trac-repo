@@ -69,7 +69,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
   return (
-    <main className="mt-[270px] min-w-[640px] sm:overflow-auto">
+    <main className="min-w-[640px] sm:overflow-auto">
       <div className="my-5 rounded lg:flex">
         <div id="Left Condition Block" className="flex-1 rounded  border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 flex flex-row gap-3">
@@ -216,7 +216,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   className="grid flex-1"
                   inputType="textarea"
                   labelName="procedure_agree_consent_imaging_note"
-                  rows= {1}
+                  rows={1}
                   labelPrompt=""
                   labelStyles="w-[1rem]"
                   defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}

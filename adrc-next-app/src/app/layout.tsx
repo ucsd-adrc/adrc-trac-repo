@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Titlebar from "@/components/ui/titlebar";
 import { Toaster } from "sonner";
-import { DataContextProvider } from '@/contexts/DataContext';
+import { DataContextProvider } from "@/contexts/DataContext";
 import { AuthProvider } from "./contexts";
 import { ModalProvider } from "@/contexts/ModalContext";
 import { CommunicationsLogModal } from "./(pages)/subjects/CommunicationsLogModal";
@@ -27,15 +27,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <DataContextProvider>
             <ContactProvider>
               <PopupProvider>
-              <ProtocolProvider>
-              <ParticipantProvider>
-              <ModalProvider>
-            <Titlebar />
-            <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
-            <CommunicationsLogModal />
-              </ModalProvider>
-              </ParticipantProvider>
-              </ProtocolProvider>
+                <ProtocolProvider>
+                  <ParticipantProvider>
+                    <ModalProvider>
+                      <Titlebar />
+                      <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+                      <CommunicationsLogModal />
+                    </ModalProvider>
+                  </ParticipantProvider>
+                </ProtocolProvider>
               </PopupProvider>
             </ContactProvider>
           </DataContextProvider>
@@ -45,4 +45,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-

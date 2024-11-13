@@ -57,7 +57,7 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : "" 
+                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
                 ""
               }
             />
@@ -336,29 +336,34 @@ export function Subjects({
   } as const;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto">
-      <Header
-        key={currSubject.first_name + currSubject.last_name}
-        currIndex={currIndex}
-        currSubject={currSubject}
-        subjectList={subjectList}
-        setIndex={setIndexState}
-        changeHandler={handleChange}
-      />
-      {/* TODO: make the tabs more intuitive */}
-      {currSubject.id ? (
-        <Navigator<ALLOWED_SUBJECT_TABS>
-          defaultTab={currSubject.id ? "Registry" : ""}
-          tabMappings={SUBJECT_TABS}
-          wipMapping={SUBJECT_TABS_WIP_MAP}
-          className="px-5"
-          selectionClass="p-5"
-          id={currSubject.id}
-          page="Participants"
-        />
-      ) : (
-        ""
-      )}
+    <main className="h-screen min-w-[640px]">
+      <div className="sticky top-16">
+        {/* <div> Testing for sticky behavior</div> */}
+        <div className="">
+          <Header
+            key={currSubject.first_name + currSubject.last_name}
+            currIndex={currIndex}
+            currSubject={currSubject}
+            subjectList={subjectList}
+            setIndex={setIndexState}
+            changeHandler={handleChange}
+          />
+          {/* TODO: make the tabs more intuitive */}
+          {currSubject.id ? (
+            <Navigator<ALLOWED_SUBJECT_TABS>
+              defaultTab={currSubject.id ? "Registry" : ""}
+              tabMappings={SUBJECT_TABS}
+              wipMapping={SUBJECT_TABS_WIP_MAP}
+              className="px-5"
+              selectionClass="p-5"
+              id={currSubject.id}
+              page="Participants"
+            />
+          ) : (
+            ""
+          )}
+        </div>
+      </div>
     </main>
   );
 }
