@@ -182,7 +182,7 @@ function Header({
   );
 }
 
-import { CSVLink } from "react-csv";
+import { convertToCSV } from "@/lib/functions";
 
 export default function Protocols({
   protocollist,
@@ -199,6 +199,7 @@ export default function Protocols({
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
+  const [csvUrl, setCsvUrl] = useState<string>("");
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -214,31 +215,29 @@ export default function Protocols({
     setProtocol(protocolList[currIndex]);
   }, [currIndex, protocolList, setIsReadonlyTab]);
 
-  // Define headers and data for CSV export based on ProtocolData fields
-  const csvHeaders = [
-    { label: "Protocol ID", key: "id" },
-    { label: "Status", key: "status_combo" },
-    { label: "Start Date", key: "start_date" },
-    { label: "End Date", key: "end_date" },
-    { label: "Title", key: "title" },
-    { label: "Abbreviation", key: "abbreviation" },
-    { label: "Primary Contact Staff", key: "primary_contact_staff" },
-    { label: "Primary Investigator", key: "primary_investigator" },
-    { label: "Secondary Investigator", key: "secondary_investigator" },
-  ];
+  useEffect(() => {
+    const csvHeaders =
+      "Protocol ID,Status,Start Date,End Date,Title,Abbreviation,Primary Contact Staff,Primary Investigator,Secondary Investigator\n";
+    const csvData = protocolList.map((protocol) => ({
+      id: protocol.id,
+      status_combo: protocol.status_combo,
+      start_date: protocol.start_date,
+      end_date: protocol.end_date,
+      title: protocol.title,
+      abbreviation: protocol.abbreviation,
+      primary_contact_staff: protocol.primary_contact_staff,
+      primary_investigator: protocol.primary_investigator,
+      secondary_investigator: protocol.secondary_investigator,
+    }));
 
-  // Map `protocolList` data to `csvData` based on `ProtocolData` type
-  const csvData = protocolList.map((protocol) => ({
-    id: protocol.id,
-    status_combo: protocol.status_combo,
-    start_date: protocol.start_date,
-    end_date: protocol.end_date,
-    title: protocol.title,
-    abbreviation: protocol.abbreviation,
-    primary_contact_staff: protocol.primary_contact_staff,
-    primary_investigator: protocol.primary_investigator,
-    secondary_investigator: protocol.secondary_investigator,
-  }));
+    const csvContent = csvHeaders + convertToCSV(csvData);
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    setCsvUrl(url);
+
+    // Clean up the URL object when component unmounts
+    return () => URL.revokeObjectURL(url);
+  }, [protocolList]);
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -277,9 +276,9 @@ export default function Protocols({
         ""
       )}
       <div className="mt-5 px-5">
-        <CSVLink data={csvData} headers={csvHeaders} filename={`protocol_participants_${currProtocol.id}.csv`}>
-          <button className="btn btn-primary">Export Participants to CSV</button>
-        </CSVLink>
+        <a href={csvUrl} download={`protocol_participants_${currProtocol.id}.csv`} className="btn btn-primary">
+          Export Participants to CSV
+        </a>
       </div>
     </main>
   );
