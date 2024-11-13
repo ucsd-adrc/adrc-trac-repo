@@ -1,11 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ENDPOINTS } from "@/app/constants";
-import { DefaultCommunicationsLogData, CommunicationsLogData } from "@/lib/types";
+import { DefaultCommunicationsLogData, CommunicationsLogData, DefaultContactsData } from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useModal } from "@/contexts/ModalContext";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
-  const { toggleIsOpen, setData, setSubjectId } = useModal();
+  const { toggleIsOpen, setData, setContactsInfo, setSubjectId } = useModal();
 
   useEffect(() => {
     setSubjectId(subjectID);
@@ -20,6 +20,18 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
         setData(responseData);
       },
     );
+
+    getDataByID(subjectID, ENDPOINTS.contacts, {
+      ...DefaultContactsData,
+      subject_id: subjectID,
+    }).then((responseData) => {
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsData])) {
+        setData([]);
+        return;
+      }
+
+      setContactsInfo(responseData);
+    });
   }, [subjectID, setData, setSubjectId]);
 
   return (
