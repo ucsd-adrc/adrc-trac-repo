@@ -17,11 +17,9 @@ type Subject struct {
 	LongStatus     NullString `tbl:"tbl_subject" json:"long_status" validate:"omitempty"`
 	RegistryDate   NullDate   `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
 	LongDate       NullDate   `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
-	RegistryId     NullInt64  `tbl:"tbl_subject" json:"registry_id" validate:"omitempty"`
-	LongId         NullInt64  `tbl:"tbl_subject" json:"long_id" validate:"omitempty"`
-	ADRCId         int64      `json:"adrcid" validate:"omitempty"`
+	ADRCLongId     int64      `json:"adrc_long_id" validate:"omitempty"`
 	Initials       NullString `json:"initials" validate:"isdefault"`
-	InformantName  NullString `tbl:"tbl_contacts" json:"informant_name"`
+	InformantName  NullString `tbl:"tbl_contacts" json:"informant_name" validate:"omitempty"`
 }
 
 type SubjectAccessor interface {

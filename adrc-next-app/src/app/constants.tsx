@@ -1,5 +1,8 @@
+import { AuthLevelTypes } from "@/lib/types";
+
 export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
 
+export const SHIB_LOGOUT_URL = `/Shibboleth.sso/Logout?return=${process.env.NEXT_PUBLIC_SHIB_LOGOUT_URL}?target=${process.env.NEXT_PUBLIC_SHIB_REDIRECT_TARGET}`;
 const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL ?? BASE_URL;
@@ -33,8 +36,24 @@ export const ENDPOINTS = {
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
   beata_algorithm_qa: `${BASE_URL}/qry_beata_algorithm`,
-  contacts_log: `${BASE_URL}/contacts_log`,
-  adrcid: `${BASE_URL}/adrcid`,
+  subject_lab_lp_qa: `${BASE_URL}/qry_subject_lab_lp`,
+  subject_lab_mri_qa: `${BASE_URL}/qry_subject_lab_mri`,
+  communications_log: `${BASE_URL}/communications_log`,
+  DWS: `${BASE_URL}/dws`,
+  Protocol_DWS: `${BASE_URL}/subject_referred/dws`,
+  subject_identifier: `${BASE_URL}/subject_identifier`,
+  aduser: `${BASE_URL}/aduser`,
+  qry_subject_lab_pet: `${BASE_URL}/qry_subject_lab_pet`,
+  qry_neuro_not_entered_at_sdsc: `${BASE_URL}/qry_neuro_not_entered_at_sdsc`,
+  qry_old_pending_protocols: `${BASE_URL}/qry_old_pending_protocols`,
+  email_list_active: `${BASE_URL}/qry_emailing_list_active`,
+  email_list: `${BASE_URL}/qry_emailing_list`,
+  email_list_eblasts: `${BASE_URL}/qry_emailing_list_eblasts_ok`,
+  email_list_eblasts_no_long: `${BASE_URL}/qry_emailing_list_eblasts_ok_no_long`,
+  email_list_staff: `${BASE_URL}/qry_emailing_staff`,
+  subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
+  mailing_list_english: `${BASE_URL}/qry_mailing_list`,
+  mailing_list_hispanic: `${BASE_URL}/qry_mailing_list_hispanic`,
 } as const;
 
 export const COMBOS = {
@@ -83,18 +102,73 @@ export const COMBOS = {
   clinical_impression_options: "combo_clinical_impression_options",
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
+  education_level: "combo_education_level",
+  type_of_contact_email: "combo_communications_log_type_of_contact_email",
+  type_of_contact_phone: "combo_communications_log_type_of_contact_phone",
+  type_of_contact_other: "combo_communications_log_type_of_contact_other",
+  spoke_to: "combo_communications_log_spoke_to",
+  regarding: "combo_communications_log_regarding",
+  outcome_email: "combo_communications_log_outcome_email",
+  outcome_phone: "combo_communications_log_outcome_phone",
+  outcome_other: "combo_communications_log_outcome_other",
 } as const;
 
 export const MAIN_PAGES = {
   Home: "/",
   Protocols: "/protocols",
-  Subjects: "/subjects",
+  Participants: "/subjects",
   "Professional Contacts": "/staff",
-  "Subject Reports": "/subject-reports",
+  "Participant Reports": "/subject-reports",
   Administration: ADMIN_URL!,
 } as const;
 
 export type ALLOWED_MAIN_PAGES = keyof typeof MAIN_PAGES;
+
+export const AUTH_RESTRICTED_PAGES: Record<AuthLevelTypes, ALLOWED_MAIN_PAGES[]> = {
+  admin: [],
+  staff: ["Administration"],
+  affiliate: ["Administration", "Participant Reports", "Participants"],
+};
+
+export const SUBJECT_TABS_WIP_MAP = {
+  "": false,
+  Contacts: false,
+  Demographics: false,
+  "Medical Hx": false,
+  "Cognitive Profile": false,
+  Registry: false,
+  Longitudinal: false,
+  Procedure: false,
+  "Protocols Assigned": false,
+  Recruitment: false,
+} as const;
+
+export type ALLOWED_SUBJECT_TABS = keyof typeof SUBJECT_TABS_WIP_MAP;
+
+export const PROTOCOL_TABS = ["", "Protocol Participants", "Protocol Info"] as const;
+
+export type ALLOWED_PROTOCOL_TABS = (typeof PROTOCOL_TABS)[number];
+
+// Type for mapping Pages to list of Tabs that should be readonly
+// Enforce "Subjects" to list Subject tabs
+// Enforce "Protocols" to list Protocol tabs
+type ReadonlyTabsMap = {
+  [k in ALLOWED_MAIN_PAGES]?: k extends "Participants"
+    ? ALLOWED_SUBJECT_TABS[]
+    : k extends "Protocols"
+      ? ALLOWED_PROTOCOL_TABS[]
+      : never;
+};
+
+// Map AuthLevel to tabs that should be limited to readonly under each page
+export const AUTH_READONLY_TABS: Record<AuthLevelTypes, ReadonlyTabsMap> = {
+  affiliate: {
+    Protocols: ["Protocol Info"],
+    Participants: ["Longitudinal", "Protocols Assigned"],
+  },
+  staff: {},
+  admin: {},
+};
 
 export const ENUM_YES_NO = {
   0: "No",
@@ -471,6 +545,17 @@ export const CHECK_STATUS_REGISTRY_MAP = ({
 
 export const CHECK_STATUS_REGISTRY_NON_ADRC_AUTOPSY_MAP = ({ non_adc_autopsy }: { non_adc_autopsy: boolean }) => ({
   non_adc_autopsy: { label: "non-ADRC Autopsy", checked: non_adc_autopsy },
+});
+
+export const CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP = ({
+  has_diff_mailing_address,
+}: {
+  has_diff_mailing_address: boolean;
+}) => ({
+  has_different_mailing_address: {
+    label: "",
+    checked: has_diff_mailing_address,
+  },
 });
 
 export const LANGUAGES = ["English", "Spanish", "Bilingual"] as const;
@@ -876,124 +961,5 @@ export const REG_CHECKS = {
   moca_mis: "^(\\d|1[012345])$",
   mmse: "^([12]?\\d|30)$",
   moca: "^([12]?\\d|30)$",
-  education_level: "^(1?\\d|20)$",
-};
-
-export const SHIB_MOCK_DATA = {
-  expiration: 90,
-  client_address: "23.125.121.34",
-  protocol: "urn:oasis:names:tc:SAML:2.0:protocol",
-  identity_provider: "urn:mace:incommon:ucsd.edu",
-  authn_instant: "2024-06-04T22:52:21.448Z",
-  authncontext_class: "urn:mace:ucsd.edu:sso:ad",
-  attributes: [
-    {
-      name: "ADUSERNAME",
-      values: ["somemail"],
-    },
-    {
-      name: "DEPARTMENTCODES",
-      values: ["000170"],
-    },
-    {
-      name: "DEPARTMENTNAMES",
-      values: ["SAN DIEGO SUPERCOMPUTER"],
-    },
-    {
-      name: "DIRECTORY_EMAIL",
-      values: ["somemail@ucsd.edu"],
-    },
-    {
-      name: "DISTINGUISHEDNAME",
-      values: ["CN=somemail,OU=Users,OU=ITS,OU=SDSC,DC=AD,DC=UCSD,DC=EDU"],
-    },
-    {
-      name: "EID",
-      values: ["12314"],
-    },
-    {
-      name: "EMPLOYEE_STATUS",
-      values: ["A"],
-    },
-    {
-      name: "FIDREF",
-      values: ["123456"],
-    },
-    {
-      name: "FIRST_NAME",
-      values: ["John"],
-    },
-    {
-      name: "FULL_NAME",
-      values: ["DOE, JOHN JOE"],
-    },
-    {
-      name: "HIRE_DATE",
-      values: ["2022-01-01"],
-    },
-    {
-      name: "HOME_DEPT_CODE",
-      values: ["000170"],
-    },
-    {
-      name: "HOME_DEPT_DESC",
-      values: ["CACSE"],
-    },
-    {
-      name: "LAST_NAME",
-      values: ["Doe"],
-    },
-    {
-      name: "LONG_EMAIL",
-      values: ["somemail@ucsd.edu"],
-    },
-    {
-      name: "MAIL_CODE",
-      values: ["0505"],
-    },
-    {
-      name: "MIDDLE_NAME",
-      values: ["Joe"],
-    },
-    {
-      name: "NETWORKUSERID",
-      values: ["somemail"],
-    },
-    {
-      name: "PHONE",
-      values: ["8585555555"],
-    },
-    {
-      name: "PID",
-      values: ["A1111111"],
-    },
-    {
-      name: "RACFID",
-      values: ["SOMEID"],
-    },
-    {
-      name: "SIDREF",
-      values: ["123456"],
-    },
-    {
-      name: "TITLE",
-      values: ["Job Title"],
-    },
-    {
-      name: "UCNETID",
-      values: ["1234578"],
-    },
-    {
-      name: "UCPATH_EMPLID",
-      values: ["123452"],
-    },
-    {
-      name: "UCPATH_HR_STATUS",
-      values: ["A"],
-    },
-    {
-      name: "mail",
-      values: ["somemail@ucsd.edu"],
-    },
-  ],
+  education_level: "^(0|[1-9]\\d*)$",
 };

@@ -16,12 +16,13 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
-import { COMBOS, ENDPOINTS } from "@/app/constants";
+import { ALLOWED_PROTOCOL_TABS, COMBOS, ENDPOINTS } from "@/app/constants";
 import { generateChangeHandler, generateSearchHandler, getProtocolSearchName } from "@/lib/functions";
 import { useIndexState, useComboData } from "@/lib/hooks";
 import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
+import { useAuthContext } from "@/app/contexts";
 
 function Header({
   currIndex,
@@ -38,11 +39,16 @@ function Header({
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
+  const { authLevel, authorized_protocol_ids } = useAuthContext();
+
   // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
       <datalist id="protocolSearchList">
-        {protocolList.map((protocol) => (
+        {(authLevel === "affiliate"
+          ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
+          : protocolList
+        ).map((protocol) => (
           <option
             key={protocol.id}
             value={getProtocolSearchName(protocol)}
@@ -55,7 +61,7 @@ function Header({
         ))}
       </datalist>
     ),
-    [protocolList],
+    [authLevel, protocolList, authorized_protocol_ids],
   );
 
   // handle search for protocol title
@@ -128,7 +134,7 @@ function Header({
 
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-1 flex-row gap-2">
+      <div className="flex w-1/2 flex-1 flex-row gap-2">
         <FormField
           readOnly
           inputType="number"
@@ -136,18 +142,8 @@ function Header({
           labelPrompt="Protocol ID"
           labelStyles="text-sm"
           inputStyles="text-sm"
-          className="grid flex-1 gap-1"
+          className="grid flex-1 gap-1 pr-1"
           defaultValue={currProtocol.id}
-        />
-        <FormField
-          readOnly
-          inputType="number"
-          labelName="prof_id"
-          labelPrompt="Prof ID"
-          className="grid flex-1 gap-1"
-          labelStyles="text-sm"
-          inputStyles="text-sm"
-          onChange={changeHandler}
         />
       </div>
       <div className="flex flex-1 flex-row gap-2">
@@ -169,6 +165,7 @@ function Header({
           labelStyles="text-sm"
           inputStyles="text-sm"
           onChange={changeHandler}
+          overrideReadonly={authLevel === "admin"}
         />
       </div>
     </div>
@@ -199,6 +196,7 @@ export default function Protocols({
   const [protocolList, setProtocolList] = useState(protocollist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
+  const { setIsReadonlyTab } = useAuthContext();
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -210,26 +208,26 @@ export default function Protocols({
   );
 
   useEffect(() => {
-    console.log(protocolList[currIndex]);
+    if (!protocolList[currIndex].id) setIsReadonlyTab(false);
     setProtocol(protocolList[currIndex]);
-  }, [currIndex, protocolList]);
+  }, [currIndex, protocolList, setIsReadonlyTab]);
 
-  const PROTOCOL_TABS = {
+  const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
     "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
-    "Protocol Subjects": () => (
+    "Protocol Participants": () => (
       <ProtocolSubjects
         protocol_id={currProtocol.id}
         currProtocol={currProtocol}
         subjectList={subjectList}
+        staffList={staffList}
         key={currProtocol.id}
       />
     ),
   } as const;
-  type ALLOWED_PROTOCOL_TABS = keyof typeof PROTOCOL_TABS;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto relative">
+    <main className="relative min-w-[640px] sm:overflow-auto">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
@@ -245,6 +243,7 @@ export default function Protocols({
           tabMappings={PROTOCOL_TABS}
           className="px-5"
           selectionClass="mt-5 p-5"
+          page="Protocols"
         />
       ) : (
         ""

@@ -1,34 +1,54 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
+import { useAuthContext } from "@/app/contexts";
+import { ALLOWED_MAIN_PAGES, AUTH_READONLY_TABS } from "@/app/constants";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
+  reloadTab,
   tabMappings,
+  wipMapping,
   className,
   tabClasses,
   currTabClass,
   selectionClass,
   setReload,
   isContactsTab,
+  setContactType,
   id,
+  page,
 }: {
   defaultTab: ALLOWED_TABS;
+  reloadTab?: string;
   tabMappings: { [key in ALLOWED_TABS]: () => React.ReactNode };
+  wipMapping?: { [key in ALLOWED_TABS]: boolean };
   className?: HTMLProps<HTMLElement>["className"];
   tabClasses?: HTMLProps<HTMLElement>["className"];
   currTabClass?: HTMLProps<HTMLElement>["className"];
   selectionClass?: HTMLProps<HTMLElement>["className"];
   setReload?: Dispatch<SetStateAction<boolean>>;
   isContactsTab?: boolean;
+  setContactType?: Dispatch<SetStateAction<string>>;
   id?: number;
+  page?: ALLOWED_MAIN_PAGES;
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
-  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs);
+  const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs, reloadTab);
+
+  // set readonly auth context based off authLevel, page, and tab
+  const { authLevel, setIsReadonlyTab } = useAuthContext();
+
+  useEffect(() => {
+    if (page) {
+      const readonlyTabs = (AUTH_READONLY_TABS[authLevel][page] ?? []) as string[];
+      setIsReadonlyTab(readonlyTabs.includes(currTab));
+    }
+  }, [authLevel, currTab, page, setIsReadonlyTab]);
 
   const setTab = (tab: string) => {
     setCurrTab(tab);
@@ -41,7 +61,11 @@ export default function Navigator<ALLOWED_TABS extends string>({
     tabClasses,
     isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
-  className = cn("flex bg-charcoal fixed mt-[14rem] h-[40px] w-full left-0 right-0", className ? className : " ");
+  className = cn(
+    "flex bg-charcoal z-20",
+    page ? "fixed mt-[14rem] h-[40px] w-full left-0 right-0" : "",
+    className ? className : " ",
+  );
   currTabClass = cn(
     currTabClass,
     "border-b-pearl",
@@ -52,7 +76,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 
   return (
     <section>
-        <ul className={className}>
+      <ul className={className}>
         {Object.keys(tabMappings)
           .filter((tab) => tab)
           .map((tab) => (
@@ -63,9 +87,13 @@ export default function Navigator<ALLOWED_TABS extends string>({
                 className="w-full truncate"
                 onClick={() => {
                   setTab(tab);
+                  if (isContactsTab) {
+                    setContactType!(tab);
+                    setReload!(false);
+                  }
                 }}
               >
-                {tab}
+                {`${wipMapping && wipMapping[tab as ALLOWED_TABS] ? "⚠️" : ""} ${tab}`}
               </button>
             </li>
           ))}

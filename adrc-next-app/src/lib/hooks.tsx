@@ -173,10 +173,17 @@ export function useChangeHandler<Data extends { id: number }>(
     }
 
     // use spread operator to deep copy, modifying the changed field
-    const newData = {
-      ...data,
-      [fieldname]: newVal,
-    };
+    const newData =
+      params && params.extraField
+        ? {
+            ...data,
+            [fieldname]: newVal,
+            [params.extraField]: newVal,
+          }
+        : {
+            ...data,
+            [fieldname]: newVal,
+          };
 
     // conditionally generate a POST/PATCH request
     const request = new Request(
@@ -186,7 +193,13 @@ export function useChangeHandler<Data extends { id: number }>(
         headers: {
           "Content-Type": "application/json",
         },
-        body: data.id ? JSON.stringify({ [fieldname]: newVal }) : JSON.stringify(newData),
+        body: data.id
+          ? JSON.stringify(
+              params && params.extraField
+                ? { [fieldname]: newVal, [params.extraField]: newVal }
+                : { [fieldname]: newVal },
+            )
+          : JSON.stringify(newData),
       },
     );
 
@@ -224,6 +237,63 @@ export function useChangeHandler<Data extends { id: number }>(
 }
 
 /**
+ * Custom hook that handles post request for Professional Contacts page and -----.
+ *
+ * @template Data - The type of data being handled by the hook.
+ * @param initialData - The data to initialize Internal data state to.
+ * @param endpoint - The endpoint for making API requests.
+ * @returns - [data, setData, postHandler]
+ */
+
+export function usePostHandler<Data extends { id?: number }>(
+  initialData: Data,
+  endpoint: string,
+): [Data, Dispatch<SetStateAction<Data>>, (apiData: Data) => Promise<Data>] {
+  const [data, setData] = useState(initialData);
+
+  const postHandler = async (apiData: Data): Promise<Data> => {
+    const request = new Request(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(apiData),
+    });
+
+    try {
+      const res = await fetch(request);
+
+      if (!res.ok) {
+        console.error(`${res.status} ${res.statusText} - failed ${request.method} request [${request.body}]`);
+        throw new Error(`Failed to POST data: ${res.statusText}`);
+      } else {
+        console.log(`${res.status} ${res.statusText} - successful ${request.method} request [${request.body}]`);
+      }
+
+      const responseData = await res.json();
+
+      if (responseData.id) {
+        const newData = {
+          ...apiData,
+          id: (responseData as { id: number }).id,
+        };
+        setData(newData);
+
+        return newData;
+      } else {
+        console.error(`Unexpected responseData format: ${JSON.stringify(responseData)}`);
+        throw new Error("Unexpected response data format");
+      }
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  };
+
+  return [data, setData, postHandler];
+}
+
+/**
  * Custom hook that manages the state of an index value and updates the URL query parameter.
  *
  * @template Data - The type of the data object (must contains an `id` property).
@@ -254,9 +324,14 @@ export function useIndexState<Data extends { id: number }>(
  *
  * @param defaultTab - The default tab value.
  * @param allowedTabs - An array of allowed tab values.
+ * @param reloadTab - (Optional) The tab loaded after reload
  * @returns A tuple containing the current tab value and a function to update the tab value.
  */
-export function useTabState(defaultTab: string, allowedTabs: string[]): [string, Dispatch<SetStateAction<string>>] {
+export function useTabState(
+  defaultTab: string,
+  allowedTabs: string[],
+  reloadTab?: string,
+): [string, Dispatch<SetStateAction<string>>] {
   const router = useRouter();
   const searchParams = new URLSearchParams(useSearchParams().toString());
 
@@ -265,7 +340,7 @@ export function useTabState(defaultTab: string, allowedTabs: string[]): [string,
   const [tab, setTab] = useState(initialTab);
 
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", String(value));
+    searchParams.set("tab", reloadTab ? reloadTab : String(value));
     router.push(`?${searchParams.toString()}`);
     setTab(value);
   };

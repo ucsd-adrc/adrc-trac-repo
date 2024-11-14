@@ -7,9 +7,8 @@ import { AddendumData, DefaultAddendumData } from "@/lib/types";
 import AddenumPDF from "@/components/pdfs/ADRCContactInformation";
 
 export function AddendumButton({ subject_id }: { subject_id: number }) {
-  const current_datestr = new Date().toLocaleDateString().replace(/\//g, "-");
   const [data, setData] = useState<AddendumData>(DefaultAddendumData);
-  const filename = `Addendum_${current_datestr}.pdf`;
+  const filename = `Addendum_${data.adrc_long_id}_${null}.pdf`;
 
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.addendum, DefaultAddendumData).then((responseData) => setData(responseData[0]));
@@ -22,7 +21,7 @@ export function AddendumButton({ subject_id }: { subject_id: number }) {
           // Conditionally render based on loading state
           <section id="PrintButtons" className="flex justify-start">
             <button className="btn btn-padding self-end">
-              {loading ? "Loading document..." : "Print Addendum Report"}
+              {loading ? "Loading document..." : "Print A1 Addendum"}
             </button>
           </section>
         )}

@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/app/contexts";
 import { parseChange } from "@/lib/functions";
 import { PencilSquareIcon, XCircleIcon, CheckCircleIcon, TrashIcon } from "@heroicons/react/24/solid";
 import { CellContext, NoInfer, RowData } from "@tanstack/react-table";
@@ -22,6 +23,7 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
   } = table.options.meta!;
   const data = row.original;
   const rowNo = row.index + 1;
+  const { isReadonlyTab } = useAuthContext();
 
   const handleEditEvent = (e: MouseEvent<HTMLButtonElement>) => {
     if (e.currentTarget.name === "edit") {
@@ -134,11 +136,12 @@ export const EditCell = <TData extends RowData & { id: number }, TValue>({
       ) : (
         <>
           <button
-            className="border px-3 hover:text-green-500"
+            className="border px-3 hover:enabled:text-green-500 disabled:text-slate-300"
             aria-label="Edit"
             name="edit"
             type="button"
             onClick={handleEditEvent}
+            disabled={isReadonlyTab}
           >
             <PencilSquareIcon className="h-5" />
           </button>
@@ -185,17 +188,21 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
       disabled={disabled}
       title={labelName + rowIndex}
       name={labelName}
+      id={labelName + rowIndex}
       className={inputStyles}
-      defaultValue={value as string}
+      value={byID ? Number(value) : (value as string)}
       onChange={tableStateHandler}
     >
+      <option selected={!value} disabled>
+        -- please select an option --
+      </option>
       {Object.entries(options!).map(([id, val], _) => (
         <option key={id} value={byID ? Number(id) : val}>
           {val}
         </option>
       ))}
       {!Object.values(options!).includes(value as string) && (
-        <option hidden value={value as string}>
+        <option hidden value={byID ? 0 : (value as string)}>
           {value as string}
         </option>
       )}

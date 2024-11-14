@@ -5,8 +5,6 @@ import DataTable from "@/components/ui/DataTable";
 import { useEffect, useMemo, useState, useContext } from "react";
 import { COMBOS, ENDPOINTS, CHECK_OPTIONS_EXCLUDE_MAP } from "@/app/constants";
 import {
-  DefaultContactsLogData,
-  ContactsLogData,
   DefaultMedRecordData,
   DefaultRecruitmentInfoData,
   MedRecordData,
@@ -15,80 +13,20 @@ import {
 } from "@/lib/types";
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
-import { ContactsLogColumns, MedicalRecordsColumns } from "@/app/columns";
-import { PDFDownloadLink } from "@react-pdf/renderer";
+import { MedicalRecordsColumns } from "@/app/columns";
+import dynamic from "next/dynamic";
+const PDFDownloadLink = dynamic(
+  () => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink),
+  {
+    ssr: false,
+    loading: () => <p>Loading...</p>,
+  },
+);
 import ParticipantReport from "./ParticipantReport";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";
+import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
-import { ContactsLogPopup } from "./contactsLogPopup";
-import { useShibContext } from "@/app/contexts";
-
-export function ContactsButton({ subjectID }: { subjectID: number }) {
-  const [open, setOpen] = useState(false);
-  const [contactsLogData, setContactsLogData] = useState<ContactsLogData[]>([]);
-  const [defaultContactsLogData, setDefaultContactsLogData] = useState<ContactsLogData>(DefaultContactsLogData);
-  const { shibData } = useShibContext();
-
-  useEffect(() => {
-    const attributes = shibData ? (shibData["attributes"] ? shibData["attributes"] : []) : [];
-    for (let att of attributes) {
-      if (att.name === "ADUSERNAME") {
-        setDefaultContactsLogData({ ...defaultContactsLogData, username: att.values[0] });
-        break;
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    getDataByID<ContactsLogData>(subjectID, ENDPOINTS.contacts_log, DefaultContactsLogData).then((responseData) => {
-      // getDataByID returns defaultData if response is empty (useful for form pages)
-      // empty results should be displayed as such by tables though
-      if (JSON.stringify(responseData) === JSON.stringify([DefaultContactsLogData])) {
-        setContactsLogData([]);
-        return;
-      }
-
-      // do a deep copy to ensure states track separate references
-      setContactsLogData(responseData);
-    });
-  }, [subjectID, open]);
-
-  return (
-    <div>
-      <button className="btn btn-padding w-full text-sm" onClick={() => setOpen(true)}>
-        Communications Log
-      </button>
-
-      {open && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center">
-          <div className="flex w-fit flex-col items-stretch space-y-3 rounded-md bg-[#DCD2B4] p-4 shadow-lg">
-            <div className="flex flex-row">
-              <div className="w-8"></div>
-              <div className="flex grow flex-col items-center">
-                <h2> Communications Log </h2>
-              </div>
-              <button title="close" className="self-end rounded-3xl text-black " onClick={() => setOpen(false)}>
-                {" "}
-                <XMarkIcon className="h-8" />{" "}
-              </button>
-            </div>
-
-            <DataTable<ContactsLogData>
-              initialData={contactsLogData}
-              columns={ContactsLogColumns()}
-              editable={true}
-              endpoint={ENDPOINTS.contacts_log}
-              component={ContactsLogPopup}
-              subjectID={subjectID}
-              defaultData={defaultContactsLogData}
-            />
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function Recruitments({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
@@ -103,9 +41,14 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
       ...DefaultRecruitmentInfoData,
       subject_id: subjectID,
     }).then((recInfo) => setRecruitmentData(recInfo[0]));
+
+    getDataByID(subjectID, ENDPOINTS.participant, DefaultParticipantReportData).then((participantData) =>
+      setData(participantData[0]),
+    );
   }, [setRecruitmentData, subjectID]);
 
-  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData);
+  const params = useMemo(() => ({ queryBy: "subject" }), []);
+  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData, params);
 
   const clinicianSearchList = useMemo(
     () =>
@@ -133,17 +76,18 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     [staffList],
   );
 
-  // for temp popup
   const popupParams: {
+    togglePopup?: (show: boolean) => void;
+    subjectID: number;
     clinicianDropdown: { [key: number]: string };
-  } = { clinicianDropdown: clinicianIdSearchList };
-
-  const contactsBtn = <ContactsButton subjectID={subjectID} />;
+    params: { queryBy: string };
+  } = { subjectID: subjectID, clinicianDropdown: clinicianIdSearchList, params: params };
+  const communicationsLogBtn = <CommunicationsLogButton subjectID={subjectID} />;
 
   const downloadFaxSheet = () => {
     const fileName = "2024-Template_Fax_Cover_Sheet.docx";
 
-    const filePath = `/adrc-next-app/src/app/(pages)/subjects/(recruitments)/${fileName}`;
+    const filePath = `/${fileName}`;
 
     const a = document.createElement("a");
     a.href = filePath;
@@ -157,7 +101,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     <div className="preview-report-btn-container self-end">
       <PDFDownloadLink
         document={<ParticipantReport subject_id={subjectID} data={data} />}
-        fileName="rpt_coversheet.pdf"
+        fileName={`rpt_${data.adrc_long_id}_${data.yr_in_study}.pdf`}
       >
         <button className="btn btn-padding self-end">
           Participant
@@ -264,7 +208,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
             />
           </div>
           <div id="previewInfo" className="grid">
-            {contactsBtn}
+            {communicationsLogBtn}
             {previewReportBtn}
           </div>
         </div>
@@ -333,6 +277,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           subjectID={subjectID}
           component={RecruitmentPopUp}
           componentParams={popupParams}
+          usePopup={true}
         />
       </section>
     </div>

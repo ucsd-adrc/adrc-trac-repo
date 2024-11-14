@@ -17,8 +17,11 @@ import { EditCell } from "./Cells";
 import { PopUp } from "./PopUp";
 import React from "react";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
+import { useAuthContext } from "@/app/contexts";
+import { useRouter } from "next/navigation";
+import { usePopupContext } from "@/contexts/PopupContext";
 
-export default function DataTable<TData extends { id: number }>({
+export default function DataTable<TData extends { id: number; valid?: boolean }>({
   initialData,
   columns,
   endpoint,
@@ -31,6 +34,10 @@ export default function DataTable<TData extends { id: number }>({
   readonlyRowDeterminer,
   usePopup,
   customAddHoverText,
+  redirectTo,
+  hasRequiredFields,
+  hasDateTimeLocal,
+  customTableHeaderStyle,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -43,8 +50,15 @@ export default function DataTable<TData extends { id: number }>({
   componentParams?: any;
   usePopup?: boolean;
   readonlyRowDeterminer?: (data: TData) => boolean;
-  customAddHoverText?: string,
+  customAddHoverText?: string;
+  redirectTo?: string;
+  hasRequiredFields?: boolean;
+  hasDateTimeLocal?: boolean;
+  customTableHeaderStyle?: string;
 }) {
+  const router = useRouter();
+  const { openPopup, setOpenPopup } = usePopupContext();
+
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -61,6 +75,9 @@ export default function DataTable<TData extends { id: number }>({
   // * serverData - tracks state of ColumnData within the database
   const [localData, setLocalData] = useState<TData[]>([]);
   const [serverData, setServerData] = useState<TData[]>([]);
+
+  // useAuthContext to decide whether to disable the edit/add buttons
+  const { isReadonlyTab } = useAuthContext();
 
   // Refresh data when initialData changes
   // - relies on encapsulating component to handle API calls for data refresh
@@ -205,6 +222,13 @@ export default function DataTable<TData extends { id: number }>({
   //sets the add button's hover text to a custom value if one is declared, if none declared then set to default "add row"
   const addButtonHoverText = customAddHoverText == undefined ? "add row" : customAddHoverText;
 
+  useEffect(() => {
+    if (openPopup) {
+      setShowPopup(true);
+      setOpenPopup(false);
+    }
+  }, [showPopup]);
+
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
     <div
@@ -218,7 +242,7 @@ export default function DataTable<TData extends { id: number }>({
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="whitespace-nowrap py-1"
+                  className={customTableHeaderStyle ? customTableHeaderStyle : "whitespace-nowrap py-1"}
                   style={{ ...getCommonPinningStyles(header.column) }}
                 >
                   {header.isPlaceholder ? null : (
@@ -242,12 +266,18 @@ export default function DataTable<TData extends { id: number }>({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map((row) => (
-            <TableRow ref={rowRef} key={row.id + editedRows[row.id] + row.original.id} className="hover:bg-slate-200">
+            <TableRow
+              ref={rowRef}
+              key={row.id + editedRows[row.id] + row.original.id}
+              className={
+                row.original.valid != undefined && !row.original.valid ? "bg-red-200" : "" + " hover:bg-slate-200"
+              }
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id + cell.getValue()}
                   className="whitespace-nowrap py-1"
-                  style={{ ...getCommonPinningStyles(cell.column) }}
+                  style={{ ...getCommonPinningStyles(cell.column), maxWidth: cell.column.columnDef.size }}
                 >
                   {!readonlyRowDeterminer || cell.column.id !== "edit" || !readonlyRowDeterminer(row.original) ? (
                     flexRender(cell.column.columnDef.cell, cell.getContext())
@@ -287,7 +317,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="first"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.setPageIndex(0)}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {"<<"}
               </button>
@@ -296,7 +326,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="previous"
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.previousPage()}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {"< "}
               </button>
@@ -305,7 +335,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="next"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.nextPage()}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {" >"}
               </button>
@@ -314,7 +344,7 @@ export default function DataTable<TData extends { id: number }>({
                 title="last"
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                className="px-4 py-1 hover:bg-slate-50 disabled:text-slate-300"
+                className="px-4 py-1 hover:enabled:bg-slate-50 disabled:text-slate-300"
               >
                 {">>"}
               </button>
@@ -324,9 +354,16 @@ export default function DataTable<TData extends { id: number }>({
         {editable && (
           <button
             type="button"
-            title= {addButtonHoverText}
-            onClick={() => setShowPopup(true)}
-            className="rounded border p-1 px-4 hover:bg-slate-50"
+            title={addButtonHoverText}
+            disabled={isReadonlyTab}
+            onClick={() => {
+              if (redirectTo) {
+                router.push(redirectTo);
+              } else {
+                setShowPopup(true);
+              }
+            }}
+            className="rounded border p-1 px-4 hover:enabled:bg-slate-50 disabled:text-slate-300"
           >
             +
           </button>
@@ -342,6 +379,8 @@ export default function DataTable<TData extends { id: number }>({
             component={component}
             componentParams={componentParams}
             toggleEdit={table.options.meta!.toggleRowEdit}
+            hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
+            hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
           />
         )}
       </div>

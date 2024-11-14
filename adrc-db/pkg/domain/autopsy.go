@@ -6,7 +6,7 @@ import (
 
 type Autopsy struct {
 	ID                  int64      `json:"id" validate:"isdefault"`
-	AdrcId              NullInt64  `json:"adrcid"`
+	AdrcLongId          NullInt64  `json:"adrc_long_id"`
 	FirstName           string     `json:"first_name" validate:"required"`
 	MiddleName          NullString `json:"middle_name"`
 	LastName            string     `json:"last_name" validate:"required"`
@@ -19,11 +19,11 @@ type Autopsy struct {
 	ContactLastName     NullString `json:"contact_last_name"`
 	ContactType         NullString `json:"contact_type"`
 	ContactRelationship NullString `json:"relationship_with_subject"`
-	AddressStreet1      NullString `json:"address_street1"`
-	AddressStreet2      NullString `json:"address_street2"`
-	AddressCity         NullString `json:"address_city"`
-	AddressState        NullString `json:"address_state"`
-	AddressZip          NullString `json:"address_zip"`
+	AddressStreet1      NullString `json:"mailing_address_street1"`
+	AddressStreet2      NullString `json:"mailing_address_street2"`
+	AddressCity         NullString `json:"mailing_address_city"`
+	AddressState        NullString `json:"mailing_address_state"`
+	AddressZip          NullString `json:"mailing_address_zip"`
 	TimeDied            NullString `json:"time_died" validate:"omitempty"`
 	CauseOfDeath        NullString `json:"cause_of_death" validate:"omitempty"`
 	WhereDied           NullString `json:"where_died" validate:"omitempty"`

@@ -10,8 +10,8 @@ import { MedRecordData } from "@/lib/types";
 export const RecruitmentPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: MedRecordData;
-  protocolList: { [key: number]: string };
-}> = ({ changeHandler, rowData, protocolList }) => {
+  clinicianDropdown: { [key: number]: string };
+}> = ({ changeHandler, rowData, clinicianDropdown }) => {
   const comboTableNames = useMemo(
     () => [COMBOS.scanner_availability, COMBOS.scanner_type, COMBOS.scanner_location, COMBOS.yes_no],
     [],
@@ -22,15 +22,16 @@ export const RecruitmentPopUp: React.FC<{
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex flex-col gap-3 rounded border border-black bg-white p-4">
         <div className="flex flex-row gap-5">
-          <FormField
-            inputType="text"
-            labelName="clinicianName"
+          <Dropdown
+            labelName="staff_id"
             labelPrompt="Name"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.}
+            datalist={clinicianDropdown}
+            defaultValue={rowData.staff_id}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            byID
           />
         </div>
 
@@ -40,7 +41,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="organization"
             labelPrompt="Organization"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.scan_available}
+            defaultValue={rowData.organization}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -54,7 +55,7 @@ export const RecruitmentPopUp: React.FC<{
             labelPrompt="Department"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            // defaultValue={rowData.scanned_date}
+            defaultValue={rowData.department}
             onBlur={changeHandler}
             className="flex flex-1"
           />
@@ -66,7 +67,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="tel_primary"
             labelPrompt="Telephone"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.combo_scanner_type}
+            defaultValue={rowData.tel_primary}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -79,7 +80,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="fax_primary"
             labelPrompt="Fax"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.combo_scanner_location}
+            defaultValue={rowData.fax_primary}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -91,7 +92,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="request_date"
             labelPrompt="Request Date"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.vmri_analyzed}
+            defaultValue={rowData.request_date}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -104,7 +105,7 @@ export const RecruitmentPopUp: React.FC<{
             labelName="response_date"
             labelPrompt="Response Date"
             labelStyles="w-[13rem] text-sm"
-            // defaultValue={rowData.vmri_analyzed}
+            defaultValue={rowData.response_date}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
@@ -117,7 +118,7 @@ export const RecruitmentPopUp: React.FC<{
             labelPrompt="Request Note"
             labelStyles="w-[13rem] text-sm"
             inputStyles="text-sm border shadow-sm"
-            // defaultValue={rowData.notes}
+            defaultValue={rowData.request_note}
             onBlur={changeHandler}
             className="flex flex-1"
           />

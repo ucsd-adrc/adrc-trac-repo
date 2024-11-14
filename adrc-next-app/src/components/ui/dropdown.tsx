@@ -1,4 +1,5 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
+import { useAuthContext } from "@/app/contexts";
 import React, { ChangeEventHandler, HTMLProps } from "react";
 
 export default function Dropdown({
@@ -12,6 +13,9 @@ export default function Dropdown({
   defaultValue = "",
   byID = false,
   onChange,
+  alertCheck = true,
+  alertMessage,
+  disabled = false,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -23,7 +27,12 @@ export default function Dropdown({
   defaultValue?: string | number | readonly string[];
   byID?: boolean;
   onChange?: ChangeEventHandler;
+  alertCheck?: boolean;
+  alertMessage?: string;
+  disabled?: boolean;
 }): React.JSX.Element {
+  const { isReadonlyTab } = useAuthContext();
+
   return (
     <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
@@ -32,15 +41,19 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
+        disabled={isReadonlyTab || disabled}
         className={
           "h-6 min-w-0 flex-1 truncate" +
           " " +
           (inputStyles ? inputStyles : "") +
           " " +
+          (alertCheck ? "" : "border-2 border-red-500 bg-red-200 ") +
+          " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
             : "")
         }
+        title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
         value={byID ? Number(defaultValue) : defaultValue}
         onChange={onChange}

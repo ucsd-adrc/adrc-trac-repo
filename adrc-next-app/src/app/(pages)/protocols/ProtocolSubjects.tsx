@@ -1,23 +1,28 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { SubjectData, ProtocolData, DefaultSubjReferredData, SubjReferredData } from "@/lib/types";
+import { SubjectData, ProtocolData, DefaultSubjReferredData, SubjReferredData, StaffData } from "@/lib/types";
 import { ProtocolSubjectColumns } from "@/app/columns";
 import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks";
+import { getClinicianName } from "@/lib/functions";
 import { useMemo, useState, useEffect } from "react";
 import { ProtocolSubjectsPopUp } from "./ProtocolSubjectsPopUp";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/solid";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import { useProtocolContext } from "@/contexts/ProtocolContext";
+import { usePopupContext } from "@/contexts/PopupContext";
 
 export function ProtocolSubjects({
   protocol_id,
   currProtocol,
   subjectList,
+  staffList,
 }: {
   protocol_id: number;
   currProtocol: ProtocolData;
   subjectList: SubjectData[];
+  staffList: StaffData[];
 }) {
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
   const tableData = useTableData<SubjReferredData>(
@@ -27,22 +32,45 @@ export function ProtocolSubjects({
     params,
   );
 
-const subjectSearchList = useMemo(
-  () =>
-    subjectList.reduce(
-      (acc: { [key: number]: string }, subject) => {
-        const FirstName = subject.first_name || "";
-        const MiddleName = subject.middle_name || "";
-        const LastName = subject.last_name || "";
-        const title = `${subject.first_name} ${subject.middle_name} ${subject.last_name}`.trim();
-        acc[subject.id] = title;
-        
-        return acc;
-      },
-      { 0: "" },
-    ),
-  [subjectList],
-);
+  const { protocolId, setProtocolId } = useProtocolContext();
+  const { openPopup, subjectSelected } = usePopupContext();
+
+  useEffect(() => {
+    setProtocolId(protocol_id);
+  }, [protocol_id, setProtocolId]);
+
+  const subjectSearchList = useMemo(
+    () =>
+      subjectList.reduce(
+        (acc: { [key: number]: string }, subject) => {
+          const FirstName = subject.first_name || "";
+          const MiddleName = subject.middle_name || "";
+          const LastName = subject.last_name || "";
+          const title = `${subject.first_name} ${subject.middle_name} ${subject.last_name}`.trim();
+          acc[subject.id] = title;
+
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [subjectList],
+  );
+
+  const staffSearchList = useMemo(
+    () =>
+      staffList
+        .filter((staff) => staff.last_name)
+        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
+        .reduce(
+          (acc: { [key: number]: string }, staff) => {
+            acc[staff.id] = getClinicianName(staff);
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [staffList],
+  );
+
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -70,11 +98,11 @@ const subjectSearchList = useMemo(
     togglePopup?: (show: boolean) => void;
     subjectDropdown: { [key: number]: string };
     protocolID: number;
-        params: { queryBy: string };
-    } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, params: params };
+    staffList: { [key: number]: string };
+    params: { queryBy: string };
+  } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, staffList: staffSearchList, params: params };
 
   return (
-
     <section className="mt-[270px]" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
@@ -98,7 +126,6 @@ const subjectSearchList = useMemo(
                         <li key={subject_id}>{subjectSearchList[subject_id]}</li>
                       ))}
                     </ul>
-                    
                   </Tooltip>
                 </div>
               ))}
@@ -116,11 +143,13 @@ const subjectSearchList = useMemo(
           subjectID={protocol_id}
           componentParams={{
             ...popupParams,
-            subjectList: subjectList, 
+            subjectList: subjectList,
           }}
           component={ProtocolSubjectsPopUp}
           usePopup={true}
           customAddHoverText="add subject"
+          redirectTo={!subjectSelected ? `/protocols?page=finalize-participant` : undefined}
+          customTableHeaderStyle="py-1"
         />
       </div>
     </section>

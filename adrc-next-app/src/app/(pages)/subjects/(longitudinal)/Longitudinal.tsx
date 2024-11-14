@@ -3,19 +3,15 @@ import { useMemo, useEffect } from "react";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
-import {
-  ENUM_YES_NO,
-  CHECK_OPTIONS_TRANSFERED_TO_DIFF_ADRC_MAP,
-  CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP,
-  ENUM_COMBO_YES_NO_MAYBE,
-  ENUM_COMBO_TRANSFER,
-} from "@/app/constants";
+import { CHECK_OPTIONS_DUAL_LANG_TESTING_REQUIRED_MAP } from "@/app/constants";
 import { SubjectLongitudinal, DefaultSubjectLongitudinal, StaffData, VisitsData, DefaultVisitsData } from "@/lib/types";
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { VisitsColumns } from "@/app/columns";
 import { PopupWindow } from "./LongPopupWin";
+import { PrintButton } from "./PrintButton";
+
 import { AddendumButton } from "./AddendumButton";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
@@ -94,7 +90,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
   } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
   return (
-    <div className="flex w-full flex-col py-5 mt-[270px]">
+    <div className="mt-[270px] flex w-full flex-col py-5">
       <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
         {/* Longitude Consent Version and Signed Date */}
@@ -163,7 +159,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
           <div className="flex flex-col lg:gap-6 -lg:gap-5">
             <Dropdown
               labelName="wants_diagnosis"
-              labelPrompt="Subject wants to know Dx:"
+              labelPrompt="Participant wants to know Dx:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_diagnosis"]}
@@ -173,7 +169,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="wants_neuropsych"
-              labelPrompt="Subject wants to know Neuropsych:"
+              labelPrompt="Participant wants to know Neuropsych:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_neuropsych"]}
@@ -184,7 +180,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             <FormField
               inputType="text"
               labelName="feedback_to"
-              labelPrompt="Subject feedback to:"
+              labelPrompt="Participant feedback to:"
               labelStyles="w-[13rem] text-sm pr-3"
               defaultValue={subjectLongitudinal["feedback_to"]}
               inputStyles="text-sm border shadow-sm"
@@ -194,7 +190,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
             />
             <Dropdown
               labelName="feedback_by_email"
-              labelPrompt="Subject feedback by e-mail:"
+              labelPrompt="Participant feedback by e-mail:"
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["feedback_by_email"]}
@@ -364,7 +360,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                 />
                 <Dropdown
                   labelName="downs_module_needed"
-                  labelPrompt="DOWN's Module Needed:"
+                  labelPrompt="Down Syndrome Module Needed:"
                   labelStyles="w-[12rem] text-sm pr-3"
                   datalist={ENUM_COMBOS.combo_yes_no}
                   defaultValue={subjectLongitudinal["downs_module_needed"]}
@@ -435,7 +431,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       </div>
       <section id="PrintButtons" className="flex justify-start gap-2 p-1">
         <AddendumButton subject_id={subjectID} />
-        <button className="btn btn-padding self-end">Print DWS Report</button>
+        <PrintButton subject_id={subjectID} />
       </section>
     </div>
   );

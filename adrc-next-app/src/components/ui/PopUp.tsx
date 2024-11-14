@@ -4,6 +4,9 @@ import { ValueOf } from "next/dist/shared/lib/constants";
 import { ENDPOINTS } from "@/app/constants";
 import { parseEvent } from "@/lib/functions";
 import React from "react";
+import { useParticipant } from "@/contexts/ParticipantContext";
+import { usePopupContext } from "@/contexts/PopupContext";
+import { useData } from "@/contexts/DataContext";
 
 export function PopUp({
   togglePopup,
@@ -15,6 +18,8 @@ export function PopUp({
   component,
   componentParams,
   toggleEdit,
+  hasRequiredFields,
+  hasDateTimeLocal,
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (rowData: any) => void;
@@ -25,19 +30,27 @@ export function PopUp({
   component?: React.FC<any>;
   componentParams?: any;
   toggleEdit?: (rowId: string) => void;
+  hasRequiredFields?: boolean;
+  hasDateTimeLocal?: boolean;
 }) {
   type RData = typeof defaultData;
 
   const [rowData, setRowData] = useState<RData>({ ...defaultData, subject_id: subjectID });
+  const { participantData, setParticipantData } = useParticipant();
+  const {subjectSelected, setSubjectSelected } = usePopupContext();
+  const {staffList, setStaffList} = useData();
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
-      const request = new Request(`${endpoint}/${subjectID}?${new URLSearchParams(componentParams.params)}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
+      const request = new Request(
+        `${endpoint}/${subjectID}?${componentParams && new URLSearchParams(componentParams.params)}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       fetch(request)
         .catch((err) => console.error(err))
@@ -76,6 +89,19 @@ export function PopUp({
 
   const handleSave = () => {
     // Call the updateData function passed down from the parent component
+    let rData = { ...rowData };
+    if (hasDateTimeLocal) {
+      for (const k in rowData) {
+        if (k.endsWith("date_and_time")) {
+          const currTime = new Date().toLocaleString("sv-SE").replace(" ", "T");
+          rData = {
+            ...rowData,
+            [k]: new Date(rowData[k] === "" ? currTime : rowData[k]).toISOString().split(".")[0],
+          };
+        }
+      }
+    }
+
     const request = new Request(`${endpoint}/${rowID && rowID !== 0 ? rowID : ""}`, {
       method: rowID ? "PATCH" : "POST",
       headers: {
@@ -83,8 +109,8 @@ export function PopUp({
       },
       body:
         rowID && rowID !== 0
-          ? JSON.stringify(Object.fromEntries(Object.entries(rowData).filter(([key]) => key !== "id")))
-          : JSON.stringify(rowData),
+          ? JSON.stringify(Object.fromEntries(Object.entries(rData).filter(([key]) => key !== "id")))
+          : JSON.stringify(rData),
     });
 
     // push changes to db using passed in endpoint's PATCH handler
@@ -104,6 +130,7 @@ export function PopUp({
         if (res_data) {
           if ("data" in res_data) {
             setLocalData({ ...rowData, ...res_data.data });
+            setSubjectSelected(false)
           } else if ("id" in res_data) {
             setLocalData({ ...rowData, id: res_data.id });
           }
@@ -127,31 +154,35 @@ export function PopUp({
   };
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center backdrop-brightness-50">
-      <div className="flex max-h-screen flex-col items-center overflow-y-auto rounded-md bg-[#DCD2B4] p-4">
-        <div className="flex flex-row">
-          <div className="ml-36 mr-28 py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
-          <button title="close" className="l-36 self-start rounded-3xl text-black" onClick={cancel}>
-            <XMarkIcon className="h-8" />
-          </button>
-        </div>
-
-        {component == null ? (
-          <div>
-            <h4> *Customized Component Here* </h4>
+    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center overflow-y-auto backdrop-brightness-50">
+      <div className="mt-20 max-h-screen">
+        <div className="flex flex-col rounded-md bg-[#DCD2B4] p-4">
+          <div className="align-center relative flex flex-row justify-center">
+            <div className="py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
+            <button title="close" className="l-36 absolute right-0 self-start rounded-3xl text-black" onClick={cancel}>
+              <XMarkIcon className="h-8" />
+            </button>
           </div>
-        ) : (
-          React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
-        )}
-
-        <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
-        <button
-          title="close"
-          className="tn btn-padding h-1/6 w-1/3 rounded-3xl bg-black text-white"
-          onClick={handleSave}
-        >
-          SUBMIT
-        </button>
+          {component == null ? (
+            <div>
+              <h4> *Customized Component Here* </h4>
+            </div>
+          ) : (
+            React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
+          )}
+          <div className="align-center relative flex flex-row justify-center">
+            <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
+          </div>
+          <div className="align-center relative flex flex-row justify-center">
+            <button
+              title="close"
+              className="tn btn-padding h-1/6 w-1/3 rounded-3xl bg-black text-white"
+              onClick={handleSave}
+            >
+              SUBMIT
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import (
 
 type Addendum struct {
 	ID                        int64      `json:"id" validate:"isdefault"`
-	AdrcId                    NullInt64  `json:"adrcid"`
+	AdrcLongId                NullInt64  `json:"adrc_long_id"`
 	DateOfBirth               NullDate   `json:"dob" validate:"omitempty"`
 	Gender                    NullString `json:"gender"`
 	Race                      NullString `json:"race"`

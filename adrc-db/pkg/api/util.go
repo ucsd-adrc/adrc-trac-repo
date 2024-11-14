@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -12,6 +13,20 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
+
+// Processes query types sent into qa handler's GetQuery
+// Returns Middleware fnction to set specified query type into request context
+// Usage: for queries that utilize same structs but have different queries, used
+//
+//	to differentiate between the different queries to store into the struct
+func setQueryType(queryType string) func(http.Handler) http.Handler {
+	return func(h http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			ctx := context.WithValue(r.Context(), "queryType", queryType)
+			h.ServeHTTP(w, r.WithContext(ctx))
+		})
+	}
+}
 
 // Process payloads sent into POST - parsing and validating.
 // Parse request body with JSON decoder, dissallowing unknown fields.
@@ -166,17 +181,23 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	comboTblClient := db.NewComboTblClient(msClient)
 	comboTblHandler := NewComboTblHandler(comboTblClient, validate)
 
+	dwsClient := db.NewDwsClient(msClient)
+	DWSHandler := NewDWSHandler(dwsClient, validate)
+
 	addendumClient := db.NewAddendumClient(msClient)
 	addendumHandler := NewAddendumHandler(addendumClient, validate)
 
 	participantClient := db.NewParticipantClient(msClient)
 	ParticipantHandler := NewParticipantHandler(participantClient, validate)
 
-	contactsLogClient := db.NewContactsLogClient(msClient)
-	contactsLogHandler := NewContactsLogHandler(contactsLogClient, validate)
+	communicationsLogClient := db.NewCommunicationsLogClient(msClient)
+	communicationsLogHandler := NewCommunicationsLogHandler(communicationsLogClient, validate)
 
-	adrcidClient := db.NewAdrcidClient(msClient)
-	adrcidHandler := NewAdrcidHandler(adrcidClient, validate)
+	subjectIdentifierClient := db.NewSubjectIdentifierClient(msClient)
+	subjectIdentifierHandler := NewSubjectIdentifierHandler(subjectIdentifierClient, validate)
+
+	aduserClient := db.NewAduserClient(msClient)
+	aduserHandler := NewAduserHandler(aduserClient, validate)
 
 	r := chi.NewRouter()
 
@@ -464,6 +485,16 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", autopsyHandler.GetAutopsy)
 	})
 
+	// Route for endpoint: /DWS
+	r.Route(DWSRoute, func(r chi.Router) {
+		r.Get("/{id}", DWSHandler.GetDWS)
+	})
+
+	// Route for endpoint: /subject_referred/DWS
+	r.Route(ReferedDWSRoute, func(r chi.Router) {
+		r.Get("/{id}", DWSHandler.GetDWSSubjectReferred)
+	})
+
 	// Route for endpoint: /combo
 	r.Route(ComboTblRoute, func(r chi.Router) {
 		r.Get("/", comboTblHandler.GetComboTbl)
@@ -505,34 +536,118 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/", qryConsentAutopsyHandler.GetQuery)
 	})
 
-	// Route for endpoint: /contacts_log
-	r.Route(ContactsLogRoute, func(r chi.Router) {
-		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
-
-		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
-
-		r.Get("/", contactsLogHandler.GetContactsLog)
-
-		r.Get("/{subject_id}", contactsLogHandler.GetContactsLog)
-
-		r.Patch("/{id}", contactsLogHandler.PatchContactsLog)
-
-		r.Post("/", contactsLogHandler.PostContactsLog)
-
-		r.Delete("/{id}", contactsLogHandler.DeleteContactsLog)
+	qrySubjectLabLPClient := db.NewQueryClient[domain.QrySubjectLabLP](msClient)
+	qrySubjectLabLPHandler := NewQueryHandler[domain.QrySubjectLabLP](qrySubjectLabLPClient, validate)
+	r.Route(QuerySubjectLabLPRoute, func(r chi.Router) {
+		r.Get("/", qrySubjectLabLPHandler.GetQuery)
 	})
 
-	// Route for endpoint: /adrcid
-	r.Route(AdrcidRoute, func(r chi.Router) {
+	qrySubjectLabMri := db.NewQueryClient[domain.QrySubjectLabMri](msClient)
+	qrySubjectLabMriHandler := NewQueryHandler[domain.QrySubjectLabMri](qrySubjectLabMri, validate)
+	r.Route(QuerySubjectLabMri, func(r chi.Router) {
+		r.Get("/", qrySubjectLabMriHandler.GetQuery)
+	})
+
+	qrySubjectLabPetClient := db.NewQueryClient[domain.QrySubjectLabPet](msClient)
+	qrySubjectLabPetHandler := NewQueryHandler[domain.QrySubjectLabPet](qrySubjectLabPetClient, validate)
+	r.Route(QuerySubjectLabPet, func(r chi.Router) {
+		r.Get("/", qrySubjectLabPetHandler.GetQuery)
+	})
+
+	qryMailingListClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHandler := NewQueryHandler[domain.QryMailingList](qryMailingListClient, validate)
+	r.Route(QueryMailingList, func(r chi.Router) {
+		r.With(setQueryType("mailingList")).Get("/", qryMailingListHandler.GetQuery)
+	})
+
+	qryMailingListHispanicClient := db.NewQueryClient[domain.QryMailingList](msClient)
+	qryMailingListHispanicHandler := NewQueryHandler[domain.QryMailingList](qryMailingListHispanicClient, validate)
+	r.Route(QueryMailingListHispanic, func(r chi.Router) {
+		r.With(setQueryType("mailingListHispanic")).Get("/", qryMailingListHispanicHandler.GetQuery)
+	})
+
+	qryNeuroNotEnteredSDSCClient := db.NewQueryClient[domain.QryNeuroNotEnteredAtSDSC](msClient)
+	qryNeuroNotEnteredSDSCHandler := NewQueryHandler[domain.QryNeuroNotEnteredAtSDSC](qryNeuroNotEnteredSDSCClient, validate)
+	r.Route(QueryNeuroNotInSDSCRoute, func(r chi.Router) {
+		r.Get("/", qryNeuroNotEnteredSDSCHandler.GetQuery)
+	})
+
+	qryOldPendingProtocolsClient := db.NewQueryClient[domain.QryOldPendingProtocols](msClient)
+	qryOldPendingProtocolsHandler := NewQueryHandler[domain.QryOldPendingProtocols](qryOldPendingProtocolsClient, validate)
+	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
+		r.Get("/{id}", qryOldPendingProtocolsHandler.GetQueryById)
+		r.Get("/", qryOldPendingProtocolsHandler.GetQuery)
+	})
+
+	qryEmailingListActiveClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	qryEmailingListActiveHandler := NewQueryHandler[domain.QryEmailingList](qryEmailingListActiveClient, validate)
+	r.Route(QueryEmailingListActive, func(r chi.Router) {
+		r.With(setQueryType("emailingListActive")).Get("/", qryEmailingListActiveHandler.GetQuery)
+	})
+
+	qryEmailingListClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	qryEmailingListHandler := NewQueryHandler[domain.QryEmailingList](qryEmailingListClient, validate)
+	r.Route(QueryEmailingList, func(r chi.Router) {
+		r.With(setQueryType("emailingList")).Get("/", qryEmailingListHandler.GetQuery)
+	})
+
+	QueryEmailingListEBlastsOKClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	QueryEmailingListEBlastsOKHandler := NewQueryHandler[domain.QryEmailingList](QueryEmailingListEBlastsOKClient, validate)
+	r.Route(QueryEmailingListEBlastsOK, func(r chi.Router) {
+		r.With(setQueryType("emailingListEBlastsOK")).Get("/", QueryEmailingListEBlastsOKHandler.GetQuery)
+	})
+
+	QueryEmailingListEBlastsOKNoLongClient := db.NewQueryClient[domain.QryEmailingList](msClient)
+	QueryEmailingListEBlastsOKNoLongHandler := NewQueryHandler[domain.QryEmailingList](QueryEmailingListEBlastsOKNoLongClient, validate)
+	r.Route(QueryEmailingListEBlastsOKNoLong, func(r chi.Router) {
+		r.With(setQueryType("emailingListEBlastsOKNoLong")).Get("/", QueryEmailingListEBlastsOKNoLongHandler.GetQuery)
+	})
+
+	QueryEmailingStaffClient := db.NewQueryClient[domain.QryEmailingStaff](msClient)
+	QueryEmailingStaffHandler := NewQueryHandler[domain.QryEmailingStaff](QueryEmailingStaffClient, validate)
+	r.Route(QueryEmailingStaff, func(r chi.Router) {
+		r.Get("/", QueryEmailingStaffHandler.GetQuery)
+	})
+
+	QuerySubjectsContactsListClient := db.NewQueryClient[domain.QrySubjectsContactsList](msClient)
+	QuerySubjectsContactsListHandler := NewQueryHandler[domain.QrySubjectsContactsList](QuerySubjectsContactsListClient, validate)
+	r.Route(QuerySubjectContactsList, func(r chi.Router) {
+		r.Get("/", QuerySubjectsContactsListHandler.GetQuery)
+	})
+
+	// Route for endpoint: /communications_log
+	r.Route(CommunicationsLogRoute, func(r chi.Router) {
 		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
 
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
 
-		r.Get("/", adrcidHandler.GetAdrcid)
+		r.Get("/", communicationsLogHandler.GetCommunicationsLog)
 
-		r.Get("/{subject_id}", adrcidHandler.GetAdrcid)
+		r.Get("/{subject_id}", communicationsLogHandler.GetCommunicationsLog)
 
-		r.Patch("/{subject_id}", adrcidHandler.PatchAdrcid)
+		r.Patch("/{id}", communicationsLogHandler.PatchCommunicationsLog)
+
+		r.Post("/", communicationsLogHandler.PostCommunicationsLog)
+
+		r.Delete("/{id}", communicationsLogHandler.DeleteCommunicationsLog)
+	})
+
+	// Route for endpoint: /subject_identifier
+	r.Route(SubjectIdentifierRoute, func(r chi.Router) {
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", subjectIdentifierHandler.GetSubjectIdentifier)
+
+		r.Get("/{subject_id}", subjectIdentifierHandler.GetSubjectIdentifier)
+
+		r.Patch("/{subject_id}", subjectIdentifierHandler.PatchSubjectIdentifier)
+	})
+
+	// Route for endpoint: /aduser
+	r.Route(AduserRoute, func(r chi.Router) {
+		r.Get("/", aduserHandler.GetAduser)
 	})
 
 	return r

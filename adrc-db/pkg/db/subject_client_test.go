@@ -190,11 +190,11 @@ func TestSubjectClient_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (AdrcId:71432, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (AdrcLongId:71432, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
 				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
 				CreateBy:   createBy,
-				ADRCId:     71432,
+				ADRCLongId: 71432,
 				FirstName:  "Jane",
 				LastName:   "Doe",
 			},
@@ -210,32 +210,32 @@ func TestSubjectClient_Create(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "Jamie Doe (AdrcId:71433)",
+			name: "Jamie Doe (AdrcLongId:71433)",
 			subject: domain.Subject{
-				CreateBy:  createBy,
-				ADRCId:    71433,
-				FirstName: "Jamie",
-				LastName:  "Doe",
+				CreateBy:   createBy,
+				ADRCLongId: 71433,
+				FirstName:  "Jamie",
+				LastName:   "Doe",
 			},
 			wantErr: false,
 		},
 		{
-			name: "invalid AdrcId value (-1)",
+			name: "invalid AdrcLongId value (-1)",
 			subject: domain.Subject{
-				CreateBy:  createBy,
-				ADRCId:    -1,
-				FirstName: "Jeremy",
-				LastName:  "Doe",
+				CreateBy:   createBy,
+				ADRCLongId: -1,
+				FirstName:  "Jeremy",
+				LastName:   "Doe",
 			},
 			wantErr: true,
 		},
 		{
-			name: "duplicate unique ADRCId",
+			name: "duplicate unique AdrcLongId",
 			subject: domain.Subject{
-				CreateBy:  createBy,
-				ADRCId:    2,
-				FirstName: "Jacob",
-				LastName:  "Doe",
+				CreateBy:   createBy,
+				ADRCLongId: 2,
+				FirstName:  "Jacob",
+				LastName:   "Doe",
 			},
 			wantErr: true,
 		},

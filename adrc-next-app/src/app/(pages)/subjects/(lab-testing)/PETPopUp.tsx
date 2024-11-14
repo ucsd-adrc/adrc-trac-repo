@@ -11,7 +11,8 @@ export const PETPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: LabPetData;
   protocolList: { [key: number]: string };
-}> = ({ changeHandler, rowData, protocolList }) => {
+  setIsValid: (valid: boolean) => void;
+}> = ({ changeHandler, rowData, protocolList, setIsValid }) => {
   const comboTableNames = useMemo(() => [COMBOS.pet_image_type, COMBOS.scanner_availability, COMBOS.yes_no], []);
   const ENUM_COMBOS = useComboData(comboTableNames, true);
 
@@ -54,7 +55,10 @@ export const PETPopUp: React.FC<{
             defaultValue={rowData.combo_pet_image_type}
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
-            onChange={changeHandler}
+            onChange={(e) => {
+              changeHandler(e);
+              setIsValid(true);
+            }}
           />
         </div>
 

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"reflect"
+	"strings"
 	"time"
 )
 
@@ -181,6 +182,43 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// Custom NullDateTime that embeds sql.NullTime to overload JSON (Un)Marshalling
+type NullDateTime struct {
+	sql.NullTime
+}
+
+// Derived from RFC3339 - excluding timezone info
+const customDateTimeFormat = "2006-01-02T15:04:05"
+
+func (nt NullDateTime) MarshalJSON() ([]byte, error) {
+	if nt.Valid {
+		return json.Marshal(nt.Time.Format(customDateTimeFormat))
+	}
+	return json.Marshal("")
+}
+
+func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
+	var str string
+	if err := json.Unmarshal(data, &str); err != nil {
+		return err
+	}
+
+	if str == "" {
+		nt.Valid = false
+		nt.Time = time.Time{}
+	} else {
+		parsedTime, err := time.Parse(customDateTimeFormat, str)
+		if err != nil {
+			return err
+		}
+
+		nt.Valid = true
+		nt.Time = parsedTime
+	}
+
+	return nil
+}
+
 // Custom NullString that embeds sql.NullString to overload JSON (Un)Marshalling
 type NullString struct {
 	sql.NullString
@@ -231,4 +269,71 @@ func (ns *NullInt64) UnmarshalJSON(data []byte) error {
 
 func NewNullInt64(i int64) NullInt64 {
 	return NullInt64{sql.NullInt64{Int64: i, Valid: true}}
+}
+
+type NullIntArr struct {
+	Arr   []int64
+	Valid bool
+}
+
+func (na NullIntArr) MarshalJSON() ([]byte, error) {
+	if na.Valid {
+		return json.Marshal(na.Arr)
+	}
+	return json.Marshal(nil)
+}
+
+func (na *NullIntArr) UnmarshalJSON(data []byte) error {
+	var str string
+	var ids []int64
+
+	str = string(data)
+
+	if str == "" {
+		na.Valid = false
+		na.Arr = []int64{}
+	} else {
+		str = strings.Replace(str, "{", "[", 1)
+		str = strings.Replace(str, "}", "]", 1)
+
+		if err := json.Unmarshal([]byte(str), &ids); err != nil {
+			return err
+		}
+
+		na.Valid = true
+		na.Arr = ids
+	}
+
+	return nil
+}
+
+func (na *NullIntArr) Scan(data interface{}) error {
+	if data == nil {
+		na.Arr = []int64{}
+		na.Valid = false
+		return nil
+	}
+
+	switch dType := data.(type) {
+	case []byte:
+		na.UnmarshalJSON(data.([]byte))
+		return nil
+	case string:
+		na.UnmarshalJSON([]byte(data.(string)))
+		return nil
+	default:
+		return fmt.Errorf("type: %v cannot convert to []int64", dType)
+	}
+}
+
+func (na NullIntArr) Value() (driver.Value, error) {
+	if !na.Valid {
+		return nil, nil
+	} else {
+		return json.Marshal(na.Arr)
+	}
+}
+
+func NewNullIntArr(a []int64) NullIntArr {
+	return NullIntArr{Arr: a, Valid: true}
 }

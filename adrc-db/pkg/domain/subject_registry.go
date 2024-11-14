@@ -17,7 +17,7 @@ type SubjectRegistry struct {
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
 	StudyPartner                                NullString `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitempty"`
-	StudyPartnerADRCID                          NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrcid" validate:"omitempty"`
+	StudyPartnerADRCLONGID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrc_long_id" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver" validate:"omitempty"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
 	SurrogateDate                               NullString `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
@@ -36,8 +36,8 @@ type SubjectRegistry struct {
 	ProcedureAgreeLumbarPuncture                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture" validate:"omitempty"`
 	ProcedureAgreeLumbarPunctureCon             NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con" validate:"omitempty"`
 	ProcedureAgreeConsentLumbarPunctureNote     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
-	ProcedureAgreeConsentAmyloidImaging         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_amyloid_imaging" validate:"omitempty"`
-	ProcedureAgreeConsentAmyloidImagingCon      NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_amyloid_imaging_con" validate:"omitempty"`
+	ProcedureAgreeConsentPetImaging             NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging" validate:"omitempty"`
+	ProcedureAgreeConsentPetImagingCon          NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con" validate:"omitempty"`
 	ProcedureAgreeConsentPetNote                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note" validate:"omitempty"`
 	ProcedureAgreeConsentSaliva                 NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_saliva" validate:"omitempty"`
 	ProcedureAgreeConsentSalivaCon              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_saliva_con" validate:"omitempty"`
@@ -57,7 +57,7 @@ type SubjectRegistry struct {
 	PathID                                      NullString `tbl:"tbl_subject" json:"path_id" validate:"omitempty"`
 	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy"`
 	DeathAutopsyNotes                           NullString `tbl:"tbl_subject" json:"death_autopsy_notes" validate:"omitempty"`
-	DemographicLastAgreementUpdateDate			NullDate   `tbl:"tbl_subject" json:"demographic_last_agreement_update_date" validate:"omitempty"`
+	DemographicLastAgreementUpdateDate          NullDate   `tbl:"tbl_subject" json:"demographic_last_agreement_update_date" validate:"omitempty"`
 	// ConsentRegistryOnFile NullString `json:"consent_registry_on_file"`
 	// MortuaryPlans         NullString `json:"mortuary_plans"`
 }

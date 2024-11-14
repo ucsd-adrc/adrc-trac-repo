@@ -12,6 +12,7 @@ type Participant struct {
 	DateOfBirth                                              NullDate   `json:"dob" validate:"omitempty"`
 	DateOfDeath                                              NullDate   `json:"dod" validate:"omitempty"`
 	Age                                                      NullInt64  `json:"age"`
+	YrInStudyLast                                            NullInt64  `json:"yr_in_study"`
 	EducationLevel                                           NullString `json:"education_level"`
 	Hispanic                                                 NullString `json:"hispanic"`
 	CountryOfOrigin                                          NullString `json:"demographic_country_origin"`
@@ -23,12 +24,20 @@ type Participant struct {
 	ReferringClinicianName                                   NullString `json:"referring_clinician_name"`
 	ReferralComments                                         NullString `json:"referral_comments"`
 	ContactType                                              NullString `json:"contact_type"`
-	PrimaryEmail                                             NullString `json:"email_primary"`
-	SecondaryEmail                                           NullString `json:"email_secondary"`
-	HomePhoneNumber                                          NullString `json:"tel_home"`
-	WorkPhoneNumber                                          NullString `json:"tel_work"`
-	MobilePhoneNumber                                        NullString `json:"tel_mobile"`
-	PreferredPhoneNumber                                     NullString `json:"preferred_phone"`
+	AgreeContact                                             NullString `json:"p_agree_contact"`
+	PrimaryEmail                                             NullString `json:"p_email_primary"`
+	SecondaryEmail                                           NullString `json:"p_email_secondary"`
+	PhonePrimary                                             NullString `json:"p_phone_primary"`
+	PhonePrimaryMobile                                       NullBool   `json:"p_phone_primary_mobile"`
+	PhoneAlt                                                 NullString `json:"p_phone_alt"`
+	PhoneAltMobile                                           NullBool   `json:"p_phone_alt_mobile"`
+	InformantAgreeContact                                    NullString `json:"i_agree_contact"`
+	InformantPrimaryEmail                                    NullString `json:"i_email_primary"`
+	InformantSecondaryEmail                                  NullString `json:"i_email_secondary"`
+	InformantPhonePrimary                                    NullString `json:"i_phone_primary"`
+	InformantPhonePrimaryMobile                              NullBool   `json:"i_phone_primary_mobile"`
+	InformantPhoneAlt                                        NullString `json:"i_phone_alt"`
+	InformantPhoneAltMobile                                  NullBool   `json:"i_phone_alt_mobile"`
 	MsStroke                                                 NullString `json:"ms_stroke"`
 	MsStrokeMemo                                             NullString `json:"ms_stroke_memo"`
 	MsCancer                                                 NullString `json:"ms_cancer"`
@@ -48,7 +57,7 @@ type Participant struct {
 	AdSymptomaticMemo                                        NullString `json:"ad_symptomatic_memo"`
 	MsFamilyHistoryAd                                        NullString `json:"ms_famhxad"`
 	AdhxComment                                              NullString `json:"adhx_comment"`
-	AdrcId                                                   NullInt64  `json:"adrcid"`
+	AdrcLongId                                               NullInt64  `json:"adrc_long_id"`
 	Initials                                                 string     `json:"initials" validate:"isdefault"`
 	Demographic_procedure_agree_consent_autopsy_signed       NullString `json:"demographic_procedure_agree_consent_autopsy_signed"`
 	Demographic_procedure_agree_consent_imaging              NullString `json:"demographic_procedure_agree_consent_imaging"`
@@ -57,9 +66,9 @@ type Participant struct {
 	Demographic_procedure_agree_lumbar_puncture              NullString `json:"demographic_procedure_agree_lumbar_puncture"`
 	Demographic_procedure_agree_lumbar_puncture_con          NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
 	Demographic_procedure_agree_consent_lumbar_puncture_note NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
-	Demographic_procedure_agree_consent_amyloid_imaging      NullString `json:"demographic_procedure_agree_consent_amyloid_imaging"`
+	Demographic_procedure_agree_consent_pet_imaging          NullString `json:"demographic_procedure_agree_consent_pet_imaging"`
 	Demographic_procedure_agree_consent_pet_note             NullString `json:"demographic_procedure_agree_consent_pet_note"`
-	Demographic_procedure_agree_consent_amyloid_imaging_con  NullString `json:"demographic_procedure_agree_consent_amyloid_imaging_con"`
+	Demographic_procedure_agree_consent_pet_imaging_con      NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
 	Drs                                                      NullInt64  `tbl:"tbl_visits" json:"drs"`
 	Moca                                                     NullInt64  `tbl:"tbl_visits" json:"moca"`
 	Mmse                                                     NullInt64  `tbl:"tbl_visits" json:"mmse"`

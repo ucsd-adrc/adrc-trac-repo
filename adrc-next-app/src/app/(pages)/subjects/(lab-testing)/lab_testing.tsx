@@ -157,6 +157,7 @@ export function Lab_Testing({
           component={PETPopUp}
           componentParams={popupParams}
           customAddHoverText="add protocol"
+          hasRequiredFields={true}
         />
       </TableWrapper>
 
