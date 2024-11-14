@@ -3,17 +3,17 @@
 # This script resets SQL tables on a MySQL container using psql.
 # 
 # It supports resetting tables from a dump
-# It supports skipping certain "steps" (init, transfer, test)
+# It supports skipping certain "steps" (reset-init, transfer, test)
 
 # Usage:
 # ./reset-sql-tables.sh -dump -skipADRC -skipTransfer -skipTest : does nothing
-# ./reset-sql-tables.sh -skipTransfer -skipTest     : only reset init tables
+# ./reset-sql-tables.sh -skipTransfer -skipTest     : only reset reset-init tables
 # ./reset-sql-tables.sh -skipADRC -skipTest         : only rerun transfers
 # ./reset-sql-tables.sh -skipADRC -skipTransfer     : only reset test schema
 
 # Parameters:
 # -dump         : [optional] Reset the transfer schema with the dump file
-# -skipADRC     : [optional] Skip ADRC schema reset (init tables)
+# -skipADRC     : [optional] Skip ADRC schema reset (reset-init tables)
 # -skipTransfer : [optional] Skip transferring data into tables
 # -skipTest     : [optional] Skip resetting the test schema.
 
@@ -71,7 +71,7 @@ fi
 if [ "$dump" = true ] ; then
     echo "DROP SCHEMA transfer CASCADE;" | $exec
 
-    for file in $script_dir/../init/00_db*; do 
+    for file in $script_dir/../reset-init/00_db*; do 
         exec_cmd="docker exec -i adrc-sql psql -dadrc -f /docker-entrypoint-initdb.d/$(basename $file)"
         echo -e "\n$exec_cmd"
         eval $exec_cmd 
@@ -79,7 +79,7 @@ if [ "$dump" = true ] ; then
 fi
 
 if [ "$skipADRC" = false ] ; then 
-    for file in $script_dir/../{init,queries}/*; do 
+    for file in $script_dir/../{reset-init,queries}/*; do 
         if [[ ! $(basename $file) =~ db|\.sh$ ]]; then 
             echo -e "\n$(basename $file)"
             $exec -file $file 
@@ -95,17 +95,17 @@ if [ "$skipTransfer" = false ] ; then
 fi 
 
 if [ "$skipTest" = false ] ; then 
-    # for file in $script_dir/../init/99_db*; do 
+    # for file in $script_dir/../reset-init/99_db*; do 
     #     echo -e "\n$(basename $file)"
     #     $exec -file $file 
     # done 
-    file=$sript_dir/../init/99_db_test.sh
+    file=$sript_dir/../reset-init/99_db_test.sh
     exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
     echo -e "\n$exec_cmd"
     eval $exec_cmd 
 fi 
 
-file=$sript_dir/../init/90_user_perms.sh
+file=$sript_dir/../reset-init/90_user_perms.sh
 exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
 echo -e "\n$exec_cmd"
 eval $exec_cmd 
