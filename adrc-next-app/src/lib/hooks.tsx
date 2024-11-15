@@ -164,10 +164,16 @@ export function useChangeHandler<Data extends { id: number }>(
   const [data, setData] = useState(initialData);
 
   const changeHandler = (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+    event:
+      | React.KeyboardEvent
+      | React.FocusEvent
+      | React.ChangeEvent
+      | React.MouseEvent
+      | { labelName: string; value: string | number | string[] },
     params?: any,
   ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
+    console.log(fieldname, newVal);
     if (!fieldname) {
       return;
     }

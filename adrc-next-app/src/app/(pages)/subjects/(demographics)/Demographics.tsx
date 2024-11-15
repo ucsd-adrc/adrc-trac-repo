@@ -9,6 +9,7 @@ import { getDataByID } from "@/lib/functions";
 import FormField from "@/components/ui/formfield";
 
 import { Tooltip } from "react-tooltip";
+import MultiSelect from "@/components/ui/multiSelect";
 
 export function Demographics({ subjectID }: { subjectID: number }) {
   const [subjectDemographicData, setSubjectDemData, changeHandler] = useChangeHandler<SubjectDemographicsData>(
@@ -42,7 +43,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
-  console.log(subjectDemographicData);
   return (
     <div className="my-5 mt-[300px] lg:flex">
       <div className="w-full lg:flex">
@@ -163,14 +163,14 @@ export function Demographics({ subjectID }: { subjectID: number }) {
             />
           </div>
           <div className="mb-4 flex flex-1 flex-row flex-wrap gap-5">
-            <Dropdown
+            <MultiSelect
               labelName="demographic_race"
               labelPrompt="Race"
               labelStyles="w-[7rem] text-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_race}
-              defaultValue={subjectDemographicData.demographic_race}
-              onChange={changeHandler}
-              inputStyles="w-[9.5rem] text-sm text-clip overflow-hidden border shadow-sm"
+              defaultValue={subjectDemographicData.demographic_race ? [subjectDemographicData.demographic_race] : []}
+              onBlur={changeHandler}
+              inputStyles="w-[14.25rem] text-sm border shadow-sm"
               className="flex flex-1"
             />
             <FormField

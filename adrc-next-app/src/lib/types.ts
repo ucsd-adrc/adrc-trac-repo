@@ -342,7 +342,7 @@ export const DefaultSubjectDemographics = {
   id: 0,
   dob: "",
   dod: "",
-  age: "",
+  age: 0,
   demographic_sex_at_birth: "",
   demographic_gender: "",
   demographic_gender_other: "",
@@ -354,7 +354,7 @@ export const DefaultSubjectDemographics = {
   demographic_race_additional: "",
   hispanic: "",
   demographic_country_origin: "",
-  education_level: "",
+  education_level: 0,
   education_highest: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",
@@ -1106,7 +1106,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {
