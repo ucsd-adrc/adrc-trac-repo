@@ -81,12 +81,12 @@ fi
 #   -(i)nteractive:         specify an executable to run (/bin/bash to interpret command)
 #   -(c)ommand:             see above. pipes query into psql shell
 if [ -n "$file" ] ; then
-    cat $file | docker exec -i adrc-sql /bin/bash -c "$sql_cmd"
+    cat $file | podman exec -i adrc-sql /bin/bash -c "$sql_cmd"
 else
     while IFS= read -r query || [ -n "$query" ]; do
         if [ "$asJson" = true ] ; then
             query="SELECT array_to_json(array_agg(row_to_json(t))) FROM ($query) t;"
         fi
-        echo "$query" | docker exec -i adrc-sql /bin/bash -c "$sql_cmd"
+        echo "$query" | podman exec -i adrc-sql /bin/bash -c "$sql_cmd"
     done
 fi

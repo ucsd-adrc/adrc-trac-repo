@@ -72,7 +72,7 @@ if [ "$dump" = true ] ; then
     echo "DROP SCHEMA transfer CASCADE;" | $exec
 
     for file in $script_dir/../init/00_db*; do 
-        exec_cmd="docker exec -i adrc-sql psql -dadrc -f /docker-entrypoint-initdb.d/$(basename $file)"
+        exec_cmd="podman exec -i adrc-sql psql -dadrc -f /docker-entrypoint-initdb.d/$(basename $file)"
         echo -e "\n$exec_cmd"
         eval $exec_cmd 
     done 
@@ -100,12 +100,12 @@ if [ "$skipTest" = false ] ; then
     #     $exec -file $file 
     # done 
     file=$sript_dir/../init/99_db_test.sh
-    exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+    exec_cmd="podman exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
     echo -e "\n$exec_cmd"
     eval $exec_cmd 
 fi 
 
 file=$sript_dir/../init/90_user_perms.sh
-exec_cmd="docker exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+exec_cmd="podman exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
 echo -e "\n$exec_cmd"
 eval $exec_cmd 

@@ -60,4 +60,4 @@ else
 fi
 
 # Execute the command on the MySQL container
-docker exec -it adrc-sql /bin/bash -c "$exec_cmd"
+podman exec -it adrc-sql /bin/bash -c "$exec_cmd"
