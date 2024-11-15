@@ -276,9 +276,15 @@ export default function Protocols({
         ""
       )}
       <div className="mt-5 px-5">
-        <a href={csvUrl} download={`protocol_participants_${currProtocol.id}.csv`} className="btn btn-primary">
-          Export Participants to CSV
-        </a>
+        <section id="PrintButtons" className="flex justify-start">
+          <a
+            href={csvUrl}
+            download={`protocol_participants_${currProtocol.id}.csv`}
+            className="btn btn-padding self-end"
+          >
+            Export Participants to CSV
+          </a>
+        </section>
       </div>
     </main>
   );
