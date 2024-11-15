@@ -10,6 +10,7 @@ import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTAC
 import { DefaultContactsData, ContactsData, DefaultRecruitmentInfoData } from "@/lib/types";
 import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
 import { useChangeHandler } from "@/lib/hooks";
+import { useModal } from "@/contexts/ModalContext";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Participant");
@@ -26,6 +27,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     DefaultContactsData,
     ENDPOINTS.contacts,
   );
+  const { setContactsInfo } = useModal();
 
   const updateContacts = (contact_type: string, contact_data: ContactsData) => {
     contacts.current[contact_type] = contact_data;
@@ -49,13 +51,14 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       });
 
       if (
-        contacts.current.Participant.agree_contact_for_scheduling_combo == "" &&
-        contacts.current.Informant.agree_contact_for_scheduling_combo == ""
+        contacts.current.Participant.agree_contact_for_scheduling_combo !== "Yes" &&
+        contacts.current.Informant.agree_contact_for_scheduling_combo !== "Yes"
       ) {
         contacts.current.Participant.valid = false;
         contacts.current.Informant.valid = false;
       }
 
+      setContactsInfo(contactsInfo);
       setContactsData(contacts.current[contactType]);
     })();
   }, [setContactsData, subjectID, contactsData.agree_contact_for_scheduling_combo]);
@@ -586,7 +589,7 @@ export function PopupWindow({
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm w-32"
                   className="flex"
                   alertCheck={currContacts.valid}
-                  alertMessage="Field is blank for both 'Participant' and 'Informant'"
+                  alertMessage="Must have at least one 'Yes' among 'Participant' and 'Informant'"
                 />
                 {(state === "Informant" || state === "Autopsy Contact") && (
                   <Dropdown

@@ -887,12 +887,17 @@ export function CommunicationsLogColumns({
       },
     },
     {
-      accessorKey: "contact_date",
-      header: "Contact Date",
+      accessorKey: "contact_date_and_time",
+      header: "Contact Date/Time",
       cell: InputCell,
       meta: {
-        inputType: "date",
-        inputStyles: "w-[7.5rem]",
+        inputType: "datetime-local",
+        inputStyles: "w-[13rem]",
+      },
+      accessorFn: (row) => {
+        return row.contact_date_and_time
+          ? new Date(row.contact_date_and_time + ".000Z").toLocaleString("sv-SE").replace(" ", "T")
+          : "";
       },
     },
     {
@@ -916,6 +921,15 @@ export function CommunicationsLogColumns({
     {
       accessorKey: "method_of_contact",
       header: "Method of Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
+      accessorKey: "contact_type",
+      header: "Type of Contact",
       cell: InputCell,
       meta: {
         inputType: "text",

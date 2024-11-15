@@ -14,7 +14,14 @@ import {
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
-import { PDFDownloadLink } from "@react-pdf/renderer";
+import dynamic from "next/dynamic";
+const PDFDownloadLink = dynamic(
+  () => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink),
+  {
+    ssr: false,
+    loading: () => <p>Loading...</p>,
+  },
+);
 import ParticipantReport from "./ParticipantReport";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";

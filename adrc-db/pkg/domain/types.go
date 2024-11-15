@@ -182,6 +182,43 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// Custom NullDateTime that embeds sql.NullTime to overload JSON (Un)Marshalling
+type NullDateTime struct {
+	sql.NullTime
+}
+
+// Derived from RFC3339 - excluding timezone info
+const customDateTimeFormat = "2006-01-02T15:04:05"
+
+func (nt NullDateTime) MarshalJSON() ([]byte, error) {
+	if nt.Valid {
+		return json.Marshal(nt.Time.Format(customDateTimeFormat))
+	}
+	return json.Marshal("")
+}
+
+func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
+	var str string
+	if err := json.Unmarshal(data, &str); err != nil {
+		return err
+	}
+
+	if str == "" {
+		nt.Valid = false
+		nt.Time = time.Time{}
+	} else {
+		parsedTime, err := time.Parse(customDateTimeFormat, str)
+		if err != nil {
+			return err
+		}
+
+		nt.Valid = true
+		nt.Time = parsedTime
+	}
+
+	return nil
+}
+
 // Custom NullString that embeds sql.NullString to overload JSON (Un)Marshalling
 type NullString struct {
 	sql.NullString
