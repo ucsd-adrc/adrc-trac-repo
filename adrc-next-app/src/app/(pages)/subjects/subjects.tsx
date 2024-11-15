@@ -339,30 +339,28 @@ export function Subjects({
     <main className="h-screen min-w-[640px]">
       <div className="sticky top-16">
         {/* <div> Testing for sticky behavior</div> */}
-        <div className="">
-          <Header
-            key={currSubject.first_name + currSubject.last_name}
-            currIndex={currIndex}
-            currSubject={currSubject}
-            subjectList={subjectList}
-            setIndex={setIndexState}
-            changeHandler={handleChange}
+        <Header
+          key={currSubject.first_name + currSubject.last_name}
+          currIndex={currIndex}
+          currSubject={currSubject}
+          subjectList={subjectList}
+          setIndex={setIndexState}
+          changeHandler={handleChange}
+        />
+        {/* TODO: make the tabs more intuitive */}
+        {currSubject.id ? (
+          <Navigator<ALLOWED_SUBJECT_TABS>
+            defaultTab={currSubject.id ? "Registry" : ""}
+            tabMappings={SUBJECT_TABS}
+            wipMapping={SUBJECT_TABS_WIP_MAP}
+            className="px-5"
+            selectionClass="p-5"
+            id={currSubject.id}
+            page="Participants"
           />
-          {/* TODO: make the tabs more intuitive */}
-          {currSubject.id ? (
-            <Navigator<ALLOWED_SUBJECT_TABS>
-              defaultTab={currSubject.id ? "Registry" : ""}
-              tabMappings={SUBJECT_TABS}
-              wipMapping={SUBJECT_TABS_WIP_MAP}
-              className="px-5"
-              selectionClass="p-5"
-              id={currSubject.id}
-              page="Participants"
-            />
-          ) : (
-            ""
-          )}
-        </div>
+        ) : (
+          ""
+        )}
       </div>
     </main>
   );

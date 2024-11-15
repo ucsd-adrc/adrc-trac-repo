@@ -94,7 +94,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
             </li>
           ))}
       </ul>
-      <div className="max-h-[calc(90vh-18rem)] flex-1 overflow-y-auto lg:max-h-[calc(90vh-10rem)]">
+      <div className="max-h-[calc(90vh-18rem)] !max-w-screen-3xl flex-1 overflow-y-auto !px-0 4xl:container lg:max-h-[calc(90vh-10rem)]">
         <div className="">
           <div className={selectionClass}>{id ? tabMappings[currTab as ALLOWED_TABS]() : <DefaultTab />}</div>
         </div>

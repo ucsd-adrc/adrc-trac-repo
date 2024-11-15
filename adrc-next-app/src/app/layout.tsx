@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <ParticipantProvider>
                     <ModalProvider>
                       <Titlebar />
-                      <div className="!max-w-screen-3xl !px-0 4xl:container">{children}</div>
+                      <div>{children}</div>
                       <CommunicationsLogModal />
                     </ModalProvider>
                   </ParticipantProvider>
