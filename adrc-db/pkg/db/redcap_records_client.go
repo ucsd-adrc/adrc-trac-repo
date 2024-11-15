@@ -114,7 +114,7 @@ func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, 
 	return dbRecords, err
 }
 
-func (client redcapRecordsClient) getDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
+func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
 	dbRecord := domain.RedcapRecordsFromDb{}
 
 	err := client.DBClient.DB().Get(&dbRecord, redcapRecordsQueryFromTables, subject_id)
@@ -218,7 +218,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 		}
 
 		record.SubjectID = subject_id
-		dbRecord, err := client.getDBRecord(subject_id)
+		dbRecord, err := client.GetDBRecord(subject_id)
 		if err != nil {
 			if err == sql.ErrNoRows {
 				dbRecord = domain.RedcapRecordsFromDb{}
@@ -297,7 +297,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 		SubjectInfoStatus.ProtocolID = 346
 		if record.Status.String == "Yes" {
 			SubjectInfoStatus.Status = domain.NewNullString("ENROLLED/CONSENTED")
-		} else {
+		} else if record.Status.String == "No" {
 			SubjectInfoStatus.Status = domain.NewNullString("Participant DECLINED")
 		}
 
@@ -307,7 +307,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
-			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
+			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create participant info: %s", err)
 		}
 
 		// Prepare referral_source_combo value

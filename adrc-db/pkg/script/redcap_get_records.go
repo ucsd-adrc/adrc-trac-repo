@@ -34,6 +34,7 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"format":                 "json",
 		"type":                   "flat",
 		"csvDelimiter":           "",
+		"fields[0]":              "record_id",
 		"forms[0]":               "shileymarcos_adrc_registry_questionnaire",
 		"rawOrLabel":             "label",
 		"rawOrLabelHeaders":      "raw",

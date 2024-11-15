@@ -114,8 +114,18 @@ func TestRedcapRecordsClient_InsertRecords(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			// get the expected id
-			var expectedId int64 = 13557
-			got, err := redcapRecordsClient.InsertRecords(tc.redcapRecord)
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			records, err := redcapRecordsClient.InsertRecords(tc.redcapRecord)
+			got := domain.RedcapRecordsFromDb{}
+
+			for _, record := range records {
+				if record.FirstName == tc.expected["first_name"] && record.LastName == tc.expected["last_name"] {
+					got = record
+				}
+			}
 
 			if (err != nil) != tc.wantErr {
 				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
@@ -126,12 +136,12 @@ func TestRedcapRecordsClient_InsertRecords(t *testing.T) {
 				return
 			}
 
-			if got[0].SubjectID != expectedId {
-				t.Errorf("expected id: %v, got: %v", expectedId, got[0].SubjectID)
+			if got.SubjectID != expectedId-1 {
+				t.Errorf("expected id: %v, got: %v", expectedId, got.SubjectID)
 			}
 
 			if !tc.wantErr {
-				ValidateQueryResponse[domain.RedcapRecordsFromDb](got[0], tc.expected, t)
+				ValidateQueryResponse[domain.RedcapRecordsFromDb](got, tc.expected, t)
 			}
 		})
 	}

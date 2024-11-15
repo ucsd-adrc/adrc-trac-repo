@@ -65,7 +65,6 @@ type RedcapIdentifier struct {
 	Dob        NullString `tbl:"tbl_subject" json:"dob"`
 }
 type InformantProcNotesStatus struct {
-	ID                  int64      `tbl:"tbl_subject_contacts" json:"id" validate:"isdefault"`
 	SubjectID           int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	ContactType         string     `tbl:"tbl_subject_contacts" json:"contact_type"`
 	PartnerFirstName    NullString `tbl:"tbl_subject_contacts" json:"first_name"`
@@ -157,6 +156,7 @@ type RedcapRecordsFromDb struct {
 type RedcapRecordsAccessor interface {
 	GetRecords() ([]RedcapRecords, error)
 	GetDBRecords() ([]RedcapRecordsFromDb, error)
+	GetDBRecord(subject_id int64) (RedcapRecordsFromDb, error)
 	InsertRecords(redcapRecords []RedcapRecords) ([]RedcapRecordsFromDb, error)
 	IngestRecords() ([]RedcapRecordsFromDb, error)
 }

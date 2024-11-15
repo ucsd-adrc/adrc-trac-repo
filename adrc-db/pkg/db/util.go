@@ -331,8 +331,10 @@ func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[stri
 
 			// ensure primary table's ID is included when INSERTing
 			if isPrimaryTable {
-				fieldList += fmt.Sprintf(",%s", idBindVar)
-				bindVarList += fmt.Sprintf(",:%s", idBindVal)
+				if !strings.Contains(fieldList, idBindVar) {
+					fieldList += fmt.Sprintf(",%s", idBindVar)
+					bindVarList += fmt.Sprintf(",:%s", idBindVal)
+				}
 			}
 
 			query = fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
