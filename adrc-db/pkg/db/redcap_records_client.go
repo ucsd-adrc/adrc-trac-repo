@@ -64,7 +64,7 @@ SELECT
     Subject.demographic_procedure_agree_experimental_medication,
     Subject.procedure_agree_consent_imaging_con,
     Subject.procedure_agree_lumbar_puncture_con,
-    Subject.procedure_agree_consent_amyloid_imaging_con,
+    Subject.procedure_agree_consent_pet_imaging_con,
     Subject.demographic_procedure_consent_autopsy,
     Record.shileymarcos_adrc_registry_questionnaire_complete
 FROM 
@@ -78,7 +78,7 @@ FROM
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Record.subject_id = Referred2.subject_id
 `, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, subjectReferredTablename, subjectReferredTablename)
 
-var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1", redcapRecordsQueryAllFromTables)
+var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1\nORDER BY Record.record_id\nLIMIT 1", redcapRecordsQueryAllFromTables)
 
 type redcapRecordsClient struct {
 	DBClient domain.DBAccessor
