@@ -347,23 +347,37 @@ func (na NullStringArr) MarshalJSON() ([]byte, error) {
 	if na.Valid {
 		return json.Marshal(na.Arr)
 	}
-	return json.Marshal(nil)
+	return json.Marshal([]string{})
 }
 
 func (na *NullStringArr) UnmarshalJSON(data []byte) error {
-	//var str string
-	var strs []string = strings.Split(string(data), ";")
+	var str string = string(data)
+	var strs []string
 
-	if len(strs) == 0 {
+	if str == "[]" {
 		na.Valid = false
 		na.Arr = []string{}
 	} else {
-		//str = strings.Replace(str, "{", "[", 1)
-		//str = strings.Replace(str, "}", "]", 1)
+		if err := json.Unmarshal([]byte(str), &strs); err != nil {
+			return err
+		}
 
-		//if err := json.Unmarshal([]byte(str), &str); err != nil {
-		//	return err
-		//}
+		na.Valid = true
+		na.Arr = strs
+	}
+
+	return nil
+}
+
+func (na *NullStringArr) parseArrFromDB(data []byte) error {
+	var str string = strings.ReplaceAll(strings.Trim(string(data), "{}"), "\"", "")
+	var strs []string
+
+	if str == "NULL" {
+		na.Valid = false
+		na.Arr = []string{}
+	} else {
+		strs = strings.Split(str, ",")
 
 		na.Valid = true
 		na.Arr = strs
@@ -381,13 +395,13 @@ func (na *NullStringArr) Scan(data interface{}) error {
 
 	switch dType := data.(type) {
 	case []byte:
-		na.UnmarshalJSON(data.([]byte))
+		na.parseArrFromDB(data.([]byte))
 		return nil
 	case string:
-		na.UnmarshalJSON([]byte(data.(string)))
+		na.parseArrFromDB([]byte(data.(string)))
 		return nil
 	default:
-		return fmt.Errorf("type: %v cannot convert to []int64", dType)
+		return fmt.Errorf("type: %v cannot convert to []string", dType)
 	}
 }
 
@@ -395,7 +409,7 @@ func (na NullStringArr) Value() (driver.Value, error) {
 	if !na.Valid {
 		return nil, nil
 	} else {
-		return json.Marshal(na.Arr)
+		return "{" + strings.Join(na.Arr, ",") + "}", nil
 	}
 }
 

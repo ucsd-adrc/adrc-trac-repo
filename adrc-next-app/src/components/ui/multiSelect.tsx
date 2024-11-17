@@ -1,6 +1,6 @@
 import { ENUM_PLACEHOLDER } from "@/app/constants";
 import { useAuthContext } from "@/app/contexts";
-import React, { ChangeEventHandler, HTMLProps, useState, useEffect, useRef } from "react";
+import React, { ChangeEventHandler, HTMLProps, useState, useEffect, useRef, useMemo } from "react";
 
 export default function MultiSelect({
   labelName,
@@ -31,10 +31,17 @@ export default function MultiSelect({
   alertMessage?: string;
   disabled?: boolean;
 }): React.JSX.Element {
-  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+  const [selectedOptions, setSelectedOptions] = useState<string[]>(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  // to prevent onBlur from running on first render
+  const initLoadDone = useRef(false);
+  // to detect mouse click target
+  const componentRef = useRef<HTMLDivElement>(null);
+  // to load updated defaultValues
+  const defaultValRef = useRef<string[]>(defaultValue);
+  defaultValRef.current = defaultValue;
 
-  const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+  const toggleDropdown = () => setIsDropdownOpen(true);
 
   const handleSelectOption = (option: string) => {
     setSelectedOptions((prevSelected) => {
@@ -47,30 +54,29 @@ export default function MultiSelect({
   };
 
   const handleRemoveChip = (event: React.MouseEvent, option: string) => {
-    event.stopPropagation();
     setSelectedOptions((prevSelected) => prevSelected.filter((item) => item !== option));
   };
 
-  const componentRef = useRef<HTMLDivElement>(null);
-
   const handleBlur = (event: MouseEvent) => {
     if (componentRef.current && !componentRef.current.contains(event.target as Node)) {
-      const event = {
-        labelName: labelName,
-        value: selectedOptions,
-      };
-      console.log(event.value);
-      onBlur && onBlur(event);
       setIsDropdownOpen(false);
     }
   };
 
   useEffect(() => {
-    document.addEventListener("mousedown", handleBlur);
-    return () => {
+    if (isDropdownOpen) {
+      document.addEventListener("mousedown", handleBlur);
+    } else if (!isDropdownOpen && initLoadDone.current) {
+      onBlur && onBlur({ labelName: labelName, value: selectedOptions });
       document.removeEventListener("mousedown", handleBlur);
-    };
-  }, []);
+    }
+
+    initLoadDone.current = true;
+  }, [isDropdownOpen]);
+
+  useEffect(() => {
+    setSelectedOptions(defaultValRef.current);
+  }, [defaultValRef.current]);
 
   return (
     <div className={className ? className : "flex justify-between gap-3"}>

@@ -168,7 +168,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelPrompt="Race"
               labelStyles="w-[7rem] text-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_race}
-              defaultValue={subjectDemographicData.demographic_race ? [subjectDemographicData.demographic_race] : []}
+              defaultValue={subjectDemographicData.demographic_race}
               onBlur={changeHandler}
               inputStyles="w-[14.25rem] text-sm border shadow-sm"
               className="flex flex-1"
@@ -196,14 +196,14 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               onChange={changeHandler}
               className="flex flex-1"
             />
-            <Dropdown
+            <MultiSelect
               labelName="demographic_country_origin"
               labelPrompt="If yes, origin:"
               labelStyles="w-[7rem] text-sm"
               inputStyles="w-[9.5rem] text-sm border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_country_origin}
               defaultValue={subjectDemographicData.demographic_country_origin}
-              onChange={changeHandler}
+              onBlur={changeHandler}
               className="flex flex-1"
             />
           </div>

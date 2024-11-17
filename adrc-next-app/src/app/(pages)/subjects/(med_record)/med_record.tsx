@@ -216,7 +216,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   className="grid flex-1"
                   inputType="textarea"
                   labelName="procedure_agree_consent_imaging_note"
-                  rows= {1}
+                  rows={1}
                   labelPrompt=""
                   labelStyles="w-[1rem]"
                   defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}
@@ -227,11 +227,11 @@ export function Medical({ subject_id }: { subject_id: number }) {
               </div>
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_consent_amyloid_imaging_con"
+                  labelName="procedure_agree_consent_pet_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_amyloid_imaging_con"]}
+                  defaultValue={SubjectMedicalData["procedure_agree_consent_pet_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />

@@ -173,7 +173,6 @@ export function useChangeHandler<Data extends { id: number }>(
     params?: any,
   ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
-    console.log(fieldname, newVal);
     if (!fieldname) {
       return;
     }

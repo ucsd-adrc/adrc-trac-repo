@@ -11,7 +11,7 @@ type SubjectDemographics struct {
 	LastName               string        `tbl:"tbl_subject" json:"last_name" validate:"required"`
 	DateOfBirth            NullDate      `tbl:"tbl_subject" json:"dob" validate:"omitempty"`
 	DOD                    NullDate      `tbl:"tbl_subject" json:"dod" validate:"omitempty"`
-	Age                    NullInt64     `tbl:"tbl_subject" json:"age"`
+	Age                    NullInt64     `json:"age"`
 	SexAtBirth             NullString    `tbl:"tbl_subject" json:"demographic_sex_at_birth"`
 	Gender                 NullString    `tbl:"tbl_subject" json:"demographic_gender"`
 	GenderOther            NullString    `tbl:"tbl_subject" json:"demographic_gender_other"`

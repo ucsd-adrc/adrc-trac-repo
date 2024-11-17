@@ -501,7 +501,6 @@ VALUES  ('White'),
         ('American Indian or Alaska Native'),
         ('Native Hawaiian or other Pacific Islander'),
         ('Asian'),
-        ('Other'),
         ('Unknown');
 
 
