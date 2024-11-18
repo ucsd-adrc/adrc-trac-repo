@@ -43,6 +43,10 @@ export const DefaultSubjectData = {
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
+  long_id: 0,
+  registry_id: 0,
+  long_status: "",
+  registry_status: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -1106,7 +1110,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {

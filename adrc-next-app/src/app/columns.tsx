@@ -928,6 +928,15 @@ export function CommunicationsLogColumns({
       },
     },
     {
+      accessorKey: "contact_type",
+      header: "Type of Contact",
+      cell: InputCell,
+      meta: {
+        inputType: "text",
+        inputStyles: "w-28",
+      },
+    },
+    {
       accessorKey: "spoke_to",
       header: "Spoke to",
       cell: InputCell,

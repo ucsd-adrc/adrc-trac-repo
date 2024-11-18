@@ -43,7 +43,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   return (
-    <div className="mt-[270px] flex flex-col gap-2 py-5" key={registryData.id}>
+    <div className="flex flex-col gap-2 py-5" key={registryData.id}>
       {/* NAACCR */}
       <div className="rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Registry Profile</div>
