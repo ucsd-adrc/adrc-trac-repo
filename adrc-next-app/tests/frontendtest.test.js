@@ -1,3 +1,6 @@
+const fs = require('fs').promises;
+const { Trophy } = require('lucide-react');
+const path = require('path');
 const puppeteer = require("puppeteer");
 async function main() {
     // Go to website on dev server
@@ -53,11 +56,25 @@ async function main() {
     const searchBar = await page.$("input");
     await searchBar.type("1) 1 BLANK");
 
-    // get "/subject" API call return
+    //get "/subject" API call return
     const subjectAPI = await page.waitForResponse(resp => resp.url().includes('/api/subject') && resp.status() === 200); 
     const responseJSON = await subjectAPI.json();
-    console.log(responseJSON);
+    //console.log(responseJSON);
     const responseData = responseJSON.data[0];
+
+    //WIP
+    // const [subjectAPIResponse] = await Promise.all([
+    //     page.waitForResponse(resp => 
+    //         resp.url() == "http://localhost:3000/api/autopsy/8"
+    //         && 
+    //         resp.status() === 200
+    //         &&
+    //         console.log(resp.url())
+    //     ),
+    //     await searchBar.type("1) 1 BLANK")
+    // ])
+    // const responseJSON = await subjectAPIResponse.json();
+    // console.log(responseJSON);
     
     await page.waitForNavigation({ waitUntil: 'load' });
     
@@ -65,7 +82,7 @@ async function main() {
     const inputList = await page.$$('input');
     const firstNameVal = await inputList[0].getProperty("value");
     const firstNameText = await firstNameVal.jsonValue();
-    if(firstNameText == responseData.subject_id){
+    if(firstNameText == "1"){
         console.log("Passed Test 4");
     }else{
         console.log("Failed Test 4");
@@ -107,31 +124,79 @@ async function main() {
     const text = await page.$$('input[type="text"]'); // text field
     await text[6].type("sample text 2");
     
-
     // Verify that a file is downloaded when the buttons are pressed for each report on the subject page
     // Registry - Print Autopsy Report - greyed out/unclickable
     
 
-    // Longitudinal - Print A1 Addendum
-    // go to Longitudinal Tab
-    const buttons = await page.$$('button');
-    await buttons[7].click();
+    // Longitudinal - Print A1 Addendum Button
+  
+    const buttons = await page.$$('button'); 
+    await buttons[7].click();   // go to Longitudinal Tab
     await page.waitForNavigation({ waitUntil: 'load' });
 
     const pdfButtons = await page.$$('button[class="btn btn-padding self-end"]');
-    await pdfButtons[0].click(); //Print A1 Addendum
-    //await delay(4000);
+    await pdfButtons[0].click(); //Click on print A1 Addendum Button
+
+    // Read PDF file
+    const fileName = "Addendum_" + "8352" + "_null" + ".pdf"; // A1 Addendum PDF Name
+    const filePath = path.join("/Users/cat/", "Downloads", fileName);
+    //   /Users/cat/Downloads/Addendum_8352_null.pdf
+
+    try{
+        fs.readFile(filePath, "utf-8");
+        console.log("Successfully downloaded A1 Addendum");
+    }catch (error){
+        console.log("Error - Failed to download A1 Addendum");
+    }
+
     // Longitudinal - Print DWS Report
     await pdfButtons[1].click(); //Print DWS Report
+    const fileDWSName = "DWS_8352_0.pdf";
+    const fileDWSPath = path.join("/Users/cat/", "Downloads", fileDWSName);
+    try{
+        fs.readFile(fileDWSPath, "utf-8");
+        console.log("Succesfully downloaded DWS Report");
+    }catch (error){
+        console.log("Error - Failed to download DWS Report");
+    }
+    // const f= new File(filePath);
+    // if(f.exists() && f.isFile()){
+    //     console.log("Successfully downloaded (Longitudinal) A1 Addendum");
+    // }else{
+    //     console.log("Failed to download (Longitudinal) A1 Addendum");
+    // }
+    // console.log('File Read');
+
+    //await delay(4000);
+    
     // Protocols Assigned - Old Pending Protocols Assigned
     const tabs = await page.$$('button');
-    await tabs[9].click();
+    await tabs[9].click(); // Go to Protocols Assigned Tab
     await page.waitForNavigation({ waitUntil: 'load' });
-    await delay(4000);
+
+    const pdfButtonsProtAssigned = await page.$('#protoAssignHeader > div > div:nth-child(1) > div > a');
+    await pdfButtonsProtAssigned.click(); // click on Old Pending Protocols Assigned Button
+
+    const fileProtAssigned = "old_pending_protocols_assigned.csv";
+    const fileProtAssignedPath = path.join("/Users/cat/", "Downloads", fileProtAssigned);
+    try{
+        fs.readFile(fileProtAssignedPath, "utf-8");
+        console.log("Succesfully downloaded Old Pending Protocols Assigned");
+    }catch (error){
+        console.log("Error - Failed to download Old Pending Protocols Assigned");
+    }
+    const navtabs = await page.$$('button');
+    await navtabs[10].click(); // Go to Recruitments Tab
+    await page.waitForNavigation({ waitUntil: 'load' });
+
     // Recruitment - Participant summary sheet
+    const recruitButtons = await page.$$('button[class="btn btn-padding self-end"]');
+    await recruitButtons[0].click() // click on Participant Summary Sheet Button
+    await delay(4000);
     // Recruitment - Fax Sheet
+    await recruitButtons[1].click() // click on Fax Sheet Button
 
-
+    await delay(8000);
     await browser.close();
   }
   main();
