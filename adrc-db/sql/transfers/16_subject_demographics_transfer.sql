@@ -6,8 +6,11 @@ SET
     demographic_handedness = subject_demographic_handedness,
     subject_occupation = subject_demographic_subject_occupation,
     veteran = subject_demographic_veteran,
-    demographic_race = ARRAY_APPEND(demographic_race, subject_demographic_race),
-    demographic_race_additional = subject_demographic_race_additional,
+    demographic_race =
+    CASE
+        WHEN (src.subject_demographic_race = 'Other') THEN ARRAY_APPEND(demographic_race, src.subject_demographic_race_additional)
+        ELSE ARRAY_APPEND(demographic_race, src.subject_demographic_race)
+    END,
     hispanic = subject_demographic_hispanic,
     demographic_country_origin = ARRAY_APPEND(demographic_country_origin, subject_demographic_histanic_country_origin),
     education_level = subject_demographic_education_level,

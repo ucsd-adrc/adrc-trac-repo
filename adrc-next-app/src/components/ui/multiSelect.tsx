@@ -83,7 +83,7 @@ export default function MultiSelect({
       <label htmlFor={labelName} className={labelStyles}>
         {labelPrompt}
       </label>
-      <div className={inputStyles + " relative"} ref={componentRef}>
+      <div className={inputStyles + " relative min-w-0 flex-1"} ref={componentRef}>
         <div
           onClick={toggleDropdown}
           className="flex flex-wrap items-center gap-1 gap-y-1 border-gray-100 bg-white px-2 py-1"
@@ -103,7 +103,7 @@ export default function MultiSelect({
         </div>
 
         {isDropdownOpen && (
-          <div className="absolute left-0 w-full border bg-white shadow-lg">
+          <div className="absolute left-0 z-10 w-full border bg-white shadow-lg">
             <div className="max-h-36 overflow-y-auto p-2">
               {Object.entries(datalist).map(([id, option], _) => (
                 <label key={option} className="flex items-center space-x-2 py-1">

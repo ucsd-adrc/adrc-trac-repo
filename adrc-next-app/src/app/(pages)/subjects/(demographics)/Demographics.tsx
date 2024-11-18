@@ -43,6 +43,26 @@ export function Demographics({ subjectID }: { subjectID: number }) {
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
+  const raceChangeHandler = (event: any) => {
+    subjectDemographicData.hispanic = "No";
+    for (var selected of event.value) {
+      if (selected.toLowerCase().includes("hispanic")) {
+        subjectDemographicData.hispanic = "Yes";
+      }
+    }
+    changeHandler(event, { extraField: "hispanic", extraValue: subjectDemographicData.hispanic });
+  };
+
+  const hispanicOtherHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!subjectDemographicData.demographic_country_origin.includes(event.target.value)) {
+      subjectDemographicData.demographic_country_origin.push(event.target.value);
+      changeHandler({
+        labelName: "demographic_country_origin",
+        value: subjectDemographicData.demographic_country_origin,
+      } as any);
+    }
+  };
+
   return (
     <div className="my-5 mt-[300px] lg:flex">
       <div className="w-full lg:flex">
@@ -167,45 +187,38 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelName="demographic_race"
               labelPrompt="Race"
               labelStyles="w-[7rem] text-sm"
+              inputStyles="w-[9.5rem] text-sm border shadow-sm"
               datalist={COMBO_ENUM_MAP.combo_demographic_race}
               defaultValue={subjectDemographicData.demographic_race}
-              onBlur={changeHandler}
-              inputStyles="w-[14.25rem] text-sm border shadow-sm"
-              className="flex flex-1"
-            />
-            <FormField
-              inputType="text"
-              labelName="demographic_race_additional"
-              labelPrompt="Race (Other)"
-              labelStyles="w-[7rem] text-sm"
-              inputStyles="w-[9.5rem] text-sm border shadow-sm"
-              defaultValue={subjectDemographicData.demographic_race_additional}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
+              onBlur={raceChangeHandler}
               className="flex flex-1"
             />
           </div>
+
           <div className="mb-4 flex flex-row flex-wrap gap-5">
-            <Dropdown
-              labelName="hispanic"
-              labelPrompt="Hispanic?"
-              labelStyles="w-[7rem] text-sm"
-              inputStyles="w-[9.5rem] text-sm text-clip overflow-hidden border shadow-sm"
-              datalist={COMBO_ENUM_MAP.combo_yes_no_decline}
-              defaultValue={subjectDemographicData.hispanic}
-              onChange={changeHandler}
-              className="flex flex-1"
-            />
-            <MultiSelect
-              labelName="demographic_country_origin"
-              labelPrompt="If yes, origin:"
-              labelStyles="w-[7rem] text-sm"
-              inputStyles="w-[9.5rem] text-sm border shadow-sm"
-              datalist={COMBO_ENUM_MAP.combo_demographic_country_origin}
-              defaultValue={subjectDemographicData.demographic_country_origin}
-              onBlur={changeHandler}
-              className="flex flex-1"
-            />
+            {subjectDemographicData.hispanic === "Yes" && (
+              <MultiSelect
+                labelName="demographic_country_origin"
+                labelPrompt="Hispanic Origin"
+                labelStyles="w-[7rem] text-sm"
+                inputStyles="w-[9.5rem] text-sm border shadow-sm"
+                datalist={COMBO_ENUM_MAP.combo_demographic_country_origin}
+                defaultValue={subjectDemographicData.demographic_country_origin}
+                onBlur={changeHandler}
+                className="flex flex-1"
+              />
+            )}
+            {subjectDemographicData.demographic_country_origin.includes("Other") && (
+              <FormField
+                inputType="text"
+                labelName=""
+                labelPrompt="Other"
+                labelStyles="w-[7rem] text-sm"
+                onBlur={hispanicOtherHandler}
+                inputStyles="w-[8.5rem] text-sm border shadow-sm"
+                className="flex flex-1"
+              />
+            )}
           </div>
           <div className="mb-4 flex flex-1 flex-row flex-wrap items-center gap-5">
             <div className="flex-2 flex w-fit pr-2">

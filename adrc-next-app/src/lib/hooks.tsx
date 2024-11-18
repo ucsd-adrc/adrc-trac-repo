@@ -183,7 +183,7 @@ export function useChangeHandler<Data extends { id: number }>(
         ? {
             ...data,
             [fieldname]: newVal,
-            [params.extraField]: newVal,
+            [params.extraField]: "extraValue" in params ? params.extraValue : newVal,
           }
         : {
             ...data,
@@ -201,7 +201,10 @@ export function useChangeHandler<Data extends { id: number }>(
         body: data.id
           ? JSON.stringify(
               params && params.extraField
-                ? { [fieldname]: newVal, [params.extraField]: newVal }
+                ? {
+                    [fieldname]: newVal,
+                    [params.extraField]: "extraValue" in params ? params.extraValue : newVal,
+                  }
                 : { [fieldname]: newVal },
             )
           : JSON.stringify(newData),

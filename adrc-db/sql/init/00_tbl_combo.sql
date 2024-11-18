@@ -501,8 +501,9 @@ VALUES  ('White'),
         ('American Indian or Alaska Native'),
         ('Native Hawaiian or other Pacific Islander'),
         ('Asian'),
+        ('Hispanic or Latino'),
+        ('Middle Eastern or North African'),
         ('Unknown');
-
 
 CREATE TABLE adrc.combo_yes_no_decline
 (
@@ -537,14 +538,13 @@ ALTER TABLE adrc.combo_demographic_country_origin
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_demographic_country_origin (enum)
-VALUES  ('Mexican/Chicano/Mexican-American'),
+VALUES  ('Mexican'),
         ('Puerto Rican'),
+        ('Salvadoran'),
         ('Cuban'),
         ('Dominican'),
-        ('Central American'),
-        ('South American'),
-        ('Other'),
-        ('Portuguese');
+        ('Guatemalan'),
+        ('Other');
 
 
 CREATE TABLE adrc.combo_demographic_language

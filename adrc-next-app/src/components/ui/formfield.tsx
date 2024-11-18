@@ -55,7 +55,7 @@ export default function FormField({
   pattern?: string;
   datalistID?: string;
   placeholder?: string;
-  onBlur?: FocusEventHandler;
+  onBlur?: FocusEventHandler | ChangeEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
