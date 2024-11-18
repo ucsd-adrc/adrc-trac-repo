@@ -1,3 +1,27 @@
+-- Create new group
+CREATE GROUP group_aduser_postgres; -- noqa: PRS
+
+-- Grant group_new all permissions for tables in the adrc schema
+GRANT USAGE ON SCHEMA adrc TO group_aduser_postgres; -- access to adrc schema
+GRANT ALL ON ALL TABLES IN SCHEMA adrc TO group_aduser_postgres; -- access to all tables in adrc schema
+GRANT ALL ON ALL SEQUENCES IN SCHEMA adrc TO group_aduser_postgres; -- needed for INSERT (some tables may use sequences to auto-increment columns)
+
+-- Assign all AD user Postgres account to group_aduser_postgres
+GRANT group_aduser_postgres TO e1flastname;
+GRANT group_aduser_postgres TO e2flastname;
+
+-- Step 1: Add the new column for the Postgres username to tbl_aduser
+ALTER TABLE adrc.tbl_aduser
+ADD COLUMN postgres_username VARCHAR(255);
+
+-- Step 2: Update the table to map AD usernames to Postgres usernames
+UPDATE adrc.tbl_aduser
+SET postgres_username = CASE 
+    WHEN aduser = 'e1flastname' THEN 'e1flastname'
+    WHEN aduser = 'e2flastname' THEN 'e2flastname'
+    ELSE NULL  -- For any other usernames that do not match
+END;
+
 -- Create the admin role with full privileges
 CREATE ROLE role_admin
 NOLOGIN  -- This role is not meant for direct login, but for assignment to users
