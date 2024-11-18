@@ -103,7 +103,7 @@ export function ProtocolSubjects({
   } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, staffList: staffSearchList, params: params };
 
   return (
-    <section className="mt-[270px]" id="subjectAssignTable">
+    <section className="" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
           {last_non_empty_index !== null && (

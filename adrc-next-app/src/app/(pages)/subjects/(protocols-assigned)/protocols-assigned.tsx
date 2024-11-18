@@ -241,7 +241,7 @@ export function ProtocolsAssigned({
     },
   };
   return (
-    <div className="m-5 mt-[270px] space-y-3">
+    <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
         {last_non_empty_index && (
           <div className="flex items-center rounded-md border border-red-500 bg-gray-100 text-red-500">

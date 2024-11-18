@@ -44,7 +44,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
 
   console.log(subjectDemographicData);
   return (
-    <div className="my-5 mt-[300px] lg:flex">
+    <div className="my-5 lg:flex">
       <div className="w-full lg:flex">
         <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 text-base font-bold">General Demographics</div>
