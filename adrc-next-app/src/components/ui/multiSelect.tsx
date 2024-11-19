@@ -104,7 +104,7 @@ export default function MultiSelect({
 
         {isDropdownOpen && (
           <div className="absolute left-0 z-10 w-full border bg-white shadow-lg">
-            <div className="max-h-36 overflow-y-auto p-2">
+            <div className="max-h-36 overflow-y-scroll p-2">
               {Object.entries(datalist).map(([id, option], _) => (
                 <label key={option} className="flex items-center space-x-2 py-1">
                   <input
