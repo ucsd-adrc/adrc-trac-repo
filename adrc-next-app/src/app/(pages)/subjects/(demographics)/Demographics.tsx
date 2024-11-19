@@ -217,6 +217,8 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 onBlur={hispanicOtherHandler}
                 inputStyles="w-[8.5rem] text-sm border shadow-sm"
                 className="flex flex-1"
+                pattern={'^[^{}",]*$'}
+                invalidMessage='Cannot include characters: {},"'
               />
             )}
           </div>

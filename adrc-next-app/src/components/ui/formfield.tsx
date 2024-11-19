@@ -28,6 +28,7 @@ export default function FormField({
   flipped = false,
   disabled = false,
   pattern,
+  invalidMessage = "",
   datalistID,
   placeholder,
   onBlur,
@@ -54,6 +55,7 @@ export default function FormField({
   flipped?: boolean;
   disabled?: boolean;
   pattern?: string;
+  invalidMessage?: string;
   datalistID?: string;
   placeholder?: string;
   onBlur?: FocusEventHandler | ChangeEventHandler;
@@ -213,17 +215,22 @@ export default function FormField({
             max={max}
             min={min}
             placeholder={placeholder}
-            onBlur={handleBlur}
+            onBlur={(e) => {
+              const currTarget = e.currentTarget;
+              if (currTarget.validity.valid) {
+                handleBlur(e);
+              }
+            }}
             onChange={handleChange}
             onKeyDown={onKeyDown}
             onFocus={handleFocus}
             pattern={pattern}
             onInput={(e) => {
               const currTarget = e.currentTarget;
-              if (inputType === "number") {
+              if (inputType === "number" || inputType === "text") {
                 const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
                 if (!isValid) {
-                  currTarget.setCustomValidity("Invalid input");
+                  currTarget.setCustomValidity(invalidMessage ? invalidMessage : "Invalid input");
                 } else {
                   currTarget.setCustomValidity("");
                 }
