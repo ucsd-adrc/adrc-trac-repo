@@ -115,6 +115,7 @@ export const CommunicationsLogPopup: React.FC<{
         className="flex flex-1"
         onBlur={changeHandler}
         defaultValue={getCurrentDateTime()}
+        step="any"
       />
       <FormField
         inputType="text"

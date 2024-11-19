@@ -37,6 +37,7 @@ export default function FormField({
   overrideReadonly = false,
   min,
   max,
+  step,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -62,6 +63,7 @@ export default function FormField({
   overrideReadonly?: boolean;
   min?: string | number;
   max?: string | number;
+  step?: string;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
@@ -231,6 +233,7 @@ export default function FormField({
             disabled={overrideReadonly ? false : disabled || isReadonlyTab}
             readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
             defaultChecked={defaultValue.toString().toLowerCase() === "true"}
+            step={step}
           />
           {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
 
