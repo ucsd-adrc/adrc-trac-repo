@@ -31,7 +31,7 @@ SELECT
 	B.procedure_agree_consent_lumbar_puncture_note,
 	B.procedure_agree_consent_imaging_con,
 	B.procedure_agree_consent_imaging_note,
-	B.procedure_agree_consent_amyloid_imaging_con,
+	B.procedure_agree_consent_pet_imaging_con,
 	B.procedure_agree_consent_pet_note,
 	A.AD_disease_modifying,
 	A.AD_disease_modifying_memo,
