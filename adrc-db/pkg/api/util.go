@@ -212,6 +212,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		})
 	})
 
+	// Middleware to handle Logging (incomplete)
+	// inside should return an http.Handler
+	r.Use(slogMiddleware)
+
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
 		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
