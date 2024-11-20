@@ -53,6 +53,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+      REDCAP_API_BASE_URL: ${REDCAP_API_BASE_URL}
   dev:
     container_name: "adrc-dev"
     build:

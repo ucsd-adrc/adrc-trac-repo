@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/script"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
 const redcapRecordsTablename = `tbl_redcap_registry_records`
@@ -346,7 +346,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	// Get the response body from the POST request to Redcap
-	body, err := script.RedcapGetRecords(latest_modified.String)
+	body, err := services.RedcapGetRecords(latest_modified.String)
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}

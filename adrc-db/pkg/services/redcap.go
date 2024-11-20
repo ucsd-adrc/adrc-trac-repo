@@ -1,4 +1,4 @@
-package script
+package services
 
 import (
 	"bytes"
@@ -6,13 +6,14 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"regexp"
 	"time"
 )
 
 func RedcapGetRecords(last_modified string) ([]byte, error) {
 	// Define the API endpoint
-	URL := "https://redcap.ucsd.edu/api/"
+	URL := os.Getenv("REDCAP_API_BASE_URL")
 
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
