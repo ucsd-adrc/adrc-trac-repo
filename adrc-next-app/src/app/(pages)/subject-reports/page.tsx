@@ -105,7 +105,7 @@ export default function SubjectReports() {
       defaultData: DefaultEmailingStaff,
       text: "Email List \n Professional Contacts",
     },
-    "tbl_subject_contacts_list": {
+    tbl_subject_contacts_list: {
       endpoint: ENDPOINTS.subject_contacts_list,
       defaultData: DefaultSubjectsContactsList,
       text: "tbl_subject_contacts_list",
@@ -121,7 +121,7 @@ export default function SubjectReports() {
   };
 
   return (
-    <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
+    <main className="mt-[40px] min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="reportTitle" className="px-5">
         <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
           <h1 className="pl-8 text-white">Participant Reports</h1>

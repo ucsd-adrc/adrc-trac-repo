@@ -28,12 +28,24 @@ export function CommunicationsLogModal() {
     [protocolList],
   );
 
+  const protocolStatusMatchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.status_combo;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
         (acc: { [key: number]: string }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
-            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type})`;
+            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
             if (contacts.phone_primary !== "") {
               acc[Object.keys(acc).length] =
                 `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;
@@ -51,7 +63,7 @@ export function CommunicationsLogModal() {
           }
           return acc;
         },
-        { 0: "" },
+        { 0: "Other (specify type below)" },
       ),
     [contactsInfo],
   );
@@ -61,11 +73,13 @@ export function CommunicationsLogModal() {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
+    protocolStatusList: { [key: number]: string };
     contactsMethodDropdown: { [key: number]: string };
     subjectID: number;
     params: { queryBy: string };
   } = {
     protocolDropdown: protocolTitleSearchList,
+    protocolStatusList: protocolStatusMatchList,
     contactsMethodDropdown: contactsMethodList,
     subjectID: subjectId,
     params: params,

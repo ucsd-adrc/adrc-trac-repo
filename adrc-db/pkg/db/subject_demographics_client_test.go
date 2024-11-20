@@ -134,13 +134,13 @@ func TestSubjectDemographicsClient_Update(t *testing.T) {
 			expectedFields:      map[string]interface{}{"hispanic": nil},
 			wantErr:             true,
 		},
-		// {
-		// 	name:            "[6 check invalid date] id:1 (exclude_all_date => Unix Epoch): err",
-		// 	id:              1,
-		// 	recruitmentInfo: domain.RecruitmentInfo{ExcludeProtocolsDate: domain.NullDate{NullTime: sql.NullTime{Time: invalidDate, Valid: true}}},
-		// 	expectedFields:  map[string]interface{}{"exclude_all_protocols": nil},
-		// 	wantErr:         true,
-		// },
+		{
+			name:                "[6 string array check] id:1 (demographic_race => ['white', 'Blue']): err",
+			id:                  1,
+			subjectDemographics: domain.SubjectDemographics{Race: domain.NewNullStringArr([]string{"White", "Blue"})},
+			expectedFields:      map[string]interface{}{"demographic_race": domain.NewNullStringArr([]string{"White", "Blue"})},
+			wantErr:             false,
+		},
 	}
 
 	for _, tc := range tests {
