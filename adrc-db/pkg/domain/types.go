@@ -369,15 +369,33 @@ func (na *NullStringArr) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (na *NullStringArr) parseArrFromDB(data []byte) error {
-	var str string = strings.ReplaceAll(strings.Trim(string(data), "{}"), "\"", "")
-	var strs []string
+func (na *NullStringArr) unmarshalArrFromDB(data []byte) error {
+	var str string = strings.Trim(string(data), "{}")
 
 	if str == "NULL" {
 		na.Valid = false
 		na.Arr = []string{}
 	} else {
-		strs = strings.Split(str, ",")
+		var strs []string
+
+		var r []rune
+		escape := false
+		for _, c := range str {
+			if escape {
+				r = append(r, c)
+				escape = false
+			} else if c == '\\' {
+				escape = true
+			} else if c == ',' {
+				strs = append(strs, strings.Trim(string(r), "\""))
+				r = []rune{}
+			} else {
+				r = append(r, c)
+			}
+		}
+		if string(r) != "" {
+			strs = append(strs, strings.Trim(string(r), "\""))
+		}
 
 		na.Valid = true
 		na.Arr = strs
@@ -395,10 +413,10 @@ func (na *NullStringArr) Scan(data interface{}) error {
 
 	switch dType := data.(type) {
 	case []byte:
-		na.parseArrFromDB(data.([]byte))
+		na.unmarshalArrFromDB(data.([]byte))
 		return nil
 	case string:
-		na.parseArrFromDB([]byte(data.(string)))
+		na.unmarshalArrFromDB([]byte(data.(string)))
 		return nil
 	default:
 		return fmt.Errorf("type: %v cannot convert to []string", dType)

@@ -261,6 +261,104 @@ func ProcessMultiTableInsert(tx sqlx.Tx, data any, idBindings map[string][][]str
 	return newIDMap, nil
 }
 
+func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[string][][]string, isPrimaryTable bool) (map[string]int64, error) {
+	structTypes := reflect.TypeOf(data)
+	structValues := reflect.ValueOf(data)
+
+	var (
+		tableFields     = make(map[string][]string)
+		bindVarMappings = make(map[string]string)
+		newIDMap        = make(map[string]int64)
+	)
+
+	for index := 0; index < structTypes.NumField(); index++ {
+		tags := structTypes.Field(index).Tag
+
+		fieldName := tags.Get("db")
+		if reflect.ValueOf(fieldName).IsZero() {
+			fieldName = tags.Get("json")
+		}
+		bindVarMappings[fieldName] = tags.Get("json")
+
+		tblTag := tags.Get("tbl")
+		valTag := tags.Get("validate")
+
+		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
+			continue
+		}
+		if tblTag != "" {
+			tableFields[tblTag] = append(tableFields[tblTag], fieldName)
+		}
+	}
+
+	for tableName, fields := range tableFields {
+		var isExisting bool
+
+		idBinding := idBindings[tableName]
+		idBindVar := idBinding[0][0]
+		idBindVal := idBinding[0][1]
+
+		whereClause := generateWhereClause(idBindings[tableName])
+
+		query := fmt.Sprintf(`SELECT COUNT(*) > 0 FROM %s WHERE %s`, tableName, whereClause)
+		stmt, err := tx.PrepareNamed(query)
+		if err != nil {
+			return nil, err
+		}
+		if err := stmt.Get(&isExisting, data); err != nil {
+			return nil, err
+		}
+
+		if isExisting {
+			var setVars []string
+			for _, bindVar := range fields {
+				bindVal := bindVarMappings[bindVar]
+				setVars = append(setVars, fmt.Sprintf("%s=:%s", bindVar, bindVal))
+			}
+			setClause := strings.Join(setVars, ",")
+
+			query = fmt.Sprintf(`UPDATE %s SET %s WHERE %s`, tableName, setClause, whereClause)
+
+			if _, err := tx.NamedExec(query, data); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					return nil, fmt.Errorf("MultiTable UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				return nil, fmt.Errorf("MultiTable UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
+			}
+		} else {
+			fieldList := strings.Join(fields, ",")
+			bindVarList := ":" + strings.Join(fields, ",:")
+
+			// ensure primary table's ID is included when INSERTing
+			if isPrimaryTable {
+				if !strings.Contains(fieldList, idBindVar) {
+					fieldList += fmt.Sprintf(",%s", idBindVar)
+					bindVarList += fmt.Sprintf(",:%s", idBindVal)
+				}
+			}
+
+			query = fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s) RETURNING id", tableName, fieldList, bindVarList)
+
+			stmt, err = tx.PrepareNamed(query)
+			if err != nil {
+				return nil, err
+			}
+
+			var newID int64
+			if err := stmt.Get(&newID, data); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					return nil, fmt.Errorf("MultiTable INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				return nil, fmt.Errorf("MultiTable INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+			}
+
+			newIDMap[tableName] = newID
+		}
+	}
+
+	return newIDMap, nil
+}
+
 // Initialize PgSqlClient to be used by main executable
 // Will also be reused in "main_test" files to set up infrastructure for tests
 // Read database connection configurations from env vars
