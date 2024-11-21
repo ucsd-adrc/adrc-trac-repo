@@ -10,12 +10,12 @@ if you plan to develop and want linting services + be able to test.
 > well technically, you could also use a docker container for that too but it'll be slower
 
 - Docker Desktop
-- Go 1.21
+- Go 1.22
 - PostgreSQL 16.0
 
 For Storage, the Docker images should take up around:
 
-- 814MB for golang:1.21
+- TODO: --MB for golang:1.22 (814MB for golang:1.21)
 - 417MB for postgres:16.0
 - 9.78MB for adrc-db-api (project build)
 
