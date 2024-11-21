@@ -17,7 +17,9 @@ import (
 // If request returns error, Log AD name, endpoint name, parameters if any, Go err (if any)
 // Log when request is finished
 // var APILogger *slog.Logger
-var APILogger *httplog.Logger
+var apiLogger *httplog.Logger
+
+var apiHandler func(next http.Handler) http.Handler
 
 // In each service (ClientRegistry, SubjectClient, ProtocolClient)
 // Log start of function
@@ -63,7 +65,7 @@ func Init(mode int) error {
 	dbLogHandler := slog.NewJSONHandler(dbMultiWriter, opts)
 
 	// APILogger = slog.New(apiLogHandler)
-	APILogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
+	apiLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
 		// mininum level of severity app should log
 		LogLevel: slog.LevelInfo,
 		JSON:     true,
@@ -80,6 +82,9 @@ func Init(mode int) error {
 
 		Writer: apiMultiWriter,
 	})
+
+	apiHandler = httplog.RequestLogger(apiLogger)
+
 	DBLogger = slog.New(dbLogHandler)
 
 	return nil
@@ -90,8 +95,7 @@ func HttpLoggerMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Pre-Request Logic:
 		// adName := ""
-		// // Log AD name? (active directory??)
-		// APILogger.Info("Start", "AD", adName)
+		// // Log AD name? (active directory??) not yet
 
 		next.ServeHTTP(w, r)
 
