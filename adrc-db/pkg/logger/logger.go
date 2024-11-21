@@ -89,12 +89,12 @@ func Init(mode int) error {
 func HttpLoggerMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Pre-Request Logic:
-		adName := ""
-		// Log AD name? (active directory??)
-		APILogger.Info("Start", "AD", adName)
+		// adName := ""
+		// // Log AD name? (active directory??)
+		// APILogger.Info("Start", "AD", adName)
 
 		next.ServeHTTP(w, r)
 
-		APILogger.Info("Done")
+		// APILogger.Info("Done")
 	})
 }
