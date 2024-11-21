@@ -12,6 +12,7 @@ import (
 	"github.com/go-playground/validator/v10"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 // Processes query types sent into qa handler's GetQuery
@@ -214,7 +215,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Middleware to handle Logging (incomplete)
 	// inside should return an http.Handler
-	r.Use(slogMiddleware)
+	r.Use(logger.HttpLoggerMiddleware)
 
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {
