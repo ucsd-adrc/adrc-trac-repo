@@ -164,7 +164,12 @@ export function useChangeHandler<Data extends { id: number }>(
   const [data, setData] = useState(initialData);
 
   const changeHandler = (
-    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+    event:
+      | React.KeyboardEvent
+      | React.FocusEvent
+      | React.ChangeEvent
+      | React.MouseEvent
+      | { labelName: string; value: string | number | string[] },
     params?: any,
   ) => {
     const [fieldname, newVal] = parseEvent(data, event) as [keyof Data, Data[keyof Data]];
@@ -178,7 +183,7 @@ export function useChangeHandler<Data extends { id: number }>(
         ? {
             ...data,
             [fieldname]: newVal,
-            [params.extraField]: newVal,
+            [params.extraField]: "extraValue" in params ? params.extraValue : newVal,
           }
         : {
             ...data,
@@ -196,7 +201,10 @@ export function useChangeHandler<Data extends { id: number }>(
         body: data.id
           ? JSON.stringify(
               params && params.extraField
-                ? { [fieldname]: newVal, [params.extraField]: newVal }
+                ? {
+                    [fieldname]: newVal,
+                    [params.extraField]: "extraValue" in params ? params.extraValue : newVal,
+                  }
                 : { [fieldname]: newVal },
             )
           : JSON.stringify(newData),
