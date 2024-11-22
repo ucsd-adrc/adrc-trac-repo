@@ -1,6 +1,7 @@
 package logger
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -16,10 +17,10 @@ import (
 // In each endpoint, Log AD name at start of request
 // If request returns error, Log AD name, endpoint name, parameters if any, Go err (if any)
 // Log when request is finished
-// var APILogger *slog.Logger
-var apiLogger *httplog.Logger
+var APILogger *slog.Logger
+var apiHttplogLogger *httplog.Logger
 
-var apiHandler func(next http.Handler) http.Handler
+var apiHttplogHandler func(next http.Handler) http.Handler
 
 // In each service (ClientRegistry, SubjectClient, ProtocolClient)
 // Log start of function
@@ -29,10 +30,8 @@ var apiHandler func(next http.Handler) http.Handler
 var DBLogger *slog.Logger
 
 // Reference: https://gitlab.com/sdsc-rds/client-repos/neurores/NeuroResServer/-/blob/33-logging-robust-logs/pkg/logger/logger.go?ref_type=heads
-func Init(mode int) error {
+func Init() error {
 	currentDate := time.Now().Format("2006-01-02")
-
-	log.Printf("Log mode is %d", mode)
 
 	opts := &slog.HandlerOptions{
 		// AddSource causes handler to compute source code position of the log statement and add SrouceKey attrib to output
@@ -40,15 +39,20 @@ func Init(mode int) error {
 		// Possible extension, omit file/line number depending on severity of logging (have to categorize severity)
 	}
 
-	// Create files for Logs
-	apiLogFilePath := fmt.Sprintf("./slogs/api_logs/%s.log", currentDate)
-	dbLogFilePath := fmt.Sprintf("./slogs/db_logs/%s.log", currentDate)
+	apiLogDir := "./slogs/api_logs"
+	dbLogDir := "./slogs/db_logs"
 
-	// O_CREATE = If file doesn't exist, userID set to effective ID of process, groupID to group ID of dir, File permission set to mode (ie. 0660)
+	os.MkdirAll(apiLogDir, os.ModePerm)
+	os.MkdirAll(dbLogDir, os.ModePerm)
+	// Create files for Logs
+	apiLogFilePath := fmt.Sprintf("slogs/api_logs/%s.log", currentDate)
+	dbLogFilePath := fmt.Sprintf("slogs/db_logs/%s.log", currentDate)
+
+	// O_CREATE = If file doesn't exist, userID set to effective ID of process, groupID to group ID of dir, File permission set to mode (ie. 0666)
 	// O_RDWR = Open for both reading and writing
 	// O_APPEND = Position the file offset at the eof before each write operation
-	apiFile, apiFileErr := os.OpenFile(apiLogFilePath, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0660)
-	dbFile, dbFileErr := os.OpenFile(dbLogFilePath, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0660)
+	apiFile, apiFileErr := os.OpenFile(apiLogFilePath, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0666)
+	dbFile, dbFileErr := os.OpenFile(dbLogFilePath, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0666)
 
 	if apiFileErr != nil {
 		log.Fatalf("Cannot read/open api log file \nERROR: %s", apiFileErr)
@@ -61,11 +65,10 @@ func Init(mode int) error {
 	apiMultiWriter := io.MultiWriter(os.Stdout, apiFile)
 	dbMultiWriter := io.MultiWriter(os.Stdout, dbFile)
 
-	// apiLogHandler := slog.NewJSONHandler(apiMultiWriter, opts)
+	apiLogHandler := slog.NewJSONHandler(apiMultiWriter, opts)
 	dbLogHandler := slog.NewJSONHandler(dbMultiWriter, opts)
 
-	// APILogger = slog.New(apiLogHandler)
-	apiLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
+	apiHttplogLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
 		// mininum level of severity app should log
 		LogLevel: slog.LevelInfo,
 		JSON:     true,
@@ -83,22 +86,71 @@ func Init(mode int) error {
 		Writer: apiMultiWriter,
 	})
 
-	apiHandler = httplog.RequestLogger(apiLogger)
+	apiHttplogHandler = httplog.RequestLogger(apiHttplogLogger)
 
+	APILogger = slog.New(apiLogHandler)
 	DBLogger = slog.New(dbLogHandler)
 
 	return nil
+}
+
+// Implement http.ResponseWriter interface to store errors
+type LogWriter struct {
+	rw         http.ResponseWriter
+	err        error
+	statusCode int
+}
+
+func (lw LogWriter) Header() http.Header {
+	return lw.rw.Header()
+}
+
+func (lw LogWriter) Write(buf []byte) (int, error) {
+	num, err := lw.rw.Write(buf)
+	lw.err = err
+	return num, err
+}
+
+func (lw LogWriter) WriteHeader(statusCode int) {
+	lw.rw.WriteHeader(statusCode)
+	lw.statusCode = statusCode
+}
+
+func isErrorCode(statusCode int) bool {
+	return statusCode < 400
 }
 
 // TODO: check for naming convention, should this package be a part of api?
 func HttpLoggerMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Pre-Request Logic:
-		// adName := ""
-		// // Log AD name? (active directory??) not yet
+		// TODO: log Active Directory name (once implemented)
+		logW := LogWriter{w, nil, -1}
 
-		next.ServeHTTP(w, r)
+		APILogger.Info("Start")
 
-		// APILogger.Info("Done")
+		next.ServeHTTP(logW, r)
+
+		if logW.err != nil || isErrorCode(logW.statusCode) {
+			// If request returns error,(TODO: Log AD name), endpoint name, parameters if any, Go err (if any)
+			endpointName := r.URL.Path
+			method := r.Method
+
+			e := r.ParseForm()
+			if e != nil {
+				log.Printf("HttpLoggerMiddleware: ParseForm failed")
+			}
+
+			paramMap := r.Form
+			paramJSON, _ := json.Marshal(paramMap)
+			paramJSONString := string(paramJSON)
+
+			if logW.err != nil {
+				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString, "error", logW.err.Error())
+			} else {
+				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString)
+			}
+		}
+		APILogger.Info("Done")
 	})
 }
