@@ -28,7 +28,7 @@ type SubjectMedical struct {
 	LumbarNote   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
 	ImagingCon   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_con" validate:"omitempty"`
 	ImagingNote  NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_note" validate:"omitempty"`
-	PetCon       NullString `tbl:"tbl_subject" json:"procedure_agree_consent_amyloid_imaging_con" validate:"omitempty"`
+	PetCon       NullString `tbl:"tbl_subject" json:"procedure_agree_consent_pet_imaging_con" validate:"omitempty"`
 	PetNote      NullString `tbl:"tbl_subject" json:"procedure_agree_consent_pet_note" validate:"omitempty"`
 	AdModify     NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying"`
 	AdModifyMemo NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying_memo"`
