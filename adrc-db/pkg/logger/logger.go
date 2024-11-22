@@ -10,17 +10,15 @@ import (
 	"time"
 
 	"net/http"
-
-	"github.com/go-chi/httplog/v2"
 )
 
 // In each endpoint, Log AD name at start of request
 // If request returns error, Log AD name, endpoint name, parameters if any, Go err (if any)
 // Log when request is finished
 var APILogger *slog.Logger
-var apiHttplogLogger *httplog.Logger
 
-var apiHttplogHandler func(next http.Handler) http.Handler
+// var apiHttplogLogger *httplog.Logger
+// var apiHttplogHandler func(next http.Handler) http.Handler
 
 // In each service (ClientRegistry, SubjectClient, ProtocolClient)
 // Log start of function
@@ -33,7 +31,11 @@ var DBLogger *slog.Logger
 func Init() error {
 	currentDate := time.Now().Format("2006-01-02")
 
-	opts := &slog.HandlerOptions{
+	api_opts := &slog.HandlerOptions{
+		AddSource: false,
+	}
+
+	db_opts := &slog.HandlerOptions{
 		// AddSource causes handler to compute source code position of the log statement and add SrouceKey attrib to output
 		AddSource: true,
 		// Possible extension, omit file/line number depending on severity of logging (have to categorize severity)
@@ -65,28 +67,28 @@ func Init() error {
 	apiMultiWriter := io.MultiWriter(os.Stdout, apiFile)
 	dbMultiWriter := io.MultiWriter(os.Stdout, dbFile)
 
-	apiLogHandler := slog.NewJSONHandler(apiMultiWriter, opts)
-	dbLogHandler := slog.NewJSONHandler(dbMultiWriter, opts)
+	apiLogHandler := slog.NewJSONHandler(apiMultiWriter, api_opts)
+	dbLogHandler := slog.NewJSONHandler(dbMultiWriter, db_opts)
 
-	apiHttplogLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
-		// mininum level of severity app should log
-		LogLevel: slog.LevelInfo,
-		JSON:     true,
-		Concise:  false,
-		// logs all request headers, hides sensitive headers (auth, cookie, set-cookie)
-		RequestHeaders: true,
-		// routes temporarily excluded from logger for QuietDownPeriod after 1st time
-		// TODO: Ask if want to enable
-		QuietDownRoutes: []string{},
-		QuietDownPeriod: 10 * time.Second,
+	// apiHttplogLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
+	// 	// mininum level of severity app should log
+	// 	LogLevel: slog.LevelInfo,
+	// 	JSON:     true,
+	// 	Concise:  false,
+	// 	// logs all request headers, hides sensitive headers (auth, cookie, set-cookie)
+	// 	RequestHeaders: true,
+	// 	// routes temporarily excluded from logger for QuietDownPeriod after 1st time
+	// 	// TODO: Ask if want to enable
+	// 	QuietDownRoutes: []string{},
+	// 	QuietDownPeriod: 10 * time.Second,
 
-		// TODO: Ask if have particular time format preferred, default = time.RFC3339Nano
-		// TimeFieldFormat:,
+	// 	// TODO: Ask if have particular time format preferred, default = time.RFC3339Nano
+	// 	// TimeFieldFormat:,
 
-		Writer: apiMultiWriter,
-	})
+	// 	Writer: apiMultiWriter,
+	// })
 
-	apiHttplogHandler = httplog.RequestLogger(apiHttplogLogger)
+	// apiHttplogHandler = httplog.RequestLogger(apiHttplogLogger)
 
 	APILogger = slog.New(apiLogHandler)
 	DBLogger = slog.New(dbLogHandler)
@@ -142,6 +144,10 @@ func HttpLoggerMiddleware(next http.Handler) http.Handler {
 			}
 
 			paramMap := r.Form
+			// paramAttrs := make([]slog.Attr, 0, len(paramMap))
+			// for k, v := range paramMap {
+			// 	paramAttrs = append(paramAttrs, slog.Any(k, v))
+			// }
 			paramJSON, _ := json.Marshal(paramMap)
 			paramJSONString := string(paramJSON)
 
