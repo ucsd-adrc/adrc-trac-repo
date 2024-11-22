@@ -34,7 +34,6 @@ export function ProtocolSubjects({
 
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
-  const [csvUrl, setCsvUrl] = useState<string>("");
 
   useEffect(() => {
     setProtocolId(protocol_id);
@@ -126,7 +125,7 @@ export function ProtocolSubjects({
   };
 
   return (
-    <section className="mt-[270px]" id="subjectAssignTable">
+    <section className="" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
           {last_non_empty_index !== null && (
@@ -172,6 +171,7 @@ export function ProtocolSubjects({
           usePopup={true}
           customAddHoverText="add subject"
           redirectTo={!subjectSelected ? `/protocols?page=finalize-participant` : undefined}
+          customTableHeaderStyle="py-1"
         />
       </div>
 

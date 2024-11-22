@@ -23,10 +23,12 @@ export default function FormField({
   checkOptionsMap = {},
   radioOptionsMap = {},
   defaultValue = "",
+  value,
   readOnly = false,
   flipped = false,
   disabled = false,
   pattern,
+  invalidMessage = "",
   datalistID,
   placeholder,
   onBlur,
@@ -36,6 +38,7 @@ export default function FormField({
   overrideReadonly = false,
   min,
   max,
+  step,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -47,19 +50,22 @@ export default function FormField({
   checkOptionsMap?: { [key: string]: { label: string; checked: boolean } };
   radioOptionsMap?: { [key: string]: { label: string; checked: boolean; value: number }[] };
   defaultValue?: string | number | readonly string[];
+  value?: string | number | readonly string[];
   readOnly?: boolean;
   flipped?: boolean;
   disabled?: boolean;
   pattern?: string;
+  invalidMessage?: string;
   datalistID?: string;
   placeholder?: string;
-  onBlur?: FocusEventHandler;
+  onBlur?: FocusEventHandler | ChangeEventHandler;
   onKeyDown?: KeyboardEventHandler;
   onChange?: ChangeEventHandler;
   activeValidation?: boolean;
   overrideReadonly?: boolean;
   min?: string | number;
   max?: string | number;
+  step?: string;
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
@@ -205,20 +211,26 @@ export default function FormField({
                 ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
                 : formatDefaultValueForInput(defaultValue, inputType)
             }
+            value={value}
             max={max}
             min={min}
             placeholder={placeholder}
-            onBlur={handleBlur}
+            onBlur={(e) => {
+              const currTarget = e.currentTarget;
+              if (currTarget.validity.valid) {
+                handleBlur(e);
+              }
+            }}
             onChange={handleChange}
             onKeyDown={onKeyDown}
             onFocus={handleFocus}
             pattern={pattern}
             onInput={(e) => {
               const currTarget = e.currentTarget;
-              if (inputType === "number") {
+              if (inputType === "number" || inputType === "text") {
                 const isValid = pattern ? RegExp(pattern).test(currTarget.value) : true;
                 if (!isValid) {
-                  currTarget.setCustomValidity("Invalid input");
+                  currTarget.setCustomValidity(invalidMessage ? invalidMessage : "Invalid input");
                 } else {
                   currTarget.setCustomValidity("");
                 }
@@ -228,6 +240,7 @@ export default function FormField({
             disabled={overrideReadonly ? false : disabled || isReadonlyTab}
             readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
             defaultChecked={defaultValue.toString().toLowerCase() === "true"}
+            step={step}
           />
           {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
 

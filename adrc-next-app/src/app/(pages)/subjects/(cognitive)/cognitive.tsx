@@ -13,7 +13,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
   const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
 
   return (
-    <div className="space-y-5 p-20 mt-[200px]">
+    <div className="space-y-5 p-20">
       <div className="flex justify-center">
         <h1>Cognitive Scores Summary</h1>
       </div>

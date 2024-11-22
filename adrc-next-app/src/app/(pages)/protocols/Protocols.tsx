@@ -229,7 +229,7 @@ export default function Protocols({
   } as const;
 
   return (
-    <main className="relative min-w-[640px] sm:overflow-auto">
+    <main className="sticky top-0">
       <Header
         key={currProtocol.id}
         currIndex={currIndex}
