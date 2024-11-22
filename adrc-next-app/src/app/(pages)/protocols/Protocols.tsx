@@ -199,7 +199,6 @@ export default function Protocols({
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
-  const [csvUrl, setCsvUrl] = useState<string>("");
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -214,30 +213,6 @@ export default function Protocols({
     if (!protocolList[currIndex].id) setIsReadonlyTab(false);
     setProtocol(protocolList[currIndex]);
   }, [currIndex, protocolList, setIsReadonlyTab]);
-
-  useEffect(() => {
-    const csvHeaders =
-      "Protocol ID,Status,Start Date,End Date,Title,Abbreviation,Primary Contact Staff,Primary Investigator,Secondary Investigator\n";
-    const csvData = protocolList.map((protocol) => ({
-      id: protocol.id,
-      status_combo: protocol.status_combo,
-      start_date: protocol.start_date,
-      end_date: protocol.end_date,
-      title: protocol.title,
-      abbreviation: protocol.abbreviation,
-      primary_contact_staff: protocol.primary_contact_staff,
-      primary_investigator: protocol.primary_investigator,
-      secondary_investigator: protocol.secondary_investigator,
-    }));
-
-    const csvContent = csvHeaders + convertToCSV(csvData);
-    const blob = new Blob([csvContent], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    setCsvUrl(url);
-
-    // Clean up the URL object when component unmounts
-    return () => URL.revokeObjectURL(url);
-  }, [protocolList]);
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -275,17 +250,6 @@ export default function Protocols({
       ) : (
         ""
       )}
-      <div className="mt-5 px-5">
-        <section id="PrintButtons" className="flex justify-start">
-          <a
-            href={csvUrl}
-            download={`protocol_participants_${currProtocol.id}.csv`}
-            className="btn btn-padding self-end"
-          >
-            Export Participants to CSV
-          </a>
-        </section>
-      </div>
     </main>
   );
 }
