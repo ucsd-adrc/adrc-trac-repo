@@ -129,7 +129,9 @@ func HttpLoggerMiddleware(next http.Handler) http.Handler {
 		// TODO: log Active Directory name (once implemented)
 		logW := LogWriter{w, nil, -1}
 
-		APILogger.Info("Start")
+		reqURLStr := r.URL.String()
+
+		APILogger.Info("Start", "request", reqURLStr)
 
 		next.ServeHTTP(logW, r)
 
@@ -157,6 +159,6 @@ func HttpLoggerMiddleware(next http.Handler) http.Handler {
 				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString)
 			}
 		}
-		APILogger.Info("Done")
+		APILogger.Info("Done", "request", reqURLStr)
 	})
 }
