@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.22 AS build
+FROM golang:1.21 AS build
 
 RUN apt-get install -y ca-certificates && update-ca-certificates
 
