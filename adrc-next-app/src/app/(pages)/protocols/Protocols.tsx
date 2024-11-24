@@ -248,10 +248,19 @@ export default function Protocols({
     setProtocolList,
   );
 
+  // useEffect(() => {
+  //   if (!protocolList[currIndex].id) setIsReadonlyTab(false);
+  //   setProtocol(protocolList[currIndex]);
+  // }, [currIndex, protocolList, setIsReadonlyTab]);
+
   useEffect(() => {
-    if (!protocolList[currIndex].id) setIsReadonlyTab(false);
-    setProtocol(protocolList[currIndex]);
+    const protocol = protocolList[currIndex];
+    setProtocol(protocol);
+    if (!protocol.id) {
+      setIsReadonlyTab(false);
+    }
   }, [currIndex, protocolList, setIsReadonlyTab]);
+  
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
