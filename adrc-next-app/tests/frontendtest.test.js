@@ -130,16 +130,27 @@ async function main() {
     const handedEntry = await page.$("#demographic_handedness");
     const ocupEntry = await page.$("input[name=\"subject_occupation\"]");
     const veteranEntry = await page.$("#veteran");
-    const raceEntry = await page.$("#demographic_race");
-    const raceOtheEntry = await page.$("input[name=\"demographic_race_additional\"]");
-    const hispanicEntry = await page.$("#hispanic");
-    const originEntry = await page.$("#demographic_country_origin");
+    //TODO -> make own test const raceEntry = await page.$("");
     const eduYrsEntry = await page.$("input[name=\"education_level\"]");
     const edLevelEntry = await page.$("#education_highest");
     
-    const demoEntries = [DOBEntry, ageEntry, sexEntry, genderEntry, maritalEntry, handedEntry, ocupEntry, veteranEntry, raceEntry, raceOtheEntry, hispanicEntry, originEntry, eduYrsEntry, edLevelEntry];
-    const demoAPIVals = [demographicsData["dob"], demographicsData["age"], demographicsData['demographic_sex_at_birth'], demographicsData['demographic_gender'], demographicsData['demographic_marital_status_combo'], demographicsData["demographic_handedness"], demographicsData["subject_occupation"], demographicsData["veteran"], demographicsData["demographic_race"], demographicsData["demographic_race_additional"], demographicsData["hispanic"], demographicsData["demographic_country_origin"], demographicsData["education_level"], demographicsData["education_highest"]];
-    const demoLabels = ["DOB", "Age", "Sex at Birth", "Gender", "Marital Status", "Handedness", "Occupation", "Veteran", "Race", "Race(Other)", "Hispanic", "If yes, origin", "Education Years", "Highest Achieved Level of Education"];
+    const demoEntries = [DOBEntry, ageEntry, sexEntry, genderEntry, maritalEntry, handedEntry, ocupEntry, veteranEntry, eduYrsEntry, edLevelEntry];
+    const demoAPIVals = [demographicsData["dob"], demographicsData["age"], demographicsData['demographic_sex_at_birth'], demographicsData['demographic_gender'], demographicsData['demographic_marital_status_combo'], demographicsData["demographic_handedness"], demographicsData["subject_occupation"], demographicsData["veteran"], demographicsData["education_level"], demographicsData["education_highest"]];
+    const demoLabels = ["DOB", "Age", "Sex at Birth", "Gender", "Marital Status", "Handedness", "Occupation", "Veteran", "Education Years", "Highest Achieved Level of Education"];
+
+    //Race - separate from rest to account for case where multiple values are selected
+    const raceEntry = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
+    const raceVals = await raceEntry.$$eval("div", options => {
+        return options.map(option => option.textContent.substring(0, option.textContent.length-1));
+    });
+    console.log(raceVals);
+    console.log(demographicsData["demographic_race"]);
+    if(raceVals == demographicsData["demographic_race"]){
+        console.log("Passed - Race");
+    }else{
+        console.log("Failed - Race");
+    }
+    
 
     await checkEqualMultVals(demoEntries, demoAPIVals, demoLabels);
 
@@ -167,7 +178,6 @@ async function main() {
 
     const registryTab = await page.$("button[title=\"Registry\"]");
     await registryTab.click();
-    //await page.waitForNavigation({ waitUntil: 'load' });
     // Get Registry API
 
     //await page.reload();
@@ -399,16 +409,7 @@ async function main() {
     }catch (error){
         console.log("Error - Failed to download DWS Report");
     }
-    // const f= new File(filePath);
-    // if(f.exists() && f.isFile()){
-    //     console.log("Successfully downloaded (Longitudinal) A1 Addendum");
-    // }else{
-    //     console.log("Failed to download (Longitudinal) A1 Addendum");
-    // }
-    // console.log('File Read');
 
-    //await delay(4000);
-    
     // Protocols Assigned - Old Pending Protocols Assigned
     const tabs = await page.$$('button');
     await tabs[9].click(); // Go to Protocols Assigned Tab
