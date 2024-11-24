@@ -46,5 +46,5 @@ export default async function Wrapper({
     return <AddProtocol/>;
   }
 
-  return <Protocols initialIndex={index} protocollist={protocolList} staffList={staffList} subjectList={subjectList} />;
+  return <Protocols initialIndex={index} staffList={staffList} subjectList={subjectList} />;
 }

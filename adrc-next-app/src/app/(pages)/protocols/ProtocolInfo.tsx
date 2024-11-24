@@ -17,12 +17,24 @@ import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
+import { useData } from "@/contexts/DataContext";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; staffList: StaffData[] }) {
   const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
     DefaultProtocolInfoData,
     ENDPOINTS.protocol_info,
   );
+
+  const { protocolList, addProtocol } = useData();
+  console.table(protocolList);
+
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+  const protocol = protocolList.find((p) => p.id === Number(id));
+
+console.log("protocol id:" + protocolId);
 
   const comboTables = useMemo(() => [COMBOS.subject_language], []);
 
@@ -34,6 +46,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
         ...DefaultProtocolInfoData,
         id: protocolId,
       });
+      console.log('Fetched Protocol Info:', protoInfo[0]);
       setProtocolInfoData(protoInfo[0]);
     })();
   }, [protocolId, setProtocolInfoData]);

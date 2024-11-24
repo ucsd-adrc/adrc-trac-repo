@@ -176,9 +176,9 @@ export const DefaultProtocolData = {
   // end_date: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff: "",
-  primary_investigator: "",
-  secondary_investigator: "",
+  primary_contact_staff_id: 0, //changed
+  primary_investigator_id: 0, //changed
+  secondary_investigator_id: 0, //changed
 };
 export type ProtocolData = typeof DefaultProtocolData;
 

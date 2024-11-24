@@ -24,23 +24,47 @@ import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useData } from "@/contexts/DataContext";
 
 function Header({
-  currIndex,
+  // currIndex,
   currProtocol,
-  protocolList,
+
   setIndex,
   changeHandler,
   className,
 }: {
-  currIndex: number;
+  // currIndex: number;
   currProtocol: ProtocolData;
-  protocolList: ProtocolData[];
+  // protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
   const { authLevel, authorized_protocol_ids } = useAuthContext();
+  const { protocolList} = useData();
+
+  // const protocolDataList = useMemo(
+  //   () => (
+  //     <datalist id="protocolSearchList">
+  //       {(authLevel === "affiliate"
+  //         ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
+  //         : protocolList
+  //       ).map((protocol) => (
+  //         <option
+  //           key={protocol.id}
+  //           value={getProtocolSearchName(protocol)}
+  //           label={
+  //             (protocol.primary_investigator_id && `[PPI: ${protocol.primary_investigator_id}]  `) +
+  //             (protocol.secondary_investigator_id && `[SPI: ${protocol.secondary_investigator_id}]  `) +
+  //             (protocol.primary_contact_staff_id && `[PC: ${protocol.primary_contact_staff_id}]`)
+  //           }
+  //         />
+  //       ))}
+  //     </datalist>
+  //   ),
+  //   [authLevel, protocolList, authorized_protocol_ids],
+  // );
 
   const protocolDataList = useMemo(
     () => (
@@ -53,9 +77,9 @@ function Header({
             key={protocol.id}
             value={getProtocolSearchName(protocol)}
             label={
-              (protocol.primary_investigator && `[PPI: ${protocol.primary_investigator}]  `) +
-              (protocol.secondary_investigator && `[SPI: ${protocol.secondary_investigator}]  `) +
-              (protocol.primary_contact_staff && `[PC: ${protocol.primary_contact_staff}]`)
+              (protocol.primary_investigator_id ? `[PPI: ${protocol.primary_investigator_id}]  ` : '') +
+              (protocol.secondary_investigator_id ? `[SPI: ${protocol.secondary_investigator_id}]  ` : '') +
+              (protocol.primary_contact_staff_id ? `[PC: ${protocol.primary_contact_staff_id}]` : '')
             }
           />
         ))}
@@ -63,6 +87,7 @@ function Header({
     ),
     [authLevel, protocolList, authorized_protocol_ids],
   );
+  
 
   // handle search for protocol title
   const handleSearch = generateSearchHandler({
@@ -106,6 +131,7 @@ function Header({
     </div>
   );
 
+  console.log(currProtocol)
   const leftFields = (
     <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
       <div className="flex flex-col flex-wrap gap-3">
@@ -188,20 +214,31 @@ function Header({
 }
 
 export default function Protocols({
-  protocollist,
+  // protocollist,
   initialIndex,
   staffList,
   subjectList,
 }: {
-  protocollist: ProtocolData[];
+  // protocollist: ProtocolData[];
   initialIndex: number;
   staffList: StaffData[];
   subjectList: SubjectData[];
 }) {
-  const [protocolList, setProtocolList] = useState(protocollist);
+  // const [protocolList, setProtocolList] = useState(protocollist);
+  const { protocolList, setProtocolList } = useData();
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  
+  if (!currProtocol) {
+    return <div>Loading...</div>;
+  }
+
+
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -232,14 +269,15 @@ export default function Protocols({
 
   return (
     <main className="relative min-w-[640px] sm:overflow-auto">
-      <Header
+      {/* <Header
         key={currProtocol.id}
         currIndex={currIndex}
         currProtocol={currProtocol}
         protocolList={protocolList}
         setIndex={setIndexState}
         changeHandler={handleChange}
-      />
+      /> */}
+      <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState}/>
       {currProtocol.id ? (
         <Navigator<ALLOWED_PROTOCOL_TABS>
           id={currProtocol.id}
