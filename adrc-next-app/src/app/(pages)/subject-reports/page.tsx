@@ -66,37 +66,37 @@ export default function SubjectReports() {
     },
     "Mailing List Spanish": {
       endpoint: ENDPOINTS.mailing_list_hispanic,
-      defaultData: DefaultMailingData,  
+      defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
     },
     "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
       endpoint: ENDPOINTS.email_list_active,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes",
     },
     "Email List \n consent_contact=Yes": {
       endpoint: ENDPOINTS.email_list,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List \n consent_contact=Yes",
     },
     "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes": {
       endpoint: ENDPOINTS.email_list_eblasts,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List (Eblasts) \n consent_contact=Yes \n eblasts_OK=Yes",
     },
     "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
       endpoint: ENDPOINTS.email_list_eblasts_no_long,
-      defaultData: DefaultEmailData, 
+      defaultData: DefaultEmailData,
       text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
     },
     "Email List \n Professional Contacts": {
       endpoint: ENDPOINTS.email_list_staff,
-      defaultData: DefaultEmailingStaff, 
+      defaultData: DefaultEmailingStaff,
       text: "Email List \n Professional Contacts",
     },
-    "tbl_subject_contacts_list": {
+    tbl_subject_contacts_list: {
       endpoint: ENDPOINTS.subject_contacts_list,
-      defaultData: DefaultSubjectsContactsList, 
+      defaultData: DefaultSubjectsContactsList,
       text: "tbl_subject_contacts_list",
     },
   };
@@ -110,7 +110,7 @@ export default function SubjectReports() {
   };
 
   return (
-    <main className="mt-[80px] min-w-[640px] space-y-5 sm:overflow-auto">
+    <main className="mt-[40px] min-w-[640px] space-y-5 sm:overflow-auto">
       <section id="reportTitle" className="px-5">
         <div className="flex h-32 items-center border-4 border-double bg-charcoal pt-4 md:pt-12">
           <h1 className="pl-8 text-white">Participant Reports</h1>

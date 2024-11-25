@@ -91,7 +91,7 @@ export function Lab_Testing({
   const ENUM_COMBOS = useComboData(comboTableNames);
 
   return (
-    <div className="mt-[270px] space-y-10 p-4">
+    <div className="space-y-10 p-4">
       <TableWrapper
         procedureType="MRI"
         missingLabRecordProtocolsList={missingLabRecordsMap.mri}
