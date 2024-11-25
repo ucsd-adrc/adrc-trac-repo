@@ -15,15 +15,11 @@ import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/f
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
 import dynamic from "next/dynamic";
-const PDFDownloadLink = dynamic(() => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink), {
-  ssr: false,
-  loading: () => <p>Loading...</p>,
-});
-import ParticipantReport from "./ParticipantReport";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { PreviewReportButton } from "./PreviewReportButton";
 
 export function Recruitments({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
@@ -93,25 +89,6 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     a.click();
     document.body.removeChild(a);
   };
-
-  const previewReportBtn = (
-    <div className="preview-report-btn-container self-end">
-      <PDFDownloadLink
-        document={<ParticipantReport subject_id={subjectID} data={data} />}
-        fileName={`rpt_${data.adrc_long_id}_${data.yr_in_study}.pdf`}
-      >
-        {({ loading }) => (
-          <button
-            title={data ? "Download Participant Summary Sheet" : "No Report Data Available"}
-            disabled={!data}
-            className="btn bg-gray-100 p-3 disabled:text-gray-400"
-          >
-            {loading ? "Loading document..." : "Participant Summary Sheet"}
-          </button>
-        )}
-      </PDFDownloadLink>
-    </div>
-  );
 
   const faxSheetBtn = (
     // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
@@ -210,7 +187,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           </div>
           <div id="previewInfo" className="grid">
             {communicationsLogBtn}
-            {previewReportBtn}
+            <PreviewReportButton subject_id={subjectID} />
           </div>
         </div>
       </section>

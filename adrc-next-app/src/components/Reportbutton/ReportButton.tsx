@@ -3,59 +3,90 @@ import { PDFDownloadLink } from "@react-pdf/renderer";
 import { getDataByID } from "@/lib/functions";
 import { ENDPOINTS } from "@/app/constants";
 
-// Generalized component for rendering a PDF download button for any report
-interface ReportButtonProps {
-  subject_id: number; // ID of the subject whose report data is fetched
-  endpoint: (typeof ENDPOINTS)[keyof typeof ENDPOINTS]; // API endpoint specific to the report type
-  defaultData: any; // Default data structure used if no data is returned
-  DocumentComponent: React.ComponentType<{ data: any }>; // Component rendering the PDF with the fetched data
-  filenamePattern: (data: any) => string; // Function to format the filename based on report data
-  buttonText: string; // Text displayed on the download button
-}
+type ValueOf<T> = T[keyof T];
 
-export function ReportButton({
+type Endpoint<T> = {
+  key: string;
+  url: ValueOf<typeof ENDPOINTS>;
+  defaultData: T;
+  processResponse?: (responseData: any) => T; // Optional processing function
+};
+
+type ReportButtonProps<TData> = {
+  subject_id: number;
+  endpoints: Endpoint<any>[]; // Accept endpoints with different types
+  fileNameTemplate: (data: Record<string, any>) => string;
+  label: string;
+  documentComponent: (data: Record<string, any>) => JSX.Element;
+};
+
+export function ReportButton<TData>({
   subject_id,
-  endpoint,
-  defaultData,
-  DocumentComponent,
-  filenamePattern,
-  buttonText,
-}: ReportButtonProps) {
-  const [data, setData] = useState(defaultData);
-  const [title, setTitle] = useState("");
-  const [filename, setFilename] = useState("");
+  endpoints,
+  fileNameTemplate,
+  label,
+  documentComponent,
+}: ReportButtonProps<TData>) {
+  const [data, setData] = useState<Record<string, any>>({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  // Fetches report data whenever the subject_id changes
   useEffect(() => {
-    async function fetchData() {
+    (async () => {
       try {
-        // Fetch data from API; expects a single record (response[0])
-        const response = await getDataByID(subject_id, endpoint, defaultData);
-        const fetchedData = response[0];
-        setData(fetchedData);
+        const results = await Promise.all(
+          endpoints.map(async (endpoint) => {
+            const responseData = await getDataByID(subject_id, endpoint.url, endpoint.defaultData);
+            return {
+              key: endpoint.key,
+              data: endpoint.processResponse ? endpoint.processResponse(responseData) : responseData[0],
+            };
+          }),
+        );
 
-        // Set button title based on whether data is available
-        setTitle(fetchedData?.id ? `Download ${buttonText} PDF` : "No Report Data Available");
+        // Consolidate results into a single `data` object
+        const newData = results.reduce(
+          (acc, { key, data }) => {
+            acc[key] = data;
+            return acc;
+          },
+          {} as Record<string, any>,
+        );
 
-        // Generate the filename for the PDF using the provided pattern
-        setFilename(filenamePattern(fetchedData));
-      } catch (error) {
-        console.error(`Error fetching data from ${endpoint}:`, error);
-        setTitle("Error loading data"); // Display error title if fetching fails
+        setData(newData);
+      } catch (err) {
+        console.error("Failed to fetch data for ReportButton:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
       }
-    }
+    })();
+  }, [subject_id, endpoints]);
 
-    fetchData();
-  }, [subject_id, endpoint, defaultData, filenamePattern, buttonText]);
+  if (loading) {
+    return (
+      <div className="btn btn-padding self-end">
+        <p>Loading report data...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex h-12 items-center justify-center text-red-500">
+        <p>Failed to load report data. Please try again.</p>
+      </div>
+    );
+  }
+
+  const fileName = fileNameTemplate(data);
 
   return (
-    // PDFDownloadLink generates a downloadable link for the PDF report
-    <PDFDownloadLink document={<DocumentComponent data={data} />} fileName={filename}>
-      {({ loading }) => (
-        // Conditionally render the button with a loading state and disabled state if no data is available
-        <button title={title} disabled={!data.id} className="btn bg-gray-100 p-3 disabled:text-gray-400">
-          {loading ? "Loading document..." : buttonText}
-        </button>
+    <PDFDownloadLink document={documentComponent(data)} fileName={fileName}>
+      {({ blob, url, loading: pdfLoading, error }) => (
+        <section id="PrintButtons" className="flex justify-start">
+          <button className="btn btn-padding self-end">{pdfLoading ? "Preparing document..." : label}</button>
+        </section>
       )}
     </PDFDownloadLink>
   );
