@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const communicationsLogTablename = `tbl_communications_log`
@@ -61,6 +62,8 @@ func (client communicationsLogClient) readByID(id int64) (domain.CommunicationsL
 }
 
 func (client communicationsLogClient) Update(id int64, communicationsLog domain.CommunicationsLog, fields []string) (domain.CommunicationsLog, error) {
+	logger.DBLogger.Info("Start", "function", "communicationsLogClient.Update")
+
 	emptyCommunicationsLog := domain.CommunicationsLog{}
 	oldCommunicationsLog, err := client.readByID(id)
 	if err != nil {
@@ -92,6 +95,9 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 	if commitErr := tx.Commit(); commitErr != nil {
 		return emptyCommunicationsLog, fmt.Errorf("UPDATE failure on communicationsLog! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	// TODO: Ask Steven if should run client.readByID() then log done, then return or just return done then readByID()
+	logger.DBLogger.Info("Done", "function", "communicationsLogClient.Update")
 
 	return client.readByID(id)
 }
