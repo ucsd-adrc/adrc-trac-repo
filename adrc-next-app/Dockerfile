@@ -20,7 +20,9 @@ ARG NEXT_PORT
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 ENV PORT ${NEXT_PORT}
-CMD ["npx", "next", "dev"]
+RUN apk add --no-cache ca-certificates openssl
+RUN update-ca-certificates
+CMD ["sh"]
 
 # 2. Rebuild the source code only when needed
 FROM base AS builder
@@ -54,4 +56,5 @@ EXPOSE ${NEXT_PORT}
 ENV PORT ${NEXT_PORT}
 ENV HOSTNAME localhost
 
+RUN apk add --no-cache ca-certificates openssl
 CMD ["node", "server.js"]
