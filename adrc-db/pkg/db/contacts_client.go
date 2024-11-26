@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const contactsTablename = `tbl_subject_contacts`
@@ -113,6 +114,8 @@ func (client contactsClient) readByID(id int64) (domain.Contacts, error) {
 }
 
 func (client contactsClient) Update(id int64, contacts domain.Contacts, fields []string) (domain.Contacts, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.Update")
+
 	if len(fields) == 0 {
 		return client.readByID(id)
 	}
@@ -125,15 +128,19 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 	contacts.ID = id
 	if _, err := tx.NamedExec(query, contacts); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
 			return emptyContacts, fmt.Errorf("UPDATE critical error on contacts! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.Update")
 		return emptyContacts, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", contactsTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
 		return emptyContacts, fmt.Errorf("UPDATE failure on contacts! Unable to complete transactions, error: %s", commitErr)
 	}
 
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Update")
 	return client.readByID(id)
 }
 
@@ -141,15 +148,19 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 // Return ID of contacts inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.Create")
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, contacts, map[string][][]string{
 		contactsTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.Create")
 		return -1, fmt.Errorf("contactsClient.Create: %s", err)
 	}
 
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Create")
 	return newIDMap[contactsTablename], nil
 }
 

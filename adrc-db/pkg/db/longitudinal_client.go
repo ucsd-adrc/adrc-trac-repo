@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectVisits = "tbl_visits"
@@ -148,9 +149,12 @@ func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error)
 }
 
 func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudinal, fields []string) (domain.Longitudinal, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.Update")
+
 	emptyLongitudinal := domain.Longitudinal{}
 	oldLongitudinal, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
@@ -164,22 +168,27 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 
 	longitudinal.ID = id
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(longitudinal); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 				return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 			return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		return emptyLongitudinal, fmt.Errorf("UPDATE failure on longitudinal! Unable to complete transactions, error: %s", commitErr)
 	}
 
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
 	return client.readByID(id)
 }
 
@@ -187,15 +196,19 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 // Return ID of Longitudinal inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.Create")
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, longitudinal, map[string][][]string{
 		subjectTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Create")
 		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
 
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Create")
 	return newIDMap[subjectTablename], nil
 }
 
