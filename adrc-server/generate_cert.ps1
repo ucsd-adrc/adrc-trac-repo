@@ -1,2 +1,3 @@
-New-Item -ItemType Directory -ErrorAction Ignore certs
-openssl req -x509 -newkey rsa:4096 -keyout certs/key.pem -out certs/cert.pem -sha256 -days 3650 -nodes -subj "/C=US/ST=CA/L=LaJolla/O=UCSD/OU=SDSC/CN=localhost"
+New-Item -ItemType Directory -ErrorAction Ignore $PSScriptRoot/certs
+openssl req -x509 -newkey rsa:4096 -keyout $PSScriptRoot/certs/key.pem -out $PSScriptRoot/certs/cert.pem -sha256 -days 3650 -nodes -subj "/C=US/ST=CA/L=LaJolla/O=UCSD/OU=SDSC/CN=localhost"
+openssl req -x509 -newkey rsa:4096 -keyout $PSScriptRoot/certs/adrc-key.pem -out $PSScriptRoot/certs/adrc-cert.pem -sha256 -days 3650 -nodes -subj "/C=US/ST=CA/L=LaJolla/O=UCSD/OU=SDSC/CN=adrc-http"
