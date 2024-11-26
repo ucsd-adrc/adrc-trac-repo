@@ -62,11 +62,13 @@ func (client communicationsLogClient) readByID(id int64) (domain.CommunicationsL
 }
 
 func (client communicationsLogClient) Update(id int64, communicationsLog domain.CommunicationsLog, fields []string) (domain.CommunicationsLog, error) {
-	logger.DBLogger.Info("Start", "function", "communicationsLogClient.Update")
+	// TODO: Ask Steven if this is how he wants service and function displayed
+	logger.DBLogger.Info("Start", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 
 	emptyCommunicationsLog := domain.CommunicationsLog{}
 	oldCommunicationsLog, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
@@ -80,24 +82,28 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 
 	communicationsLog.ID = id
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(communicationsLog); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 				return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 			return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return emptyCommunicationsLog, fmt.Errorf("UPDATE failure on communicationsLog! Unable to complete transactions, error: %s", commitErr)
 	}
 
 	// TODO: Ask Steven if should run client.readByID() then log done, then return or just return done then readByID()
-	logger.DBLogger.Info("Done", "function", "communicationsLogClient.Update")
+	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 
 	return client.readByID(id)
 }
@@ -106,6 +112,8 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 // Return ID of CommunicationsLog inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client communicationsLogClient) Create(communicationsLog domain.CommunicationsLog) (domain.CommunicationsLog, error) {
+	logger.DBLogger.Info("Start", "service", "communicationsLogClient", "function", "communicationsLogClient.Create")
+
 	emptyCommunicationsLog := domain.CommunicationsLog{}
 
 	tx := client.DBClient.DB().MustBegin()
@@ -114,11 +122,13 @@ func (client communicationsLogClient) Create(communicationsLog domain.Communicat
 		communicationsLogTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Create")
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Create: %s", err)
 	}
 
 	id := newIDMap[communicationsLogTablename]
 
+	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Create")
 	return client.readByID(id)
 }
 
