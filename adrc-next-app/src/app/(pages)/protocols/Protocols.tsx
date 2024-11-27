@@ -217,10 +217,6 @@ export default function Protocols({
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
 
-  if (!currProtocol) {
-    return <div>Loading...</div>;
-  }
-
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -232,7 +228,7 @@ export default function Protocols({
 
   useEffect(() => {
     if (!protocolList[currIndex]) {
-      return;
+      return; 
     }
     const protocol = protocolList[currIndex];
     setProtocol(protocol);
@@ -240,6 +236,10 @@ export default function Protocols({
       setIsReadonlyTab(false);
     }
   }, [currIndex, protocolList, setIsReadonlyTab]);
+  
+  if (protocolList.length === 0) {
+    return <div>Loading...</div>;
+  }
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -258,7 +258,7 @@ export default function Protocols({
   return (
     <main className="relative min-w-[640px] sm:overflow-auto">
       <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState} />
-      {currProtocol.id ? (
+      {currProtocol?.id ? (
         <Navigator<ALLOWED_PROTOCOL_TABS>
           id={currProtocol.id}
           defaultTab={currProtocol.id ? "Protocol Info" : ""}

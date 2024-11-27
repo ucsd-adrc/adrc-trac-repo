@@ -97,8 +97,10 @@ export default function AddProtocol() {
   };
 
   return (
-    <div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-200 bg-white p-6 shadow-md">
+    <div className="mx-auto mt-10 max-w-md rounded-lg border border-blue-200 bg-white p-6 shadow-md">
       <h2 className="mb-6 text-center text-xl font-bold">Add New Protocol</h2>
+
+      <div className="space-y-4">
 
       <FormField
         inputType="text"
@@ -162,6 +164,7 @@ export default function AddProtocol() {
         onChange={handleChange}
         className="grid flex-1 gap-1"
       />
+      </div>
 
       <button type="button" onClick={handleSubmit} className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
         Submit
