@@ -33,13 +33,12 @@ function Header({
   className,
 }: {
   currProtocol: ProtocolData;
-  // protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
   const { authLevel, authorized_protocol_ids } = useAuthContext();
-  const { protocolList} = useData();
+  const { protocolList } = useData();
 
   const protocolDataList = useMemo(
     () => (
@@ -52,29 +51,29 @@ function Header({
             key={protocol.id}
             value={getProtocolSearchName(protocol)}
             label={
-              ((protocol as any).primary_investigator 
+              ((protocol as any).primary_investigator
                 ? `[PPI: ${(protocol as any).primary_investigator}]  `
-                : protocol.primary_investigator_id 
-                ? `[PPI: ${protocol.primary_investigator_id}]  ` 
-                : '') +
-              ((protocol as any).secondary_investigator 
+                : protocol.primary_investigator_id
+                  ? `[PPI: ${protocol.primary_investigator_id}]  `
+                  : "") +
+              ((protocol as any).secondary_investigator
                 ? `[SPI: ${(protocol as any).secondary_investigator}]  `
-                : protocol.secondary_investigator_id 
-                ? `[SPI: ${protocol.secondary_investigator_id}]  ` 
-                : '') +
-              ((protocol as any).primary_contact_staff 
-                ? `[PC: ${(protocol as any).primary_contact_staff}]` 
-                : protocol.primary_contact_staff_id 
-                ? `[PC: ${protocol.primary_contact_staff_id}]` 
-                : '')
-            } 
+                : protocol.secondary_investigator_id
+                  ? `[SPI: ${protocol.secondary_investigator_id}]  `
+                  : "") +
+              ((protocol as any).primary_contact_staff
+                ? `[PC: ${(protocol as any).primary_contact_staff}]`
+                : protocol.primary_contact_staff_id
+                  ? `[PC: ${protocol.primary_contact_staff_id}]`
+                  : "")
+            }
           />
         ))}
       </datalist>
     ),
     [authLevel, protocolList, authorized_protocol_ids],
   );
-  
+
   const handleSearch = generateSearchHandler({
     searchList: protocolList,
     searchNameResolver: getProtocolSearchName,
@@ -110,7 +109,9 @@ function Header({
           {protocolDataList}
         </div>
         <div>
-          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler}>Add New Protocol</button>
+          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler}>
+            Add New Protocol
+          </button>
         </div>
       </div>
     </div>
@@ -214,7 +215,10 @@ export default function Protocols({
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
 
-  
+  if (!currProtocol) {
+    return <div>Loading...</div>;
+  }
+
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -224,10 +228,9 @@ export default function Protocols({
     setProtocolList,
   );
 
-  
   useEffect(() => {
     if (!protocolList[currIndex]) {
-      return; 
+      return;
     }
     const protocol = protocolList[currIndex];
     setProtocol(protocol);
@@ -235,8 +238,6 @@ export default function Protocols({
       setIsReadonlyTab(false);
     }
   }, [currIndex, protocolList, setIsReadonlyTab]);
-  
-  
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -252,25 +253,21 @@ export default function Protocols({
     ),
   } as const;
 
-
   return (
     <main className="relative min-w-[640px] sm:overflow-auto">
-      {currProtocol ? (
-        <>
-          <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState} />
-          <Navigator<ALLOWED_PROTOCOL_TABS>
-            id={currProtocol.id}
-            defaultTab={currProtocol.id ? "Protocol Info" : ""}
-            tabMappings={PROTOCOL_TABS}
-            className="px-5"
-            selectionClass="mt-5 p-5"
-            page="Protocols"
-          />
-        </>
+      <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState} />
+      {currProtocol.id ? (
+        <Navigator<ALLOWED_PROTOCOL_TABS>
+          id={currProtocol.id}
+          defaultTab={currProtocol.id ? "Protocol Info" : ""}
+          tabMappings={PROTOCOL_TABS}
+          className="px-5"
+          selectionClass="mt-5 p-5"
+          page="Protocols"
+        />
       ) : (
-        <div>Loading...</div>
+        ""
       )}
     </main>
   );
-  
 }

@@ -13,8 +13,7 @@ export default function AddProtocol() {
   const router = useRouter();
   const { staffList } = useData();
   const { addProtocol } = useData();
-  const { protocolList, setProtocolList } = useData();
-  console.log('Protocol List:', protocolList);
+  const { setProtocolList } = useData();
 
   const [protocolData, setProtocolData] = useState<ProtocolData>(DefaultProtocolData);
 
@@ -35,28 +34,28 @@ export default function AddProtocol() {
 
   const handleSubmit = async () => {
     try {
-      console.log('protocolData before submit:', protocolData);
+      console.log("protocolData before submit:", protocolData);
       const protocolDataWithId = {
         ...protocolData,
         id: 0,
       };
 
       const response = await fetch(ENDPOINTS.protocols, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(protocolDataWithId),
       });
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error("Network response was not ok");
       }
 
       const responseData = await response.json();
       console.log("Complete POST response data:", responseData);
       const id = responseData?.id;
-      console.log('protocolDataWithId:', protocolDataWithId);
+      console.log("protocolDataWithId:", protocolDataWithId);
 
       const listResponse = await fetch(ENDPOINTS.protocols);
       if (!listResponse.ok) throw new Error("Failed to fetch protocol list");
@@ -79,36 +78,33 @@ export default function AddProtocol() {
     }
   };
 
-  
   const handleChange: React.ChangeEventHandler<HTMLInputElement | HTMLSelectElement> = (e) => {
     const { name, value } = e.target;
-  
-    const integerFields = ['primary_investigator_id', 'secondary_investigator_id', 'primary_contact_staff_id'];
-  
+
+    const integerFields = ["primary_investigator_id", "secondary_investigator_id", "primary_contact_staff_id"];
+
     const isIntegerField = integerFields.includes(name);
-  
+
     const parsedValue = isIntegerField ? parseInt(value, 10) : value;
-  
+
     setProtocolData((prevData) => {
       const newData = {
         ...prevData,
         [name]: parsedValue,
       };
-      console.log(`Updated protocolData:`, newData); 
       return newData;
     });
   };
-  
 
   return (
     <div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-200 bg-white p-6 shadow-md">
-      <h2 className="mb-6 text-xl font-bold text-center">Add New Protocol</h2>
+      <h2 className="mb-6 text-center text-xl font-bold">Add New Protocol</h2>
 
       <FormField
         inputType="text"
         labelName="title"
         labelPrompt="Title"
-        inputStyles="block w-full h-12 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         defaultValue={protocolData.title}
         onChange={handleChange}
         className="grid flex-1 gap-1"
@@ -118,7 +114,7 @@ export default function AddProtocol() {
         inputType="text"
         labelName="abbreviation"
         labelPrompt="Abbreviation"
-        inputStyles="block w-full h-12 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         defaultValue={protocolData.abbreviation}
         onChange={handleChange}
         className="grid flex-1 gap-1"
@@ -127,7 +123,7 @@ export default function AddProtocol() {
       <Dropdown
         labelName="primary_investigator_id"
         labelPrompt="Primary PI"
-        inputStyles="block w-full h-16 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         datalist={staffSearchList}
         byID
         defaultValue={protocolData.primary_investigator_id}
@@ -138,7 +134,7 @@ export default function AddProtocol() {
       <Dropdown
         labelName="secondary_investigator_id"
         labelPrompt="Secondary Investigator"
-        inputStyles="block w-full h-16 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         datalist={staffSearchList}
         byID
         defaultValue={protocolData.secondary_investigator_id}
@@ -150,16 +146,16 @@ export default function AddProtocol() {
         inputType="text"
         labelName="status_combo"
         labelPrompt="Status combo"
-        inputStyles="block w-full h-12 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         defaultValue={protocolData.status_combo}
         onChange={handleChange}
         className="grid flex-1 gap-1"
       />
 
-  <Dropdown
-   labelName="primary_contact_staff_id"
+      <Dropdown
+        labelName="primary_contact_staff_id"
         labelPrompt="Primary Contact"
-        inputStyles="block w-full h-16 rounded-md border px-3 py-2 shadow-sm"
+        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
         datalist={staffSearchList}
         byID
         defaultValue={protocolData.primary_contact_staff_id}
@@ -167,11 +163,7 @@ export default function AddProtocol() {
         className="grid flex-1 gap-1"
       />
 
-      <button
-        type="button"
-        onClick={handleSubmit}
-        className="mt-4 rounded bg-blue-500 px-4 py-2 text-white"
-      >
+      <button type="button" onClick={handleSubmit} className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
         Submit
       </button>
     </div>

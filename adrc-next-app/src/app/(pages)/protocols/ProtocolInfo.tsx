@@ -17,8 +17,6 @@ import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
-import { useData } from "@/contexts/DataContext";
-import { useRouter, useSearchParams } from "next/navigation";
 
 export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; staffList: StaffData[] }) {
   const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
@@ -26,28 +24,17 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
     ENDPOINTS.protocol_info,
   );
 
-  const { protocolList, addProtocol } = useData();
-  console.table(protocolList);
-
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const id = searchParams.get("id");
-  const protocol = protocolList.find((p) => p.id === Number(id));
-
-console.log("protocol id:" + protocolId);
-
   const comboTables = useMemo(() => [COMBOS.subject_language], []);
-
   const ENUM_COMBOS = useComboData(comboTables);
 
   useEffect(() => {
     (async () => {
-      const protoInfo = await getDataByID<ProtocolInfoData>(protocolId, ENDPOINTS.protocol_info, {
+      const protocolInfo = await getDataByID<ProtocolInfoData>(protocolId, ENDPOINTS.protocol_info, {
         ...DefaultProtocolInfoData,
         id: protocolId,
       });
-      console.log('Fetched Protocol Info:', protoInfo[0]);
-      setProtocolInfoData(protoInfo[0]);
+      console.log("Fetched Protocol Info:", protocolInfo[0]);
+      setProtocolInfoData(protocolInfo[0]);
     })();
   }, [protocolId, setProtocolInfoData]);
 
