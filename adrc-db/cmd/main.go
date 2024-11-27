@@ -19,7 +19,24 @@ import (
 // Read http listener configurations from env vars
 // Start http listener/server to handle API calls
 func main() {
-	slogInitErr := logger.Init()
+	// slog verbosity
+	// TODO: Ask Steven if want to have log verbosity set
+	// a) in code
+	// b) as environemntal variable
+	logFlag := os.Getenv("LOG_FLAG")
+	logMode := logger.HIGH
+
+	if logFlag != "" {
+		if logFlag == "HIGH" {
+			logMode = logger.HIGH
+		}
+		if logFlag == "LOW" {
+			logMode = logger.LOW
+		}
+	}
+
+	slogInitErr := logger.Init(logMode)
+
 	if slogInitErr != nil {
 		log.Fatalf("Error iniitalizing slog loggers\nERROR:%s", slogInitErr)
 	}

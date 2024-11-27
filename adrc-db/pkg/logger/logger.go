@@ -12,6 +12,11 @@ import (
 	"net/http"
 )
 
+const (
+	LOW = iota + 1
+	HIGH
+)
+
 // In each endpoint, Log AD name at start of request
 // If request returns error, Log AD name, endpoint name, parameters if any, Go err (if any)
 // Log when request is finished
@@ -28,7 +33,7 @@ var APILogger *slog.Logger
 var DBLogger *slog.Logger
 
 // Reference: https://gitlab.com/sdsc-rds/client-repos/neurores/NeuroResServer/-/blob/33-logging-robust-logs/pkg/logger/logger.go?ref_type=heads
-func Init() error {
+func Init(mode int) error {
 	currentDate := time.Now().Format("2006-01-02")
 
 	api_opts := &slog.HandlerOptions{
@@ -38,7 +43,16 @@ func Init() error {
 	db_opts := &slog.HandlerOptions{
 		// AddSource causes handler to compute source code position of the log statement and add SrouceKey attrib to output
 		AddSource: true,
-		// Possible extension, omit file/line number depending on severity of logging (have to categorize severity)
+		// omit file/line number depending on verposity of logging
+		ReplaceAttr: func(groups []string, a slog.Attr) slog.Attr {
+			if a.Key == "file" || a.Key == "line" {
+				if mode == LOW {
+					return slog.Attr{}
+				}
+			}
+
+			return slog.Attr{Key: a.Key, Value: a.Value}
+		},
 	}
 
 	apiLogDir := "./slogs/api_logs"
