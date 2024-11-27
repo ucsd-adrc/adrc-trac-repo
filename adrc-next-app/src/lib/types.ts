@@ -172,13 +172,11 @@ export type LabPwvData = typeof DefaultLabPwvData;
 export const DefaultProtocolData = {
   id: 0,
   status_combo: "",
-  start_date: "",
-  end_date: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff: "",
-  primary_investigator: "",
-  secondary_investigator: "",
+  primary_contact_staff_id: 0, 
+  primary_investigator_id: 0, 
+  secondary_investigator_id: 0, 
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
