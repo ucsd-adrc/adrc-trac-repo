@@ -35,7 +35,6 @@ export default function Dropdown({
   const isValid = updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
-  const isValid = Object.values(datalist).includes(String(defaultValue));
   return (
     <div className={className ? className : "flex justify-between gap-3"}>
       <label htmlFor={labelName} className={labelStyles}>
