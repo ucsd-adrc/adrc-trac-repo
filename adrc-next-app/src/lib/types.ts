@@ -40,13 +40,13 @@ export const DefaultSubjectData = {
   first_name: "",
   middle_name: "",
   last_name: "",
-  registry_status: "",
-  long_status: "",
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
-  initials: "",
-  informant_name: "",
+  long_id: 0,
+  registry_id: 0,
+  long_status: "",
+  registry_status: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -293,7 +293,7 @@ export const DefaultMedicalData = {
   procedure_agree_consent_lumbar_puncture_note: "",
   procedure_agree_consent_imaging_con: "",
   procedure_agree_consent_imaging_note: "",
-  procedure_agree_consent_amyloid_imaging_con: "",
+  procedure_agree_consent_pet_imaging_con: "",
   procedure_agree_consent_pet_note: "",
   ad_disease_modifying: "",
   ad_disease_modifying_memo: "",
@@ -344,7 +344,7 @@ export const DefaultSubjectDemographics = {
   id: 0,
   dob: "",
   dod: "",
-  age: "",
+  age: 0,
   demographic_sex_at_birth: "",
   demographic_gender: "",
   demographic_gender_other: "",
@@ -352,11 +352,11 @@ export const DefaultSubjectDemographics = {
   demographic_handedness: "",
   subject_occupation: "",
   veteran: "",
-  demographic_race: "",
+  demographic_race: [] as string[],
   demographic_race_additional: "",
   hispanic: "",
-  demographic_country_origin: "",
-  education_level: "",
+  demographic_country_origin: [] as string[],
+  education_level: 0,
   education_highest: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",
@@ -1097,7 +1097,7 @@ export type AuthContext = {
   authPages: Partial<typeof MAIN_PAGES>;
   shibData: ShibData;
   adUserName: string;
-  setAdUserName: (username: string) => void;
+  setAdUserData: React.Dispatch<React.SetStateAction<any>>;
 };
 
 export const DefaultAuthContext: AuthContext = {
@@ -1108,7 +1108,7 @@ export const DefaultAuthContext: AuthContext = {
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserName: () => {},
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {

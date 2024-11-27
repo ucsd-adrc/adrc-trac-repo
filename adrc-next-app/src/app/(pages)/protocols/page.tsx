@@ -12,6 +12,7 @@ import {
 } from "@/lib/types";
 import { getData } from "@/lib/functions";
 import AddProtocol from "./AddProtocol";
+import FinalizeParticipant from "./FinalizeParticipant";
 
 export default async function Wrapper({
   searchParams,
@@ -22,7 +23,6 @@ export default async function Wrapper({
   const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
   const subjectList = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
 
-  const page = resolveParam("page", searchParams) ?? "";
 
   const id = parseInt(resolveParam("id", searchParams) ?? "0");
   let index = protocolList.findIndex((protocol) => protocol.id === id);
@@ -34,6 +34,11 @@ export default async function Wrapper({
   let protocolIndex = protocolList.findIndex((protocol) => protocol.id === protocolId);
   if (protocolIndex == -1) {
     redirect(MAIN_PAGES.Protocols);
+  }
+
+  const page = resolveParam("page", searchParams) ?? "";
+  if (page === "finalize-participant"){
+    return <FinalizeParticipant />;
   }
 
   const subjectId = parseInt(resolveParam("subjectId", searchParams) ?? "0");

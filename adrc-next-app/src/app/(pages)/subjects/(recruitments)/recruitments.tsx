@@ -14,7 +14,11 @@ import {
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
-import { PDFDownloadLink } from "@react-pdf/renderer";
+import dynamic from "next/dynamic";
+const PDFDownloadLink = dynamic(() => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink), {
+  ssr: false,
+  loading: () => <p>Loading...</p>,
+});
 import ParticipantReport from "./ParticipantReport";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";
@@ -119,7 +123,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
+    <div className="space-y-2 py-5" key={recruitmentData.id}>
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">

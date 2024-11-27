@@ -6,12 +6,12 @@ import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
-import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types";
+import { CommunicationsLogData, DefaultCommunicationsLogData, DefaultContactsData } from "@/lib/types";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
-  const { data, isOpen, toggleIsOpen, subjectId } = useModal();
+  const { data, isOpen, toggleIsOpen, subjectId, contactsInfo } = useModal();
   const { adUserName } = useAuthContext();
 
   const { protocolList, setProtocolList } = useData();
@@ -28,14 +28,62 @@ export function CommunicationsLogModal() {
     [protocolList],
   );
 
+  const protocolStatusMatchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.status_combo;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
+  const contactsMethodList = useMemo(
+    () =>
+      contactsInfo.reduce(
+        (acc: { [key: number]: string }, contacts) => {
+          if (["Subject", "Informant"].includes(contacts.contact_type)) {
+            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
+            if (contacts.phone_primary !== "") {
+              acc[Object.keys(acc).length] =
+                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;
+            }
+            if (contacts.phone_alt !== "") {
+              acc[Object.keys(acc).length] =
+                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${person}`;
+            }
+            if (contacts.email_primary !== "") {
+              acc[Object.keys(acc).length] = `${contacts.email_primary} ${person}`;
+            }
+            if (contacts.email_secondary !== "") {
+              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${person}`;
+            }
+          }
+          return acc;
+        },
+        { 0: "Other (specify type below)" },
+      ),
+    [contactsInfo],
+  );
+
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
+    protocolStatusList: { [key: number]: string };
+    contactsMethodDropdown: { [key: number]: string };
     subjectID: number;
     params: { queryBy: string };
-  } = { protocolDropdown: protocolTitleSearchList, subjectID: subjectId, params: params };
+  } = {
+    protocolDropdown: protocolTitleSearchList,
+    protocolStatusList: protocolStatusMatchList,
+    contactsMethodDropdown: contactsMethodList,
+    subjectID: subjectId,
+    params: params,
+  };
 
   return (
     isOpen && (

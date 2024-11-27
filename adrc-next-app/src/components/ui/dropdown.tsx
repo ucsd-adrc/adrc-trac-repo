@@ -15,6 +15,7 @@ export default function Dropdown({
   onChange,
   alertCheck = true,
   alertMessage,
+  disabled = false,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -28,6 +29,7 @@ export default function Dropdown({
   onChange?: ChangeEventHandler;
   alertCheck?: boolean;
   alertMessage?: string;
+  disabled?: boolean;
 }): React.JSX.Element {
   const { isReadonlyTab } = useAuthContext();
 
@@ -39,7 +41,7 @@ export default function Dropdown({
       <select
         name={labelName}
         id={labelName}
-        disabled={isReadonlyTab}
+        disabled={isReadonlyTab || disabled}
         className={
           "h-6 min-w-0 flex-1 truncate" +
           " " +
