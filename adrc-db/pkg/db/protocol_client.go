@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const protocolTablename = `tbl_protocol`
@@ -48,26 +49,33 @@ type protocolClient struct {
 // Return ID of Protocol inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client protocolClient) Create(domain.Protocol) (int, error) {
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.Create")
+
 	var id int
 	tx := client.DBClient.DB().MustBegin()
 
 	query := CreateInsertQuery(protocolTablename, domain.Protocol{})
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("protocolClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, domain.Protocol{}); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
 			return -1, fmt.Errorf("CREATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("CREATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}
 
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
 	return id, nil
 }
 
@@ -95,16 +103,20 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 // Client should use the id of last returned protocol as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol, int, error) {
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.ReadRange")
+
 	protocols := []domain.Protocol{}
 	var count int
 
 	if err := client.DBClient.DB().Get(&count, protocolQueryCount); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
 		return protocols, count, err
 	}
 
 	if limit == 0 {
 		protocols, err := client.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
 			return protocols, count, err
 		}
 
@@ -112,9 +124,11 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
 		return make([]domain.Protocol, 0), count, err
 	}
 
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 	return protocols, count, nil
 }
 
@@ -122,12 +136,15 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 // Return list of all Protocols currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.ReadAll")
 	protocols := []domain.Protocol{}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")
 		return make([]domain.Protocol, 0), err
 	}
 
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadAll")
 	return protocols, nil
 }
 
@@ -135,6 +152,8 @@ func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
 // Return modified entry for Protocol entry updated in table.
 // Return error upon encountering any failure in the query.
 func (client protocolClient) Update(id int, protocol domain.Protocol, fields []string) (domain.Protocol, error) {
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.Update")
+
 	if len(fields) == 0 {
 		return client.ReadByID(id)
 	}
@@ -147,14 +166,22 @@ func (client protocolClient) Update(id int, protocol domain.Protocol, fields []s
 	protocol.ID = id
 	if _, err := tx.NamedExec(query, protocol); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+
 			return emptyProtocol, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+
 		return emptyProtocol, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+
 		return emptyProtocol, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 
 	return client.ReadByID(protocol.ID)
 }
