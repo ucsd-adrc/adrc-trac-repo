@@ -27,14 +27,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
 
 function Header({
-  // currIndex,
   currProtocol,
-
   setIndex,
   changeHandler,
   className,
 }: {
-  // currIndex: number;
   currProtocol: ProtocolData;
   // protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>;
@@ -43,28 +40,6 @@ function Header({
 }) {
   const { authLevel, authorized_protocol_ids } = useAuthContext();
   const { protocolList} = useData();
-
-  // const protocolDataList = useMemo(
-  //   () => (
-  //     <datalist id="protocolSearchList">
-  //       {(authLevel === "affiliate"
-  //         ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
-  //         : protocolList
-  //       ).map((protocol) => (
-  //         <option
-  //           key={protocol.id}
-  //           value={getProtocolSearchName(protocol)}
-  //           label={
-  //             (protocol.primary_investigator_id && `[PPI: ${protocol.primary_investigator_id}]  `) +
-  //             (protocol.secondary_investigator_id && `[SPI: ${protocol.secondary_investigator_id}]  `) +
-  //             (protocol.primary_contact_staff_id && `[PC: ${protocol.primary_contact_staff_id}]`)
-  //           }
-  //         />
-  //       ))}
-  //     </datalist>
-  //   ),
-  //   [authLevel, protocolList, authorized_protocol_ids],
-  // );
 
   const protocolDataList = useMemo(
     () => (
@@ -77,10 +52,22 @@ function Header({
             key={protocol.id}
             value={getProtocolSearchName(protocol)}
             label={
-              (protocol.primary_investigator_id ? `[PPI: ${protocol.primary_investigator_id}]  ` : '') +
-              (protocol.secondary_investigator_id ? `[SPI: ${protocol.secondary_investigator_id}]  ` : '') +
-              (protocol.primary_contact_staff_id ? `[PC: ${protocol.primary_contact_staff_id}]` : '')
-            }
+              ((protocol as any).primary_investigator 
+                ? `[PPI: ${(protocol as any).primary_investigator}]  `
+                : protocol.primary_investigator_id 
+                ? `[PPI: ${protocol.primary_investigator_id}]  ` 
+                : '') +
+              ((protocol as any).secondary_investigator 
+                ? `[SPI: ${(protocol as any).secondary_investigator}]  `
+                : protocol.secondary_investigator_id 
+                ? `[SPI: ${protocol.secondary_investigator_id}]  ` 
+                : '') +
+              ((protocol as any).primary_contact_staff 
+                ? `[PC: ${(protocol as any).primary_contact_staff}]` 
+                : protocol.primary_contact_staff_id 
+                ? `[PC: ${protocol.primary_contact_staff_id}]` 
+                : '')
+            } 
           />
         ))}
       </datalist>
@@ -88,8 +75,6 @@ function Header({
     [authLevel, protocolList, authorized_protocol_ids],
   );
   
-
-  // handle search for protocol title
   const handleSearch = generateSearchHandler({
     searchList: protocolList,
     searchNameResolver: getProtocolSearchName,
@@ -131,7 +116,6 @@ function Header({
     </div>
   );
 
-  console.log(currProtocol)
   const leftFields = (
     <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
       <div className="flex flex-col flex-wrap gap-3">
@@ -214,17 +198,14 @@ function Header({
 }
 
 export default function Protocols({
-  // protocollist,
   initialIndex,
   staffList,
   subjectList,
 }: {
-  // protocollist: ProtocolData[];
   initialIndex: number;
   staffList: StaffData[];
   subjectList: SubjectData[];
 }) {
-  // const [protocolList, setProtocolList] = useState(protocollist);
   const { protocolList, setProtocolList } = useData();
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
@@ -234,11 +215,6 @@ export default function Protocols({
   const id = searchParams.get("id");
 
   
-  if (!currProtocol) {
-    return <div>Loading...</div>;
-  }
-
-
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
     protocolList,
@@ -248,18 +224,18 @@ export default function Protocols({
     setProtocolList,
   );
 
-  // useEffect(() => {
-  //   if (!protocolList[currIndex].id) setIsReadonlyTab(false);
-  //   setProtocol(protocolList[currIndex]);
-  // }, [currIndex, protocolList, setIsReadonlyTab]);
-
+  
   useEffect(() => {
+    if (!protocolList[currIndex]) {
+      return; 
+    }
     const protocol = protocolList[currIndex];
     setProtocol(protocol);
     if (!protocol.id) {
       setIsReadonlyTab(false);
     }
   }, [currIndex, protocolList, setIsReadonlyTab]);
+  
   
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
@@ -276,29 +252,25 @@ export default function Protocols({
     ),
   } as const;
 
+
   return (
     <main className="relative min-w-[640px] sm:overflow-auto">
-      {/* <Header
-        key={currProtocol.id}
-        currIndex={currIndex}
-        currProtocol={currProtocol}
-        protocolList={protocolList}
-        setIndex={setIndexState}
-        changeHandler={handleChange}
-      /> */}
-      <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState}/>
-      {currProtocol.id ? (
-        <Navigator<ALLOWED_PROTOCOL_TABS>
-          id={currProtocol.id}
-          defaultTab={currProtocol.id ? "Protocol Info" : ""}
-          tabMappings={PROTOCOL_TABS}
-          className="px-5"
-          selectionClass="mt-5 p-5"
-          page="Protocols"
-        />
+      {currProtocol ? (
+        <>
+          <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState} />
+          <Navigator<ALLOWED_PROTOCOL_TABS>
+            id={currProtocol.id}
+            defaultTab={currProtocol.id ? "Protocol Info" : ""}
+            tabMappings={PROTOCOL_TABS}
+            className="px-5"
+            selectionClass="mt-5 p-5"
+            page="Protocols"
+          />
+        </>
       ) : (
-        ""
+        <div>Loading...</div>
       )}
     </main>
   );
+  
 }
