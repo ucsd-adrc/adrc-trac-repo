@@ -84,6 +84,13 @@ function Header({
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
+  const [searchInput, setSearchInput] = useState("");
+  const handleInputChange: ChangeEventHandler<HTMLInputElement> = (event) => {
+    const value = event.target.value;
+    setSearchInput(value);
+    handleSearch(event);
+  };
+
   const router = useRouter();
   const addProtocolHandler = () => {
     router.push("/protocols?page=add-protocol");
@@ -103,15 +110,21 @@ function Header({
             className="flex flex-1 gap-0"
             placeholder="Search by Title / Primary PI / Secondary PI / Primary Contact / ID"
             datalistID={protocolDataList.props.id}
-            onChange={handleSearch as ChangeEventHandler}
+            onChange={handleInputChange}
             onKeyDown={handleSearch as KeyboardEventHandler}
           />
           {protocolDataList}
         </div>
-        <div>
-          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler}>
+
+        <div className="group relative">
+          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler} disabled={!searchInput.trim()}>
             Add New Protocol
           </button>
+          {!searchInput.trim() && (
+            <div className="h-30 absolute left-full top-1/2 ml-4 flex w-32 -translate-y-1/2 items-center justify-center rounded-lg bg-gray-800 px-2 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+              Please use searchbar to check if protocol already exists first!
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -228,7 +241,7 @@ export default function Protocols({
 
   useEffect(() => {
     if (!protocolList[currIndex]) {
-      return; 
+      return;
     }
     const protocol = protocolList[currIndex];
     setProtocol(protocol);
@@ -236,7 +249,7 @@ export default function Protocols({
       setIsReadonlyTab(false);
     }
   }, [currIndex, protocolList, setIsReadonlyTab]);
-  
+
   if (protocolList.length === 0) {
     return <div>Loading...</div>;
   }
