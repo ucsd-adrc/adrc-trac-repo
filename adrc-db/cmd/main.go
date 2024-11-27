@@ -22,7 +22,7 @@ func main() {
 	// slog verbosity
 	// TODO: Ask Steven if want to have log verbosity set
 	// a) in code
-	// b) as environemntal variable
+	// b) as environment variable
 	logFlag := os.Getenv("LOG_FLAG")
 	logMode := logger.HIGH
 
