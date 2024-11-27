@@ -37,6 +37,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   redirectTo,
   hasRequiredFields,
   hasDateTimeLocal,
+  customTableHeaderStyle,
 }: {
   initialData: TData[];
   columns: ColumnDef<TData, ValueOf<TData>>[];
@@ -53,10 +54,11 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   redirectTo?: string;
   hasRequiredFields?: boolean;
   hasDateTimeLocal?: boolean;
+  customTableHeaderStyle?: string;
 }) {
   const router = useRouter();
   const { openPopup, setOpenPopup } = usePopupContext();
-  
+
   // tracks pagination state
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -220,16 +222,12 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   //sets the add button's hover text to a custom value if one is declared, if none declared then set to default "add row"
   const addButtonHoverText = customAddHoverText == undefined ? "add row" : customAddHoverText;
 
-
-
   useEffect(() => {
     if (openPopup) {
       setShowPopup(true);
       setOpenPopup(false);
     }
   }, [showPopup]);
-
-
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
@@ -244,7 +242,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="whitespace-nowrap py-1"
+                  className={customTableHeaderStyle ? customTableHeaderStyle : "whitespace-nowrap py-1"}
                   style={{ ...getCommonPinningStyles(header.column) }}
                 >
                   {header.isPlaceholder ? null : (
@@ -279,7 +277,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
                 <TableCell
                   key={cell.id + cell.getValue()}
                   className="whitespace-nowrap py-1"
-                  style={{ ...getCommonPinningStyles(cell.column) }}
+                  style={{ ...getCommonPinningStyles(cell.column), maxWidth: cell.column.columnDef.size }}
                 >
                   {!readonlyRowDeterminer || cell.column.id !== "edit" || !readonlyRowDeterminer(row.original) ? (
                     flexRender(cell.column.columnDef.cell, cell.getContext())
@@ -360,9 +358,9 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             disabled={isReadonlyTab}
             onClick={() => {
               if (redirectTo) {
-                router.push(redirectTo); 
+                router.push(redirectTo);
               } else {
-                setShowPopup(true); 
+                setShowPopup(true);
               }
             }}
             className="rounded border p-1 px-4 hover:enabled:bg-slate-50 disabled:text-slate-300"
