@@ -128,3 +128,22 @@ func (s *ProtocolHandler) PatchProtocol(w http.ResponseWriter, r *http.Request) 
 
 	render.Render(w, r, domain.PatchProtocolRenderer(resProtocol))
 }
+
+func (handler *ProtocolHandler) PostProtocol(w http.ResponseWriter, r *http.Request) {
+	var protocol domain.Protocol
+
+	if errRender := ParsePayloadPOST[domain.Protocol](handler.validate, r, &protocol); errRender != nil {
+		render.Render(w, r, errRender)
+		return
+	}
+
+	id, err := handler.protocolClient.Create(protocol)
+	if err != nil {
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.PostProtocolRenderer(id))
+}
+
+

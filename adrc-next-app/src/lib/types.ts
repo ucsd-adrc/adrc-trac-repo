@@ -172,13 +172,11 @@ export type LabPwvData = typeof DefaultLabPwvData;
 export const DefaultProtocolData = {
   id: 0,
   status_combo: "",
-  start_date: "",
-  end_date: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff: "",
-  primary_investigator: "",
-  secondary_investigator: "",
+  primary_contact_staff_id: 0, 
+  primary_investigator_id: 0, 
+  secondary_investigator_id: 0, 
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
@@ -618,16 +616,16 @@ export const DefaultAutopsyReportData = {
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {
-  id: "",
-  regtry_id: "",
-  adrc_long_id: "",
+  id: 0,
+  regtry_id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
   dod: "",
-  age: "",
-  yr_in_study: "",
+  age: 0,
+  yr_in_study: 0,
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -995,13 +993,13 @@ export const DefaultCommunicationsLogData = {
 export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   initials: "",
   dob: "",
   dod: "",
-  age: "",
-  yr_in_study: "",
+  age: 0,
+  yr_in_study: 0,
   exam_date: "",
   last_psych_date: "",
   last_diagnosis: "",
@@ -1049,8 +1047,8 @@ export const DefaultSubjectIdentifierData = {
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   dob: "",
   gender: "",
   race: "",

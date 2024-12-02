@@ -23,25 +23,23 @@ import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useData } from "@/contexts/DataContext";
 
 function Header({
-  currIndex,
   currProtocol,
-  protocolList,
   setIndex,
   changeHandler,
   className,
 }: {
-  currIndex: number;
   currProtocol: ProtocolData;
-  protocolList: ProtocolData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   className?: HTMLProps<HTMLElement>["className"];
 }) {
   const { authLevel, authorized_protocol_ids } = useAuthContext();
+  const { protocolList } = useData();
 
-  // <datalist> used by <input> for searching by protocol title
   const protocolDataList = useMemo(
     () => (
       <datalist id="protocolSearchList">
@@ -53,9 +51,21 @@ function Header({
             key={protocol.id}
             value={getProtocolSearchName(protocol)}
             label={
-              (protocol.primary_investigator && `[PPI: ${protocol.primary_investigator}]  `) +
-              (protocol.secondary_investigator && `[SPI: ${protocol.secondary_investigator}]  `) +
-              (protocol.primary_contact_staff && `[PC: ${protocol.primary_contact_staff}]`)
+              ((protocol as any).primary_investigator
+                ? `[PPI: ${(protocol as any).primary_investigator}]  `
+                : protocol.primary_investigator_id
+                  ? `[PPI: ${protocol.primary_investigator_id}]  `
+                  : "") +
+              ((protocol as any).secondary_investigator
+                ? `[SPI: ${(protocol as any).secondary_investigator}]  `
+                : protocol.secondary_investigator_id
+                  ? `[SPI: ${protocol.secondary_investigator_id}]  `
+                  : "") +
+              ((protocol as any).primary_contact_staff
+                ? `[PC: ${(protocol as any).primary_contact_staff}]`
+                : protocol.primary_contact_staff_id
+                  ? `[PC: ${protocol.primary_contact_staff_id}]`
+                  : "")
             }
           />
         ))}
@@ -64,7 +74,6 @@ function Header({
     [authLevel, protocolList, authorized_protocol_ids],
   );
 
-  // handle search for protocol title
   const handleSearch = generateSearchHandler({
     searchList: protocolList,
     searchNameResolver: getProtocolSearchName,
@@ -74,6 +83,11 @@ function Header({
   const ComboTablenames = useMemo(() => [COMBOS.protocol_status], []);
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+
+  const router = useRouter();
+  const addProtocolHandler = () => {
+    router.push("/protocols?page=add-protocol");
+  };
 
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
@@ -95,7 +109,9 @@ function Header({
           {protocolDataList}
         </div>
         <div>
-          <button className="btn btn-padding w-fit text-sm">Add New Protocol</button>
+          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler}>
+            Add New Protocol
+          </button>
         </div>
       </div>
     </div>
@@ -185,20 +201,21 @@ function Header({
 import { convertToCSV } from "@/lib/functions";
 
 export default function Protocols({
-  protocollist,
   initialIndex,
   staffList,
   subjectList,
 }: {
-  protocollist: ProtocolData[];
   initialIndex: number;
   staffList: StaffData[];
   subjectList: SubjectData[];
 }) {
-  const [protocolList, setProtocolList] = useState(protocollist);
+  const { protocolList, setProtocolList } = useData();
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
@@ -210,9 +227,19 @@ export default function Protocols({
   );
 
   useEffect(() => {
-    if (!protocolList[currIndex].id) setIsReadonlyTab(false);
-    setProtocol(protocolList[currIndex]);
+    if (!protocolList[currIndex]) {
+      return; 
+    }
+    const protocol = protocolList[currIndex];
+    setProtocol(protocol);
+    if (!protocol.id) {
+      setIsReadonlyTab(false);
+    }
   }, [currIndex, protocolList, setIsReadonlyTab]);
+  
+  if (protocolList.length === 0) {
+    return <div>Loading...</div>;
+  }
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
@@ -229,16 +256,9 @@ export default function Protocols({
   } as const;
 
   return (
-    <main className="sticky top-0">
-      <Header
-        key={currProtocol.id}
-        currIndex={currIndex}
-        currProtocol={currProtocol}
-        protocolList={protocolList}
-        setIndex={setIndexState}
-        changeHandler={handleChange}
-      />
-      {currProtocol.id ? (
+    <main className="relative min-w-[640px] sm:overflow-auto">
+      <Header currProtocol={currProtocol} changeHandler={handleChange} setIndex={setIndexState} />
+      {currProtocol?.id ? (
         <Navigator<ALLOWED_PROTOCOL_TABS>
           id={currProtocol.id}
           defaultTab={currProtocol.id ? "Protocol Info" : ""}
