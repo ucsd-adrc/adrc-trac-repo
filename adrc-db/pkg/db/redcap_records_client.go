@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
@@ -161,12 +162,16 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 }
 
 func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 	if identifier.Dob.String == "" {
 		identifier.Dob = domain.NullString{}
 	}
 
 	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 		return 0, fmt.Errorf("redcap get subject_id error: %s", err)
 	}
 
@@ -178,11 +183,15 @@ func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdent
 			subjectTablename: {{"id", "id"}},
 		}, false)
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 			return 0, fmt.Errorf("redcap create subject error: %s", err)
 		}
 
 		subject_id = newIDMap[subjectTablename]
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 
 	return subject_id, nil
 }
@@ -198,6 +207,8 @@ func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBo
 }
 
 func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 
 	// Run insert query
@@ -214,6 +225,8 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 
 		subject_id, err := client.extractSubjectId(participantIdentifier)
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.ExtractSubjectId: %s", err)
 		}
 
@@ -221,8 +234,12 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 		dbRecord, err := client.GetDBRecord(subject_id)
 		if err != nil {
 			if err == sql.ErrNoRows {
+				logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 				dbRecord = domain.RedcapRecordsFromDb{}
 			} else {
+				logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 				return oldRedcapRecords, fmt.Errorf("redcap get old records error: %s", err)
 			}
 		}
@@ -271,6 +288,8 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
 
@@ -307,6 +326,8 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create participant info: %s", err)
 		}
 
@@ -323,31 +344,43 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			fmt.Println(table)
 			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 		}
 	}
 
 	if err := tx.Commit(); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 		return oldRedcapRecords, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
 
 	return client.GetDBRecords()
 }
 
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 	redcapRecords := []domain.RedcapRecords{}
 	emptyRedcapRecords := []domain.RedcapRecordsFromDb{}
 
 	// Get the latest modified date
 	latest_modified, err := client.getLatestModified()
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
 	}
 
 	// Get the response body from the POST request to Redcap
 	body, err := services.RedcapGetRecords(latest_modified.String)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}
 
@@ -356,8 +389,12 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	//d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&redcapRecords); parseErr != nil {
+		logger.DBLogger.Error(parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
 
 	return client.InsertRecords(redcapRecords)
 }

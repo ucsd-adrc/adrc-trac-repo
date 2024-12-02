@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const recruitmentInfoTablename = `tbl_recruitment`
@@ -51,25 +52,37 @@ func NewRecruitmentInfoClient(msc domain.DBAccessor) domain.RecruitmentInfoAcces
 // Return ID of RecruitmentInfo inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
 	query := CreateInsertQuery(recruitmentInfoTablename, recruitmentInfo)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
 		return -1, fmt.Errorf("recruitmentInfoClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, recruitmentInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
 			return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
 		return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
 		return -1, fmt.Errorf("recruitmentInfoClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
 	return id, nil
 }
@@ -115,6 +128,8 @@ func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error
 // Return modified entry for RecruitmentInfo entry updated in table.
 // Return error upon encountering any failure in query.
 func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.RecruitmentInfo, fields []string) (domain.RecruitmentInfo, error) {
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+
 	if len(fields) == 0 {
 		return s.readByID(id)
 	}
@@ -127,14 +142,22 @@ func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.Recruitme
 	recruitmentInfo.ID = id
 	if _, err := tx.NamedExec(query, recruitmentInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+
 			return emptyRecruitmentInfo, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+
 		return emptyRecruitmentInfo, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", recruitmentInfoTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+
 		return emptyRecruitmentInfo, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
 
 	return s.readByID(id)
 }
