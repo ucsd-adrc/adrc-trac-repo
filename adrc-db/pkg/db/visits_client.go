@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const visitsTablename = `tbl_visits`
@@ -67,6 +68,8 @@ func (client visitsClient) readByID(id int64) (domain.Visits, error) {
 
 // Create implements domain.MedRecordAccessor.
 func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.Create")
+
 	var id int64
 	emptyVisits := domain.Visits{}
 	tx := client.DBClient.DB().MustBegin()
@@ -74,19 +77,29 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 	query := CreateInsertQuery(visitsTablename, visits)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+
 			return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 	return client.readByID(id)
 }
@@ -97,7 +110,12 @@ func (client visitsClient) DeleteByID(id int64) error {
 }
 
 func (client visitsClient) Update(id int64, visits domain.Visits, fields []string) (domain.Visits, error) {
+
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
+
 		return client.readByID(id)
 	}
 
@@ -109,14 +127,22 @@ func (client visitsClient) Update(id int64, visits domain.Visits, fields []strin
 	visits.ID = id
 	if _, err := tx.NamedExec(query, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+
 			return emptyVisits, fmt.Errorf("UPDATE critical error on visits! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+
 		return emptyVisits, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", visitsTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+
 		return emptyVisits, fmt.Errorf("UPDATE failure on visits! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
 
 	return client.readByID(id)
 }

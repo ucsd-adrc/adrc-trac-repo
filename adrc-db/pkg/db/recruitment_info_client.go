@@ -131,6 +131,8 @@ func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.Recruitme
 	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
 
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+
 		return s.readByID(id)
 	}
 

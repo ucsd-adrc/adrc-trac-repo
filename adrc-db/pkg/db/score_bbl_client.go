@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const scoreBblTablename = `tbl_visits`
@@ -62,32 +63,48 @@ type scoreBblClient struct {
 
 // Create implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (domain.ScoreBbl, error) {
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.Create")
+
 	var id int64
 	emptyScoreBbl := domain.ScoreBbl{}
 	tx := client.DBClient.DB().MustBegin()
 
 	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+
 		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, scoreBbl); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+
 				return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+
 			return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+
 		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Create")
 
 	return client.readByID(id)
 }
 
 func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields []string) (domain.ScoreBbl, error) {
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Update")
+
 		return client.readByID(id)
 	}
 
@@ -99,14 +116,22 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 	scoreBbl.ID = id
 	if _, err := tx.NamedExec(query, scoreBbl); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+
 			return emptyScoreBbl, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+
 		return emptyScoreBbl, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+
 		return emptyScoreBbl, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Update")
 
 	return client.readByID(scoreBbl.ID)
 }

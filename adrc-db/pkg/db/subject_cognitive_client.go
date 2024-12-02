@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var subjectCogSelectClause = fmt.Sprintf(`
@@ -136,6 +137,8 @@ type SubjectCognitiveClient struct {
 // Return ID of subjectCognitive inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+
 	tx := s.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][][]string{
@@ -143,8 +146,12 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 		subjectScreenTableName: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+
 		return -1, fmt.Errorf("subjectCognitiveClient.Create: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
 
 	return newIDMap[subjectScreenTableName], nil
 }
@@ -227,12 +234,18 @@ func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAcc
 }
 
 func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.SubjectCognitive, fields []string) (domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 	emptySubjectCognitive := domain.SubjectCognitive{}
 	oldSubjectCognitive, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return oldSubjectCognitive, err
 	}
 
@@ -244,21 +257,31 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 
 	subjectCognitive.ID = id
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(subjectCognitive); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 				return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 			return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("UPDATE failure on subjectCognitive! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 	return client.readByID(id)
 }

@@ -72,6 +72,7 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return oldCommunicationsLog, err
 	}
 

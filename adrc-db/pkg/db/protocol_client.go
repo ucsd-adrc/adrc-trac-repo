@@ -119,6 +119,8 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 			return protocols, count, err
 		}
 
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
+
 		return protocols, count, nil
 	}
 
@@ -154,6 +156,8 @@ func (client protocolClient) Update(id int, protocol domain.Protocol, fields []s
 	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.Update")
 
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
+
 		return client.ReadByID(id)
 	}
 

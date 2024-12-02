@@ -111,6 +111,8 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
+
 		return oldMedRecord, err
 	}
 

@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectDemographicsSelectClause = `
@@ -99,7 +100,11 @@ func (s subjectDemographicsClient) readByID(id int64) (domain.SubjectDemographic
 }
 
 func (client subjectDemographicsClient) Update(id int64, subjectDemographics domain.SubjectDemographics, fields []string) (domain.SubjectDemographics, error) {
+	logger.DBLogger.Info("Start", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+
 		return client.readByID(id)
 	}
 
@@ -111,14 +116,22 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 	subjectDemographics.ID = id
 	if _, err := tx.NamedExec(query, subjectDemographics); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+
 			return emptySubjectDemographics, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+
 		return emptySubjectDemographics, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+
 		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 	return client.readByID(id)
 }
@@ -127,25 +140,37 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 // Return ID of SubjectDemographics inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectDemographicsClient) Create(subjectDemographics domain.SubjectDemographics) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+
 	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectDemographics)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+
 		return -1, fmt.Errorf("subjectDemographicsClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, subjectDemographics); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+
 				return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+
 			return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+
 		return -1, fmt.Errorf("subjectDemographicsClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 	return id, nil
 }

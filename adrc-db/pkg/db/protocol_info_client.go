@@ -132,6 +132,8 @@ func (client protocolInfoClient) Update(id int, protocolInfo domain.ProtocolInfo
 	logger.DBLogger.Info("Start", "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
+
 		return client.ReadByID(id)
 	}
 

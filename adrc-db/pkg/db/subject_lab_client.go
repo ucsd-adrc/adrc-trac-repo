@@ -5,6 +5,7 @@ import (
 	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectLabTableName = `tbl_subject_lab`
@@ -69,36 +70,56 @@ type SubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.Subj
 }
 
 func (s SubjectLabClient[T]) GetSubjectLabPtr(subjectLab *T) (*domain.SubjectLab, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.GetSubjectLabPtr")
+
 	value := reflect.ValueOf(subjectLab).Elem()
 	subjectLabPtr, ok := value.FieldByName("SubjectLab").Addr().Interface().(*domain.SubjectLab)
 	if !ok {
+
+		logErr := fmt.Sprintf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
+		logger.DBLogger.Error(logErr, "service", "SubjectLabClient", "function", "SubjectLabClient.GetSubjectLabPtr")
+
 		return &domain.SubjectLab{}, fmt.Errorf("subjectLabClient.GetID failed to cast to SubjectLab: %T", subjectLab)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.GetSubjectLabPtr")
+
 	return subjectLabPtr, nil
 }
 
 func (s SubjectLabClient[T]) Create(subjectLab T) (T, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+
 	var id int64
 	var emptySubjectLab T
 	tx := s.DBClient.DB().MustBegin()
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, subjectLab); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+
 				return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+
 			return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 
 	return s.readByID(id)
 }
@@ -273,6 +294,8 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 }
 
 func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []string) (T, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 	var tableName string
 	var emptySubjectLab T
 
@@ -289,9 +312,13 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 
 	oldSubjectLab, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return emptySubjectLab, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return oldSubjectLab, err
 	}
 
@@ -300,12 +327,16 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 
 	subjectLabPtr, err := client.GetSubjectLabPtr(subjectLab)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
 	}
 	fmt.Printf("%d", subjectLabPtr.SubjectID)
 
 	oldSubjectLabPtr, err := client.GetSubjectLabPtr(&oldSubjectLab)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
 	}
 	fmt.Printf("%d", oldSubjectLabPtr.SubjectID)
@@ -314,14 +345,22 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	subjectLabPtr.SubjectID = oldSubjectLabPtr.SubjectID
 	if _, err := tx.NamedExec(query, subjectLab); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error(rollbackErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 			return emptySubjectLab, fmt.Errorf("UPDATE critical error on subjectLab! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return emptySubjectLab, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+
 		return emptySubjectLab, fmt.Errorf("UPDATE failure on subjectLab! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 	return client.readByID(id)
 }

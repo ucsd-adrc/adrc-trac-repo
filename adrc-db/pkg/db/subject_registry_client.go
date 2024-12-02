@@ -5,6 +5,7 @@ import (
 	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var subjectRegistryQueryBySubjectID = fmt.Sprintf(`
@@ -112,12 +113,18 @@ func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry d
 }
 
 func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.SubjectRegistry, fields []string) (domain.SubjectRegistry, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+
 	emptySubjectRegistry := domain.SubjectRegistry{}
 	oldSubjectRegistry, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+
 		return oldSubjectRegistry, err
 	}
 
@@ -134,8 +141,12 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 	}, true)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 	return client.readByID(id)
 }
@@ -144,6 +155,8 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 // Return ID of subjectRegistry inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistry) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
@@ -152,6 +165,8 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 	}, true)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
+
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
 
@@ -159,6 +174,9 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 	for tbl := range newIDMap {
 		newID = newIDMap[tbl]
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
+
 	return newID, nil
 }
 

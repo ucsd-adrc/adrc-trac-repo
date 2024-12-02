@@ -158,6 +158,8 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
+
 		return oldLongitudinal, err
 	}
 

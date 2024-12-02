@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectScreenTableName = `tbl_subject_screen`
@@ -111,12 +112,18 @@ func (client subjectMedicalClient) readByID(id int64) (domain.SubjectMedical, er
 }
 
 func (client subjectMedicalClient) Update(id int64, subjectMedical domain.SubjectMedical, fields []string) (domain.SubjectMedical, error) {
+	logger.DBLogger.Info("Start", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 	emptySubjectMedical := domain.SubjectMedical{}
 	oldSubjectMedical, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 		return oldSubjectMedical, err
 	}
 
@@ -129,21 +136,31 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	subjectMedical.ID = id
 	subjectMedical.SubjectID = oldSubjectMedical.SubjectID
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(subjectMedical); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error(rollbackErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 				return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error(err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 			return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error(commitErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectMedical! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 	return client.readByID(id)
 }
@@ -152,6 +169,8 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 // Return ID of subjectmedical inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Create")
+
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectMedical, map[string][][]string{
@@ -159,8 +178,12 @@ func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) 
 		subjectScreenTableName: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+
 		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Create")
 
 	return newIDMap[subjectScreenTableName], nil
 }

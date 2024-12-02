@@ -117,6 +117,7 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.Update")
 
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Update")
 		return client.readByID(id)
 	}
 
