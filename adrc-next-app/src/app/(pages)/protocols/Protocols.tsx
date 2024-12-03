@@ -22,7 +22,7 @@ import { ProtocolData, StaffData, SubjectData } from "@/lib/types";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
 
 function Header({
@@ -214,8 +214,6 @@ function Header({
     />
   );
 }
-
-import { convertToCSV } from "@/lib/functions";
 
 export default function Protocols({
   initialIndex,
