@@ -12,7 +12,6 @@ import (
 )
 
 const redcapRecordsTablename = `tbl_redcap_registry_records`
-const screeningRecordsTablename = `tbl_redcap_screening_records`
 
 var redcapRecordsQueryAll = fmt.Sprintf("SELECT * FROM %s\n%s", redcapRecordsTablename, orderClause)
 var redcapRecordsLatestModified = fmt.Sprintf("SELECT MAX(last_modified) AS latest_modified FROM %s", redcapRecordsTablename)
@@ -92,10 +91,11 @@ SELECT
 	demographic_procedure_agree_consent_imaging_note,
 	demographic_procedure_agree_consent_imaging_con,
 	demographic_procedure_agree_consent_pet_note,
-	demographic_procedure_agree_consent_pet_imaging_con,
+	demographic_procedure_agree_consent_pet_imaging_con
 FROM %s Subject
-WHERE Subject.adrc_long_id = $1
 `, subjectTablename)
+var screeningRecordsQueryFromTablesAdrcId = fmt.Sprintf("%s\nWHERE Subject.adrc_long_id = $1", screeningRecordsQueryFromTables)
+var screeningRecordsQueryFromTablesSubjectId = fmt.Sprintf("%s\nWHERE Subject.id = $1", screeningRecordsQueryFromTables)
 
 type redcapRecordsClient struct {
 	DBClient domain.DBAccessor
@@ -139,10 +139,15 @@ func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRe
 	return dbRecord, err
 }
 
-func (client redcapRecordsClient) getScreeningRecord(adrc_long_id int64) (domain.ProcedureNoteCon, error) {
+func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (domain.ProcedureNoteCon, error) {
 	dbScreeningRecords := domain.ProcedureNoteCon{}
 
-	err := client.DBClient.DB().Select(&dbScreeningRecords, screeningRecordsQueryFromTables, adrc_long_id)
+	var err error
+	if idType == "adrc_long_id" {
+		err = client.DBClient.DB().Get(&dbScreeningRecords, screeningRecordsQueryFromTablesAdrcId, id)
+	} else if idType == "subject_id" {
+		err = client.DBClient.DB().Get(&dbScreeningRecords, screeningRecordsQueryFromTablesSubjectId, id)
+	}
 
 	return dbScreeningRecords, err
 }
@@ -185,6 +190,7 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 	return SubjectId, err
 }
 
+// returns the subject id corresponding to the identifiers
 func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
 	if identifier.Dob.String == "" {
 		identifier.Dob = domain.NullString{}
@@ -212,6 +218,7 @@ func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdent
 	return subject_id, nil
 }
 
+// Parse "Yes"/"No" into boolean
 func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBool {
 	if val.String == "Yes" {
 		return domain.NewNullBool(true)
@@ -226,17 +233,36 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 	tx := client.DBClient.DB().MustBegin()
 
 	for _, record := range screeningRecords {
-		adrcId, err := strconv.ParseInt(record.AdrcId.String, 10, 64)
-		if err != nil {
-			return fmt.Errorf("redcapRecordsClient parse adrc_long_id error: %s", err)
+		var err error
+		oldProcNoteCon := domain.ProcedureNoteCon{}
+		if record.SubjectID == 0 {
+			adrcId, err := strconv.ParseInt(record.AdrcId.String, 10, 64)
+			if err != nil {
+				fmt.Printf("redcapRecordsClient parse adrc_long_id error: %s", err)
+				continue
+			}
+
+			oldProcNoteCon, err = client.getScreeningRecord(adrcId, "adrc_long_id")
+			if err != nil {
+				if err == sql.ErrNoRows {
+					fmt.Printf("redcapRecordsClient get with adrc_long_id error: %s", err)
+					continue
+				}
+				return fmt.Errorf("redcapRecordsClient get with adrc_long_id error: %s", err)
+			}
+		} else {
+			var err error
+			oldProcNoteCon, err = client.getScreeningRecord(record.SubjectID, "subject_id")
+			if err != nil {
+				if err == sql.ErrNoRows {
+					fmt.Printf("redcapRecordsClient get with subject_id error: %s", err)
+					continue
+				}
+				return fmt.Errorf("redcapRecordsClient get with subject_id error: %s", err)
+			}
 		}
 
-		oldProcNoteCon, err := client.getScreeningRecord(adrcId)
-		if err != nil {
-			return fmt.Errorf("redcapRecordsClient get with adrc_long_id error: %s", err)
-		}
-
-		lpNote := "UPD | RCNT_HEAD_INJURY: " + record.HeadInjuries.String +
+		lpNote := "UPD(" + record.VisitDate.String + ")" + " | RCNT_HEAD_INJURY: " + record.HeadInjuries.String +
 			" | MEDS_INFR_BLOOD_CLOT: " + record.MedInfrClot.String +
 			" | RHIST_DIS_INFR_CLOT: " + record.DisInfrClot.String +
 			" | NEURO_PROBLEMS: " + record.NeuroProblems.String +
@@ -251,7 +277,7 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			lpCon = "Yes"
 		}
 
-		mriNote := "UPD | PACEMAKER: " + record.Pacemaker.String + " " + record.PacemakerYes.String +
+		mriNote := "UPD(" + record.VisitDate.String + ")" + " | PACEMAKER: " + record.Pacemaker.String + " " + record.PacemakerYes.String +
 			" | METAL_HEAD: " + record.MetalHead.String + " " + record.MetalHeadYes.String +
 			" | METAL_EYES: " + record.MetalEyes.String +
 			" | IMPED_METAL_DEV: " + record.MetalImplants.String + " " + record.MetalImplantsYes.String +
@@ -288,7 +314,7 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			mriCon = "Yes"
 		}
 
-		petNote := "UPD | RADIATION_THERAPY: " + record.HistRad.String +
+		petNote := "UPD(" + record.VisitDate.String + ")" + " | RADIATION_THERAPY: " + record.HistRad.String +
 			" | RECENT PET: " + record.RecentPetScan.String +
 			" ENDUPD "
 
@@ -309,12 +335,20 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			RecordId:  record.RecordId,
 		}
 
-		_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
-			screeningRecordsTablename: {{"record_id", "record_id"}},
-			subjectTablename:          {{"adrc_long_id", "adrc_long_id"}},
-		}, false)
-		if err != nil {
-			return fmt.Errorf("redcapRecordsClient.Create: %s", err)
+		if record.SubjectID == 0 {
+			_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
+				subjectTablename: {{"adrc_long_id", "adrc_long_id"}},
+			}, false)
+			if err != nil {
+				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
+			}
+		} else {
+			_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
+				subjectTablename: {{"id", "subject_id"}},
+			}, false)
+			if err != nil {
+				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
+			}
 		}
 	}
 
@@ -325,8 +359,10 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 	return nil
 }
 
-func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, error) {
+func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
+	emptySubjectIds := []int64{}
+	subjectIds := []int64{}
 
 	// Run insert query
 	tx := client.DBClient.DB().MustBegin()
@@ -342,16 +378,17 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 
 		subject_id, err := client.extractSubjectId(participantIdentifier)
 		if err != nil {
-			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.ExtractSubjectId: %s", err)
+			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.ExtractSubjectId: %s", err)
 		}
 
+		subjectIds = append(subjectIds, subject_id)
 		record.SubjectID = subject_id
 		dbRecord, err := client.GetDBRecord(subject_id)
 		if err != nil {
 			if err == sql.ErrNoRows {
 				dbRecord = domain.RedcapRecordsFromDb{}
 			} else {
-				return oldRedcapRecords, fmt.Errorf("redcap get old records error: %s", err)
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcap get old records error: %s", err)
 			}
 		}
 
@@ -399,7 +436,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
-			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
+			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
 
 		// Prepare Subject contacts info and status
@@ -435,7 +472,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
-			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create participant info: %s", err)
+			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create participant info: %s", err)
 		}
 
 		// Prepare referral_source_combo value
@@ -452,20 +489,23 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 		}, true)
 		if err != nil {
 			fmt.Println(table)
-			return oldRedcapRecords, fmt.Errorf("redcapRecordsClient.Create: %s", err)
+			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 		}
 	}
 
 	if err := tx.Commit(); err != nil {
-		return oldRedcapRecords, fmt.Errorf("MultiTable COMMIT error: %s", err)
+		return oldRedcapRecords, emptySubjectIds, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
 
-	return client.GetDBRecords()
+	res, err := client.GetDBRecords()
+
+	return res, subjectIds, err
 }
 
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
 	redcapRecords := []domain.RedcapRecords{}
 	screeningRecords := []domain.RedcapScreeningRecords{}
+	screeningRecords2 := []domain.RedcapScreeningRecords{}
 	emptyRedcapRecords := []domain.RedcapRecordsFromDb{}
 
 	// Get the latest modified date
@@ -482,10 +522,24 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 
 	// Unmarshal body into an array of redcapRecords
 	d := json.NewDecoder(bytes.NewReader(body))
+	d2 := json.NewDecoder(bytes.NewReader(body))
 	//d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&redcapRecords); parseErr != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
+	}
+
+	if parseErr := d2.Decode(&screeningRecords2); parseErr != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
+	}
+
+	res, subjectIds, err := client.InsertRecords(redcapRecords)
+	if err != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap insert records error: %s", err)
+	}
+
+	for i, id := range subjectIds {
+		screeningRecords2[i].SubjectID = id
 	}
 
 	// Get the screening response body from the POST request to Redcap
@@ -501,7 +555,10 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		fmt.Printf("redcap screening records body decode error: %s", parseErr)
 	}
 
-	client.insertScreeningRecords(screeningRecords)
+	err = client.insertScreeningRecords(append(screeningRecords, screeningRecords2...))
+	if err != nil {
+		return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
+	}
 
-	return client.InsertRecords(redcapRecords)
+	return res, nil
 }

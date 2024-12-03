@@ -118,7 +118,7 @@ func TestRedcapRecordsClient_InsertRecords(t *testing.T) {
 			if err := getNextID(&expectedId, "tbl_subject"); err != nil {
 				t.Fatalf("getNextID: %s", err)
 			}
-			records, err := redcapRecordsClient.InsertRecords(tc.redcapRecord)
+			records, _, err := redcapRecordsClient.InsertRecords(tc.redcapRecord)
 			got := domain.RedcapRecordsFromDb{}
 
 			for _, record := range records {
