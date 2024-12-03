@@ -12,7 +12,6 @@ import {
   useMemo,
   useState,
 } from "react";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { ProtocolInfo } from "./ProtocolInfo";
 import { ProtocolSubjects } from "./ProtocolSubjects";
@@ -117,7 +116,12 @@ function Header({
         </div>
 
         <div className="group relative">
-          <button className="btn btn-padding w-fit text-sm" onClick={addProtocolHandler} disabled={!searchInput.trim()}>
+          <button
+            type="button"
+            className="btn btn-padding w-fit text-sm"
+            onClick={addProtocolHandler}
+            disabled={!searchInput.trim()}
+          >
             Add New Protocol
           </button>
           {!searchInput.trim() && (
@@ -226,9 +230,6 @@ export default function Protocols({
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const id = searchParams.get("id");
 
   const handleChange = generateChangeHandler<ProtocolData>(
     currProtocol,
