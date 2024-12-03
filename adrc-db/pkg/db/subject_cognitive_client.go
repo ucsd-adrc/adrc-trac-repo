@@ -172,11 +172,17 @@ func (s SubjectCognitiveClient) ReadByID(id int64) ([]domain.SubjectCognitive, e
 // Return list of all SubjectCognitives currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
 	subjectCogs := []domain.SubjectCognitive{}
 
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryAll); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
 		return make([]domain.SubjectCognitive, 0), err
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
 
 	return subjectCogs, nil
 }
@@ -197,25 +203,37 @@ func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive
 // Client should use the id of last returned SubjectCognitive as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.SubjectCognitive, int64, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 	subjectCogs := []domain.SubjectCognitive{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectCognitiveQueryCount); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 		return subjectCogs, count, err
 	}
 
 	if limit == 0 {
 		subjectCognitives, err := s.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 			return subjectCognitives, count, err
 		}
+
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 		return subjectCogs, count, nil
 	}
 
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 		return make([]domain.SubjectCognitive, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 	return subjectCogs, count, nil
 }

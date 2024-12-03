@@ -113,25 +113,37 @@ func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLookup, int64, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.ReadRange")
+
 	staff := []domain.StaffLookup{}
 	var count int64
 
 	if err := client.DBClient.DB().Get(&count, staffQueryCount); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+
 		return staff, count, err
 	}
 
 	if limit == 0 {
 		staff, err := client.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+
 			return staff, count, err
 		}
+
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
 
 		return staff, count, nil
 	}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+
 		return make([]domain.StaffLookup, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
 
 	return staff, count, nil
 }
@@ -140,12 +152,17 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLo
 // Return list of all StaffLookup currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (client staffClient) ReadAll() ([]domain.StaffLookup, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.ReadAll")
+
 	staff := []domain.StaffLookup{}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryAll); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "staffClient", "function", "staffClient.ReadAll")
+
 		return make([]domain.StaffLookup, 0), err
 	}
 
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadAll")
 	return staff, nil
 }
 

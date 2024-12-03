@@ -134,11 +134,17 @@ func (s subjectClient) DeleteAll() error {
 // Return list of all Subjects currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (s subjectClient) ReadAll() ([]domain.Subject, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.ReadAll")
+
 	subjects := []domain.Subject{}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryAll); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectClient", "function", "subjectClient.ReadAll")
+
 		return make([]domain.Subject, 0), err
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadAll")
 
 	return subjects, nil
 }
@@ -160,18 +166,25 @@ func (s subjectClient) ReadByID(id int64) (domain.Subject, error) {
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 	subjects := []domain.Subject{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectQueryCount); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 		return subjects, count, err
 	}
 
 	if limit == 0 {
 		subjects, err := s.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 			return subjects, count, err
 		}
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
 
 		return subjects, count, nil
 	}
@@ -179,6 +192,8 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryLimit, offset, limit); err != nil {
 		return make([]domain.Subject, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
 
 	return subjects, count, nil
 }

@@ -162,6 +162,8 @@ func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 // Return list of all SubjectCognitives currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
+
 	subjectLabs := []T{}
 
 	var selectClause, tableName, orderByClause string
@@ -188,9 +190,11 @@ func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 	queryAll := fmt.Sprintf("%s\nFROM %s\n%s", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, queryAll); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
 		return make([]T, 0), err
 	}
 
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
 	return subjectLabs, nil
 }
 
@@ -200,19 +204,23 @@ func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 // Client should use the id of last returned SubjectCognitive as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 	subjectLabs := []T{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectLabQueryCount); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 		return subjectLabs, count, err
 	}
 
 	if limit == 0 {
 		subjectLabs, err := s.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 			return subjectLabs, count, err
 		}
 		return subjectLabs, count, nil
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 	}
 
 	var selectClause, tableName, orderByClause string
@@ -239,9 +247,11 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 	subjectLabQueryLimit := fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, subjectLabQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 		return make([]T, 0), count, err
 	}
 
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 	return subjectLabs, count, nil
 }
 
