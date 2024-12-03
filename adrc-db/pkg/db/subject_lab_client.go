@@ -219,8 +219,8 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 			logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 			return subjectLabs, count, err
 		}
-		return subjectLabs, count, nil
 		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+		return subjectLabs, count, nil
 	}
 
 	var selectClause, tableName, orderByClause string
