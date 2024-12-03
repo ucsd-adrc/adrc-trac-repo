@@ -249,10 +249,6 @@ export default function Protocols({
       setIsReadonlyTab(false);
     }
   }, [currIndex, protocolList, setIsReadonlyTab]);
-  
-  if (protocolList.length === 0) {
-    return <div>Loading...</div>;
-  }
 
   if (protocolList.length === 0) {
     return <div>Loading...</div>;
