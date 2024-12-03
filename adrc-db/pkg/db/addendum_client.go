@@ -2,6 +2,7 @@ package db
 
 import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var addendumQueryByID = `
@@ -43,15 +44,22 @@ type addendumClient struct {
 }
 
 func NewAddendumClient(msc domain.DBAccessor) domain.AddendumAccessor {
+
 	return addendumClient{
 		DBClient: msc,
 	}
 }
 
 func (a addendumClient) ReadByID(id int64) (domain.Addendum, error) {
+	logger.DBLogger.Info("Start", "service", "addendumClient", "function", "addendumClient.ReadByID")
 	addendum := domain.Addendum{}
 
 	err := a.DBClient.DB().Get(&addendum, addendumQueryByID, id)
 
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "addendumClient", "function", "addendumClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "addendumClient", "function", "addendumClient.ReadByID")
 	return addendum, err
 }

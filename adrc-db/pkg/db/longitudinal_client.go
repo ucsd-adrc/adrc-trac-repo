@@ -111,9 +111,17 @@ type longitudinalClient struct {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client longitudinalClient) ReadBySubjectID(id int64) ([]domain.Longitudinal, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.ReadBySubjectID")
+
 	longitudinals := []domain.Longitudinal{}
 
 	err := client.DBClient.DB().Select(&longitudinals, longitudinalQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.ReadBySubjectID")
 
 	return longitudinals, err
 }
@@ -125,25 +133,49 @@ func NewLongitudinalClient(msc domain.DBAccessor) domain.LongitudinalAccessor {
 }
 
 func (client longitudinalClient) GetTableCount() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.GetTableCount")
+
 	var count int64
 
 	err := client.DBClient.DB().Get(&count, longitudinalQueryCount)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetTableCount")
+	}
+
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.GetTableCount")
 
 	return count, err
 }
 
 func (client longitudinalClient) GetMaxID() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.GetMaxID")
+
 	var id int64
 
 	err := client.DBClient.DB().Get(&id, longitudinalQueryMaxID)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetMaxID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.GetMaxID")
 
 	return id, err
 }
 
 func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error) {
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.readByID")
+
 	longitudinal := domain.Longitudinal{}
 
 	err := client.DBClient.DB().Get(&longitudinal, longitudinalQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.readByID")
 
 	return longitudinal, err
 }
@@ -190,7 +222,6 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 		return emptyLongitudinal, fmt.Errorf("UPDATE failure on longitudinal! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
 	return client.readByID(id)
 }
 
@@ -218,5 +249,16 @@ func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64
 // DeleteByID entry from Longitudinal table by ID.
 // Return error if deletion is unsuccessful.
 func (client longitudinalClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectTablename)
+	logger.DBLogger.Info("Start", "service", "longitudinalClient", "function", "longitudinalClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, subjectTablename)
 }

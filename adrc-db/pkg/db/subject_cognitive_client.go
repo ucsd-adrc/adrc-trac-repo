@@ -242,7 +242,18 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectCognitiveClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectScreenTableName)
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+
+	err := s.DBClient.DeleteAll(subjectScreenTableName)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+
+	return err
+	// return s.DBClient.DeleteAll(subjectScreenTableName)
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
@@ -309,5 +320,17 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 // DeleteByID entry from SubjectCognitive table by ID.
 // Return error if deletion is unsuccessful.
 func (client SubjectCognitiveClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectScreenTableName)
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectScreenTableName)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+
+	return err
+
+	// return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }

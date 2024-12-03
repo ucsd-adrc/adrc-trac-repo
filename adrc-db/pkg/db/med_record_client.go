@@ -72,7 +72,18 @@ func (client medrecordClient) Create(medRecord domain.MedRecord) (domain.MedReco
 
 // Delete implements domain.MedRecordAccessor.
 func (client medrecordClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, medrecordTablename)
+	logger.DBLogger.Info("Start", "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, medrecordTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, medrecordTablename)
 }
 
 // ReadBySubjectID implements domain.MedRecordAccessor.
@@ -80,9 +91,17 @@ func (client medrecordClient) DeleteByID(id int64) error {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client medrecordClient) ReadBySubjectID(subjId int64) ([]domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
+
 	records := []domain.MedRecord{}
 
 	err := client.DBClient.DB().Select(&records, medrecordQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
 
 	return records, err
 }
@@ -94,9 +113,17 @@ func NewMedRecordClient(msc domain.DBAccessor) domain.MedRecordAccessor {
 }
 
 func (client medrecordClient) readByID(id int64) (domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.readByID")
+
 	medRecord := domain.MedRecord{}
 
 	err := client.DBClient.DB().Get(&medRecord, medrecordQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "medredcordClient", "function", "medrecordClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.readByID")
 
 	return medRecord, err
 }
@@ -148,5 +175,6 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 	}
 
 	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
+
 	return client.readByID(id)
 }

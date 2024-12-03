@@ -203,5 +203,16 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 // DeleteByID entry from SubjectReferred table by ID.
 // Return error if deletion is unsuccessful.
 func (client subjectReferredClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectReferredTablename)
+	logger.DBLogger.Info("Start", "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectReferredTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, subjectReferredTablename)
 }

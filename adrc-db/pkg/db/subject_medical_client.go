@@ -193,5 +193,16 @@ func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) 
 // DeleteByID entry from SubjectMedical table by ID.
 // Return error if deletion is unsuccessful.
 func (client subjectMedicalClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectScreenTableName)
+	logger.DBLogger.Info("Start", "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectScreenTableName)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }

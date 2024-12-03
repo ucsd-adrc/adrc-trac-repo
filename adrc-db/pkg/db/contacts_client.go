@@ -76,9 +76,17 @@ type contactsClient struct {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client contactsClient) ReadBySubjectID(subjId int64) ([]domain.Contacts, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
+
 	contacts := []domain.Contacts{}
 
 	err := client.DBClient.DB().Select(&contacts, contactsQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
 
 	return contacts, err
 }
@@ -90,25 +98,49 @@ func NewContactsClient(msc domain.DBAccessor) domain.ContactsAccessor {
 }
 
 func (client contactsClient) GetTableCount() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.GetTableCount")
+
 	var count int64
 
 	err := client.DBClient.DB().Get(&count, contactsQueryCount)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.GetTableCount")
+	}
+
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.GetTableCount")
 
 	return count, err
 }
 
 func (client contactsClient) GetMaxID() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.GetMaxID")
+
 	var id int64
 
 	err := client.DBClient.DB().Get(&id, contactsQueryMaxID)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.GetMaxID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.GetMaxID")
 
 	return id, err
 }
 
 func (client contactsClient) readByID(id int64) (domain.Contacts, error) {
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.readByID")
+
 	contacts := domain.Contacts{}
 
 	err := client.DBClient.DB().Get(&contacts, contactsQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.readByID")
 
 	return contacts, err
 }
@@ -170,5 +202,16 @@ func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
 // DeleteByID entry from Contacts table by ID.
 // Return error if deletion is unsuccessful.
 func (client contactsClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, contactsTablename)
+	logger.DBLogger.Info("Start", "service", "contactsClient", "function", "contactsClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, contactsTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, contactsTablename)
 }

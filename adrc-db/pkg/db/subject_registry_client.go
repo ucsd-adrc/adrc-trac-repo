@@ -185,5 +185,16 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 // DeleteByID entry from SubjectRegistry table by ID.
 // Return error if deletion is unsuccessful.
 func (client subjectRegistryClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectTablename)
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, subjectTablename)
 }

@@ -92,14 +92,36 @@ func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (i
 // DeleteByID entry from recruitmentInfo table by ID.
 // Return error if deletion is unsuccessful.
 func (s recruitmentInfoClient) DeleteByID(id int64) error {
-	return s.DBClient.DeleteByID(id, recruitmentInfoTablename)
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
+
+	err := s.DBClient.DeleteByID(id, recruitmentInfoTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
+
+	return err
+	// return s.DBClient.DeleteByID(id, recruitmentInfoTablename)
 }
 
 // DeleteAll implements domain.RecruitmentInfoAccessor.
 // Delete all rows from recruitmentInfo table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s recruitmentInfoClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(recruitmentInfoTablename)
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
+
+	err := s.DBClient.DeleteAll(recruitmentInfoTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
+
+	return err
+	// return s.DBClient.DeleteAll(recruitmentInfoTablename)
 }
 
 // ReadBySubjectID implements domain.RecruitmentInfoAccessor.
@@ -107,9 +129,17 @@ func (s recruitmentInfoClient) DeleteAll() error {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.RecruitmentInfo, error) {
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
+
 	recruitmentInfo := domain.RecruitmentInfo{}
 
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
 
 	return []domain.RecruitmentInfo{recruitmentInfo}, err
 }
@@ -117,9 +147,17 @@ func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.Recruitme
 // readByID utility function for Update function.
 // Return RecruitmentInfo entry from table by ID.
 func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error) {
+	logger.DBLogger.Info("Start", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
+
 	recruitmentInfo := domain.RecruitmentInfo{}
 
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
 
 	return recruitmentInfo, err
 }

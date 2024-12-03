@@ -138,7 +138,19 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 
 // Delete implements domain.ScoreBblAccessor.
 func (client scoreBblClient) Delete(id int64) error {
-	return client.DBClient.DeleteByID(id, scoreBblTablename)
+
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.Delete")
+
+	err := client.DBClient.DeleteByID(id, scoreBblTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Delete")
+	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Delete")
+
+	return err
+	// return client.DBClient.DeleteByID(id, scoreBblTablename)
 }
 
 // readByID is an internal helper function

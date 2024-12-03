@@ -106,7 +106,18 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 
 // Delete implements domain.MedRecordAccessor.
 func (client visitsClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, visitsTablename)
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, visitsTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "visitsClient", "function", "visitsClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, visitsTablename)
 }
 
 func (client visitsClient) Update(id int64, visits domain.Visits, fields []string) (domain.Visits, error) {

@@ -92,38 +92,72 @@ func NewRedcapRecordsClient(msc domain.DBAccessor) domain.RedcapRecordsAccessor 
 }
 
 func (client redcapRecordsClient) GetRecords() ([]domain.RedcapRecords, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
+
 	redcapRecords := []domain.RedcapRecords{}
 
 	err := client.DBClient.DB().Select(&redcapRecords, redcapRecordsQueryAll)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
 
 	return redcapRecords, err
 }
 
 func (client redcapRecordsClient) getLatestModified() (domain.NullString, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
+
 	var latestModifiedDate domain.NullString
 
 	err := client.DBClient.DB().Get(&latestModifiedDate, redcapRecordsLatestModified)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
 
 	return latestModifiedDate, err
 }
 
 func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
+
 	dbRecords := []domain.RedcapRecordsFromDb{}
 
 	err := client.DBClient.DB().Select(&dbRecords, redcapRecordsQueryAllFromTables)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
 
 	return dbRecords, err
 }
 
 func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
+
 	dbRecord := domain.RedcapRecordsFromDb{}
 
 	err := client.DBClient.DB().Get(&dbRecord, redcapRecordsQueryFromTables, subject_id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
 
 	return dbRecord, err
 }
 
 func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
+
 	var SubjectId int64
 	var recordMatchSubjectIdQuery string
 
@@ -157,6 +191,12 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 	}
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
 
 	return SubjectId, err
 }

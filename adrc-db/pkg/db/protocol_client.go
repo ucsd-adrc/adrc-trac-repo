@@ -82,16 +82,35 @@ func (client protocolClient) Create(protocol domain.Protocol) (int, error) {
 // DeleteByID Protocol entry from table by ID.
 // Return error if deletion is unsuccessful.
 func (client protocolClient) DeleteByID(id int) error {
-	return client.DBClient.DeleteByID(int64(id), protocolTablename)
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(int64(id), protocolTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(int64(id), protocolTablename)
 }
 
 // ReadByID implements domain.ProtocolAccessor.
 // Return Protocol entry from table by ID.
 // Return error if query is unsuccessful.
 func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
+	logger.DBLogger.Info("Start", "service", "protocolClient", "function", "protocolClient.ReadByID")
+
 	protocol := domain.Protocol{}
 
 	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadByID")
 
 	return protocol, err
 }
@@ -142,6 +161,9 @@ func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
 		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")
+
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadAll")
+
 		return make([]domain.Protocol, 0), err
 	}
 
@@ -171,15 +193,21 @@ func (client protocolClient) Update(id int, protocol domain.Protocol, fields []s
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
 
+			logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
+
 			return emptyProtocol, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 
 		return emptyProtocol, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error(commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 
 		return emptyProtocol, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}

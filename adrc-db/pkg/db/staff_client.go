@@ -271,5 +271,16 @@ func (client staffClient) Create(staff domain.Staff) (int64, error) {
 // DeleteByID entry from Staff table by ID.
 // Return error if deletion is unsuccessful.
 func (client staffClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, staffTablename)
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, staffTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "staffClient", "function", "staffClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, staffTablename)
 }

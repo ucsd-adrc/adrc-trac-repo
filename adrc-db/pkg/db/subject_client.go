@@ -120,14 +120,36 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 // DeleteByID entry from subject table by ID.
 // Return error if deletion is unsuccessful.
 func (s subjectClient) DeleteByID(id int64) error {
-	return s.DBClient.DeleteByID(id, subjectTablename)
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.DeleteByID")
+
+	err := s.DBClient.DeleteByID(id, subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteByID")
+
+	return err
+	// return s.DBClient.DeleteByID(id, subjectTablename)
 }
 
 // DeleteAll implements domain.SubjectAccessor.
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s subjectClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectTablename)
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.DeleteAll")
+
+	err := s.DBClient.DeleteAll(subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteAll")
+
+	return err
+	// return s.DBClient.DeleteAll(subjectTablename)
 }
 
 // ReadAll implements domain.SubjectAccessor.

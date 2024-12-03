@@ -259,6 +259,8 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectLabClient[T]) DeleteAll() error {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
+
 	var tableName string
 
 	switch reflect.TypeOf([]T{}).Elem() {
@@ -272,7 +274,16 @@ func (s SubjectLabClient[T]) DeleteAll() error {
 		tableName = labPetTableName
 	}
 
-	return s.DBClient.DeleteAll(tableName)
+	err := s.DBClient.DeleteAll(tableName)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
+
+	return err
+	// return s.DBClient.DeleteAll(tableName)
 }
 
 // readByID utility function for Update function.
@@ -380,6 +391,8 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 // DeleteByID entry from SubjectLab table by ID.
 // Return error if deletion is unsuccessful.
 func (client SubjectLabClient[T]) DeleteByID(id int64) error {
+	logger.DBLogger.Info("Start", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteByID")
+
 	var tableName string
 	switch reflect.TypeOf([]T{}).Elem() {
 	case reflect.TypeOf(domain.SubjectLabMri{}):
@@ -391,7 +404,17 @@ func (client SubjectLabClient[T]) DeleteByID(id int64) error {
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		tableName = labPetTableName
 	}
-	return client.DBClient.DeleteByID(id, tableName)
+
+	err := client.DBClient.DeleteByID(id, tableName)
+
+	if err != nil {
+		logger.DBLogger.Error(err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteByID")
+
+	return err
+	// return client.DBClient.DeleteByID(id, tableName)
 }
 
 func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {
