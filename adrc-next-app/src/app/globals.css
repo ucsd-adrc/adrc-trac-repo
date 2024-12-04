@@ -66,7 +66,7 @@
   }
 
   .btn {
-    @apply flex justify-center rounded-lg border border-black;
+    @apply flex justify-center rounded-lg border border-black text-black;
   }
 
   .btn-gray {
@@ -84,6 +84,6 @@
   }
 
   .btn:disabled {
-    @apply bg-gray-100 text-opacity-25;
+    @apply bg-gray-100 text-opacity-25 cursor-not-allowed;
   }
 }
