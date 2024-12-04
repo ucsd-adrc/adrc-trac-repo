@@ -181,11 +181,12 @@ function Header({
       </div>
       <div className="flex flex-1 flex-row gap-2">
         <Dropdown
-          labelName="protocol_status_combo"
+          labelName="status_combo"
           labelPrompt="Protocol Status"
           className="grid flex-1 gap-1"
           labelStyles="text-sm"
           inputStyles="text-sm"
+          defaultValue={currProtocol.status_combo}
           datalist={COMBO_ENUM_MAP.combo_protocol_status}
           onChange={changeHandler}
         />
