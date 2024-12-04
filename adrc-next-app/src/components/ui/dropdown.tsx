@@ -31,7 +31,9 @@ export default function Dropdown({
   alertMessage?: string;
   disabled?: boolean;
 }): React.JSX.Element {
-  const updatedValues = [...Object.values(datalist), ""];
+  const updatedValues = byID 
+    ? [...Object.keys(datalist), 0] 
+    : [...Object.values(datalist), ""];
   const isValid = updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
