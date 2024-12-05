@@ -134,7 +134,7 @@ function Header({
     </div>
   );
 
-  const leftFields = (
+  const leftFields = currProtocol ? (
     <section className={cn(className, "space-y-5 bg-charcoal [&_input]:text-black [&_label]:text-white")}>
       <div className="flex flex-col flex-wrap gap-3">
         <div className="flex flex-1 flex-row gap-3">
@@ -163,9 +163,11 @@ function Header({
         </div>
       </div>
     </section>
+  ) : (
+    <></> 
   );
 
-  const rightFields = (
+  const rightFields = currProtocol ? (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex w-1/2 flex-1 flex-row gap-2">
         <FormField
@@ -176,7 +178,7 @@ function Header({
           labelStyles="text-sm"
           inputStyles="text-sm"
           className="grid flex-1 gap-1 pr-1"
-          defaultValue={currProtocol.id}
+          defaultValue={currProtocol?.id || ""}
         />
       </div>
       <div className="flex flex-1 flex-row gap-2">
@@ -202,9 +204,11 @@ function Header({
         />
       </div>
     </div>
+  ) : (
+    <></> 
   );
 
-  return (
+  return currProtocol ? (
     <HeaderComponent
       leftFields={leftFields}
       rightFields={rightFields}
@@ -212,6 +216,8 @@ function Header({
       dataID={currProtocol.id}
       staffHeader
     />
+  ) : (
+    <div>Loading...</div> 
   );
 }
 
