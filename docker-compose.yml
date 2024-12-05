@@ -122,8 +122,8 @@ services:
       - 443:443
       - 80:80
     environment:
-      NEXT_CONTAINER: adrc-web
-      NEXT_PORT: ${NEXT_PORT}
+      NEXT_CONTAINER: adrc-dev
+      NEXT_PORT: ${NEXT_DEV_PORT}
     volumes:
       - shib_data:/etc/shibboleth
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
