@@ -1,6 +1,8 @@
 package db
 
 import (
+	"log/slog"
+
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
@@ -57,7 +59,11 @@ func (a addendumClient) ReadByID(id int64) (domain.Addendum, error) {
 	err := a.DBClient.DB().Get(&addendum, addendumQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "addendumClient", "function", "addendumClient.ReadByID")
+		logger.DBLogger.Error("Error w/ addendumClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&addendum", &addendum,
+			"addendumQueryByID", addendumQueryByID,
+			"id", id), "error", err.Error(), "service", "addendumClient", "function", "addendumClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "addendumClient", "function", "addendumClient.ReadByID")

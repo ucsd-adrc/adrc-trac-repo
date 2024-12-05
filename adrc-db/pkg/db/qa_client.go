@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -376,7 +377,11 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	err := client.DBClient.DB().Select(dest, query, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "queryClient", "function", "queryClient.ReadByID")
+		logger.DBLogger.Error("Error w/ queryClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"dest", dest,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "queryClient", "function", "queryClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadByID")
@@ -434,7 +439,10 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 	err := client.DBClient.DB().Select(dest, query)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "queryClient", "function", "queryClient.ReadAll")
+		logger.DBLogger.Error("Error w/ queryClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"dest", dest,
+			"query", query), "error", err.Error(), "service", "queryClient", "function", "queryClient.ReadAll")
 	}
 
 	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadAll")

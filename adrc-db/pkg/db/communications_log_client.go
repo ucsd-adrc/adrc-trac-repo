@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -47,7 +48,11 @@ func (client communicationsLogClient) ReadBySubjectID(id int64) ([]domain.Commun
 	err := client.DBClient.DB().Select(&communicationsLog, communicationsLogQueryBySubjectID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error w/ communicationsLogClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&communicationsLog", &communicationsLog,
+			"communicationsLogQueryBySubjectID", communicationsLogQueryBySubjectID,
+			"id", id), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.ReadBySubjectID")
@@ -69,7 +74,11 @@ func (client communicationsLogClient) readByID(id int64) (domain.CommunicationsL
 	err := client.DBClient.DB().Get(&communicationsLog, communicationsLogQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.readByID")
+		logger.DBLogger.Error("Error w/ communicationsLogClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&communicationsLog", &communicationsLog,
+			"communicationsLogQueryByID", communicationsLogQueryByID,
+			"id", id), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.readByID")
@@ -84,8 +93,9 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 	emptyCommunicationsLog := domain.CommunicationsLog{}
 	oldCommunicationsLog, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("Issue looking up by id [%d] ", id), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
@@ -100,26 +110,27 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 
 	communicationsLog.ID = id
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+		logger.DBLogger.Error("Error w/ GenerateUpdateStatements", "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+		// TODO: NOTE, Isn't this a typo? is it not GenerateUpdateStatements?
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(communicationsLog); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				logger.DBLogger.Error(rollbackErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+				logger.DBLogger.Error("executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 				logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 				return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+			logger.DBLogger.Error("executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 			logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 			return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
+		logger.DBLogger.Error("UPDATE failure on communicationsLog! Unable to complete transactions", "error", commitErr.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return emptyCommunicationsLog, fmt.Errorf("UPDATE failure on communicationsLog! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -144,7 +155,7 @@ func (client communicationsLogClient) Create(communicationsLog domain.Communicat
 		communicationsLogTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Create")
+		logger.DBLogger.Error("Error w/ ProcessMultiTableInsert", "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Create")
 		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Create: %s", err)
 	}
@@ -164,7 +175,10 @@ func (client communicationsLogClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, communicationsLogTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ communicationsLogClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"communicationsLogTablename", communicationsLogTablename), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.DeleteByID")

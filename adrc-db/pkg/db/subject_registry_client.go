@@ -78,9 +78,17 @@ type subjectRegistryClient struct {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client subjectRegistryClient) ReadBySubjectID(subjectId int64) ([]domain.SubjectRegistry, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
+
 	registry := []domain.SubjectRegistry{}
 
 	err := client.DBClient.DB().Select(&registry, subjectRegistryQueryBySubjectID, subjectId)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
 
 	return registry, err
 }
@@ -92,22 +100,36 @@ func NewSubjectRegistryClient(msc domain.DBAccessor) domain.SubjectRegistryAcces
 }
 
 func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
+
 	registry := domain.SubjectRegistry{}
 
 	err := client.DBClient.DB().Get(&registry, subjectRegistryQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
 
 	return registry, err
 }
 
 func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry domain.SubjectRegistry) bool {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.checkSubjectReferredUpdate")
+
 	fieldTypes := reflect.TypeOf(subjectRegistry)
 	fieldVals := reflect.ValueOf(subjectRegistry)
 
 	for i := 0; i < fieldTypes.NumField(); i++ {
 		if (fieldTypes.Field(i).Tag.Get("tbl") == subjectReferredTablename) && !(fieldVals.Field(i).IsZero()) {
+			logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.checkSubjectReferredUpdate")
+
 			return true
 		}
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.checkSubjectReferredUpdate")
 
 	return false
 }
@@ -118,7 +140,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	emptySubjectRegistry := domain.SubjectRegistry{}
 	oldSubjectRegistry, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -141,7 +163,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 	}, true)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
@@ -165,7 +187,7 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 	}, true)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
 
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}
@@ -190,7 +212,7 @@ func (client subjectRegistryClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.DeleteByID")

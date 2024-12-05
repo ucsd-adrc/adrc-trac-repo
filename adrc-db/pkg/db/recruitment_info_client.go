@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -60,24 +61,34 @@ func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (i
 	query := CreateInsertQuery(recruitmentInfoTablename, recruitmentInfo)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
 		return -1, fmt.Errorf("recruitmentInfoClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, recruitmentInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+			logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
+			logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
 			return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+		logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
 		return -1, fmt.Errorf("recruitmentInfoClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
+
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
 		return -1, fmt.Errorf("recruitmentInfoClient.Create commit transaction error: %s", commitErr)
 	}
@@ -97,7 +108,10 @@ func (s recruitmentInfoClient) DeleteByID(id int64) error {
 	err := s.DBClient.DeleteByID(id, recruitmentInfoTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"recruitmentInfoTablename", recruitmentInfoTablename), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
@@ -115,7 +129,9 @@ func (s recruitmentInfoClient) DeleteAll() error {
 	err := s.DBClient.DeleteAll(recruitmentInfoTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
+		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DeleteAll()", slog.Group(
+			"params",
+			"recruitmentInfoTablename", recruitmentInfoTablename), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
 	}
 
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
@@ -136,7 +152,11 @@ func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.Recruitme
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&recruitmentInfo", &recruitmentInfo,
+			"recruitmentInfoQueryBySubjectID", recruitmentInfoQueryBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
@@ -154,7 +174,11 @@ func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
+		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&recruitmentInfo", &recruitmentInfo,
+			"recruitmentInfoQueryByID", recruitmentInfoQueryByID,
+			"id", id), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
@@ -182,17 +206,20 @@ func (s recruitmentInfoClient) Update(id int64, recruitmentInfo domain.Recruitme
 	recruitmentInfo.ID = id
 	if _, err := tx.NamedExec(query, recruitmentInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+			logger.DBLogger.Error("UPDATE critical error on recruitmentInfo! Unable to rollback", "error", rollbackErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+			logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
 
 			return emptyRecruitmentInfo, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", recruitmentInfoTablename), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
 
 		return emptyRecruitmentInfo, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", recruitmentInfoTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+		logger.DBLogger.Error("UPDATE failure on recruitmentInfo! Unable to complete transactions", "error", commitErr.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
+		logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Update")
 
 		return emptyRecruitmentInfo, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}

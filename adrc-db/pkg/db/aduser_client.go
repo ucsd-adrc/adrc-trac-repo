@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -40,7 +41,11 @@ func (client aduserClient) ReadByAduser(username string) (domain.Aduser, error) 
 	err := client.DBClient.DB().Get(&aduser, aduserQueryByAduser, username)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "aduserClient", "function", "aduserClient.ReadByAduser")
+		logger.DBLogger.Error("Error w/ aduserClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&aduser", &aduser,
+			"aduserQueryByAduser", aduserQueryByAduser,
+			"username", username), "error", err.Error(), "service", "aduserClient", "function", "aduserClient.ReadByAduser")
 	}
 
 	logger.DBLogger.Info("Done", "service", "aduserClient", "function", "aduserClient.ReadByAduser")

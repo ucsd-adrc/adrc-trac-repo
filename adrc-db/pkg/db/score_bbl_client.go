@@ -71,7 +71,8 @@ func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (domain.ScoreBbl, 
 
 	insertStmts, err := GenerateInsertStatements(*tx, scoreBbl)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+		logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Create")
 
 		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create GenerateInsertStatements error: %s", err)
 	}
@@ -79,17 +80,20 @@ func (client scoreBblClient) Create(scoreBbl domain.ScoreBbl) (domain.ScoreBbl, 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, scoreBbl); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				logger.DBLogger.Error(rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+				logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+				logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Create")
 
 				return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+			logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+			logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Create")
 
 			return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Create")
+		logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Create")
 
 		return emptyScoreBbl, fmt.Errorf("scoreBblClient.Create commit transaction error: %s", commitErr)
 	}
@@ -116,17 +120,20 @@ func (client scoreBblClient) Update(id int64, scoreBbl domain.ScoreBbl, fields [
 	scoreBbl.ID = id
 	if _, err := tx.NamedExec(query, scoreBbl); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+			logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+			logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Update")
 
 			return emptyScoreBbl, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+		logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Update")
 
 		return emptyScoreBbl, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Update")
+		logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Update")
 
 		return emptyScoreBbl, fmt.Errorf("UPDATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -144,7 +151,7 @@ func (client scoreBblClient) Delete(id int64) error {
 	err := client.DBClient.DeleteByID(id, scoreBblTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Delete")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.Delete")
 	}
 
 	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Delete")
@@ -157,9 +164,17 @@ func (client scoreBblClient) Delete(id int64) error {
 // Return scoreBbl entry from table by id
 // Return error if unsuccessful
 func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.readByID")
+
 	scoreBbl := domain.ScoreBbl{}
 
 	err := client.DBClient.DB().Get(&scoreBbl, scoreBblQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.readByID")
 
 	return scoreBbl, err
 }
@@ -169,9 +184,17 @@ func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, error) {
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
+
 	scoreBbl := []domain.ScoreBbl{}
 
 	err := client.DBClient.DB().Select(&scoreBbl, scoreBblQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
 
 	return scoreBbl, err
 }
@@ -183,17 +206,33 @@ func NewScoreBblClient(msc domain.DBAccessor) domain.ScoreBblAccessor {
 }
 
 func (client scoreBblClient) GetTableCount() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.GetTableCount")
+
 	var count int64
 
 	err := client.DBClient.DB().Get(&count, scoreBblQueryCount)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.GetTableCount")
+	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.GetTableCount")
 
 	return count, err
 }
 
 func (client scoreBblClient) GetMaxID() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.GetMaxID")
+
 	var id int64
 
 	err := client.DBClient.DB().Get(&id, scoreBblQueryMaxID)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.GetMaxID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.GetMaxID")
 
 	return id, err
 }

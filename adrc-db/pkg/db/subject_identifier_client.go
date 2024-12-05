@@ -33,17 +33,33 @@ func NewSubjectIdentifierClient(msc domain.DBAccessor) domain.SubjectIdentifierA
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.SubjectIdentifier, error) {
+	logger.DBLogger.Info("Start", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
+
 	subjectIdentifier := []domain.SubjectIdentifier{}
 
 	err := client.DBClient.DB().Select(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
 
 	return subjectIdentifier, err
 }
 
 func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.SubjectIdentifier, error) {
+	logger.DBLogger.Info("Start", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
+
 	subjectIdentifier := domain.SubjectIdentifier{}
 
 	err := client.DBClient.DB().Get(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
 
 	return subjectIdentifier, err
 }
@@ -54,7 +70,7 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	emptySubjectIdentifier := domain.SubjectIdentifier{}
 	oldSubjectIdentifier, err := client.readBySubjectID(subjId)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update issue looking up by id [%d] %s", subjId, err)
 	}
@@ -64,24 +80,24 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	namedStmt, err := tx.PrepareNamed(query)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
 	}
 
 	if _, err := namedStmt.Exec(oldSubjectIdentifier); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+			logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 			return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
 	}

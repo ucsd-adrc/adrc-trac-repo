@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -143,7 +144,11 @@ func (a participantClient) ReadByID(id int64) (domain.Participant, error) {
 	err := a.DBClient.DB().Get(&participant, participantQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "participantClient", "function", "participantClient.ReadByID")
+		logger.DBLogger.Error("Error w/ participantClient.DBClient.DB.Get()", slog.Group(
+			"params",
+			"&participant", &participant,
+			"participantQueryByID", participantQueryByID,
+			"id", id), "error", err.Error(), "service", "participantClient", "function", "participantClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "participantClient", "function", "participantClient.ReadByID")

@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -79,7 +80,11 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
+		logger.DBLogger.Error("Error w/ dwsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&dws", &dws,
+			"dwsQueryByID", dwsQueryByID,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.ReadByID")
@@ -101,7 +106,11 @@ func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferre
 	err := c.DBClient.DB().Select(&sub_dws, query, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
+		logger.DBLogger.Error("Error w/ dwsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&sub_dws", &sub_dws,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
 	}
 
 	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")

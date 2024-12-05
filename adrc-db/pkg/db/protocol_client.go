@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -56,21 +57,27 @@ func (client protocolClient) Create(protocol domain.Protocol) (int, error) {
 	query := CreateInsertQuery(protocolTablename, protocol)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("protocolClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, protocol); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+			logger.DBLogger.Error("CREATE critical error on protocol! Unable to rollback", "error", rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+			logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
 			return -1, fmt.Errorf("CREATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", protocolTablename), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", protocolTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Error("CREATE failure on protocol! Unable to complete transactions", "error", commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Create")
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
 		return -1, fmt.Errorf("CREATE failure on protocol! Unable to complete transactions, error: %s", commitErr)
 	}
 
@@ -87,7 +94,10 @@ func (client protocolClient) DeleteByID(id int) error {
 	err := client.DBClient.DeleteByID(int64(id), protocolTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"int64(id)", int64(id),
+			"protocolTablename", protocolTablename), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.DeleteByID")
@@ -107,7 +117,11 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadByID")
+		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&protocol", &protocol,
+			"protocolQueryByID", protocolQueryByID,
+			"id", id), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadByID")
@@ -127,14 +141,19 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	var count int
 
 	if err := client.DBClient.DB().Get(&count, protocolQueryCount); err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&count", &count,
+			"protocolQueryCount", protocolQueryCount), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 		return protocols, count, err
 	}
 
 	if limit == 0 {
 		protocols, err := client.ReadAll()
 		if err != nil {
-			logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+			logger.DBLogger.Error("Error w/ protocolClient.ReadAll()", "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 			return protocols, count, err
 		}
 
@@ -144,7 +163,13 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryLimit, offset, limit); err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&protocols", &protocols,
+			"protocolQueryLimit", protocolQueryLimit,
+			"offset", offset,
+			"limit", limit), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 		return make([]domain.Protocol, 0), count, err
 	}
 
@@ -160,7 +185,10 @@ func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
 	protocols := []domain.Protocol{}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")
+		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&protocols", &protocols,
+			"protocolQueryAll", protocolQueryAll), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")
 
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadAll")
 
@@ -191,13 +219,13 @@ func (client protocolClient) Update(id int, protocol domain.Protocol, fields []s
 	protocol.ID = id
 	if _, err := tx.NamedExec(query, protocol); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+			logger.DBLogger.Error("UPDATE critical error on protocol! Unable to rollback", "error", rollbackErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
 
 			logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 
 			return emptyProtocol, fmt.Errorf("UPDATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", protocolTablename), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.Update")
 
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 
@@ -205,7 +233,7 @@ func (client protocolClient) Update(id int, protocol domain.Protocol, fields []s
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
+		logger.DBLogger.Error("UPDATE failure on protocol! Unable to complete transactions", "error", commitErr.Error(), "service", "protocolClient", "function", "protocolClient.Update")
 
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Update")
 

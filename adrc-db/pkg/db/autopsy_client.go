@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -67,7 +68,11 @@ func (a autopsyClient) ReadByID(id int64) (domain.Autopsy, error) {
 	err := a.DBClient.DB().Get(&autopsy, autopsyQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "autopsyClient", "function", "autopsyClient.ReadByID")
+		logger.DBLogger.Error("Error w/ autopsyClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&autopsy", &autopsy,
+			"autopsyQueryByID", autopsyQueryByID,
+			"id", id), "error", err.Error(), "service", "autopsyClient", "function", "autopsyClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "autopsyClient", "function", "autopsyClient.ReadByID")

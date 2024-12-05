@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -79,7 +80,9 @@ func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, 
 	query := CreateInsertQuery(protocolTablename, protocolInfo)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
+		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
 		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
@@ -88,13 +91,13 @@ func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, 
 
 	if err := namedStmt.Get(&id, protocolInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
+			logger.DBLogger.Error("CREATE critical error on protocolInfo! Unable to rollback", "error", rollbackErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
 			logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
 			return -1, fmt.Errorf("CREATE critical error on protocolInfo! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", protocolTablename), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
 		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
@@ -102,7 +105,7 @@ func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, 
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
+		logger.DBLogger.Error("CREATE failure on protocolInfo! Unable to complete transactions", "error", commitErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
 		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
@@ -123,7 +126,10 @@ func (client protocolInfoClient) DeleteByID(id int) error {
 	err := client.DBClient.DeleteByID(int64(id), protocolTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolInfoClient", "function", "protocolClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ protocolInfoClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"int64(id)", int64(id),
+			"protocolTablename", protocolTablename), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.DeleteByID")
@@ -144,7 +150,11 @@ func (client protocolInfoClient) ReadByID(id int) (domain.ProtocolInfo, error) {
 	err := client.DBClient.DB().Get(&protocolInfo, protocolInfoQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.ReadByID")
+		logger.DBLogger.Error("Error w/ protocolInfoClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&protocolInfo", &protocolInfo,
+			"protocolInfoQueryByID", protocolInfoQueryByID,
+			"id", id), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.ReadByID")
@@ -172,13 +182,13 @@ func (client protocolInfoClient) Update(id int, protocolInfo domain.ProtocolInfo
 	protocolInfo.ID = id
 	if _, err := tx.NamedExec(query, protocolInfo); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
+			logger.DBLogger.Error("UPDATE critical error on protocolInfo! Unable to rollback", "error", rollbackErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
 			logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
 			return emptyProtocolInfo, fmt.Errorf("UPDATE critical error on protocolInfo! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", protocolTablename), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
 		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
@@ -186,7 +196,7 @@ func (client protocolInfoClient) Update(id int, protocolInfo domain.ProtocolInfo
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
+		logger.DBLogger.Error("UPDATE failure on protocolInfo! Unable to complete transactions", "error", commitErr.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 
 		logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.Update")
 

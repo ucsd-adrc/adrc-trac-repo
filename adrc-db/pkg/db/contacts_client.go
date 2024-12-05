@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -83,7 +84,11 @@ func (client contactsClient) ReadBySubjectID(subjId int64) ([]domain.Contacts, e
 	err := client.DBClient.DB().Select(&contacts, contactsQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&contacts", &contacts,
+			"contactsQueryBySubjectID", contactsQueryBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
@@ -105,7 +110,10 @@ func (client contactsClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, contactsQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.GetTableCount")
+		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&count", &count,
+			"contactsQueryCount", contactsQueryCount), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetTableCount")
 	}
 
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.GetTableCount")
@@ -121,7 +129,10 @@ func (client contactsClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, contactsQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.GetMaxID")
+		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&id", &id,
+			"contactsQueryMaxID", contactsQueryMaxID), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetMaxID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.GetMaxID")
@@ -137,7 +148,11 @@ func (client contactsClient) readByID(id int64) (domain.Contacts, error) {
 	err := client.DBClient.DB().Get(&contacts, contactsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.readByID")
+		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&contacts", &contacts,
+			"contactsQueryByID", contactsQueryByID,
+			"id", id), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.readByID")
@@ -161,15 +176,18 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 	contacts.ID = id
 	if _, err := tx.NamedExec(query, contacts); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(rollbackErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+			logger.DBLogger.Error("UPDATE critical error on contacts! Unable to rollback", "error", rollbackErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+			logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Update")
 			return emptyContacts, fmt.Errorf("UPDATE critical error on contacts! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", contactsTablename), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+		logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Update")
 		return emptyContacts, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", contactsTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(commitErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+		logger.DBLogger.Error("UPDATE failure on contacts! Unable to complete transactions", "error", commitErr.Error(), "service", "contactsClient", "function", "contactsClient.Update")
+		logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Update")
 		return emptyContacts, fmt.Errorf("UPDATE failure on contacts! Unable to complete transactions, error: %s", commitErr)
 	}
 
@@ -189,7 +207,8 @@ func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
 		contactsTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.Create")
+		logger.DBLogger.Error("Error w/ ProcessMultiTableInsert", "error", err.Error(), "service", "contactsClient", "function", "contactsClient.Create")
+		logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Create")
 		return -1, fmt.Errorf("contactsClient.Create: %s", err)
 	}
 
@@ -207,7 +226,10 @@ func (client contactsClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, contactsTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(err.Error(), "service", "contactsClient", "function", "contactsClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"contactsTablename", contactsTablename), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.DeleteByID")
