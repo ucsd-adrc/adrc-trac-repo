@@ -162,7 +162,7 @@ export default function SubjectReports() {
                     <div key={tabName} className="flex-initial space-y-2">
                       <MailingLabelsPDFButton className={commonClasses} {...props} />
                     </div>
-                  )
+                  );
                 }
                 return (
                   <div key={tabName} className="flex-initial space-y-2">

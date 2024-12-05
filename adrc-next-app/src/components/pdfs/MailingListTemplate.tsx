@@ -72,8 +72,16 @@ export default function MailingListTemplate({ entries }: { entries: MailingData[
               <Entry
                 key={entry.adrc_long_id}
                 stringData={
-                  entry && entry.mailing_address_street1 !== "" && entry.mailing_address_city !== "" && entry.mailing_address_state !== ""
-                    ? [entry.mailing_address_street1, entry.mailing_address_city, entry.mailing_address_state, entry.mailing_address_zip].filter(value => value !== "")
+                  entry &&
+                    entry.mailing_address_street1 !== "" &&
+                    entry.mailing_address_city !== "" &&
+                    entry.mailing_address_state !== ""
+                    ? [
+                      entry.mailing_address_street1,
+                      entry.mailing_address_city,
+                      entry.mailing_address_state,
+                      entry.mailing_address_zip,
+                    ].filter((value) => value !== "")
                     : []
                 }
               />
