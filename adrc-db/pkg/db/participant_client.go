@@ -144,7 +144,7 @@ func (a participantClient) ReadByID(id int64) (domain.Participant, error) {
 	err := a.DBClient.DB().Get(&participant, participantQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ participantClient.DBClient.DB.Get()", slog.Group(
+		logger.DBLogger.Error("Error on participantClient.DBClient.DB.Get()", slog.Group(
 			"params",
 			"&participant", &participant,
 			"participantQueryByID", participantQueryByID,

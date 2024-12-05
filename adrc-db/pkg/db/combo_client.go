@@ -44,7 +44,7 @@ func (client comboTblClient) ReadAll(tblname string) ([]domain.ComboTbl, error) 
 	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ comboTblClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&comboTbl", &comboTbl,
 			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadAll")
@@ -64,7 +64,7 @@ func (client comboTblClient) ReadStaffLocation(tblname string) ([]domain.ComboTb
 	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ comboTblClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&comboTbl", &comboTbl,
 			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
@@ -84,7 +84,7 @@ func (client comboTblClient) ReadUSPSStateAbbrev(tblname string) ([]domain.Combo
 	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ comboTblClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&comboTbl", &comboTbl,
 			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadUSPSStateAbbrev")
@@ -111,7 +111,7 @@ func (client comboTblClient) GetTableCount(tblname string) (int64, error) {
 	err := client.DBClient.DB().Get(&count, comboTblQueryCount, tblname)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ comboTblClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"comboTblQueryCount", comboTblQueryCount,

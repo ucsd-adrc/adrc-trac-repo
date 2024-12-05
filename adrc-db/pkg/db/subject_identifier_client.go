@@ -41,7 +41,7 @@ func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.Su
 	err := client.DBClient.DB().Select(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectIdentifierClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on subjectIdentifierClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&subjectIdentifier", &subjectIdentifier,
 			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
@@ -61,7 +61,7 @@ func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.Subj
 	err := client.DBClient.DB().Get(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectIdentifierClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectIdentifierClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&subjectIdentifier", &subjectIdentifier,
 			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
@@ -79,7 +79,7 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	emptySubjectIdentifier := domain.SubjectIdentifier{}
 	oldSubjectIdentifier, err := client.readBySubjectID(subjId)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectIdentifierClient.readBySubjectID()", slog.Group(
+		logger.DBLogger.Error(fmt.Sprintf("Error on subjectIdentifierClient.readBySubjectID(), issue looking up by id [%d]", subjId), slog.Group(
 			"params",
 			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
@@ -91,7 +91,7 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	namedStmt, err := tx.PrepareNamed(query)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 

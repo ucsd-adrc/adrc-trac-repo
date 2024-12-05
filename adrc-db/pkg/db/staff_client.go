@@ -108,7 +108,7 @@ func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
 	err := client.DBClient.DB().Get(&staff, staffQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&staff", &staff,
 			"staffQueryByID", staffQueryByID,
@@ -132,7 +132,7 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLo
 	var count int64
 
 	if err := client.DBClient.DB().Get(&count, staffQueryCount); err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"staffQueryCount", staffQueryCount), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
@@ -144,7 +144,7 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLo
 	if limit == 0 {
 		staff, err := client.ReadAll()
 		if err != nil {
-			logger.DBLogger.Error("Error w/ staffClient.ReadAll()", "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+			logger.DBLogger.Error("Error on staffClient.ReadAll()", "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
 			logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
 
 			return staff, count, err
@@ -156,7 +156,7 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLo
 	}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryLimit, offset, limit); err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&staff", &staff,
 			"staffQueryLimit", staffQueryLimit,
@@ -181,7 +181,7 @@ func (client staffClient) ReadAll() ([]domain.StaffLookup, error) {
 	staff := []domain.StaffLookup{}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryAll); err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&staff", &staff,
 			"staffQueryAll", staffQueryAll), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadAll")
@@ -251,7 +251,7 @@ func (client staffClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, staffQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"staffQueryCount", staffQueryCount), "error", err.Error(), "service", "staffClient", "function", "staffClient.GetTableCount")
@@ -270,7 +270,7 @@ func (client staffClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, staffQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&id", &id,
 			"staffQueryMaxID", staffQueryMaxID), "error", err.Error(), "service", "staffClient", "function", "staffClient.GetMaxID")
@@ -293,7 +293,7 @@ func (client staffClient) Create(staff domain.Staff) (int64, error) {
 	query := CreateInsertQuery(staffTablename, staff)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "staffClient", "function", "staffClient.Create")
 		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
@@ -335,7 +335,7 @@ func (client staffClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, staffTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ staffClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on staffClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"staffTablename", staffTablename), "error", err.Error(), "service", "staffClient", "function", "staffClient.DeleteByID")

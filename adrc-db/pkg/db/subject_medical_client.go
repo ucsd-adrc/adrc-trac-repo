@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -81,7 +82,11 @@ func (client subjectMedicalClient) ReadBySubjectID(subjId int64) ([]domain.Subje
 	err := client.DBClient.DB().Select(&subjectMedical, subjectMedicalQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectMedical", &subjectMedical,
+			"subjectMedicalQueryBySubjectID", subjectMedicalQueryBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.ReadBySubjectID")
@@ -103,7 +108,10 @@ func (client subjectMedicalClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, subjectMedicalQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetTableCount")
+		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&count", &count,
+			"subjectMedicalQueryCount", subjectMedicalQueryCount), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetTableCount")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetTableCount")
@@ -119,7 +127,10 @@ func (client subjectMedicalClient) GetMaxSubjectID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, subjectMedicalQueryMaxSubjectID)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetMaxSubjectID")
+		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&id", &id,
+			"subjectMedicalQueryMaxSubjectID", subjectMedicalQueryMaxSubjectID), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetMaxSubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetMaxSubjectID")
@@ -135,7 +146,11 @@ func (client subjectMedicalClient) readByID(id int64) (domain.SubjectMedical, er
 	err := client.DBClient.DB().Get(&subjectMedical, subjectMedicalQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.readByID")
+		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&subjectMedical", &subjectMedical,
+			"subjectMedicalQueryByID", subjectMedicalQueryByID,
+			"id", id), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.readByID")
@@ -149,7 +164,9 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	emptySubjectMedical := domain.SubjectMedical{}
 	oldSubjectMedical, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("Error on subjectMedicalClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -168,7 +185,7 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	subjectMedical.ID = id
 	subjectMedical.SubjectID = oldSubjectMedical.SubjectID
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update GenerateInsertStatements error: %s", err)
 	}
@@ -176,18 +193,18 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(subjectMedical); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+				logger.DBLogger.Error("Executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 				return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+			logger.DBLogger.Error("Executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 			return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Error("UPDATE failure on subjectMedical! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectMedical! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -210,7 +227,7 @@ func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) 
 		subjectScreenTableName: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}
@@ -230,7 +247,10 @@ func (client subjectMedicalClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectScreenTableName)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
+		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"subjectScreenTableName", subjectScreenTableName), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")

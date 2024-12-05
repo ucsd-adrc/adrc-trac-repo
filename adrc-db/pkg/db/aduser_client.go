@@ -41,7 +41,7 @@ func (client aduserClient) ReadByAduser(username string) (domain.Aduser, error) 
 	err := client.DBClient.DB().Get(&aduser, aduserQueryByAduser, username)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ aduserClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on aduserClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&aduser", &aduser,
 			"aduserQueryByAduser", aduserQueryByAduser,

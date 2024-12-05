@@ -61,7 +61,7 @@ func (s recruitmentInfoClient) Create(recruitmentInfo domain.RecruitmentInfo) (i
 	query := CreateInsertQuery(recruitmentInfoTablename, recruitmentInfo)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.Create")
 
@@ -108,7 +108,7 @@ func (s recruitmentInfoClient) DeleteByID(id int64) error {
 	err := s.DBClient.DeleteByID(id, recruitmentInfoTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"recruitmentInfoTablename", recruitmentInfoTablename), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
@@ -129,7 +129,7 @@ func (s recruitmentInfoClient) DeleteAll() error {
 	err := s.DBClient.DeleteAll(recruitmentInfoTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DeleteAll()", slog.Group(
+		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DeleteAll()", slog.Group(
 			"params",
 			"recruitmentInfoTablename", recruitmentInfoTablename), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
 	}
@@ -152,7 +152,7 @@ func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.Recruitme
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&recruitmentInfo", &recruitmentInfo,
 			"recruitmentInfoQueryBySubjectID", recruitmentInfoQueryBySubjectID,
@@ -174,7 +174,7 @@ func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error
 	err := s.DBClient.DB().Get(&recruitmentInfo, recruitmentInfoQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&recruitmentInfo", &recruitmentInfo,
 			"recruitmentInfoQueryByID", recruitmentInfoQueryByID,

@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -103,7 +104,11 @@ func (client subjectReferredClient) ReadByProtocolID(protocolId int) ([]domain.S
 	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryByProtocolID, protocolId)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadByProtocolID")
+		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectReferreds", &subjectReferreds,
+			"subjectReferredQueryByProtocolID", subjectReferredQueryByProtocolID,
+			"protocolId", protocolId), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadByProtocolID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.ReadByProtocolID")
@@ -123,7 +128,11 @@ func (client subjectReferredClient) ReadBySubjectID(subjectId int) ([]domain.Sub
 	err := client.DBClient.DB().Select(&subjectReferreds, subjectReferredQueryBySubjectID, subjectId)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectReferreds", &subjectReferreds,
+			"subjectReferredQueryBySubjectID", subjectReferredQueryBySubjectID,
+			"subjectId", subjectId), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.ReadBySubjectID")
@@ -145,7 +154,11 @@ func (client subjectReferredClient) readByID(id int64) (domain.SubjectReferred, 
 	err := client.DBClient.DB().Get(&subjectReferred, subjectReferredQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.readByID")
+		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&subjectReferred", &subjectReferred,
+			"subjectReferredQueryByID", subjectReferredQueryByID,
+			"id", id), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.readByID")
@@ -159,7 +172,9 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	emptySubjectReferred := domain.SubjectReferred{}
 	oldSubjectReferred, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("Error on subjectReferredClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -182,7 +197,7 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 		protocolTablename:        {{"id", "protocol_id"}},
 	}, true)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update: %s", err)
 	}
@@ -210,7 +225,7 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 		protocolTablename:        {{"id", "protocol_id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Create")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Create")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Create: %s", err)
 	}
@@ -232,7 +247,10 @@ func (client subjectReferredClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectReferredTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")
+		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"subjectReferredTablename", subjectReferredTablename), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.DeleteByID")

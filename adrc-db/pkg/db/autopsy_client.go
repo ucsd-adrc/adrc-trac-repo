@@ -68,7 +68,7 @@ func (a autopsyClient) ReadByID(id int64) (domain.Autopsy, error) {
 	err := a.DBClient.DB().Get(&autopsy, autopsyQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ autopsyClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on autopsyClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&autopsy", &autopsy,
 			"autopsyQueryByID", autopsyQueryByID,

@@ -84,7 +84,7 @@ func (client contactsClient) ReadBySubjectID(subjId int64) ([]domain.Contacts, e
 	err := client.DBClient.DB().Select(&contacts, contactsQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&contacts", &contacts,
 			"contactsQueryBySubjectID", contactsQueryBySubjectID,
@@ -110,7 +110,7 @@ func (client contactsClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, contactsQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"contactsQueryCount", contactsQueryCount), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetTableCount")
@@ -129,7 +129,7 @@ func (client contactsClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, contactsQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&id", &id,
 			"contactsQueryMaxID", contactsQueryMaxID), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetMaxID")
@@ -148,7 +148,7 @@ func (client contactsClient) readByID(id int64) (domain.Contacts, error) {
 	err := client.DBClient.DB().Get(&contacts, contactsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&contacts", &contacts,
 			"contactsQueryByID", contactsQueryByID,
@@ -207,7 +207,7 @@ func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
 		contactsTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ ProcessMultiTableInsert", "error", err.Error(), "service", "contactsClient", "function", "contactsClient.Create")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "contactsClient", "function", "contactsClient.Create")
 		logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.Create")
 		return -1, fmt.Errorf("contactsClient.Create: %s", err)
 	}
@@ -226,7 +226,7 @@ func (client contactsClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, contactsTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ contactsClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on contactsClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"contactsTablename", contactsTablename), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.DeleteByID")

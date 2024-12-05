@@ -119,7 +119,7 @@ func (client longitudinalClient) ReadBySubjectID(id int64) ([]domain.Longitudina
 	err := client.DBClient.DB().Select(&longitudinals, longitudinalQueryBySubjectID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ longitudinalClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&longitudinals", &longitudinals,
 			"longitudinalQueryBySubjectID", longitudinalQueryBySubjectID,
@@ -145,7 +145,7 @@ func (client longitudinalClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, longitudinalQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ longitudinalClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"longitudinalQueryCount", longitudinalQueryCount), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetTableCount")
@@ -164,7 +164,7 @@ func (client longitudinalClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, longitudinalQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ longitudinalClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&id", &id,
 			"longitudinalQueryMaxID", longitudinalQueryMaxID), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetMaxID")
@@ -183,7 +183,7 @@ func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error)
 	err := client.DBClient.DB().Get(&longitudinal, longitudinalQueryBySubjectID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ longitudinalClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&longitudinal", &longitudinal,
 			"longitudinalQueryBySubjectID", longitudinalQueryBySubjectID,
@@ -201,7 +201,9 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 	emptyLongitudinal := domain.Longitudinal{}
 	oldLongitudinal, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(fmt.Sprintf("Issue looking up by id [%d]", id), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("Error on longitudinalClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -218,7 +220,7 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 
 	longitudinal.ID = id
 	if err != nil {
-		logger.DBLogger.Error("Error w/ GenerateUpdateStatements", "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
+		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateInsertStatements error: %s", err)
 	}
@@ -257,7 +259,7 @@ func (client longitudinalClient) Create(longitudinal domain.Longitudinal) (int64
 		subjectTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ ProcessMultiTableInsert", "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Create")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Create")
 		logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Create")
 		return -1, fmt.Errorf("longitudinalClient.Create: %s", err)
 	}
@@ -275,7 +277,7 @@ func (client longitudinalClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ longitudinalClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"subjectTablename", subjectTablename), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.DeleteByID")

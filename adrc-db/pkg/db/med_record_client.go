@@ -61,7 +61,7 @@ func (client medrecordClient) Create(medRecord domain.MedRecord) (domain.MedReco
 		medrecordTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ ProcessMultiTableInsert", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Create")
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Create")
 		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Create")
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Create: %s", err)
 	}
@@ -79,7 +79,7 @@ func (client medrecordClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, medrecordTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ medrecordClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"medrecordTablename", medrecordTablename), "error", err.Error(), "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
@@ -103,7 +103,7 @@ func (client medrecordClient) ReadBySubjectID(subjId int64) ([]domain.MedRecord,
 	err := client.DBClient.DB().Select(&records, medrecordQueryBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ medrecordClient.DBClient.DB.Select()", slog.Group(
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Select()", slog.Group(
 			"params",
 			"&records", &records,
 			"medrecordQueryBySubjectID", medrecordQueryBySubjectID,
@@ -129,7 +129,7 @@ func (client medrecordClient) readByID(id int64) (domain.MedRecord, error) {
 	err := client.DBClient.DB().Get(&medRecord, medrecordQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ medrecordClient.DBClient.DB.Get()", slog.Group(
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Get()", slog.Group(
 			"params",
 			"&medRecord", &medRecord,
 			"medrecordQueryByID", medrecordQueryByID,
@@ -147,7 +147,9 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 	emptyMedRecord := domain.MedRecord{}
 	oldMedRecord, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(fmt.Sprintf("Issue looking up by id [%d]", id), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("Error on medrecordClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
 		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -168,7 +170,7 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 	medRecord.SubjectID = oldMedRecord.SubjectID
 	medRecord.StaffID = oldMedRecord.StaffID
 	if err != nil {
-		logger.DBLogger.Error("Error w/ GenerateUpdateStatements", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
 		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
 	}

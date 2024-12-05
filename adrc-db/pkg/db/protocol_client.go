@@ -57,7 +57,7 @@ func (client protocolClient) Create(protocol domain.Protocol) (int, error) {
 	query := CreateInsertQuery(protocolTablename, protocol)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.Create")
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.Create")
@@ -94,7 +94,7 @@ func (client protocolClient) DeleteByID(id int) error {
 	err := client.DBClient.DeleteByID(int64(id), protocolTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on protocolClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"int64(id)", int64(id),
 			"protocolTablename", protocolTablename), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.DeleteByID")
@@ -117,7 +117,7 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	err := client.DBClient.DB().Get(&protocol, protocolQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&protocol", &protocol,
 			"protocolQueryByID", protocolQueryByID,
@@ -141,7 +141,7 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	var count int
 
 	if err := client.DBClient.DB().Get(&count, protocolQueryCount); err != nil {
-		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"protocolQueryCount", protocolQueryCount), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
@@ -152,7 +152,7 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	if limit == 0 {
 		protocols, err := client.ReadAll()
 		if err != nil {
-			logger.DBLogger.Error("Error w/ protocolClient.ReadAll()", "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
+			logger.DBLogger.Error("Error on protocolClient.ReadAll()", "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
 			logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 			return protocols, count, err
 		}
@@ -163,7 +163,7 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryLimit, offset, limit); err != nil {
-		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&protocols", &protocols,
 			"protocolQueryLimit", protocolQueryLimit,
@@ -185,7 +185,7 @@ func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
 	protocols := []domain.Protocol{}
 
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
-		logger.DBLogger.Error("Error w/ protocolClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&protocols", &protocols,
 			"protocolQueryAll", protocolQueryAll), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")

@@ -80,7 +80,7 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ dwsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&dws", &dws,
 			"dwsQueryByID", dwsQueryByID,
@@ -106,7 +106,7 @@ func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferre
 	err := c.DBClient.DB().Select(&sub_dws, query, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ dwsClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&sub_dws", &sub_dws,
 			"query", query,

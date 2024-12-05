@@ -89,7 +89,7 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 	query := CreateInsertQuery(subjectTablename, subject)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.Create")
 		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
@@ -132,7 +132,7 @@ func (s subjectClient) DeleteByID(id int64) error {
 	err := s.DBClient.DeleteByID(id, subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteByID")
@@ -153,7 +153,7 @@ func (s subjectClient) DeleteAll() error {
 	err := s.DBClient.DeleteAll(subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DeleteAll()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DeleteAll()", slog.Group(
 			"params",
 			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteAll")
 	}
@@ -173,7 +173,7 @@ func (s subjectClient) ReadAll() ([]domain.Subject, error) {
 	subjects := []domain.Subject{}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryAll); err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&subjects", &subjects,
 			"subjectQueryAll", subjectQueryAll), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadAll")
@@ -198,7 +198,7 @@ func (s subjectClient) ReadByID(id int64) (domain.Subject, error) {
 	err := s.DBClient.DB().Get(&subject, subjectQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&subject", &subject,
 			"subjectQueryByID", subjectQueryByID,
@@ -222,7 +222,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectQueryCount); err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"subjectQueryCount", subjectQueryCount), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
@@ -234,7 +234,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	if limit == 0 {
 		subjects, err := s.ReadAll()
 		if err != nil {
-			logger.DBLogger.Error("Error w/ subjectClient.ReadAll()", "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+			logger.DBLogger.Error("Error on subjectClient.ReadAll()", "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
 			logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
 
 			return subjects, count, err
@@ -245,7 +245,7 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 	}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryLimit, offset, limit); err != nil {
-		logger.DBLogger.Error("Error w/ subjectClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&subjects", &subjects,
 			"subjectQueryLimit", subjectQueryLimit,

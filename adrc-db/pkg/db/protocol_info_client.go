@@ -80,7 +80,7 @@ func (client protocolInfoClient) Create(protocolInfo domain.ProtocolInfo) (int, 
 	query := CreateInsertQuery(protocolTablename, protocolInfo)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.Create")
 
@@ -126,7 +126,7 @@ func (client protocolInfoClient) DeleteByID(id int) error {
 	err := client.DBClient.DeleteByID(int64(id), protocolTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ protocolInfoClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on protocolInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"int64(id)", int64(id),
 			"protocolTablename", protocolTablename), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.DeleteByID")
@@ -150,7 +150,7 @@ func (client protocolInfoClient) ReadByID(id int) (domain.ProtocolInfo, error) {
 	err := client.DBClient.DB().Get(&protocolInfo, protocolInfoQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ protocolInfoClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on protocolInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&protocolInfo", &protocolInfo,
 			"protocolInfoQueryByID", protocolInfoQueryByID,

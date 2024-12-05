@@ -68,7 +68,7 @@ func (client subjectDemographicsClient) ReadByID(id int64) ([]domain.SubjectDemo
 	err := client.DBClient.DB().Select(&demographics, subjectDemographicsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Select()", slog.Group(
+		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"&demographics", &demographics,
 			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
@@ -94,7 +94,7 @@ func (client subjectDemographicsClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, subjectDemographicsQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&count", &count,
 			"subjectDemographicsQueryCount", subjectDemographicsQueryCount), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetTableCount")
@@ -113,7 +113,7 @@ func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, subjectDemographicsQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&id", &id,
 			"subjectDemographicsQueryMaxID", subjectDemographicsQueryMaxID), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetMaxID")
@@ -134,7 +134,7 @@ func (s subjectDemographicsClient) readByID(id int64) (domain.SubjectDemographic
 	err := s.DBClient.DB().Get(&subjectDemographics, subjectDemographicsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
 			"&subjectDemographics", &subjectDemographics,
 			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
@@ -194,7 +194,7 @@ func (client subjectDemographicsClient) Create(subjectDemographics domain.Subjec
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectDemographics)
 	if err != nil {
-		logger.DBLogger.Error("Error w/ GenerateInsertStatements", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+		logger.DBLogger.Error("Error on GenerateInsertStatements", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 		return -1, fmt.Errorf("subjectDemographicsClient.Create GenerateInsertStatements error: %s", err)
 	}
@@ -232,7 +232,7 @@ func (client subjectDemographicsClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DeleteByID()", slog.Group(
+		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DeleteByID()", slog.Group(
 			"params",
 			"id", id,
 			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.DeleteByID")
