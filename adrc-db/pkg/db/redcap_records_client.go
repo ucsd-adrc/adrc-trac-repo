@@ -551,7 +551,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
-	res, subjectIds, err := client.InsertRecords(redcapRecords)
+	_, subjectIds, err := client.InsertRecords(redcapRecords)
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap insert records error: %s", err)
 	}
@@ -578,5 +578,5 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 	}
 
-	return res, nil
+	return client.GetDBRecords()
 }
