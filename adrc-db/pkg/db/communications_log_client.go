@@ -87,7 +87,6 @@ func (client communicationsLogClient) readByID(id int64) (domain.CommunicationsL
 }
 
 func (client communicationsLogClient) Update(id int64, communicationsLog domain.CommunicationsLog, fields []string) (domain.CommunicationsLog, error) {
-	// TODO: Ask Steven if this is how he wants service and function displayed
 	logger.DBLogger.Info("Start", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 
 	emptyCommunicationsLog := domain.CommunicationsLog{}
@@ -114,8 +113,8 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 		logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
-		// TODO: NOTE, Isn't this a typo? is it not GenerateUpdateStatements?
-		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update GenerateInsertStatements error: %s", err)
+
+		return emptyCommunicationsLog, fmt.Errorf("communicationsLogClient.Update GenerateUpdateStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
@@ -137,7 +136,6 @@ func (client communicationsLogClient) Update(id int64, communicationsLog domain.
 		return emptyCommunicationsLog, fmt.Errorf("UPDATE failure on communicationsLog! Unable to complete transactions, error: %s", commitErr)
 	}
 
-	// TODO: Ask Steven if should run client.readByID() then log done, then return or just return done then readByID()
 	logger.DBLogger.Info("Done", "service", "communicationsLogClient", "function", "communicationsLogClient.Update")
 
 	return client.readByID(id)

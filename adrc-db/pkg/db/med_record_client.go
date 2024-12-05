@@ -172,8 +172,7 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
 		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
-		// TODO: GenerateUpdateStatements not GenerateInsertStatements
-		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateUpdateStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {

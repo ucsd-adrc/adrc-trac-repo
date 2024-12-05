@@ -222,8 +222,8 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.Update")
 		logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
-		// TODO: GenerateUpdateStatements not GenerateInsertStatements
-		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateInsertStatements error: %s", err)
+
+		return emptyLongitudinal, fmt.Errorf("longitudinalClient.Update GenerateUpdateStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {

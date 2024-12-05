@@ -40,7 +40,6 @@ func (client aduserClient) ReadByAduser(username string) (domain.Aduser, error) 
 
 	err := client.DBClient.DB().Get(&aduser, aduserQueryByAduser, username)
 
-	// TODO: confirm exposure of username is okay
 	if err != nil {
 		logger.DBLogger.Error("Error on aduserClient.DBClient.DB().Get()", slog.Group(
 			"params",

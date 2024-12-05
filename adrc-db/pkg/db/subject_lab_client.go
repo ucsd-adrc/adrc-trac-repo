@@ -374,8 +374,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 			"params",
 			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
-		// TODO: Ask if this is being attributed to wrong place, subjectMedicalClient is a different file
-		return emptySubjectLab, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
+		return emptySubjectLab, fmt.Errorf("SubjectLabClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
 		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
@@ -392,8 +391,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 			"params",
 			"subjectLab", subjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
-		// TODO: Ask if this is old holdovers, GetID?
-		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetSubjectLabPtr: %s", err)
 	}
 	fmt.Printf("%d", subjectLabPtr.SubjectID)
 
@@ -403,7 +401,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 			"params",
 			"&oldSubjectLab", &oldSubjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
-		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
+		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetSubjectLabPtr: %s", err)
 	}
 	fmt.Printf("%d", oldSubjectLabPtr.SubjectID)
 

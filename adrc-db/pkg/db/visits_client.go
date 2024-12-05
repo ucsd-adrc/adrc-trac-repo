@@ -109,7 +109,6 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		// TODO: 2 different main ways to denote commit fail, commit transaction error or UPDATE..... or URGENT/ESSENTIAL, are these different?
 		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
 
 		return emptyVisits, fmt.Errorf("visitsClient.Create commit transaction error: %s", commitErr)
