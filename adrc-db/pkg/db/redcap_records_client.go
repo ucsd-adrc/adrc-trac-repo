@@ -228,7 +228,7 @@ func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdent
 	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String)
 	if err != nil {
 		// TODO: Ask if okay to expose firstname string, middle name string etc in logging?
-		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId(), get subject_id error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 
 		return 0, fmt.Errorf("redcap get subject_id error: %s", err)
