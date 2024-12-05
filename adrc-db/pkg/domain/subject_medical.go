@@ -24,12 +24,12 @@ type SubjectMedical struct {
 	DemenDxMemo  NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
 	MciDx        NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx"`
 	MciDxMemo    NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx_memo"`
-	LumbarCon    NullString `tbl:"tbl_subject" json:"procedure_agree_lumbar_puncture_con" validate:"omitempty"`
-	LumbarNote   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
-	ImagingCon   NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_con" validate:"omitempty"`
-	ImagingNote  NullString `tbl:"tbl_subject" json:"procedure_agree_consent_imaging_note" validate:"omitempty"`
-	PetCon       NullString `tbl:"tbl_subject" json:"procedure_agree_consent_pet_imaging_con" validate:"omitempty"`
-	PetNote      NullString `tbl:"tbl_subject" json:"procedure_agree_consent_pet_note" validate:"omitempty"`
+	LumbarCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con" validate:"omitempty"`
+	LumbarNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note" validate:"omitempty"`
+	ImagingCon   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con" validate:"omitempty"`
+	ImagingNote  NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note" validate:"omitempty"`
+	PetCon       NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con" validate:"omitempty"`
+	PetNote      NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note" validate:"omitempty"`
 	AdModify     NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying"`
 	AdModifyMemo NullString `tbl:"tbl_subject_screen" json:"ad_disease_modifying_memo"`
 	AdSympt      NullString `tbl:"tbl_subject_screen" json:"ad_symptomatic"`

@@ -7,8 +7,8 @@ CREATE TABLE adrc.tbl_changelog (
     table_name VARCHAR(255),
     field_name VARCHAR(255),
     operation CHAR(1) NOT NULL,
-    old_value VARCHAR(255),
-    new_value VARCHAR(255)
+    old_value TEXT,
+    new_value TEXT
 );
 
 ALTER TABLE adrc.tbl_changelog OWNER TO "adrc-admin";
