@@ -12,9 +12,16 @@ import (
 )
 
 const redcapRecordsTablename = `tbl_redcap_registry_records`
+const redcapScreeningRecordsTablename = `tbl_redcap_screening_records`
 
 var redcapRecordsQueryAll = fmt.Sprintf("SELECT * FROM %s\n%s", redcapRecordsTablename, orderClause)
-var redcapRecordsLatestModified = fmt.Sprintf("SELECT MAX(last_modified) AS latest_modified FROM %s", redcapRecordsTablename)
+var redcapRecordsLatestModified = fmt.Sprintf(`
+SELECT 
+	MAX(GREATEST(r.last_modified, s.last_modified)) AS latest_modified 
+FROM %s r 
+LEFT JOIN %s s 
+ON r.subject_id = s.subject_id`, redcapRecordsTablename, redcapScreeningRecordsTablename)
+
 var redcapRecordsQueryAllFromTables = fmt.Sprintf(`
 SELECT
 	Record.record_id,
@@ -107,6 +114,7 @@ func NewRedcapRecordsClient(msc domain.DBAccessor) domain.RedcapRecordsAccessor 
 	}
 }
 
+// get all data from tbl_redcap_registry_records
 func (client redcapRecordsClient) GetRecords() ([]domain.RedcapRecords, error) {
 	redcapRecords := []domain.RedcapRecords{}
 
@@ -115,6 +123,7 @@ func (client redcapRecordsClient) GetRecords() ([]domain.RedcapRecords, error) {
 	return redcapRecords, err
 }
 
+// get the most recent modified date of tbl_redcap_registry_records
 func (client redcapRecordsClient) getLatestModified() (domain.NullString, error) {
 	var latestModifiedDate domain.NullString
 
@@ -123,6 +132,7 @@ func (client redcapRecordsClient) getLatestModified() (domain.NullString, error)
 	return latestModifiedDate, err
 }
 
+// get all data from the db that corresponds to the registry form fields
 func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, error) {
 	dbRecords := []domain.RedcapRecordsFromDb{}
 
@@ -131,6 +141,7 @@ func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, 
 	return dbRecords, err
 }
 
+// get data from the db that corresponds to the registry form fields given a subject_id
 func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
 	dbRecord := domain.RedcapRecordsFromDb{}
 
@@ -139,6 +150,7 @@ func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRe
 	return dbRecord, err
 }
 
+// get the data in db related to screening records given the subject_id/adrc_long_id
 func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (domain.ProcedureNoteCon, error) {
 	dbScreeningRecords := domain.ProcedureNoteCon{}
 
@@ -152,6 +164,7 @@ func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (d
 	return dbScreeningRecords, err
 }
 
+// get subject id from db given the participant name and dob
 func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
 	var SubjectId int64
 	var recordMatchSubjectIdQuery string
@@ -229,6 +242,7 @@ func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBo
 	}
 }
 
+// process screening records data and insert them into db
 func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []domain.RedcapScreeningRecords) error {
 	tx := client.DBClient.DB().MustBegin()
 
@@ -332,20 +346,21 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			MriCon:    domain.NewNullString(mriCon),
 			PetNote:   domain.NewNullString(petNote + oldProcNoteCon.PetNote.String),
 			PetCon:    domain.NewNullString(petCon),
-			RecordId:  record.RecordId,
+			RecordId:  domain.NewNullInt64(record.RecordId),
 		}
 
 		if record.SubjectID == 0 {
 			_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
-				subjectTablename:       {{"adrc_long_id", "adrc_long_id"}},
-				redcapRecordsTablename: {{"record_id", "record_id"}},
+				subjectTablename:                {{"adrc_long_id", "adrc_long_id"}},
+				redcapScreeningRecordsTablename: {{"adrc_long_id", "adrc_long_id"}},
 			}, false)
 			if err != nil {
 				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
 			}
 		} else {
 			_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
-				subjectTablename: {{"id", "subject_id"}},
+				subjectTablename:                {{"id", "subject_id"}},
+				redcapScreeningRecordsTablename: {{"subject_id", "subject_id"}},
 			}, false)
 			if err != nil {
 				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
@@ -360,6 +375,7 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 	return nil
 }
 
+// process registry records data and insert them into db
 func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 	emptySubjectIds := []int64{}
@@ -503,6 +519,7 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 	return res, subjectIds, err
 }
 
+// retrieve records data from redcap then ingest
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
 	redcapRecords := []domain.RedcapRecords{}
 	screeningRecords := []domain.RedcapScreeningRecords{}

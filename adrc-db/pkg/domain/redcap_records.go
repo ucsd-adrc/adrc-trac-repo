@@ -4,6 +4,7 @@ import (
 	"github.com/go-chi/render"
 )
 
+// struct for unmarshaling registry records from Redcap (also used to insert some data into db)
 type RedcapRecords struct {
 	ID                     int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
 	RecordId               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
@@ -57,6 +58,8 @@ type RedcapRecords struct {
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
 }
+
+// struct for retrieving corresponding subject id for record
 type RedcapIdentifier struct {
 	ID         int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
 	FirstName  NullString `tbl:"tbl_subject" json:"first_name"`
@@ -64,6 +67,8 @@ type RedcapIdentifier struct {
 	LastName   NullString `tbl:"tbl_subject" json:"last_name"`
 	Dob        NullString `tbl:"tbl_subject" json:"dob"`
 }
+
+// struct for inserting informant contact data, procedure data, and status
 type InformantProcNotesStatus struct {
 	SubjectID           int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	ContactType         string     `tbl:"tbl_subject_contacts" json:"contact_type"`
@@ -83,6 +88,8 @@ type InformantProcNotesStatus struct {
 	ProtocolID          int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 }
+
+// struct for inserting subject contact data and status
 type SubjectContactsStatus struct {
 	SubjectID       int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	ContactType     string     `tbl:"tbl_subject_contacts" json:"contact_type"`
@@ -98,6 +105,8 @@ type SubjectContactsStatus struct {
 	ProtocolID      int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
 }
+
+// struct for retrieving registry records data in db
 type RedcapRecordsFromDb struct {
 	ID                     int64      `json:"id" validate:"isdefault"`
 	RecordId               int64      `json:"record_id" validate:"required"`
@@ -153,6 +162,8 @@ type RedcapRecordsFromDb struct {
 	ShileyQuestionComplete NullString `json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `json:"subject_id" validate:"required"`
 }
+
+// struct for unmarshaling screening records from Redcap
 type RedcapScreeningRecords struct {
 	RecordId            int64      `json:"record_id" validate:"required"`
 	LastModified        NullString `json:"last_modified" validate:"isdefault"`
@@ -207,16 +218,18 @@ type RedcapScreeningRecords struct {
 	ScreeningComplete   NullString `json:"mri_lumbar_puncture_pet_advanced_screening_complete"`
 	SubjectID           int64      `json:"subject_id" validate:"required"`
 }
+
+// struct for inserting processed screening records data
 type ProcedureNoteCon struct {
-	SubjectId int64      `json:"subject_id" validate:"required"`
-	AdrcId    NullInt64  `tbl:"tbl_redcap_registry_records" json:"adrc_long_id" validate:"required"`
+	SubjectId NullInt64  `tbl:"tbl_redcap_screening_records" json:"subject_id" validate:"required"`
+	AdrcId    NullInt64  `tbl:"tbl_redcap_screening_records" json:"adrc_long_id" validate:"required"`
 	LpNote    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
 	LpCon     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
 	MriNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note"`
 	MriCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con"`
 	PetNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note"`
 	PetCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con"`
-	RecordId  int64      `json:"record_id"`
+	RecordId  NullInt64  `tbl:"tbl_redcap_screening_records" json:"record_id"`
 }
 
 type RedcapRecordsAccessor interface {
