@@ -100,6 +100,7 @@ export async function middleware(request: NextRequest) {
     const resolved_url = resolveURL(request);
     const headers = new Headers(request.headers);
     headers.set("X_aduser", X_aduser);
+    headers.set("Host", "adrc-http")
     const modifiedRequest = new NextRequest(resolved_url, {
         method: request.method,
         headers,
