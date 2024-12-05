@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -40,7 +41,11 @@ func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.Su
 	err := client.DBClient.DB().Select(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error w/ subjectIdentifierClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectIdentifier", &subjectIdentifier,
+			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
@@ -56,7 +61,11 @@ func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.Subj
 	err := client.DBClient.DB().Get(&subjectIdentifier, subjectIdentifierQueryCurrBySubjectID, subjId)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
+		logger.DBLogger.Error("Error w/ subjectIdentifierClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&subjectIdentifier", &subjectIdentifier,
+			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
@@ -70,7 +79,9 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	emptySubjectIdentifier := domain.SubjectIdentifier{}
 	oldSubjectIdentifier, err := client.readBySubjectID(subjId)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error("Error w/ subjectIdentifierClient.readBySubjectID()", slog.Group(
+			"params",
+			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update issue looking up by id [%d] %s", subjId, err)
 	}
@@ -80,24 +91,26 @@ func (client subjectIdentifierClient) Update(subjId int64, seq string) (domain.S
 	namedStmt, err := tx.PrepareNamed(query)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error("Error w/ PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update UpdateStatement error: %s", err)
 	}
 
 	if _, err := namedStmt.Exec(oldSubjectIdentifier); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+			logger.DBLogger.Error("Executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 			return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error("Executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("subjectIdentifierClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
+		logger.DBLogger.Error("UPDATE failure on subjectIdentifier! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.Update")
 
 		return emptySubjectIdentifier, fmt.Errorf("UPDATE failure on subjectIdentifier! Unable to complete transactions, error: %s", commitErr)
 	}

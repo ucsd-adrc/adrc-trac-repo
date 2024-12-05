@@ -95,25 +95,25 @@ func (s SubjectLabClient[T]) Create(subjectLab T) (T, error) {
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectLab)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+		logger.DBLogger.Error("Error w/ GenerateInsertStatements", "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, subjectLab); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+				logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 
 				return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+			logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 
 			return emptySubjectLab, fmt.Errorf("subjectLabClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Create")
 
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Create commit transaction error: %s", commitErr)
 	}
@@ -157,7 +157,11 @@ func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 	err := s.DBClient.DB().Select(&subjectLab, query, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadBySubjectID")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectLab", &subjectLab,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadBySubjectID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadBySubjectID")
@@ -197,7 +201,10 @@ func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 	queryAll := fmt.Sprintf("%s\nFROM %s\n%s", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, queryAll); err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectLab", &subjectLab,
+			"queryAll", queryAll), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
 		return make([]T, 0), err
 	}
 
@@ -216,14 +223,17 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectLabQueryCount); err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&count", &count,
+			"subjectLabQueryCount", subjectLabQueryCount), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 		return subjectLabs, count, err
 	}
 
 	if limit == 0 {
 		subjectLabs, err := s.ReadAll()
 		if err != nil {
-			logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+			logger.DBLogger.Error("Error w/ SubjectLabClient.ReadAll()", "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 			return subjectLabs, count, err
 		}
 		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
@@ -254,7 +264,12 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 	subjectLabQueryLimit := fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", selectClause, tableName, orderByClause)
 
 	if err := s.DBClient.DB().Select(&subjectLabs, subjectLabQueryLimit, offset, limit); err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&subjectLabs", &subjectLabs,
+			"subjectLabQueryLimit", subjectLabQueryLimit,
+			"offset", offset,
+			"limit", limit), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 		return make([]T, 0), count, err
 	}
 
@@ -284,7 +299,9 @@ func (s SubjectLabClient[T]) DeleteAll() error {
 	err := s.DBClient.DeleteAll(tableName)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DeleteAll()", slog.Group(
+			"params",
+			"tableName", tableName), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
 	}
 
 	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
@@ -321,7 +338,11 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 	err := s.DBClient.DB().Get(&subjectLab, query, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.readByID")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&subjectLab", &subjectLab,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.readByID")
@@ -348,8 +369,11 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 
 	oldSubjectLab, err := client.readByID(id)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.readByID()", slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
+		// TODO: Ask if this is an old name, subjectMedicalClient
 		return emptySubjectLab, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
@@ -363,8 +387,11 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 
 	subjectLabPtr, err := client.GetSubjectLabPtr(subjectLab)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Error("Error w/ SubjectLabClient.GetSubjectLabPtr()", slog.Group(
+			"params",
+			"subjectLab", subjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
+			// TODO: Ask if this is old data, GetID?
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetID: %s", err)
 	}
 	fmt.Printf("%d", subjectLabPtr.SubjectID)

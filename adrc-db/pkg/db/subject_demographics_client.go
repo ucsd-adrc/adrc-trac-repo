@@ -2,6 +2,7 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -67,7 +68,11 @@ func (client subjectDemographicsClient) ReadByID(id int64) ([]domain.SubjectDemo
 	err := client.DBClient.DB().Select(&demographics, subjectDemographicsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.ReadByID")
+		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"&demographics", &demographics,
+			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
+			"id", id), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.ReadByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.ReadByID")
@@ -89,7 +94,10 @@ func (client subjectDemographicsClient) GetTableCount() (int64, error) {
 	err := client.DBClient.DB().Get(&count, subjectDemographicsQueryCount)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetTableCount")
+		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&count", &count,
+			"subjectDemographicsQueryCount", subjectDemographicsQueryCount), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetTableCount")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetTableCount")
@@ -105,7 +113,10 @@ func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 	err := client.DBClient.DB().Get(&id, subjectDemographicsQueryMaxID)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetMaxID")
+		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&id", &id,
+			"subjectDemographicsQueryMaxID", subjectDemographicsQueryMaxID), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetMaxID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetMaxID")
@@ -123,7 +134,11 @@ func (s subjectDemographicsClient) readByID(id int64) (domain.SubjectDemographic
 	err := s.DBClient.DB().Get(&subjectDemographics, subjectDemographicsQueryByID, id)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.readByID")
+		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"&subjectDemographics", &subjectDemographics,
+			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
+			"id", id), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.readByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.readByID")
@@ -148,17 +163,17 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 	subjectDemographics.ID = id
 	if _, err := tx.NamedExec(query, subjectDemographics); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
-			logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+			logger.DBLogger.Error("UPDATE critical error on recruitmentInfo! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 			return emptySubjectDemographics, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 		return emptySubjectDemographics, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+		logger.DBLogger.Error("UPDATE failure on recruitmentInfo! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -179,7 +194,7 @@ func (client subjectDemographicsClient) Create(subjectDemographics domain.Subjec
 
 	insertStmts, err := GenerateInsertStatements(*tx, subjectDemographics)
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+		logger.DBLogger.Error("Error w/ GenerateInsertStatements", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 		return -1, fmt.Errorf("subjectDemographicsClient.Create GenerateInsertStatements error: %s", err)
 	}
@@ -187,17 +202,17 @@ func (client subjectDemographicsClient) Create(subjectDemographics domain.Subjec
 	for _, namedStmt := range insertStmts {
 		if err := namedStmt.Get(&id, subjectDemographics); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
-				logger.DBLogger.Error(, "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+				logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 				return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
-			logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+			logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 			return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
-		logger.DBLogger.Error(, "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 		return -1, fmt.Errorf("subjectDemographicsClient.Create commit transaction error: %s", commitErr)
 	}
@@ -217,7 +232,10 @@ func (client subjectDemographicsClient) DeleteByID(id int64) error {
 	err := client.DBClient.DeleteByID(id, subjectTablename)
 
 	if err != nil {
-		logger.DBLogger.Error(, "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.DeleteByID")
+		logger.DBLogger.Error("Error w/ subjectDemographicsClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.DeleteByID")
 	}
 
 	logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.DeleteByID")
