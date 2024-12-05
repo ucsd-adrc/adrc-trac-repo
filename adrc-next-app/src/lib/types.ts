@@ -854,6 +854,7 @@ export const DefaultMailingData = {
   demographic_language_caregiver: "",
   email_primary: "",
 };
+export type MailingData = typeof DefaultMailingData;
 
 export const DefaultEmailData = {
   email_primary: "",
