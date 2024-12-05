@@ -337,7 +337,8 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 
 		if record.SubjectID == 0 {
 			_, err = ProcessMultiTableInsertTxNoCommit(*tx, procNoteCon, map[string][][]string{
-				subjectTablename: {{"adrc_long_id", "adrc_long_id"}},
+				subjectTablename:       {{"adrc_long_id", "adrc_long_id"}},
+				redcapRecordsTablename: {{"record_id", "record_id"}},
 			}, false)
 			if err != nil {
 				return fmt.Errorf("redcapRecordsClient.Create: %s", err)

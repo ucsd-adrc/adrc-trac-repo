@@ -209,7 +209,7 @@ type RedcapScreeningRecords struct {
 }
 type ProcedureNoteCon struct {
 	SubjectId int64      `json:"subject_id" validate:"required"`
-	AdrcId    NullInt64  `json:"adrc_long_id" validate:"required"`
+	AdrcId    NullInt64  `tbl:"tbl_redcap_registry_records" json:"adrc_long_id" validate:"required"`
 	LpNote    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
 	LpCon     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
 	MriNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note"`
