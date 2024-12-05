@@ -1,31 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { PDFDownloadLink } from "@react-pdf/renderer";
-import { PDFViewer } from "@react-pdf/renderer";
-import { ENDPOINTS } from "@/app/constants";
-import { getDataByID } from "@/lib/functions";
+import React from "react";
 import { AddendumData, DefaultAddendumData } from "@/lib/types";
 import AddenumPDF from "@/components/pdfs/ADRCContactInformation";
+import { ENDPOINTS } from "@/app/constants";
+import { ReportButton } from "@/components/Reportbutton/ReportButton";
 
 export function AddendumButton({ subject_id }: { subject_id: number }) {
-  const [data, setData] = useState<AddendumData>(DefaultAddendumData);
-  const filename = `Addendum_${data.adrc_long_id}_${null}.pdf`;
-
-  useEffect(() => {
-    getDataByID(subject_id, ENDPOINTS.addendum, DefaultAddendumData).then((responseData) => setData(responseData[0]));
-  }, [subject_id]);
-
   return (
-    <div>
-      <PDFDownloadLink document={<AddenumPDF />} fileName={filename}>
-        {({ blob, url, loading, error }) => (
-          // Conditionally render based on loading state
-          <section id="PrintButtons" className="flex justify-start">
-            <button className="btn btn-padding self-end">
-              {loading ? "Loading document..." : "Print A1 Addendum"}
-            </button>
-          </section>
-        )}
-      </PDFDownloadLink>
-    </div>
+    <ReportButton
+      subject_id={subject_id}
+      endpoints={[
+        {
+          key: "addendum",
+          url: ENDPOINTS.addendum,
+          defaultData: DefaultAddendumData, // Default data specific to Addendum
+          processResponse: (responseData) => responseData[0], // Use the first element
+        },
+      ]}
+      fileNameTemplate={(data) => `Addendum_${data.addendum.adrc_long_id}_${null}.pdf`}
+      label="Print A1 Addendum"
+      documentComponent={(data) => <AddenumPDF />}
+    />
   );
 }
