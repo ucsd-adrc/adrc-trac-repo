@@ -277,17 +277,17 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectCognitiveClient) DeleteAll() error {
-	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
 
 	err := s.DBClient.DeleteAll(subjectScreenTableName)
 
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DeleteAll()", slog.Group(
 			"params",
-			"subjectScreenTableName", subjectScreenTableName), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+			"subjectScreenTableName", subjectScreenTableName), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
 	}
 
-	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "subjectClient.DeleteAll")
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
 
 	return err
 	// return s.DBClient.DeleteAll(subjectScreenTableName)

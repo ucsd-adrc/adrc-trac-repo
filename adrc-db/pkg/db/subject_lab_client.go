@@ -374,7 +374,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 			"params",
 			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
-		// TODO: Ask if this is an old name, subjectMedicalClient
+		// TODO: Ask if this is being attributed to wrong place, subjectMedicalClient is a different file
 		return emptySubjectLab, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
