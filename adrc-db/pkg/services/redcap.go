@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-func RedcapGetRecords(last_modified string) ([]byte, error) {
+func RedcapGetRecords(last_modified string, survey_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 
@@ -35,8 +35,6 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"format":                 "json",
 		"type":                   "flat",
 		"csvDelimiter":           "",
-		"fields[0]":              "record_id",
-		"forms[0]":               "shileymarcos_adrc_registry_questionnaire",
 		"rawOrLabel":             "label",
 		"rawOrLabelHeaders":      "raw",
 		"exportCheckboxLabel":    "false",
@@ -45,6 +43,11 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"returnFormat":           "json",
 		"filterLogic":            "[shileymarcos_adrc_registry_questionnaire_complete] = \"2\"",
 		"dateRangeBegin":         formattedTime,
+	}
+	if survey_type == "screening" {
+		requestData["token"] = "token"
+		requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
+		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
 
 	// Convert the map to form
