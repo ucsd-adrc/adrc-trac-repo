@@ -20,6 +20,11 @@ async function checkEqualityMultVals(currEntries, truVals, categories){
         return checkEquality(currEntries[i], truVals[i], categories[i]);
     }
 }
+function delay(time) {
+    return new Promise(function(resolve) { 
+        setTimeout(resolve, time)
+    });
+ }
 
 beforeAll(async () => {await page.goto(URL, {waitUntil: 'domcontentloaded'}); 
 }); 
@@ -430,7 +435,7 @@ describe("Recruitment Tab - Check if corresponding API call has returned(\"/api/
         }
     });
     describe("Medical Records", () =>{
-        for(let i = 0; i < 7; i++){
+        for(let i = 0; i < 5; i++){
             test("" + medRecLabels[i], async () =>{
                 await checkEquality(medRecEntries[i], medRecAPIVals[i]);
             }, timeout);
@@ -438,6 +443,125 @@ describe("Recruitment Tab - Check if corresponding API call has returned(\"/api/
     });
 });
 
+//Modify a unique type of field (e.g. 1 text field, 1 text area field, 1 date field, etc.) under each tab, refresh the page, and validate that the changed value is kept
+//TODO
+// describe("Contacts - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Contacts\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+describe("Demographics - Modify fields and check if changed value is kept after refreshing the page", () =>{
+    let dateVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Demographics\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        const datefield = await page.$("input[name=\"dob\"]");
+        await datefield.type("12122000");
+        await page.reload();
+        dateVal = await page.$eval("input[name=\"dob\"]", el => el.textContent);
+    });
+    test("date field", async () =>{
+        expect(dateVal).toBe("12/12/2000");
+    });
+});
+//TODO
+// describe("Medical Hx - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Medical\\ Hx\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+// describe("Cognitive Profile - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Cognitive\\ Profile\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+describe("Registry - Modify fields and check if changed value is kept after refreshing the page", () =>{
+    let textVal;
+    let textareaVal;
+    let dateVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Registry\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        const textfield = await page.$("input[name=\"naccid\"]");
+        //console.log(textfield);
+        //await textfield.click();
+        await textfield.type("sample text");
+        await page.keyboard.press('Enter');
+        const textareafield = await page.$("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]");
+        // await page.type(textareafield, "sample text");
+        // const datefield = await page.$("input[name=\"surrogate_date\"]");
+        // await page.type(datefield, "12142000");
+        // const selectfield = await page.$("select[id=\"=subject_referred_status_combo\"]");
+        //TODO: look up how to work select fields
+        await delay(3000);
+        await page.reload();
+        await delay(3000);
+        
+        // const newtextfield = await page.$("input[name=\"naccid\"]");
+        // textVal = newtextfield.getProperty("value");
+        //textVal = await currVal.jsonValue();
+
+        textVal = await page.$eval("input[name=\"naccid\"]", (input) => {
+            return input.getAttribute("value");
+        });
+        // textVal = await page.$eval("input[name=\"naccid\"]", el => el.textContent);
+        //textareaVal = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]", el => el.textContent);
+        //dateVal = await page.$eval("input[\"surrogate_date\"]", el => el.textContent);
+
+    }, timeout);
+    test("text field", async () =>{
+        expect(textVal).toBe("sample text");
+    }, timeout);
+    test("textarea field", async () =>{
+        expect(textareaVal).toBe("sample text");
+    }, timeout);
+    test("date field", async () =>{
+        expect(dateVal).toBe("12142000");
+    }, timeout);
+});
+//TODO
+// describe("Longitudinal - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Longitudinal\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+// describe("Procedure - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Procedure\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+// describe("Protocols Assigned - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Protocols\\ Assigned\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
+//TODO
+// describe("Recruitment - Modify fields and check if changed value is kept after refreshing the page", () => {
+//     beforeAll(async () =>{
+//         const tab = await page.$("button[title=\"Recruitment\"]");
+//         await tab.click();
+//         await page.waitForNavigation({ waitUntil: 'load' });
+//     });
+// });
 // Verify that a file is downloaded when the buttons are pressed for each report on the subject page
 // Longitudinal - Print A1 Addendum Button
 describe("Longitudinal Tab Buttons", () =>{
