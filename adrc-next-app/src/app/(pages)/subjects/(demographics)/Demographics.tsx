@@ -65,7 +65,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
 
   return (
     <div className="my-5 lg:flex">
-      <div className="w-full lg:flex">
+      <div className="mb-10 w-full lg:flex">
         <div id="General Demographics" className="flex-1 rounded border border-black bg-white p-4 lg:mr-1 lg:w-1/2">
           <div className="mb-3 text-base font-bold">General Demographics</div>
           <div className="mb-4 flex flex-row flex-wrap gap-5">

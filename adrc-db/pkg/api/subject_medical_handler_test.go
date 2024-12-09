@@ -173,8 +173,8 @@ func TestSubjectMedicalHandler_PostSubjectMedical(t *testing.T) {
 			wantErr:  false,
 		},
 		{
-			name:     "[multitable insert check] subject_id:4 (procedure_agree_lumbar_puncture_con => 'something')",
-			payload:  map[string]interface{}{"subject_id": 4, "procedure_agree_lumbar_puncture_con": domain.NewNullString("something")},
+			name:     "[multitable insert check] subject_id:4 (demographic_procedure_agree_lumbar_puncture_con => 'something')",
+			payload:  map[string]interface{}{"subject_id": 4, "demographic_procedure_agree_lumbar_puncture_con": domain.NewNullString("something")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},

@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 
@@ -10,7 +11,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 )
 
-func generateExpectedRedcapRecordsBody(client domain.RedcapRecordsAccessor, subjectID int64, t *testing.T) string {
+func generateExpectedRedcapRecordsBody(client domain.RedcapRecordsAccessor, t *testing.T) string {
 	contacts, err := client.GetDBRecords()
 	if err != nil {
 		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
@@ -21,6 +22,7 @@ func generateExpectedRedcapRecordsBody(client domain.RedcapRecordsAccessor, subj
 		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
 	}
 
+	fmt.Println(string(response))
 	return string(response)
 }
 
@@ -33,7 +35,7 @@ func TestRedcapRecordsHandler_GetAllRedcapRecords(t *testing.T) {
 			name:           "OK_1",
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/redcap_records/?queryBy=ingest", nil), map[string]string{}),
-			expectedBody:   generateExpectedRedcapRecordsBody(client, 1, t),
+			expectedBody:   generateExpectedRedcapRecordsBody(client, t),
 			expectedHeader: jsonHeader,
 		},
 	}

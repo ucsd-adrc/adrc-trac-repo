@@ -289,12 +289,12 @@ export const DefaultMedicalData = {
   ms_dementia_dx_memo: "",
   ms_mci_dx: "",
   ms_mci_dx_memo: "",
-  procedure_agree_lumbar_puncture_con: "",
-  procedure_agree_consent_lumbar_puncture_note: "",
-  procedure_agree_consent_imaging_con: "",
-  procedure_agree_consent_imaging_note: "",
-  procedure_agree_consent_pet_imaging_con: "",
-  procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_lumbar_puncture_con: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_imaging_con: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_pet_imaging_con: "",
+  demographic_procedure_agree_consent_pet_note: "",
   ad_disease_modifying: "",
   ad_disease_modifying_memo: "",
   ad_symptomatic: "",
@@ -854,6 +854,7 @@ export const DefaultMailingData = {
   demographic_language_caregiver: "",
   email_primary: "",
 };
+export type MailingData = typeof DefaultMailingData;
 
 export const DefaultEmailData = {
   email_primary: "",
