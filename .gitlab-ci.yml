@@ -12,6 +12,7 @@ api:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
     - apk update && apk add --no-cache bash
+    - sleep 5 && docker ps
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
