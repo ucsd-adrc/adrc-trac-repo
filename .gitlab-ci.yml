@@ -11,7 +11,7 @@ api:
   script:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
-    - apt-get update && apt-get install -y bash
+    - apk update && apk add --no-cache bash
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
