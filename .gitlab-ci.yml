@@ -11,6 +11,7 @@ api:
   script:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
+    - ls
     - ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
