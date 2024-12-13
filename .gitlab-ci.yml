@@ -11,9 +11,8 @@ api:
   script:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
-    - cd ./adrc-db/sql/scripts/ && ls -l
-    - pwd
-    - ./reset-sql-tables.sh
+    - /builds/sdsc-rds/client-repos/adrc/adrc-db/sql/scripts/reset-sql-tables.sh
+    - docker compose down
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:
