@@ -12,6 +12,7 @@ api:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
     - apk update && apk add --no-cache bash
+    - curl -sSL https://aka.ms/install-powershell.sh | bash
     - |
       until [ "$(docker ps -q -f name=adrc-api)" ] && [ "$(docker ps -q -f name=adrc-sql)" ]; do
         echo "Waiting for containers to run..."
@@ -19,7 +20,7 @@ api:
       done
       echo "containers are running"
     - docker ps
-    - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
+    - pwsh -File ./adrc-db/sql/scripts/reset-sql-tables.ps1
     - docker compose down
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
