@@ -161,7 +161,6 @@ func (client scoreBblClient) Delete(id int64) error {
 	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.Delete")
 
 	return err
-	// return client.DBClient.DeleteByID(id, scoreBblTablename)
 }
 
 // readByID is an internal helper function

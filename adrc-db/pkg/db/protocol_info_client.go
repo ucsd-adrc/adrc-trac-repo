@@ -135,7 +135,6 @@ func (client protocolInfoClient) DeleteByID(id int) error {
 	logger.DBLogger.Info("Done", "service", "protocolInfoClient", "function", "protocolInfoClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(int64(id), protocolTablename)
 }
 
 // ReadByID implements domain.ProtocolInfoAccessor.

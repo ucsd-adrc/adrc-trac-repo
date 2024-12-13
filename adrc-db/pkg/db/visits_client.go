@@ -135,7 +135,6 @@ func (client visitsClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, visitsTablename)
 }
 
 func (client visitsClient) Update(id int64, visits domain.Visits, fields []string) (domain.Visits, error) {

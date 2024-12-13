@@ -22,9 +22,6 @@ const (
 // Log when request is finished
 var APILogger *slog.Logger
 
-// var apiHttplogLogger *httplog.Logger
-// var apiHttplogHandler func(next http.Handler) http.Handler
-
 // In each service (ClientRegistry, SubjectClient, ProtocolClient)
 // Log start of function
 // Log any time there is a query error
@@ -41,7 +38,7 @@ func Init(mode int) error {
 	}
 
 	db_opts := &slog.HandlerOptions{
-		// AddSource causes handler to compute source code position of the log statement and add SrouceKey attrib to output
+		// AddSource causes handler to compute source code position of the log statement and add SourceKey attrib to output
 		AddSource: true,
 		// omit file/line number depending on verposity of logging
 		ReplaceAttr: func(groups []string, a slog.Attr) slog.Attr {
@@ -84,26 +81,6 @@ func Init(mode int) error {
 	apiLogHandler := slog.NewJSONHandler(apiMultiWriter, api_opts)
 	dbLogHandler := slog.NewJSONHandler(dbMultiWriter, db_opts)
 
-	// apiHttplogLogger = httplog.NewLogger("ADRC-API-LOG", httplog.Options{
-	// 	// mininum level of severity app should log
-	// 	LogLevel: slog.LevelInfo,
-	// 	JSON:     true,
-	// 	Concise:  false,
-	// 	// logs all request headers, hides sensitive headers (auth, cookie, set-cookie)
-	// 	RequestHeaders: true,
-	// 	// routes temporarily excluded from logger for QuietDownPeriod after 1st time
-	// 	// TODO: Ask if want to enable
-	// 	QuietDownRoutes: []string{},
-	// 	QuietDownPeriod: 10 * time.Second,
-
-	// 	// TODO: Ask if have particular time format preferred, default = time.RFC3339Nano
-	// 	// TimeFieldFormat:,
-
-	// 	Writer: apiMultiWriter,
-	// })
-
-	// apiHttplogHandler = httplog.RequestLogger(apiHttplogLogger)
-
 	APILogger = slog.New(apiLogHandler)
 	DBLogger = slog.New(dbLogHandler)
 
@@ -136,7 +113,6 @@ func isErrorCode(statusCode int) bool {
 	return statusCode < 400
 }
 
-// TODO: check for naming convention, should this package be a part of api?
 func HttpLoggerMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Pre-Request Logic:
@@ -160,10 +136,7 @@ func HttpLoggerMiddleware(next http.Handler) http.Handler {
 			}
 
 			paramMap := r.Form
-			// paramAttrs := make([]slog.Attr, 0, len(paramMap))
-			// for k, v := range paramMap {
-			// 	paramAttrs = append(paramAttrs, slog.Any(k, v))
-			// }
+
 			paramJSON, _ := json.Marshal(paramMap)
 			paramJSONString := string(paramJSON)
 

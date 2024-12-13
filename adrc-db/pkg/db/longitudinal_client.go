@@ -287,5 +287,4 @@ func (client longitudinalClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, subjectTablename)
 }

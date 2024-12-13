@@ -117,7 +117,6 @@ func (s recruitmentInfoClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteByID")
 
 	return err
-	// return s.DBClient.DeleteByID(id, recruitmentInfoTablename)
 }
 
 // DeleteAll implements domain.RecruitmentInfoAccessor.
@@ -137,7 +136,6 @@ func (s recruitmentInfoClient) DeleteAll() error {
 	logger.DBLogger.Info("Done", "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.DeleteAll")
 
 	return err
-	// return s.DBClient.DeleteAll(recruitmentInfoTablename)
 }
 
 // ReadBySubjectID implements domain.RecruitmentInfoAccessor.

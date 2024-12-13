@@ -141,7 +141,6 @@ func (s subjectClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteByID")
 
 	return err
-	// return s.DBClient.DeleteByID(id, subjectTablename)
 }
 
 // DeleteAll implements domain.SubjectAccessor.
@@ -161,7 +160,6 @@ func (s subjectClient) DeleteAll() error {
 	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteAll")
 
 	return err
-	// return s.DBClient.DeleteAll(subjectTablename)
 }
 
 // ReadAll implements domain.SubjectAccessor.

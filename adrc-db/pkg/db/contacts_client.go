@@ -235,5 +235,4 @@ func (client contactsClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "contactsClient", "function", "contactsClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, contactsTablename)
 }

@@ -20,9 +20,6 @@ import (
 // Start http listener/server to handle API calls
 func main() {
 	// slog verbosity
-	// TODO: Ask Steven if want to have log verbosity set
-	// a) in code
-	// b) as environment variable
 	logFlag := os.Getenv("LOG_FLAG")
 	logMode := logger.HIGH
 

@@ -256,5 +256,4 @@ func (client subjectMedicalClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }

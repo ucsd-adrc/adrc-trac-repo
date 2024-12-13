@@ -387,7 +387,6 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadByID")
 
 	return err
-	// return client.DBClient.DB().Select(dest, query, id)
 }
 
 func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
@@ -448,5 +447,4 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadAll")
 
 	return err
-	// return client.DBClient.DB().Select(dest, query)
 }

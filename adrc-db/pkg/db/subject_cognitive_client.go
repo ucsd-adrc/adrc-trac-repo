@@ -290,7 +290,6 @@ func (s SubjectCognitiveClient) DeleteAll() error {
 	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
 
 	return err
-	// return s.DBClient.DeleteAll(subjectScreenTableName)
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
@@ -373,6 +372,4 @@ func (client SubjectCognitiveClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
 
 	return err
-
-	// return client.DBClient.DeleteByID(id, subjectScreenTableName)
 }

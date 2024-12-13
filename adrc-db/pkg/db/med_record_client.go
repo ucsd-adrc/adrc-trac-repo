@@ -88,7 +88,6 @@ func (client medrecordClient) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, medrecordTablename)
 }
 
 // ReadBySubjectID implements domain.MedRecordAccessor.

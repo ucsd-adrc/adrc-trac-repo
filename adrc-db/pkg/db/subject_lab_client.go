@@ -308,7 +308,6 @@ func (s SubjectLabClient[T]) DeleteAll() error {
 	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteAll")
 
 	return err
-	// return s.DBClient.DeleteAll(tableName)
 }
 
 // readByID utility function for Update function.
@@ -460,7 +459,6 @@ func (client SubjectLabClient[T]) DeleteByID(id int64) error {
 	logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.DeleteByID")
 
 	return err
-	// return client.DBClient.DeleteByID(id, tableName)
 }
 
 func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {
