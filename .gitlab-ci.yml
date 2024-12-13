@@ -12,8 +12,7 @@ api:
     - cd adrc-db && docker build .
     - cd .. && docker compose up -d api
     - cd ./adrc-db/sql/scripts/ && ls -l
-    - chmod +x ./reset-sql-tables.sh
-    - ./reset-sql-tables.sh
+    - bash ./reset-sql-tables.sh
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:
