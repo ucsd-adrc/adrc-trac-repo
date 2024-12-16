@@ -1,25 +1,25 @@
 -- Insert missing subjects into adrc.tbl_subject
 INSERT INTO adrc.tbl_subject
 (
-   id,
-   first_name,
-   last_name
+    id,
+    first_name,
+    last_name
 )
 SELECT DISTINCT
-   src.subject_rec_id,
-   'BLANK',
-   'BLANK'
+    src.subject_rec_id AS id,
+    'BLANK' AS first_name,
+    'BLANK' AS last_name
 FROM (
-   SELECT subject_rec_id FROM transfer.tbl_subject_lab_mri
-   UNION
-   SELECT subject_rec_id FROM transfer.tbl_subject_lab_lp
-   UNION
-   SELECT subject_rec_id FROM transfer.tbl_subject_lab_pwv
-   UNION
-   SELECT subject_rec_id FROM transfer.tbl_subject_lab_amyloid
+    SELECT subject_rec_id FROM transfer.tbl_subject_lab_mri
+    UNION
+    SELECT subject_rec_id FROM transfer.tbl_subject_lab_lp
+    UNION
+    SELECT subject_rec_id FROM transfer.tbl_subject_lab_pwv
+    UNION
+    SELECT subject_rec_id FROM transfer.tbl_subject_lab_amyloid
 ) AS src
 WHERE NOT EXISTS (
-   SELECT 1 FROM adrc.tbl_subject t WHERE t.id = src.subject_rec_id
+    SELECT 1 FROM adrc.tbl_subject t WHERE t.id = src.subject_rec_id
 );
 
 
