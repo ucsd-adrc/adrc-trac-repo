@@ -12,9 +12,9 @@ SELECT
     subject_rec_id AS id,
     COALESCE(create_date, CURRENT_TIMESTAMP) AS create_date,
     COALESCE(create_by, '') AS create_by,
-    subject_fname AS first_name,
+    COALESCE(subject_fname, 'BLANK') AS first_name, -- if NULL, replace with 'BLANK'
     COALESCE(subject_mname, '') AS middle_name,
-    subject_lname AS last_name,
+    COALESCE(subject_lname, 'BLANK') AS last_name, -- if NULL, replace with 'BLANK'
     "Regtryid" AS adrc_long_id
 FROM transfer.tbl_subject
 ORDER BY subject_rec_id;
