@@ -10,7 +10,7 @@ api:
     - docker:25.0.5-dind
   script:
     - cd adrc-db && docker build .
-    - cd .. && docker compose up db
+    - cd .. && docker compose up -d api
     - apk update && apk add --no-cache bash
     - |
       until [ "$( docker container inspect -f '{{.State.Status}}' adrc-api )" = "running" ] && [ "$( docker container inspect -f '{{.State.Status}}' adrc-sql )" = "running" ]; do
@@ -18,7 +18,7 @@ api:
         sleep 1
       done
       echo "Containers are running"
-    - sleep 3 && docker ps
+    - sleep 30 && docker ps
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
