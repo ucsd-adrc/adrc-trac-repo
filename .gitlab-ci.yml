@@ -22,7 +22,7 @@ api:
       max_tries=15
       try_count=0
       while [ $try_count -lt $max_tries ]; do
-        docker exec -it adrc-sql psql -U adrc_user
+        docker exec adrc-sql psql -U adrc_user
         if [ $? -eq 0 ]; then
           echo "adrc_user created"
           break
