@@ -25,7 +25,6 @@ api:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:
         - adrc-db/**/*.go
-        - .gitlab-ci.yml
 sql-lint:
   image: 
     name: sqlfluff/sqlfluff:3.1.1
