@@ -1,3 +1,10 @@
+-- Create new group
+CREATE GROUP group_aduser_postgres; -- noqa: PRS
+-- Grant group_new all permissions for tables in the adrc schema
+GRANT USAGE ON SCHEMA adrc TO group_aduser_postgres; -- access to adrc schema
+GRANT ALL ON ALL TABLES IN SCHEMA adrc TO group_aduser_postgres; -- access to all tables in adrc schema
+GRANT ALL ON ALL SEQUENCES IN SCHEMA adrc TO group_aduser_postgres; -- needed for INSERT (some tables may use sequences to auto-increment columns)
+
 -- Create the admin role with full privileges
 CREATE ROLE role_admin
 NOLOGIN  -- This role is not meant for direct login, but for assignment to users
