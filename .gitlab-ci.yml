@@ -18,7 +18,7 @@ api:
         sleep 1
       done
       echo "Containers are running"
-    - sleep 30 && docker ps
+    - sleep 15 && docker ps
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
