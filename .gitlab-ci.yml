@@ -34,6 +34,7 @@ api:
           sleep 1
         fi
       done
+      sleep 5
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
