@@ -151,7 +151,7 @@ func (client protocolInfoClient) ReadByID(id int) (domain.ProtocolInfo, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on protocolInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&protocolInfo", &protocolInfo,
+			"protocolInfo", &protocolInfo,
 			"protocolInfoQueryByID", protocolInfoQueryByID,
 			"id", id), "error", err.Error(), "service", "protocolInfoClient", "function", "protocolInfoClient.ReadByID")
 	}

@@ -61,7 +61,7 @@ func (a addendumClient) ReadByID(id int64) (domain.Addendum, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on addendumClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&addendum", &addendum,
+			"addendum", &addendum,
 			"addendumQueryByID", addendumQueryByID,
 			"id", id), "error", err.Error(), "service", "addendumClient", "function", "addendumClient.ReadByID")
 	}

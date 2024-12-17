@@ -170,7 +170,7 @@ func (s SubjectCognitiveClient) ReadByID(id int64) ([]domain.SubjectCognitive, e
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectCognitive", &subjectCognitive,
+			"subjectCognitive", &subjectCognitive,
 			"subjectCognitiveQueryByID", subjectCognitiveQueryByID,
 			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadByID")
 	}
@@ -191,7 +191,7 @@ func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryAll); err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectCogs", &subjectCogs,
+			"subjectCogs", &subjectCogs,
 			"subjectCognitiveQueryAll", subjectCognitiveQueryAll), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
 
 		return make([]domain.SubjectCognitive, 0), err
@@ -214,7 +214,7 @@ func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectCognitive", &subjectCognitive,
+			"subjectCognitive", &subjectCognitive,
 			"subjectCognitiveQueryByID", subjectCognitiveQueryByID,
 			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.readByID")
 	}
@@ -238,7 +238,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 	if err := s.DBClient.DB().Get(&count, subjectCognitiveQueryCount); err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"subjectCognitiveQueryCount", subjectCognitiveQueryCount), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 		return subjectCogs, count, err
@@ -260,7 +260,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
 		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectCogs", &subjectCogs,
+			"subjectCogs", &subjectCogs,
 			"subjectCognitiveQueryLimit", subjectCognitiveQueryLimit,
 			"offset", offset,
 			"limit", limit), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")

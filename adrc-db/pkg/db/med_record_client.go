@@ -104,7 +104,7 @@ func (client medrecordClient) ReadBySubjectID(subjId int64) ([]domain.MedRecord,
 	if err != nil {
 		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Select()", slog.Group(
 			"params",
-			"&records", &records,
+			"records", &records,
 			"medrecordQueryBySubjectID", medrecordQueryBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
 	}
@@ -130,7 +130,7 @@ func (client medrecordClient) readByID(id int64) (domain.MedRecord, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Get()", slog.Group(
 			"params",
-			"&medRecord", &medRecord,
+			"medRecord", &medRecord,
 			"medrecordQueryByID", medrecordQueryByID,
 			"id", id), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.readByID")
 	}

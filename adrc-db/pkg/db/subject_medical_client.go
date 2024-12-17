@@ -84,7 +84,7 @@ func (client subjectMedicalClient) ReadBySubjectID(subjId int64) ([]domain.Subje
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectMedical", &subjectMedical,
+			"subjectMedical", &subjectMedical,
 			"subjectMedicalQueryBySubjectID", subjectMedicalQueryBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.ReadBySubjectID")
 	}
@@ -110,7 +110,7 @@ func (client subjectMedicalClient) GetTableCount() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"subjectMedicalQueryCount", subjectMedicalQueryCount), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetTableCount")
 	}
 
@@ -129,7 +129,7 @@ func (client subjectMedicalClient) GetMaxSubjectID() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&id", &id,
+			"id", &id,
 			"subjectMedicalQueryMaxSubjectID", subjectMedicalQueryMaxSubjectID), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.GetMaxSubjectID")
 	}
 
@@ -148,7 +148,7 @@ func (client subjectMedicalClient) readByID(id int64) (domain.SubjectMedical, er
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectMedicalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectMedical", &subjectMedical,
+			"subjectMedical", &subjectMedical,
 			"subjectMedicalQueryByID", subjectMedicalQueryByID,
 			"id", id), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.readByID")
 	}

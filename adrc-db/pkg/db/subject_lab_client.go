@@ -160,7 +160,7 @@ func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectLab", &subjectLab,
+			"subjectLab", &subjectLab,
 			"query", query,
 			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadBySubjectID")
 	}
@@ -204,7 +204,7 @@ func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 	if err := s.DBClient.DB().Select(&subjectLabs, queryAll); err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectLabs", &subjectLabs,
+			"subjectLabs", &subjectLabs,
 			"queryAll", queryAll), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadAll")
 		return make([]T, 0), err
 	}
@@ -226,7 +226,7 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 	if err := s.DBClient.DB().Get(&count, subjectLabQueryCount); err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"subjectLabQueryCount", subjectLabQueryCount), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
 		return subjectLabs, count, err
 	}
@@ -267,7 +267,7 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 	if err := s.DBClient.DB().Select(&subjectLabs, subjectLabQueryLimit, offset, limit); err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectLabs", &subjectLabs,
+			"subjectLabs", &subjectLabs,
 			"subjectLabQueryLimit", subjectLabQueryLimit,
 			"offset", offset,
 			"limit", limit), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
@@ -340,7 +340,7 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectLab", &subjectLab,
+			"subjectLab", &subjectLab,
 			"query", query,
 			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.readByID")
 	}
@@ -398,7 +398,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	if err != nil {
 		logger.DBLogger.Error("Error on SubjectLabClient.GetSubjectLabPtr(), failed to get old subject lab", slog.Group(
 			"params",
-			"&oldSubjectLab", &oldSubjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+			"oldSubjectLab", &oldSubjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetSubjectLabPtr: %s", err)
 	}

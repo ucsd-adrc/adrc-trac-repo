@@ -46,8 +46,8 @@ func (client comboTblClient) ReadAll(tblname string) ([]domain.ComboTbl, error) 
 	if err != nil {
 		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&comboTbl", &comboTbl,
-			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadAll")
+			"comboTbl", &comboTbl,
+			"SqlQuery", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadAll")
 	}
 
 	logger.DBLogger.Info("Done", "service", "comboTblClient", "function", "comboTblClient.ReadAll")
@@ -66,8 +66,8 @@ func (client comboTblClient) ReadStaffLocation(tblname string) ([]domain.ComboTb
 	if err != nil {
 		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&comboTbl", &comboTbl,
-			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
+			"comboTbl", &comboTbl,
+			"SqlQuery", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
 	}
 
 	logger.DBLogger.Info("Done", "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
@@ -86,8 +86,8 @@ func (client comboTblClient) ReadUSPSStateAbbrev(tblname string) ([]domain.Combo
 	if err != nil {
 		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&comboTbl", &comboTbl,
-			"comboTblQueryAll", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadUSPSStateAbbrev")
+			"comboTbl", &comboTbl,
+			"SqlQuery", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadUSPSStateAbbrev")
 	}
 
 	logger.DBLogger.Info("Done", "service", "comboTblClient", "function", "comboTblClient.ReadUSPSStateAbbrev")
@@ -113,7 +113,7 @@ func (client comboTblClient) GetTableCount(tblname string) (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"comboTblQueryCount", comboTblQueryCount,
 			"tblname", tblname), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.GetTableCount")
 	}

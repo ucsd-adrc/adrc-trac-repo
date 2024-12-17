@@ -86,7 +86,7 @@ func (client contactsClient) ReadBySubjectID(subjId int64) ([]domain.Contacts, e
 	if err != nil {
 		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&contacts", &contacts,
+			"contacts", &contacts,
 			"contactsQueryBySubjectID", contactsQueryBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.ReadBySubjectID")
 	}
@@ -112,7 +112,7 @@ func (client contactsClient) GetTableCount() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"contactsQueryCount", contactsQueryCount), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetTableCount")
 	}
 
@@ -131,7 +131,7 @@ func (client contactsClient) GetMaxID() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&id", &id,
+			"id", &id,
 			"contactsQueryMaxID", contactsQueryMaxID), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.GetMaxID")
 	}
 
@@ -150,7 +150,7 @@ func (client contactsClient) readByID(id int64) (domain.Contacts, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on contactsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&contacts", &contacts,
+			"contacts", &contacts,
 			"contactsQueryByID", contactsQueryByID,
 			"id", id), "error", err.Error(), "service", "contactsClient", "function", "contactsClient.readByID")
 	}

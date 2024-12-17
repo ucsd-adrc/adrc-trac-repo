@@ -43,7 +43,7 @@ func (client aduserClient) ReadByAduser(username string) (domain.Aduser, error) 
 	if err != nil {
 		logger.DBLogger.Error("Error on aduserClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&aduser", &aduser,
+			"aduser", &aduser,
 			"aduserQueryByAduser", aduserQueryByAduser,
 			"username", username), "error", err.Error(), "service", "aduserClient", "function", "aduserClient.ReadByAduser")
 	}

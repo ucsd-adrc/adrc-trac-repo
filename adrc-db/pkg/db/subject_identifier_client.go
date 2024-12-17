@@ -43,7 +43,7 @@ func (client subjectIdentifierClient) ReadBySubjectID(subjId int64) ([]domain.Su
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectIdentifierClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectIdentifier", &subjectIdentifier,
+			"subjectIdentifier", &subjectIdentifier,
 			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.ReadBySubjectID")
 	}
@@ -63,7 +63,7 @@ func (client subjectIdentifierClient) readBySubjectID(subjId int64) (domain.Subj
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectIdentifierClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectIdentifier", &subjectIdentifier,
+			"subjectIdentifier", &subjectIdentifier,
 			"subjectIdentifierQueryCurrBySubjectID", subjectIdentifierQueryCurrBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "subjectIdentifierClient", "function", "subjectIdentifierClient.readBySubjectID")
 	}

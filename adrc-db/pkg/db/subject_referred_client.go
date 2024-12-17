@@ -106,7 +106,7 @@ func (client subjectReferredClient) ReadByProtocolID(protocolId int) ([]domain.S
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectReferreds", &subjectReferreds,
+			"subjectReferreds", &subjectReferreds,
 			"subjectReferredQueryByProtocolID", subjectReferredQueryByProtocolID,
 			"protocolId", protocolId), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadByProtocolID")
 	}
@@ -130,7 +130,7 @@ func (client subjectReferredClient) ReadBySubjectID(subjectId int) ([]domain.Sub
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&subjectReferreds", &subjectReferreds,
+			"subjectReferreds", &subjectReferreds,
 			"subjectReferredQueryBySubjectID", subjectReferredQueryBySubjectID,
 			"subjectId", subjectId), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.ReadBySubjectID")
 	}
@@ -156,7 +156,7 @@ func (client subjectReferredClient) readByID(id int64) (domain.SubjectReferred, 
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectReferredClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectReferred", &subjectReferred,
+			"subjectReferred", &subjectReferred,
 			"subjectReferredQueryByID", subjectReferredQueryByID,
 			"id", id), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.readByID")
 	}

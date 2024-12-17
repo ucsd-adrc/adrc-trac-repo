@@ -152,7 +152,7 @@ func (s recruitmentInfoClient) ReadBySubjectID(subjId int64) ([]domain.Recruitme
 	if err != nil {
 		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&recruitmentInfo", &recruitmentInfo,
+			"recruitmentInfo", &recruitmentInfo,
 			"recruitmentInfoQueryBySubjectID", recruitmentInfoQueryBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.ReadBySubjectID")
 	}
@@ -174,7 +174,7 @@ func (s recruitmentInfoClient) readByID(id int64) (domain.RecruitmentInfo, error
 	if err != nil {
 		logger.DBLogger.Error("Error on recruitmentInfoClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&recruitmentInfo", &recruitmentInfo,
+			"recruitmentInfo", &recruitmentInfo,
 			"recruitmentInfoQueryByID", recruitmentInfoQueryByID,
 			"id", id), "error", err.Error(), "service", "recruitmentInfoClient", "function", "recruitmentInfoClient.readByID")
 	}

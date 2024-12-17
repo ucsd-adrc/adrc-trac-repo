@@ -121,7 +121,7 @@ func (client longitudinalClient) ReadBySubjectID(id int64) ([]domain.Longitudina
 	if err != nil {
 		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&longitudinals", &longitudinals,
+			"longitudinals", &longitudinals,
 			"longitudinalQueryBySubjectID", longitudinalQueryBySubjectID,
 			"id", id), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.ReadBySubjectID")
 	}
@@ -147,7 +147,7 @@ func (client longitudinalClient) GetTableCount() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"longitudinalQueryCount", longitudinalQueryCount), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetTableCount")
 	}
 
@@ -166,7 +166,7 @@ func (client longitudinalClient) GetMaxID() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&id", &id,
+			"id", &id,
 			"longitudinalQueryMaxID", longitudinalQueryMaxID), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.GetMaxID")
 	}
 
@@ -185,7 +185,7 @@ func (client longitudinalClient) readByID(id int64) (domain.Longitudinal, error)
 	if err != nil {
 		logger.DBLogger.Error("Error on longitudinalClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&longitudinal", &longitudinal,
+			"longitudinal", &longitudinal,
 			"longitudinalQueryBySubjectID", longitudinalQueryBySubjectID,
 			"id", id), "error", err.Error(), "service", "longitudinalClient", "function", "longitudinalClient.readByID")
 	}

@@ -88,7 +88,7 @@ func (client subjectRegistryClient) ReadBySubjectID(subjectId int64) ([]domain.S
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectRegistryClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&registry", &registry,
+			"registry", &registry,
 			"subjectRegistryQueryBySubjectID", subjectRegistryQueryBySubjectID,
 			"subjectId", subjectId), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
 	}
@@ -114,7 +114,7 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectRegistryClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&registry", &registry,
+			"registry", &registry,
 			"subjectRegistryQueryBySubjectID", subjectRegistryQueryBySubjectID,
 			"id", id), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
 	}

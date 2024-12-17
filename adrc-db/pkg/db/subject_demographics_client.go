@@ -70,7 +70,7 @@ func (client subjectDemographicsClient) ReadByID(id int64) ([]domain.SubjectDemo
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&demographics", &demographics,
+			"demographics", &demographics,
 			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
 			"id", id), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.ReadByID")
 	}
@@ -96,7 +96,7 @@ func (client subjectDemographicsClient) GetTableCount() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"subjectDemographicsQueryCount", subjectDemographicsQueryCount), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetTableCount")
 	}
 
@@ -115,7 +115,7 @@ func (client subjectDemographicsClient) GetMaxID() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&id", &id,
+			"id", &id,
 			"subjectDemographicsQueryMaxID", subjectDemographicsQueryMaxID), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.GetMaxID")
 	}
 
@@ -136,7 +136,7 @@ func (s subjectDemographicsClient) readByID(id int64) (domain.SubjectDemographic
 	if err != nil {
 		logger.DBLogger.Error("Error on subjectDemographicsClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&subjectDemographics", &subjectDemographics,
+			"subjectDemographics", &subjectDemographics,
 			"subjectDemographicsQueryByID", subjectDemographicsQueryByID,
 			"id", id), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.readByID")
 	}

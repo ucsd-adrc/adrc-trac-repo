@@ -50,7 +50,7 @@ func (client communicationsLogClient) ReadBySubjectID(id int64) ([]domain.Commun
 	if err != nil {
 		logger.DBLogger.Error("Error on communicationsLogClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&communicationsLog", &communicationsLog,
+			"communicationsLog", &communicationsLog,
 			"communicationsLogQueryBySubjectID", communicationsLogQueryBySubjectID,
 			"id", id), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.ReadBySubjectID")
 	}
@@ -76,7 +76,7 @@ func (client communicationsLogClient) readByID(id int64) (domain.CommunicationsL
 	if err != nil {
 		logger.DBLogger.Error("Error on communicationsLogClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&communicationsLog", &communicationsLog,
+			"communicationsLog", &communicationsLog,
 			"communicationsLogQueryByID", communicationsLogQueryByID,
 			"id", id), "error", err.Error(), "service", "communicationsLogClient", "function", "communicationsLogClient.readByID")
 	}

@@ -176,7 +176,7 @@ func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on scoreBblClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&scoreBbl", &scoreBbl,
+			"scoreBbl", &scoreBbl,
 			"scoreBblQueryByID", scoreBblQueryByID,
 			"id", id), "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.readByID")
 	}
@@ -200,7 +200,7 @@ func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, e
 	if err != nil {
 		logger.DBLogger.Error("Error on scoreBblClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&scoreBbl", &scoreBbl,
+			"scoreBbl", &scoreBbl,
 			"scoreBblQueryBySubjectID", scoreBblQueryBySubjectID,
 			"subjId", subjId), "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
 	}
@@ -226,7 +226,7 @@ func (client scoreBblClient) GetTableCount() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on scoreBblClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"scoreBblQueryCount", scoreBblQueryCount), "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.GetTableCount")
 	}
 
@@ -245,7 +245,7 @@ func (client scoreBblClient) GetMaxID() (int64, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on scoreBblClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&id", &id,
+			"id", &id,
 			"scoreBblQueryMaxID", scoreBblQueryMaxID), "error", err.Error(), "service", "scoreBblClient", "function", "scoreBblClient.GetMaxID")
 	}
 

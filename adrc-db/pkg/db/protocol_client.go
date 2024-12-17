@@ -118,7 +118,7 @@ func (client protocolClient) ReadByID(id int) (domain.Protocol, error) {
 	if err != nil {
 		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&protocol", &protocol,
+			"protocol", &protocol,
 			"protocolQueryByID", protocolQueryByID,
 			"id", id), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadByID")
 	}
@@ -142,7 +142,7 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	if err := client.DBClient.DB().Get(&count, protocolQueryCount); err != nil {
 		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Get()", slog.Group(
 			"params",
-			"&count", &count,
+			"count", &count,
 			"protocolQueryCount", protocolQueryCount), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadRange")
 		return protocols, count, err
@@ -164,7 +164,7 @@ func (client protocolClient) ReadRange(offset int, limit int) ([]domain.Protocol
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryLimit, offset, limit); err != nil {
 		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&protocols", &protocols,
+			"protocols", &protocols,
 			"protocolQueryLimit", protocolQueryLimit,
 			"offset", offset,
 			"limit", limit), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadRange")
@@ -186,7 +186,7 @@ func (client protocolClient) ReadAll() ([]domain.Protocol, error) {
 	if err := client.DBClient.DB().Select(&protocols, protocolQueryAll); err != nil {
 		logger.DBLogger.Error("Error on protocolClient.DBClient.DB().Select()", slog.Group(
 			"params",
-			"&protocols", &protocols,
+			"protocols", &protocols,
 			"protocolQueryAll", protocolQueryAll), "error", err.Error(), "service", "protocolClient", "function", "protocolClient.ReadAll")
 
 		logger.DBLogger.Info("Done", "service", "protocolClient", "function", "protocolClient.ReadAll")
