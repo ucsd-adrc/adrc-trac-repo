@@ -27,6 +27,7 @@ api:
           echo "adrc_user created"
           break
         else
+          try_count=$((try_count + 1))
           echo "Waiting for sql init..."
           sleep 1
         fi
