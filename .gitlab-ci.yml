@@ -10,6 +10,17 @@ api:
     - docker:25.0.5-dind
   script:
     - cd adrc-db && docker build .
+    - cd .. && docker compose up -d api
+    - apk update && apk add --no-cache bash
+    - |
+      until [ "$( docker container inspect -f '{{.State.Status}}' adrc-api )" = "running" ] && [ "$( docker container inspect -f '{{.State.Status}}' adrc-sql )" = "running" ]; do
+        echo "Waiting for containers to run..."
+        sleep 1
+      done
+      echo "Containers are running"
+    - sleep 25 && echo "Done waiting for sql init"
+    - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
+    - docker compose down
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:
