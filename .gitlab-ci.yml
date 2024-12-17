@@ -18,7 +18,19 @@ api:
         sleep 1
       done
       echo "Containers are running"
-    - sleep 15 && docker ps
+    - |
+      max_tries=15
+      try_count=0
+      while [ $try_count -lt max_tries ]; do
+        docker exec -it adrc-sql psql -U adrc_user
+        if [ $? -eq 0 ]; then
+          echo "adrc_user created"
+          break
+        else
+          echo "Waiting for sql init..."
+          sleep 1
+        fi
+      done
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
