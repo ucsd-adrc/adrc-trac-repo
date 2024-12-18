@@ -18,6 +18,7 @@ import {
   DefaultSubjectsContactsList,
   DefaultMailingData,
 } from "@/lib/types";
+import { MailingLabelsPDFButton } from "./mailingLabelsPDF";
 
 export default function SubjectReports() {
   const SUBJECT_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_SUBJECTS, DownloadButtonProps<any>>> = {
@@ -59,6 +60,16 @@ export default function SubjectReports() {
   };
 
   const MAILING_REPORTS: Partial<Record<keyof typeof REPORT_BUTTONS_MAILING, DownloadButtonProps<any>>> = {
+    "Mailing List English Labels": {
+      endpoint: ENDPOINTS.mailing_list_english,
+      defaultData: DefaultMailingData,
+      text: "Mailing List English Labels",
+    },
+    "Mailing List Spanish Labels": {
+      endpoint: ENDPOINTS.mailing_list_hispanic,
+      defaultData: DefaultMailingData,
+      text: "Mailing List Spanish Labels",
+    },
     "Mailing List English": {
       endpoint: ENDPOINTS.mailing_list_english,
       defaultData: DefaultMailingData,
@@ -146,6 +157,13 @@ export default function SubjectReports() {
                 const commonClasses =
                   "btn btn-padding bg-charcoal hover:bg-gunmetal text-white " +
                   (tabName.length > 21 ? "whitespace-break-spaces text-center " : " ");
+                if (tabName === "Mailing List English Labels" || tabName === "Mailing List Spanish Labels") {
+                  return (
+                    <div key={tabName} className="flex-initial space-y-2">
+                      <MailingLabelsPDFButton className={commonClasses} {...props} />
+                    </div>
+                  );
+                }
                 return (
                   <div key={tabName} className="flex-initial space-y-2">
                     <DownloadButton className={commonClasses} {...props} />

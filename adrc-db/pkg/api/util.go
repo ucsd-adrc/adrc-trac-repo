@@ -285,6 +285,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
+
+		r.Post("/", protocolHandler.PostProtocol)
 	})
 
 	// route for endpoint: /protocol_info

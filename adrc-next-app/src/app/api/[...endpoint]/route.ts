@@ -35,18 +35,56 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  try {
+    console.log("Incoming request URL:", request.url);
+    console.log("Incoming request headers:", Object.fromEntries(request.headers));
+
+    const requestBody = await request.text();
+    console.log("Incoming request body:", requestBody);
+
     const targetUrl = resolveURL(request);
+    console.log("Target URL for POST request:", targetUrl);
 
     const res = await fetch(targetUrl, {
-        method: 'POST',
-        headers: {
-            ...Object.fromEntries(request.headers),
-        },
-        body: await request.text()
+      method: "POST",
+      headers: {
+        ...Object.fromEntries(request.headers),
+      },
+      body: requestBody,
     });
 
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    console.log("Response status from target URL:", res.status);
+    console.log("Response headers from target URL:", Object.fromEntries(res.headers));
+
+    if (!res.ok) {
+      const errorData = await res.text();
+      console.log("Error details from external API:", errorData || "No details provided");
+
+      return NextResponse.json(
+        { error: "External API Error", details: errorData || "No details provided by the API" },
+        { status: res.status },
+      );
+    }
+
+    const responseData = await res.json();
+    console.log("Response data from target URL:", responseData);
+
+    return NextResponse.json(responseData, { status: res.status });
+  } catch (error) {
+
+    if (error instanceof Error) {
+      console.error("Error in POST handler:", error.message);
+      console.error("Stack trace:", error.stack);
+
+      return NextResponse.json(
+        { error: "Internal Server Error", message: error.message, stack: error.stack },
+        { status: 500 },
+      );
+    } else {
+      console.error("Unknown error in POST handler:", error);
+      return NextResponse.json({ error: "Unknown Error" }, { status: 500 });
+    }
+  }
 }
 
 export async function PATCH(request: NextRequest) {

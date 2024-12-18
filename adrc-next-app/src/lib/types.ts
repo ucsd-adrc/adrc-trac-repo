@@ -172,13 +172,11 @@ export type LabPwvData = typeof DefaultLabPwvData;
 export const DefaultProtocolData = {
   id: 0,
   status_combo: "",
-  start_date: "",
-  end_date: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff: "",
-  primary_investigator: "",
-  secondary_investigator: "",
+  primary_contact_staff_id: 0, 
+  primary_investigator_id: 0, 
+  secondary_investigator_id: 0, 
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
@@ -291,12 +289,12 @@ export const DefaultMedicalData = {
   ms_dementia_dx_memo: "",
   ms_mci_dx: "",
   ms_mci_dx_memo: "",
-  procedure_agree_lumbar_puncture_con: "",
-  procedure_agree_consent_lumbar_puncture_note: "",
-  procedure_agree_consent_imaging_con: "",
-  procedure_agree_consent_imaging_note: "",
-  procedure_agree_consent_pet_imaging_con: "",
-  procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_lumbar_puncture_con: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_imaging_con: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_pet_imaging_con: "",
+  demographic_procedure_agree_consent_pet_note: "",
   ad_disease_modifying: "",
   ad_disease_modifying_memo: "",
   ad_symptomatic: "",
@@ -618,16 +616,16 @@ export const DefaultAutopsyReportData = {
 export type AutopsyReportData = typeof DefaultAutopsyReportData;
 
 export const DefaultParticipantReportData = {
-  id: "",
-  regtry_id: "",
-  adrc_long_id: "",
+  id: 0,
+  regtry_id: 0,
+  adrc_long_id: 0,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
   dod: "",
-  age: "",
-  yr_in_study: "",
+  age: 0,
+  yr_in_study: 0,
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -856,6 +854,7 @@ export const DefaultMailingData = {
   demographic_language_caregiver: "",
   email_primary: "",
 };
+export type MailingData = typeof DefaultMailingData;
 
 export const DefaultEmailData = {
   email_primary: "",
@@ -995,13 +994,13 @@ export const DefaultCommunicationsLogData = {
 export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   initials: "",
   dob: "",
   dod: "",
-  age: "",
-  yr_in_study: "",
+  age: 0,
+  yr_in_study: 0,
   exam_date: "",
   last_psych_date: "",
   last_diagnosis: "",
@@ -1049,8 +1048,8 @@ export const DefaultSubjectIdentifierData = {
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
-  id: "",
-  adrc_long_id: "",
+  id: 0,
+  adrc_long_id: 0,
   dob: "",
   gender: "",
   race: "",
