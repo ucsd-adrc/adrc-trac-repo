@@ -17,7 +17,7 @@ export function AddendumButton({ subject_id }: { subject_id: number }) {
           processResponse: (responseData) => responseData[0], // Use the first element
         },
       ]}
-      fileNameTemplate={(data) => `Addendum_${data.adrccontact.adrc_long_id}_${null}.pdf`}
+      fileNameTemplate={(data) => `Addendum_${data.adrccontact.adrc_long_id}.pdf`}
       label="Print A1 Addendum"
       documentComponent={(data) => <AddenumPDF data={data.adrccontact} />}
     />
