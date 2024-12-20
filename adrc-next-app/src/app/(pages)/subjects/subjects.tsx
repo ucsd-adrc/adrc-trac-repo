@@ -31,6 +31,7 @@ import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
 
 function Header({
   currIndex,
@@ -123,6 +124,7 @@ function Header({
         <div className="w-1/4">
           <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
         </div>
+        <ImportRedcapButton className="" />
       </div>
     </div>
   );
