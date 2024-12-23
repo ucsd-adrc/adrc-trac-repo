@@ -18,7 +18,13 @@ api:
         sleep 1
       done
       echo "Containers are running"
-    - sleep 30 && echo "Done waiting for sql init"
+    - |
+      until docker logs adrc-api 2>&1 | grep -iq "Starting ADRC backend API Service"; do
+          echo "Waiting for pgClient to connect..."
+          sleep 1
+        done
+        echo "API connected"
+      sleep 3
     - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
     - docker compose down
   rules:
