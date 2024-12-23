@@ -1,6 +1,6 @@
 import { ENDPOINTS } from "@/app/constants";
 
-export function ImportRedcapButton({ className }: { className: string }) {
+export function ImportRedcapButton({ className = "", btnStyle = "" }: { className?: string; btnStyle?: string }) {
   async function handleClick() {
     const url = `${ENDPOINTS.redcap}/?queryBy=ingest`;
 
@@ -16,7 +16,7 @@ export function ImportRedcapButton({ className }: { className: string }) {
 
   return (
     <div className={className}>
-      <button type="button" className="btn btn-padding w-full text-sm" onClick={handleClick}>
+      <button type="button" className={btnStyle} onClick={handleClick}>
         Re-import REDCAP Data
       </button>
     </div>

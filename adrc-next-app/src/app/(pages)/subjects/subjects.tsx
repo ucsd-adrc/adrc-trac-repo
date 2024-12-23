@@ -121,10 +121,10 @@ function Header({
           />
           {subjectDataList}
         </div>
-        <div className="w-1/4">
+        <div className="">
           <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
         </div>
-        <ImportRedcapButton className="" />
+        <ImportRedcapButton btnStyle="btn btn-padding w-fit text-sm" />
       </div>
     </div>
   );
