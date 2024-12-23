@@ -12,12 +12,16 @@ async function extractADUser(response: Response): Promise<string> {
     console.log(JSON.stringify({ url, headers, cookies }));
 
     if (response.ok && response.status === 200) {
-        const json = await response.json();
-        console.log(`Received Shibboleth response: ${JSON.stringify(json)}`);
-        const username =
-            json.attributes?.find((attribute: { name: string; values: string[] }) => attribute.name === "ADUSERNAME")
-                ?.values[0] ?? "no_name_returned";
-        return username;
+        const body = await response.text();
+
+        body.replace(/(?<=value="https&#58;\/\/).*(?=\/Shibboleth)/, "localhost")
+        console.log(`Received Shibboleth response: ${body}`)
+        // const json = await response.json();
+        // console.log(`Received Shibboleth response: ${JSON.stringify(json)}`);
+        // const username =
+        //     json.attributes?.find((attribute: { name: string; values: string[] }) => attribute.name === "ADUSERNAME")
+        //         ?.values[0] ?? "no_name_returned";
+        return 'testing_body';
     } else {
         console.log(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
         return "failed_fetch";
@@ -119,9 +123,18 @@ export async function middleware(request: NextRequest) {
         // 3. Special handling Shibboleth requests:
         // - intercept and extract ADUser from response
         // - set the global cookie so all other requests will have access to ADUser
-        if (!url.includes("Shibboleth")) {
-            X_aduser = await extractADUser(response);
+        if (url.includes("Shibboleth")) {
+            const body = await response.text();
 
+            console.log(`Replacing ${body.search(/adrc-http/)} with localhost`)
+            const updatedBody = body.replace(/adrc-http/g, "localhost/api")
+            console.log(`Updated Shibboleth response: ${updatedBody}`)
+            return new NextResponse(updatedBody, {
+                status: response.status,
+                headers: response.headers
+            });
+
+            X_aduser = await extractADUser(response);
             response.headers.append(
                 "Set-Cookie",
                 createSetCookieHeader({
