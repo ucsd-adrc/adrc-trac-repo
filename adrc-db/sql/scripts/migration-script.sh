@@ -50,4 +50,4 @@ if [ "$hasDate" = true ] ; then
     done
 fi
 
-# $exec -file $script_dir/migration-scripts/upsert-combo_staff_location.sql
+$exec -file $script_dir/migration-scripts/upsert-combo_staff_location.sql
