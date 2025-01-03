@@ -1,17 +1,31 @@
 import { ENDPOINTS } from "@/app/constants";
+import { toast } from "sonner";
 
 export function ImportRedcapButton({ className = "", btnStyle = "" }: { className?: string; btnStyle?: string }) {
   async function handleClick() {
     const url = `${ENDPOINTS.redcap}/?queryBy=ingest`;
 
-    const response = await fetch(url, { cache: "no-cache" }).catch((err) => console.log(err));
-    if (!response?.ok) {
-      console.log(`Failed to fetch ${url}: ${response?.status}`);
-    }
-    const json: Promise<{ data: any }> = await response?.json();
-    const data = (await json)?.data;
+    const promise = fetch(url, { cache: "no-cache" })
+      .catch((err) => console.log(err))
+      .then((response) => {
+        if (!response?.ok) {
+          throw `Failed to import Redcap records`;
+        } else {
+          return response ? response.json() : null;
+        }
+      })
+      .then((json) => {
+        if (json) {
+          console.log(json.data);
+        }
+        return `Imported Redcap records`;
+      });
 
-    console.log(data);
+    toast.promise(promise, {
+      loading: "Loading...",
+      success: (msg) => msg,
+      error: (msg) => msg,
+    });
   }
 
   return (
