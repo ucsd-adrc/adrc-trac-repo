@@ -30,24 +30,36 @@ exec="$script_dir/run-query.sh -asAdmin"
 
 # run the explicit changes first, then do upserting?
 if [ "$hasDate" = true ] ; then
-    migration_dir = "$script_dir/../migration/$date"
+    migration_dir="$script_dir/../migration/$date"
 
-    # Assumes glob sorts in order and only .sql files are in directory
-    for file in $migration_dir/structure/*; do
-        echo -e "\n$(basename $file)"
-        $exec -file $file
-        if [ $? -eq 1 ]; then
-            exit 1
+    if [ -d "$migration_dir" ]; then
+        # Assumes glob sorts in alphanumerical order
+        if [ -d "$migration_dir/structure" ]; then
+            for file in $migration_dir/structure/*.sql; do
+                echo -e "\n$(basename $file)"
+                $exec -file $file
+                if [ $? -eq 1 ]; then
+                    exit 1
+                fi
+            done
+        else
+            echo -e "\nmigration/$date/structure does not exist, skipped"
         fi
-    done
 
-    for file in $migration_dir/data/*; do
-        echo -e "\n$(basename $file)"
-        $exec -file $file
-        if [ $? -eq 1 ]; then
-            exit 1
+        if [ -d "$migration_dir/data" ]; then
+            for file in $migration_dir/data/*.sql; do
+                echo -e "\n$(basename $file)"
+                $exec -file $file
+                if [ $? -eq 1 ]; then
+                    exit 1
+                fi
+            done
+        else
+            echo -e "\nmigration/$date/data does not exist, skipped"
         fi
-    done
+    else
+        echo -e "\nmigration/$date does not exist"
+    fi
 fi
 
-$exec -file $script_dir/migration-scripts/combo_upsert.sql
+# $exec -file $script_dir/migration-scripts/combo_upsert.sql
