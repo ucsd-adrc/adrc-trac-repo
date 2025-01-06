@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { parseCookies, createSetCookieHeader } from "@/lib/cookies";
+import { ADUSER_DEFAULT, ADUSER_HEADER } from "./app/constants";
 
 // Function to extract ADUSERNAME from Shibboleth response
 async function extractADUser(response: Response): Promise<string> {
@@ -29,42 +30,56 @@ async function extractADUser(response: Response): Promise<string> {
 }
 
 async function logRequest(request: NextRequest) {
+    // Toggle verbosity of logging
+    const logHeaders = false;
+    const logCookies = false;
+    const logBody = false;
+
     // Extract request details
     const { method, url } = request;
     const headers = Object.fromEntries(request.headers.entries());
     const cookies = request.cookies.getAll(); // Fetch all cookies
 
-    // Try reading the body (if applicable)
-    let body = null;
-    if (method !== "GET" && method !== "HEAD") {
-        try {
-            body = await request.json(); // Parse JSON body
-        } catch (error) {
-            body = "Body not available or not JSON.";
-        }
-    }
+    // Conditionally log details
+    console.log(`\nIntercepting [${method}] to [${url}]`)
 
-    // Log all request details
-    console.log("Forwarded Request Details:");
-    console.log(JSON.stringify({ method, url, headers, cookies, body }, null, 2));
+    if (logHeaders) { console.log(JSON.stringify(headers)) }
+    if (logCookies) { console.log(JSON.stringify(cookies)) }
+    if (!logBody) { return }
+
+    let body = null;
+    try {
+        body = await request.json(); // Parse JSON body
+    } catch (error) {
+        body = await request.text();
+    }
+    console.log(`${JSON.stringify(body, null, 2)}\n`)
 }
 
-async function logResponse(response: NextResponse) {
+async function logResponse(response: Response) {
+    // Toggle verbosity of logging
+    const logHeaders = false;
+    const logBody = false;
+
+    // Extract response details
     const { url, status, statusText } = response;
     const headers = Object.fromEntries(response.headers.entries());
-    const cookies = response.cookies.getAll(); // Fetch all cookies
+    const cookies = response.headers.get('cookies'); // Fetch all cookies
+
+    // Conditionally log details
+    console.log(`\nIntercepting [${status}] for [${url}] [${statusText}]`)
+
+    if (logHeaders) { console.log(JSON.stringify(headers)) }
+    if (!logBody) { return }
 
     // Try reading the body (if applicable)
     let body = null;
     try {
-        body = await response.text(); // Parse body
+        body = await response.json(); // Parse JSON body
     } catch (error) {
-        body = "Could not parse body with response.text()";
+        body = await response.text();
     }
-
-    // Log all request details
-    console.log("Response Details:");
-    console.log(JSON.stringify({ url, status, statusText, headers, cookies, body }, null, 2));
+    console.log(`${JSON.stringify(body, null, 2)}\n`)
 }
 
 /**
@@ -81,20 +96,71 @@ async function logResponse(response: NextResponse) {
  * @param {NextRequest} request encapsulates the network request made
  * @returns
  */
-function resolveURL(request: NextRequest): string {
+function resolveURL(request: NextRequest): URL {
+    // Extract info
     const { pathname, searchParams } = new URL(request.url);
+
+    // Resolve new url components
     const base_url = request.url.includes("Shibboleth") ? "https://adrc-http" : process.env.SERVER_SIDE_FETCH_URL;
-    const resolved_url = `${base_url}${pathname.replace(/^\/api/, "")}?${searchParams}`;
-    console.log(
-        "middleware url resolution:",
-        JSON.stringify({ url: request.url, nextURL: request.nextUrl, resolved_url }),
-    );
-    return resolved_url;
+    const query_params = searchParams.size ? `?${searchParams}` : '';
+
+    // Build url from components
+    const resolved_url = `${base_url}${pathname.replace(/^\/api/, "")}${query_params}`
+
+    // Log for debugging
+    console.log(`\tResolved [${request.url}] to [${resolved_url}]`);
+
+    // Return the fully formed resolved url
+    return new URL(resolved_url);
 }
 
 export async function middleware(request: NextRequest) {
-    const { url } = request;
-    console.log("Intercepting request for:", url);
+    // ## Extract info from intercepted request
+    const { url, method, headers, cookies } = request;
+    let AdUser = cookies.get(ADUSER_HEADER)?.value || ADUSER_DEFAULT
+
+    // ## Log request for debugging
+    logRequest(request)
+    // console.log(`Checking if CA CERTS added: ${process.env.NODE_EXTRA_CA_CERTS}`);
+
+    // ## Modify request headers and resolve URL before sending to target
+    const modifiedHeaders = new Headers(request.headers)
+
+    modifiedHeaders.set('x-url', request.nextUrl.origin)
+    modifiedHeaders.set(ADUSER_HEADER, AdUser)
+    modifiedHeaders.set('Host', 'adrc-http')
+
+    const modifiedRequest = new NextRequest(resolveURL(request), {
+        method: request.method,
+        headers: modifiedHeaders,
+        body: request.body
+    })
+
+    // ## Reroute request to appropriate destination after processing
+    const response = await fetch(modifiedRequest)
+
+    // ## Log response for debugging
+    logResponse(response)
+
+    // ## Early exit unless handling additional processing for Shibboleth responses
+    if (!url.includes("Shibboleth")) { return response }
+
+    // ## Extract info from Shibboleth response
+    const body = await response.text();
+
+    // ## Modify Shibboleth response body and set cookies before sending back to host
+    const updatedBody = body.replace(/adrc-http/g, 'localhost/api')
+
+    return new NextResponse(updatedBody, {
+        status: response.status,
+        headers: response.headers
+    })
+}
+
+export async function old_middleware(request: NextRequest) {
+    const { url, method } = request;
+    const text = await request.text()
+    console.log(`\n\nIntercepting [${method}] request to [${url}] w/ body: \n${text}`);
 
     // 1. Retrieve ADUSERNAME from global cookies
     let X_aduser = request.cookies.get("X_aduser")?.value || "adrc_user";
@@ -120,15 +186,20 @@ export async function middleware(request: NextRequest) {
         console.log(JSON.stringify({ status, statusText, resp_url }));
         // logResponse(response);
 
+        if (url.includes("SAML2")) {
+            console.log("\n\n\nEncountered SAML2 response from IdP\n\n")
+            return response;
+        }
+
         // 3. Special handling Shibboleth requests:
         // - intercept and extract ADUser from response
         // - set the global cookie so all other requests will have access to ADUser
-        if (url.includes("Shibboleth")) {
+        if (url.includes("Shibboleth.sso/Session")) {
             const body = await response.text();
 
-            console.log(`Replacing ${body.search(/adrc-http/)} with localhost`)
+            console.log(`Replacing ${body.match(/adrc-http/)} with localhost`)
             const updatedBody = body.replace(/adrc-http/g, "localhost/api")
-            console.log(`Updated Shibboleth response: ${updatedBody}`)
+            // console.log(`Updated Shibboleth response: ${updatedBody}`)
             return new NextResponse(updatedBody, {
                 status: response.status,
                 headers: response.headers

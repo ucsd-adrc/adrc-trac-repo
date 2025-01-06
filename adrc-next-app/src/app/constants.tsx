@@ -7,6 +7,9 @@ const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL ?? BASE_URL;
 
+export const ADUSER_DEFAULT = "adrc_user";
+export const ADUSER_HEADER = "X_aduser";
+
 export const ENDPOINTS = {
   subjects: `${SERVER_URL}/subject`,
   med_records: `${BASE_URL}/med_record`,
