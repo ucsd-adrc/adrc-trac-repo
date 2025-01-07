@@ -28,4 +28,4 @@ ADD COLUMN agreements_last_reviewed DATE,
 -- ADD COLUMN education_potential                                         VARCHAR(255);
 
 ADD CONSTRAINT tbl_subject_name
-UNIQUE (first_name, middle_name, last_name, dob, id);
+UNIQUE (first_name, middle_name, last_name, dob);
