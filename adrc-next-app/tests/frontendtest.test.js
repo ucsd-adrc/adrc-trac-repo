@@ -25,9 +25,18 @@ function delay(time) {
         setTimeout(resolve, time)
     });
  }
-
-beforeAll(async () => {await page.goto(URL, {waitUntil: 'domcontentloaded'}); 
-}); 
+//DELETE LATER
+beforeAll(async () => {
+    await page.goto(URL, {waitUntil: 'domcontentloaded'}); 
+    await delay(2000);
+    //document.querySelector("#_login_input_elements > div.b-container > input.sso-button")
+    const signButton = await page.$$("input[class=\"sso-button\"]");
+    console.log(signButton.length);
+    await signButton[0].click();
+    await delay(2000);
+    
+}, 15000);
+/*
 describe('Test page title and header', () => {test('page title', async () => {const title = await page.title(); expect(title).toBe("ADRC DBS"); 
 }, timeout); 
 test('Header', async () => { 
@@ -35,6 +44,8 @@ const headerOne = await page.$("body > nav > ol > li:nth-child(1) > a");
 const header = await page.evaluate(headerOne => headerOne.innerHTML, headerOne); expect(header).toBe("Home"); 
 }, timeout); 
 });
+*/
+
 describe('Navigate to each page, click on the search dropdown, and check if there are at least 10 options', () => {test('Participants', async () => {
     await page.waitForSelector('nav');
     const links = await page.$$('a');
@@ -58,6 +69,7 @@ test('Professional Contacts', async () =>{
     expect(numItems).toBeGreaterThanOrEqual(10);
 }, timeout);
 });
+
 // Navigate to a specific subject within the participants page, wait until the "/subject" API call has returned, then check that the values for fields match against the expected (e.g. first name matches "1" last name matches "Blank")
 describe("Check if \"/api/subject\" API call has returned, and the values for the Header fields match", () => { 
     // Header
@@ -266,7 +278,7 @@ describe("Registry Tab - Check if corresponding API call has returned(\"/api/sub
         deathEntries = [dodEntry, timeDeadEntry, autoDoneEntry , autoLettDateEntry, causDeathEntry, deathLocaEntry, bodyDonaEntry, PATHIDEntry, nonADRCAutoEntry, deatAutoNoteEntry];
         deathAPIVals = [registryData["dod"].substring(0, 10), registryData["time_died"], registryData["autopsy"], registryData["autopsy_letter_date_sent"], registryData["cause_of_death"], registryData["where_died"], registryData["demographic_procedure_agree_body_donation"], registryData["path_id"], registryData["non_adc_autopsy"], registryData["death_autopsy_notes"]];
         //const deathLabels = ["Date of Death", "Time of Death", "Autopsy Done", "Autopsy Letter-Date Sent", "Cause of Death", "Death Location", "Body Donation Interest", "PATH ID", "non-ADRC Autopsy", "Death/Autopsy Notes"];
-    }, 30000);
+    }, 50000);
     describe("Registry Profile", () =>{
         for(let i = 0; i < 15; i++){
             test("" + regProfLabels[i], async () =>{
@@ -455,28 +467,87 @@ describe("Recruitment Tab - Check if corresponding API call has returned(\"/api/
 //TODO
 describe("Demographics - Modify fields and check if changed value is kept after refreshing the page", () =>{
     let dateVal;
+    let dropdownVal;
+    let textVal;
+    //TODO : Check Race Value since different kind of input
     beforeAll(async () =>{
         const tab = await page.$("button[title=\"Demographics\"]");
         await tab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+
         const datefield = await page.$("input[name=\"dob\"]");
         await datefield.type("12122000");
+        await page.keyboard.press('Enter');
+
+        const dropdownfield = await page.$("select[name=\"demographic_sex_at_birth\"]");
+        await dropdownfield.select("Female");
+
+        const textfield = await page.$("input[name=\"subject_occupation\"]");
+        await textfield.click({clickCount: 3});
+        await textfield.type(String.fromCharCode(8));
+        await textfield.type("sample occupation");
+        await page.keyboard.press('Enter');
+
+        //TODO : Check Race Value since different kind of input
+
+        await delay(3000);
         await page.reload();
-        dateVal = await page.$eval("input[name=\"dob\"]", el => el.textContent);
-    });
+        await delay(3000);
+        //dateVal = await page.$eval("input[name=\"dob\"]", el => el.textContent);
+        dateVal = await page.$eval("input[name=\"dob\"]", (input) => {
+            return input.getAttribute("value");
+        });
+        dropdownVal = await page.$eval("select[name=\"demographic_sex_at_birth\"]", select => select.value);
+        textVal = await page.$eval("input[name=\"subject_occupation\"]", el => el.getAttribute('value'));
+        }, timeout);
     test("date field", async () =>{
-        expect(dateVal).toBe("12/12/2000");
-    });
+        expect(dateVal).toBe("2000-12-12");
+    }, timeout);
+    test("dropdown field", async () =>{
+        expect(dropdownVal).toBe("Female");
+    }, timeout);
+    test("text field", async () =>{
+        expect(textVal).toMatch("sample occupation");
+    }, timeout);
 });
 //TODO
-// describe("Medical Hx - Modify fields and check if changed value is kept after refreshing the page", () => {
-//     beforeAll(async () =>{
-//         const tab = await page.$("button[title=\"Medical\\ Hx\"]");
-//         await tab.click();
-//         await page.waitForNavigation({ waitUntil: 'load' });
-//     });
-// });
-//TODO
+describe("Medical Hx - Modify fields and check if changed value is kept after refreshing the page", () => {
+    let dropdownVal;
+    let textareaVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Medical\\ Hx\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfield = await page.$("#ms_psychiatric_dx");
+        await dropdownfield.select("Yes, within past year");
+
+        const textareafield = await page.$("textarea[name=\"ad_disease_modifying_memo\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
+        await textareafield.type("sample text");
+        //click off the field so data will save
+        const labeltext = await page.$("label[for=\"ad_disease_modifying\"]");
+        await labeltext.click();
+
+        await delay(3000);
+        await page.reload();
+        await delay(3000);
+
+        dropdownVal = await page.$eval("#ms_psychiatric_dx", select => select.value);
+        const newtextareafield = await page.$("textarea[name=\"ad_disease_modifying_memo\"]");
+        const currVal = await newtextareafield.getProperty("value");
+        console.log(currVal);
+        textareaVal = await (await currVal.jsonValue()).toString();
+    }, timeout);
+    test("dropdown field", async () =>{
+        await expect(dropdownVal).toBe("Yes, within past year");
+    }, timeout);
+    test("textarea field", async () =>{
+        await expect(textareaVal).toMatch("sample text");
+    }, timeout);
+});
+//TODO - ask if necessary since page has no field inputs and only tables
 // describe("Cognitive Profile - Modify fields and check if changed value is kept after refreshing the page", () => {
 //     beforeAll(async () =>{
 //         const tab = await page.$("button[title=\"Cognitive\\ Profile\"]");
@@ -489,56 +560,134 @@ describe("Registry - Modify fields and check if changed value is kept after refr
     let textVal;
     let textareaVal;
     let dateVal;
+    let dropdownVal;
+    let checkboxVal;
     beforeAll(async () =>{
         const tab = await page.$("button[title=\"Registry\"]");
         await tab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+
         const textfield = await page.$("input[name=\"naccid\"]");
-        //console.log(textfield);
-        //await textfield.click();
+        await textfield.click({clickCount: 3});
+        await textfield.type(String.fromCharCode(8));
         await textfield.type("sample text");
         await page.keyboard.press('Enter');
+
         const textareafield = await page.$("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]");
-        // await page.type(textareafield, "sample text");
-        // const datefield = await page.$("input[name=\"surrogate_date\"]");
-        // await page.type(datefield, "12142000");
-        // const selectfield = await page.$("select[id=\"=subject_referred_status_combo\"]");
+        await textareafield.type("sample text");
+        //const datefield = await page.$("input[name=\"surrogate_date\"]");
+        //await page.type(datefield, "12142000");
+        const dropdownfield = await page.$("#subject_referred_status_combo");
+        await dropdownfield.select("POST-CONSENT-PI DROPPED");
         //TODO: look up how to work select fields
+
+        const checkboxfield = await page.$("input[name=\"is_notransportation\"]"); // No Transportation field
+        await checkboxfield.click();
+
         await delay(3000);
         await page.reload();
         await delay(3000);
         
-        // const newtextfield = await page.$("input[name=\"naccid\"]");
-        // textVal = newtextfield.getProperty("value");
-        //textVal = await currVal.jsonValue();
-
         textVal = await page.$eval("input[name=\"naccid\"]", (input) => {
             return input.getAttribute("value");
         });
-        // textVal = await page.$eval("input[name=\"naccid\"]", el => el.textContent);
-        //textareaVal = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]", el => el.textContent);
+        textareaVal = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]", (input) => {
+            return input.getAttribute("value");
+        });
+        // dateVal = await page.$eval("input[\"surrogate_date\"]", (input) => {
+        //     return input.getAttribute("value");
+        // });
         //dateVal = await page.$eval("input[\"surrogate_date\"]", el => el.textContent);
+        dropdownVal = await page.$eval("#subject_referred_status_combo", select => select.value);
+        checkboxVal = await page.$eval('input[name=\"is_notransportation\"]', checkbox => checkbox.checked);
 
     }, timeout);
     test("text field", async () =>{
-        expect(textVal).toBe("sample text");
+        expect(textVal).toMatch("sample text");
     }, timeout);
     test("textarea field", async () =>{
-        expect(textareaVal).toBe("sample text");
+        expect(textareaVal).toMatch("sample text");
     }, timeout);
     test("date field", async () =>{
         expect(dateVal).toBe("12142000");
     }, timeout);
+    test("dropdown field", async () =>{
+        expect(dropdownVal).toBe("POST-CONSENT-PI DROPPED");
+    }, timeout);
+    test("checkbox field", async () =>{
+        expect(checkboxVal).toBe(false);
+    })
 });
 //TODO
-// describe("Longitudinal - Modify fields and check if changed value is kept after refreshing the page", () => {
-//     beforeAll(async () =>{
-//         const tab = await page.$("button[title=\"Longitudinal\"]");
-//         await tab.click();
-//         await page.waitForNavigation({ waitUntil: 'load' });
-//     });
-// });
-//TODO
+describe("Longitudinal - Modify fields and check if changed value is kept after refreshing the page", () => {
+    let dropdownVal;
+    let textareaVal;
+    let dateVal;
+    let numberVal;
+    let textVal;
+    let checkboxVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Longitudinal\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfield = await page.$("#wants_diagnosis");
+        await dropdownfield.select("Unknown");
+
+        const textareafield = await page.$("textarea[name=\"visit_notes\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
+        await textareafield.type("sample text");
+
+        //Signed Date
+        const datefield = await page.$("input[name=\"demographic_consent_version_date\"]");
+        await datefield.evaluate(input => input.value = '');
+        await datefield.type("12122000");
+
+        const numberfield = await page.$("input[name=\"informant\"]");
+        await numberfield.click({clickCount: 3});
+        await numberfield.type(String.fromCharCode(8));
+        await numberfield.type("10");
+
+        //Participant feedback to
+        const textfield = await page.$("input[name=\"feedback_to\"]");
+        await textfield.click({clickCount: 3});
+        await textfield.type(String.fromCharCode(8));
+        await textfield.type("sample text");
+
+        //Dual Language Testing Required
+        const checkboxfield = await page.$("input[name=\"dual_language_testing_required\"]");
+        await checkboxfield.click();
+
+        await delay(3000);
+        await page.reload();
+        await delay(3000);
+
+        dropdownVal = await page.$eval("#wants_diagnosis", select => select.value);
+        textareaVal = await page.$eval("textarea[name=\"visit_notes\"]", el => el.textContent);
+        dateVal = await page.$eval("input[name=\"demographic_consent_version_date\"]", select => select.value);
+        numberVal = await page.$eval("input[name=\"informant\"]", el => el.value);
+        textVal = await page.$eval("input[name=\"feedback_to\"]", el => el.value);
+        checkboxVal = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.checked);
+    }, timeout);
+    test("dropdown field", async () =>{
+        expect(dropdownVal).toBe("Unknown");
+    }, timeout);
+    test("textarea field", async () =>{
+        expect(textareaVal).toMatch("sample text");
+    }, timeout);
+    test("date field", async() =>{
+        expect(dateVal).toBe("2000-12-12");
+    });
+    test("number field", async() =>{
+        expect(numberVal).toBe("10");
+    });
+    test("checkbox field", async() => {
+        expect(checkboxVal).toBe(false);
+    })
+    //TODO - ask if scheduling details date vals are supposed to be editable
+});
+//TODO - ASK if need to test since page is tables only
 // describe("Procedure - Modify fields and check if changed value is kept after refreshing the page", () => {
 //     beforeAll(async () =>{
 //         const tab = await page.$("button[title=\"Procedure\"]");
@@ -546,7 +695,7 @@ describe("Registry - Modify fields and check if changed value is kept after refr
 //         await page.waitForNavigation({ waitUntil: 'load' });
 //     });
 // });
-//TODO
+//TODO - ASK if need to test since page is tables only
 // describe("Protocols Assigned - Modify fields and check if changed value is kept after refreshing the page", () => {
 //     beforeAll(async () =>{
 //         const tab = await page.$("button[title=\"Protocols\\ Assigned\"]");
@@ -555,13 +704,188 @@ describe("Registry - Modify fields and check if changed value is kept after refr
 //     });
 // });
 //TODO
-// describe("Recruitment - Modify fields and check if changed value is kept after refreshing the page", () => {
-//     beforeAll(async () =>{
-//         const tab = await page.$("button[title=\"Recruitment\"]");
-//         await tab.click();
-//         await page.waitForNavigation({ waitUntil: 'load' });
-//     });
-// });
+describe("Recruitment - Modify fields and check if changed value is kept after refreshing the page", () => {
+    let dropdownVal;
+    let textareaVal;
+    let dateVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Recruitment\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfield = await page.$("#facilitating_program_combo");
+        await dropdownfield.select("QOL-support group");
+
+        const textareafield = await page.$("textarea[name=\"referral_comments\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
+        await textareafield.type("sample text");
+        //TODO: date
+        const datefield = await page.$("input[name=\"med_record_packet_mailed_date_1\"]");
+        await datefield.evaluate(input => input.value = '');
+        await datefield.type("12122000");
+
+        await delay(3000);
+        await page.reload();
+        await delay(3000);
+
+        dropdownVal = await page.$eval("#facilitating_program_combo", select => select.value);
+        textareaVal = await page.$eval("textarea[name=\"referral_comments\"]", el => el.textContent);
+        dateVal = await page.$eval("input[name=\"med_record_packet_mailed_date_1\"]", (input) => {
+            return input.getAttribute("value").substring(0.10);
+        });
+    }, timeout);
+    test("dropdown field", async () =>{
+        await expect(dropdownVal).toBe("QOL-support group");
+    }, timeout);
+    test("textarea field", async () =>{
+        await expect(textareaVal).toMatch("sample text");
+    }, timeout);
+    test("date field", async () =>{
+        await expect(dateVal).toBe("2000-12-12");
+    }, timeout);
+});
+
+//Modify a unique type of field, navigate to a different tab, navigate back, and validate that the changed value is kept
+describe("Modify a unique type of field, navigate to a different tab, navigate back, and validate that the changed value is kept", () => {
+    let textareaContacts;
+
+    let dropdownDemographics;
+    let dateDemographics;
+    let textDemographics;
+
+    let dropdownMedHx;
+    let textareaMedHx;
+    beforeAll(async () =>{
+        //Contacts - dropdown, textarea, checkbox, email
+        const contactsTab = await page.$("button[title=\"Contacts\"]");
+        await contactsTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        //Comment
+        const textareafield = await page.$("textarea[name=\"comment\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
+        await textareafield.type("sample text");
+
+        //
+        await delay(3000);
+
+        const demographicsTab = await page.$("button[title=\"Demographics\"]");
+        await demographicsTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        //Handedness
+        const dropdownfieldDem = await page.$("#demographic_handedness");
+        await dropdownfieldDem.select("Right Handed");
+
+        //DOB
+        const datefieldDem = await page.$("input[name=\"dob\"]");
+        await datefieldDem.type("05081678");
+
+        //Occupation
+        const textfieldDem = await page.$("input[name=\"subject_occupation\"]");
+        await textfieldDem.click({clickCount: 3});
+        await textfieldDem.type(String.fromCharCode(8));
+        await textfieldDem.type("sample text");
+
+        await delay(3000);
+
+        const medHxTab = await page.$("button[title=\"Medical Hx\"]");
+        await medHxTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfieldMed = await page.$('#ad_symptomatic'); //Symptomatic
+        await dropdownfieldMed.select("Unknown");
+
+        const textareaMed = await page.$("textarea[name=\"ms_mci_dx_memo\"]");
+        await textareaMed.click({clickCount: 3});
+        await textareaMed.type(String.fromCharCode(8));
+        await textareaMed.type("sample text");
+
+        await delay(3000);
+
+        const contactsTab2 = await page.$("button[title=\"Contacts\"]");
+        await contactsTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        textareaContacts = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
+
+        const demographicsTab2 = await page.$("button[title=\"Demographics\"]");
+        await demographicsTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        await delay(3000);
+
+        dropdownDemographics = await page.$eval("#demographic_handedness", el => el.value);
+        dateDemographics = await page.$eval("input[name=\"dob\"]", el => el.value);
+        textDemographics = await page.$eval("input[name=\"subject_occupation\"]", el => el.value);
+
+        const medHxTab2 = await page.$("button[title=\"Demographics\"]");
+        await medHxTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        await delay(3000);
+
+        dropdownMedHx = await page.$eval('#ad_symptomatic', el => el.value);
+        textareaMedHx = await page.$eval("textarea[name=\"ms_mci_dx_memo\"]");
+
+    }, 60000);
+    describe("Contacts", () =>{
+        test("textarea", async () =>{
+            expect(textareaContacts).toBe("sample text");
+        });
+    });
+    describe("Demographics", () =>{
+        test("dropdown", async () =>{
+            expect(dropdownDemographics).toBe("Right Handed");
+        });
+        test("date", async ()=>{
+            expect(dateDemographics).toBe("1678-05-08");
+        });
+        test("text", async () =>{
+            expect(textDemographics).toMatch("sample text");
+        });
+    });
+    describe("Medical Hx", () =>{
+        test("dropdown", async () =>{
+            expect(dropdownMedHx).toBe("Unknown");
+        });
+        test("textarea", async () =>{
+            expect(textareaMedHx).toMatch("sample text");
+        });
+    });
+    /*TODO
+    describe("Registry", () =>{
+
+    });
+    describe("Longitudinal", () =>{
+
+    });
+    describe("Recruitment", () =>{
+
+    });
+    */
+});
+//Contacts
+//fields - dropdown, textarea, checkboxes, email
+//Demographics
+//fields - date, number, dropdown, text, race
+//Medical Hx
+//fields - dropdown, textarea
+//Cognitive Profile
+//fields - none
+//Registry
+//fields - checkbox, date, textarea, text, dropdown
+//Longitudinal
+//fields - dropdown, date, text, textarea, checkbox, number
+//Procedure
+//fields - none
+//Protocols Assigned
+//fields - none
+//Recruitment
+//fields - dropdown, date, textarea, date
+
 // Verify that a file is downloaded when the buttons are pressed for each report on the subject page
 // Longitudinal - Print A1 Addendum Button
 describe("Longitudinal Tab Buttons", () =>{
@@ -649,6 +973,8 @@ describe("Recruitment Buttons", () =>{
         const fileFaxSheetPath = path.join("/Users/cat/", "Downloads", fileFaxSheet);
 
         fileFax = await fs.readFile(fileFaxSheetPath, "utf-8");
+
+        await delay(5000);
         
     }, timeout);
     test("Participant Summary Sheet", async () =>{

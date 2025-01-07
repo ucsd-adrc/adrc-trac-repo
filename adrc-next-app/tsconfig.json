@@ -32,5 +32,6 @@
     "src/app/(pages)/subjects/(med_record)/med_record.tsx",
     "**/*.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"],
+  "types": ["jest"]
 }

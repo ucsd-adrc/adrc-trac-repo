@@ -135,5 +135,15 @@ services:
     command: fix .
     volumes:
       - ./adrc-db/sql:/sql
+  tests:
+    image: registry.gitlab.com/sdsc-rds/client-repos/capchd:latest
+    volumes:
+      - ./adrc-next-app:/app
+    depends_on:
+     dev:
+        condition: service_started
+     web:
+        condition: service_started
 volumes:
   shib_data:
+  tests:
