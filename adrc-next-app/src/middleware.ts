@@ -149,7 +149,9 @@ export async function middleware(request: NextRequest) {
     const body = await response.text();
 
     // ## Modify Shibboleth response body and set cookies before sending back to host
-    const updatedBody = body.replace(/adrc-http/g, 'localhost/api')
+    const updatedBody = body.replace(/adrc-http/g, 'localhost')
+
+    console.log(body)
 
     return new NextResponse(updatedBody, {
         status: response.status,
