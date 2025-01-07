@@ -55,6 +55,7 @@ export const ENDPOINTS = {
   subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${BASE_URL}/qry_mailing_list`,
   mailing_list_hispanic: `${BASE_URL}/qry_mailing_list_hispanic`,
+  redcap: `${BASE_URL}/redcap_records`,
 } as const;
 
 export const COMBOS = {
