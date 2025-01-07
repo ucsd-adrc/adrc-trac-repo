@@ -34,26 +34,43 @@ if [ "$hasDate" = true ] ; then
 
     if [ -d "$migration_dir" ]; then
         # Assumes glob sorts in alphanumerical order
+        echo -e "\nDump sql queries started"
+        for file in $migration_dir/*.sql; do
+            [ -f "$file" ] || continue
+            echo -e "\n$(basename $file)"
+            $exec -file $file
+            if [ $? -eq 1 ]; then
+                exit 1
+            fi
+        done
+        echo -e "\nDump sql queries ended"
+
         if [ -d "$migration_dir/structure" ]; then
+            echo -e "\nStructure sql queries started"
             for file in $migration_dir/structure/*.sql; do
+                [ -f "$file" ] || continue
                 echo -e "\n$(basename $file)"
                 $exec -file $file
                 if [ $? -eq 1 ]; then
                     exit 1
                 fi
             done
+            echo -e "\nStructure sql queries ended"
         else
             echo -e "\nmigration/$date/structure does not exist, skipped"
         fi
 
         if [ -d "$migration_dir/data" ]; then
+            echo -e "\nData sql queries started"
             for file in $migration_dir/data/*.sql; do
+                [ -f "$file" ] || continue
                 echo -e "\n$(basename $file)"
                 $exec -file $file
                 if [ $? -eq 1 ]; then
                     exit 1
                 fi
             done
+            echo -e "\nData sql queries ended"
         else
             echo -e "\nmigration/$date/data does not exist, skipped"
         fi
