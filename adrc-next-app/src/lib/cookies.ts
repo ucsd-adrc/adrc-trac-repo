@@ -1,3 +1,5 @@
+import { RequestCookies } from "next/dist/compiled/@edge-runtime/cookies";
+
 export function parseCookies(cookieHeader?: string): Record<string, string> {
   const cookies: Record<string, string> = {};
   if (cookieHeader) {
@@ -41,4 +43,8 @@ export function createSetCookieHeader({
 
 export function deleteCookie(name: string, options: CookieOptions = {}): string {
   return createSetCookieHeader({ name, value: "", options: { ...options, maxAge: 0 } });
+}
+
+export function serializeCookies(cookies: RequestCookies): string {
+  return cookies.getAll().map(({ name, value }) => `${name}=${value}`).join('; ')
 }
