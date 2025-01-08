@@ -31,6 +31,10 @@ export default function Dropdown({
   alertMessage?: string;
   disabled?: boolean;
 }): React.JSX.Element {
+  const updatedValues = byID 
+    ? [...Object.keys(datalist), 0] 
+    : [...Object.values(datalist), ""];
+  const isValid = updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
   return (
@@ -39,6 +43,7 @@ export default function Dropdown({
         {labelPrompt}
       </label>
       <select
+        required
         name={labelName}
         id={labelName}
         disabled={isReadonlyTab || disabled}
@@ -51,13 +56,17 @@ export default function Dropdown({
           " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
-            : "")
+            : "") + 
+            (!isValid ? "border-red-500 bg-red-200" : "")
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
         value={byID ? Number(defaultValue) : defaultValue}
         onChange={onChange}
       >
+        <option selected={!defaultValue} disabled>
+          -- please select an option --
+        </option>
         {Object.entries(datalist).map(([id, val], _) => (
           <option key={id} value={byID ? Number(id) : val}>
             {val}
