@@ -25,16 +25,16 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
   );
 
   const comboTables = useMemo(() => [COMBOS.subject_language], []);
-
   const ENUM_COMBOS = useComboData(comboTables);
 
   useEffect(() => {
     (async () => {
-      const protoInfo = await getDataByID<ProtocolInfoData>(protocolId, ENDPOINTS.protocol_info, {
+      const protocolInfo = await getDataByID<ProtocolInfoData>(protocolId, ENDPOINTS.protocol_info, {
         ...DefaultProtocolInfoData,
         id: protocolId,
       });
-      setProtocolInfoData(protoInfo[0]);
+      console.log("Fetched Protocol Info:", protocolInfo[0]);
+      setProtocolInfoData(protocolInfo[0]);
     })();
   }, [protocolId, setProtocolInfoData]);
 

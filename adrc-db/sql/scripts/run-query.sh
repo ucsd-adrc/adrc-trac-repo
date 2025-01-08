@@ -81,7 +81,13 @@ fi
 #   -(i)nteractive:         specify an executable to run (/bin/bash to interpret command)
 #   -(c)ommand:             see above. pipes query into psql shell
 if [ -n "$file" ] ; then
-    cat $file | docker exec -i adrc-sql /bin/bash -c "$sql_cmd"
+    output=$(cat $file | docker exec -i adrc-sql /bin/bash -c "$sql_cmd" 2>&1)
+    if [[ "$output" == *"ERROR"* ]]; then
+        echo "$output"
+        exit 1
+    else
+        echo "$output"
+    fi
 else
     while IFS= read -r query || [ -n "$query" ]; do
         if [ "$asJson" = true ] ; then
