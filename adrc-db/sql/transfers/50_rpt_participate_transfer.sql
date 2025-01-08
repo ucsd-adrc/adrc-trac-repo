@@ -21,17 +21,6 @@ SET
     demographic_procedure_agree_consent_pet_imaging_con = 'Yes'
 WHERE id = 101;
 
-INSERT INTO adrc.tbl_subject (
-    first_name,
-    last_name,
-    adrc_long_id
-)
-VALUES (
-    'John',
-    'Doe',
-    1
-);
-
 INSERT INTO adrc.tbl_subject_contacts (
     subject_id,
     contact_type,
