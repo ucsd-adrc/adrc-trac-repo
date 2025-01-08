@@ -756,6 +756,23 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
 
     let dropdownMedHx;
     let textareaMedHx;
+
+    let checkboxReg;
+    let dateReg;
+    let textareaReg;
+    let textReg;
+    let dropdownReg;
+
+    let dropdownLong;
+    let dateLong;
+    let textareaLong;
+    let textLong;
+    let numberLong;
+    let checkboxLong;
+
+    let dropdownRecruit;
+    let textareaRecruit;
+    let dateRecruit;
     beforeAll(async () =>{
         //Contacts - dropdown, textarea, checkbox, email
         const contactsTab = await page.$("button[title=\"Contacts\"]");
@@ -805,6 +822,61 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
 
         await delay(3000);
 
+        const regTab = await page.$("button[title=\"Registry\"]");
+        await regTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const checkboxfieldReg = await page.$("input[name=\"is_homebound\"]");
+        await checkboxfieldReg.click();
+        const datefieldReg = await page.$("input[name=\"autopsy_letter_date_sent\"]");
+        await datefieldReg.type("08101997");
+        const textareafieldReg = await page.$("input[name=\"demographic_procedure_agree_consent_imaging_note\"]");
+        await textareafieldReg.click({clickCount: 3});
+        await textareafieldReg.type(String.fromCharCode(8));
+        await textareafieldReg.type("sample text");
+        const textfieldReg = await page.$("input[name=\"surrogate_name\"]");
+        await textfieldReg.click({clickCount: 3});
+        await textfieldReg.type(String.fromCharCode(8));
+        await textfieldReg.type("sample text");
+        const dropdownfieldReg = await page.$("#surrogate_name");
+        await dropdownfieldReg.select("Maybe");
+
+        const longTab = await page.$("button[title=\"Longitudinal\"]");
+        await longTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfieldLong = await page.$("#downs_module_needed");
+        await dropdownfieldLong.select("Yes");
+        const datefieldLong = await page.$("input[name=\"demographic_consent_version_date\"]");
+        await datefieldLong.type("08101997");
+        const textareafieldLong = await page.$("textarea[name=\"visit_notes\"]");
+        await textareafieldLong.click({clickCount: 3});
+        await textareafieldLong.type(String.fromCharCode(8));
+        await textareafieldLong.type("text sample");
+        const textfieldLong = await page.$("input[name=\"adrc_year\"]");
+        await textfieldLong.click({clickCount: 3});
+        await textfieldLong.type(String.fromCharCode(8));
+        await textfieldLong.type("text sample");
+        const numberfieldLong = await page.$("input[name=\"informant\"]");
+        await numberfieldLong.click({clickCount: 3});
+        await numberfieldLong.type(String.fromCharCode(8));
+        await numberfieldLong.type("100");
+        const checkboxfieldLong = await page.$("input[name=\"dual_language_testing_required\"]");
+        await checkboxfieldLong.click();
+
+        const recruitmentTab = await page.$("button[title=\"Recruitment\"]");
+        await recruitmentTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfieldRec = await page.$("#facilitating_program_combo");
+        await dropdownfieldRec.select("Memory Screening - La Jolla");
+        const textareafieldRec = await page.$("textarea[name=\"comments\"]");
+        await textareafieldRec.click({clickCount: 3});
+        await textareafieldRec.type(String.fromCharCode(8));
+        await textareafieldRec.type("sample text");
+        const datefieldRec = await page.$("input[name=\"med_record_enrollment_status_send_date\"]");
+        await datefieldRec.type("08101997");
+
         const contactsTab2 = await page.$("button[title=\"Contacts\"]");
         await contactsTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
@@ -821,14 +893,43 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         dateDemographics = await page.$eval("input[name=\"dob\"]", el => el.value);
         textDemographics = await page.$eval("input[name=\"subject_occupation\"]", el => el.value);
 
-        const medHxTab2 = await page.$("button[title=\"Demographics\"]");
+        const medHxTab2 = await page.$("button[title=\"Medical Hx\"]");
         await medHxTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
 
         await delay(3000);
 
         dropdownMedHx = await page.$eval('#ad_symptomatic', el => el.value);
-        textareaMedHx = await page.$eval("textarea[name=\"ms_mci_dx_memo\"]");
+        textareaMedHx = await page.$eval("textarea[name=\"ms_mci_dx_memo\"]", el => el.value);
+
+        const regTab2 = await page.$("button[title=\"Registry\"]");
+        await regTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        checkboxReg = await page.$eval("input[name=\"is_homebound\"]", el => el.value);
+        dateReg = await page.$eval("input[name=\"autopsy_letter_date_sent\"]", el => el.value);
+        textareaReg = await page.$eval("input[name=\"demographic_procedure_agree_consent_imaging_note\"]", el => el.value);
+        textReg = await page.$eval("input[name=\"surrogate_name\"]", el => el.value);
+        dropdownReg = await page.$eval("#surrogate_name", el => el.value);
+
+        const longTab2 = await page.$("button[title=\"Longitudinal\"]");
+        await longTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        dropdownLong = await page.$eval("#downs_module_needed", el => el.value);
+        dateLong = await page.$eval("input[name=\"demographic_consent_version_date\"]", el => el.value);
+        textareaLong = await page.$eval("textarea[name=\"visit_notes\"]", el => el.value);
+        textLong = await page.$eval("input[name=\"adrc_year\"]", el => el.value);
+        numberLong = await page.$eval("input[name=\"informant\"]", el=> el.value);
+        checkboxLong = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.value);
+
+        const recruitmentTab2 = await page.$("button[title=\"Recruitment\"]");
+        await recruitmentTab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        dropdownRecruit = await page.$eval("#facilitating_program_combo", el => el.value);
+        textareaRecruit = await page.$eval("textarea[name=\"comments\"]", el => el.value);
+        dateRecruit = await page.$eval("input[name=\"med_record_enrollment_status_send_date\"]", el => el.value);
 
     }, 60000);
     describe("Contacts", () =>{
@@ -855,17 +956,55 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
             expect(textareaMedHx).toMatch("sample text");
         });
     });
-    /*TODO
     describe("Registry", () =>{
-
+        test("checkbox", async () =>{
+            expect(checkboxReg).toBe(false);
+        });
+        test("date", async () =>{
+            expect(dateReg).toBe("1997-08-10");
+        });
+        test("textarea", async () =>{
+            expect(textareaReg).toMatch("sample text");
+        });
+        test("text", async () =>{
+            expect(textReg).toMatch("sample text");
+        });
+        test("dropdown", async () =>{
+            expect(dropdownReg).toBe("Maybe");
+        });
     });
     describe("Longitudinal", () =>{
+        test("dropdown", async () =>{
+            expect(dropdownLong).toBe("Yes");
+        });
+        test("date", async () =>{
+            expect(dateLong).toBe("1997-08-10");
+        });
+        test("textarea", async () =>{
+            expect(textareaLong).toMatch("text sample");
+        });
+        test("text", async () =>{
+            expect(textLong).toMatch("text sample");
+        });
+        test("number", async () =>{
+            expect(numberLong).toMatch("100");
+        });
+        test("checkbox", async () =>{
+            expect(checkboxLong).toBe(false);
+        });
 
     });
     describe("Recruitment", () =>{
-
+        test("dropodown", async () =>{
+            expect(dropdownRecruit).toBe("Memory Screening - La Jolla");
+        });
+        test("textarea", async () =>{
+            expect(textareaRecruit).toMatch("sample text");
+        });
+        test("date", async () =>{
+            expect(dateRecruit).toBe("1997-08-10")
+        })
     });
-    */
 });
 //Contacts
 //fields - dropdown, textarea, checkboxes, email
