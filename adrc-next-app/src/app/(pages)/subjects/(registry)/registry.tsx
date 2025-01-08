@@ -210,11 +210,11 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex flex-1 grid-flow-row flex-row"
           />
           <Dropdown
-            labelName="demographic_study_partner"
+            labelName="demographic_consent_caregiver"
             labelPrompt="If caregiver, agreed to contact for caregiver study"
             labelStyles="w-[10rem] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-            defaultValue={registryData.demographic_study_partner}
+            defaultValue={registryData.demographic_consent_caregiver}
             inputStyles="w-[9rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"

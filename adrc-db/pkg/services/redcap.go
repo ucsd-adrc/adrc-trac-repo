@@ -11,9 +11,11 @@ import (
 	"time"
 )
 
-func RedcapGetRecords(last_modified string) ([]byte, error) {
+func RedcapGetRecords(last_modified string, survey_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
+	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
+	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
@@ -29,14 +31,12 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
-		"token":                  "token",
+		"token":                  registry_token,
 		"content":                "record",
 		"action":                 "export",
 		"format":                 "json",
 		"type":                   "flat",
 		"csvDelimiter":           "",
-		"fields[0]":              "record_id",
-		"forms[0]":               "shileymarcos_adrc_registry_questionnaire",
 		"rawOrLabel":             "label",
 		"rawOrLabelHeaders":      "raw",
 		"exportCheckboxLabel":    "false",
@@ -45,6 +45,11 @@ func RedcapGetRecords(last_modified string) ([]byte, error) {
 		"returnFormat":           "json",
 		"filterLogic":            "[shileymarcos_adrc_registry_questionnaire_complete] = \"2\"",
 		"dateRangeBegin":         formattedTime,
+	}
+	if survey_type == "screening" {
+		requestData["token"] = screening_token
+		requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
+		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
 
 	// Convert the map to form
