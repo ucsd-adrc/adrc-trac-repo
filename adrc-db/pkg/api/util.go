@@ -202,6 +202,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	redcapClient := db.NewRedcapRecordsClient(msClient)
 	redcapRecordsHandler := NewRedcapRecordsHandler(redcapClient, validate)
 
+	adrccontactClient := db.NewAdrccontactClient(msClient)
+	AdrccontactHandler := NewAdrccontactHandler(adrccontactClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -513,6 +516,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /Participant
 	r.Route(ParticipantRoute, func(r chi.Router) {
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
+	})
+
+	// Route for endpoint: /ADRCCONTACT
+	r.Route(AdrccontactRoute, func(r chi.Router) {
+		r.Get("/{id}", AdrccontactHandler.GetAdrccontact)
 	})
 
 	// Route for various query endpoints (starts with /qry_)
