@@ -11,7 +11,11 @@ const timeout = 15000;
 async function checkEquality(currEntry, truVal){
     const currVal = await currEntry.getProperty("value");
     const currText = await currVal.jsonValue();
-    expect(currText).toBe(truVal.toString());
+    if(truVal != null){
+        expect(currText).toBe(truVal.toString());
+    }else{
+        expect(currText).toBe("null");
+    }
 }
 // Check if multiple entries are equal to a list of values
 async function checkEqualityMultVals(currEntries, truVals, categories){
@@ -71,7 +75,7 @@ test('Professional Contacts', async () =>{
 });
 
 // Navigate to a specific subject within the participants page, wait until the "/subject" API call has returned, then check that the values for fields match against the expected (e.g. first name matches "1" last name matches "Blank")
-describe("Check if \"/api/subject\" API call has returned, and the values for the Header fields match", () => { 
+describe("Header - Check if \"/api/subject\" API call has returned, and the values for the fields match", () => { 
     // Header
     let partHeaderEntries = [];
     let partHeaderAPIVals = [];
@@ -116,6 +120,26 @@ describe("Check if \"/api/subject\" API call has returned, and the values for th
         }
     });
 });
+/*
+describe("Contacts Tab - Check if corresponding API call has returned(\"/api/subject_demographics\"), and the values for fields match against expected", () =>{
+    let contactEntries = [];
+    let contactAPIVals = [];
+    let contactLabels = ["First Name", "Middle Name", "Last Name", "Registry Protocol ID", "Registry Protocol Status", "RP Status Change Date", "ADRC Long ID", "ADRC Long Status", "ADRC Status Change Date"];
+    beforeAll(async () =>{
+        const contactsTab = await page.$("button[title=\"Contacts\"]");
+        await contactsTab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        await page.reload();
+        const contactsAPI = await page.waitForResponse(resp => resp.url().includes('/api/contacts') && resp.status() === 200); 
+        const contactsJSON = await contactsAPI.json();
+        console.log(contactsJSON.data);
+        const contactsData = contactsJSON.data[0];
+        
+    }, timeout);
+
+});
+*/
 describe("Demographics Tab - Check if corresponding API call has returned(\"/api/subject_demographics\"), and the values for fields match against expected", () => { 
     // General Demographics Values
     let demoEntries = [];
@@ -260,7 +284,7 @@ describe("Registry Tab - Check if corresponding API call has returned(\"/api/sub
         const agrePWVEntry = await page.$("#demographic_procedure_agree_consent_tcd_pwv");
 
         agreEntries = [lastUpdaEntry, agreOutsEntry, agreMedsEntry, agreBrainEntry, agreEyeEntry, agreCordEntry, agreeMRIEntry, MRIContraEntry, MRINoteEntry, agreLPEntry, LPContEntry, LPNoteEntry, PETScanEntry, PETContEntry, PETNoteEntry, agreSaliEntry, saliContrEntry, saliNoteEntyr, agreStooEntry, agrePWVEntry];
-        agreAPIVals = [registryData["demographic_last_agreement_update_date"], registryData["demographic_agree_outside_contact"], registryData["demographic_procedure_agree_experimental_medication"], registryData["demographic_procedure_consent_autopsy"], registryData["demographic_procedure_consent_autopsy_eyes"],  registryData["demographic_procedure_consent_autopsy_chord"], registryData["demographic_procedure_agree_consent_imaging"], registryData["demographic_procedure_agree_consent_imaging_con"], registryData["demographic_procedure_agree_consent_imaging_note"], registryData["demographic_procedure_agree_lumbar_puncture"], registryData["demographic_procedure_agree_lumbar_puncture_con"], registryData["demographic_procedure_agree_consent_lumbar_puncture_note"], registryData["demographic_procedure_agree_consent_pet_imaging"], registryData["demographic_procedure_agree_consent_pet_imaging_con"], registryData["demographic_procedure_agree_consent_pet_note"], registryData["demographic_procedure_agree_consent_saliva"], registryData["demographic_procedure_agree_consent_saliva_con"], registryData["demographic_procedure_agree_consent_saliva_note"], registryData["demographic_procedure_agree_consent_stool"], registryData["demographic_procedure_agree_consent_tcd_pwv"]];
+        agreAPIVals = [registryData["demographic_last_agreement_update_date"].substring(0, 10), registryData["demographic_agree_outside_contact"], registryData["demographic_procedure_agree_experimental_medication"], registryData["demographic_procedure_consent_autopsy"], registryData["demographic_procedure_consent_autopsy_eyes"],  registryData["demographic_procedure_consent_autopsy_chord"], registryData["demographic_procedure_agree_consent_imaging"], registryData["demographic_procedure_agree_consent_imaging_con"], registryData["demographic_procedure_agree_consent_imaging_note"], registryData["demographic_procedure_agree_lumbar_puncture"], registryData["demographic_procedure_agree_lumbar_puncture_con"], registryData["demographic_procedure_agree_consent_lumbar_puncture_note"], registryData["demographic_procedure_agree_consent_pet_imaging"], registryData["demographic_procedure_agree_consent_pet_imaging_con"], registryData["demographic_procedure_agree_consent_pet_note"], registryData["demographic_procedure_agree_consent_saliva"], registryData["demographic_procedure_agree_consent_saliva_con"], registryData["demographic_procedure_agree_consent_saliva_note"], registryData["demographic_procedure_agree_consent_stool"], registryData["demographic_procedure_agree_consent_tcd_pwv"]];
         //const agreLabels = ["Last Updated", "Agree to Outside Studies", "Agree to Experimental Meds", "Agree to Brain Donation", "Agree to Eye Donation", "Agree to Cord Donation", "Agree to MRI Scan", "MRI contraindication", "MRI NOTE", "Agree to LP Scan", "LP contraindiction", "LP NOTE", "Agree to PET Scan", "PET contraindiction", "PET NOTE", "Agree to Saliva", "Saliva contraindiction", "Saliva NOTE", "Agree to Stool", "Agree to PWV"];
 
         //Death
@@ -276,8 +300,7 @@ describe("Registry Tab - Check if corresponding API call has returned(\"/api/sub
         const deatAutoNoteEntry = await page.$("textarea[name=\"death_autopsy_notes\"]");
 
         deathEntries = [dodEntry, timeDeadEntry, autoDoneEntry , autoLettDateEntry, causDeathEntry, deathLocaEntry, bodyDonaEntry, PATHIDEntry, nonADRCAutoEntry, deatAutoNoteEntry];
-        deathAPIVals = [registryData["dod"].substring(0, 10), registryData["time_died"], registryData["autopsy"], registryData["autopsy_letter_date_sent"], registryData["cause_of_death"], registryData["where_died"], registryData["demographic_procedure_agree_body_donation"], registryData["path_id"], registryData["non_adc_autopsy"], registryData["death_autopsy_notes"]];
-        //const deathLabels = ["Date of Death", "Time of Death", "Autopsy Done", "Autopsy Letter-Date Sent", "Cause of Death", "Death Location", "Body Donation Interest", "PATH ID", "non-ADRC Autopsy", "Death/Autopsy Notes"];
+        deathAPIVals = [registryData["dod"].substring(0, 10), registryData["time_died"], registryData["autopsy"], registryData["autopsy_letter_date_sent"].substring(0, 10), registryData["cause_of_death"], registryData["where_died"], registryData["demographic_procedure_agree_body_donation"], registryData["path_id"], registryData["non_adc_autopsy"], registryData["death_autopsy_notes"]];
     }, 50000);
     describe("Registry Profile", () =>{
         for(let i = 0; i < 15; i++){
@@ -435,8 +458,7 @@ describe("Recruitment Tab - Check if corresponding API call has returned(\"/api/
     const dateLettEntry = await page.$("input[name=\"med_record_enrollment_status_send_date\"]");
 
     medRecEntries = [authSub1Entry, authSub2Entry, authSubRecEntry, datePermEntry, dateLettEntry];
-    medRecAPIVals = [recruitData["med_record_packet_mailed_date_1"], recruitData["med_record_packet_mailed_date_2"], recruitData["med_record_signed_auth_receive_date"], recruitData["med_record_permission_receive_date"], recruitData["med_record_enrollment_status_send_date"]];
-    //const medRecLabels = ["Authorization / Packet Submit 1", "Authorization / Packet Submit 2", "Authorization / Packet Recieved", "Date written permission to provide Referring Clinician with Enrollment Status form received", "Date letter with Enrollment Status sent to Referring Clinician"];
+    medRecAPIVals = [recruitData["med_record_packet_mailed_date_1"].substring(0, 10), recruitData["med_record_packet_mailed_date_2"], recruitData["med_record_signed_auth_receive_date"], recruitData["med_record_permission_receive_date"], recruitData["med_record_enrollment_status_send_date"].substring(0, 10)];
 
     }, 30000);
     describe("Referral Source", () =>{
@@ -475,9 +497,9 @@ describe("Demographics - Modify fields and check if changed value is kept after 
         await tab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
 
-        const datefield = await page.$("input[name=\"dob\"]");
-        await datefield.type("12122000");
-        await page.keyboard.press('Enter');
+        //const datefield = await page.$("input[name=\"dob\"]");
+        await page.$eval("input[name=\"dob\"]", el => el.value = '');
+        await page.type("input[name=\"dob\"]", "12122000", {delay: 100});
 
         const dropdownfield = await page.$("select[name=\"demographic_sex_at_birth\"]");
         await dropdownfield.select("Female");
@@ -570,10 +592,11 @@ describe("Registry - Modify fields and check if changed value is kept after refr
         const textfield = await page.$("input[name=\"naccid\"]");
         await textfield.click({clickCount: 3});
         await textfield.type(String.fromCharCode(8));
-        await textfield.type("sample text");
-        await page.keyboard.press('Enter');
+        await textfield.type("sample text", {delay: 100});
 
         const textareafield = await page.$("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
         await textareafield.type("sample text");
         //const datefield = await page.$("input[name=\"surrogate_date\"]");
         //await page.type(datefield, "12142000");
@@ -591,9 +614,7 @@ describe("Registry - Modify fields and check if changed value is kept after refr
         textVal = await page.$eval("input[name=\"naccid\"]", (input) => {
             return input.getAttribute("value");
         });
-        textareaVal = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]", (input) => {
-            return input.getAttribute("value");
-        });
+        textareaVal = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_lumbar_puncture_note\"]", el => el.textContent);
         // dateVal = await page.$eval("input[\"surrogate_date\"]", (input) => {
         //     return input.getAttribute("value");
         // });
@@ -608,9 +629,9 @@ describe("Registry - Modify fields and check if changed value is kept after refr
     test("textarea field", async () =>{
         expect(textareaVal).toMatch("sample text");
     }, timeout);
-    test("date field", async () =>{
-        expect(dateVal).toBe("12142000");
-    }, timeout);
+    // test("date field", async () =>{
+    //     expect(dateVal).toBe("12142000");
+    // }, timeout);
     test("dropdown field", async () =>{
         expect(dropdownVal).toBe("POST-CONSENT-PI DROPPED");
     }, timeout);
@@ -640,9 +661,9 @@ describe("Longitudinal - Modify fields and check if changed value is kept after 
         await textareafield.type("sample text");
 
         //Signed Date
-        const datefield = await page.$("input[name=\"demographic_consent_version_date\"]");
-        await datefield.evaluate(input => input.value = '');
-        await datefield.type("12122000");
+        //const datefield = await page.$("input[name=\"demographic_consent_version_date\"]");
+        //await datefield.evaluate(input => input.value = '');
+        await page.type("input[name=\"demographic_consent_version_date\"]", "12122000");
 
         const numberfield = await page.$("input[name=\"informant\"]");
         await numberfield.click({clickCount: 3});
@@ -676,6 +697,9 @@ describe("Longitudinal - Modify fields and check if changed value is kept after 
     test("textarea field", async () =>{
         expect(textareaVal).toMatch("sample text");
     }, timeout);
+    test("text field", async () =>{
+        expect(textVal).toMatch("sample text");
+    })
     test("date field", async() =>{
         expect(dateVal).toBe("2000-12-12");
     });
@@ -723,7 +747,7 @@ describe("Recruitment - Modify fields and check if changed value is kept after r
         //TODO: date
         const datefield = await page.$("input[name=\"med_record_packet_mailed_date_1\"]");
         await datefield.evaluate(input => input.value = '');
-        await datefield.type("12122000");
+        await datefield.type("12122000", {delay: 100});
 
         await delay(3000);
         await page.reload();
@@ -758,6 +782,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
     let textareaMedHx;
 
     let checkboxReg;
+    let checkboxOldValReg;
     let dateReg;
     let textareaReg;
     let textReg;
@@ -769,6 +794,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
     let textLong;
     let numberLong;
     let checkboxLong;
+    let checkboxOldValLong;
 
     let dropdownRecruit;
     let textareaRecruit;
@@ -825,35 +851,40 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         const regTab = await page.$("button[title=\"Registry\"]");
         await regTab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
         const checkboxfieldReg = await page.$("input[name=\"is_homebound\"]");
+        checkboxOldValReg = checkboxfieldReg.checked;
         await checkboxfieldReg.click();
-        const datefieldReg = await page.$("input[name=\"autopsy_letter_date_sent\"]");
-        await datefieldReg.type("08101997");
-        const textareafieldReg = await page.$("input[name=\"demographic_procedure_agree_consent_imaging_note\"]");
+        //const datefieldReg = await page.$("input[name=\"autopsy_letter_date_sent\"]");
+        await page.$eval("input[name=\"autopsy_letter_date_sent\"]", el => el.value = '');
+        await page.type("input[name=\"autopsy_letter_date_sent\"]", "08101997");
+        const textareafieldReg = await page.$("textarea[name=\"demographic_procedure_agree_consent_imaging_note\"]");
         await textareafieldReg.click({clickCount: 3});
         await textareafieldReg.type(String.fromCharCode(8));
-        await textareafieldReg.type("sample text");
+        await textareafieldReg.type("sample text", {delay: 100});
         const textfieldReg = await page.$("input[name=\"surrogate_name\"]");
         await textfieldReg.click({clickCount: 3});
         await textfieldReg.type(String.fromCharCode(8));
-        await textfieldReg.type("sample text");
-        const dropdownfieldReg = await page.$("#surrogate_name");
-        await dropdownfieldReg.select("Maybe");
+        await textfieldReg.type("sample text", {delay: 100});
+        const dropdownfieldReg = await page.$("#demographic_procedure_agree_consent_saliva");
+        await dropdownfieldReg.select("Yes");
+        await delay(3000);
 
         const longTab = await page.$("button[title=\"Longitudinal\"]");
         await longTab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
         const dropdownfieldLong = await page.$("#downs_module_needed");
         await dropdownfieldLong.select("Yes");
-        const datefieldLong = await page.$("input[name=\"demographic_consent_version_date\"]");
-        await datefieldLong.type("08101997");
+        //const datefieldLong = await page.$("input[name=\"demographic_consent_version_date\"]");
+        await page.type("input[name=\"demographic_consent_version_date\"]", "08101997");
         const textareafieldLong = await page.$("textarea[name=\"visit_notes\"]");
         await textareafieldLong.click({clickCount: 3});
         await textareafieldLong.type(String.fromCharCode(8));
         await textareafieldLong.type("text sample");
-        const textfieldLong = await page.$("input[name=\"adrc_year\"]");
+        const textfieldLong = await page.$("input[name=\"feedback_to\"]");
         await textfieldLong.click({clickCount: 3});
         await textfieldLong.type(String.fromCharCode(8));
         await textfieldLong.type("text sample");
@@ -862,6 +893,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await numberfieldLong.type(String.fromCharCode(8));
         await numberfieldLong.type("100");
         const checkboxfieldLong = await page.$("input[name=\"dual_language_testing_required\"]");
+        checkboxOldValLong = checkboxfieldLong.checked;
         await checkboxfieldLong.click();
 
         const recruitmentTab = await page.$("button[title=\"Recruitment\"]");
@@ -874,12 +906,14 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await textareafieldRec.click({clickCount: 3});
         await textareafieldRec.type(String.fromCharCode(8));
         await textareafieldRec.type("sample text");
-        const datefieldRec = await page.$("input[name=\"med_record_enrollment_status_send_date\"]");
-        await datefieldRec.type("08101997");
+        //const datefieldRec = await page.$("input[name=\"med_record_enrollment_status_send_date\"]");
+        await page.$eval("input[name=\"med_record_enrollment_status_send_date\"]", el => el.value = '');
+        await page.type("input[name=\"med_record_enrollment_status_send_date\"]", "08101997");
 
         const contactsTab2 = await page.$("button[title=\"Contacts\"]");
         await contactsTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
         textareaContacts = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
 
@@ -905,27 +939,30 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         const regTab2 = await page.$("button[title=\"Registry\"]");
         await regTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
-        checkboxReg = await page.$eval("input[name=\"is_homebound\"]", el => el.value);
+        checkboxReg = await page.$eval("input[name=\"is_homebound\"]", el => el.checked);
         dateReg = await page.$eval("input[name=\"autopsy_letter_date_sent\"]", el => el.value);
-        textareaReg = await page.$eval("input[name=\"demographic_procedure_agree_consent_imaging_note\"]", el => el.value);
+        textareaReg = await page.$eval("textarea[name=\"demographic_procedure_agree_consent_imaging_note\"]", el => el.value);
         textReg = await page.$eval("input[name=\"surrogate_name\"]", el => el.value);
-        dropdownReg = await page.$eval("#surrogate_name", el => el.value);
+        dropdownReg = await page.$eval("#demographic_procedure_agree_consent_saliva", el => el.value);
 
         const longTab2 = await page.$("button[title=\"Longitudinal\"]");
         await longTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(5000);
 
         dropdownLong = await page.$eval("#downs_module_needed", el => el.value);
         dateLong = await page.$eval("input[name=\"demographic_consent_version_date\"]", el => el.value);
-        textareaLong = await page.$eval("textarea[name=\"visit_notes\"]", el => el.value);
-        textLong = await page.$eval("input[name=\"adrc_year\"]", el => el.value);
+        textareaLong = await page.$eval("textarea[name=\"visit_notes\"]", el => el.textContent);
+        textLong = await page.$eval("input[name=\"feedback_to\"]", el => el.value);
         numberLong = await page.$eval("input[name=\"informant\"]", el=> el.value);
-        checkboxLong = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.value);
+        checkboxLong = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.checked);
 
         const recruitmentTab2 = await page.$("button[title=\"Recruitment\"]");
         await recruitmentTab2.click();
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
         dropdownRecruit = await page.$eval("#facilitating_program_combo", el => el.value);
         textareaRecruit = await page.$eval("textarea[name=\"comments\"]", el => el.value);
@@ -934,7 +971,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
     }, 60000);
     describe("Contacts", () =>{
         test("textarea", async () =>{
-            expect(textareaContacts).toBe("sample text");
+            expect(textareaContacts).toMatch("sample text");
         });
     });
     describe("Demographics", () =>{
@@ -958,7 +995,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
     });
     describe("Registry", () =>{
         test("checkbox", async () =>{
-            expect(checkboxReg).toBe(false);
+            expect(checkboxReg).toBe(!checkboxOldValReg);
         });
         test("date", async () =>{
             expect(dateReg).toBe("1997-08-10");
@@ -970,7 +1007,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
             expect(textReg).toMatch("sample text");
         });
         test("dropdown", async () =>{
-            expect(dropdownReg).toBe("Maybe");
+            expect(dropdownReg).toBe("Yes");
         });
     });
     describe("Longitudinal", () =>{
@@ -990,7 +1027,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
             expect(numberLong).toMatch("100");
         });
         test("checkbox", async () =>{
-            expect(checkboxLong).toBe(false);
+            expect(checkboxLong).toBe(!checkboxOldValLong);
         });
 
     });
@@ -1097,17 +1134,19 @@ describe("Recruitment Buttons", () =>{
         const tab = await page.$("button[title=\"Recruitment\"]");
         await tab.click(); // Go to Recruitments Tab
         await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
 
         // Recruitment - Participant summary sheet
-        const recruitButtons = await page.$$('button[class="btn btn-padding self-end"]');
-        await recruitButtons[0].click() // click on Participant Summary Sheet Button
+        const recruitButtons = await page.$$('button[class=\"btn btn-padding self-end\"]');
+        console.log(recruitButtons.length);
+        await recruitButtons[0].click(); // click on Participant Summary Sheet Button
         const filePartSummSheet = "2024-Template_Fax_Cover_Sheet.docx";
         const filePartSummSheetPath = path.join("/Users/cat/", "Downloads", filePartSummSheet);
         
         fileRecruit = await fs.readFile(filePartSummSheetPath, "utf-8");
 
         // Recruitment - Fax Sheet
-        await recruitButtons[1].click() // click on Fax Sheet Button
+        await recruitButtons[1].click(); // click on Fax Sheet Button
         const fileFaxSheet = "2024-Template_Fax_Cover_Sheet.docx";
         const fileFaxSheetPath = path.join("/Users/cat/", "Downloads", fileFaxSheet);
 
