@@ -7,7 +7,7 @@ import (
 // struct for unmarshaling registry records from Redcap (also used to insert some data into db)
 type RedcapRecords struct {
 	ID                     int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
-	RecordId               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
+	RecordID               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
 	LastModified           NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
 	ReferralSource         NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
 	ReferralSourceOther    NullString `json:"referral_source_combo_other"`
@@ -57,6 +57,14 @@ type RedcapRecords struct {
 	BrainAutopsy           NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy"`
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
+}
+
+type RedcapNewsletter struct {
+	RecordID               int64      `tbl:"tbl_redcap_registry_records" json:"record_id"`
+	NewsletterEmail        NullString `tbl:"tbl_redcap_registry_records" json:"newsletter_email"`
+	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
+	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
+	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id"`
 }
 
 // struct for retrieving corresponding subject id for record
@@ -109,7 +117,7 @@ type SubjectContactsStatus struct {
 // struct for retrieving registry records data in db
 type RedcapRecordsFromDb struct {
 	ID                     int64      `json:"id" validate:"isdefault"`
-	RecordId               int64      `json:"record_id" validate:"required"`
+	RecordID               int64      `json:"record_id" validate:"required"`
 	LastModified           NullString `json:"last_modified" validate:"isdefault"`
 	ReferralSource         NullString `json:"referral_source_combo"`
 	Status                 NullString `json:"status"`
@@ -165,7 +173,7 @@ type RedcapRecordsFromDb struct {
 
 // struct for unmarshaling screening records from Redcap
 type RedcapScreeningRecords struct {
-	RecordId            int64      `json:"record_id" validate:"required"`
+	RecordID            int64      `json:"record_id" validate:"required"`
 	LastModified        NullString `json:"last_modified" validate:"isdefault"`
 	AdrcId              NullString `json:"id_num"`
 	Examiner            NullString `json:"examiner"`
@@ -229,14 +237,14 @@ type ProcedureNoteCon struct {
 	MriCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con"`
 	PetNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note"`
 	PetCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con"`
-	RecordId  NullInt64  `tbl:"tbl_redcap_screening_records" json:"record_id"`
+	RecordID  NullInt64  `tbl:"tbl_redcap_screening_records" json:"record_id"`
 }
 
 type RedcapRecordsAccessor interface {
 	GetRecords() ([]RedcapRecords, error)
 	GetDBRecords() ([]RedcapRecordsFromDb, error)
 	GetDBRecord(subject_id int64) (RedcapRecordsFromDb, error)
-	InsertRecords(redcapRecords []RedcapRecords) ([]RedcapRecordsFromDb, []int64, error)
+	InsertRegistryRecords(redcapRecords []RedcapRecords) ([]RedcapRecordsFromDb, []int64, error)
 	IngestRecords() ([]RedcapRecordsFromDb, error)
 }
 
