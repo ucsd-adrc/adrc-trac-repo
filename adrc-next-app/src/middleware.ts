@@ -1,24 +1,20 @@
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { ADUSER_DEFAULT, ADUSER_HEADER } from "./app/constants";
-import { forwardShibbolethRequest, proxyShibbolethRequest, processShibbolethRequest } from "./lib/shibboleth";
+import { stringifyHeader } from "./lib/utils";
 
 async function logRequest(request: NextRequest) {
     // Toggle verbosity of logging
-    const logHeaders = true;
-    const logCookies = false;
+    const logHeaders = false;
     const logBody = false;
 
     // Extract request details
-    const { method, url } = request;
-    const headers = Object.fromEntries(request.headers.entries());
-    const cookies = request.cookies.getAll(); // Fetch all cookies
+    const { method, url, headers } = request;
 
     // Conditionally log details
     console.log(`\nIntercepting [${method}] to [${url}]`)
 
-    if (logHeaders) { console.log(JSON.stringify(headers)) }
-    if (logCookies) { console.log(JSON.stringify(cookies)) }
+    if (logHeaders) { console.log(stringifyHeader(headers, undefined, 2)) }
     if (!logBody) { return }
 
     let body = null;
@@ -27,6 +23,7 @@ async function logRequest(request: NextRequest) {
     } catch (error) {
         body = await request.text();
     }
+
     console.log(`${JSON.stringify(body, null, 2)}\n`)
 }
 
@@ -36,14 +33,12 @@ async function logResponse(response: Response) {
     const logBody = false;
 
     // Extract response details
-    const { url, status, statusText } = response;
-    const headers = Object.fromEntries(response.headers.entries());
-    const cookies = response.headers.get('cookies'); // Fetch all cookies
+    const { url, status, statusText, headers } = response;
 
     // Conditionally log details
     console.log(`\nIntercepting [${status}] for [${url}] [${statusText}]`)
 
-    if (logHeaders) { console.log(JSON.stringify(headers)) }
+    if (logHeaders) { console.log(stringifyHeader(headers, undefined, 2)) }
     if (!logBody) { return }
 
     // Try reading the body (if applicable)
@@ -90,7 +85,7 @@ function resolveURL(request: NextRequest): URL {
 
 export async function middleware(request: NextRequest) {
     // ## Extract info from intercepted request
-    const { url, cookies } = request;
+    const { cookies } = request;
     let AdUser = cookies.get(ADUSER_HEADER)?.value || ADUSER_DEFAULT
 
     // ## Log request for debugging
@@ -109,22 +104,15 @@ export async function middleware(request: NextRequest) {
         headers: modifiedHeaders,
         body: request.body
     })
-    console.log("Modified request headers:", JSON.stringify(Object.fromEntries(modifiedHeaders.entries()), undefined, 2))
+    console.log("Modified request headers:", stringifyHeader(modifiedHeaders, undefined, 2))
 
     // ## Reroute request to appropriate destination after processing
     const response = await fetch(modifiedRequest).catch(err => new NextResponse(err))
 
-    // ## Log response for debugging
+    // ## Log response for debugging before exiting
     logResponse(response)
 
-    // ## Early exit unless handling additional processing for Shibboleth responses
-    if (!url.includes("Shibboleth")) { return response }
-
-    return forwardShibbolethRequest(response)
-
-    return proxyShibbolethRequest(response, cookies)
-
-    processShibbolethRequest(response)
+    return response
 }
 
 // Apply middleware to all API routes
