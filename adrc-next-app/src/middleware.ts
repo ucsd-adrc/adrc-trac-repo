@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
-import { ADUSER_DEFAULT, ADUSER_HEADER } from "./app/constants";
+import { ADUSER_DEFAULT, ADUSER_HEADER, ADUSER_SHIB_HEADER } from "./app/constants";
 import { stringifyHeader } from "./lib/utils";
 
 async function logRequest(request: NextRequest) {
@@ -85,8 +85,8 @@ function resolveURL(request: NextRequest): URL {
 
 export async function middleware(request: NextRequest) {
     // ## Extract info from intercepted request
-    const { cookies } = request;
-    let AdUser = cookies.get(ADUSER_HEADER)?.value || ADUSER_DEFAULT
+    const { headers } = request;
+    let AdUser = headers.get(ADUSER_SHIB_HEADER) || ADUSER_DEFAULT
 
     // ## Log request for debugging
     logRequest(request)
@@ -95,9 +95,7 @@ export async function middleware(request: NextRequest) {
     // ## Modify request headers and resolve URL before sending to target
     const modifiedHeaders = new Headers(request.headers)
 
-    modifiedHeaders.set('x-url', request.nextUrl.origin)
     modifiedHeaders.set(ADUSER_HEADER, AdUser)
-    modifiedHeaders.set('Host', 'adrc-http')
 
     const modifiedRequest = new NextRequest(resolveURL(request), {
         method: request.method,

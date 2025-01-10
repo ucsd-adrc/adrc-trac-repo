@@ -9,6 +9,7 @@ const SERVER_URL = process.env.SERVER_SIDE_FETCH_URL ?? BASE_URL;
 
 export const ADUSER_DEFAULT = "adrc_user";
 export const ADUSER_HEADER = "X_aduser";
+export const ADUSER_SHIB_HEADER = "adusername";
 
 export const ENDPOINTS = {
   subjects: `${SERVER_URL}/subject`,
