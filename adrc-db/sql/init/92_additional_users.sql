@@ -49,7 +49,7 @@ ADD COLUMN postgres_username VARCHAR(255);
 
 -- Step 2: Update the table to map AD usernames to Postgres usernames
 UPDATE adrc.tbl_aduser
-SET postgres_username = CASE 
+SET postgres_username = CASE
     WHEN aduser = 'e1flastname' THEN 'e1flastname'
     WHEN aduser = 'e2flastname' THEN 'e2flastname'
     ELSE NULL  -- For any other usernames that do not match
