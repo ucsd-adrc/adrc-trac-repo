@@ -14,6 +14,8 @@ import (
 func RedcapGetRecords(last_modified string, survey_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
+	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
+	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
@@ -29,7 +31,7 @@ func RedcapGetRecords(last_modified string, survey_type string) ([]byte, error) 
 
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
-		"token":                  "token",
+		"token":                  registry_token,
 		"content":                "record",
 		"action":                 "export",
 		"format":                 "json",
@@ -45,7 +47,7 @@ func RedcapGetRecords(last_modified string, survey_type string) ([]byte, error) 
 		"dateRangeBegin":         formattedTime,
 	}
 	if survey_type == "screening" {
-		requestData["token"] = "token"
+		requestData["token"] = screening_token
 		requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
 		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
