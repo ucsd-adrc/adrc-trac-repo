@@ -260,39 +260,22 @@ export function generateChangeHandler<Data extends { id: number }>(
         handleUniqueFieldUpdates(newData);
 
         // push changes to db using passed in endpoint's PATCH handler
-        fetch("/Shibboleth.sso/Session", { mode: "no-cors", cache: "no-store" })
-          .then((response) => {
-            if (response.ok && response.status === 200) {
-              return response.json();
+        fetch(`${endpoint}/${currData.id}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ [fieldname]: newVal }),
+        })
+          .catch((err) => console.log(err))
+          .then((res) => {
+            if (!res?.ok) {
+              console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`);
             } else {
-              throw new Error(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
+              console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`);
             }
-          })
-          .then((json) => {
-            const username = json.attributes?.find(
-              (attribute: { name: string; values: string[] }) => attribute.name === "ADUSERNAME"
-            )?.values[0] ?? "";
-            return username
-          })
-          .then((username) => {
-            fetch(`${endpoint}/${currData.id}`, {
-              method: "PATCH",
-              headers: {
-                "Content-Type": "application/json",
-                "X_aduser": username,
-              },
-              body: JSON.stringify({ [fieldname]: newVal }),
-            })
-              .catch((err) => console.log(err))
-              .then((res) => {
-                if (!res?.ok) {
-                  console.log(`${res?.status} ${res?.statusText} - failed to patch [${String(fieldname)}]: ${newVal}`);
-                } else {
-                  console.log(`${res?.status} ${res?.statusText} - patched [${String(fieldname)}]: ${newVal}`);
-                }
-                tags?.forEach((tag) => revalidateTag(tag));
-              });
-          })
+            tags?.forEach((tag) => revalidateTag(tag));
+          });
 
         // map to data w/ changes to field + unique field updates (e.g. generated initials)
         return newData;
