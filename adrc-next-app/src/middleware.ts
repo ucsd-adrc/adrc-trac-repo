@@ -83,6 +83,26 @@ function resolveURL(request: NextRequest): URL {
     return new URL(resolved_url);
 }
 
+function handleError(err: any): NextResponse {
+    let errBody = {}
+    if (err instanceof Error) {
+        const { message, stack } = err
+        console.error("Error in API handler:", message)
+        console.error("Stack trace:", stack)
+
+        errBody = { error: "Internal Server Error", message, stack }
+    } else {
+        console.error("Unknown error in API handler:", err)
+
+        errBody = { error: "Unkown Error" }
+    }
+
+    return NextResponse.json(
+        errBody,
+        { status: 500 }
+    )
+}
+
 export async function middleware(request: NextRequest) {
     // ## Extract info from intercepted request
     const { headers } = request;
@@ -105,7 +125,7 @@ export async function middleware(request: NextRequest) {
     // console.log("Modified request headers:", stringifyHeader(modifiedHeaders, undefined, 2))
 
     // ## Reroute request to appropriate destination after processing
-    const response = await fetch(modifiedRequest).catch(err => new NextResponse(err))
+    const response = await fetch(modifiedRequest).catch(handleError)
 
     // ## Log response for debugging before exiting
     logResponse(response)
