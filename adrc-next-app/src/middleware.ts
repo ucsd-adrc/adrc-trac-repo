@@ -102,7 +102,7 @@ export async function middleware(request: NextRequest) {
         headers: modifiedHeaders,
         body: request.body
     })
-    console.log("Modified request headers:", stringifyHeader(modifiedHeaders, undefined, 2))
+    // console.log("Modified request headers:", stringifyHeader(modifiedHeaders, undefined, 2))
 
     // ## Reroute request to appropriate destination after processing
     const response = await fetch(modifiedRequest).catch(err => new NextResponse(err))
