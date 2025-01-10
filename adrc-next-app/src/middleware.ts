@@ -3,6 +3,38 @@ import { NextRequest } from "next/server";
 import { ADUSER_DEFAULT, ADUSER_HEADER, ADUSER_SHIB_HEADER } from "./app/constants";
 import { stringifyHeader } from "./lib/utils";
 
+/**
+ * Utility function used to forward the request to the API container over the
+ * docker network.
+ * - URL modified to replace "/api" w/ SERVER_SIDE_FETCH_URL (env var)
+ * - retains endpoint
+ * - retains search/url query params
+ *
+ * Independent GET/POST/PATCH/DELETEs will also
+ * - retain headers
+ * - retain request body/payload (if applicable)
+ *
+ * @param {NextRequest} request encapsulates the network request made
+ * @returns
+ */
+function resolveURL(request: NextRequest): URL {
+    // Extract info
+    const { pathname, searchParams } = new URL(request.url);
+
+    // Resolve new url components
+    const base_url = request.url.includes("Shibboleth") ? "https://adrc-http" : process.env.SERVER_SIDE_FETCH_URL;
+    const query_params = searchParams.size ? `?${searchParams}` : '';
+
+    // Build url from components
+    const resolved_url = `${base_url}${pathname.replace(/^\/api/, "")}${query_params}`
+
+    // Log for debugging
+    console.log(`\tResolved [${request.url}] to [${resolved_url}]`);
+
+    // Return the fully formed resolved url
+    return new URL(resolved_url);
+}
+
 async function logRequest(request: NextRequest) {
     // Toggle verbosity of logging
     const logHeaders = false;
@@ -49,38 +81,6 @@ async function logResponse(response: Response) {
         body = await response.text();
     }
     console.log(`${JSON.stringify(body, null, 2)}\n`)
-}
-
-/**
- * Utility function used to forward the request to the API container over the
- * docker network.
- * - URL modified to replace "/api" w/ SERVER_SIDE_FETCH_URL (env var)
- * - retains endpoint
- * - retains search/url query params
- *
- * Independent GET/POST/PATCH/DELETEs will also
- * - retain headers
- * - retain request body/payload (if applicable)
- *
- * @param {NextRequest} request encapsulates the network request made
- * @returns
- */
-function resolveURL(request: NextRequest): URL {
-    // Extract info
-    const { pathname, searchParams } = new URL(request.url);
-
-    // Resolve new url components
-    const base_url = request.url.includes("Shibboleth") ? "https://adrc-http" : process.env.SERVER_SIDE_FETCH_URL;
-    const query_params = searchParams.size ? `?${searchParams}` : '';
-
-    // Build url from components
-    const resolved_url = `${base_url}${pathname.replace(/^\/api/, "")}${query_params}`
-
-    // Log for debugging
-    console.log(`\tResolved [${request.url}] to [${resolved_url}]`);
-
-    // Return the fully formed resolved url
-    return new URL(resolved_url);
 }
 
 function handleError(err: any): NextResponse {
