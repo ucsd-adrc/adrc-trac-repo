@@ -36,6 +36,9 @@ if (-not $skipADRC) {
     | ForEach-Object {
         Write-Output "`n$($_.Name)"
         Invoke-Expression "$exec -file $($_.FullName)"
+        if ($LASTEXITCODE -eq 1) {
+            exit 1
+        } 
     }
 }
 
@@ -44,6 +47,9 @@ if (-not $skipTransfer) {
     Get-ChildItem "$PSScriptRoot\..\transfers" | ForEach-Object {
         Write-Output "`n$($_.Name)"
         Invoke-Expression "$exec -file $($_.FullName)"
+        if ($LASTEXITCODE -eq 1) {
+            exit 1
+        } 
     }
 }
 

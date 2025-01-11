@@ -249,6 +249,12 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 	for _, record := range screeningRecords {
 		var err error
 		oldProcNoteCon := domain.ProcedureNoteCon{}
+
+		// skip record if it's not complete
+		if record.ScreeningComplete.String != "Complete" {
+			continue
+		}
+
 		if record.SubjectID == 0 {
 			adrcId, err := strconv.ParseInt(record.AdrcId.String, 10, 64)
 			if err != nil {
@@ -346,7 +352,7 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			MriCon:    domain.NewNullString(mriCon),
 			PetNote:   domain.NewNullString(petNote + oldProcNoteCon.PetNote.String),
 			PetCon:    domain.NewNullString(petCon),
-			RecordId:  domain.NewNullInt64(record.RecordId),
+			RecordID:  domain.NewNullInt64(record.RecordID),
 		}
 
 		if record.SubjectID == 0 {
@@ -376,7 +382,7 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 }
 
 // process registry records data and insert them into db
-func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
+func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 	emptySubjectIds := []int64{}
 	subjectIds := []int64{}
@@ -385,6 +391,28 @@ func (client redcapRecordsClient) InsertRecords(redcapRecords []domain.RedcapRec
 	tx := client.DBClient.DB().MustBegin()
 
 	for _, record := range redcapRecords {
+		if record.Status.String == "No" {
+			if record.NewsletterEmail.String == "" {
+				continue
+			}
+
+			var onlyNewsletter = domain.RedcapNewsletter{
+				RecordID:               record.RecordID,
+				NewsletterEmail:        record.NewsletterEmail,
+				Newsletter:             record.Newsletter,
+				ShileyQuestionComplete: record.ShileyQuestionComplete,
+				SubjectID:              0,
+			}
+
+			_, err := ProcessMultiTableInsertTxNoCommit(*tx, onlyNewsletter, map[string][][]string{
+				redcapRecordsTablename: {{"record_id", "record_id"}},
+			}, true)
+			if err != nil {
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create: %s", err)
+			}
+			continue
+		}
+
 		// Extract First_Name, Last_Name, dob, to get matching subject id
 		var participantIdentifier = domain.RedcapIdentifier{
 			FirstName:  record.FirstName,
@@ -551,7 +579,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
-	_, subjectIds, err := client.InsertRecords(redcapRecords)
+	_, subjectIds, err := client.InsertRegistryRecords(redcapRecords)
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap insert records error: %s", err)
 	}
