@@ -344,3 +344,100 @@ func (na NullIntArr) Value() (driver.Value, error) {
 func NewNullIntArr(a []int64) NullIntArr {
 	return NullIntArr{Arr: a, Valid: true}
 }
+
+type NullStringArr struct {
+	Arr   []string
+	Valid bool
+}
+
+func (na NullStringArr) MarshalJSON() ([]byte, error) {
+	if na.Valid {
+		return json.Marshal(na.Arr)
+	}
+	return json.Marshal([]string{})
+}
+
+func (na *NullStringArr) UnmarshalJSON(data []byte) error {
+	var str string = string(data)
+	var strs []string
+
+	if str == "[]" {
+		na.Valid = false
+		na.Arr = []string{}
+	} else {
+		if err := json.Unmarshal([]byte(str), &strs); err != nil {
+			return err
+		}
+
+		na.Valid = true
+		na.Arr = strs
+	}
+
+	return nil
+}
+
+func (na *NullStringArr) unmarshalArrFromDB(data []byte) error {
+	var str string = strings.Trim(string(data), "{}")
+
+	if str == "NULL" {
+		na.Valid = false
+		na.Arr = []string{}
+	} else {
+		var strs []string
+
+		var r []rune
+		escape := false
+		for _, c := range str {
+			if escape {
+				r = append(r, c)
+				escape = false
+			} else if c == '\\' {
+				escape = true
+			} else if c == ',' {
+				strs = append(strs, strings.Trim(string(r), "\""))
+				r = []rune{}
+			} else {
+				r = append(r, c)
+			}
+		}
+		if string(r) != "" {
+			strs = append(strs, strings.Trim(string(r), "\""))
+		}
+
+		na.Valid = true
+		na.Arr = strs
+	}
+
+	return nil
+}
+
+func (na *NullStringArr) Scan(data interface{}) error {
+	if data == nil {
+		na.Arr = []string{}
+		na.Valid = false
+		return nil
+	}
+
+	switch dType := data.(type) {
+	case []byte:
+		na.unmarshalArrFromDB(data.([]byte))
+		return nil
+	case string:
+		na.unmarshalArrFromDB([]byte(data.(string)))
+		return nil
+	default:
+		return fmt.Errorf("type: %v cannot convert to []string", dType)
+	}
+}
+
+func (na NullStringArr) Value() (driver.Value, error) {
+	if !na.Valid {
+		return nil, nil
+	} else {
+		return "{" + strings.Join(na.Arr, ",") + "}", nil
+	}
+}
+
+func NewNullStringArr(a []string) NullStringArr {
+	return NullStringArr{Arr: a, Valid: true}
+}

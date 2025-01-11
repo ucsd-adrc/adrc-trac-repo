@@ -355,6 +355,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			NewProtocolHandler,
 			(*ProtocolHandler).PatchProtocol,
 		))
+
+		r.Post("/", withClientHandler[domain.ProtocolAccessor](
+			validate,
+			NewProtocolHandler,
+			(*ProtocolHandler).PostProtocol,
+		))
 	})
 
 	// route for endpoint: /protocol_info
@@ -867,6 +873,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	// Route for endpoint: /ADRCCONTACT
+	r.Route(AdrccontactRoute, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.AdrccontactAccessor](msClient, db.NewAdrccontactClient))
+
+		r.Get("/{id}", withClientHandler[domain.AdrccontactAccessor](
+			validate,
+			NewAdrccontactHandler,
+			(*AdrccontactHandler).GetAdrccontact,
+		))
+	})
+
 	// Route for various query endpoints (starts with /qry_)
 	r.Route(QuerySubjectReferredLabCountRoute, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QrySubjectReferredLabCount]](msClient, db.NewQueryClient[domain.QrySubjectReferredLabCount]))
@@ -1122,6 +1139,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			validate,
 			NewAduserHandler,
 			(*AduserHandler).GetAduser,
+		))
+	})
+
+	// Route for endpoint: /redcap_records
+	r.Route(RedcapRecordsRoute, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.RedcapRecordsAccessor](msClient, db.NewRedcapRecordsClient))
+
+		r.Get("/", withClientHandler[domain.RedcapRecordsAccessor](
+			validate,
+			NewRedcapRecordsHandler,
+			(*RedcapRecordsHandler).GetAllRedcapRecords,
 		))
 	})
 

@@ -36,6 +36,7 @@ export const ENDPOINTS = {
   autopsy: `${BASE_URL}/autopsy`,
   addendum: `${BASE_URL}/addendum`,
   participant: `${BASE_URL}/participant`,
+  adrccontact: `${BASE_URL}/adrccontact`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
@@ -58,6 +59,7 @@ export const ENDPOINTS = {
   subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${BASE_URL}/qry_mailing_list`,
   mailing_list_hispanic: `${BASE_URL}/qry_mailing_list_hispanic`,
+  redcap: `${BASE_URL}/redcap_records`,
 } as const;
 
 export const COMBOS = {
@@ -107,6 +109,14 @@ export const COMBOS = {
   tau_pet_tracers: "combo_tau_pet_tracers",
   amyloid_pet_tracers: "combo_amyloid_pet_tracers",
   education_level: "combo_education_level",
+  type_of_contact_email: "combo_communications_log_type_of_contact_email",
+  type_of_contact_phone: "combo_communications_log_type_of_contact_phone",
+  type_of_contact_other: "combo_communications_log_type_of_contact_other",
+  spoke_to: "combo_communications_log_spoke_to",
+  regarding: "combo_communications_log_regarding",
+  outcome_email: "combo_communications_log_outcome_email",
+  outcome_phone: "combo_communications_log_outcome_phone",
+  outcome_other: "combo_communications_log_outcome_other",
 } as const;
 
 export const MAIN_PAGES = {

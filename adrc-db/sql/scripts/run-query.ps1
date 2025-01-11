@@ -26,7 +26,17 @@ $sql_cmd = "cat | psql -U$user -dadrc"
 #   -(i)nteractive:         specify an executable to run (/bin/bash to interpret command)
 #   -(c)ommand:             see above. pipes query into psql shell
 if ($file) {
-    Get-Content $file | docker exec -i adrc-sql /bin/bash -c $sql_cmd
+    $output = Get-Content $file | docker exec -i adrc-sql /bin/bash -c $sql_cmd 2>&1
+    if ($output -Match "ERROR") {
+        Write-Output $output
+        exit 1
+    }
+    elseif ($output -Match "NOTICE") {
+        Write-Output "$output"
+    }
+    else {
+        Write-Output $output
+    }
 }
 else {
     if ($asJson) {

@@ -28,30 +28,12 @@ import { generateSearchHandler, getDataByID, getStaffSearchName } from "@/lib/fu
 import { useChangeHandler, useIndexState, useComboData, useCustomComboData } from "@/lib/hooks";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { HeaderComponent } from "@/components/ui/Header";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthContext } from "@/app/contexts";
+import { useData } from "@/contexts/DataContext";
 
-function SearchBar({
-  staffList,
-  setIndex,
-  placeholder,
-}: {
-  staffList: StaffData[];
-  setIndex: Dispatch<SetStateAction<number>>;
-  placeholder?: string;
-}) {
-
-  useEffect(() => {
-    const hasRefreshed = localStorage.getItem('hasRefreshed');
-
-    if (!hasRefreshed) {
-      localStorage.setItem('hasRefreshed', 'true');
-      window.location.reload();
-    }
-    return () => {
-      localStorage.removeItem('hasRefreshed');
-    };
-  }, []);
+function SearchBar({ setIndex, placeholder }: { setIndex: Dispatch<SetStateAction<number>>; placeholder?: string }) {
+  const { staffList } = useData();
 
   const staffDataList = useMemo(
     () => (
@@ -87,9 +69,6 @@ function SearchBar({
     </search>
   );
 }
-
-
-
 
 const ADRCPhoneListButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLButtonElement>>(
   ({ className, ...props }, ref) => (
@@ -141,7 +120,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
 
   return (
     <div className="flex-co my-5 flex w-full p-5 ">
-      <div className="mt-[270px] flex w-full flex-row flex-wrap">
+      <div className="flex w-full flex-row flex-wrap">
         <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 sm:mr-2 lg:w-1/2">
           <div className="flex flex-col gap-6">
             <div>
@@ -505,16 +484,32 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   );
 };
 
-export default function Staff({ initialIndex, stafflist }: { initialIndex: number; stafflist: StaffData[] }) {
-  const [staffList, setStaffList] = useState<StaffData[]>(stafflist);
+export default function Staff({ initialIndex }: { initialIndex: number }) {
+  const { staffList, setStaffList } = useData();
   const [currIndex, setIndex] = useIndexState(initialIndex, staffList);
   const [data, setData] = useState<StaffData>(staffList[currIndex]);
   const { setIsReadonlyTab } = useAuthContext();
 
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
   useEffect(() => setIsReadonlyTab(false), [setIsReadonlyTab]);
+  useEffect(() => {
+    if (id && staffList && staffList.length > 0) {
+      const index = staffList.findIndex((staff) => staff.id === Number(id));
+      if (index !== -1) {
+        setIndex(index);
+      } else {
+        console.error("Staff member not found");
+      }
+    }
+  }, [id, staffList]);
 
   useEffect(() => {
-    setData(staffList[currIndex]);
+    if (currIndex !== -1 && staffList && staffList[currIndex]) {
+      setData(staffList[currIndex]);
+    } else {
+    }
   }, [currIndex, staffList]);
 
   const [staffData, setStaffData, changeHandler] = useChangeHandler<StaffInfoData>(
@@ -523,14 +518,16 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   );
 
   useEffect(() => {
-    (async () => {
-      const staffInfo = await getDataByID<StaffInfoData>(data.id, ENDPOINTS.staff, {
-        ...DefaultStaffInfoData,
-        id: data.id,
-      });
-      setStaffData(staffInfo[0]);
-    })();
-  }, [data.id, setStaffData]);
+    if (data && data.id) {
+      (async () => {
+        const staffInfo = await getDataByID<StaffInfoData>(data.id, ENDPOINTS.staff, {
+          ...DefaultStaffInfoData,
+          id: data.id,
+        });
+        setStaffData(staffInfo[0]);
+      })();
+    }
+  }, [data, data?.id, setStaffData]);
 
   const router = useRouter();
 
@@ -542,7 +539,11 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
     <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Professional Contacts</div>
       <div className="mx-80 flex flex-row items-center gap-8">
-        <SearchBar key={data.id} staffList={staffList} setIndex={setIndex} placeholder={"Search"} />
+        {staffList && staffList.length > 0 && currIndex < staffList.length ? (
+          <SearchBar key={staffList[currIndex].id} setIndex={setIndex} placeholder="Search" />
+        ) : (
+          <div>Loading...</div>
+        )}
         <div>
           <button className="btn btn-padding w-fit text-sm" onClick={addContactHandler}>
             Add New Professional Contact
@@ -632,16 +633,28 @@ export default function Staff({ initialIndex, stafflist }: { initialIndex: numbe
   return (
     <main>
       <div className="">
-        <HeaderComponent
-          leftFields={leftFields}
-          rightFields={rightFields}
-          welcomeHeader={welcomeHeader}
-          dataID={data.id}
-          staffHeader
-        />
-        <section className={data.id ? "" : "p-5"} id="staffInfo">
-          {data.id ? <StaffInfo key={data.id} staffId={data.id} /> : <DefaultTab />}
-        </section>
+        {staffList && staffList.length > 0 && staffList[currIndex] ? (
+          <>
+            <div className="sticky top-16">
+              <HeaderComponent
+                leftFields={leftFields}
+                rightFields={rightFields}
+                welcomeHeader={welcomeHeader}
+                dataID={staffList[currIndex]?.id}
+                staffHeader
+              />
+            </div>
+            <section className={staffList[currIndex]?.id ? "" : "p-5"} id="staffInfo">
+              {staffList[currIndex]?.id ? (
+                <StaffInfo key={staffList[currIndex]?.id} staffId={staffList[currIndex]?.id} />
+              ) : (
+                <DefaultTab />
+              )}
+            </section>
+          </>
+        ) : (
+          <div>Loading staff data...</div>
+        )}
       </div>
     </main>
   );

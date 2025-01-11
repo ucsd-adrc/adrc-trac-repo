@@ -31,6 +31,7 @@ import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
 
 function Header({
   currIndex,
@@ -57,7 +58,8 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                ""
               }
             />
           );
@@ -119,9 +121,10 @@ function Header({
           />
           {subjectDataList}
         </div>
-        <div className="w-1/4">
+        <div className="">
           <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
         </div>
+        <ImportRedcapButton btnStyle="btn btn-padding w-fit text-sm" />
       </div>
     </div>
   );
@@ -169,7 +172,7 @@ function Header({
           />
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
-          <FormField
+          {/* <FormField
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -180,7 +183,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
-          />
+          /> */}
         </div>
       </div>
       <div className="w-1/4">
@@ -192,7 +195,7 @@ function Header({
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-1 flex-row gap-2">
-        {/*<FormField
+        <FormField
           readOnly
           inputType="number"
           labelName="registry_id"
@@ -203,7 +206,7 @@ function Header({
           defaultValue={currSubject.registry_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />*/}
+        />
         <FormField
           readOnly
           inputType="text"
@@ -230,7 +233,7 @@ function Header({
         />
       </div>
       <div className="flex flex-row gap-2">
-        {/*<FormField
+        <FormField
           readOnly
           inputType="number"
           labelName="long_id"
@@ -241,7 +244,7 @@ function Header({
           defaultValue={currSubject.long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />*/}
+        />
         <FormField
           readOnly
           inputType="text"
@@ -304,7 +307,7 @@ export function Subjects({
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
-      data.initials = getInitials(data);
+      // data.initials = getInitials(data);
     },
     setSubjectList,
   );
@@ -335,29 +338,32 @@ export function Subjects({
   } as const;
 
   return (
-    <main className="min-w-[640px] sm:overflow-auto">
-      <Header
-        key={currSubject.first_name + currSubject.last_name}
-        currIndex={currIndex}
-        currSubject={currSubject}
-        subjectList={subjectList}
-        setIndex={setIndexState}
-        changeHandler={handleChange}
-      />
-      {/* TODO: make the tabs more intuitive */}
-      {currSubject.id ? (
-        <Navigator<ALLOWED_SUBJECT_TABS>
-          defaultTab={currSubject.id ? "Registry" : ""}
-          tabMappings={SUBJECT_TABS}
-          wipMapping={SUBJECT_TABS_WIP_MAP}
-          className="px-5"
-          selectionClass="p-5"
-          id={currSubject.id}
-          page="Participants"
+    <main className="h-screen min-w-[640px]">
+      <div className="sticky top-16">
+        {/* <div> Testing for sticky behavior</div> */}
+        <Header
+          key={currSubject.first_name + currSubject.last_name}
+          currIndex={currIndex}
+          currSubject={currSubject}
+          subjectList={subjectList}
+          setIndex={setIndexState}
+          changeHandler={handleChange}
         />
-      ) : (
-        ""
-      )}
+        {/* TODO: make the tabs more intuitive */}
+        {currSubject.id ? (
+          <Navigator<ALLOWED_SUBJECT_TABS>
+            defaultTab={currSubject.id ? "Registry" : ""}
+            tabMappings={SUBJECT_TABS}
+            wipMapping={SUBJECT_TABS_WIP_MAP}
+            className="px-5"
+            selectionClass="p-5"
+            id={currSubject.id}
+            page="Participants"
+          />
+        ) : (
+          ""
+        )}
+      </div>
     </main>
   );
 }

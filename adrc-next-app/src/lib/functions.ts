@@ -195,8 +195,20 @@ export function parseChange(
 
 export function parseEvent<Data extends { id: number }>(
   currData: Data,
-  event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+  event:
+    | React.KeyboardEvent
+    | React.FocusEvent
+    | React.ChangeEvent
+    | React.MouseEvent
+    | { labelName: string; value: string | number | string[] },
 ) {
+  if ("labelName" in event && "value" in event) {
+    event = event as { labelName: string; value: string | number | string[] };
+    return [event.labelName, event.value];
+  } else {
+    event = event as React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent;
+  }
+
   // require "Enter" if Keyboard event
   if (event.type === "keydown" && (event as React.KeyboardEvent).key !== "Enter") {
     return [];

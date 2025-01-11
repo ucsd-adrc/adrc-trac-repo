@@ -14,12 +14,12 @@ import {
 import { getDataByID, getRefClinicianName, getRefClinicianIdName } from "@/lib/functions";
 import { useChangeHandler, useTableData, useComboData } from "@/lib/hooks";
 import { MedicalRecordsColumns } from "@/app/columns";
-import { PDFDownloadLink } from "@react-pdf/renderer";
-import ParticipantReport from "./ParticipantReport";
+import dynamic from "next/dynamic";
 import { DefaultParticipantReportData, ParticipantReportData } from "@/lib/types";
 import { RecruitmentPopUp } from "./RecruitmentPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { PreviewReportButton } from "./PreviewReportButton";
 
 export function Recruitments({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
@@ -90,21 +90,6 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     document.body.removeChild(a);
   };
 
-  const previewReportBtn = (
-    <div className="preview-report-btn-container self-end">
-      <PDFDownloadLink
-        document={<ParticipantReport subject_id={subjectID} data={data} />}
-        fileName={`rpt_${data.adrc_long_id}_${data.yr_in_study}.pdf`}
-      >
-        <button className="btn btn-padding self-end">
-          Participant
-          <br />
-          summary sheet
-        </button>
-      </PDFDownloadLink>
-    </div>
-  );
-
   const faxSheetBtn = (
     // <a href="2024-Template_Fax_Cover_Sheet.docx" download="myFile" target="_blank">
     //   <button className="btn btn-padding self-end">Fax Sheet</button>
@@ -119,7 +104,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <div className="mt-[270px] space-y-2 py-5" key={recruitmentData.id}>
+    <div className="space-y-2 py-5" key={recruitmentData.id}>
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">
@@ -202,7 +187,7 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
           </div>
           <div id="previewInfo" className="grid">
             {communicationsLogBtn}
-            {previewReportBtn}
+            <PreviewReportButton subject_id={subjectID} />
           </div>
         </div>
       </section>

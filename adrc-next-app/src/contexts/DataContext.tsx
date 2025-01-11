@@ -1,21 +1,25 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction } from "react";
 import { getData } from "@/lib/functions"; // Adjust the import path as necessary
 import { ENDPOINTS } from "@/app/constants";
-import { StaffData, DefaultStaffData } from "@/lib/types";
-import { ProtocolData, DefaultProtocolData } from "@/lib/types";
+import { StaffData, DefaultStaffData, SubjectData, DefaultSubjectData, ProtocolData, DefaultProtocolData } from "@/lib/types";
+
 
 interface DataContextType {
   staffList: StaffData[];
   setStaffList: (staffList: StaffData[]) => void;
+  subjectList: SubjectData[];
+  setSubjectList: (subjectList: SubjectData[]) => void;
   protocolList: ProtocolData[];
-  setProtocolList: (protocolList: ProtocolData[]) => void;
+  setProtocolList: Dispatch<SetStateAction<ProtocolData[]>>;
+  addProtocol: (protocol: ProtocolData) => void;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [staffList, setStaffList] = useState<StaffData[]>([]);
+  const [subjectList, setSubjectList] = useState<SubjectData[]>([]);
   const [protocolList, setProtocolList] = useState<ProtocolData[]>([]);
 
   useEffect(() => {
@@ -28,12 +32,23 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
       setProtocolList(data);
     };
 
+    const fetchSubjectList = async () => {
+      const data = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
+      setSubjectList(data);
+    };
+
     fetchStaffList();
+    fetchSubjectList();
     fetchProtocolList();
   }, []);
+  
+
+  const addProtocol = (protocol: ProtocolData) => {
+    setProtocolList((prevList) => [...prevList, protocol]);
+  };
 
   return (
-    <DataContext.Provider value={{ staffList, setStaffList, protocolList, setProtocolList }}>
+    <DataContext.Provider value={{ staffList, setStaffList, subjectList, setSubjectList, protocolList, setProtocolList, addProtocol }}>
       {children}
     </DataContext.Provider>
   );

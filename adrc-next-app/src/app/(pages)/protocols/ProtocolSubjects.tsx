@@ -10,6 +10,8 @@ import { ProtocolSubjectsPopUp } from "./ProtocolSubjectsPopUp";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/solid";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import { useProtocolContext } from "@/contexts/ProtocolContext";
+import { usePopupContext } from "@/contexts/PopupContext";
 
 export function ProtocolSubjects({
   protocol_id,
@@ -30,6 +32,13 @@ export function ProtocolSubjects({
     params,
   );
 
+  const { protocolId, setProtocolId } = useProtocolContext();
+  const { openPopup, subjectSelected } = usePopupContext();
+
+  useEffect(() => {
+    setProtocolId(protocol_id);
+  }, [protocol_id, setProtocolId]);
+
   const subjectSearchList = useMemo(
     () =>
       subjectList.reduce(
@@ -46,6 +55,8 @@ export function ProtocolSubjects({
       ),
     [subjectList],
   );
+
+  const downloadName = `protocol_participants_${protocol_id}`;
 
   const staffSearchList = useMemo(
     () =>
@@ -93,8 +104,28 @@ export function ProtocolSubjects({
     params: { queryBy: string };
   } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, staffList: staffSearchList, params: params };
 
+  const exportToCSV = () => {
+    const csvData = tableData.map((row) =>
+      Object.values(row)
+        .map((value) => (typeof value === "string" ? `"${value.replace(/"/g, '""')}"` : value))
+        .join(","),
+    );
+    const csvContent = [
+      Object.keys(tableData[0] || {}).join(","), // Header row
+      ...csvData,
+    ].join("\n");
+
+    const blob = new Blob([decodeURIComponent(csvContent)], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `protocol_participants_${protocol_id}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
-    <section className="mt-[270px]" id="subjectAssignTable">
+    <section className="" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
           {last_non_empty_index !== null && (
@@ -139,7 +170,17 @@ export function ProtocolSubjects({
           component={ProtocolSubjectsPopUp}
           usePopup={true}
           customAddHoverText="add subject"
+          redirectTo={!subjectSelected ? `/protocols?page=finalize-participant` : undefined}
+          customTableHeaderStyle="py-1"
         />
+      </div>
+
+      <div>
+        <div className="flex justify-start">
+          <button className="btn btn-padding self-end" onClick={exportToCSV}>
+            Export to CSV
+          </button>
+        </div>
       </div>
     </section>
   );
