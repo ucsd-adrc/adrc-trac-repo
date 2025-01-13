@@ -29,6 +29,7 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+RUN apk add --no-cache ca-certificates openssl
 RUN npm run build
 
 # 3. Production image, copy all the files and run next
@@ -56,5 +57,4 @@ EXPOSE ${NEXT_PORT}
 ENV PORT ${NEXT_PORT}
 ENV HOSTNAME localhost
 
-RUN apk add --no-cache ca-certificates openssl
 CMD ["node", "server.js"]
