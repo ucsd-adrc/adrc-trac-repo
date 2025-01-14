@@ -688,6 +688,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	// Compare all completed records' ids with the record ids in db and get the missing record ids
 	missingScreeningRecordIds := client.getMissingRecordIds(allRecordIds, dbRecordIds)
 
+	screeningRecords2 = []domain.RedcapScreeningRecords{}
 	if len(missingRegistryRecordIds) > 0 {
 		// below are for ingesting the missing records
 

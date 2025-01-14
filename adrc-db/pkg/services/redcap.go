@@ -48,7 +48,6 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	}
 	if project_type == "screening" {
 		requestData["token"] = screening_token
-		//requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
 		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
 
@@ -59,25 +58,35 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
-	// Send the POST request with the JSON data
-	resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
-	if err != nil {
-		err = fmt.Errorf("error sending request: %s", err)
-		return []byte{}, err
-	}
-	defer resp.Body.Close()
+	var body []byte
+	for i := 0; i < 5; i++ {
+		// Send the POST request with the JSON data
+		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
+		if err != nil {
+			err = fmt.Errorf("error sending request: %s", err)
+			return []byte{}, err
+		}
+		defer resp.Body.Close()
 
-	// Read the response body
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		err = fmt.Errorf("error reading response body: %s", err)
-		return body, err
-	}
+		// Read the response body
+		body, err = io.ReadAll(resp.Body)
+		if err != nil {
+			err = fmt.Errorf("error reading response body: %s", err)
+			return body, err
+		}
 
-	// Check if the response status is successful
-	if resp.StatusCode != http.StatusOK {
-		err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
-		return body, err
+		// Check if the response status is successful
+		if resp.StatusCode != http.StatusOK {
+			if resp.StatusCode == http.StatusServiceUnavailable {
+				time.Sleep(time.Duration((1 << i) * time.Second))
+				fmt.Printf("redcap get records retry attempt %d", i+1)
+				continue
+			}
+			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
+			return body, err
+		}
+
+		break
 	}
 
 	// Run regex to parse record_id from string to int
@@ -120,7 +129,6 @@ func RedcapGetRecordIds(project_type string) ([]byte, error) {
 	}
 	if project_type == "screening" {
 		requestData["token"] = screening_token
-		//requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
 		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
 
@@ -187,7 +195,6 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	}
 	if project_type == "screening" {
 		requestData["token"] = screening_token
-		//requestData["forms[0]"] = "mri_lumbar_puncture_pet_advanced_screening"
 		requestData["filterLogic"] = "[mri_lumbar_puncture_pet_advanced_screening_complete] = \"2\""
 	}
 
@@ -202,25 +209,36 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
-	// Send the POST request with the JSON data
-	resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
-	if err != nil {
-		err = fmt.Errorf("error sending request: %s", err)
-		return []byte{}, err
-	}
-	defer resp.Body.Close()
+	var body []byte
+	for i := 0; i < 5; i++ {
+		// Send the POST request with the JSON data
+		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
+		if err != nil {
+			err = fmt.Errorf("error sending request: %s", err)
+			return []byte{}, err
+		}
+		defer resp.Body.Close()
 
-	// Read the response body
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		err = fmt.Errorf("error reading response body: %s", err)
-		return body, err
-	}
+		// Read the response body
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			err = fmt.Errorf("error reading response body: %s", err)
+			return body, err
+		}
 
-	// Check if the response status is successful
-	if resp.StatusCode != http.StatusOK {
-		err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
-		return body, err
+		// Check if the response status is successful
+		if resp.StatusCode != http.StatusOK {
+			if resp.StatusCode == http.StatusServiceUnavailable {
+				time.Sleep(time.Duration((1 << i) * time.Second))
+				fmt.Printf("redcap get records retry attempt %d", i+1)
+				continue
+			}
+
+			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
+			return body, err
+		}
+
+		break
 	}
 
 	// Run regex to parse record_id from string to int
