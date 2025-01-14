@@ -43,6 +43,9 @@ export const DefaultSubjectData = {
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
+  long_status: "",
+  registry_status: "",
+  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -170,9 +173,9 @@ export const DefaultProtocolData = {
   status_combo: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff_id: 0, 
-  primary_investigator_id: 0, 
-  secondary_investigator_id: 0, 
+  primary_contact_staff_id: 0,
+  primary_investigator_id: 0,
+  secondary_investigator_id: 0,
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
@@ -1160,7 +1163,7 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",
