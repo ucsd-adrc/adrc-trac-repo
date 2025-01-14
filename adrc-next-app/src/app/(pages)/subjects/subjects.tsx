@@ -58,7 +58,7 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : "" 
                 ""
               }
             />
@@ -195,7 +195,7 @@ function Header({
   const rightFields = (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-1 flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="registry_id"
@@ -206,8 +206,8 @@ function Header({
           defaultValue={currSubject.registry_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
-        <FormField
+        />*/}
+        {/* <FormField
           readOnly
           inputType="text"
           labelName="registry_status"
@@ -218,7 +218,7 @@ function Header({
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        /> */}
         <FormField
           readOnly
           inputType="date"
@@ -233,7 +233,7 @@ function Header({
         />
       </div>
       <div className="flex flex-row gap-2">
-        <FormField
+        {/*<FormField
           readOnly
           inputType="number"
           labelName="long_id"
@@ -244,8 +244,8 @@ function Header({
           defaultValue={currSubject.long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
-        <FormField
+        />*/}
+        {/* <FormField
           readOnly
           inputType="text"
           labelName="long_status"
@@ -256,7 +256,7 @@ function Header({
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
-        />
+        /> */}
         <FormField
           readOnly
           inputType="date"
