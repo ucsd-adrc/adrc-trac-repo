@@ -171,7 +171,7 @@ function Header({
           />
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
-          {/* <FormField
+          <FormField
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -182,7 +182,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
-          /> */}
+          />
         </div>
       </div>
       <div className="w-1/4">
@@ -306,7 +306,7 @@ export function Subjects({
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
-      // data.initials = getInitials(data);
+      data.initials = getInitials(data);
     },
     setSubjectList,
   );
