@@ -24,10 +24,7 @@ services:
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
-      # Location for Postgres init scripts
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
-      # Location for Postgres data
-      - ./adrc-db/sql/data:/var/lib/postgresql/data
     healthcheck:
       test:
         [
@@ -39,7 +36,8 @@ services:
       retries: 5
   api:
     container_name: "adrc-api"
-    image: actri-adrc-api:0.7.0
+    build:
+      context: ./adrc-db
     ports:
       - "${APP_PORT}:${APP_PORT}"
     depends_on:
@@ -55,6 +53,9 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+      REDCAP_API_BASE_URL: ${REDCAP_API_BASE_URL}
+      REDCAP_REGISTRY_API_TOKEN: ${REDCAP_REGISTRY_API_TOKEN}
+      REDCAP_SCREENING_API_TOKEN: ${REDCAP_SCREENING_API_TOKEN}
   dev:
     container_name: "adrc-dev"
     build:
@@ -71,11 +72,13 @@ services:
       - ./adrc-next-app/next.config.dev.js:/app/next.config.js
   web:
     container_name: "adrc-web"
-    image: actri-adrc-web:0.7.0
-    environment:
-      NEXT_PORT: ${NEXT_PORT}
+    build:
+      context: ./adrc-next-app
+      target: runner
+      args:
+        NEXT_PORT: ${NEXT_PORT}
     ports: 
-      - "${NEXT_PORT}:3000"
+     - "${NEXT_PORT}:${NEXT_PORT}"
     depends_on:
      api:
         condition: service_started
@@ -94,6 +97,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     volumes:
       - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
+      - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
     healthcheck:
       test:
         [
@@ -101,7 +105,7 @@ services:
           "wget",
           "-O",
           "-",
-          "http://localhost/misc/ping"
+          "http://localhost:80/misc/ping"
         ]
       interval: 5s
       timeout: 5s

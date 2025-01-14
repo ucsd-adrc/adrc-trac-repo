@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main className="min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
       <section id="homeTitle" className=" flex flex-col bg-[#FFF]">
-        <section className="container flex h-[202px] flex-row items-end justify-between overflow-hidden bg-[#FFF] pb-5 pt-5 lg:h-[174px]">
+        <section className="container flex h-[110px] flex-row items-end justify-between overflow-hidden bg-[#FFF] pb-5 pt-5">
           <Image className="h-16 w-auto" src={NIH_Logo} alt="NIH Logo" />
           <Image className="h-16 w-auto" src={UCSD_ADRC_Logo} alt="UCSD ADRC Logo" />
         </section>

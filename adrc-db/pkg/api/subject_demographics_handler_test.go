@@ -144,7 +144,21 @@ func TestSubjectDemographicsHandler_PatchSubjectDemographics(t *testing.T) {
 			wantErr:  false,
 		},
 		{
-			name:     "[4 check invalid id] id:0 (hispanic => true): err no rows",
+			name:     "[4 string array check] id:1 (demographic_race => ['White','Blue']): success",
+			id:       1,
+			payload:  map[string]interface{}{"demographic_race": domain.NewNullStringArr([]string{"White", "Blue", "Yellow Orange"})},
+			expected: map[string]interface{}{"demographic_race": domain.NewNullStringArr([]string{"White", "Blue", "Yellow Orange"})},
+			wantErr:  false,
+		},
+		{
+			name:     "[4 string array check 2] id:1 (demographic_race => ['(Yellow \\ []Orange) bingo \" ', 'White']): success",
+			id:       1,
+			payload:  map[string]interface{}{"demographic_race": domain.NewNullStringArr([]string{"(Yellow \\ []Orange) bingo\" ", "White"})},
+			expected: map[string]interface{}{"demographic_race": domain.NewNullStringArr([]string{"(Yellow \\ []Orange) bingo\" ", "White"})},
+			wantErr:  false,
+		},
+		{
+			name:     "[5 check invalid id] id:0 (hispanic => true): err no rows",
 			id:       0,
 			payload:  map[string]interface{}{"hispanic": domain.NewNullString("No")},
 			expected: map[string]interface{}{"hispanic": nil},

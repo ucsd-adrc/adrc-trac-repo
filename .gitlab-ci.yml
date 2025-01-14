@@ -10,6 +10,23 @@ api:
     - docker:25.0.5-dind
   script:
     - cd adrc-db && docker build .
+    - cd .. && docker compose up -d api
+    - apk update && apk add --no-cache bash
+    - |
+      until [ "$( docker container inspect -f '{{.State.Status}}' adrc-api )" = "running" ] && [ "$( docker container inspect -f '{{.State.Status}}' adrc-sql )" = "running" ]; do
+        echo "Waiting for containers to run..."
+        sleep 1
+      done
+      echo "Containers are running"
+    - |
+      until docker logs adrc-api 2>&1 | grep -iq "Starting ADRC backend API Service"; do
+        echo "Waiting for pgClient to connect..."
+        sleep 1
+      done
+      echo "API connected"
+      sleep 3
+    - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
+    - docker compose down
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
       changes:

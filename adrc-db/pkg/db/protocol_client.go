@@ -47,17 +47,17 @@ type protocolClient struct {
 // Create implements domain.ProtocolAccessor.
 // Return ID of Protocol inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client protocolClient) Create(domain.Protocol) (int, error) {
+func (client protocolClient) Create(protocol domain.Protocol) (int, error) {
 	var id int
 	tx := client.DBClient.DB().MustBegin()
 
-	query := CreateInsertQuery(protocolTablename, domain.Protocol{})
+	query := CreateInsertQuery(protocolTablename, protocol)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
 		return -1, fmt.Errorf("protocolClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
-	if err := namedStmt.Get(&id, domain.Protocol{}); err != nil {
+	if err := namedStmt.Get(&id, protocol); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			return -1, fmt.Errorf("CREATE critical error on protocol! Unable to rolback, error: %s", rollbackErr)
 		}

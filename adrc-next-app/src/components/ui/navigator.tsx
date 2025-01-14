@@ -57,15 +57,11 @@ export default function Navigator<ALLOWED_TABS extends string>({
 
   // extend classes w/ passed in params using tailwind merge
   tabClasses = cn(
-    "flex-1 p-1 px-2 border  border-black  hover:bg-light-cyan min-w-0 max-w-min",
+    "flex-1 p-1 px-2 border border-black hover:bg-light-cyan min-w-0 max-w-min",
     tabClasses,
     isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
-  className = cn(
-    "flex bg-charcoal z-20",
-    page ? "fixed mt-[14rem] h-[40px] w-full left-0 right-0" : "",
-    className ? className : " ",
-  );
+  className = cn("flex bg-charcoal z-20", page ? "w-full left-0 right-0" : "", className ? className : " ");
   currTabClass = cn(
     currTabClass,
     "border-b-pearl",
@@ -98,7 +94,11 @@ export default function Navigator<ALLOWED_TABS extends string>({
             </li>
           ))}
       </ul>
-      <div className={selectionClass}>{id ? tabMappings[currTab as ALLOWED_TABS]() : <DefaultTab />}</div>
+      <div className="max-h-[calc(90vh-18rem)] !max-w-screen-3xl flex-1 overflow-y-auto !px-0 4xl:container lg:max-h-[calc(90vh-10rem)]">
+        <div className="">
+          <div className={selectionClass}>{id ? tabMappings[currTab as ALLOWED_TABS]() : <DefaultTab />}</div>
+        </div>
+      </div>
     </section>
   );
 }
