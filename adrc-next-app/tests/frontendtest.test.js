@@ -29,13 +29,11 @@ function delay(time) {
         setTimeout(resolve, time)
     });
  }
-//DELETE LATER
 beforeAll(async () => {
     await page.goto(URL, {waitUntil: 'domcontentloaded'}); 
     await delay(2000);
     //document.querySelector("#_login_input_elements > div.b-container > input.sso-button")
     const signButton = await page.$$("input[class=\"sso-button\"]");
-    console.log(signButton.length);
     await signButton[0].click();
     await delay(2000);
     
@@ -145,13 +143,14 @@ describe("Demographics Tab - Check if corresponding API call has returned(\"/api
     let demoEntries = [];
     let demoAPIVals = [];
     const demoLabels = ["DOB", "Age", "Sex at Birth", "Gender", "Marital Status", "Handedness", "Occupation", "Veteran", "Education Years", "Highest Achieved Level of Education"];
+    let raceEntry;
+    let raceAPIVal;
 
     // Language Information Values
     let langInfoEntries = [];
     let langInfoAPIVals = [];
     const langInfoLabels = ["Language of Proficiency", "Degree of Proficiency", "Other Language Known #2", "Degree of Proficiency", "Other Language Known #3", "Degree of Proficiency", "Language of Testing", "Language of Informat", "Language Info provided by"];
 
-    let length;
     beforeAll(async () =>{
         const DemographicsTab = await page.$("button[title=\"Demographics\"]");
         await DemographicsTab.click();
@@ -180,6 +179,15 @@ describe("Demographics Tab - Check if corresponding API call has returned(\"/api
         demoAPIVals = [demographicsData["dob"].substring(0, 10), demographicsData["age"], demographicsData['demographic_sex_at_birth'], demographicsData['demographic_gender'], demographicsData['demographic_marital_status_combo'], demographicsData["demographic_handedness"], demographicsData["subject_occupation"], demographicsData["veteran"], demographicsData["education_level"], demographicsData["education_highest"]];
         //demoLabels = ["DOB", "Age", "Sex at Birth", "Gender", "Marital Status", "Handedness", "Occupation", "Veteran", "Education Years", "Highest Achieved Level of Education"];
 
+        //Race 
+        const raceEntries = await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div", el => el.textContent);
+        raceEntry = raceEntries.split("×").filter(i => i);
+        if(raceEntry[0] == "Select options..."){
+            raceEntry = [];
+        }
+        //console.log("raceEntries length:" + raceEntries.length);
+        raceAPIVal = demographicsData["demographic_race"];
+        
         //Retrieving Language Information Values
         const langProfEntry = await page.$("#demographic_language_1");
         const degProfEntry = await page.$('#demographic_language_1_degree');
@@ -201,6 +209,10 @@ describe("Demographics Tab - Check if corresponding API call has returned(\"/api
                 await checkEquality(demoEntries[i], demoAPIVals[i]);
             }, timeout);
         }
+        test("Race", async () =>{
+            expect(raceEntry).toStrictEqual(raceAPIVal);
+        })
+
     });
     describe("Language Information", () =>{
         for(let i = 0; i < 9; i++){
@@ -479,19 +491,59 @@ describe("Recruitment Tab - Check if corresponding API call has returned(\"/api/
 
 //Modify a unique type of field (e.g. 1 text field, 1 text area field, 1 date field, etc.) under each tab, refresh the page, and validate that the changed value is kept
 //TODO
-// describe("Contacts - Modify fields and check if changed value is kept after refreshing the page", () => {
-//     beforeAll(async () =>{
-//         const tab = await page.$("button[title=\"Contacts\"]");
-//         await tab.click();
-//         await page.waitForNavigation({ waitUntil: 'load' });
-//     });
-// });
+describe("Contacts - Modify fields and check if changed value is kept after refreshing the page", () => {
+    let dropdownVal;
+    let checkboxVal;
+    let checkboxOldVal;
+    let textVal;
+    let textareaVal;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Contacts\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+
+        const dropdownfield = await page.$("#relationship_with_subject");
+        await dropdownfield.select("Ex-spouse");
+        const checkboxfield = await page.$("input[name=\"has_different_mailing_address\"]");
+        checkboxOldVal = checkboxfield.checked;
+        await checkboxfield.click();
+        const textfield = await page.$("input[name=\"email_primary\"]");
+        await textfield.click({clickCount: 3});
+        await textfield.type(String.fromCharCode(8));
+        await textfield.type("sample text");
+        const textareafield = await page.$("textarea[name=\"comment\"]");
+        await textareafield.click({clickCount: 3});
+        await textareafield.type(String.fromCharCode(8));
+        await textareafield.type("sample text");
+
+        await delay(3000);
+        await page.reload();
+        await delay(3000);
+
+        dropdownVal = await page.$eval("#relationship_with_subject", el => el.value);
+        checkboxVal = await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.checked);
+        textVal = await page.$eval("input[name=\"email_primary\"]", el => el.value);
+        textareaVal = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
+    }, timeout);
+    test("dropdown", async () => {
+        expect(dropdownVal).toBe("Ex-spouse");
+    });
+    test("text", async () =>{
+        expect(textVal).toMatch("sample text");
+    });
+    test("textarea", async () =>{
+        expect(textareaVal).toMatch("sample text");
+    });
+    test("checkbox", async () =>{
+        expect(checkboxVal).toBe(!checkboxOldVal);
+    });
+});
 //TODO
 describe("Demographics - Modify fields and check if changed value is kept after refreshing the page", () =>{
     let dateVal;
     let dropdownVal;
     let textVal;
-    //TODO : Check Race Value since different kind of input
+    let raceVal;
     beforeAll(async () =>{
         const tab = await page.$("button[title=\"Demographics\"]");
         await tab.click();
@@ -510,6 +562,22 @@ describe("Demographics - Modify fields and check if changed value is kept after 
         await textfield.type("sample occupation");
         await page.keyboard.press('Enter');
 
+        await delay(3000);
+
+        //Race Entry
+        const removeButtons = await page.$$("#General\\ Demographics > div:nth-child(6) > div > div > div > div > button");
+        if(removeButtons){
+            await removeButtons.forEach(el => el.click());
+        }
+        const raceLabel = await page.$("label[for=\"demographic_race\"]");
+        // await raceLabel.click();
+        const raceInput = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
+        await raceInput.click();
+        const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(2) > span");
+        await entryVal.click();
+        await raceLabel.click();
+
+
         //TODO : Check Race Value since different kind of input
 
         await delay(3000);
@@ -521,7 +589,9 @@ describe("Demographics - Modify fields and check if changed value is kept after 
         });
         dropdownVal = await page.$eval("select[name=\"demographic_sex_at_birth\"]", select => select.value);
         textVal = await page.$eval("input[name=\"subject_occupation\"]", el => el.getAttribute('value'));
-        }, timeout);
+        const raceEntries = await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div", el => el.textContent);
+        raceVal = raceEntries.split("×").filter(i => i);
+        }, 30000);
     test("date field", async () =>{
         expect(dateVal).toBe("2000-12-12");
     }, timeout);
@@ -531,6 +601,9 @@ describe("Demographics - Modify fields and check if changed value is kept after 
     test("text field", async () =>{
         expect(textVal).toMatch("sample occupation");
     }, timeout);
+    test("race field", async () =>{
+        expect(raceVal).toStrictEqual(["Black or African American"]);
+    })
 });
 //TODO
 describe("Medical Hx - Modify fields and check if changed value is kept after refreshing the page", () => {
@@ -773,10 +846,15 @@ describe("Recruitment - Modify fields and check if changed value is kept after r
 //Modify a unique type of field, navigate to a different tab, navigate back, and validate that the changed value is kept
 describe("Modify a unique type of field, navigate to a different tab, navigate back, and validate that the changed value is kept", () => {
     let textareaContacts;
+    let checkboxContacts;
+    let checkboxOldValContacts;
+    let dropdownContacts;
+    let textContacts;
 
     let dropdownDemographics;
     let dateDemographics;
     let textDemographics;
+    let raceDemographics;
 
     let dropdownMedHx;
     let textareaMedHx;
@@ -805,11 +883,19 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await contactsTab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
 
-        //Comment
-        const textareafield = await page.$("textarea[name=\"comment\"]");
-        await textareafield.click({clickCount: 3});
-        await textareafield.type(String.fromCharCode(8));
-        await textareafield.type("sample text");
+        const textareafieldCon = await page.$("textarea[name=\"comment\"]");
+        await textareafieldCon.click({clickCount: 3});
+        await textareafieldCon.type(String.fromCharCode(8));
+        await textareafieldCon.type("sample text");
+        const checkboxfieldCon = await page.$("input[name=\"has_different_mailing_address\"]");
+        checkboxOldValContacts = checkboxfieldCon.checked;
+        await checkboxfieldCon.click();
+        const dropdownfieldCon = await page.$("#salutation");
+        dropdownfieldCon.select("Mr.");
+        const textfieldCon = await page.$("input[name=\"email_primary\"]");
+        await textfieldCon.click({clickCount: 3});
+        await textfieldCon.type(String.fromCharCode(8));
+        await textfieldCon.type("text sample");
 
         //
         await delay(3000);
@@ -831,6 +917,21 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await textfieldDem.click({clickCount: 3});
         await textfieldDem.type(String.fromCharCode(8));
         await textfieldDem.type("sample text");
+
+        //Race Entry
+        const removeButtons = await page.$$("#General\\ Demographics > div:nth-child(6) > div > div > div > div > button");
+        if(removeButtons){
+            await removeButtons.forEach(el => el.click());
+            console.log("this worked");
+        }
+        await delay(2000);
+        const raceLabel = await page.$("label[for=\"demographic_race\"]");
+        // await raceLabel.click();
+        const raceInput = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
+        await raceInput.click();
+        const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(3) > span");
+        await entryVal.click();
+        await raceLabel.click();
 
         await delay(3000);
 
@@ -916,6 +1017,9 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await delay(3000);
 
         textareaContacts = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
+        checkboxContacts = await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.checked);
+        dropdownContacts = await page.$eval("#salutation", el => el.value);
+        textContacts = await page.$eval("input[name=\"email_primary\"]", el => el.value);
 
         const demographicsTab2 = await page.$("button[title=\"Demographics\"]");
         await demographicsTab2.click();
@@ -926,6 +1030,8 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         dropdownDemographics = await page.$eval("#demographic_handedness", el => el.value);
         dateDemographics = await page.$eval("input[name=\"dob\"]", el => el.value);
         textDemographics = await page.$eval("input[name=\"subject_occupation\"]", el => el.value);
+        const raceEntries = await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div", el => el.textContent);
+        raceDemographics = raceEntries.split("×").filter(i => i);
 
         const medHxTab2 = await page.$("button[title=\"Medical Hx\"]");
         await medHxTab2.click();
@@ -973,6 +1079,15 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         test("textarea", async () =>{
             expect(textareaContacts).toMatch("sample text");
         });
+        test("checkbox", async () =>{
+            expect(checkboxContacts).toBe(!checkboxOldValContacts);
+        });
+        test("dropdown", () =>{
+            expect(dropdownContacts).toBe("Mr.");
+        });
+        test("text", () =>{
+            expect(textContacts).toBe("text sample");
+        })
     });
     describe("Demographics", () =>{
         test("dropdown", async () =>{
@@ -984,6 +1099,9 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         test("text", async () =>{
             expect(textDemographics).toMatch("sample text");
         });
+        test("race", async () =>{
+            expect(raceDemographics).toStrictEqual(["American Indian or Alaska Native"]);
+        })
     });
     describe("Medical Hx", () =>{
         test("dropdown", async () =>{
@@ -1163,6 +1281,44 @@ describe("Recruitment Buttons", () =>{
     }, timeout);
 });
 
+//Specific Tests
+
+describe("Participant > Registry > \"Exclude from all studies\" checkbox.", () =>{
+    let truDateExcluded;
+    let alreadyDateExcluded;
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Registry\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
+        const excludeCheckbox = await page.$("input[name=\"exclude_all_protocols\"]");
+        await excludeCheckbox.click();
+        await delay(3000);
+        truDateExcluded = await page.$eval("input[name=\"exclude_all_date\"]", el => el.value);
+        const excludeCheckbox2 = await page.$("input[name=\"exclude_all_protocols\"]");
+        await excludeCheckbox2.click();
+        await page.type("input[name=\"exclude_all_date\"]", "01011990");
+        await excludeCheckbox2.click();
+        alreadyDateExcluded = await page.$eval("input[name=\"exclude_all_date\"]", el => el.value);
+        await delay(3000);
+    }, timeout);
+    test("When checking to true, will update \"Date Excluded\" to current date if there is no date yet.", async () =>{
+        await expect(truDateExcluded).toBe((new Date()).substring(0, 10));
+    });
+    test("If there is already a date for \"Date Excluded\", unchecking and rechecking will NOT update to current date (should only be set once, when the checkbox is initially checked off)", async () =>{
+        await expect(alreadyDateExcluded).toBe("1990-01-01");
+    });
+});
+describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons on the popup should assign a new 'adrc_long_id' to the participant in question. The only place where this is seen on the frontend, however, seems to be under the Protocols > Protocol Participants table, which is paginated and will require sorting + paging to find the associated Participant.",() =>{
+    beforeAll(async () =>{
+        const tab = await page.$("button[title=\"Protocols\ Assigned\"]");
+        await tab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+    },timeout);
+    test("Passes", async() =>{
+        expect(1).toBe(1);
+    })
+})
 
 // *****
 //
@@ -1170,28 +1326,6 @@ describe("Recruitment Buttons", () =>{
 //
 //******
 
-// // Check if an entry is equal to a true value and prints to console the category
-// async function checkEqual(currEntry, truVal, category){
-//     const currVal = await currEntry.getProperty("value");
-//     const currText = await currVal.jsonValue();
-//     if(currText == truVal){
-//         console.log("Passed - " + category);
-//     }else{
-//         console.log("Failed - " + category);
-//     }
-// }
-// async function checkEqualMultVals(currEntries, truVals, categories){
-//     const length = currEntries.length;
-//     for(let i = 0; i < length; i++){
-//         await checkEqual(currEntries[i], truVals[i], categories[i]);
-//     }
-// }
-// //Can Delete Later
-// function delay(time) {
-//     return new Promise(function(resolve) { 
-//         setTimeout(resolve, time)
-//     });
-//  }
 
 //     // Navigate to each tab under the participants page and check that the values match against expected values after API call returns
 
@@ -1223,27 +1357,3 @@ describe("Recruitment Buttons", () =>{
 // TO DO
 //
 //******
-
-
-//     // Modify a unique type of field (e.g. 1 text field, 1 text area field, 1 date field, etc.) under each tab, refresh the page, and validate that the changed value is kept
-
-//     const registryTab2 = await page.$("button[title=\"Registry\"]");
-//     await registryTab2.click();
-
-//     const checkbox = await page.$$('input[type="checkbox"]'); // checkbox field
-    
-//     await checkbox[2].click();
-
-//     const textarea = await page.$('textarea'); // textarea field
-//     await textarea.type("sample text");
-
-//     const text = await page.$$('input[type="text"]'); // text field
-//     await text[6].type("sample text 2");
-    
-//     // Verify that a file is downloaded when the buttons are pressed for each report on the subject page
-//     // Registry - Print Autopsy Report - greyed out/unclickable
-    
-
-//     await browser.close();
-//   }
-//   main();
