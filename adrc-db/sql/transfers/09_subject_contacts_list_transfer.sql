@@ -5,7 +5,7 @@ INSERT INTO adrc.tbl_subject_contacts_list
 )
 SELECT
     "ID" AS id,
-    "regtryid" AS adrc_long_id
+    regtryid AS adrc_long_id
 FROM transfer.tbl_subject_contacts_list;
 
 SELECT SETVAL('adrc.tbl_subject_contacts_list_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_contacts_list));
