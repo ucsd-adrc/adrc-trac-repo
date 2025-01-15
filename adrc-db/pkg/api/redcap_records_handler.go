@@ -3,6 +3,7 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/go-chi/render"
 	"github.com/go-playground/validator/v10"
@@ -49,7 +50,11 @@ func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, 
 	}
 
 	if err != nil {
-		render.Render(w, r, ErrServerError(fmt.Errorf("error biggie: %s", err)))
+		if strings.Contains(err.Error(), "403") {
+			render.Render(w, r, ErrForbiddenError(fmt.Errorf("forbidden access to Redcap: possibly due to invalid API tokens")))
+		} else {
+			render.Render(w, r, ErrServerError(err))
+		}
 		return
 	}
 

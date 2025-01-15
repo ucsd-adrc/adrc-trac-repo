@@ -599,7 +599,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	// Get the response body from the POST request to Redcap registry project
-	body, err := services.RedcapGetRecords(latest_modified.String, "")
+	body, err := services.RedcapGetRecords(latest_modified.String, "registry")
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}

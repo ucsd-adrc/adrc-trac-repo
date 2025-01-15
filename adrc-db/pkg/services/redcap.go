@@ -16,6 +16,7 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
+	retries := 5
 
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
@@ -59,7 +60,7 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	var body []byte
-	for i := 0; i < 5; i++ {
+	for i := 0; i < retries; i++ {
 		// Send the POST request with the JSON data
 		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
 		if err != nil {
@@ -77,10 +78,12 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 
 		// Check if the response status is successful
 		if resp.StatusCode != http.StatusOK {
-			if resp.StatusCode == http.StatusServiceUnavailable {
+			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
 				time.Sleep(time.Duration((1 << i) * time.Second))
-				fmt.Printf("redcap get records retry attempt %d", i+1)
-				continue
+
+				if i < retries-1 {
+					continue
+				}
 			}
 			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
 			return body, err
@@ -176,6 +179,7 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
+	retries := 5
 
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
@@ -210,7 +214,7 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	var body []byte
-	for i := 0; i < 5; i++ {
+	for i := 0; i < retries; i++ {
 		// Send the POST request with the JSON data
 		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
 		if err != nil {
@@ -228,10 +232,12 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 
 		// Check if the response status is successful
 		if resp.StatusCode != http.StatusOK {
-			if resp.StatusCode == http.StatusServiceUnavailable {
+			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
 				time.Sleep(time.Duration((1 << i) * time.Second))
-				fmt.Printf("redcap get records retry attempt %d", i+1)
-				continue
+
+				if i < retries-1 {
+					continue
+				}
 			}
 
 			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
