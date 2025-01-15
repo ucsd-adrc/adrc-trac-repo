@@ -79,9 +79,8 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 		// Check if the response status is successful
 		if resp.StatusCode != http.StatusOK {
 			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
-				time.Sleep(time.Duration((1 << i) * time.Second))
-
 				if i < retries-1 {
+					time.Sleep(time.Duration((1 << i) * time.Second))
 					continue
 				}
 			}
@@ -233,13 +232,11 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 		// Check if the response status is successful
 		if resp.StatusCode != http.StatusOK {
 			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
-				time.Sleep(time.Duration((1 << i) * time.Second))
-
 				if i < retries-1 {
+					time.Sleep(time.Duration((1 << i) * time.Second))
 					continue
 				}
 			}
-
 			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
 			return body, err
 		}
