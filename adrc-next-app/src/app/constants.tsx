@@ -32,6 +32,7 @@ export const ENDPOINTS = {
   autopsy: `${BASE_URL}/autopsy`,
   addendum: `${BASE_URL}/addendum`,
   participant: `${BASE_URL}/participant`,
+  adrccontact: `${BASE_URL}/adrccontact`,
   referred_lab_count: `${BASE_URL}/qry_subject_referred_lab_record_count`,
   scheduling_beata_qa: `${BASE_URL}/qry_scheduling_beata`,
   consent_autopsy_qa: `${BASE_URL}/qry_consent_autopsy`,
@@ -54,6 +55,7 @@ export const ENDPOINTS = {
   subject_contacts_list: `${BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${BASE_URL}/qry_mailing_list`,
   mailing_list_hispanic: `${BASE_URL}/qry_mailing_list_hispanic`,
+  redcap: `${BASE_URL}/redcap_records`,
 } as const;
 
 export const COMBOS = {

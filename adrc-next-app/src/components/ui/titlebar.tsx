@@ -32,11 +32,11 @@ export default function Titlebar() {
   const { authPages } = useAuthContext();
 
   const pathname = usePathname();
-  const commonClasses = "p-2 rounded text-white text-lg hover:bg-charcoal flex ";
+  const commonClasses = "p-2 rounded text-white text-lg hover:bg-charcoal flex";
   const activeClasses = "bg-charcoal font-bold";
   return (
     <>
-      <nav className="fixed top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
+      <nav className="sticky top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
         <ol className="flex gap-3 px-5">
           {Object.entries(authPages).map(([page, href]) => {
             const isActive = pathname == href;
@@ -48,7 +48,7 @@ export default function Titlebar() {
                     target="_blank"
                     rel="noreferrer noopener"
                     href={href}
-                    className={commonClasses}
+                    className={commonClasses + (isActive && activeClasses)}
                   >
                     {page}
                   </a>

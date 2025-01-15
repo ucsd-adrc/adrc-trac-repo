@@ -199,6 +199,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	aduserClient := db.NewAduserClient(msClient)
 	aduserHandler := NewAduserHandler(aduserClient, validate)
 
+	redcapClient := db.NewRedcapRecordsClient(msClient)
+	redcapRecordsHandler := NewRedcapRecordsHandler(redcapClient, validate)
+
+	adrccontactClient := db.NewAdrccontactClient(msClient)
+	AdrccontactHandler := NewAdrccontactHandler(adrccontactClient, validate)
+
 	r := chi.NewRouter()
 
 	// Ugly CORS "middleware" to handle CORS headers for browser
@@ -279,6 +285,8 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", protocolHandler.GetProtocol)
 
 		r.Patch("/{id}", protocolHandler.PatchProtocol)
+
+		r.Post("/", protocolHandler.PostProtocol)
 	})
 
 	// route for endpoint: /protocol_info
@@ -510,6 +518,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.Get("/{id}", ParticipantHandler.GetParticipant)
 	})
 
+	// Route for endpoint: /ADRCCONTACT
+	r.Route(AdrccontactRoute, func(r chi.Router) {
+		r.Get("/{id}", AdrccontactHandler.GetAdrccontact)
+	})
+
 	// Route for various query endpoints (starts with /qry_)
 	qrySubjectReferredLabCountsClient := db.NewQueryClient[domain.QrySubjectReferredLabCount](msClient)
 	qrySubjectReferredLabCountsHandler := NewQueryHandler[domain.QrySubjectReferredLabCount](qrySubjectReferredLabCountsClient, validate)
@@ -648,6 +661,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	// Route for endpoint: /aduser
 	r.Route(AduserRoute, func(r chi.Router) {
 		r.Get("/", aduserHandler.GetAduser)
+	})
+
+	// Route for endpoint: /redcap_records
+	r.Route(RedcapRecordsRoute, func(r chi.Router) {
+		r.Get("/", redcapRecordsHandler.GetAllRedcapRecords)
 	})
 
 	return r
