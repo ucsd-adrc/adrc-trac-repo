@@ -71,7 +71,7 @@ api:
       done
       echo "API connected"
       sleep 3
-    - bash ./adrc-db/sql/scripts/reset-sql-tables.sh
+    - bash ./adrc-db/sql/scripts/reset-sql-tables.sh -dump
     - docker compose down
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main'
