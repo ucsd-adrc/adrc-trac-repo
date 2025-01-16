@@ -723,7 +723,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	if len(missingScreeningRecordIds) > 0 {
-		// Get the screening response body from the POST request to Redcap screening project
+		// Get the screening response body from Redcap screening project
 		body, err = services.RedcapGetRecordsByIds(missingScreeningRecordIds, "screening")
 		if err != nil {
 			return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
@@ -743,10 +743,12 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		}
 
 	} else {
-		// insert the screening records
-		err = client.insertScreeningRecords(screeningRecords2)
-		if err != nil {
-			return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
+		if len(screeningRecords2) > 0 {
+			// insert the screening records
+			err = client.insertScreeningRecords(screeningRecords2)
+			if err != nil {
+				return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
+			}
 		}
 	}
 

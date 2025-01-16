@@ -16,7 +16,6 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
-	retries := 5
 
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
@@ -59,36 +58,10 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
-	var body []byte
-	for i := 0; i < retries; i++ {
-		// Send the POST request with the JSON data
-		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
-		if err != nil {
-			err = fmt.Errorf("error sending request: %s", err)
-			return []byte{}, err
-		}
-		defer resp.Body.Close()
-
-		// Read the response body
-		body, err = io.ReadAll(resp.Body)
-		if err != nil {
-			err = fmt.Errorf("error reading response body: %s", err)
-			return body, err
-		}
-
-		// Check if the response status is successful
-		if resp.StatusCode != http.StatusOK {
-			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
-				if i < retries-1 {
-					time.Sleep(time.Duration((1 << i) * time.Second))
-					continue
-				}
-			}
-			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
-			return body, err
-		}
-
-		break
+	// send post request
+	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
+	if err != nil {
+		return body, err
 	}
 
 	// Run regex to parse record_id from string to int
@@ -98,10 +71,10 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	re = regexp.MustCompile(`}`)
 	body = re.ReplaceAll(body, []byte(`,"subject_id": 0}`))
 	// Run regex to remove "redcap_event_name" field
-	re = regexp.MustCompile(`"redcap_event_name":\s*".*?",`)
+	re = regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
 	body = re.ReplaceAll(body, []byte(``))
 
-	fmt.Println(string(body))
+	//fmt.Println(string(body))
 
 	return body, nil
 }
@@ -141,29 +114,14 @@ func RedcapGetRecordIds(project_type string) ([]byte, error) {
 	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
-	// Send the POST request with the JSON data
-	resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
+	// send post request
+	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
-		err = fmt.Errorf("error sending request: %s", err)
-		return []byte{}, err
-	}
-	defer resp.Body.Close()
-
-	// Read the response body
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		err = fmt.Errorf("error reading response body: %s", err)
-		return body, err
-	}
-
-	// Check if the response status is successful
-	if resp.StatusCode != http.StatusOK {
-		err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
 		return body, err
 	}
 
 	// Run regex to remove "redcap_event_name" field
-	re := regexp.MustCompile(`,"redcap_event_name":\s*".*?"`)
+	re := regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
 	body = re.ReplaceAll(body, []byte(``))
 	re = regexp.MustCompile(`{"record_id":\s*"(\d+)"}`)
 	body = re.ReplaceAll(body, []byte("$1"))
@@ -178,7 +136,6 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
-	retries := 5
 
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
@@ -212,36 +169,10 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	}
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
-	var body []byte
-	for i := 0; i < retries; i++ {
-		// Send the POST request with the JSON data
-		resp, err := http.Post(URL, "application/x-www-form-urlencoded", formReader)
-		if err != nil {
-			err = fmt.Errorf("error sending request: %s", err)
-			return []byte{}, err
-		}
-		defer resp.Body.Close()
-
-		// Read the response body
-		body, err := io.ReadAll(resp.Body)
-		if err != nil {
-			err = fmt.Errorf("error reading response body: %s", err)
-			return body, err
-		}
-
-		// Check if the response status is successful
-		if resp.StatusCode != http.StatusOK {
-			if resp.StatusCode >= 500 && resp.StatusCode < 600 {
-				if i < retries-1 {
-					time.Sleep(time.Duration((1 << i) * time.Second))
-					continue
-				}
-			}
-			err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
-			return body, err
-		}
-
-		break
+	// send post request
+	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
+	if err != nil {
+		return body, err
 	}
 
 	// Run regex to parse record_id from string to int
@@ -251,10 +182,84 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	re = regexp.MustCompile(`}`)
 	body = re.ReplaceAll(body, []byte(`,"subject_id": 0}`))
 	// Run regex to remove "redcap_event_name" field
-	re = regexp.MustCompile(`"redcap_event_name":\s*".*?",`)
+	re = regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
 	body = re.ReplaceAll(body, []byte(``))
 
-	fmt.Println(string(body))
+	//fmt.Println(string(body))
 
 	return body, nil
+}
+
+func sendPostRequest(url string, contentType string, formContent io.Reader) ([]byte, error) {
+	// Init client that retries when receiving status code between 500 and 600
+	client := &http.Client{
+		Transport: &retryRoundTripper{
+			transport: http.DefaultTransport,
+			retries:   5,
+		},
+	}
+
+	// Create post request
+	req, err := http.NewRequest("POST", url, formContent)
+	if err != nil {
+		err = fmt.Errorf("error creating request: %s", err)
+		return []byte{}, err
+	}
+
+	req.Header.Set("Content-Type", contentType)
+
+	// Send post request
+	resp, err := client.Do(req)
+	if err != nil {
+		err = fmt.Errorf("error sending request: %s", err)
+		return []byte{}, err
+	}
+	defer resp.Body.Close()
+
+	// Read the response body
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		err = fmt.Errorf("error reading response body: %s", err)
+		return body, err
+	}
+
+	// Check if the response status is successful
+	if resp.StatusCode != http.StatusOK {
+		err = fmt.Errorf("received bad response: %d \nresponse body: %s", resp.StatusCode, string(body))
+		return body, err
+	}
+
+	return body, nil
+}
+
+type retryRoundTripper struct {
+	transport http.RoundTripper
+	retries   int
+}
+
+func (rt *retryRoundTripper) RoundTrip(r *http.Request) (*http.Response, error) {
+	var lastErr error
+	waitTime := time.Second
+
+	for i := 0; i < rt.retries; i++ {
+		resp, err := rt.transport.RoundTrip(r)
+		if err != nil {
+			lastErr = err
+			time.Sleep(waitTime)
+			waitTime *= 2
+			continue
+		}
+
+		if resp.StatusCode >= 500 && resp.StatusCode < 600 {
+			lastErr = fmt.Errorf("received bad response: %d", resp.StatusCode)
+			resp.Body.Close()
+			time.Sleep(waitTime)
+			waitTime *= 2
+			continue
+		}
+
+		return resp, err
+	}
+
+	return nil, lastErr
 }
