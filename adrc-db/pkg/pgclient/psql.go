@@ -87,6 +87,22 @@ func (pgc *psqlClient) DB() *sqlx.DB {
 	return pgc.db
 }
 
+func (pgc *psqlClient) ResolvePostgresUserByAduser(username string) (string, error) {
+	var postgresuser string
+	const postgresuserQueryByAduser = `
+	SELECT
+		postgres_username
+	FROM
+		tbl_aduser
+	WHERE
+		aduser = $1
+	;`
+
+	err := pgc.DB().Get(&postgresuser, postgresuserQueryByAduser, username)
+
+	return postgresuser, err
+}
+
 // Update dbConnMap
 // user parameter passed in will be mapped to either a refreshed conn or a new conn
 func (pgc *psqlClient) UpdateSession(user string, is_test bool) (*sqlx.DB, error) {
@@ -95,8 +111,13 @@ func (pgc *psqlClient) UpdateSession(user string, is_test bool) (*sqlx.DB, error
 		return conn, conn.Ping()
 	}
 
+	postgresuser, err := pgc.ResolvePostgresUserByAduser(user)
+	if err != nil {
+		return nil, err
+	}
+
 	// else, create a new connection and add it to the dbConnMap
-	dsn := env.GenDSN(is_test, user, "adrc_pw")
+	dsn := env.GenDSN(is_test, postgresuser, "")
 
 	conn, err := newDbConn(dsn)
 
