@@ -58,8 +58,7 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
-                ""
+                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
               }
             />
           );
@@ -172,7 +171,7 @@ function Header({
           />
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
-          {/* <FormField
+          <FormField
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -183,7 +182,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
-          /> */}
+          />
         </div>
       </div>
       <div className="w-1/4">
@@ -198,12 +197,12 @@ function Header({
         <FormField
           readOnly
           inputType="number"
-          labelName="registry_id"
+          labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
-          defaultValue={currSubject.registry_id}
+          defaultValue={currSubject.id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -241,7 +240,7 @@ function Header({
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
-          defaultValue={currSubject.long_id}
+          defaultValue={currSubject.adrc_long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -307,7 +306,7 @@ export function Subjects({
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
-      // data.initials = getInitials(data);
+      data.initials = getInitials(data);
     },
     setSubjectList,
   );
