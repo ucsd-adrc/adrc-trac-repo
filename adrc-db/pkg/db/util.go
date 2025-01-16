@@ -371,8 +371,7 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 
 	dsn := env.GenDSN(isTest, user, pswd)
 
-	pgClient, err := pgclient.NewPgDBClient(dsn)
-	pgClient.SetDefaultUser(os.Getenv("POSTGRES_ADD_USER"))
+	pgClient, err := pgclient.NewPgDBClient(dsn, user)
 
 	if err != nil {
 		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)

@@ -34,7 +34,7 @@ func newDbConn(dsn string) (*sqlx.DB, error) {
 	return conn, err
 }
 
-func NewPgDBClient(dsn string) (*psqlClient, error) {
+func NewPgDBClient(dsn string, defaultUser string) (*psqlClient, error) {
 	conn, err := newDbConn(dsn)
 
 	if err != nil {
@@ -42,8 +42,11 @@ func NewPgDBClient(dsn string) (*psqlClient, error) {
 	}
 
 	return &psqlClient{
-		dbConnMap: map[string]*sqlx.DB{},
-		db:        conn,
+		dbConnMap: map[string]*sqlx.DB{
+			defaultUser: conn,
+		},
+		defaultUser: defaultUser,
+		db:          conn,
 	}, nil
 }
 
@@ -55,10 +58,6 @@ func (pgc *psqlClient) NewCopyWithContext(ctx context.Context) domain.DBAccessor
 		defaultUser: pgc.defaultUser,
 		ctx:         ctx,
 	}
-}
-
-func (pgc *psqlClient) SetDefaultUser(user string) {
-	pgc.defaultUser = user
 }
 
 func (pgc *psqlClient) GetDefaultUser() string {
