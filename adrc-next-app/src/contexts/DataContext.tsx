@@ -2,8 +2,15 @@
 import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction } from "react";
 import { getData } from "@/lib/functions"; // Adjust the import path as necessary
 import { ENDPOINTS } from "@/app/constants";
-import { StaffData, DefaultStaffData, SubjectData, DefaultSubjectData, ProtocolData, DefaultProtocolData } from "@/lib/types";
-
+import {
+  StaffData,
+  DefaultStaffData,
+  SubjectData,
+  DefaultSubjectData,
+  ProtocolData,
+  DefaultProtocolData,
+} from "@/lib/types";
+import { useAuthContext } from "@/app/contexts";
 
 interface DataContextType {
   staffList: StaffData[];
@@ -22,13 +29,17 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [subjectList, setSubjectList] = useState<SubjectData[]>([]);
   const [protocolList, setProtocolList] = useState<ProtocolData[]>([]);
 
+  const { authorized_protocol_ids } = useAuthContext();
+
   useEffect(() => {
     const fetchStaffList = async () => {
       const data = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
       setStaffList(data);
     };
     const fetchProtocolList = async () => {
-      const data = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData);
+      const data = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData).then((protocolList) =>
+        protocolList.filter(({ id }) => authorized_protocol_ids.includes(id)),
+      );
       setProtocolList(data);
     };
 
@@ -40,15 +51,16 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     fetchStaffList();
     fetchSubjectList();
     fetchProtocolList();
-  }, []);
-  
+  }, [authorized_protocol_ids]);
 
   const addProtocol = (protocol: ProtocolData) => {
     setProtocolList((prevList) => [...prevList, protocol]);
   };
 
   return (
-    <DataContext.Provider value={{ staffList, setStaffList, subjectList, setSubjectList, protocolList, setProtocolList, addProtocol }}>
+    <DataContext.Provider
+      value={{ staffList, setStaffList, subjectList, setSubjectList, protocolList, setProtocolList, addProtocol }}
+    >
       {children}
     </DataContext.Provider>
   );
