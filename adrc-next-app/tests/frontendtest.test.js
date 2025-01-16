@@ -510,7 +510,7 @@ describe("Contacts - Modify fields and check if changed value is kept after refr
         const textfield = await page.$("input[name=\"email_primary\"]");
         await textfield.click({clickCount: 3});
         await textfield.type(String.fromCharCode(8));
-        await textfield.type("sample text");
+        await textfield.type("sampletext@gmail.com");
         const textareafield = await page.$("textarea[name=\"comment\"]");
         await textareafield.click({clickCount: 3});
         await textareafield.type(String.fromCharCode(8));
@@ -1297,63 +1297,72 @@ describe("Participant > Registry > \"Exclude from all studies\" checkbox.", () =
         truDateExcluded = await page.$eval("input[name=\"exclude_all_date\"]", el => el.value);
         const excludeCheckbox2 = await page.$("input[name=\"exclude_all_protocols\"]");
         await excludeCheckbox2.click();
+        await delay(3000);
         await page.type("input[name=\"exclude_all_date\"]", "01011990");
-        await excludeCheckbox2.click();
+        const excludeCheckbox3 = await page.$("input[name=\"exclude_all_protocols\"]");
+        await excludeCheckbox3.click();
         alreadyDateExcluded = await page.$eval("input[name=\"exclude_all_date\"]", el => el.value);
         await delay(3000);
-    }, timeout);
+    }, 30000);
     test("When checking to true, will update \"Date Excluded\" to current date if there is no date yet.", async () =>{
-        await expect(truDateExcluded).toBe((new Date()).substring(0, 10));
+        const currDate = new Date();
+        const dateString = currDate.toISOString()
+        await expect(truDateExcluded).toBe(dateString.substring(0, 10));
     });
     test("If there is already a date for \"Date Excluded\", unchecking and rechecking will NOT update to current date (should only be set once, when the checkbox is initially checked off)", async () =>{
         await expect(alreadyDateExcluded).toBe("1990-01-01");
     });
 });
-describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons on the popup should assign a new 'adrc_long_id' to the participant in question. The only place where this is seen on the frontend, however, seems to be under the Protocols > Protocol Participants table, which is paginated and will require sorting + paging to find the associated Participant.",() =>{
+describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons on the popup should assign a new 'adrc_long_id' to the participant in question in the Protocols > Participants table.",() =>{
+    let offsetNum;
+    let adrcLongId;
     beforeAll(async () =>{
-        const tab = await page.$("button[title=\"Protocols\ Assigned\"]");
-        await tab.click();
+        const protocolsHeader = await page.$("a[href=\"/protocols\"]");
+        await protocolsHeader.click();
         await page.waitForNavigation({ waitUntil: 'load' });
-    },timeout);
-    test("Passes", async() =>{
-        expect(1).toBe(1);
+        const searchBar = await page.$("input");
+        await searchBar.type("1) df");
+        await delay(1000);
+        const protparttab = await page.$("button[title=\"Protocol\ Participants\"]");
+        await protparttab.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        const table = await page.$("tbody");
+        const linkParticipant = await table.$("a");
+        await linkParticipant.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        const protassigntab = await page.$("button[title=\"Protocols\ Assigned\"]");
+        await protassigntab.click();
+        const pageButtons = await page.$$("button[class=\"btn btn-padding self-end\"]");
+        await pageButtons[0].click();
+        await delay(2000);
+        offsetNum = await page.$eval("input[name=\"young_onset\"]", el => el.value);
+        const offsetButton = await page.$("#young_onset_adrc_long_id");
+        await offsetButton.click();
+        const closeButton = await page.$("svg");
+        await closeButton.click();
+
+        //After changing ADRC Long #, go back to Protocols > Protocol Participants and see if changes were made
+        const protocolsHeader2 = await page.$("a[href=\"/protocols\"]");
+        await protocolsHeader2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(3000);
+        const searchBar2 = await page.$("input");
+        await searchBar2.type("1) df");
+        await page.waitForNavigation({ waitUntil: 'load' });
+        const protparttab2 = await page.$("button[title=\"Protocol\ Participants\"]");
+        await protparttab2.click();
+        await page.waitForNavigation({ waitUntil: 'load' });
+        await delay(2000);
+        const lastButton = await page.$("button[title=\"last\"]");
+        await lastButton.click();
+        await delay(3000);
+        const table2 = await page.$("tbody");
+        const rows = await table2.$$("tr");
+        const numRows = rows.length;
+        const columns = await rows[numRows-1].$$("td");
+        adrcLongId = await columns[3].evaluate(n => n.innerText);
+    },30000);
+    test("Protocols > Protocol Participants table has new corresponding adrc long id value", async() =>{
+        expect(offsetNum).toBe(adrcLongId);
     })
-})
-
-// *****
-//
-// TO DO: finish transfering into jest tests
-//
-//******
-
-
-//     // Navigate to each tab under the participants page and check that the values match against expected values after API call returns
-
-//     // Contacts - None
-// ****
-//
-// TODO -> add to general Demographics
-//
-// ****
-
-//     //Race - separate from rest to account for case where multiple values are selected
-//     const raceEntry = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
-//     const raceVals = await raceEntry.$$eval("div", options => {
-//         return options.map(option => option.textContent.substring(0, option.textContent.length-1));
-//     });
-//     console.log(raceVals);
-//     console.log(demographicsData["demographic_race"]);
-//     if(raceVals == demographicsData["demographic_race"]){
-//         console.log("Passed - Race");
-//     }else{
-//         console.log("Failed - Race");
-//     }
-    
-
-//     await checkEqualMultVals(demoEntries, demoAPIVals, demoLabels);
-
-// *****
-//
-// TO DO
-//
-//******
+});
