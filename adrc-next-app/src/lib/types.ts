@@ -1180,11 +1180,11 @@ export type AdUserData = {
 export const DefaultAdUserData: AdUserData = {
   aduser: "",
   auth_level: "affiliate",
-  authorized_protocol_ids: [],
+  authorized_protocol_ids: [0],
 };
 
 export const LocalDevAdUserData: AdUserData = {
   aduser: "adrc_developer",
   auth_level: "admin",
-  authorized_protocol_ids: [],
+  authorized_protocol_ids: [0],
 };
