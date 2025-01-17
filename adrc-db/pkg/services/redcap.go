@@ -67,12 +67,6 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	// Run regex to parse record_id from string to int
 	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
 	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
-	// Run regex again to add subject_id field to all records
-	re = regexp.MustCompile(`}`)
-	body = re.ReplaceAll(body, []byte(`,"subject_id": 0}`))
-	// Run regex to remove "redcap_event_name" field
-	re = regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
-	body = re.ReplaceAll(body, []byte(``))
 
 	//fmt.Println(string(body))
 
@@ -120,10 +114,8 @@ func RedcapGetRecordIds(project_type string) ([]byte, error) {
 		return body, err
 	}
 
-	// Run regex to remove "redcap_event_name" field
-	re := regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
-	body = re.ReplaceAll(body, []byte(``))
-	re = regexp.MustCompile(`{"record_id":\s*"(\d+)"}`)
+	// Run regex to extract only the record_id values
+	re := regexp.MustCompile(`{"record_id":\s*"(\d+)".*?}`)
 	body = re.ReplaceAll(body, []byte("$1"))
 
 	fmt.Println(string(body))
@@ -178,12 +170,6 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	// Run regex to parse record_id from string to int
 	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
 	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
-	// Run regex again to add subject_id field to all records
-	re = regexp.MustCompile(`}`)
-	body = re.ReplaceAll(body, []byte(`,"subject_id": 0}`))
-	// Run regex to remove "redcap_event_name" field
-	re = regexp.MustCompile(`,"redcap_event_name":\s*".*?","redcap_repeat_instrument":\s*".*?","redcap_repeat_instance":\s*".*?"`)
-	body = re.ReplaceAll(body, []byte(``))
 
 	//fmt.Println(string(body))
 
