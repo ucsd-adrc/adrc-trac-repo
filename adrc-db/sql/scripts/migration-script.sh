@@ -82,4 +82,21 @@ if [ "$hasDate" = true ] ; then
     fi
 fi
 
+upsert_dir="$script_dir/../migration/migration-scripts"
+
+if [ -d "$upsert_dir" ]; then
+    echo -e "\nUpserting from migration to adrc started"
+    for file in $upsert_dir/*.sql; do
+        [ -f "$file" ] || continue
+        echo -e "\n$(basename $file)"
+        $exec -file $file
+        if [ $? -eq 1 ]; then
+            exit 1
+        fi
+    done
+    echo -e "\nUpserting from migration to adrc ended"
+else
+    echo -e "\nmigration/migration-scripts does not exist, skipped"
+fi
+
 # $exec -file $script_dir/migration-scripts/combo_upsert.sql
