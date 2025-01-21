@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         setAdUserData({
-          authorized_protocol_ids: authorized_protocol_ids ?? [],
+          authorized_protocol_ids: [0].concat(authorized_protocol_ids ?? []),
           auth_level,
           aduser,
         });
@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         authPages,
         shibData,
         adUserName,
-        setAdUserData,  
+        setAdUserData,
       }}
     >
       {children}
