@@ -174,9 +174,9 @@ export const DefaultProtocolData = {
   status_combo: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff_id: 0, 
-  primary_investigator_id: 0, 
-  secondary_investigator_id: 0, 
+  primary_contact_staff_id: 0,
+  primary_investigator_id: 0,
+  secondary_investigator_id: 0,
 };
 export type ProtocolData = typeof DefaultProtocolData;
 

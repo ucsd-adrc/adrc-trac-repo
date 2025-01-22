@@ -279,17 +279,15 @@ export function usePostHandler<Data extends { id?: number }>(
       console.log("Response received:", response);
 
       if (!response.ok) {
-        console.error(
-          `${response.status} ${response.statusText} - failed ${request.method} request [${request.body}]`
-        );
-        return; 
+        console.error(`${response.status} ${response.statusText} - failed ${request.method} request [${request.body}]`);
+        return;
       }
 
       console.log(`${response.status} ${response.statusText} - successful ${request.method} request [${request.body}]`);
 
-      if (response.status === 204 || response.headers.get('content-length') === '0') {
+      if (response.status === 204 || response.headers.get("content-length") === "0") {
         console.log("No content in response");
-        return; 
+        return;
       }
 
       const responseData = await response.json();
@@ -306,9 +304,9 @@ export function usePostHandler<Data extends { id?: number }>(
         console.error(`Unexpected responseData format: ${JSON.stringify(responseData)}`);
       }
 
-      return responseData; 
+      return responseData;
     } catch (error) {
-      console.error('Error during POST request:', error);
+      console.error("Error during POST request:", error);
       throw error;
     }
   };
