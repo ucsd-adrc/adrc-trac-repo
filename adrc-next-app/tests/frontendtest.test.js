@@ -3,8 +3,6 @@ const { time } = require('console');
 const path = require('path');
 const puppeteer = require("puppeteer");
 const timeout = 15000;
-
-
 // Helper Functions
 
 // Check if an entry is equal to a true value
@@ -502,19 +500,22 @@ describe("Contacts - Modify fields and check if changed value is kept after refr
         await tab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
 
-        const dropdownfield = await page.$("#relationship_with_subject");
-        await dropdownfield.select("Ex-spouse");
+        await delay(3000);
+
+        await page.select("#relationship_with_subject", "Ex-spouse");
         const checkboxfield = await page.$("input[name=\"has_different_mailing_address\"]");
         checkboxOldVal = checkboxfield.checked;
         await checkboxfield.click();
         const textfield = await page.$("input[name=\"email_primary\"]");
         await textfield.click({clickCount: 3});
         await textfield.type(String.fromCharCode(8));
-        await textfield.type("sampletext@gmail.com");
+        await textfield.type("sampletext@gmail.com", {delay: 100});
+        await page.keyboard.press('Enter')
         const textareafield = await page.$("textarea[name=\"comment\"]");
         await textareafield.click({clickCount: 3});
         await textareafield.type(String.fromCharCode(8));
         await textareafield.type("sample text");
+        await page.keyboard.press('Enter'); //helps with page refreshing and data saving
 
         await delay(3000);
         await page.reload();
@@ -524,12 +525,12 @@ describe("Contacts - Modify fields and check if changed value is kept after refr
         checkboxVal = await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.checked);
         textVal = await page.$eval("input[name=\"email_primary\"]", el => el.value);
         textareaVal = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
-    }, timeout);
+    }, timeout*2);
     test("dropdown", async () => {
         expect(dropdownVal).toBe("Ex-spouse");
     });
     test("text", async () =>{
-        expect(textVal).toMatch("sample text");
+        expect(textVal).toMatch("sampletext@gmail.com");
     });
     test("textarea", async () =>{
         expect(textareaVal).toMatch("sample text");
@@ -565,7 +566,10 @@ describe("Demographics - Modify fields and check if changed value is kept after 
         await delay(3000);
 
         //Race Entry
-        const removeButtons = await page.$$("#General\\ Demographics > div:nth-child(6) > div > div > div > div > button");
+        const genDiv = await page.$("#General\\ Demographics");
+        const removeButtons = await genDiv.$$("button");
+        console.log("Length");
+        console.log(removeButtons.length)
         if(removeButtons){
             await removeButtons.forEach(el => el.click());
         }
@@ -583,7 +587,6 @@ describe("Demographics - Modify fields and check if changed value is kept after 
         await delay(3000);
         await page.reload();
         await delay(3000);
-        //dateVal = await page.$eval("input[name=\"dob\"]", el => el.textContent);
         dateVal = await page.$eval("input[name=\"dob\"]", (input) => {
             return input.getAttribute("value");
         });
@@ -891,11 +894,11 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         checkboxOldValContacts = checkboxfieldCon.checked;
         await checkboxfieldCon.click();
         const dropdownfieldCon = await page.$("#salutation");
-        dropdownfieldCon.select("Mr.");
+        await dropdownfieldCon.select("Mr.");
         const textfieldCon = await page.$("input[name=\"email_primary\"]");
         await textfieldCon.click({clickCount: 3});
         await textfieldCon.type(String.fromCharCode(8));
-        await textfieldCon.type("text sample");
+        await textfieldCon.type("newtext@ucsd.edu");
 
         //
         await delay(3000);
@@ -919,18 +922,29 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await textfieldDem.type("sample text");
 
         //Race Entry
-        const removeButtons = await page.$$("#General\\ Demographics > div:nth-child(6) > div > div > div > div > button");
-        if(removeButtons){
-            await removeButtons.forEach(el => el.click());
-            console.log("this worked");
-        }
         await delay(2000);
+        // const genDiv = await page.$("#General\\ Demographics");
+        // const removeButtons = await genDiv.$$("button")
+        // await delay(1000);
+        // // await removeButtons.click();
+        // if(removeButtons){
+        //     await removeButtons.forEach(el => el.click());
+        //     await delay(1000);
+        // }
         const raceLabel = await page.$("label[for=\"demographic_race\"]");
-        // await raceLabel.click();
         const raceInput = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
         await raceInput.click();
-        const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(3) > span");
+        await delay(2000);
+        const test = await page.$$("input[type=\"checkbox\"]");
+        console.log("Test Length:")
+        console.log(test.length);
+        //await page.$$eval("input[type=\"checkbox\"]", checks => checks.forEach(c => c.checked = false));
+        const removeVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(2) > span");
+        await removeVal.click();
+        await delay(3000);
+        const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(3) > input");
         await entryVal.click();
+        await delay(1000);
         await raceLabel.click();
 
         await delay(3000);
@@ -1086,7 +1100,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
             expect(dropdownContacts).toBe("Mr.");
         });
         test("text", () =>{
-            expect(textContacts).toBe("text sample");
+            expect(textContacts).toBe("newtext@ucsd.edu");
         })
     });
     describe("Demographics", () =>{
@@ -1186,36 +1200,27 @@ describe("Longitudinal Tab Buttons", () =>{
     let fileAddendum;
     let fileDWS;
     beforeAll(async () =>{
+        const downloadPath = "files";
+        const client = await page.target().createCDPSession();
+        await client.send('Page.setDownloadBehavior', {
+            behavior: 'allow',
+            downloadPath: downloadPath,
+        });
+        
         const longTab = await page.$("button[title=\"Longitudinal\"]");
         await longTab.click();
         await page.waitForNavigation({ waitUntil: 'load' });
 
         const pdfButtons = await page.$$('button[class="btn btn-padding self-end"]');
         await pdfButtons[0].click(); //Click on print A1 Addendum Button
-
-        // Read PDF file
-        const fileAddenName = "Addendum_" + "8352" + "_null" + ".pdf"; // A1 Addendum PDF Name
-        const fileAddenPath = path.join("/Users/cat/", "Downloads", fileAddenName);
-        //   /Users/cat/Downloads/Addendum_8352_null.pdf
+        const fileAddenName = "Addendum_8352_null.pdf"; // A1 Addendum PDF Name
+        const fileAddenPath = path.join(downloadPath, fileAddenName);
         fileAddendum = await fs.readFile(fileAddenPath, "utf-8");
 
-        // try{
-        //     await fs.readFile(filePath, "utf-8");
-        //     console.log("dog: " + dog);
-        //     console.log("Successfully downloaded A1 Addendum");
-        // }catch (error){
-        //     console.log("Error - Failed to download A1 Addendum");
-        // }
         await pdfButtons[1].click(); //Print DWS Report
         const fileDWSName = "DWS_8352_0.pdf";
-        const fileDWSPath = path.join("/Users/cat/", "Downloads", fileDWSName);
+        const fileDWSPath = path.join(downloadPath, fileDWSName);
         fileDWS = await fs.readFile(fileDWSPath, "utf-8");
-        // try{
-        //     await fs.readFile(fileDWSPath, "utf-8");
-        //     console.log("Succesfully downloaded DWS Report");
-        // }catch (error){
-        //     console.log("Error - Failed to download DWS Report");
-        // }
 
     }, timeout);
     test("Print A1 Addendum", async () =>{
@@ -1225,21 +1230,26 @@ describe("Longitudinal Tab Buttons", () =>{
         expect(fileDWS).toBeDefined();
     }, timeout);
 });
+  
 describe("Protocols Assigned Buttons", () =>{
     let fileProtocols;
     beforeAll(async () =>{
+        const downloadPath = "files";
+        const client = await page.target().createCDPSession();
+        await client.send('Page.setDownloadBehavior', {
+            behavior: 'allow',
+            downloadPath: downloadPath,
+        });
+
         // Protocols Assigned - Old Pending Protocols Assigned
         const tab = await page.$("button[title=\"Protocols\\ Assigned\"]");
         await tab.click(); // Go to Protocols Assigned Tab
         await page.waitForNavigation({ waitUntil: 'load' });
-
+        const fileProtAssigned = "old_pending_protocols_assigned.csv";
+        const downloadFilePath = path.join(downloadPath, fileProtAssigned);
         const pdfButtonsProtAssigned = await page.$('#protoAssignHeader > div > div:nth-child(1) > div > a');
         await pdfButtonsProtAssigned.click(); // click on Old Pending Protocols Assigned Button
-
-        const fileProtAssigned = "old_pending_protocols_assigned.csv";
-        const fileProtAssignedPath = path.join("/Users/cat/", "Downloads", fileProtAssigned);
-
-        fileProtocols = await fs.readFile(fileProtAssignedPath, "utf-8");
+        fileProtocols = await fs.readFile(downloadFilePath);
     }, timeout);
     test("Old Pending Protocols Assigned", async () =>{
         expect(fileProtocols).toBeDefined();
@@ -1249,6 +1259,13 @@ describe("Recruitment Buttons", () =>{
     let fileRecruit;
     let fileFax;
     beforeAll(async () =>{
+        const downloadPath = "files";
+
+        const client = await page.target().createCDPSession();
+        await client.send('Page.setDownloadBehavior', {
+            behavior: 'allow',
+            downloadPath: downloadPath,
+        });
         const tab = await page.$("button[title=\"Recruitment\"]");
         await tab.click(); // Go to Recruitments Tab
         await page.waitForNavigation({ waitUntil: 'load' });
@@ -1259,19 +1276,16 @@ describe("Recruitment Buttons", () =>{
         console.log(recruitButtons.length);
         await recruitButtons[0].click(); // click on Participant Summary Sheet Button
         const filePartSummSheet = "2024-Template_Fax_Cover_Sheet.docx";
-        const filePartSummSheetPath = path.join("/Users/cat/", "Downloads", filePartSummSheet);
+        const filePartSummSheetPath = path.join(downloadPath, filePartSummSheet);
         
         fileRecruit = await fs.readFile(filePartSummSheetPath, "utf-8");
 
         // Recruitment - Fax Sheet
         await recruitButtons[1].click(); // click on Fax Sheet Button
         const fileFaxSheet = "2024-Template_Fax_Cover_Sheet.docx";
-        const fileFaxSheetPath = path.join("/Users/cat/", "Downloads", fileFaxSheet);
+        const fileFaxSheetPath = path.join(downloadPath, fileFaxSheet);
 
-        fileFax = await fs.readFile(fileFaxSheetPath, "utf-8");
-
-        await delay(5000);
-        
+        fileFax = await fs.readFile(fileFaxSheetPath, "utf-8");       
     }, timeout);
     test("Participant Summary Sheet", async () =>{
         expect(fileRecruit).toBeDefined();
