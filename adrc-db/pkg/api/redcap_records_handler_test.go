@@ -3,7 +3,10 @@ package api_test
 import (
 	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
@@ -46,4 +49,34 @@ func TestRedcapRecordsHandler_GetAllRedcapRecords(t *testing.T) {
 			ValidateHandlerResponse(tc, t)
 		})
 	}
+}
+
+func TestRedcapRecordsHandler_ConcurrentRequests(t *testing.T) {
+	var wg sync.WaitGroup
+	numRequests := 10 // The number of concurrent requests to simulate
+
+	for i := 0; i < numRequests; i++ {
+		wg.Add(1)
+
+		go func(i int) {
+			defer wg.Done()
+
+			resp, err := http.Get("http://localhost:8080/redcap_records?queryBy=ingest")
+			if err != nil {
+				t.Errorf("Request %d failed: %v", i, err)
+			} else {
+
+				body, err := io.ReadAll(resp.Body)
+				if err != nil {
+					t.Error(err)
+				}
+
+				fmt.Println(string(body))
+				if resp.StatusCode != http.StatusOK {
+					t.Errorf("Request %d failed with status: %v", i, resp.Status)
+				}
+			}
+		}(i)
+	}
+	wg.Wait()
 }

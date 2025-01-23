@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"sync"
 
 	"github.com/go-chi/render"
 	"github.com/go-playground/validator/v10"
@@ -25,10 +26,15 @@ func NewRedcapRecordsHandler(redcapRecordsClient domain.RedcapRecordsAccessor, v
 	}
 }
 
+var mu sync.Mutex
+
 // Handle HTTP GET request for Redcap records.
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, r *http.Request) {
+	mu.Lock()
+	defer mu.Unlock()
+
 	var redcapRecords []domain.RedcapRecordsFromDb
 	var err error
 
