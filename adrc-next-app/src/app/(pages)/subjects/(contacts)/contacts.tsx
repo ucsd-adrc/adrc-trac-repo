@@ -38,7 +38,11 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       contacts.current = {
         Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
-        "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
+        "Autopsy Contact": {
+          ...DefaultContactsData,
+          subject_id: subjectID,
+          contact_type: "Autopsy Contact",
+        },
       };
 
       const contactsInfo = await getDataByID(subjectID, ENDPOINTS.contacts, {
