@@ -10,19 +10,27 @@ BEGIN
     AND TABLE_NAME = 'tbl_staff')) THEN
         MERGE INTO adrc.tbl_staff t
         USING (
-            SELECT * FROM migration.tbl_subject
-            ORDER BY subject_rec_id
+            SELECT
+                subject_rec_id AS id,
+                COALESCE(create_date, CURRENT_TIMESTAMP) AS create_date,
+                COALESCE(create_by, '') AS create_by,
+                subject_fname AS first_name,
+                COALESCE(subject_mname, '') AS middle_name,
+                subject_lname AS last_name,
+                regtryid AS adrc_long_id
+            FROM migration.tbl_subject
+            ORDER BY subject_rec_id;
         ) s
-            ON t.id = s.subject_rec_id
+            ON t.id = s.id
         WHEN MATCHED THEN
             UPDATE SET
                 id = s.subject_rec_id,
-                create_date = COALESCE(s.create_date, CURRENT_TIMESTAMP),
-                create_by = COALESCE(s.create_by, ''),
-                first_name = s.subject_fname,
-                middle_name = COALESCE(s.subject_mname, ''),
-                last_name = s.subject_lname,
-                adrc_long_id = s."Regtryid"
+                create_date = s.create_date,
+                create_by = s.create_by,
+                first_name = s.first_name,
+                middle_name = s.middle_name,
+                last_name = s.last_name,
+                adrc_long_id = s.adrc_long_id
         WHEN NOT MATCHED THEN
             INSERT
                 (
@@ -36,13 +44,13 @@ BEGIN
                 )
             VALUES
             (
-                s.subject_rec_id,
-                COALESCE(s.create_date, CURRENT_TIMESTAMP),
-                COALESCE(s.create_by, ''),
-                s.subject_fname,
-                COALESCE(s.subject_mname, ''),
-                s.subject_lname,
-                s."Regtryid"
+                s.id,
+                s.create_date,
+                s.create_by,
+                s.first_name,
+                s.middle_name,
+                s.last_name,
+                s.adrc_long_id
             );
             
         SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
