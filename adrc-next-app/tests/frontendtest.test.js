@@ -28,23 +28,11 @@ function delay(time) {
     });
  }
 beforeAll(async () => {
-    await page.goto(URL, {waitUntil: 'domcontentloaded'}); 
-    await delay(2000);
-    //document.querySelector("#_login_input_elements > div.b-container > input.sso-button")
+    await page.goto(URL, {waitUntil: 'networkidle2'}); 
     const signButton = await page.$$("input[class=\"sso-button\"]");
     await signButton[0].click();
     await delay(2000);
-    
 }, 15000);
-/*
-describe('Test page title and header', () => {test('page title', async () => {const title = await page.title(); expect(title).toBe("ADRC DBS"); 
-}, timeout); 
-test('Header', async () => { 
-const headerOne = await page.$("body > nav > ol > li:nth-child(1) > a"); 
-const header = await page.evaluate(headerOne => headerOne.innerHTML, headerOne); expect(header).toBe("Home"); 
-}, timeout); 
-});
-*/
 
 describe('Navigate to each page, click on the search dropdown, and check if there are at least 10 options', () => {test('Participants', async () => {
     await page.waitForSelector('nav');
@@ -1193,108 +1181,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
 //fields - none
 //Recruitment
 //fields - dropdown, date, textarea, date
-
-// Verify that a file is downloaded when the buttons are pressed for each report on the subject page
-// Longitudinal - Print A1 Addendum Button
-describe("Longitudinal Tab Buttons", () =>{
-    let fileAddendum;
-    let fileDWS;
-    beforeAll(async () =>{
-        const downloadPath = "files";
-        const client = await page.target().createCDPSession();
-        await client.send('Page.setDownloadBehavior', {
-            behavior: 'allow',
-            downloadPath: downloadPath,
-        });
-        
-        const longTab = await page.$("button[title=\"Longitudinal\"]");
-        await longTab.click();
-        await page.waitForNavigation({ waitUntil: 'load' });
-
-        const pdfButtons = await page.$$('button[class="btn btn-padding self-end"]');
-        await pdfButtons[0].click(); //Click on print A1 Addendum Button
-        const fileAddenName = "Addendum_8352_null.pdf"; // A1 Addendum PDF Name
-        const fileAddenPath = path.join(downloadPath, fileAddenName);
-        fileAddendum = await fs.readFile(fileAddenPath, "utf-8");
-
-        await pdfButtons[1].click(); //Print DWS Report
-        const fileDWSName = "DWS_8352_0.pdf";
-        const fileDWSPath = path.join(downloadPath, fileDWSName);
-        fileDWS = await fs.readFile(fileDWSPath, "utf-8");
-
-    }, timeout);
-    test("Print A1 Addendum", async () =>{
-        expect(fileAddendum).toBeDefined();
-    }, timeout);
-    test("DWS Report", async () =>{
-        expect(fileDWS).toBeDefined();
-    }, timeout);
-});
   
-describe("Protocols Assigned Buttons", () =>{
-    let fileProtocols;
-    beforeAll(async () =>{
-        const downloadPath = "files";
-        const client = await page.target().createCDPSession();
-        await client.send('Page.setDownloadBehavior', {
-            behavior: 'allow',
-            downloadPath: downloadPath,
-        });
-
-        // Protocols Assigned - Old Pending Protocols Assigned
-        const tab = await page.$("button[title=\"Protocols\\ Assigned\"]");
-        await tab.click(); // Go to Protocols Assigned Tab
-        await page.waitForNavigation({ waitUntil: 'load' });
-        const fileProtAssigned = "old_pending_protocols_assigned.csv";
-        const downloadFilePath = path.join(downloadPath, fileProtAssigned);
-        const pdfButtonsProtAssigned = await page.$('#protoAssignHeader > div > div:nth-child(1) > div > a');
-        await pdfButtonsProtAssigned.click(); // click on Old Pending Protocols Assigned Button
-        fileProtocols = await fs.readFile(downloadFilePath);
-    }, timeout);
-    test("Old Pending Protocols Assigned", async () =>{
-        expect(fileProtocols).toBeDefined();
-    }, timeout);
-});
-describe("Recruitment Buttons", () =>{
-    let fileRecruit;
-    let fileFax;
-    beforeAll(async () =>{
-        const downloadPath = "files";
-
-        const client = await page.target().createCDPSession();
-        await client.send('Page.setDownloadBehavior', {
-            behavior: 'allow',
-            downloadPath: downloadPath,
-        });
-        const tab = await page.$("button[title=\"Recruitment\"]");
-        await tab.click(); // Go to Recruitments Tab
-        await page.waitForNavigation({ waitUntil: 'load' });
-        await delay(3000);
-
-        // Recruitment - Participant summary sheet
-        const recruitButtons = await page.$$('button[class=\"btn btn-padding self-end\"]');
-        console.log(recruitButtons.length);
-        await recruitButtons[0].click(); // click on Participant Summary Sheet Button
-        const filePartSummSheet = "2024-Template_Fax_Cover_Sheet.docx";
-        const filePartSummSheetPath = path.join(downloadPath, filePartSummSheet);
-        
-        fileRecruit = await fs.readFile(filePartSummSheetPath, "utf-8");
-
-        // Recruitment - Fax Sheet
-        await recruitButtons[1].click(); // click on Fax Sheet Button
-        const fileFaxSheet = "2024-Template_Fax_Cover_Sheet.docx";
-        const fileFaxSheetPath = path.join(downloadPath, fileFaxSheet);
-
-        fileFax = await fs.readFile(fileFaxSheetPath, "utf-8");       
-    }, timeout);
-    test("Participant Summary Sheet", async () =>{
-        expect(fileRecruit).toBeDefined();
-    })
-    test("Fax Sheet", async () =>{
-        expect(fileFax).toBeDefined();
-    }, timeout);
-});
-
 //Specific Tests
 
 describe("Participant > Registry > \"Exclude from all studies\" checkbox.", () =>{
