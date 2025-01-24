@@ -22,7 +22,7 @@ function resolveURL(request: NextRequest): URL {
     const { pathname, searchParams } = new URL(request.url);
 
     // Resolve new url components
-    const base_url = request.url.includes("Shibboleth") ? "https://adrc-http" : process.env.SERVER_SIDE_FETCH_URL;
+    const base_url = process.env.SERVER_SIDE_FETCH_URL;
     const query_params = searchParams.size ? `?${searchParams}` : '';
 
     // Build url from components
