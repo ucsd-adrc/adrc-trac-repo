@@ -3,7 +3,7 @@ const { time } = require('console');
 const path = require('path');
 const puppeteer = require("puppeteer");
 const timeout = 15000;
-const downloadPath = "tests/files";
+const downloadPath = "tests/downloads";
 
 /*
 Clicks a given download button and returns if fileName is exists and is downloaded, then deletes the file
