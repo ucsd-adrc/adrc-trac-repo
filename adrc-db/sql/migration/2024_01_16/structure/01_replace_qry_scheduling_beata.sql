@@ -1,4 +1,5 @@
 DROP VIEW IF EXISTS adrc.qry_scheduling_beata;
+
 CREATE OR REPLACE VIEW adrc.qry_scheduling_beata AS
 SELECT
     CASE
@@ -38,15 +39,17 @@ SELECT
     EXTRACT(YEAR FROM AGE(CURRENT_DATE, qe.dob)) AS age,
     qe.ncrad_blood,
     qe.demographic_agree_to_release_address_to_driver
-
 FROM qry_protocol_long_enrolled qe
 LEFT JOIN adrc.qry_last_sched_visit qlsv
     ON qe.id = qlsv.subject_id
-
 ORDER BY
     CASE WHEN qe.subject_status_description = 'Telephone Int' THEN 1 ELSE 0 END,
-    CASE WHEN qlsv.exam_date IS NULL OR (CURRENT_DATE - qlsv.exam_date::date > 270)
-         THEN 'PENDING'
-         ELSE 'SCHEDULED'
+    CASE 
+        WHEN qlsv.exam_date IS NULL OR (CURRENT_DATE - qlsv.exam_date::date > 270)
+            THEN 'PENDING'
+        ELSE 'SCHEDULED'
     END,
-    CASE WHEN qlsv.exam_date IS NULL THEN DATE '1800-01-01' ELSE qlsv.exam_date END;
+    CASE
+        WHEN qlsv.exam_date IS NULL THEN DATE '1800-01-01' 
+        ELSE qlsv.exam_date 
+    END;

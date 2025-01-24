@@ -1,12 +1,13 @@
 DROP VIEW IF EXISTS adrc.qry_mailing_list;
+
 CREATE OR REPLACE VIEW adrc.qry_mailing_list AS
 SELECT
     a.contact_type,
     b.adrc_long_id,
     b.last_name,
     b.first_name,
-    a.last_name               AS contact_last_name,
-    a.first_name              AS contact_first_name,
+    a.last_name AS contact_last_name,
+    a.first_name AS contact_first_name,
     a.middle_name,
     a.salutation,
     a.mailing_address_street1,
@@ -20,15 +21,12 @@ SELECT
     b.demographic_language_caregiver,
     a.email_primary
 FROM adrc.tbl_subject_contacts AS a
-
 LEFT JOIN adrc.qry_protocol_long_enrolled AS b
     ON a.subject_id = b.id
-
 WHERE
     a.is_mailing_address_combo = 'Yes'
     AND (
         UPPER(b.demographic_language_testing) != 'SPANISH'
         OR b.demographic_language_testing IS NULL
     )
-
 ORDER BY b.adrc_long_id;
