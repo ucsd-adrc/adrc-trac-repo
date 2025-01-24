@@ -5,17 +5,18 @@ export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEa
 export const SHIB_LOGOUT_URL = `/Shibboleth.sso/Logout?return=${process.env.NEXT_PUBLIC_SHIB_LOGOUT_URL}?target=${process.env.NEXT_PUBLIC_SHIB_REDIRECT_TARGET}`;
 const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
 const API_BASE_URL = "/api";
+const SERVER_SIDE_API_BASE_URL = process.env.SERVER_SIDE_FETCH_URL ?? API_BASE_URL;
 
 export const ADUSER_DEFAULT = "adrc_user";
 export const ADUSER_HEADER = "X_aduser";
 export const ADUSER_SHIB_HEADER = "adusername";
 
 export const ENDPOINTS = {
-  subjects: `${API_BASE_URL}/subject`,
+  subjects: `${SERVER_SIDE_API_BASE_URL}/subject`,
   med_records: `${API_BASE_URL}/med_record`,
-  protocols: `${API_BASE_URL}/protocol`,
+  protocols: `${SERVER_SIDE_API_BASE_URL}/protocol`,
   protocol_info: `${API_BASE_URL}/protocol_info`,
-  staff: `${API_BASE_URL}/staff`,
+  staff: `${SERVER_SIDE_API_BASE_URL}/staff`,
   subject_referred: `${API_BASE_URL}/subject_referred`,
   subject_demographic: `${API_BASE_URL}/subject_demographics`,
   subject_recruitment: `${API_BASE_URL}/subject_recruitment`,
