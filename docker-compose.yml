@@ -67,16 +67,11 @@ services:
         NEXT_PORT: ${NEXT_DEV_PORT}
     ports:
      - "${NEXT_DEV_PORT}:${NEXT_DEV_PORT}"
-    environment:
-      - NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-cert-adrc-cert.pem
     volumes:
       - ./adrc-next-app:/app
       - /app/node_modules
       - ./adrc-next-app/.env.production:/app/.env.development
       - ./adrc-next-app/next.config.dev.js:/app/next.config.js
-      - ./adrc-server/certs/adrc-cert.pem:/usr/local/share/ca-certificates/adrc-cert.crt:ro
-    command: >
-      sh -c "update-ca-certificates && npx next dev"
   web:
     container_name: "adrc-web"
     build:
