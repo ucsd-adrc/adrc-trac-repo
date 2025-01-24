@@ -9,7 +9,7 @@ CREATE OR REPLACE VIEW adrc.qry_emailing_list_active AS
             MIN(b.contact_type) AS contact_type,
             MIN(a.demographic_consent_caregiver) AS subject_demographic_consent_contact,
             MIN(a.demographic_consent_version_date) AS subject_demographic_consent_date,
-            bool_or(b.include_in_email_blasts) AS include_in_email_blasts,
+            BOOL_OR(b.include_in_email_blasts) AS include_in_email_blasts,
             MIN(a.hispanic) AS hispanic,
             MIN(a.last_dx) AS last_dx
         FROM adrc.qry_protocol_long_enrolled AS a

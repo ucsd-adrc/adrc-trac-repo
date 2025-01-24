@@ -51,5 +51,5 @@ ORDER BY
     END,
     CASE
         WHEN qlsv.exam_date IS NULL THEN date '1800-01-01'
-        ELSE qlsv.exam_date 
+        ELSE qlsv.exam_date
     END;
