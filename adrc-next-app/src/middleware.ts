@@ -110,7 +110,6 @@ export async function middleware(request: NextRequest) {
 
     // ## Log request for debugging
     logRequest(request)
-    // console.log(`Checking if CA CERTS added: ${process.env.NODE_EXTRA_CA_CERTS}`);
 
     // ## Modify request headers and resolve URL before sending to target
     const modifiedHeaders = new Headers(request.headers)
