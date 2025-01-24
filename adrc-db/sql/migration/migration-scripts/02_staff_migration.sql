@@ -72,7 +72,7 @@ BEGIN
                 ON a.staff_organization = e.staff_organization
             ORDER BY staff_rec_id;
         ) s
-            ON t.id = s.staff_rec_id
+            ON t.id = s.id
         WHEN MATCHED THEN
             UPDATE SET
                 id = s.id,
@@ -194,7 +194,7 @@ BEGIN
                 s.visit_notes
             );
             
-SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
+        SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
     END IF;
 END
 $$;
