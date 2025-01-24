@@ -4,8 +4,8 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_beata AS
 SELECT
     CASE
         WHEN qlsv.exam_date IS NULL OR ((CURRENT_DATE - qlsv.exam_date::date) > 270)
-             THEN 'PENDING'
-             ELSE 'SCHEDULED'
+            THEN 'PENDING'
+        ELSE 'SCHEDULED'
     END AS visit_status,
 
     CASE
@@ -44,12 +44,12 @@ LEFT JOIN adrc.qry_last_sched_visit qlsv
     ON qe.id = qlsv.subject_id
 ORDER BY
     CASE WHEN qe.subject_status_description = 'Telephone Int' THEN 1 ELSE 0 END,
-    CASE 
+    CASE
         WHEN qlsv.exam_date IS NULL OR (CURRENT_DATE - qlsv.exam_date::date > 270)
             THEN 'PENDING'
         ELSE 'SCHEDULED'
     END,
     CASE
-        WHEN qlsv.exam_date IS NULL THEN DATE '1800-01-01' 
+        WHEN qlsv.exam_date IS NULL THEN date '1800-01-01'
         ELSE qlsv.exam_date 
     END;

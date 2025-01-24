@@ -14,7 +14,7 @@ SELECT
     a.mailing_address_street2,
     a.mailing_address_city,
     a.mailing_address_state,
-    a.mailing_address_zip, 
+    a.mailing_address_zip,
     b.demographic_language_1,
     b.demographic_language_2,
     b.demographic_language_testing,

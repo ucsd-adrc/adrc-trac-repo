@@ -23,7 +23,7 @@ SELECT
     a.email_primary
 FROM adrc.tbl_subject_contacts AS a
 LEFT JOIN adrc.qry_protocol_long_enrolled AS b
-       ON a.subject_id = b.id
+    ON a.subject_id = b.id
 WHERE
     a.is_mailing_address_combo = 'Yes'
     AND (
