@@ -185,12 +185,12 @@ func TestContactsClient_Create(t *testing.T) {
 				return
 			}
 
-			if got != expectedId {
+			if got.ID != expectedId {
 				t.Errorf("expected id: %v, got: %v", expectedId, got)
 			}
 
 			// cleanup afterwards
-			if err := contactsClient.DeleteByID(got); err != nil {
+			if err := contactsClient.DeleteByID(got.ID); err != nil {
 				t.Errorf("TestContactsClient_Create cleanup step error on DeleteByID: %s", err)
 			}
 
