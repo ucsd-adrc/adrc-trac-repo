@@ -26,15 +26,15 @@ async function downloadFile(button, fileName){
     return file;
 }
 
- beforeAll(async () => {
+beforeAll(async () => {
     //Log into website
     await page.goto(URL, {waitUntil: 'networkidle2'}); 
     const signButton = await page.$$("input[class=\"sso-button\"]");
     await signButton[0].click();
     await page.waitForNavigation({ waitUntil: 'networkidle2'});
-    const headerLinks = await page.$$('a');
-
+    
     //Go To Pariticpants Page
+    const headerLinks = await page.$$('a');
     await headerLinks[2].click();
     await page.waitForNavigation({ waitUntil: 'networkidle2'});
     const searchBar = await page.$("input");

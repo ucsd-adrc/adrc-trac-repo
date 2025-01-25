@@ -1,7 +1,7 @@
 module.exports = {
     launch: { 
       headless: false, 
-      //slowMo: 10,
+      slowMo: 70,
       defaultViewport: {
         width: 1820,
         height: 1080
