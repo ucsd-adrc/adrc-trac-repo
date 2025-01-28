@@ -110,7 +110,7 @@ func (lw LogWriter) WriteHeader(statusCode int) {
 }
 
 func isErrorCode(statusCode int) bool {
-	return statusCode < 400
+	return ((statusCode < 200) || (299 < statusCode))
 }
 
 func HttpLoggerMiddleware(next http.Handler) http.Handler {
