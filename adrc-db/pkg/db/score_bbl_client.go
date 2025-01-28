@@ -191,7 +191,7 @@ func (client scoreBblClient) readByID(id int64) (domain.ScoreBbl, error) {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client scoreBblClient) ReadBySubjectID(subjId int64) ([]domain.ScoreBbl, error) {
-	logger.DBLogger.Info("Done", "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
+	logger.DBLogger.Info("Start", "service", "scoreBblClient", "function", "scoreBblClient.ReadBySubjectID")
 
 	scoreBbl := []domain.ScoreBbl{}
 

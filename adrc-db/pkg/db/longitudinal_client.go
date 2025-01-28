@@ -245,6 +245,7 @@ func (client longitudinalClient) Update(id int64, longitudinal domain.Longitudin
 		return emptyLongitudinal, fmt.Errorf("UPDATE failure on longitudinal! Unable to complete transactions, error: %s", commitErr)
 	}
 
+	logger.DBLogger.Info("Done", "service", "longitudinalClient", "function", "longitudinalClient.Update")
 	return client.readByID(id)
 }
 

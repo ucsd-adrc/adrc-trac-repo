@@ -185,6 +185,8 @@ func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRe
 
 // get the data in db related to screening records given the subject_id/adrc_long_id
 func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (domain.ProcedureNoteCon, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getScreeningRecord")
+
 	dbScreeningRecords := domain.ProcedureNoteCon{}
 
 	var err error
@@ -193,6 +195,8 @@ func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (d
 	} else if idType == "subject_id" {
 		err = client.DBClient.DB().Get(&dbScreeningRecords, screeningRecordsQueryFromTablesSubjectId, id)
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getScreeningRecord")
 
 	return dbScreeningRecords, err
 }
@@ -463,6 +467,8 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 
 // process registry records data and insert them into db
 func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 	emptySubjectIds := []int64{}
 	subjectIds := []int64{}
@@ -488,6 +494,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 				redcapRecordsTablename: {{"record_id", "record_id"}},
 			}, true)
 			if err != nil {
+				logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+
 				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 			}
 			continue

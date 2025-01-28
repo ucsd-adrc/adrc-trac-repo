@@ -164,16 +164,19 @@ func (client subjectDemographicsClient) Update(id int64, subjectDemographics dom
 	if _, err := tx.NamedExec(query, subjectDemographics); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error("UPDATE critical error on recruitmentInfo! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+			logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 			return emptySubjectDemographics, fmt.Errorf("UPDATE critical error on recruitmentInfo! Unable to rolback, error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 		return emptySubjectDemographics, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("UPDATE failure on recruitmentInfo! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Update")
 
 		return emptySubjectDemographics, fmt.Errorf("UPDATE failure on recruitmentInfo! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -195,6 +198,7 @@ func (client subjectDemographicsClient) Create(subjectDemographics domain.Subjec
 	insertStmts, err := GenerateInsertStatements(*tx, subjectDemographics)
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateInsertStatements", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 		return -1, fmt.Errorf("subjectDemographicsClient.Create GenerateInsertStatements error: %s", err)
 	}
@@ -203,16 +207,19 @@ func (client subjectDemographicsClient) Create(subjectDemographics domain.Subjec
 		if err := namedStmt.Get(&id, subjectDemographics); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
 				logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+				logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 				return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
 			logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+			logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 			return -1, fmt.Errorf("subjectDemographicsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectDemographicsClient", "function", "subjectDemographicsClient.Create")
 
 		return -1, fmt.Errorf("subjectDemographicsClient.Create commit transaction error: %s", commitErr)
 	}

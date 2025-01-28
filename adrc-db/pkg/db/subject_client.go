@@ -268,10 +268,12 @@ func (s subjectClient) Update(id int64, subject domain.Subject, fields []string)
 	if _, err := tx.NamedExec(query, subject); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error("UPDATE critical error on subject! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectClient", "function", "subjectClient.Update")
+			logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
 
 			return emptySubject, fmt.Errorf("UPDATE critical error on subject! Unable to rolback, error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
 
 		return emptySubject, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}

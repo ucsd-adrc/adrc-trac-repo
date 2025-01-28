@@ -152,6 +152,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 		logger.DBLogger.Error(fmt.Sprintf("Error on subjectRegistryClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
 			"params",
 			"id", id), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -175,6 +176,7 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	}, true)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 		return emptySubjectRegistry, fmt.Errorf("subjectRegistryClient.Update: %s", err)
 	}
@@ -199,6 +201,7 @@ func (client subjectRegistryClient) Create(subjectRegistry domain.SubjectRegistr
 	}, true)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Create")
 
 		return -1, fmt.Errorf("subjectRegistryClient.Create: %s", err)
 	}

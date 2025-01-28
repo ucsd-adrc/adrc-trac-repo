@@ -175,6 +175,7 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 		logger.DBLogger.Error(fmt.Sprintf("Error on subjectReferredClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
 			"params",
 			"id", id), "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -198,6 +199,7 @@ func (client subjectReferredClient) Update(id int64, subjectReferred domain.Subj
 	}, true)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.Update")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Update: %s", err)
 	}
@@ -226,6 +228,7 @@ func (client subjectReferredClient) Create(subjectReferred domain.SubjectReferre
 	}, false)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectReferredClient", "function", "subjectReferredClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectReferredClient", "function", "subjectReferredClient.Create")
 
 		return emptySubjectReferred, fmt.Errorf("subjectReferredClient.Create: %s", err)
 	}

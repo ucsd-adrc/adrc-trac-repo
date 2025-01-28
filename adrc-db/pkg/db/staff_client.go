@@ -244,7 +244,7 @@ func NewStaffClient(msc domain.DBAccessor) domain.StaffAccessor {
 }
 
 func (client staffClient) GetTableCount() (int64, error) {
-	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.GetTableCount")
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.GetTableCount")
 
 	var count int64
 
@@ -263,7 +263,7 @@ func (client staffClient) GetTableCount() (int64, error) {
 }
 
 func (client staffClient) GetMaxID() (int64, error) {
-	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.GetMaxID")
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.GetMaxID")
 
 	var id int64
 

@@ -167,6 +167,7 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 		logger.DBLogger.Error(fmt.Sprintf("Error on subjectMedicalClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
 			"params",
 			"id", id), "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -186,6 +187,7 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 	subjectMedical.SubjectID = oldSubjectMedical.SubjectID
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update GenerateInsertStatements error: %s", err)
 	}
@@ -194,10 +196,12 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 		if _, err := namedStmt.Exec(subjectMedical); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
 				logger.DBLogger.Error("Executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+				logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 				return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
 			logger.DBLogger.Error("Executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+			logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 			return emptySubjectMedical, fmt.Errorf("subjectMedicalClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
@@ -205,6 +209,7 @@ func (client subjectMedicalClient) Update(id int64, subjectMedical domain.Subjec
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("UPDATE failure on subjectMedical! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
 
 		return emptySubjectMedical, fmt.Errorf("UPDATE failure on subjectMedical! Unable to complete transactions, error: %s", commitErr)
 	}
@@ -228,6 +233,7 @@ func (client subjectMedicalClient) Create(subjectMedical domain.SubjectMedical) 
 	}, false)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectMedicalClient", "function", "subjectMedicalClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectMedicalClient", "function", "subjectMedicalClient.Create")
 
 		return -1, fmt.Errorf("subjectMedicalClient.Create: %s", err)
 	}

@@ -93,6 +93,7 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
 			"params",
 			"query", query), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 		return emptyVisits, fmt.Errorf("visitsClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
@@ -100,16 +101,19 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 	if err := namedStmt.Get(&id, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+			logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 			return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 		return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 		return emptyVisits, fmt.Errorf("visitsClient.Create commit transaction error: %s", commitErr)
 	}
@@ -156,16 +160,19 @@ func (client visitsClient) Update(id int64, visits domain.Visits, fields []strin
 	if _, err := tx.NamedExec(query, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error("UPDATE critical error on visits! Unable to rollback", "error", rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+			logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
 
 			return emptyVisits, fmt.Errorf("UPDATE critical error on visits! Unable to rolback, error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", visitsTablename), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
 
 		return emptyVisits, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", visitsTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("UPDATE failure on visits! Unable to complete transactions", "error", commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
 
 		return emptyVisits, fmt.Errorf("UPDATE failure on visits! Unable to complete transactions, error: %s", commitErr)
 	}

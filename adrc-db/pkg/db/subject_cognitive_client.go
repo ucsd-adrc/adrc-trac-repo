@@ -148,6 +148,7 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 	}, false)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
 
 		return -1, fmt.Errorf("subjectCognitiveClient.Create: %s", err)
 	}
@@ -193,6 +194,8 @@ func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 			"params",
 			"subjectCogs", &subjectCogs,
 			"subjectCognitiveQueryAll", subjectCognitiveQueryAll), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
 
 		return make([]domain.SubjectCognitive, 0), err
 	}
@@ -240,6 +243,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 			"params",
 			"count", &count,
 			"subjectCognitiveQueryCount", subjectCognitiveQueryCount), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 		return subjectCogs, count, err
 	}
@@ -248,6 +252,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 		subjectCognitives, err := s.ReadAll()
 		if err != nil {
 			logger.DBLogger.Error("Error on SubjectCognitiveClient.ReadAll()", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 			return subjectCognitives, count, err
 		}
@@ -264,6 +269,7 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 			"subjectCognitiveQueryLimit", subjectCognitiveQueryLimit,
 			"offset", offset,
 			"limit", limit), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 		return make([]domain.SubjectCognitive, 0), count, err
 	}
@@ -307,6 +313,7 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 		logger.DBLogger.Error(fmt.Sprintf("Error on SubjectCognitiveClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
 			"params",
 			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -325,6 +332,7 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 	subjectCognitive.ID = id
 	if err != nil {
 		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update GenerateInsertStatements error: %s", err)
 	}
@@ -333,10 +341,12 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 		if _, err := namedStmt.Exec(subjectCognitive); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
 				logger.DBLogger.Error("Executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+				logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 				return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
 			logger.DBLogger.Error("Executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+			logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 			return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
@@ -344,6 +354,7 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("UPDATE failure on subjectCognitive! Unable to complete transactions", "error", commitErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 		return emptySubjectCognitive, fmt.Errorf("UPDATE failure on subjectCognitive! Unable to complete transactions, error: %s", commitErr)
 	}

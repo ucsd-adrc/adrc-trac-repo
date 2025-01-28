@@ -228,6 +228,8 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 			"params",
 			"count", &count,
 			"subjectLabQueryCount", subjectLabQueryCount), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+
 		return subjectLabs, count, err
 	}
 
@@ -235,6 +237,8 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 		subjectLabs, err := s.ReadAll()
 		if err != nil {
 			logger.DBLogger.Error("Error on SubjectLabClient.ReadAll()", "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+
 			return subjectLabs, count, err
 		}
 		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
@@ -271,6 +275,8 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 			"subjectLabQueryLimit", subjectLabQueryLimit,
 			"offset", offset,
 			"limit", limit), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.ReadRange")
+
 		return make([]T, 0), count, err
 	}
 
@@ -372,6 +378,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 		logger.DBLogger.Error(fmt.Sprintf("Error on SubjectLabClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
 			"params",
 			"id", id), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("SubjectLabClient.Update issue looking up by id [%d] %s", id, err)
 	}
@@ -389,6 +396,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 		logger.DBLogger.Error("Error on SubjectLabClient.GetSubjectLabPtr(), failed to get subject lab", slog.Group(
 			"params",
 			"subjectLab", subjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetSubjectLabPtr: %s", err)
 	}
@@ -399,6 +407,7 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 		logger.DBLogger.Error("Error on SubjectLabClient.GetSubjectLabPtr(), failed to get old subject lab", slog.Group(
 			"params",
 			"oldSubjectLab", &oldSubjectLab), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("subjectLabClient.Update failed while calling GetSubjectLabPtr: %s", err)
 	}
@@ -409,16 +418,19 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 	if _, err := tx.NamedExec(query, subjectLab); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
 			logger.DBLogger.Error("UPDATE critical error on subjectLab! Unable to rollback", "error", rollbackErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+			logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 			return emptySubjectLab, fmt.Errorf("UPDATE critical error on subjectLab! Unable to rolback, error: %s", rollbackErr)
 		}
 		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", tableName), "error", err.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", tableName, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
 		logger.DBLogger.Error("UPDATE failure on subjectLab! Unable to complete transactions", "error", commitErr.Error(), "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectLabClient", "function", "SubjectLabClient.Update")
 
 		return emptySubjectLab, fmt.Errorf("UPDATE failure on subjectLab! Unable to complete transactions, error: %s", commitErr)
 	}
