@@ -52,6 +52,18 @@ export const ProtocolSubjectsPopUp: React.FC<{
               className="flex w-fit items-center justify-between"
               readOnly
             />
+            <div className="flex items-center">
+              <FormField
+                inputType="string"
+                labelName="protocol_key"
+                labelPrompt="Protocol Participant ID"
+                labelStyles="text-sm w-40"
+                inputStyles="text-sm border shadow-sm w-96"
+                onBlur={changeHandler}
+                className="flex items-center"
+                defaultValue={rowData.protocol_key}
+              />
+            </div>
             <Dropdown
               labelName="subject_referred_status_combo"
               labelPrompt="Status"
