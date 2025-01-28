@@ -1,3 +1,4 @@
+-- TODO: Should I be matching id or subject_id?
 DO
 $$
 BEGIN
