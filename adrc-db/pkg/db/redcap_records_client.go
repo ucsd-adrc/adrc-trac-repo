@@ -266,13 +266,14 @@ func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBo
 func (client redcapRecordsClient) getMissingRecordIds(allIds []int64, dbIds []int64) []int64 {
 	var missingIds []int64
 
-	idMap := make(map[int64]bool)
+	idMap := make(map[int64]struct{})
 	for _, id := range dbIds {
-		idMap[id] = true
+		idMap[id] = struct{}{}
 	}
 
 	for _, id := range allIds {
-		if !idMap[id] {
+		_, exists := idMap[id]
+		if !exists {
 			missingIds = append(missingIds, id)
 		}
 	}
@@ -587,9 +588,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 // retrieve records data from redcap then ingest
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
+	redcapService := services.NewRedcapService()
+
 	redcapRecords := []domain.RedcapRecords{}
 	screeningRecords := []domain.RedcapScreeningRecords{}
-	screeningRecords2 := []domain.RedcapScreeningRecords{}
+	screeningRecordsFromReg := []domain.RedcapScreeningRecords{}
 	emptyRedcapRecords := []domain.RedcapRecordsFromDb{}
 
 	// Get the latest modified date
@@ -599,7 +602,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	// Get the response body from the POST request to Redcap registry project
-	body, err := services.RedcapGetRecords(latest_modified.String, "registry")
+	body, err := redcapService.RedcapGetRecords(latest_modified.String, "registry")
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}
@@ -613,7 +616,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
-	if parseErr := d2.Decode(&screeningRecords2); parseErr != nil {
+	if parseErr := d2.Decode(&screeningRecordsFromReg); parseErr != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
@@ -625,11 +628,11 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 
 	// set the subject ids for the screening records
 	for i, id := range subjectIds {
-		screeningRecords2[i].SubjectID = id
+		screeningRecordsFromReg[i].SubjectID = id
 	}
 
 	// Get the screening response body from the POST request to Redcap screening project
-	body, err = services.RedcapGetRecords(latest_modified.String, "screening")
+	body, err = redcapService.RedcapGetRecords(latest_modified.String, "screening")
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}
@@ -642,13 +645,13 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	}
 
 	// insert the screening records
-	err = client.insertScreeningRecords(append(screeningRecords, screeningRecords2...))
+	err = client.insertScreeningRecords(append(screeningRecords, screeningRecordsFromReg...))
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 	}
 
 	// Get the record ids of all completed surveys from registry project
-	body, err = services.RedcapGetRecordIds("registry")
+	body, err = redcapService.RedcapGetRecordIds("registry")
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids error: %s", err)
 	}
@@ -670,7 +673,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	missingRegistryRecordIds := client.getMissingRecordIds(allRecordIds, dbRecordIds)
 
 	// Get the record ids of all completed screening surveys from screening project
-	body, err = services.RedcapGetRecordIds("screening")
+	body, err = redcapService.RedcapGetRecordIds("screening")
 	if err != nil {
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids error: %s", err)
 	}
@@ -688,12 +691,12 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	// Compare all completed records' ids with the record ids in db and get the missing record ids
 	missingScreeningRecordIds := client.getMissingRecordIds(allRecordIds, dbRecordIds)
 
-	screeningRecords2 = []domain.RedcapScreeningRecords{}
+	screeningRecordsFromReg = []domain.RedcapScreeningRecords{}
 	if len(missingRegistryRecordIds) > 0 {
 		// below are for ingesting the missing records
 
 		// fetch the missing records
-		body, err = services.RedcapGetRecordsByIds(missingRegistryRecordIds, "registry")
+		body, err = redcapService.RedcapGetRecordsByIds(missingRegistryRecordIds, "registry")
 		if err != nil {
 			return emptyRedcapRecords, fmt.Errorf("redcap get missing records error: %s", err)
 		}
@@ -706,7 +709,7 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 			return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 		}
 
-		if parseErr := d2.Decode(&screeningRecords2); parseErr != nil {
+		if parseErr := d2.Decode(&screeningRecordsFromReg); parseErr != nil {
 			return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 		}
 
@@ -718,13 +721,13 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 
 		// set the subject ids for the screening records
 		for i, id := range subjectIds {
-			screeningRecords2[i].SubjectID = id
+			screeningRecordsFromReg[i].SubjectID = id
 		}
 	}
 
 	if len(missingScreeningRecordIds) > 0 {
 		// Get the screening response body from Redcap screening project
-		body, err = services.RedcapGetRecordsByIds(missingScreeningRecordIds, "screening")
+		body, err = redcapService.RedcapGetRecordsByIds(missingScreeningRecordIds, "screening")
 		if err != nil {
 			return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 		}
@@ -737,15 +740,15 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		}
 
 		// insert the screening records
-		err = client.insertScreeningRecords(append(screeningRecords, screeningRecords2...))
+		err = client.insertScreeningRecords(append(screeningRecords, screeningRecordsFromReg...))
 		if err != nil {
 			return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 		}
 
 	} else {
-		if len(screeningRecords2) > 0 {
+		if len(screeningRecordsFromReg) > 0 {
 			// insert the screening records
-			err = client.insertScreeningRecords(screeningRecords2)
+			err = client.insertScreeningRecords(screeningRecordsFromReg)
 			if err != nil {
 				return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 			}

@@ -11,7 +11,23 @@ import (
 	"time"
 )
 
-func RedcapGetRecords(last_modified string, project_type string) ([]byte, error) {
+type redcapService struct {
+	client *http.Client
+}
+
+// Init client that retries when receiving status code between 500 and 600
+func NewRedcapService() *redcapService {
+	return &redcapService{
+		client: &http.Client{
+			Transport: &retryRoundTripper{
+				transport: http.DefaultTransport,
+				retries:   5,
+			},
+		},
+	}
+}
+
+func (rs *redcapService) RedcapGetRecords(last_modified string, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -59,7 +75,7 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	// send post request
-	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
+	body, err := rs.sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
 		return body, err
 	}
@@ -68,12 +84,10 @@ func RedcapGetRecords(last_modified string, project_type string) ([]byte, error)
 	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
 	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
 
-	//fmt.Println(string(body))
-
 	return body, nil
 }
 
-func RedcapGetRecordIds(project_type string) ([]byte, error) {
+func (rs *redcapService) RedcapGetRecordIds(project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -109,7 +123,7 @@ func RedcapGetRecordIds(project_type string) ([]byte, error) {
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	// send post request
-	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
+	body, err := rs.sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
 		return body, err
 	}
@@ -123,7 +137,7 @@ func RedcapGetRecordIds(project_type string) ([]byte, error) {
 	return body, nil
 }
 
-func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, error) {
+func (rs *redcapService) RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -162,7 +176,7 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	formReader := bytes.NewReader([]byte(form.Encode()))
 
 	// send post request
-	body, err := sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
+	body, err := rs.sendPostRequest(URL, "application/x-www-form-urlencoded", formReader)
 	if err != nil {
 		return body, err
 	}
@@ -171,20 +185,10 @@ func RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, erro
 	re := regexp.MustCompile(`"record_id":\s*"(\d+)"`)
 	body = re.ReplaceAll(body, []byte("\"record_id\": $1"))
 
-	//fmt.Println(string(body))
-
 	return body, nil
 }
 
-func sendPostRequest(url string, contentType string, formContent io.Reader) ([]byte, error) {
-	// Init client that retries when receiving status code between 500 and 600
-	client := &http.Client{
-		Transport: &retryRoundTripper{
-			transport: http.DefaultTransport,
-			retries:   5,
-		},
-	}
-
+func (rs *redcapService) sendPostRequest(url string, contentType string, formContent io.Reader) ([]byte, error) {
 	// Create post request
 	req, err := http.NewRequest("POST", url, formContent)
 	if err != nil {
@@ -195,7 +199,7 @@ func sendPostRequest(url string, contentType string, formContent io.Reader) ([]b
 	req.Header.Set("Content-Type", contentType)
 
 	// Send post request
-	resp, err := client.Do(req)
+	resp, err := rs.client.Do(req)
 	if err != nil {
 		err = fmt.Errorf("error sending request: %s", err)
 		return []byte{}, err
