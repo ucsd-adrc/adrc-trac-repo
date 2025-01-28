@@ -23,120 +23,120 @@ const FinalizeParticipant = () => {
   const { protocolId } = useProtocolContext();
   const { setOpenPopup, setSubjectSelected } = usePopupContext();
 
-  const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectData>(DefaultSubjectData, ENDPOINTS.subjects);
+  const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectData>(
+    DefaultSubjectData,
+    ENDPOINTS.subjects,
+  );
 
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [duplicates, setDuplicates] = useState<{ id: number; firstName: string; lastName: string;}[]>(
-    [],
-  );
+  const [duplicates, setDuplicates] = useState<{ id: number; firstName: string; lastName: string }[]>([]);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-    const defaultID = useMemo(() => {
-      if (subjectList && subjectList.length > 0) {
-        return Math.max(...subjectList.map((subject) => subject.id)) + 1;
-      }
-      return 1;
-    }, [subjectList]);
+  const defaultID = useMemo(() => {
+    if (subjectList && subjectList.length > 0) {
+      return Math.max(...subjectList.map((subject) => subject.id)) + 1;
+    }
+    return 1;
+  }, [subjectList]);
 
-
-function getTodayRFC3339(): string {
-  return new Date().toISOString();;
-}
-
-const handleSubmit = (e: React.FormEvent) => {
-  e.preventDefault();
-  setSubmitted(true);
-  setError("");
-  setDuplicates([]);
-
-  const lowerFirstName = firstName.toLowerCase();
-  const lowerMiddleName = middleName.toLowerCase();
-  const lowerLastName = lastName.toLowerCase();
-  const nameDuplicates = subjectList.filter((subject) => {
-    const subjectFirstName = subject.first_name?.toLowerCase() || "";
-    const subjectLastName = subject.last_name?.toLowerCase() || "";
-    return subjectFirstName === lowerFirstName && subjectLastName === lowerLastName;
-  });
-
-  if (nameDuplicates.length > 0) {
-    const formattedDuplicates = nameDuplicates.map((subject) => ({
-      id: subject.id,
-      firstName: subject.first_name || "",
-      middleName: subject.middle_name || "",
-      lastName: subject.last_name || "",
-    }));
-
-    setDuplicates(formattedDuplicates);
-    setError("Duplicate participants found.");
-    return; 
+  function getTodayRFC3339(): string {
+    return new Date().toISOString();
   }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setError("");
+    setDuplicates([]);
+
+    const lowerFirstName = firstName.toLowerCase();
+    const lowerMiddleName = middleName.toLowerCase();
+    const lowerLastName = lastName.toLowerCase();
+    const nameDuplicates = subjectList.filter((subject) => {
+      const subjectFirstName = subject.first_name?.toLowerCase() || "";
+      const subjectLastName = subject.last_name?.toLowerCase() || "";
+      return subjectFirstName === lowerFirstName && subjectLastName === lowerLastName;
+    });
+
+    if (nameDuplicates.length > 0) {
+      const formattedDuplicates = nameDuplicates.map((subject) => ({
+        id: subject.id,
+        firstName: subject.first_name || "",
+        middleName: subject.middle_name || "",
+        lastName: subject.last_name || "",
+      }));
+
+      setDuplicates(formattedDuplicates);
+      setError("Duplicate participants found.");
+      return;
+    }
     setSubjectSelected(true);
     setOpenPopup(true);
-   createNewSubject();
-};
-
-const createNewSubject = () => {
-  const newSubjectData = {
-    ...subjectData,
-    id: defaultID,
-    first_name: firstName,
-    middle_name: middleName,
-    last_name: lastName,
-    create_date: getTodayRFC3339(),
+    createNewSubject();
   };
 
-  const updatedSubjectList = [...subjectList, newSubjectData];
-  setSubjectList(updatedSubjectList);
-  setSubjectData(newSubjectData);
-  setParticipantData({
-    id: newSubjectData.id,
-    firstName: newSubjectData.first_name,
-    middleName: newSubjectData.middle_name,
-    lastName: newSubjectData.last_name,
-  });
+  const createNewSubject = () => {
+    const newSubjectData = {
+      ...subjectData,
+      id: defaultID,
+      first_name: firstName,
+      middle_name: middleName,
+      last_name: lastName,
+      create_date: getTodayRFC3339(),
+    };
 
-  postHandler(newSubjectData);
-  setSubjectSelected(true);
-  router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
-};
+    const updatedSubjectList = [...subjectList, newSubjectData];
+    setSubjectList(updatedSubjectList);
+    setSubjectData(newSubjectData);
+    setParticipantData({
+      id: newSubjectData.id,
+      firstName: newSubjectData.first_name,
+      middleName: newSubjectData.middle_name,
+      lastName: newSubjectData.last_name,
+    });
 
-const handleConfirm = () => {
-  setShowConfirmation(false);
-  createNewSubject(); 
-};
+    postHandler(newSubjectData);
+    setSubjectSelected(true);
+    router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+  };
+
+  const handleConfirm = () => {
+    setShowConfirmation(false);
+    createNewSubject();
+  };
 
   const handleUseDuplicate = () => {
-  if (selectedParticipantId !== null) {
-    const duplicate = duplicates.find((dup) => dup.id === selectedParticipantId);
-    if (duplicate) {
-      setParticipantData({
-        id: duplicate.id,
-        firstName: duplicate.firstName,
-        middleName: "", 
-        lastName: duplicate.lastName,
-      });
-      setOpenPopup(true);
-      setSubjectSelected(true);
-      router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+    if (selectedParticipantId !== null) {
+      const duplicate = duplicates.find((dup) => dup.id === selectedParticipantId);
+      if (duplicate) {
+        setParticipantData({
+          id: duplicate.id,
+          firstName: duplicate.firstName,
+          middleName: "",
+          lastName: duplicate.lastName,
+        });
+        setOpenPopup(true);
+        setSubjectSelected(true);
+        router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
+      }
     }
-  }
-};
+  };
 
-const resetForm = () => {
-setFirstName("");
-setMiddleName("");
-setLastName("");
-setSubmitted(false);
-setDuplicates([]);
-setError("");
-}
+  const resetForm = () => {
+    setFirstName("");
+    setMiddleName("");
+    setLastName("");
+    setSubmitted(false);
+    setDuplicates([]);
+    setError("");
+  };
 
-const handleCancel = () => {
+  const handleCancel = () => {
     setShowConfirmation(false);
   };
 
-const [selectedParticipantId, setSelectedParticipantId] = useState<number | null>(null);
+  const [selectedParticipantId, setSelectedParticipantId] = useState<number | null>(null);
   return (
     <div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-200 bg-white p-4 shadow-md">
       <h2 className="mb-4 text-xl font-bold">Create New Participant</h2>
@@ -228,10 +228,9 @@ const [selectedParticipantId, setSelectedParticipantId] = useState<number | null
             onClick={resetForm}
             className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            Create New Participant 
+            Create New Participant
           </button>
         )}
-
 
         {duplicates.length === 0 && (
           <button

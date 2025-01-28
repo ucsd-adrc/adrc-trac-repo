@@ -29,6 +29,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   initialPageSize = 10,
   defaultData,
   subjectID,
+  protocolID,
   component,
   componentParams,
   readonlyRowDeterminer,
@@ -46,6 +47,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   initialPageSize?: number;
   defaultData?: TData;
   subjectID?: number;
+  protocolID?: number;
   component?: React.FC<any>;
   componentParams?: any;
   usePopup?: boolean;
@@ -375,6 +377,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             endpoint={endpoint}
             defaultData={defaultData}
             subjectID={subjectID}
+            protocolID={protocolID}
             rowID={Number(currentRowID)}
             component={component}
             componentParams={componentParams}
