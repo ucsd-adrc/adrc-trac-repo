@@ -351,7 +351,7 @@ export function PopupWindow({
                         labelName={"address_state"}
                         labelPrompt={""}
                         defaultValue={currContacts["address_state"]}
-                        datalist={ENUM_STATES_ABBREV}
+                        datalist={COMBO_STATE_ABBREV_ENUM}
                         onChange={
                           !currContacts.has_different_mailing_address
                             ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
