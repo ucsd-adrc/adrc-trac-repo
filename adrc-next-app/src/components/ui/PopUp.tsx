@@ -14,6 +14,7 @@ export function PopUp({
   endpoint,
   defaultData,
   subjectID = 0,
+  protocolID,
   rowID,
   component,
   componentParams,
@@ -26,6 +27,7 @@ export function PopUp({
   endpoint?: ValueOf<typeof ENDPOINTS>;
   defaultData?: any;
   subjectID?: number;
+  protocolID?: number;
   rowID?: number;
   component?: React.FC<any>;
   componentParams?: any;
@@ -35,15 +37,15 @@ export function PopUp({
 }) {
   type RData = typeof defaultData;
 
-  const [rowData, setRowData] = useState<RData>({ ...defaultData, subject_id: subjectID });
+  const [rowData, setRowData] = useState<RData>(subjectID ? { ...defaultData, subject_id: subjectID } : defaultData);
   const { participantData, setParticipantData } = useParticipant();
-  const {subjectSelected, setSubjectSelected } = usePopupContext();
-  const {staffList, setStaffList} = useData();
+  const { subjectSelected, setSubjectSelected } = usePopupContext();
+  const { staffList, setStaffList } = useData();
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
       const request = new Request(
-        `${endpoint}/${subjectID}?${componentParams && new URLSearchParams(componentParams.params)}`,
+        `${endpoint}/${subjectID ? subjectID : protocolID}?${componentParams && new URLSearchParams(componentParams.params)}`,
         {
           method: "GET",
           headers: {
@@ -68,7 +70,7 @@ export function PopUp({
           const matchedScore = res_data.data.find((score: any) => score.id === rowID);
           if (matchedScore) {
             // Update rowData with matched score
-            setRowData({ ...matchedScore, subject_id: subjectID });
+            setRowData(subjectID ? { ...matchedScore, subject_id: subjectID } : matchedScore);
           }
         });
     }
@@ -130,7 +132,7 @@ export function PopUp({
         if (res_data) {
           if ("data" in res_data) {
             setLocalData({ ...rowData, ...res_data.data });
-            setSubjectSelected(false)
+            setSubjectSelected(false);
           } else if ("id" in res_data) {
             setLocalData({ ...rowData, id: res_data.id });
           }
