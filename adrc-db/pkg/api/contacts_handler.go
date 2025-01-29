@@ -97,11 +97,11 @@ func (handler *ContactsHandler) PostContacts(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	id, err := handler.contactsClient.Create(contacts)
+	res, err := handler.contactsClient.Create(contacts)
 	if err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
 
-	render.Render(w, r, domain.PostContactsRenderer(id))
+	render.Render(w, r, domain.PostContactsRenderer(res))
 }

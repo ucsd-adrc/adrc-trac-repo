@@ -49,7 +49,7 @@ SELECT
 			WHERE subject_id = $1
 				AND contact_type in ('Informant', 'Subject')
 				AND (agree_contact_for_scheduling_combo = 'Yes')
-		) 
+		) OR contact_type = 'Autopsy Contact'
 		THEN true
 		ELSE false
 	END AS valid
@@ -140,17 +140,20 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 // Create implements domain.ContactsAccessor.
 // Return ID of contacts inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
+func (client contactsClient) Create(contacts domain.Contacts) (domain.Contacts, error) {
+	emptyContacts := domain.Contacts{}
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, contacts, map[string][][]string{
 		contactsTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("contactsClient.Create: %s", err)
+		return emptyContacts, fmt.Errorf("contactsClient.Create: %s", err)
 	}
 
-	return newIDMap[contactsTablename], nil
+	id := newIDMap[contactsTablename]
+
+	return client.readByID(id)
 }
 
 // Need to test

@@ -29,7 +29,7 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [subjectList, setSubjectList] = useState<SubjectData[]>([]);
   const [protocolList, setProtocolList] = useState<ProtocolData[]>([]);
 
-  const { authorized_protocol_ids } = useAuthContext();
+  const { authLevel, authorized_protocol_ids } = useAuthContext();
 
   useEffect(() => {
     const fetchStaffList = async () => {
@@ -38,7 +38,9 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     };
     const fetchProtocolList = async () => {
       const data = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData).then((protocolList) =>
-        protocolList.filter(({ id }) => authorized_protocol_ids.includes(id)),
+        authLevel === "affiliate"
+          ? protocolList.filter(({ id }) => authorized_protocol_ids.includes(id))
+          : protocolList,
       );
       setProtocolList(data);
     };
@@ -51,7 +53,7 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     fetchStaffList();
     fetchSubjectList();
     fetchProtocolList();
-  }, [authorized_protocol_ids]);
+  }, [authLevel, authorized_protocol_ids]);
 
   const addProtocol = (protocol: ProtocolData) => {
     setProtocolList((prevList) => [...prevList, protocol]);
