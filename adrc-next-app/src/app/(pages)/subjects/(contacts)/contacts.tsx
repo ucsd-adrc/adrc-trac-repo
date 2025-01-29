@@ -410,7 +410,7 @@ export function PopupWindow({
                     labelPrompt={"Send ADRC Mail Here"}
                     labelStyles="w-[10rem] text-sm pr-3"
                     defaultValue={currContacts.is_mailing_address_combo}
-                    datalist={ENUM_YES_NO}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no}
                     onChange={changeHandler}
                     inputStyles="w-32 text-clip overflow-hidden border shadow-sm text-sm"
                     className="flex-2 flex justify-end align-bottom"
