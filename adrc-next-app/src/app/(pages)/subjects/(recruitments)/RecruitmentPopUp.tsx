@@ -45,6 +45,7 @@ export const RecruitmentPopUp: React.FC<{
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            readOnly={true}
           />
         </div>
 
@@ -58,6 +59,7 @@ export const RecruitmentPopUp: React.FC<{
             defaultValue={rowData.department}
             onBlur={changeHandler}
             className="flex flex-1"
+            readOnly={true}
           />
         </div>
 
@@ -71,6 +73,7 @@ export const RecruitmentPopUp: React.FC<{
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            readOnly={true}
           />
         </div>
 
@@ -84,6 +87,7 @@ export const RecruitmentPopUp: React.FC<{
             inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
+            readOnly={true}
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
