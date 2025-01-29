@@ -256,7 +256,7 @@ export function PopupWindow({
                       labelPrompt={"Relationship"}
                       labelStyles="w-[10rem] text-sm pr-3"
                       defaultValue={currContacts["relationship_with_subject"]}
-                      datalist={ENUM_CONTACT_RELATIONSHIP}
+                      datalist={COMBO_ENUM_MAP.combo_subject_contact_relationship}
                       onChange={changeHandler}
                       inputStyles="w-32 text-clip overflow-hidden border shadow-sm text-sm"
                       className="flex flex-1"
