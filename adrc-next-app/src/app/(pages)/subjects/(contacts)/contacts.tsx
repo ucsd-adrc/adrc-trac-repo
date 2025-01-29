@@ -199,7 +199,7 @@ export function PopupWindow({
                     labelName={"salutation"}
                     labelPrompt={""}
                     defaultValue={currContacts["salutation"]}
-                    datalist={ENUM_CONTACTS_SALUTATION}
+                    datalist={COMBO_ENUM_MAP.combo_salutation}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border shadow-sm"
                     className="flex-shrink-0"
