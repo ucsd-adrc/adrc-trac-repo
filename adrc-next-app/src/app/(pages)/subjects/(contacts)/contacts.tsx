@@ -608,7 +608,7 @@ export function PopupWindow({
                   labelPrompt={"Contact This Person For Scheduling?"}
                   labelStyles="w-[10rem] text-sm pr-3"
                   defaultValue={currContacts.agree_contact_for_scheduling_combo}
-                  datalist={ENUM_COMBO_YES_NO_UNKNOWN}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                   onChange={changeHandler}
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm w-32"
                   className="flex"
