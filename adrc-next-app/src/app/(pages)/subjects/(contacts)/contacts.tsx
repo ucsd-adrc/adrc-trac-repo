@@ -4,9 +4,9 @@ import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
-import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP, ENUM_CONTACTS_SALUTATION } from "@/app/constants";
+import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP } from "@/app/constants";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
-import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
+import { ENUM_YES_NO } from "@/app/constants";
 import {
   DefaultContactsData,
   ContactsData,
@@ -484,7 +484,7 @@ export function PopupWindow({
                           labelName={"mailing_address_state"}
                           labelPrompt={""}
                           defaultValue={currContacts["mailing_address_state"]}
-                          datalist={ENUM_STATES_ABBREV}
+                          datalist={COMBO_STATE_ABBREV_ENUM}
                           onChange={changeHandler}
                           inputStyles="w-full text-sm border shadow-sm"
                           labelStyles="text-sm"
