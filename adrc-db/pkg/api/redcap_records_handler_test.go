@@ -12,6 +12,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
 func generateExpectedRedcapRecordsBody(client domain.RedcapRecordsAccessor, t *testing.T) string {
@@ -30,7 +31,8 @@ func generateExpectedRedcapRecordsBody(client domain.RedcapRecordsAccessor, t *t
 }
 
 func TestRedcapRecordsHandler_GetAllRedcapRecords(t *testing.T) {
-	client := db.NewRedcapRecordsClient(testMgr.dbClient)
+	rs := services.NewRedcapService()
+	client := db.NewRedcapRecordsClient(testMgr.dbClient, rs)
 	handler := api.NewRedcapRecordsHandler(client, testMgr.v)
 
 	tests := []handlerTestCase{

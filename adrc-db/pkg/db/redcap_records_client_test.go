@@ -6,11 +6,13 @@ import (
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
 func TestRedcapRecordsClient_IngestRecords(t *testing.T) {
 	t.Parallel()
-	redcapRecordsClient := db.NewRedcapRecordsClient(testMgr.dbClient)
+	rs := services.NewRedcapService()
+	redcapRecordsClient := db.NewRedcapRecordsClient(testMgr.dbClient, rs)
 
 	tests := []struct {
 		name           string
@@ -48,7 +50,8 @@ func TestRedcapRecordsClient_IngestRecords(t *testing.T) {
 }
 
 func TestRedcapRecordsClient_InsertRegistryRecords(t *testing.T) {
-	redcapRecordsClient := db.NewRedcapRecordsClient(testMgr.dbClient)
+	rs := services.NewRedcapService()
+	redcapRecordsClient := db.NewRedcapRecordsClient(testMgr.dbClient, rs)
 
 	tests := []struct {
 		name         string

@@ -11,13 +11,13 @@ import (
 	"time"
 )
 
-type redcapService struct {
+type RedcapService struct {
 	client *http.Client
 }
 
 // Init client that retries when receiving status code between 500 and 600
-func NewRedcapService() *redcapService {
-	return &redcapService{
+func NewRedcapService() *RedcapService {
+	return &RedcapService{
 		client: &http.Client{
 			Transport: &retryRoundTripper{
 				transport: http.DefaultTransport,
@@ -27,7 +27,7 @@ func NewRedcapService() *redcapService {
 	}
 }
 
-func (rs *redcapService) RedcapGetRecords(last_modified string, project_type string) ([]byte, error) {
+func (rs *RedcapService) RedcapGetRecords(last_modified string, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -87,7 +87,7 @@ func (rs *redcapService) RedcapGetRecords(last_modified string, project_type str
 	return body, nil
 }
 
-func (rs *redcapService) RedcapGetRecordIds(project_type string) ([]byte, error) {
+func (rs *RedcapService) RedcapGetRecordIds(project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -137,7 +137,7 @@ func (rs *redcapService) RedcapGetRecordIds(project_type string) ([]byte, error)
 	return body, nil
 }
 
-func (rs *redcapService) RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, error) {
+func (rs *RedcapService) RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
@@ -188,7 +188,7 @@ func (rs *redcapService) RedcapGetRecordsByIds(recordIds []int64, project_type s
 	return body, nil
 }
 
-func (rs *redcapService) sendPostRequest(url string, contentType string, formContent io.Reader) ([]byte, error) {
+func (rs *RedcapService) sendPostRequest(url string, contentType string, formContent io.Reader) ([]byte, error) {
 	// Create post request
 	req, err := http.NewRequest("POST", url, formContent)
 	if err != nil {
