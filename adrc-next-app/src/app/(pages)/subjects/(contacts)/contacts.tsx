@@ -1,15 +1,21 @@
 "use client";
-import { useEffect, useState, useRef, HTMLInputTypeAttribute } from "react";
+import { useEffect, useState, useRef, useMemo, useCallback, HTMLInputTypeAttribute } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
 import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP, ENUM_CONTACTS_SALUTATION } from "@/app/constants";
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
-import { DefaultContactsData, ContactsData, DefaultRecruitmentInfoData } from "@/lib/types";
+import {
+  DefaultContactsData,
+  ContactsData,
+  DefaultComboStateAbbrevData,
+  ComboStateAbbrevData,
+  DefaultRecruitmentInfoData,
+} from "@/lib/types";
 import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 import { useModal } from "@/contexts/ModalContext";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
@@ -150,6 +156,20 @@ export function PopupWindow({
       }
     })();
   }, [subjectID, reload]);
+
+  const ComboTablenames = useMemo(
+    () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
+    [],
+  );
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
+
+  const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  });
 
   return (
     <div className="flex w-2/3 flex-col gap-5">
