@@ -3,6 +3,8 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"strings"
+	"sync"
 
 	"github.com/go-chi/render"
 	"github.com/go-playground/validator/v10"
@@ -24,10 +26,15 @@ func NewRedcapRecordsHandler(redcapRecordsClient domain.RedcapRecordsAccessor, v
 	}
 }
 
+var mu sync.Mutex
+
 // Handle HTTP GET request for Redcap records.
 // Send err response if query params are invalid.
 // Send appropriate error response if encountered internally.
 func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, r *http.Request) {
+	mu.Lock()
+	defer mu.Unlock()
+
 	var redcapRecords []domain.RedcapRecordsFromDb
 	var err error
 
@@ -49,7 +56,11 @@ func (handler *RedcapRecordsHandler) GetAllRedcapRecords(w http.ResponseWriter, 
 	}
 
 	if err != nil {
-		render.Render(w, r, ErrServerError(fmt.Errorf("error biggie: %s", err)))
+		if strings.Contains(err.Error(), "403") {
+			render.Render(w, r, ErrForbiddenError(fmt.Errorf("forbidden access to Redcap: possibly due to invalid API tokens")))
+		} else {
+			render.Render(w, r, ErrServerError(err))
+		}
 		return
 	}
 
