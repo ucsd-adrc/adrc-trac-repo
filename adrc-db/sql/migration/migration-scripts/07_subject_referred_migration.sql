@@ -20,7 +20,7 @@ BEGIN
                 a.protocol_rec_id AS protocol_id
             FROM migration.tbl_subject_referred AS a
             WHERE a.subject_rec_id IN (
-                SELECT subject_rec_id
+                SELECT id
                 FROM migration.tbl_subject
             )
         ) s

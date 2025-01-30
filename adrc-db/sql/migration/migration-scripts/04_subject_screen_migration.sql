@@ -31,18 +31,15 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_screen')) THEN
         MERGE INTO adrc.tbl_subject_screen t
         USING (
-            SELECT subject_rec_id AS subject_id
-            FROM migration.tbl_subject_screen AS a
-            WHERE a.subject_rec_id IN (
-                SELECT subject_id
+            SELECT src.subject_rec_id AS subject_id
+            FROM migration.tbl_subject_screen AS src
+            WHERE src.subject_rec_id IN (
+                SELECT id
                 FROM adrc.tbl_subject
             )
             ORDER BY subject_screen_rec_id
         ) s
             ON t.subject_id = s.subject_id
-        WHEN MATCHED THEN
-            UPDATE SET
-                subject_id = s.subject_id,
         WHEN NOT MATCHED THEN
             INSERT
                 (
