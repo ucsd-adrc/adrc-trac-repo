@@ -19,12 +19,12 @@ BEGIN
                 subject_lname AS last_name,
                 regtryid AS adrc_long_id
             FROM migration.tbl_subject
-            ORDER BY subject_rec_id;
+            ORDER BY subject_rec_id
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN
             UPDATE SET
-                id = s.subject_rec_id,
+                id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 first_name = s.first_name,

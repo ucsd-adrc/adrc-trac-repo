@@ -23,9 +23,9 @@ BEGIN
                 protocol_end_date AS end_date,
                 protocol_title AS title,
                 protocol_abbreviation AS abbreviation
-            FROM transfer.tbl_protocol AS a
+            FROM migration.tbl_protocol AS a
             LEFT JOIN adrc.combo_protocol_status AS b
-                ON a.protocol_status = b.id;
+                ON a.protocol_status = b.id
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN

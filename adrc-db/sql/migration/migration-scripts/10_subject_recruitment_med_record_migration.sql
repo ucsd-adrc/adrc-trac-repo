@@ -18,8 +18,8 @@ BEGIN
                 recruitment_med_record_request_date AS request_date,
                 recruitment_med_record_response_date AS response_date,
                 recruitment_med_record_request_note AS request_note
-            FROM transfer.tbl_recruitment_med_record_request
-            ORDER BY recruitment_med_record_request_rec_id;
+            FROM migration.tbl_recruitment_med_record_request
+            ORDER BY recruitment_med_record_request_rec_id
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN
@@ -56,7 +56,7 @@ BEGIN
                 s.request_note
             );
             
-    SELECT SETVAL('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));
+        SELECT SETVAL('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));
     END IF;
 END
 $$;
