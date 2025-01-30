@@ -1,15 +1,21 @@
 "use client";
-import { useEffect, useState, useRef, HTMLInputTypeAttribute } from "react";
+import { useEffect, useState, useRef, useMemo, useCallback, HTMLInputTypeAttribute } from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
 
-import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP, ENUM_CONTACTS_SALUTATION } from "@/app/constants";
-import { ENDPOINTS } from "@/app/constants";
-import { ENUM_STATES_ABBREV, ENUM_YES_NO, ENUM_COMBO_YES_NO_UNKNOWN, ENUM_CONTACT_RELATIONSHIP } from "@/app/constants";
-import { DefaultContactsData, ContactsData, DefaultRecruitmentInfoData } from "@/lib/types";
+import { CHECK_HAS_DIFFERENT_MAILING_ADDRESS_MAP } from "@/app/constants";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
+import { ENUM_YES_NO } from "@/app/constants";
+import {
+  DefaultContactsData,
+  ContactsData,
+  DefaultComboStateAbbrevData,
+  ComboStateAbbrevData,
+  DefaultRecruitmentInfoData,
+} from "@/lib/types";
 import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
-import { useChangeHandler } from "@/lib/hooks";
+import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 import { useModal } from "@/contexts/ModalContext";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
@@ -38,7 +44,11 @@ export function Contacts({ subjectID }: { subjectID: number }) {
       contacts.current = {
         Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
         Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
-        "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
+        "Autopsy Contact": {
+          ...DefaultContactsData,
+          subject_id: subjectID,
+          contact_type: "Autopsy Contact",
+        },
       };
 
       const contactsInfo = await getDataByID(subjectID, ENDPOINTS.contacts, {
@@ -147,6 +157,20 @@ export function PopupWindow({
     })();
   }, [subjectID, reload]);
 
+  const ComboTablenames = useMemo(
+    () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
+    [],
+  );
+
+  const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
+
+  const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
+  const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
+    tableName: COMBOS.state_abbrev,
+    defaultComboData: DefaultComboStateAbbrevData,
+    comboMapperCallback: stateAbbrevEnumMapper,
+  });
+
   return (
     <div className="flex w-2/3 flex-col gap-5">
       <div className="flex w-full">
@@ -175,7 +199,7 @@ export function PopupWindow({
                     labelName={"salutation"}
                     labelPrompt={""}
                     defaultValue={currContacts["salutation"]}
-                    datalist={ENUM_CONTACTS_SALUTATION}
+                    datalist={COMBO_ENUM_MAP.combo_salutation}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border shadow-sm"
                     className="flex-shrink-0"
@@ -232,7 +256,7 @@ export function PopupWindow({
                       labelPrompt={"Relationship"}
                       labelStyles="w-[10rem] text-sm pr-3"
                       defaultValue={currContacts["relationship_with_subject"]}
-                      datalist={ENUM_CONTACT_RELATIONSHIP}
+                      datalist={COMBO_ENUM_MAP.combo_subject_contact_relationship}
                       onChange={changeHandler}
                       inputStyles="w-32 text-clip overflow-hidden border shadow-sm text-sm"
                       className="flex flex-1"
@@ -327,7 +351,7 @@ export function PopupWindow({
                         labelName={"address_state"}
                         labelPrompt={""}
                         defaultValue={currContacts["address_state"]}
-                        datalist={ENUM_STATES_ABBREV}
+                        datalist={COMBO_STATE_ABBREV_ENUM}
                         onChange={
                           !currContacts.has_different_mailing_address
                             ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
@@ -386,7 +410,7 @@ export function PopupWindow({
                     labelPrompt={"Send ADRC Mail Here"}
                     labelStyles="w-[10rem] text-sm pr-3"
                     defaultValue={currContacts.is_mailing_address_combo}
-                    datalist={ENUM_YES_NO}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no}
                     onChange={changeHandler}
                     inputStyles="w-32 text-clip overflow-hidden border shadow-sm text-sm"
                     className="flex-2 flex justify-end align-bottom"
@@ -460,7 +484,7 @@ export function PopupWindow({
                           labelName={"mailing_address_state"}
                           labelPrompt={""}
                           defaultValue={currContacts["mailing_address_state"]}
-                          datalist={ENUM_STATES_ABBREV}
+                          datalist={COMBO_STATE_ABBREV_ENUM}
                           onChange={changeHandler}
                           inputStyles="w-full text-sm border shadow-sm"
                           labelStyles="text-sm"
@@ -584,7 +608,7 @@ export function PopupWindow({
                   labelPrompt={"Contact This Person For Scheduling?"}
                   labelStyles="w-[10rem] text-sm pr-3"
                   defaultValue={currContacts.agree_contact_for_scheduling_combo}
-                  datalist={ENUM_COMBO_YES_NO_UNKNOWN}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                   onChange={changeHandler}
                   inputStyles="text-clip overflow-hidden text-sm border shadow-sm w-32"
                   className="flex"

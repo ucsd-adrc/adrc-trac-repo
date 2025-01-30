@@ -45,3 +45,13 @@ func ErrServerError(err error) render.Renderer {
 		ErrorText:      err.Error(),
 	}
 }
+
+// Create Renderer to render HTTP response for forbidden access errors
+func ErrForbiddenError(err error) render.Renderer {
+	return &ErrResponse{
+		Err:            err,
+		HTTPStatusCode: 403,
+		StatusText:     "insufficient permissions",
+		ErrorText:      err.Error(),
+	}
+}
