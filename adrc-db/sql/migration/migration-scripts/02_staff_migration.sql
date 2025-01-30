@@ -59,8 +59,8 @@ BEGIN
                 staff_address1_zip AS address1_zip,
                 outreach_visit_made AS outreach_visit_date,
                 staff_visit_notes AS visit_notes
-            FROM transfer.tbl_staff AS a
-            LEFT JOIN transfer.combo_staff_location AS b
+            FROM migration.tbl_staff AS a
+            LEFT JOIN migration.combo_staff_location AS b
                 ON a.location_rec_id = b.location_rec_id
             LEFT JOIN adrc.combo_staff_location AS c
                 ON
@@ -68,9 +68,9 @@ BEGIN
                     AND b.location_room = c.room
             LEFT JOIN adrc.combo_staff_type AS d
                 ON a.staff_type_rec_id = d.id
-            LEFT JOIN transfer.tbl_medical_record AS e
+            LEFT JOIN migration.tbl_medical_record AS e
                 ON a.staff_organization = e.staff_organization
-            ORDER BY staff_rec_id;
+            ORDER BY staff_rec_id
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN

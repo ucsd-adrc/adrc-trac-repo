@@ -14,7 +14,7 @@ BEGIN
                 COALESCE(create_date, CURRENT_DATE) AS create_date,
                 COALESCE(create_by, '') AS create_by,
                 subject_rec_id AS subject_id
-            FROM transfer.tbl_visits;
+            FROM migration.tbl_visits
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN

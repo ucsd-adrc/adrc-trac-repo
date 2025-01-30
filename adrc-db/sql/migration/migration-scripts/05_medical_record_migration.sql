@@ -1,3 +1,29 @@
+-- TODO UNSURE DISCUSS
+
+-- DO
+-- $$
+-- BEGIN
+--     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
+--     WHERE TABLE_SCHEMA = 'migration'
+--     AND TABLE_NAME = 'tbl_medical_record')
+--     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
+--     WHERE TABLE_SCHEMA = 'adrc'
+--     AND TABLE_NAME = 'tbl_medical_record')) THEN
+--         INSERT INTO adrc.tbl_medical_record
+--         (
+--             organization,
+--             mr_tel,
+--             mr_fax
+--         )
+--         SELECT
+--             staff_organization AS organization,
+--             mr_tel,
+--             mr_fax
+--         FROM migration.tbl_medical_record;
+--     END IF;
+-- END
+-- $$;
+
 DO
 $$
 BEGIN
@@ -13,7 +39,7 @@ BEGIN
                 staff_organization AS organization,
                 mr_tel,
                 mr_fax
-            FROM transfer.tbl_medical_record
+            FROM migration.tbl_medical_record
         ) s
             ON t.organization = s.organization
         WHEN MATCHED THEN

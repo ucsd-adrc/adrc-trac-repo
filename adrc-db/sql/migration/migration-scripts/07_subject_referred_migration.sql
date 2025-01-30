@@ -18,11 +18,11 @@ BEGIN
                 COALESCE(a.create_by, '') AS create_by,
                 a.subject_rec_id AS subject_id,
                 a.protocol_rec_id AS protocol_id
-            FROM transfer.tbl_subject_referred AS a
+            FROM migration.tbl_subject_referred AS a
             WHERE a.subject_rec_id IN (
                 SELECT subject_rec_id
-                FROM transfer.tbl_subject
-            );
+                FROM migration.tbl_subject
+            )
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN

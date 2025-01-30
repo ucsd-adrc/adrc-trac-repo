@@ -12,7 +12,7 @@ BEGIN
             SELECT
                 "ID" AS id,
                 regtryid AS adrc_long_id
-            FROM transfer.tbl_subject_contacts_list;
+            FROM migration.tbl_subject_contacts_list
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN
