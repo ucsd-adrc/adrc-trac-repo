@@ -1,12 +1,14 @@
 import { ENDPOINTS } from "@/app/constants";
+import React, { useState } from "react";
 import { toast } from "sonner";
 
 export function ImportRedcapButton({ className = "", btnStyle = "" }: { className?: string; btnStyle?: string }) {
-  async function handleClick() {
-    const url = `${ENDPOINTS.redcap}/?queryBy=ingest`;
+  const url = `${ENDPOINTS.redcap}/?queryBy=ingest`;
+  const [isDisabled, setIsDisabled] = useState<boolean>(false);
 
+  async function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+    setIsDisabled(true);
     const promise = fetch(url, { cache: "no-cache" })
-      .catch((err) => console.log(err))
       .then((response) => {
         if (!response?.ok) {
           throw `Failed to import Redcap records`;
@@ -15,10 +17,13 @@ export function ImportRedcapButton({ className = "", btnStyle = "" }: { classNam
         }
       })
       .then((json) => {
-        if (json) {
-          console.log(json.data);
-        }
+        console.log(json.data);
+        setIsDisabled(false);
         return `Imported Redcap records`;
+      })
+      .catch((err) => {
+        setIsDisabled(false);
+        throw err;
       });
 
     toast.promise(promise, {
@@ -30,7 +35,7 @@ export function ImportRedcapButton({ className = "", btnStyle = "" }: { classNam
 
   return (
     <div className={className}>
-      <button type="button" className={btnStyle} onClick={handleClick}>
+      <button type="button" className={btnStyle} onClick={handleClick} disabled={isDisabled}>
         Re-import REDCAP Data
       </button>
     </div>

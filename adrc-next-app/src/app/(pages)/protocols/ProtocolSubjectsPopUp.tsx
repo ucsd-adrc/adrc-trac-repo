@@ -16,7 +16,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
   subjectList: SubjectData[];
   protocolID: number;
   staffList: { [key: number]: string };
-}> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID, staffList }) => {
+}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList }) => {
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
   const { protocolId } = useProtocolContext();
@@ -33,8 +33,9 @@ export const ProtocolSubjectsPopUp: React.FC<{
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
-  const fullName =
-    `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim();
+  const fullName = rowID
+    ? subjectDropdown[rowData.subject_id]
+    : `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim();
 
   return (
     <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
