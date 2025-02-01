@@ -41,7 +41,7 @@ describe("Participant > Registry > \"Exclude from all studies\" checkbox.", () =
         await page.$eval("input[name=\"exclude_all_protocols\"]", el => el.click());
         alreadyDateExcluded = await page.$eval("input[name=\"exclude_all_date\"]", el => el.value);
     }, timeout);
-    test("When checking to true, will update \"Date Excluded\" to current date if there is no date yet.", async () =>{
+    test("When checking to true, will update \"Date Excluded\" to current date if there is no date yet", async () =>{
         const currDate = new Date();
         const dateString = currDate.toISOString();
         await expect(truDateExcluded).toBe(dateString.substring(0, 10));
@@ -50,7 +50,7 @@ describe("Participant > Registry > \"Exclude from all studies\" checkbox.", () =
         await expect(alreadyDateExcluded).toBe("1990-01-01");
     });
 });
-describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons on the popup should assign a new 'adrc_long_id' to the participant in question in the Protocols > Participants table.",() =>{
+describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons on the popup should assign a new \"adrc\_long\_id\" to the participant in question in the Protocols > Participants table.",() =>{
     let offsetNum;
     let adrcLongId;
     beforeAll(async () =>{
@@ -84,21 +84,15 @@ describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons
         await page.waitForNavigation({ waitUntil: 'load' });
         await page.$eval("button[title=\"Protocol\ Participants\"]", el => el.click());
         await page.waitForSelector("button[title=\"last\"]");
-        //await page.waitForNavigation({ waitUntil: 'load' });
         await page.$eval("button[title=\"last\"]", el => el.click());
-        await page.waitForSelector("tbody");
+        await page.waitForSelector("td");
         const table2 = await page.$("tbody");
-        //await page.waitForNavigation({ waitUntil: 'load' });
-        //await table2.waitForSelector("tr");
         const rows = await table2.$$("tr");
         const numRows = rows.length;
-        console.log(numRows);
-        //await delay(3000);
-        //await rows[numRows-1].waitForSelector("td");
         const columns = await rows[numRows-1].$$("td");
         adrcLongId = await columns[3].evaluate(n => n.innerText);
     },timeout*2);
-    test("Protocols > Protocol Participants table has new corresponding adrc long id value", async() =>{
+    test("Protocols > Protocol Participants table has new corresponding 'adrc_long_id' value", async() =>{
         expect(offsetNum).toBe(adrcLongId);
-    });
+    }, timeout);
 });

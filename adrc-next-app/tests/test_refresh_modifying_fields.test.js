@@ -89,8 +89,6 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await textfield.type("sample occupation");
             await page.keyboard.press('Enter');
 
-            await delay(3000);
-
             //Race Entry
             const genDiv = await page.$("#General\\ Demographics");
             const removeButtons = await genDiv.$$("button");
@@ -103,9 +101,6 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(2) > span");
             await entryVal.click();
             await raceLabel.click();
-
-
-            //TODO : Check Race Value since different kind of input
 
             await page.reload();
 
@@ -142,7 +137,7 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await textareafield.click({clickCount: 3});
             await textareafield.type(String.fromCharCode(8));
             await textareafield.type("sample text");
-            //click off the field so data will save
+            //Clicks off the field so data will save
             const labeltext = await page.$("label[for=\"ad_disease_modifying\"]");
             await labeltext.click();
 
@@ -183,7 +178,7 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             const dropdownfield = await page.$("#subject_referred_status_combo");
             await dropdownfield.select("POST-CONSENT-PI DROPPED");
 
-            const checkboxfield = await page.$("input[name=\"is_notransportation\"]"); // No Transportation field
+            const checkboxfield = await page.$("input[name=\"is_notransportation\"]");
             await checkboxfield.click();
 
             await page.reload();
@@ -236,13 +231,11 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await numberfield.type(String.fromCharCode(8));
             await numberfield.type("10");
 
-            //Participant feedback to
             const textfield = await page.$("input[name=\"feedback_to\"]");
             await textfield.click({clickCount: 3});
             await textfield.type(String.fromCharCode(8));
             await textfield.type("sample text");
 
-            //Dual Language Testing Required
             const checkboxfield = await page.$("input[name=\"dual_language_testing_required\"]");
             await checkboxfield.click();
 
@@ -263,17 +256,16 @@ describe("Modify fields and check if changed value is kept after refreshing the 
         }, timeout);
         test("text field", async () =>{
             expect(textVal).toMatch("sample text");
-        })
+        }, timeout)
         test("date field", async() =>{
             expect(dateVal).toBe("2000-12-12");
-        });
+        }, timeout);
         test("number field", async() =>{
             expect(numberVal).toBe("10");
-        });
+        }, timeout);
         test("checkbox field", async() => {
             expect(checkboxVal).toBe(false);
-        })
-        //TODO - ask if scheduling details date vals are supposed to be editable
+        }, timeout);
     });
     describe("Recruitment", () => {
         let dropdownVal;
