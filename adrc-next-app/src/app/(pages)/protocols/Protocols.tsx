@@ -164,7 +164,7 @@ function Header({
       </div>
     </section>
   ) : (
-    <></> 
+    <></>
   );
 
   const rightFields = currProtocol ? (
@@ -206,7 +206,7 @@ function Header({
       </div>
     </div>
   ) : (
-    <></> 
+    <></>
   );
 
   return currProtocol ? (
@@ -218,7 +218,7 @@ function Header({
       staffHeader
     />
   ) : (
-    <div>Loading...</div> 
+    <div>Loading...</div>
   );
 }
 
@@ -267,7 +267,7 @@ export default function Protocols({
       <ProtocolSubjects
         protocol_id={currProtocol.id}
         currProtocol={currProtocol}
-        subjectList={subjectList}
+        subjectListFromPage={subjectList}
         staffList={staffList}
         key={currProtocol.id}
       />
