@@ -3,7 +3,7 @@ module gitlab.com/sdsc-rds/client-repos/adrc
 go 1.21
 
 require (
-	github.com/go-chi/chi/v5 v5.1.0
+	github.com/go-chi/chi/v5 v5.2.0
 	github.com/go-chi/render v1.0.3
 	github.com/go-playground/validator/v10 v10.15.1
 	github.com/jackc/pgx/v5 v5.4.3

@@ -14,6 +14,8 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
+
+	"github.com/go-chi/chi/v5/middleware"
 )
 
 // Processes query types sent into qa handler's GetQuery
@@ -223,7 +225,9 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Middleware to handle Logging (incomplete)
 	// inside should return an http.Handler
-	r.Use(logger.HttpLoggerMiddleware)
+
+	r.Use(middleware.RequestLogger(&logger.HttpLoggerMiddleware{Logger: logger.APILogger}))
+	// r.Use(logger.HttpLoggerMiddleware)
 
 	// Route for endpoint: /subject
 	r.Route(SubjectRoute, func(r chi.Router) {

@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"net/http"
+
+	"github.com/go-chi/chi/v5/middleware"
 )
 
 const (
@@ -21,6 +23,8 @@ const (
 // If request returns error, Log AD name, endpoint name, parameters if any, Go err (if any)
 // Log when request is finished
 var APILogger *slog.Logger
+
+var apiWriter io.Writer
 
 // In each service (ClientRegistry, SubjectClient, ProtocolClient)
 // Log start of function
@@ -87,65 +91,145 @@ func Init(mode int) error {
 	return nil
 }
 
-// Implement http.ResponseWriter interface to store errors
-type LogWriter struct {
-	rw         http.ResponseWriter
-	err        error
-	statusCode int
+// type LogWriter struct {
+// 	rw         http.ResponseWriter
+// 	err        error
+// 	statusCode int
+// }
+
+// func (lw LogWriter) Header() http.Header {
+// 	return lw.rw.Header()
+// }
+
+// func (lw LogWriter) Write(buf []byte) (int, error) {
+// 	num, err := lw.rw.Write(buf)
+// 	lw.err = err
+// 	return num, err
+// }
+
+// func (lw *LogWriter) WriteHeader(statusCode int) {
+// 	// If header already written to, cannot write to again.
+// 	prevCode := lw.statusCode
+
+// 	lw.rw.WriteHeader(statusCode)
+
+// 	// If header already written to, cannot WriteHeader again.
+// 	if prevCode != -1 {
+// 		return
+// 	}
+
+// 	if isValidHeaderCode(statusCode) {
+// 		lw.statusCode = statusCode
+// 	}
+// }
+
+// func (lw LogWriter) GetCode() int {
+// 	if lw.statusCode == -1 {
+// 		return 200
+// 	}
+// 	return lw.statusCode
+// }
+
+// func isValidHeaderCode(code int) bool {
+// 	if code < 100 || code > 999 {
+// 		return false
+// 	}
+
+// 	return true
+// }
+
+// based on https://github.com/go-chi/httplog/blob/master/httplog.go
+
+type HttpLoggerMiddleware struct {
+	Logger *slog.Logger
 }
 
-func (lw LogWriter) Header() http.Header {
-	return lw.rw.Header()
+func (l *HttpLoggerMiddleware) NewLogEntry(r *http.Request) middleware.LogEntry {
+	entry := &httpLogEntry{
+		Logger:  l.Logger,
+		request: r,
+	}
+
+	reqURLStr := r.URL.String()
+
+	entry.Logger.Info("Start", "request", reqURLStr)
+
+	return entry
 }
 
-func (lw LogWriter) Write(buf []byte) (int, error) {
-	num, err := lw.rw.Write(buf)
-	lw.err = err
-	return num, err
+type httpLogEntry struct {
+	Logger  *slog.Logger
+	request *http.Request
 }
 
-func (lw LogWriter) WriteHeader(statusCode int) {
-	lw.rw.WriteHeader(statusCode)
-	lw.statusCode = statusCode
+func (l *httpLogEntry) Write(status, bytes int, header http.Header, elapsed time.Duration, extra interface{}) {
+	request := l.request
+	reqURLStr := request.URL.String()
+
+	if isErrorCode(status) {
+		// If request returns error,(TODO: Log AD name), endpoint name, parameters if any, Go err (if any)
+		endpointName := request.URL.Path
+		method := request.Method
+
+		e := request.ParseForm()
+		if e != nil {
+			log.Printf("HttpLoggerMiddleware: ParseForm failed")
+		}
+
+		paramMap := request.Form
+
+		paramJSON, _ := json.Marshal(paramMap)
+		paramJSONString := string(paramJSON)
+
+		l.Logger.Error("Request Returned Error", "code", status, "endpoint name", endpointName, "method", method, "parameters", paramJSONString)
+	}
+
+	l.Logger.Info("Done", "request", reqURLStr)
+}
+
+func (l *httpLogEntry) Panic(v interface{}, stack []byte) {
+	stacktrace := string(stack)
+
+	l.Logger.Error("Panic", "stacktrace", slog.StringValue(stacktrace), "panic", fmt.Sprintf("%+v", v))
 }
 
 func isErrorCode(statusCode int) bool {
 	return ((statusCode < 200) || (299 < statusCode))
 }
 
-func HttpLoggerMiddleware(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Pre-Request Logic:
-		// TODO: log Active Directory name (once implemented)
-		logW := LogWriter{w, nil, -1}
+// func HttpLoggerMiddleware(next http.Handler) http.Handler {
+// 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+// 		// Pre-Request Logic:
+// 		// TODO: log Active Directory name (once implemented)
+// 		logW := LogWriter{w, nil, -1}
 
-		reqURLStr := r.URL.String()
+// 		reqURLStr := r.URL.String()
 
-		APILogger.Info("Start", "request", reqURLStr)
+// 		APILogger.Info("Start", "request", reqURLStr)
 
-		next.ServeHTTP(logW, r)
+// 		next.ServeHTTP(logW, r)
 
-		if logW.err != nil || isErrorCode(logW.statusCode) {
-			// If request returns error,(TODO: Log AD name), endpoint name, parameters if any, Go err (if any)
-			endpointName := r.URL.Path
-			method := r.Method
+// 		if logW.err != nil || isErrorCode(logW.GetCode()) {
+// 			// If request returns error,(TODO: Log AD name), endpoint name, parameters if any, Go err (if any)
+// 			endpointName := r.URL.Path
+// 			method := r.Method
 
-			e := r.ParseForm()
-			if e != nil {
-				log.Printf("HttpLoggerMiddleware: ParseForm failed")
-			}
+// 			e := r.ParseForm()
+// 			if e != nil {
+// 				log.Printf("HttpLoggerMiddleware: ParseForm failed")
+// 			}
 
-			paramMap := r.Form
+// 			paramMap := r.Form
 
-			paramJSON, _ := json.Marshal(paramMap)
-			paramJSONString := string(paramJSON)
+// 			paramJSON, _ := json.Marshal(paramMap)
+// 			paramJSONString := string(paramJSON)
 
-			if logW.err != nil {
-				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString, "error", logW.err.Error())
-			} else {
-				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString)
-			}
-		}
-		APILogger.Info("Done", "request", reqURLStr)
-	})
-}
+// 			if logW.err != nil {
+// 				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString, "error", logW.err.Error())
+// 			} else {
+// 				APILogger.Error("Request Returned Error", "endpoint name", endpointName, "method", method, "parameters", paramJSONString)
+// 			}
+// 		}
+// 		APILogger.Info("Done", "request", reqURLStr)
+// 	})
+// }
