@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var autopsyQueryByID = fmt.Sprintf(`
@@ -59,9 +61,20 @@ func NewAutopsyClient(msc domain.DBAccessor) domain.AutopsyAccessor {
 }
 
 func (a autopsyClient) ReadByID(id int64) (domain.Autopsy, error) {
+	logger.DBLogger.Info("Start", "service", "autopsyClient", "function", "autopsyClient.ReadByID")
+
 	autopsy := domain.Autopsy{}
 
 	err := a.DBClient.DB().Get(&autopsy, autopsyQueryByID, id)
 
+	if err != nil {
+		logger.DBLogger.Error("Error on autopsyClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"autopsy", &autopsy,
+			"autopsyQueryByID", autopsyQueryByID,
+			"id", id), "error", err.Error(), "service", "autopsyClient", "function", "autopsyClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "autopsyClient", "function", "autopsyClient.ReadByID")
 	return autopsy, err
 }
