@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const staffTablename = `tbl_staff`
@@ -99,9 +101,21 @@ type staffClient struct {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.ReadByID")
+
 	staff := domain.Staff{}
 
 	err := client.DBClient.DB().Get(&staff, staffQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"staff", &staff,
+			"staffQueryByID", staffQueryByID,
+			"id", id), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadByID")
 
 	return staff, err
 }
@@ -112,25 +126,48 @@ func (client staffClient) ReadByID(id int64) (domain.Staff, error) {
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLookup, int64, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.ReadRange")
+
 	staff := []domain.StaffLookup{}
 	var count int64
 
 	if err := client.DBClient.DB().Get(&count, staffQueryCount); err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"count", &count,
+			"staffQueryCount", staffQueryCount), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
+
 		return staff, count, err
 	}
 
 	if limit == 0 {
 		staff, err := client.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error("Error on staffClient.ReadAll()", "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
+
 			return staff, count, err
 		}
+
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
 
 		return staff, count, nil
 	}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"staff", &staff,
+			"staffQueryLimit", staffQueryLimit,
+			"offset", offset,
+			"limit", limit), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
+
 		return make([]domain.StaffLookup, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadRange")
 
 	return staff, count, nil
 }
@@ -139,12 +176,21 @@ func (client staffClient) ReadRange(offset int64, limit int64) ([]domain.StaffLo
 // Return list of all StaffLookup currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (client staffClient) ReadAll() ([]domain.StaffLookup, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.ReadAll")
+
 	staff := []domain.StaffLookup{}
 
 	if err := client.DBClient.DB().Select(&staff, staffQueryAll); err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"staff", &staff,
+			"staffQueryAll", staffQueryAll), "error", err.Error(), "service", "staffClient", "function", "staffClient.ReadAll")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadAll")
+
 		return make([]domain.StaffLookup, 0), err
 	}
 
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.ReadAll")
 	return staff, nil
 }
 
@@ -152,7 +198,11 @@ func (client staffClient) ReadAll() ([]domain.StaffLookup, error) {
 // Return modified entry for Subject entry updated in table.
 // Return error upon encountering any failure in query.
 func (client staffClient) Update(id int64, staff domain.Staff, fields []string) (domain.Staff, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Update")
+
 		return client.ReadByID(id)
 	}
 
@@ -164,14 +214,25 @@ func (client staffClient) Update(id int64, staff domain.Staff, fields []string) 
 	staff.ID = id
 	if _, err := tx.NamedExec(query, staff); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on subject! Unable to rollback", "error", rollbackErr.Error(), "service", "staffClient", "function", "staffClient.Update")
+			logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Update")
+
 			return emptyStaff, fmt.Errorf("UPDATE critical error on subject! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", staffTablename), "error", err.Error(), "service", "staffClient", "function", "staffClient.Update")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Update")
+
 		return emptyStaff, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", staffTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subject! Unable to complete transactions", "error", commitErr.Error(), "service", "staffClient", "function", "staffClient.Update")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Update")
+
 		return emptyStaff, fmt.Errorf("UPDATE failure on subject! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Update")
 
 	return client.ReadByID(staff.ID)
 }
@@ -183,17 +244,39 @@ func NewStaffClient(msc domain.DBAccessor) domain.StaffAccessor {
 }
 
 func (client staffClient) GetTableCount() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.GetTableCount")
+
 	var count int64
 
 	err := client.DBClient.DB().Get(&count, staffQueryCount)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"count", &count,
+			"staffQueryCount", staffQueryCount), "error", err.Error(), "service", "staffClient", "function", "staffClient.GetTableCount")
+	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.GetTableCount")
 
 	return count, err
 }
 
 func (client staffClient) GetMaxID() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.GetMaxID")
+
 	var id int64
 
 	err := client.DBClient.DB().Get(&id, staffQueryMaxID)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"id", &id,
+			"staffQueryMaxID", staffQueryMaxID), "error", err.Error(), "service", "staffClient", "function", "staffClient.GetMaxID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.GetMaxID")
 
 	return id, err
 }
@@ -202,25 +285,43 @@ func (client staffClient) GetMaxID() (int64, error) {
 // Return ID of contacts inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (client staffClient) Create(staff domain.Staff) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.Create")
+
 	var id int64
 	tx := client.DBClient.DB().MustBegin()
 
 	query := CreateInsertQuery(staffTablename, staff)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "staffClient", "function", "staffClient.Create")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
+
 		return -1, fmt.Errorf("staffClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, staff); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "staffClient", "function", "staffClient.Create")
+			logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
+
 			return -1, fmt.Errorf("staffClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "staffClient", "function", "staffClient.Create")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
+
 		return -1, fmt.Errorf("staffClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "staffClient", "function", "staffClient.Create")
+		logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
+
 		return -1, fmt.Errorf("staffClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.Create")
 
 	return id, nil
 }
@@ -229,5 +330,18 @@ func (client staffClient) Create(staff domain.Staff) (int64, error) {
 // DeleteByID entry from Staff table by ID.
 // Return error if deletion is unsuccessful.
 func (client staffClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, staffTablename)
+	logger.DBLogger.Info("Start", "service", "staffClient", "function", "staffClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, staffTablename)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on staffClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"staffTablename", staffTablename), "error", err.Error(), "service", "staffClient", "function", "staffClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "staffClient", "function", "staffClient.DeleteByID")
+
+	return err
 }

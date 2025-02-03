@@ -388,6 +388,7 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
 	}
 
+	log.Println(dsn)
 	pingErr := pgClient.Ping()
 	if pingErr != nil {
 		log.Fatal("InitializePGSqlClient - Failed to ping database with err:", pingErr)
