@@ -162,7 +162,7 @@ export function ProtocolSubjects({
           initialData={tableData}
           defaultData={SubjectAssignedData}
           endpoint={ENDPOINTS.subject_referred}
-          subjectID={protocol_id}
+          protocolID={protocol_id}
           componentParams={{
             ...popupParams,
             subjectList: subjectList,

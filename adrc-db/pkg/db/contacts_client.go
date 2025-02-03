@@ -12,7 +12,7 @@ SELECT
 	id,
 	create_date,
 	create_by,
-	subject_id,
+	A.subject_id,
 	contact_type,
 	relationship_with_subject,
 	live_with_subject,
@@ -46,17 +46,17 @@ SELECT
 		WHEN EXISTS (
 			SELECT 1
 			FROM tbl_subject_contacts
-			WHERE subject_id = $1
+			WHERE subject_id = A.subject_id
 				AND contact_type in ('Informant', 'Subject')
-				AND (agree_contact_for_scheduling_combo = 'Yes')
-		) 
+				AND agree_contact_for_scheduling_combo = 'Yes'
+		) OR contact_type = 'Autopsy Contact'
 		THEN true
 		ELSE false
 	END AS valid
 `
 
-var contactsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
-var contactsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
+var contactsQueryByID = fmt.Sprintf("%s\nFROM %s A\nWHERE id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
+var contactsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s A\nWHERE A.subject_id = $1\n%s", contactsSelectClause, contactsTablename, orderClause)
 var contactsQueryCount = fmt.Sprintf(`
 SELECT COUNT(id)
 FROM %s
@@ -140,17 +140,20 @@ func (client contactsClient) Update(id int64, contacts domain.Contacts, fields [
 // Create implements domain.ContactsAccessor.
 // Return ID of contacts inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
-func (client contactsClient) Create(contacts domain.Contacts) (int64, error) {
+func (client contactsClient) Create(contacts domain.Contacts) (domain.Contacts, error) {
+	emptyContacts := domain.Contacts{}
 	tx := client.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, contacts, map[string][][]string{
 		contactsTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
-		return -1, fmt.Errorf("contactsClient.Create: %s", err)
+		return emptyContacts, fmt.Errorf("contactsClient.Create: %s", err)
 	}
 
-	return newIDMap[contactsTablename], nil
+	id := newIDMap[contactsTablename]
+
+	return client.readByID(id)
 }
 
 // Need to test

@@ -14,6 +14,7 @@ import (
 	"github.com/go-playground/validator/v10"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
 // Processes query types sent into qa handler's GetQuery
@@ -1144,7 +1145,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 
 	// Route for endpoint: /redcap_records
 	r.Route(RedcapRecordsRoute, func(r chi.Router) {
-		r.Use(InitializeRouteClient[domain.RedcapRecordsAccessor](msClient, db.NewRedcapRecordsClient))
+		r.Use(InitializeRouteClient[domain.RedcapRecordsAccessor](msClient, func(d domain.DBAccessor) domain.RedcapRecordsAccessor {
+			redcapService := services.NewRedcapService()
+			return db.NewRedcapRecordsClient(msClient, redcapService)
+		}))
 
 		r.Get("/", withClientHandler[domain.RedcapRecordsAccessor](
 			validate,
