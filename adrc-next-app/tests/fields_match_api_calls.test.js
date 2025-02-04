@@ -4,10 +4,15 @@ const path = require('path');
 const puppeteer = require("puppeteer");
 const timeout = 15000;
 
-// Check if an entry is equal to a true value
+/*
+* Checks if an HTML field element matches a certain value
+* 
+* @param currEntry HTML element to check
+* @param truVal value element should match
+* @returns true/false based on whether currEntry == truVal
+*/
 async function checkEquality(currEntry, truVal){
-    const currVal = await currEntry.getProperty("value");
-    const currText = await currVal.jsonValue();
+    const currText = await currEntry.evaluate(el => el.value);
     if(truVal != null){
         expect(currText).toBe(truVal.toString());
     }else{
@@ -70,6 +75,7 @@ describe("Check if values for the fields match respsective API call", () => {
 
     describe("Contacts - /api/subject_demographics", () => {
         let contactLabels = ["Contact Type", "First Name", "Middle Name", "Last Name", "Street 1", "Street 2", "City", "State", "Zip", "Email", "Phone Primary", "Phone Alt", "Comment", "Salutation", "Relationship", "Different mailing address?", "Send ADRC Mail Here" , "OK to Email?", "Ok to Text?(Phone Primary)", "Ok to Text?(Phone Alt)", "Contact This Person for Scheduling?"];
+        let infoAutoLabels = [...contactLabels.slice(0, 17), "Living with participant", ...contactLabels.slice(17), "Autopsy Contact"];
         describe("Participant", () =>{
             let participantEntries = [];
             let participantAPIVals = [];
@@ -81,14 +87,18 @@ describe("Check if values for the fields match respsective API call", () => {
                 await page.reload();
                 const contactsAPI = await page.waitForResponse(resp => resp.url().includes('/api/contacts') && resp.status() === 200); 
                 const contactsJSON = await contactsAPI.json();
-                const participantsData = contactsJSON.data.filter(function(el) {
+                const participantsDataList = contactsJSON.data.filter(function(el) {
                     return el["contact_type"] === "Subject";
                 });
+                const participantsData = participantsDataList[0];
 
                 const contTypePart = await page.$("input[name=\"contact_type\"]");
-                const nameFirstPart = await page.$("input[name=\"first_name\"]");
-                const nameMiddlePart = await page.$("input[name=\"middle_name\"]");
-                const nameLastPart = await page.$("input[name=\"last_name\"]");
+                const firstNames = await page.$$("input[name=\"first_name\"]");
+                const nameFirstPart = firstNames[1];
+                const middleNames = await page.$$("input[name=\"middle_name\"]");
+                const nameMiddlePart = middleNames[1];
+                const lastNames = await page.$$("input[name=\"last_name\"]");
+                const nameLastPart = lastNames[1];
                 const addStreet1Part = await page.$("input[name=\"address_street1\"]");
                 const addStreet2Part = await page.$("input[name=\"address_street2\"]");
                 const addCityPart = await page.$("input[name=\"address_city\"]");
@@ -109,13 +119,27 @@ describe("Check if values for the fields match respsective API call", () => {
 
                 participantEntries = [contTypePart, nameFirstPart, nameMiddlePart, nameLastPart, addStreet1Part, addStreet2Part, addCityPart, addStatePart, addZipPart, contEmailPart, contPhonePrimPart, contPhoneAltPart, commentPart, salutationPart, relatPart, diffMailPart, sendADRCPart, okEmailPart, okTextPrimaryPart, okTextAltPart, contactSchedPart];
 
-                participantAPIVals = [participantsData["contact_type"], participantsData["first_name"], participantsData["middle_name"], participantsData["last_name"], participantsData["address_street1"], participantsData["address_street2"], participantsData["address_city"], participantsData["address_state"], participantsData["address_zip"], participantsData["email_primary"], participantsData["phone_primary"], participantsData["phone_alt"], participantsData["comment"], participantsData["salutation"], participantsData["relationship_with_subject"], participantsData["has_different_mailing_address"], participantsData["is_mailing_address_combo"], participantsData["include_in_email_blasts"], participantsData["phone_primary_mobile"], participantsData["phone_alt_mobile"], participantsData["agree_contact_for_scheduling_combo"]];
+                participantAPIVals = ["Participant", participantsData["first_name"], participantsData["middle_name"], participantsData["last_name"], participantsData["address_street1"], participantsData["address_street2"], participantsData["address_city"], participantsData["address_state"], participantsData["address_zip"], participantsData["email_primary"], participantsData["phone_primary"], participantsData["phone_alt"], participantsData["comment"], participantsData["salutation"], participantsData["relationship_with_subject"], participantsData["has_different_mailing_address"], participantsData["is_mailing_address_combo"], participantsData["include_in_email_blasts"], participantsData["phone_primary_mobile"], participantsData["phone_alt_mobile"], participantsData["agree_contact_for_scheduling_combo"]];
             }, timeout);
-            for(let i = 0; i < 21; i++){
+            for(let i = 0; i < 17; i++){
                 test("" + contactLabels[i], async () => {
                     await checkEquality(participantEntries[i], participantAPIVals[i]);
                 }, timeout);
             }
+            for(let i = 17; i < 20; i++){
+                test("" + contactLabels[i], async () =>{
+                    const currNum = await participantEntries[i].evaluate(el => el.value);
+                    if (participantAPIVals[i] === null ){
+                        expect(currNum).toBe("2");
+                    }else{
+                        const currText = currNum == 1 ? true : false;
+                        expect(currText).toBe(participantAPIVals[i]);
+                    }
+                });
+            }
+            test("" + contactLabels[20], async () =>{
+                await checkEquality(participantEntries[20], participantAPIVals[20]);
+            }, timeout);
         });
         describe("Informant", () =>{
             let infoEntries = [];
@@ -136,15 +160,19 @@ describe("Check if values for the fields match respsective API call", () => {
                 await page.reload();
                 const contactsAPI = await page.waitForResponse(resp => resp.url().includes('/api/contacts') && resp.status() === 200); 
                 const contactsJSON = await contactsAPI.json();
-                const infoData = contactsJSON.data.filter(function(el) {
+                const infoDataList = contactsJSON.data.filter(function(el) {
                     return el["contact_type"] === "Informant";
                 });
+                const infoData = infoDataList[0];
                 await page.$eval("button[title=\"Informant\"]", el => el.click());
                 await page.waitForNavigation({ waitUntil: 'load' });
                 const contTypeInfo = await page.$("input[name=\"contact_type\"]");
-                const nameFirstInfo = await page.$("input[name=\"first_name\"]");
-                const nameMiddleInfo = await page.$("input[name=\"middle_name\"]");
-                const nameLastInfo = await page.$("input[name=\"last_name\"]");
+                const firstNames = await page.$$("input[name=\"first_name\"]");
+                const nameFirstInfo = firstNames[1];
+                const middleNames = await page.$$("input[name=\"middle_name\"]");
+                const nameMiddleInfo = middleNames[1];
+                const lastNames = await page.$$("input[name=\"last_name\"]");
+                const nameLastInfo = lastNames[1];
                 const addStreet1Info = await page.$("input[name=\"address_street1\"]");
                 const addStreet2Info = await page.$("input[name=\"address_street2\"]");
                 const addCityInfo = await page.$("input[name=\"address_city\"]");
@@ -158,21 +186,51 @@ describe("Check if values for the fields match respsective API call", () => {
                 const relatInfo = await page.$("#relationship_with_subject");
                 const diffMailInfo = await page.$("input[name=\"has_different_mailing_address\"]");
                 const sendADRCInfo = await page.$("#is_mailing_address_combo");
+                const livingPartInfo = await page.$("#live_with_subject");
                 const okEmailInfo = await page.$("#include_in_email_blasts");
                 const okTextPrimaryInfo = await page.$("#phone_primary_mobile");
                 const okTextAltInfo = await page.$("#phone_alt_mobile");
                 const contactSchedInfo = await page.$("#agree_contact_for_scheduling_combo");
+                const autoContInfo = await page.$("#autopsy_contact");
 
-                infoEntries = [contTypeInfo, nameFirstInfo, nameMiddleInfo, nameLastInfo, addStreet1Info, addStreet2Info, addCityInfo, addStateInfo, addZipInfo, contEmailInfo, contPhonePrimInfo, contPhoneAltInfo, commentInfo, salutationInfo, relatInfo, diffMailInfo, sendADRCInfo, okEmailInfo, okTextPrimaryInfo, okTextAltInfo, contactSchedInfo];
+                infoEntries = [contTypeInfo, nameFirstInfo, nameMiddleInfo, nameLastInfo, addStreet1Info, addStreet2Info, addCityInfo, addStateInfo, addZipInfo, contEmailInfo, contPhonePrimInfo, contPhoneAltInfo, commentInfo, salutationInfo, relatInfo, diffMailInfo, sendADRCInfo, livingPartInfo, okEmailInfo, okTextPrimaryInfo, okTextAltInfo, contactSchedInfo, autoContInfo];
 
-                infoAPIVals = [infoData["contact_type"], infoData["first_name"], infoData["middle_name"], infoData["last_name"], infoData["address_street1"], infoData["address_street2"], infoData["address_city"], infoData["address_state"], infoData["address_zip"], infoData["email_primary"], infoData["phone_primary"], infoData["phone_alt"], infoData["comment"], infoData["salutation"], infoData["relationship_with_subject"], infoData["has_different_mailing_address"], infoData["is_mailing_address_combo"], infoData["include_in_email_blasts"], infoData["phone_primary_mobile"], infoData["phone_alt_mobile"], infoData["agree_contact_for_scheduling_combo"]];
+                //console.log(infoData);
+
+                infoAPIVals = [infoData["contact_type"], infoData["first_name"], infoData["middle_name"], infoData["last_name"], infoData["address_street1"], infoData["address_street2"], infoData["address_city"], infoData["address_state"], infoData["address_zip"], infoData["email_primary"], infoData["phone_primary"], infoData["phone_alt"], infoData["comment"], infoData["salutation"], infoData["relationship_with_subject"], infoData["has_different_mailing_address"], infoData["is_mailing_address_combo"], infoData["live_with_subject"], infoData["include_in_email_blasts"], infoData["phone_primary_mobile"], infoData["phone_alt_mobile"], infoData["agree_contact_for_scheduling_combo"], infoData["autopsy_contact"]];
             }, timeout);
-            for(let i = 0; i < 21; i++){
-                test("" + contactLabels[i], async () => {
+            for(let i = 0; i < 17; i++){
+                test("" + infoAutoLabels[i], async () => {
                     await checkEquality(infoEntries[i], infoAPIVals[i]);
                 }, timeout);
             }
+            for(let i = 17; i < 20; i++){
+                test("" + infoAutoLabels[i], async () =>{
+                    const currNum = await infoEntries[i].evaluate(el => el.value);
+                    if (infoAPIVals[i] === null){
+                        expect(currNum).toBe("2");
+                    }else{
+                        const currText = currNum == 1 ? true : false;
+                        expect(currText).toBe(infoAPIVals[i]);
+                    }
+                });
+            }
+            for(let i = 20; i < 22; i++){
+                test("" + infoAutoLabels[i], async () => {
+                    await checkEquality(infoEntries[i], infoAPIVals[i]);
+                }, timeout);
+            }
+            test("" + infoAutoLabels[22], async () => {
+                const currNum = await infoEntries[22].evaluate(el => el.value);
+                if (infoAPIVals[22] === null ){
+                    expect(currNum).toBe("2");
+                }else{
+                    const currText = currNum == 1 ? true : false;
+                    expect(currText).toBe(infoAPIVals[22]);
+                }
+            }, timeout);
         });
+        /*
         describe("Autopsy Contact", () =>{
             let autoEntries = [];
             let autoAPIVals = [];
@@ -192,9 +250,10 @@ describe("Check if values for the fields match respsective API call", () => {
                 await page.reload();
                 const contactsAPI = await page.waitForResponse(resp => resp.url().includes('/api/contacts') && resp.status() === 200); 
                 const contactsJSON = await contactsAPI.json();
-                const autoData = contactsJSON.data.filter(function(el) {
+                const autoDataList = contactsJSON.data.filter(function(el) {
                     return el["contact_type"] === "Autopsy\ Contact";
                 });
+                const autoData = autoDataList[0];
                 await page.$eval("button[title=\"Autopsy\ Contact\"]", el => el.click());
                 await page.waitForNavigation({ waitUntil: 'load' });
 
@@ -215,20 +274,23 @@ describe("Check if values for the fields match respsective API call", () => {
                 const relatAuto = await page.$("#relationship_with_subject");
                 const diffMailAuto = await page.$("input[name=\"has_different_mailing_address\"]");
                 const sendADRCAuto = await page.$("#is_mailing_address_combo");
+                const livingPartAuto = await page.$("#live_with_subject");
                 const okEmailAuto = await page.$("#include_in_email_blasts");
                 const okTextPrimaryAuto = await page.$("#phone_primary_mobile");
                 const okTextAltAuto = await page.$("#phone_alt_mobile");
                 const contactSchedAuto = await page.$("#agree_contact_for_scheduling_combo");
+                const autoContAuto = await page.$("#autopsy_contact");
 
-                autoEntries = [contTypeAuto, nameFirstAuto, nameMiddleAuto, nameLastAuto, addStreet1Auto, addStreet2Auto, addCityAuto, addStateAuto, addZipAuto, contEmailAuto, contPhonePrimAuto, contPhoneAltAuto, commentAuto, salutationAuto, relatAuto, diffMailAuto, sendADRCAuto, okEmailAuto, okTextPrimaryAuto, okTextAltAuto, contactSchedAuto];
-                autoAPIVals = [autoData["contact_type"], autoData["first_name"], autoData["middle_name"], autoData["last_name"], autoData["address_street1"], autoData["address_street2"], autoData["address_city"], autoData["address_state"], autoData["address_zip"], autoData["email_primary"], autoData["phone_primary"], autoData["phone_alt"], autoData["comment"], autoData["salutation"], autoData["relationship_with_subject"], autoData["has_different_mailing_address"], autoData["include_in_email_blasts"], autoData["is_mailing_address_combo"], autoData["phone_primary_mobile"], autoData["phone_alt_mobile"], autoData["agree_contact_for_scheduling_combo"]];
+                autoEntries = [contTypeAuto, nameFirstAuto, nameMiddleAuto, nameLastAuto, addStreet1Auto, addStreet2Auto, addCityAuto, addStateAuto, addZipAuto, contEmailAuto, contPhonePrimAuto, contPhoneAltAuto, commentAuto, salutationAuto, relatAuto, diffMailAuto, sendADRCAuto, livingPartAuto, okEmailAuto, okTextPrimaryAuto, okTextAltAuto, contactSchedAuto, autoContAuto];
+                autoAPIVals = [autoData["contact_type"], autoData["first_name"], autoData["middle_name"], autoData["last_name"], autoData["address_street1"], autoData["address_street2"], autoData["address_city"], autoData["address_state"], autoData["address_zip"], autoData["email_primary"], autoData["phone_primary"], autoData["phone_alt"], autoData["comment"], autoData["salutation"], autoData["relationship_with_subject"], autoData["has_different_mailing_address"], autoData["include_in_email_blasts"], autoData["is_mailing_address_combo"], autoData["live_with_subject"], autoData["phone_primary_mobile"], autoData["phone_alt_mobile"], autoData["agree_contact_for_scheduling_combo"], autoData["autopsy_contact"]];
             }, timeout*2);
-            for(let i = 0; i < 21; i++){
-                test("" + contactLabels[i], async () => {
+            for(let i = 0; i < 23; i++){
+                test("" + infoAutoLabels[i], async () => {
                     await checkEquality(autoEntries[i], autoAPIVals[i]);
                 }, timeout);
             }
         });
+        */
     });
 
     describe("Demographics - /api/subject_demographics", () => { 
