@@ -1,7 +1,7 @@
 module.exports = {
     launch: { 
       headless: false, 
-      slowMo: 50,
+      slowMo: 20,
       defaultViewport: {
         width: 1820,
         height: 1080
@@ -13,6 +13,7 @@ module.exports = {
         // '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
         // '--lang=en-US,en;q=0.9',
         '--ignore-certificate-errors',
+        '--start-fullscreen'
       ],
       // args: ['--start-fullscreen'] 
       

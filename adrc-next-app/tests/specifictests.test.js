@@ -85,10 +85,11 @@ describe("Participant > Protocols Assigned > ADRC # button. Clicking the buttons
         await page.$eval("button[title=\"Protocol\ Participants\"]", el => el.click());
         await page.waitForSelector("button[title=\"last\"]");
         await page.$eval("button[title=\"last\"]", el => el.click());
-        await page.waitForSelector("td");
+        await page.waitForSelector("tbody");
         const table2 = await page.$("tbody");
         const rows = await table2.$$("tr");
         const numRows = rows.length;
+        await delay(2000);
         const columns = await rows[numRows-1].$$("td");
         adrcLongId = await columns[3].evaluate(n => n.innerText);
     },timeout*2);

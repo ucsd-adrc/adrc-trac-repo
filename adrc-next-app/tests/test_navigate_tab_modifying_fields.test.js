@@ -67,26 +67,21 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.click());
         const dropdownfieldCon = await page.$("#salutation");
         await dropdownfieldCon.select("Mr.");
-        const textfieldCon = await page.$("input[name=\"email_primary\"]");
+        const textfieldCon = await page.$("input[name=\"address_city\"]");
         await textfieldCon.click({clickCount: 3});
         await textfieldCon.type(String.fromCharCode(8));
-        await textfieldCon.type("newtext@ucsd.edu");
-        await delay(2000);
+        await textfieldCon.type("New York");
+        await page.click("label");
 
         //Demographics
         //fields - date, number, dropdown, text, race
         await page.$eval("button[title=\"Demographics\"]", el => el.click());
         await page.waitForNavigation({ waitUntil: 'load' });
 
-        //Handedness
         const dropdownfieldDem = await page.$("#demographic_handedness");
         await dropdownfieldDem.select("Right Handed");
-
-        //DOB
         const datefieldDem = await page.$("input[name=\"dob\"]");
         await datefieldDem.type("05081678");
-
-        //Occupation
         const textfieldDem = await page.$("input[name=\"subject_occupation\"]");
         await textfieldDem.click({clickCount: 3});
         await textfieldDem.type(String.fromCharCode(8));
@@ -94,17 +89,14 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
 
         //Race Entry
         const genDiv = await page.$("#General\\ Demographics");
-        const removeButtons = await genDiv.$$("button");
-        console.log(removeButtons.length);
-        if(removeButtons){
-            await removeButtons.forEach(el => el.click());
-        }
-        const raceLabel = await page.$("label[for=\"demographic_race\"]");
-        const raceInput = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
-        await raceInput.click();
-        const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(3) > span");
-        await entryVal.click();
-        await raceLabel.click();
+        //remove current entry
+        await genDiv.$$eval("button", options => {
+            return options.map(el => el.click());
+        });
+        await page.click("label");
+        await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div", el => el.click());
+        await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(3)", el => el.click());
+        await page.click("label");
 
         //Medical Hx
         //fields - dropdown, textarea
@@ -113,11 +105,11 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
 
         const dropdownfieldMed = await page.$('#ad_symptomatic'); 
         await dropdownfieldMed.select("Unknown");
-
         const textareaMed = await page.$("textarea[name=\"ms_mci_dx_memo\"]");
         await textareaMed.click({clickCount: 3});
         await textareaMed.type(String.fromCharCode(8));
         await textareaMed.type("sample text");
+        await page.click("label[for=\"ms_mci_dx\"]");
 
         //Registry
         //fields - checkbox, date, textarea, text, dropdown
@@ -159,6 +151,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         await numberfieldLong.click({clickCount: 3});
         await numberfieldLong.type(String.fromCharCode(8));
         await numberfieldLong.type("100");
+        await page.click("label");
         checkboxOldValLong = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.checked);
         await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.click());
 
@@ -181,7 +174,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
         textareaContacts = await page.$eval("textarea[name=\"comment\"]", el => el.textContent);
         checkboxContacts = await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.checked);
         dropdownContacts = await page.$eval("#salutation", el => el.value);
-        textContacts = await page.$eval("input[name=\"email_primary\"]", el => el.value);
+        textContacts = await page.$eval("input[name=\"address_city\"]", el => el.value);
 
         await page.$eval("button[title=\"Demographics\"]", el => el.click());
         await page.waitForNavigation({ waitUntil: 'load' });
@@ -239,7 +232,7 @@ describe("Modify a unique type of field, navigate to a different tab, navigate b
             expect(dropdownContacts).toBe("Mr.");
         });
         test("text", () =>{
-            expect(textContacts).toBe("newtext@ucsd.edu");
+            expect(textContacts).toMatch("New York");
         })
     });
     describe("Demographics", () =>{

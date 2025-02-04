@@ -33,9 +33,8 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await page.waitForNavigation({ waitUntil: 'load' });
 
             await page.select("#relationship_with_subject", "Ex-spouse");
-            const checkboxfield = await page.$("input[name=\"has_different_mailing_address\"]");
-            checkboxOldVal = checkboxfield.checked;
-            await checkboxfield.click();
+            checkboxOldVal = await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.checked);
+            await page.$eval("input[name=\"has_different_mailing_address\"]", el => el.click());
             const textfield = await page.$("input[name=\"email_primary\"]");
             await textfield.click({clickCount: 3});
             await textfield.type(String.fromCharCode(8));
@@ -91,11 +90,12 @@ describe("Modify fields and check if changed value is kept after refreshing the 
 
             //Race Entry
             const genDiv = await page.$("#General\\ Demographics");
-            const removeButtons = await genDiv.$$("button");
-            if(removeButtons){
-                await removeButtons.forEach(el => el.click());
-            }
+            //remove current entry
+            await genDiv.$$eval("button", options => {
+                return options.map(el => el.click());
+            });
             const raceLabel = await page.$("label[for=\"demographic_race\"]");
+            await raceLabel.click();
             const raceInput = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div");
             await raceInput.click();
             const entryVal = await page.$("#General\\ Demographics > div:nth-child(6) > div > div > div.absolute.left-0.z-10.w-full.border.bg-white.shadow-lg > div > label:nth-child(2) > span");
@@ -212,6 +212,7 @@ describe("Modify fields and check if changed value is kept after refreshing the 
         let numberVal;
         let textVal;
         let checkboxVal;
+        let checkboxOldVal;
         beforeAll(async () =>{
             await page.$eval("button[title=\"Longitudinal\"]", el => el.click());
             await page.waitForNavigation({ waitUntil: 'load' });
@@ -235,9 +236,10 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await textfield.click({clickCount: 3});
             await textfield.type(String.fromCharCode(8));
             await textfield.type("sample text");
+            await page.click("label");
 
-            const checkboxfield = await page.$("input[name=\"dual_language_testing_required\"]");
-            await checkboxfield.click();
+            checkboxOldVal = await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.checked);
+            await page.$eval("input[name=\"dual_language_testing_required\"]", el => el.click());
 
             await page.reload();
 
@@ -264,7 +266,7 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             expect(numberVal).toBe("10");
         }, timeout);
         test("checkbox field", async() => {
-            expect(checkboxVal).toBe(false);
+            expect(checkboxVal).toBe(!checkboxOldVal);
         }, timeout);
     });
     describe("Recruitment", () => {
