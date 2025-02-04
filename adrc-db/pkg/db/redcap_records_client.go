@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/services"
 )
 
@@ -117,42 +118,76 @@ func NewRedcapRecordsClient(msc domain.DBAccessor, rs *services.RedcapService) d
 
 // get all data from tbl_redcap_registry_records
 func (client redcapRecordsClient) GetRecords() ([]domain.RedcapRecords, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
+
 	redcapRecords := []domain.RedcapRecords{}
 
 	err := client.DBClient.DB().Select(&redcapRecords, redcapRecordsQueryAll)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Select()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetRecords")
 
 	return redcapRecords, err
 }
 
 // get the most recent modified date of tbl_redcap_registry_records
 func (client redcapRecordsClient) getLatestModified() (domain.NullString, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
+
 	var latestModifiedDate domain.NullString
 
 	err := client.DBClient.DB().Get(&latestModifiedDate, redcapRecordsLatestModified)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Get()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getLatestModified")
 
 	return latestModifiedDate, err
 }
 
 // get all data from the db that corresponds to the registry form fields
 func (client redcapRecordsClient) GetDBRecords() ([]domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
+
 	dbRecords := []domain.RedcapRecordsFromDb{}
 
 	err := client.DBClient.DB().Select(&dbRecords, redcapRecordsQueryAllFromTables)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Select()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecords")
 
 	return dbRecords, err
 }
 
 // get data from the db that corresponds to the registry form fields given a subject_id
 func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
+
 	dbRecord := domain.RedcapRecordsFromDb{}
 
 	err := client.DBClient.DB().Get(&dbRecord, redcapRecordsQueryFromTables, subject_id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Get()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.GetDBRecord")
 
 	return dbRecord, err
 }
 
 // get the data in db related to screening records given the subject_id/adrc_long_id
 func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (domain.ProcedureNoteCon, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getScreeningRecord")
+
 	dbScreeningRecords := domain.ProcedureNoteCon{}
 
 	var err error
@@ -162,11 +197,15 @@ func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (d
 		err = client.DBClient.DB().Get(&dbScreeningRecords, screeningRecordsQueryFromTablesSubjectId, id)
 	}
 
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getScreeningRecord")
+
 	return dbScreeningRecords, err
 }
 
 // get subject id from db given the participant name and dob
 func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
+
 	var SubjectId int64
 	var recordMatchSubjectIdQuery string
 
@@ -201,17 +240,28 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
 
+	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Get()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
+
 	return SubjectId, err
 }
 
 // returns the subject id corresponding to the identifiers
 func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 	if identifier.Dob.String == "" {
 		identifier.Dob = domain.NullString{}
 	}
 
 	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String)
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 		return 0, fmt.Errorf("redcap get subject_id error: %s", err)
 	}
 
@@ -223,11 +273,16 @@ func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdent
 			subjectTablename: {{"id", "id"}},
 		}, false)
 		if err != nil {
+			logger.DBLogger.Error("Error on ProcessMultiTableInsert, create subject error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
+
 			return 0, fmt.Errorf("redcap create subject error: %s", err)
 		}
 
 		subject_id = newIDMap[subjectTablename]
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 
 	return subject_id, nil
 }
@@ -255,11 +310,16 @@ func (client redcapRecordsClient) getRecordIds(table string) ([]int64, error) {
 
 // Parse "Yes"/"No" into boolean
 func (client redcapRecordsClient) parseBool(val domain.NullString) domain.NullBool {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.parseBool")
+
 	if val.String == "Yes" {
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.parseBool")
 		return domain.NewNullBool(true)
 	} else if val.String == "No" {
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.parseBool")
 		return domain.NewNullBool(false)
 	} else {
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.parseBool")
 		return domain.NullBool{}
 	}
 }
@@ -285,6 +345,7 @@ func (client redcapRecordsClient) getMissingRecordIds(allIds []int64, dbIds []in
 
 // process screening records data and insert them into db
 func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []domain.RedcapScreeningRecords) error {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
 	tx := client.DBClient.DB().MustBegin()
 
 	for _, record := range screeningRecords {
@@ -299,6 +360,8 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 		if record.SubjectID == 0 {
 			adrcId, err := strconv.ParseInt(record.AdrcId.String, 10, 64)
 			if err != nil {
+				logger.DBLogger.Error("Error on strconv.ParseInt, parse adrc_long_id error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 				fmt.Printf("redcapRecordsClient parse adrc_long_id error: %s", err)
 				continue
 			}
@@ -306,9 +369,14 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			oldProcNoteCon, err = client.getScreeningRecord(adrcId, "adrc_long_id")
 			if err != nil {
 				if err == sql.ErrNoRows {
+					logger.DBLogger.Error("Error on redcapRecordsClient.getScreeningRecord, get with adrc_long_id error -- no rows", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 					fmt.Printf("redcapRecordsClient get with adrc_long_id error: %s", err)
 					continue
 				}
+				logger.DBLogger.Error("Error on redcapRecordsClient.getScreeningRecord, get with adrc_long_id error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 				return fmt.Errorf("redcapRecordsClient get with adrc_long_id error: %s", err)
 			}
 		} else {
@@ -316,9 +384,14 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 			oldProcNoteCon, err = client.getScreeningRecord(record.SubjectID, "subject_id")
 			if err != nil {
 				if err == sql.ErrNoRows {
+					logger.DBLogger.Error("Error on redcapRecordsClient.getScreeningRecord, get with subject_id error -- no rows", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 					fmt.Printf("redcapRecordsClient get with subject_id error: %s", err)
 					continue
 				}
+				logger.DBLogger.Error("Error on redcapRecordsClient.getScreeningRecord, get with subject_id error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 				return fmt.Errorf("redcapRecordsClient get with subject_id error: %s", err)
 			}
 		}
@@ -402,6 +475,9 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 				redcapScreeningRecordsTablename: {{"adrc_long_id", "adrc_long_id"}},
 			}, false)
 			if err != nil {
+				logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
 			}
 		} else {
@@ -410,20 +486,30 @@ func (client redcapRecordsClient) insertScreeningRecords(screeningRecords []doma
 				//redcapScreeningRecordsTablename: {{"subject_id", "subject_id"}},
 			}, false)
 			if err != nil {
+				logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 				return fmt.Errorf("redcapRecordsClient.Create: %s", err)
 			}
 		}
 	}
 
 	if err := tx.Commit(); err != nil {
+		logger.DBLogger.Error("Error on Commit, MultiTable COMMIT error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
+
 		return fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.insertScreeningRecords")
 
 	return nil
 }
 
 // process registry records data and insert them into db
 func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.RedcapRecords) ([]domain.RedcapRecordsFromDb, []int64, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+
 	oldRedcapRecords := []domain.RedcapRecordsFromDb{}
 	emptySubjectIds := []int64{}
 	subjectIds := []int64{}
@@ -449,6 +535,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 				redcapRecordsTablename: {{"record_id", "record_id"}},
 			}, true)
 			if err != nil {
+				logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRegistryRecords")
+
 				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 			}
 			continue
@@ -464,6 +553,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		subject_id, err := client.extractSubjectId(participantIdentifier)
 		if err != nil {
+			logger.DBLogger.Error("Error on redcapRecordsClient.extractSubjectId", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.ExtractSubjectId: %s", err)
 		}
 
@@ -472,8 +564,13 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		dbRecord, err := client.GetDBRecord(subject_id)
 		if err != nil {
 			if err == sql.ErrNoRows {
+				logger.DBLogger.Error("SQL error, no rows", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 				dbRecord = domain.RedcapRecordsFromDb{}
 			} else {
+				logger.DBLogger.Error("Error on client.GetDBRecord(), redcap gets old records", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcap get old records error: %s", err)
 			}
 		}
@@ -522,6 +619,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting informant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create informant info: %s", err)
 		}
 
@@ -558,6 +658,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting participant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create participant info: %s", err)
 		}
 
@@ -574,22 +677,36 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			recruitmentInfoTablename: {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
+			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting record", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 			fmt.Println(table)
 			return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.Create: %s", err)
 		}
 	}
 
 	if err := tx.Commit(); err != nil {
+		logger.DBLogger.Error("Error on tx.Commit, MultiTable COMMIT error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
 		return oldRedcapRecords, emptySubjectIds, fmt.Errorf("MultiTable COMMIT error: %s", err)
 	}
 
 	res, err := client.GetDBRecords()
+
+	if err != nil {
+		logger.DBLogger.Error("Error on tx.redcapRecordsClient.GetDBRecords", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
 
 	return res, subjectIds, err
 }
 
 // retrieve records data from redcap then ingest
 func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb, error) {
+	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 	redcapRecords := []domain.RedcapRecords{}
 	screeningRecords := []domain.RedcapScreeningRecords{}
 	screeningRecordsFromReg := []domain.RedcapScreeningRecords{}
@@ -598,12 +715,18 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	// Get the latest modified date
 	latest_modified, err := client.getLatestModified()
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.getLatestModified(), get latest modified date error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get latest modified date error: %s", err)
 	}
 
 	// Get the response body from the POST request to Redcap registry project
 	body, err := client.RedcapService.RedcapGetRecords(latest_modified.String, "registry")
 	if err != nil {
+		logger.DBLogger.Error("Error on services.RedcapGetRecords, redcap POST error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}
 
@@ -613,16 +736,25 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	//d.DisallowUnknownFields()
 
 	if parseErr := d.Decode(&redcapRecords); parseErr != nil {
+		logger.DBLogger.Error("Error on json.Decoder.Decode, redcap records body decode error -- redcapRecords", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
 	if parseErr := d2.Decode(&screeningRecordsFromReg); parseErr != nil {
+		logger.DBLogger.Error("Error on json.Decoder.Decode, redcap records body decode error -- screeningRecordsFromReg", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 	}
 
 	// insert registry records and retrieve the subject ids
 	_, subjectIds, err := client.InsertRegistryRecords(redcapRecords)
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.InsertRecords, redcap insert records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap insert records error: %s", err)
 	}
 
@@ -634,6 +766,9 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	// Get the screening response body from the POST request to Redcap screening project
 	body, err = client.RedcapService.RedcapGetRecords(latest_modified.String, "screening")
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.RedcapGetRecords, redcap POST error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 	}
 
@@ -641,18 +776,26 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	d = json.NewDecoder(bytes.NewReader(body))
 
 	if parseErr := d.Decode(&screeningRecords); parseErr != nil {
+		logger.DBLogger.Error("Error on json.Decoder.Decode, redcap screening records body decode error", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		fmt.Printf("redcap screening records body decode error: %s", parseErr)
 	}
 
 	// insert the screening records
 	err = client.insertScreeningRecords(append(screeningRecords, screeningRecordsFromReg...))
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.insertScreeningRecords, redcap insert screening records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 	}
 
 	// Get the record ids of all completed surveys from registry project
 	body, err = client.RedcapService.RedcapGetRecordIds("registry")
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.RedcapService.RedcapGetRecordIds, redcap get record ids error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids error: %s", err)
 	}
 
@@ -661,11 +804,17 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 
 	err = json.Unmarshal(body, &allRecordIds)
 	if err != nil {
+		logger.DBLogger.Error("Error on json.Unmarshal, redcap unmarshal record ids error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap unmarshal record ids error: %s", err)
 	}
 
 	dbRecordIds, err = client.getRecordIds("registry")
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.getRecordIds, redcap get record ids from db error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids from db error: %s", err)
 	}
 
@@ -675,16 +824,25 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 	// Get the record ids of all completed screening surveys from screening project
 	body, err = client.RedcapService.RedcapGetRecordIds("screening")
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.RedcapService.RedcapGetRecordIds, redcap get record ids error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids error: %s", err)
 	}
 
 	err = json.Unmarshal(body, &allRecordIds)
 	if err != nil {
+		logger.DBLogger.Error("Error on json.Unmarshal, redcap unmarshal record ids error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap unmarshal record ids error: %s", err)
 	}
 
 	dbRecordIds, err = client.getRecordIds("screening")
 	if err != nil {
+		logger.DBLogger.Error("Error on redcapRecordsClient.getRecordIds, redcap get record ids from db error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 		return emptyRedcapRecords, fmt.Errorf("redcap get record ids from db error: %s", err)
 	}
 
@@ -698,6 +856,9 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		// fetch the missing records
 		body, err = client.RedcapService.RedcapGetRecordsByIds(missingRegistryRecordIds, "registry")
 		if err != nil {
+			logger.DBLogger.Error("Error on redcapRecordsClient.RedcapService.RedcapGetRecordsByIds, redcap get missing records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap get missing records error: %s", err)
 		}
 
@@ -706,16 +867,25 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		d2 = json.NewDecoder(bytes.NewReader(body))
 
 		if parseErr := d.Decode(&redcapRecords); parseErr != nil {
+			logger.DBLogger.Error("Error on json.Decoder.Decode, redcap records body decode error -- redcapRecords", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 		}
 
 		if parseErr := d2.Decode(&screeningRecordsFromReg); parseErr != nil {
+			logger.DBLogger.Error("Error on json.Decoder.Decode, redcap records body decode error -- screeningRecordsFromReg", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap records body decode error: %s", parseErr)
 		}
 
 		// insert registry records and retrieve the subject ids
 		_, subjectIds, err = client.InsertRegistryRecords(redcapRecords)
 		if err != nil {
+			logger.DBLogger.Error("Error on redcapRecordsClient.InsertRegistryRecords, redcap insert records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap insert records error: %s", err)
 		}
 
@@ -729,6 +899,9 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		// Get the screening response body from Redcap screening project
 		body, err = client.RedcapService.RedcapGetRecordsByIds(missingScreeningRecordIds, "screening")
 		if err != nil {
+			logger.DBLogger.Error("Error on redcapRecordsClient.RedcapService.RedcapGetRecordsByIds, redcap POST error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap POST error: %s", err)
 		}
 
@@ -736,12 +909,17 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 		d = json.NewDecoder(bytes.NewReader(body))
 
 		if parseErr := d.Decode(&screeningRecords); parseErr != nil {
+			logger.DBLogger.Error("Error on json.Decoder.Decode, redcap records body decode error -- screeningRecords", "error", parseErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			fmt.Printf("redcap screening records body decode error: %s", parseErr)
 		}
 
 		// insert the screening records
 		err = client.insertScreeningRecords(append(screeningRecords, screeningRecordsFromReg...))
 		if err != nil {
+			logger.DBLogger.Error("Error on redcapRecordsClient.insertScreeningRecords, redcap insert screening records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+			logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 			return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 		}
 
@@ -750,10 +928,15 @@ func (client redcapRecordsClient) IngestRecords() ([]domain.RedcapRecordsFromDb,
 			// insert the screening records
 			err = client.insertScreeningRecords(screeningRecordsFromReg)
 			if err != nil {
+				logger.DBLogger.Error("Error on redcapRecordsClient.insertScreeningRecords, redcap insert screening records error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
+
 				return emptyRedcapRecords, fmt.Errorf("redcap insert screening records error: %s", err)
 			}
 		}
 	}
+
+	logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.IngestRecords")
 
 	return client.GetDBRecords()
 }
