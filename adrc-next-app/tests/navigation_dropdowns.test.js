@@ -1,7 +1,3 @@
-const fs = require('fs').promises;
-const { time } = require('console');
-const path = require('path');
-const puppeteer = require("puppeteer");
 const timeout = 15000;
 
 beforeAll(async () => {

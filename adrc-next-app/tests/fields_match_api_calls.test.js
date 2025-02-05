@@ -1,7 +1,3 @@
-const fs = require('fs').promises;
-const { time } = require('console');
-const path = require('path');
-const puppeteer = require("puppeteer");
 const timeout = 15000;
 
 /*
@@ -402,7 +398,6 @@ describe("Check if values for the fields match respsective API call", () => {
             //Registry Profile
             const exclAllEntry = await page.$("input[name=\"exclude_all_protocols\"]");
             const dateExclEntry = await page.$("input[name=\"exclude_all_date\"]");
-            // TODO: could not find API call for Homebound, No Transportation, and Agree to release address to driver, so skipped
             const commExclEntry = await page.$("textarea[name=\"exclude_all_reason\"]");
             const NAARCCEntry = await page.$("input[name=\"naccid\"]");
             const GUIDEntry = await page.$("input[name=\"guid\"]");
@@ -526,10 +521,8 @@ describe("Check if values for the fields match respsective API call", () => {
 
         feedEntries = [partKnowDxEntry, partKnowNeuEntry, partFeedEntry, partFeedEmailEntry, adrcRecEntry, clinAuthEntry];
         feedAPIVals = [longData["wants_diagnosis"], longData["wants_neuropsych"], longData["feedback_to"], longData["feedback_by_email"], longData["release_records_signed"], longData["release_records_clinician"]];
+
         //Scheduling Details
-
-        //TO DO: skipped UDS Entry Date, Last Visit Date, and Next Appointment because confused on how to change value
-
         //commented out because could not find matching API value
         //const nextADRCEntry = await page.$("input[name=\"adrc_year\"]");
         const visitNoteEntry = await page.$("textarea[name=\"visit_notes\"]");
