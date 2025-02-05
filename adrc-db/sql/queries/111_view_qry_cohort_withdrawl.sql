@@ -3,7 +3,7 @@ CREATE OR REPLACE VIEW adrc.qry_cohort_withdrawl AS (
         SELECT * FROM adrc.tbl_subject_referred
         WHERE protocol_id = 346
     )
-    
+
     SELECT
         a.id,
         a.adrc_long_id,
