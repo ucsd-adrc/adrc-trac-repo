@@ -7,8 +7,8 @@ const timeout = 15000;
 /*
 * Checks if an HTML field element matches a certain value
 * 
-* @param currEntry HTML element to check
-* @param truVal value element should match
+* @param currEntry - HTML element to check
+* @param truVal - value element should match
 * @returns true/false based on whether currEntry == truVal
 */
 async function checkEquality(currEntry, truVal){
@@ -331,7 +331,6 @@ describe("Check if values for the fields match respsective API call", () => {
 
             demoEntries = [DOBEntry, ageEntry, sexEntry, genderEntry, maritalEntry, handedEntry, ocupEntry, veteranEntry, eduYrsEntry, edLevelEntry];
             demoAPIVals = [demographicsData["dob"].substring(0, 10), demographicsData["age"], demographicsData['demographic_sex_at_birth'], demographicsData['demographic_gender'], demographicsData['demographic_marital_status_combo'], demographicsData["demographic_handedness"], demographicsData["subject_occupation"], demographicsData["veteran"], demographicsData["education_level"], demographicsData["education_highest"]];
-            //demoLabels = ["DOB", "Age", "Sex at Birth", "Gender", "Marital Status", "Handedness", "Occupation", "Veteran", "Education Years", "Highest Achieved Level of Education"];
 
             //Race 
             const raceEntries = await page.$eval("#General\\ Demographics > div:nth-child(6) > div > div > div", el => el.textContent);

@@ -6,7 +6,11 @@ const timeout = 15000;
 const downloadPath = "tests/downloads";
 
 /*
-Clicks a given download button and returns if fileName is exists and is downloaded, then deletes the file
+* Checks if a file can be downloaded from clicking a button. Deletes file after downloading.
+* 
+* @param button - downloads a file when clicked
+* @param fileName - name of the file produced
+* @returns file data if file successfully downloads, otherwise outputs an error
 */
 async function downloadFile(button, fileName){
     const filePath = path.join(downloadPath, fileName);
@@ -19,7 +23,7 @@ async function downloadFile(button, fileName){
         }
         return data;
     });
-    //Remove file
+    //Remove downloaded file after checking it exists
     if(file){
         await fs.unlink(filePath);
     }
