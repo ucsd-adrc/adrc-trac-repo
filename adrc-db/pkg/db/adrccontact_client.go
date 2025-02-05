@@ -1,7 +1,10 @@
 package db
 
 import (
+	"log/slog"
+
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var adrccontactQueryByID = `
@@ -154,9 +157,20 @@ func NewAdrccontactClient(msc domain.DBAccessor) domain.AdrccontactAccessor {
 }
 
 func (a adrccontactClient) ReadByID(id int64) (domain.Adrccontact, error) {
+	logger.DBLogger.Info("Start", "service", "adrccontactClient", "function", "adrccontactClient.ReadByID")
+
 	adrccontact := domain.Adrccontact{}
 
 	err := a.DBClient.DB().Get(&adrccontact, adrccontactQueryByID, id)
 
+	if err != nil {
+		logger.DBLogger.Error("Error on adrccontactClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"adrccontact", &adrccontact,
+			"adrccontactQueryByID", adrccontactQueryByID,
+			"id", id), "error", err.Error(), "service", "adrccontact", "function", "adrccontact.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "adrccontactClient", "function", "adrccontactClient.ReadByID")
 	return adrccontact, err
 }

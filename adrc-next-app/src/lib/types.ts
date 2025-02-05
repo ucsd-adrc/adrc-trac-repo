@@ -50,6 +50,16 @@ export const DefaultSubjectData = {
 };
 export type SubjectData = typeof DefaultSubjectData;
 
+export const DefaultSubjectInsertData = {
+  id: 0,
+  create_by: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  adrc_long_id: 0,
+};
+export type SubjectInsertData = typeof DefaultSubjectInsertData;
+
 export const DefaultRecruitmentInfoData = {
   id: 0,
   create_date: "",
@@ -1164,11 +1174,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {

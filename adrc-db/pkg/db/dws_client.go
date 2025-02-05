@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectLabLPLastViewname = `qry_subject_lab_lp_last`
@@ -71,9 +73,21 @@ func NewDwsClient(msc domain.DBAccessor) domain.DWSAccessor {
 }
 
 func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
+	logger.DBLogger.Info("Start", "service", "dwsClient", "function", "dwsClient.ReadByID")
+
 	dws := domain.DWS{}
 
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"dws", &dws,
+			"dwsQueryByID", dwsQueryByID,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.ReadByID")
 
 	return dws, err
 }
@@ -85,9 +99,21 @@ WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_com
 `
 
 func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
+	logger.DBLogger.Info("Start", "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
+
 	sub_dws := []domain.DWSSubjectReferred{}
 
 	err := c.DBClient.DB().Select(&sub_dws, query, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"sub_dws", &sub_dws,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
+	}
+
+	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
 
 	return sub_dws, err
 }
