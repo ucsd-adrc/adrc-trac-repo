@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW adrc.qry_last_visit_nursing AS (
+CREATE OR REPLACE VIEW adrc.qry_last_visit_neuro_data_2 AS (
     SELECT
         lnv.subject_id,
         lnv.most_recent_neurodate AS exam_date,
