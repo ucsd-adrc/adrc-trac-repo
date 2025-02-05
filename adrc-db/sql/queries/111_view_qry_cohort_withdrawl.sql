@@ -2,7 +2,9 @@ CREATE OR REPLACE VIEW adrc.qry_cohort_withdrawl AS (
     WITH registry_protocol_participants AS (
         SELECT * FROM adrc.tbl_subject_referred
         WHERE protocol_id = 346
-    ) SELECT
+    )
+    
+    SELECT
         a.id,
         a.adrc_long_id,
         b.subject_referred_status_combo,
