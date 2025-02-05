@@ -1,25 +1,3 @@
--- TODO UNSURE DISCUSS unique subject id too.
-
--- DO
--- $$
--- BEGIN
---     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
---     WHERE TABLE_SCHEMA = 'migration'
---     AND TABLE_NAME = 'tbl_subject_screen')
---     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
---     WHERE TABLE_SCHEMA = 'adrc'
---     AND TABLE_NAME = 'tbl_subject_screen')) THEN
---         INSERT INTO adrc.tbl_subject_screen
---         (
---             subject_id
---         )
---         SELECT subject_rec_id
---         FROM migration.tbl_subject_screen
---         ORDER BY subject_screen_rec_id;
---     END IF;
--- END
--- $$;
-
 DO
 $$
 BEGIN
