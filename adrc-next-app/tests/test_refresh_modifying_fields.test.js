@@ -280,7 +280,6 @@ describe("Modify fields and check if changed value is kept after refreshing the 
             await textareafield.click({clickCount: 3});
             await textareafield.type(String.fromCharCode(8));
             await textareafield.type("sample text");
-            //TODO: date
             const datefield = await page.$("input[name=\"med_record_packet_mailed_date_1\"]");
             await datefield.evaluate(input => input.value = '');
             await datefield.type("12122000", {delay: 100});
