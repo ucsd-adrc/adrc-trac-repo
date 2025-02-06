@@ -254,6 +254,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm"
               className="flex flex-1 grid-flow-row flex-row"
+              defaultValue={registryData.surrogate_name}
+              onChange={changeHandler}
             />
           </div>
         </div>
