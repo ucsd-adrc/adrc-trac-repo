@@ -52,6 +52,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA adrc GRANT SELECT ON TABLES TO role_read_only
 
 -- Creating trigger functions and event triggers to auto-update role_combo_modifier 
 -- and role_query_executor with new combo tables and new queries respectively
+-- Edit: added in a trigger set to grant perms for new sequences as well
 
 -- Creating the Trigger Function for role_combo_modifier
 CREATE OR REPLACE FUNCTION adrc.fn_grant_privileges_on_new_combo_table()
@@ -92,6 +93,26 @@ BEGIN
 END;
 $$;
 
+-- Creating the Trigger Function for group_aduser_postgres
+CREATE OR REPLACE FUNCTION adrc.fn_grant_all_on_new_sequences()
+RETURNS event_trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    obj record;
+BEGIN
+    FOR obj IN
+        SELECT * FROM pg_event_trigger_ddl_commands()
+        WHERE command_tag = 'CREATE SEQUENCE'
+    LOOP
+        IF obj.object_identity LIKE 'adrc.%' THEN
+            EXECUTE format('GRANT ALL ON SEQUENCE %s TO group_aduser_postgres;', obj.object_identity);
+        END IF;
+    END LOOP;
+END;
+$$;
+
+
 -- Creating the Event Trigger for role_combo_modifier
 CREATE EVENT TRIGGER trg_grant_privileges_on_new_combo_table -- noqa: PRS
 ON ddl_command_end
@@ -103,3 +124,9 @@ CREATE EVENT TRIGGER trg_grant_select_on_new_view -- noqa: PRS
 ON ddl_command_end
 WHEN TAG IN ('CREATE VIEW')
 EXECUTE FUNCTION adrc.fn_grant_select_on_new_view();
+
+-- Creating the Event Trigger for group_aduser_postgres
+CREATE EVENT TRIGGER trg_grant_all_on_new_sequences -- noqa: PRS
+ON ddl_command_end
+WHEN TAG IN ('CREATE SEQUENCE')
+EXECUTE FUNCTION adrc.fn_grant_all_on_new_sequences();
