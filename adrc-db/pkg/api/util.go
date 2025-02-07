@@ -1143,10 +1143,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	// single redcapService instance to be reused by all redcapRecordClients
+	redcapService := services.NewRedcapService()
+
 	// Route for endpoint: /redcap_records
 	r.Route(RedcapRecordsRoute, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.RedcapRecordsAccessor](msClient, func(d domain.DBAccessor) domain.RedcapRecordsAccessor {
-			redcapService := services.NewRedcapService()
 			return db.NewRedcapRecordsClient(msClient, redcapService)
 		}))
 
