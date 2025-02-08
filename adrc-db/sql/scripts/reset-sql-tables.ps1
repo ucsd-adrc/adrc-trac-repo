@@ -15,6 +15,7 @@ if (-not $skipADRC) {
     # Also drop any users and roles created so they can properly be recreated if needed
     Invoke-Expression "$exec -file $PSScriptRoot\drop-users.sql"
     Invoke-Expression "$exec -file $PSScriptRoot\drop-roles.sql"
+    Invoke-Expression "$exec -file $PSScriptRoot\drop-groups.sql"
 }
 
 # Re-initialize the transfers dump

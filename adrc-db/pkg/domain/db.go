@@ -1,6 +1,10 @@
 package domain
 
-import "github.com/jmoiron/sqlx"
+import (
+	"context"
+
+	"github.com/jmoiron/sqlx"
+)
 
 type DBAccessor interface {
 	Ping() error
@@ -8,4 +12,7 @@ type DBAccessor interface {
 	DB() *sqlx.DB
 	DeleteByID(id int64, tablename string) error
 	DeleteAll(tablename string) error
+	UpdateSession(string, bool) (*sqlx.DB, error)
+	NewCopyWithContext(context.Context) DBAccessor
+	GetDefaultUser() string
 }
