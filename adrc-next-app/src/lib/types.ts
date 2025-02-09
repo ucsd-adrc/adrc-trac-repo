@@ -397,6 +397,7 @@ export const DefaultSubjectRegistry = {
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
+  surrogate_name: "",
   consents_homebound: false,
   demographic_access_to_transportation: true,
   demographic_agree_to_release_address_to_driver: false,
