@@ -23,9 +23,6 @@ if [ "$#" -gt 0 ] ; then
         echo "Invalid Date"
         exit 1
     fi
-else
-    echo "No Date Provided"
-    exit 1
 fi
 
 script_dir=$(dirname "$0")

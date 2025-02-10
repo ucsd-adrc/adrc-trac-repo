@@ -13,9 +13,6 @@ if ($PSBoundParameters.ContainsKey('Date')) {
         Write-Output "Invalid Date"
         exit 1
     }
-} else {
-    Write-Output "No Date provided"
-    exit 1
 }
 
 if ( $hasDate ) {
