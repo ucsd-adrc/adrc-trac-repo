@@ -39,3 +39,7 @@ GRANT role_admin TO user_lawrence WITH ADMIN OPTION;
 GRANT role_admin TO user_savannah WITH ADMIN OPTION;
 GRANT role_admin TO user_christina WITH ADMIN OPTION;
 GRANT role_admin TO user_tim WITH ADMIN OPTION;
+
+-- Assign all AD user Postgres account to group_aduser_postgres
+GRANT group_aduser_postgres TO e1flastname;
+GRANT group_aduser_postgres TO e2flastname;

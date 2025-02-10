@@ -25,3 +25,10 @@ export const formatPhoneNumber = (phone: string): string => {
 
   return match ? `(${match[1]})-${match[2]}-${match[3]}` : phone;
 };
+
+export function stringifyHeader(
+  headers: Headers,
+  ...args: [replacer?: Parameters<typeof JSON.stringify>[1], space?: Parameters<typeof JSON.stringify>[2]]
+): String {
+  return JSON.stringify(Object.fromEntries(headers.entries()), ...args)
+}

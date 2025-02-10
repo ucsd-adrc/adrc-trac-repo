@@ -4,6 +4,7 @@ services:
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
     image: postgres:16.0
+    command: ["postgres", "-c", "config_file=/etc/var/postgresql/postgresql.conf"]
     environment:
       # For initial setup
       POSTGRES_USER: ${POSTGRES_SUPER_USER}
@@ -25,6 +26,7 @@ services:
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
+      - ./adrc-db/sql/config:/etc/var/postgresql
     healthcheck:
       test:
         [
@@ -122,6 +124,7 @@ services:
       NEXT_PORT: ${NEXT_PORT}
     volumes:
       - shib_data:/etc/shibboleth
+      - ./adrc-server/shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
       - ./adrc-server/certs/:/adrc/tls
       - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
