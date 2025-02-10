@@ -20,7 +20,7 @@ type SubjectRegistry struct {
 	StudyPartnerADRCLONGID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrc_long_id" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver" validate:"omitempty"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
-	SurrogateDate                               NullString `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
+	SurrogateDate                               NullDate `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
 	SurrogateName                               NullString `tbl:"tbl_subject" json:"surrogate_name" validate:"omitempty"`
 	ConsentHomebound                            NullBool   `tbl:"tbl_subject" json:"consents_homebound"`
 	AccessToTransportation                      NullBool   `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
