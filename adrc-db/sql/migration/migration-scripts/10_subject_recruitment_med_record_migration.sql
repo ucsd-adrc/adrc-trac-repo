@@ -18,7 +18,11 @@ BEGIN
                 recruitment_med_record_request_date AS request_date,
                 recruitment_med_record_response_date AS response_date,
                 recruitment_med_record_request_note AS request_note
-            FROM migration.tbl_recruitment_med_record_request
+            FROM migration.tbl_recruitment_med_record_request AS src
+            WHERE src.subject_rec_id IN (
+                SELECT id
+                FROM adrc.tbl_subject
+            )
             ORDER BY recruitment_med_record_request_rec_id
         ) s
             ON t.id = s.id

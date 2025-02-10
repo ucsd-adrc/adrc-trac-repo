@@ -1,4 +1,3 @@
--- ask if subject_id should be matched or not yeeeeeeeees?
 DO
 $$
 BEGIN
@@ -25,7 +24,7 @@ BEGIN
                 END AS vmri_analyzed,
                 src."Notes" AS notes
             FROM migration.tbl_subject_lab_mri AS src
-            INNER JOIN adrc.tbl_subject AS chk ON src.subject_rec_id = chk.id;
+            INNER JOIN adrc.tbl_subject AS chk ON src.subject_rec_id = chk.id
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN
@@ -223,47 +222,27 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject_lab_amyloid')) THEN
-        MERGE INTO adrc.tbl_subject_lab_amyloid t
-        USING (
-            SELECT
-                src.subject_rec_id AS subject_id,
-                src.protocol_rec_id AS protocol_id,
-                src."dateScanned" AS scanned_date,
-                src.image_type AS combo_pet_image_type,
-                src.image_available AS combo_scan_available
-            FROM migration.tbl_subject_lab_amyloid AS src
-            WHERE src.subject_rec_id IN (
-                SELECT id
-                FROM adrc.tbl_subject
-            )
-        ) s
-            ON t.id = s.id
-        WHEN MATCHED THEN
-            UPDATE SET
-                subject_id = s.subject_id,
-                protocol_id = s.protocol_id,
-                scanned_date = s.scanned_date,
-                combo_pet_image_type = s.combo_pet_image_type,
-                combo_scan_available = s.combo_scan_available
-        WHEN NOT MATCHED THEN
-            INSERT
-                (
-                    subject_id,
-                    protocol_id,
-                    scanned_date,
-                    combo_pet_image_type,
-                    combo_scan_available
-                )
-            VALUES
-            (
-                s.subject_id,
-                s.protocol_id,
-                s.scanned_date,
-                s.combo_pet_image_type,
-                s.combo_scan_available
-            );
-            
-    SELECT SETVAL('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
+        INSERT INTO adrc.tbl_subject_lab_amyloid
+        (
+            subject_id,
+            protocol_id,
+            scanned_date,
+            combo_pet_image_type,
+            combo_scan_available
+        )
+        SELECT
+            src.subject_rec_id AS subject_id,
+            src.protocol_rec_id AS protocol_id,
+            src."dateScanned" AS scanned_date,
+            src.image_type AS combo_pet_image_type,
+            src.image_available AS combo_scan_available
+        FROM migration.tbl_subject_lab_amyloid AS src
+        WHERE src.subject_rec_id IN (
+            SELECT id
+            FROM adrc.tbl_subject
+        );
+
+        SELECT SETVAL('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
     END IF;
 END
 $$;

@@ -4,11 +4,11 @@ $$
 BEGIN
     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'migration'
-    AND TABLE_NAME = 'tbl_staff')
+    AND TABLE_NAME = 'tbl_subject')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
-    AND TABLE_NAME = 'tbl_staff')) THEN
-        MERGE INTO adrc.tbl_staff t
+    AND TABLE_NAME = 'tbl_subject')) THEN
+        MERGE INTO adrc.tbl_subject t
         USING (
             SELECT
                 subject_rec_id AS id,
