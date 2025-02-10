@@ -2,7 +2,7 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
     WITH longitudinal_protocol_participants AS (
         SELECT *
         FROM adrc.tbl_subject_referred
-        WHERE protocol_id = 55
+        WHERE protocol_id = 55 AND subject_referred_status_combo = 'ENROLLED/CONSENTED'
     )
 
     SELECT
@@ -53,7 +53,7 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
             LEFT JOIN adrc.qry_last_visit e ON a.id = e.subject_id
         )
     LEFT JOIN adrc.qry_first_visit f ON a.id = f.id
-    LEFT JOIN longitudinal_protocol_participants g ON a.id = g.subject_id
-    WHERE (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000) AND (g.subject_referred_status_combo = 'ENROLLED/CONSENTED')
+    JOIN longitudinal_protocol_participants g ON a.id = g.subject_id
+    WHERE (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000)
     ORDER BY date_part('month', f.exam_date)
 );
