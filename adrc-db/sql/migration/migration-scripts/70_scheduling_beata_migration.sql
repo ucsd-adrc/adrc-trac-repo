@@ -14,6 +14,8 @@ BEGIN
             ncrad_blood = src."NCRAD_blood"
         FROM migration.tbl_subject AS src
         WHERE dest.id = src.subject_rec_id;
+    ELSE
+        RAISE NOTICE 'tbl_subject in 70_scheduling_beata_migration.sql missing, skipped';
     END IF;
 END
 $$;

@@ -57,6 +57,8 @@ BEGIN
         WHERE dest.id = src.subject_rec_id;
 
         SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+    ELSE
+        RAISE NOTICE 'tbl_subject in 15_subject_registry_migration.sql missing, skipped';
     END IF;
 END
 $$;
@@ -77,6 +79,8 @@ BEGIN
             exclude_all_reason = recruitment_excluded_all_protocols_reason
         FROM migration.tbl_recruitment AS src
         WHERE dest.subject_id = src.subject_rec_id;
+    ELSE
+        RAISE NOTICE 'tbl_recruitment in 15_subject_registry_migration.sql missing, skipped';
     END IF;
 END
 $$;

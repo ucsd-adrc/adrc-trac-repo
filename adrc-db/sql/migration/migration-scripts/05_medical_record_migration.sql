@@ -34,6 +34,8 @@ BEGIN
                 s.mr_tel,
                 s.mr_fax
             );
+    ELSE
+        RAISE NOTICE 'tbl_medical_record in 05_medical_record_migration.sql missing, skipped';
     END IF;
 END
 $$;

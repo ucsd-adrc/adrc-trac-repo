@@ -35,7 +35,9 @@ BEGIN
                 s.subject_id
             );
             
-    SELECT SETVAL('adrc.tbl_recruitment_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment));
+        SELECT SETVAL('adrc.tbl_recruitment_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment));
+    ELSE
+        RAISE NOTICE 'tbl_recruitment in 06_recruitment_migration.sql missing, skipped';
     END IF;
 END
 $$;
