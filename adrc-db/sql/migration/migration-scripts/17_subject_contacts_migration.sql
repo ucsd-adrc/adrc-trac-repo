@@ -57,6 +57,8 @@ BEGIN
 
         FROM migration.tbl_subject_contacts AS src
         WHERE dest.id = src.newcontactinfo_rec_id;
+    ELSE
+        RAISE NOTICE 'tbl_subject_contacts in 17_subject_contacts_migration.sql missing, skipped';
     END IF;
 END
 $$;

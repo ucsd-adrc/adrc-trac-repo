@@ -14,6 +14,8 @@ BEGIN
         WHERE dest.id = src.subject_rec_id;
 
         SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+    ELSE
+        RAISE NOTICE 'tbl_subject in 31_protocol_subject_migration.sql missing, skipped';
     END IF;
 END
 $$;
@@ -34,6 +36,8 @@ BEGIN
         WHERE dest.subject_id = src.subject_rec_id;
 
         SELECT SETVAL('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));
+    ELSE
+        RAISE NOTICE 'tbl_subject_screen in 31_protocol_subject_migration.sql missing, skipped';
     END IF;
 END
 $$;

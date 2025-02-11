@@ -23,6 +23,8 @@ BEGIN
             med_record_enrollment_status_send_date = date_enrollment_status_sent
         FROM migration.tbl_recruitment AS a
         WHERE src.subject_id = a.subject_rec_id;
+    ELSE
+        RAISE NOTICE 'tbl_recruitment in 10_subject_recruitment_migration.sql missing, skipped';
     END IF;
 END
 $$;

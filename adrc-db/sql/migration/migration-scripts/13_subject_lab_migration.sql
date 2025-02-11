@@ -65,6 +65,8 @@ BEGIN
             );
             
     SELECT SETVAL('adrc.tbl_subject_lab_mri_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_mri));
+    ELSE
+        RAISE NOTICE 'tbl_subject_lab_mri in 13_subject_lab_migration.sql missing, skipped';
     END IF;
 END
 $$;
@@ -151,6 +153,8 @@ BEGIN
             );
             
     SELECT SETVAL('adrc.tbl_subject_lab_lp_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_lp));
+    ELSE
+        RAISE NOTICE 'tbl_subject_lab_lp in 13_subject_lab_migration.sql missing, skipped';
     END IF;
 END
 $$;
@@ -209,6 +213,8 @@ BEGIN
             );
             
     SELECT SETVAL('adrc.tbl_subject_lab_pwv_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_pwv));
+    ELSE
+        RAISE NOTICE 'tbl_subject_lab_pwv in 13_subject_lab_migration.sql missing, skipped';
     END IF;
 END
 $$;
@@ -243,6 +249,9 @@ BEGIN
         );
 
         SELECT SETVAL('adrc.tbl_subject_lab_amyloid_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_lab_amyloid));
+
+    ELSE
+        RAISE NOTICE 'tbl_subject_lab_amyloid in 13_subject_lab_migration.sql missing, skipped';
     END IF;
 END
 $$;

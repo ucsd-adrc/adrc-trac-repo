@@ -19,6 +19,8 @@ BEGIN
         WHERE dest.id = a.subject_referred_rec_id;
 
         SELECT SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
+    ELSE
+        RAISE NOTICE 'tbl_subject_referred in 11_subject_protocol_assigned_migration.sql missing, skipped';
     END IF;
 END
 $$;

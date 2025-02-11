@@ -49,6 +49,8 @@ BEGIN
         WHERE dest.id = src.subject_rec_id;
 
         SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+    ELSE
+        RAISE NOTICE 'tbl_subject in 12_subject_longitudinal_migration.sql missing, skipped';
     END IF;
 END
 $$;
