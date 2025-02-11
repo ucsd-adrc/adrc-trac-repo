@@ -7,11 +7,11 @@ import (
 	"os"
 	"reflect"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/jmoiron/sqlx"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/env"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/pgclient"
 )
 
@@ -366,23 +366,12 @@ func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[stri
 // Return PgSqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
-	env_port := os.Getenv("POSTGRES_PORT")
-	port, err := strconv.Atoi(env_port)
-	if err != nil {
-		log.Fatal("InitializePGSqlClient - Invalid POSTGRES_PORT read from ENV, expected a number value but received:", env_port)
-	}
-	addr := fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_HOST"), port)
+	user := os.Getenv("POSTGRES_ADD_USER")
+	pswd := os.Getenv("POSTGRES_ADD_PASSWORD")
 
-	db := os.Getenv("POSTGRES_DB")
-	schema := os.Getenv("POSTGRES_SCHEMA")
-	if isTest {
-		schema = os.Getenv("POSTGRES_TEST_SCHEMA")
-		addr = fmt.Sprintf("%s:%d", os.Getenv("POSTGRES_TEST_HOST"), port)
-	}
+	dsn := env.GenDSN(isTest, user, pswd)
 
-	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s?search_path=%s",
-		os.Getenv("POSTGRES_ADD_USER"), os.Getenv("POSTGRES_ADD_PASSWORD"), addr, db, schema)
-	pgClient, err := pgclient.NewPgDBClient(dsn)
+	pgClient, err := pgclient.NewPgDBClient(dsn, user)
 
 	if err != nil {
 		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
