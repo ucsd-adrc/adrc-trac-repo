@@ -173,7 +173,7 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "enrollment_date",
-      header: "Consent Date",
+      header: "Enrollment/Consent Date",
       accessorFn: (row) => formatDate(row.enrollment_date),
     },
     {

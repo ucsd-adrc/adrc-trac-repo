@@ -51,7 +51,7 @@ export const ProtocolPopUp: React.FC<{
             <FormField
               inputType="date"
               labelName="enrollment_date"
-              labelPrompt="Consent Date"
+              labelPrompt="Enrollment/Consent Date"
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
