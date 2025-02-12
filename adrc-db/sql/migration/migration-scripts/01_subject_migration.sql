@@ -10,7 +10,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject')) THEN
         MERGE INTO adrc.tbl_subject t
         USING (
-            SELECT
+            SELECT DISTINCT ON (subject_rec_id)
                 subject_rec_id AS id,
                 COALESCE(create_date, CURRENT_TIMESTAMP) AS create_date,
                 COALESCE(create_by, '') AS create_by,
@@ -24,7 +24,6 @@ BEGIN
             ON t.id = s.id
         WHEN MATCHED THEN
             UPDATE SET
-                id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 first_name = s.first_name,

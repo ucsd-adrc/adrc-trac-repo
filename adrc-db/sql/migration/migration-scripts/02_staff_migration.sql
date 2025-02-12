@@ -199,3 +199,4 @@ BEGIN
         RAISE NOTICE 'One or more tables needed in 02_staff_migration.sql missing, skipped';
     END IF;
 END
+$$;
