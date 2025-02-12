@@ -29,7 +29,7 @@ SELECT
 	A.subject_referred_status_reason    AS subject_referred_status_reason,
 	A.subject_referred_status_comment   AS subject_referred_status_comment,
 	A.referral_source_combo             AS referral_source_combo,
-	A.consent_date,
+	A.enrollment_date,
 	(CASE 
 		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
 			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 
@@ -69,7 +69,7 @@ SELECT
 	COALESCE(A.subject_referred_status_comment, '') 						AS subject_referred_status_comment,
 	COALESCE(A.protocol_key, '')																AS protocol_key,
 	COALESCE(A.referral_source_combo, '')           						AS referral_source_combo,
-	A.consent_date,
+	A.enrollment_date,
 	(CASE 
 		WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, A.subject_referred_status_date)) * 12 
 			+ EXTRACT(MONTH FROM AGE(CURRENT_DATE, A.subject_referred_status_date))	>= 6 

@@ -172,9 +172,9 @@ export function ProtocolAssignedColumns({
       header: "Referral Source",
     },
     {
-      accessorKey: "consent_date",
+      accessorKey: "enrollment_date",
       header: "Consent Date",
-      accessorFn: (row) => formatDate(row.consent_date),
+      accessorFn: (row) => formatDate(row.enrollment_date),
     },
     {
       accessorKey: "subject_referred_status_date",

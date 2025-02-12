@@ -50,13 +50,13 @@ export const ProtocolPopUp: React.FC<{
           <div className="flex items-center">
             <FormField
               inputType="date"
-              labelName="consent_date"
+              labelName="enrollment_date"
               labelPrompt="Consent Date"
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onBlur={changeHandler}
               className="flex items-center"
-              defaultValue={rowData.consent_date}
+              defaultValue={rowData.enrollment_date}
             />
           </div>
           <div className="flex items-center">

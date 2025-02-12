@@ -108,7 +108,7 @@ export const DefaultSubjReferredData = {
   demographic_language_1: "",
   last_dx: "",
   contact_dx: "",
-  consent_date: "",
+  enrollment_date: "",
   valid: true,
 };
 export type SubjReferredData = typeof DefaultSubjReferredData;
@@ -174,9 +174,9 @@ export const DefaultProtocolData = {
   status_combo: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff_id: 0, 
-  primary_investigator_id: 0, 
-  secondary_investigator_id: 0, 
+  primary_contact_staff_id: 0,
+  primary_investigator_id: 0,
+  secondary_investigator_id: 0,
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
