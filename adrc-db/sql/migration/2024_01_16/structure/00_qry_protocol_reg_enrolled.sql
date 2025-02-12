@@ -4,4 +4,3 @@ FROM tbl_subject_referred
 WHERE
     status = 'ENROLLED/CONSENTED'
     AND protocol_rec_num = 346;
-   
