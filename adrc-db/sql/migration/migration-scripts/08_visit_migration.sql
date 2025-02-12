@@ -20,8 +20,8 @@ BEGIN
         WHEN MATCHED THEN
             UPDATE SET
                 id = s.id,
-                create_date = s.create_date
-                create_by = s.create_by
+                create_date = s.create_date,
+                create_by = s.create_by,
                 subject_id = s.subject_id
         WHEN NOT MATCHED THEN
             INSERT
@@ -34,8 +34,8 @@ BEGIN
             VALUES
             (
                 s.id,
-                s.create_date
-                s.create_by
+                s.create_date,
+                s.create_by,
                 s.subject_id
             );
             

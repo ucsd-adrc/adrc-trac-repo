@@ -1,1 +1,0 @@
-SELECT * FROM adrc.tbl_staff;
