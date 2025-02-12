@@ -24,6 +24,9 @@ services:
       POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
       POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
+
+      # Set timezone to avoid offset during initialization
+      TZ: ${POSTGRES_TZ}
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
       - ./adrc-db/sql/config:/etc/var/postgresql
