@@ -68,6 +68,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                 labelName="exclude_all_date"
                 labelPrompt="Date Excluded"
                 disabled
+                readOnly
                 overrideReadonly={authLevel === "admin"}
                 labelStyles="w-[fit] text-sm pr-3"
                 inputStyles="w-[16rem] text-sm border shadow-sm"
