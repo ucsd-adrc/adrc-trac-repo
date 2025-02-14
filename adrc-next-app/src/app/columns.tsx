@@ -892,7 +892,8 @@ export function CommunicationsLogColumns({
       cell: InputCell,
       meta: {
         inputType: "datetime-local",
-        inputStyles: "w-[13rem]",
+        inputStyles: "w-52",
+        headerStyles: "whitespace-nowrap py-1 px-16",
       },
       accessorFn: (row) => {
         return row.contact_date_and_time
