@@ -240,13 +240,13 @@ func TestSubjectClient_Create(t *testing.T) {
 			wantErr: true,
 		},
 		{
-			name: "duplicate unique field combo: (FirstName,LastName)",
+			name: "duplicate unique field combo: (FirstName,LastName) (would not show err due to diff dob)",
 			subject: domain.Subject{
 				CreateBy:  createBy,
 				FirstName: "2",
 				LastName:  "BLANK",
 			},
-			wantErr: true,
+			wantErr: false,
 		},
 	}
 	for _, tc := range tests {

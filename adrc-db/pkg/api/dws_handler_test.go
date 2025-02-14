@@ -11,7 +11,7 @@ import (
 )
 
 func TestDWSHandler_GetDWS(t *testing.T) {
-	client := db.NewDwsClient(testMgr.dbClient)
+	client := db.NewDWSClient(testMgr.dbClient)
 	handler := api.NewDWSHandler(client, testMgr.v)
 
 	tests := []struct {

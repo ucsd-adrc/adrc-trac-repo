@@ -66,6 +66,7 @@ if [ "$skipADRC" = false ] ; then
 
     $exec -file $script_dir/drop-users.sql
     $exec -file $script_dir/drop-roles.sql
+    $exec -file $script_dir/drop-groups.sql
 fi
 
 if [ "$dump" = true ] ; then

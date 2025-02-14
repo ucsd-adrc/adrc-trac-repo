@@ -2,9 +2,11 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 	"reflect"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectReferredLabRecordCountViewname = `qry_subject_referred_lab_record_count`
@@ -361,6 +363,8 @@ func NewQueryClient[T any](msc domain.DBAccessor) domain.QueryAccessor[T] {
 }
 
 func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
+	logger.DBLogger.Info("Start", "service", "queryClient", "function", "queryClient.ReadByID")
+
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
@@ -370,10 +374,24 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 		query = oldPendingProtocolsQueryByID
 	}
 
-	return client.DBClient.DB().Select(dest, query, id)
+	err := client.DBClient.DB().Select(dest, query, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on queryClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"dest", dest,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "queryClient", "function", "queryClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadByID")
+
+	return err
 }
 
 func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
+	logger.DBLogger.Info("Start", "service", "queryClient", "function", "queryClient.ReadAll")
+
 	var query string
 
 	switch reflect.TypeOf(dest).Elem().Elem() {
@@ -417,5 +435,16 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 		query = subjectsContactsList
 	}
 
-	return client.DBClient.DB().Select(dest, query)
+	err := client.DBClient.DB().Select(dest, query)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on queryClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"dest", dest,
+			"query", query), "error", err.Error(), "service", "queryClient", "function", "queryClient.ReadAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadAll")
+
+	return err
 }

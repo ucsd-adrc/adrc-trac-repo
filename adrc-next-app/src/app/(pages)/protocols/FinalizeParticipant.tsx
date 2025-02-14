@@ -6,7 +6,7 @@ import { useData } from "@/contexts/DataContext";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
-import { DefaultSubjectData, SubjectData } from "@/lib/types";
+import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
 import { getInitials } from "@/lib/functions";
@@ -23,8 +23,8 @@ const FinalizeParticipant = () => {
   const { protocolId } = useProtocolContext();
   const { setOpenPopup, setSubjectSelected } = usePopupContext();
 
-  const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectData>(
-    DefaultSubjectData,
+  const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectInsertData>(
+    DefaultSubjectInsertData,
     ENDPOINTS.subjects,
   );
 
@@ -78,6 +78,14 @@ const FinalizeParticipant = () => {
 
   const createNewSubject = () => {
     const newSubjectData = {
+      ...DefaultSubjectData,
+      id: defaultID,
+      first_name: firstName,
+      middle_name: middleName,
+      last_name: lastName,
+      create_date: getTodayRFC3339(),
+    };
+    const newSubjectInsertData = {
       ...subjectData,
       id: defaultID,
       first_name: firstName,
@@ -88,7 +96,7 @@ const FinalizeParticipant = () => {
 
     const updatedSubjectList = [...subjectList, newSubjectData];
     setSubjectList(updatedSubjectList);
-    setSubjectData(newSubjectData);
+    setSubjectData(newSubjectInsertData);
     setParticipantData({
       id: newSubjectData.id,
       firstName: newSubjectData.first_name,
@@ -96,7 +104,7 @@ const FinalizeParticipant = () => {
       lastName: newSubjectData.last_name,
     });
 
-    postHandler(newSubjectData);
+    postHandler(newSubjectInsertData);
     setSubjectSelected(true);
     router.push(`/protocols?id=${protocolId}&tab=Protocol+Participants`);
   };
