@@ -26,7 +26,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   const contacts = useRef<{ [key: string]: ContactsData }>({
     Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
-    "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Autopsy Contact" },
+    "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
   });
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
@@ -47,7 +47,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         "Autopsy Contact": {
           ...DefaultContactsData,
           subject_id: subjectID,
-          contact_type: "Autopsy Contact",
+          contact_type: "Next of Kin",
         },
       };
 
@@ -58,6 +58,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
 
       contactsInfo.forEach((contact) => {
         updateContacts(contact.contact_type === "Subject" ? "Participant" : contact.contact_type, contact);
+        updateContacts(contact.contact_type === "Next of Kin" ? "Autopsy Contact" : contact.contact_type, contact);
       });
 
       if (

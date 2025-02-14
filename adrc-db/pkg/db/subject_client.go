@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectTablename = `tbl_subject`
@@ -68,25 +70,43 @@ func NewSubjectClient(msc domain.DBAccessor) domain.SubjectAccessor {
 // Return ID of Subject inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s subjectClient) Create(subject domain.Subject) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.Create")
+
 	var id int64
 	tx := s.DBClient.DB().MustBegin()
 
 	query := CreateInsertQuery(subjectTablename, subject)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
+
 		return -1, fmt.Errorf("subjectClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, subject); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "subjectClient", "function", "subjectClient.Create")
+			logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
+
 			return -1, fmt.Errorf("subjectClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "subjectClient", "function", "subjectClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
+
 		return -1, fmt.Errorf("subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "subjectClient", "function", "subjectClient.Create")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
+
 		return -1, fmt.Errorf("subjectClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Create")
 
 	return id, nil
 }
@@ -96,25 +116,60 @@ func (s subjectClient) Create(subject domain.Subject) (int64, error) {
 // DeleteByID entry from subject table by ID.
 // Return error if deletion is unsuccessful.
 func (s subjectClient) DeleteByID(id int64) error {
-	return s.DBClient.DeleteByID(id, subjectTablename)
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.DeleteByID")
+
+	err := s.DBClient.DeleteByID(id, subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteByID")
+
+	return err
 }
 
 // DeleteAll implements domain.SubjectAccessor.
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s subjectClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectTablename)
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.DeleteAll")
+
+	err := s.DBClient.DeleteAll(subjectTablename)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DeleteAll()", slog.Group(
+			"params",
+			"subjectTablename", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.DeleteAll")
+
+	return err
 }
 
 // ReadAll implements domain.SubjectAccessor.
 // Return list of all Subjects currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (s subjectClient) ReadAll() ([]domain.Subject, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.ReadAll")
+
 	subjects := []domain.Subject{}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryAll); err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"subjects", &subjects,
+			"subjectQueryAll", subjectQueryAll), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadAll")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadAll")
+
 		return make([]domain.Subject, 0), err
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadAll")
 
 	return subjects, nil
 }
@@ -123,9 +178,21 @@ func (s subjectClient) ReadAll() ([]domain.Subject, error) {
 // Return Subject entry from table by ID.
 // Return error if query is unsuccessful.
 func (s subjectClient) ReadByID(id int64) (domain.Subject, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.ReadByID")
+
 	subject := domain.Subject{}
 
 	err := s.DBClient.DB().Get(&subject, subjectQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"subject", &subject,
+			"subjectQueryByID", subjectQueryByID,
+			"id", id), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadByID")
 
 	return subject, err
 }
@@ -136,25 +203,47 @@ func (s subjectClient) ReadByID(id int64) (domain.Subject, error) {
 // Client should use the id of last returned subject as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, int64, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 	subjects := []domain.Subject{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectQueryCount); err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"count", &count,
+			"subjectQueryCount", subjectQueryCount), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 		return subjects, count, err
 	}
 
 	if limit == 0 {
 		subjects, err := s.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error("Error on subjectClient.ReadAll()", "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 			return subjects, count, err
 		}
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
 
 		return subjects, count, nil
 	}
 
 	if err := s.DBClient.DB().Select(&subjects, subjectQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error("Error on subjectClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"subjects", &subjects,
+			"subjectQueryLimit", subjectQueryLimit,
+			"offset", offset,
+			"limit", limit), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
+
 		return make([]domain.Subject, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.ReadRange")
 
 	return subjects, count, nil
 }
@@ -163,7 +252,10 @@ func (s subjectClient) ReadRange(offset int64, limit int64) ([]domain.Subject, i
 // Return modified entry for Subject entry updated in table.
 // Return error upon encountering any failure in query.
 func (s subjectClient) Update(id int64, subject domain.Subject, fields []string) (domain.Subject, error) {
+	logger.DBLogger.Info("Start", "service", "subjectClient", "function", "subjectClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
 		return s.ReadByID(id)
 	}
 
@@ -175,14 +267,25 @@ func (s subjectClient) Update(id int64, subject domain.Subject, fields []string)
 	subject.ID = id
 	if _, err := tx.NamedExec(query, subject); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on subject! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectClient", "function", "subjectClient.Update")
+			logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
+
 			return emptySubject, fmt.Errorf("UPDATE critical error on subject! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectClient", "function", "subjectClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
+
 		return emptySubject, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subject! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectClient", "function", "subjectClient.Update")
+		logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
+
 		return emptySubject, fmt.Errorf("UPDATE failure on subject! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "subjectClient", "function", "subjectClient.Update")
 
 	return s.ReadByID(subject.ID)
 }

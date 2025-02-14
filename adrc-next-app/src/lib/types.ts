@@ -50,6 +50,16 @@ export const DefaultSubjectData = {
 };
 export type SubjectData = typeof DefaultSubjectData;
 
+export const DefaultSubjectInsertData = {
+  id: 0,
+  create_by: "",
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  adrc_long_id: 0,
+};
+export type SubjectInsertData = typeof DefaultSubjectInsertData;
+
 export const DefaultRecruitmentInfoData = {
   id: 0,
   create_date: "",
@@ -387,6 +397,7 @@ export const DefaultSubjectRegistry = {
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
+  surrogate_name: "",
   consents_homebound: false,
   demographic_access_to_transportation: true,
   demographic_agree_to_release_address_to_driver: false,
@@ -1164,11 +1175,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {

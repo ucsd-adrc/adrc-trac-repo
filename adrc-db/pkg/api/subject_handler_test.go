@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -29,14 +30,14 @@ const createBy = "test_SubjectHandler"
 
 var initSubjects = []domain.Subject{
 	{
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
+		CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local), Valid: true}},
 		CreateBy:   createBy,
 		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 	},
 	{
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
+		CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local), Valid: true}},
 		CreateBy:   createBy,
 		ADRCLongId: 2,
 		FirstName:  "John",
@@ -47,7 +48,7 @@ var initSubjects = []domain.Subject{
 var expectedSubjects = []domain.Subject{
 	{
 		ID:         1,
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
+		CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local), Valid: true}},
 		CreateBy:   createBy,
 		ADRCLongId: 1,
 		FirstName:  "Jane",
@@ -56,7 +57,7 @@ var expectedSubjects = []domain.Subject{
 	},
 	{
 		ID:         2,
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
+		CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local), Valid: true}},
 		CreateBy:   createBy,
 		ADRCLongId: 2,
 		FirstName:  "John",
@@ -146,7 +147,7 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	for i := range bulkInsertedSubjects {
 		subject := domain.Subject{
 			CreateBy:   createBy,
-			CreateDate: time.Now().Round(time.Minute).Local(),
+			CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now().Round(time.Minute).Local(), Valid: true}},
 			FirstName:  fmt.Sprintf("%d", i+1),
 			LastName:   "",
 		}
@@ -277,16 +278,16 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 
 	tests := []handlerTestCase{
 		{
-			name:           "Jane Doe (CreateDate: time.Now())",
+			name:           "Jane Doe (CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true,}})",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}, CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"id":1}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "duplicate unique field combo: (FirstName,LastName)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true}}, CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"internal server error","error":"subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: ERROR: duplicate key value violates unique constraint \"tbl_subject_name\" (SQLSTATE 23505)"}`,
 			expectedHeader: jsonHeader,
 		},
