@@ -8,7 +8,7 @@ CREATE TABLE adrc.tbl_subject_contacts_list
 );
 
 -- for INSERTs, set create_by column to the logged in PostgreSQL user that is executing the INSERT
-ALTER TABLE adrc.tbl_subject_contacts_list ALTER COLUMN create_by SET DEFAULT CURRENT_USER;
+ALTER TABLE adrc.tbl_subject_contacts_list ALTER COLUMN create_by SET DEFAULT current_user;
 
 ALTER TABLE adrc.tbl_subject_contacts_list
 OWNER TO "adrc-admin";
