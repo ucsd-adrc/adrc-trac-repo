@@ -86,7 +86,7 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 var query = `
 SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
 FROM tbl_subject_referred
-WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND protocol_id = $1
+WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND subject_id = $1
 `
 
 func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
