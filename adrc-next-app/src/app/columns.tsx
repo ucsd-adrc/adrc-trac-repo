@@ -891,14 +891,22 @@ export function CommunicationsLogColumns({
       header: "Contact Date/Time",
       cell: InputCell,
       meta: {
-        inputType: "datetime-local",
+        inputType: "text",
         inputStyles: "w-52",
         headerStyles: "whitespace-nowrap py-1 px-16",
       },
       accessorFn: (row) => {
-        return row.contact_date_and_time
-          ? new Date(row.contact_date_and_time + ".000Z").toLocaleString("sv-SE").replace(" ", "T")
-          : "";
+        if (row.contact_date_and_time) {
+          const datetimeObj = new Date(row.contact_date_and_time + ".000Z");
+          const offset = datetimeObj.getTimezoneOffset();
+          const offsetHr = -offset / 60;
+
+          const datetime = `${datetimeObj.toLocaleString("sv-SE")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
+
+          return datetime;
+        }
+
+        return "";
       },
     },
     {
