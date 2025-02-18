@@ -34,7 +34,12 @@ SELECT
   A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
   A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
   A.demographic_procedure_consent_autopsy AS consent_autopsy,
-  A.subject_status AS status, 
+  (
+    SELECT i.subject_referred_status_combo
+    FROM %s AS i
+    WHERE a.id = i.subject_id
+    AND i.protocol_id = 55
+  ) AS status, 
   A.subject_status_description AS status_description, 
   C.lp_date_extracted AS last_lp,
   C.lp_protocol_title,
@@ -58,7 +63,7 @@ WHERE
   A.id = $1
 ORDER BY 
   A.id;
-`, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+`, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
 
 type dwsClient struct {
 	DBClient domain.DBAccessor
