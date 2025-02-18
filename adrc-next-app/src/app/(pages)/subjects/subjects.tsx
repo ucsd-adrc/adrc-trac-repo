@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { HeaderComponent } from "@/components/ui/Header";
-import { ALLOWED_SUBJECT_TABS, ENDPOINTS, QUALTRICS_URL, SUBJECT_TABS_WIP_MAP } from "@/app/constants";
+import { ALLOWED_SUBJECT_TABS, ENDPOINTS, SURVEY_LINK, SUBJECT_TABS_WIP_MAP } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { Recruitments } from "./(recruitments)/recruitments";
@@ -121,7 +121,11 @@ function Header({
           {subjectDataList}
         </div>
         <div className="">
-          <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
+          <button className="btn btn-padding w-fit text-sm">
+            <Link target="_blank" href={SURVEY_LINK}>
+              Add New Participant
+            </Link>
+          </button>
         </div>
         <ImportRedcapButton btnStyle="btn btn-padding w-fit text-sm" />
       </div>

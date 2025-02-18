@@ -1,6 +1,6 @@
 import { AuthLevelTypes } from "@/lib/types";
 
-export const QUALTRICS_URL = "https://ucsd.co1.qualtrics.com/jfe/form/SV_ewZHJEaRnem9gl7";
+export const SURVEY_LINK = `${process.env.NEXT_PUBLIC_SURVEY_LINK}`;
 
 export const SHIB_LOGOUT_URL = `/Shibboleth.sso/Logout?return=${process.env.NEXT_PUBLIC_SHIB_LOGOUT_URL}?target=${process.env.NEXT_PUBLIC_SHIB_REDIRECT_TARGET}`;
 const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL;
