@@ -1,3 +1,5 @@
+-- TODO: CHECK IF SHOULD MATCH id, protocol_id for the merging
+
 DO
 $$
 BEGIN
@@ -12,7 +14,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_referred')) THEN
         MERGE INTO adrc.tbl_subject_referred t
         USING (
-            SELECT DISTINCT ON (a.subject_rec_id, a.protocol_rec_id)
+            SELECT DISTINCT ON (id, protocol_id)
                 a.subject_referred_rec_id AS id,
                 COALESCE(a.create_date, CURRENT_DATE) AS create_date,
                 COALESCE(a.create_by, '') AS create_by,
@@ -21,8 +23,9 @@ BEGIN
             FROM migration.tbl_subject_referred AS a
             WHERE a.subject_rec_id IN (
                 SELECT id
-                FROM migration.tbl_subject
+                FROM adrc.tbl_subject
             )
+            ORDER BY id, protocol_id, create_date DESC
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN

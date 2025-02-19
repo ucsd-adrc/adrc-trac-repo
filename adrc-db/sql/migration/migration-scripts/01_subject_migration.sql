@@ -10,7 +10,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject')) THEN
         MERGE INTO adrc.tbl_subject t
         USING (
-            SELECT DISTINCT ON (subject_rec_id)
+            SELECT DISTINCT ON (id)
                 subject_rec_id AS id,
                 COALESCE(create_date, CURRENT_TIMESTAMP) AS create_date,
                 COALESCE(create_by, '') AS create_by,
@@ -19,7 +19,7 @@ BEGIN
                 subject_lname AS last_name,
                 regtryid AS adrc_long_id
             FROM migration.tbl_subject
-            ORDER BY subject_rec_id
+            ORDER BY id, create_date DESC
         ) s
             ON t.id = s.id
         WHEN MATCHED THEN
