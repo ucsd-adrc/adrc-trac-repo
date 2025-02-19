@@ -202,7 +202,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex flex-1 grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="demographic_study_partner_adrc_long_id"
             labelPrompt="Study Partner ADRC LONG ID"
             labelStyles="w-fit text-sm pr-3"
