@@ -902,7 +902,8 @@ export function CommunicationsLogColumns({
           const offset = datetimeObj.getTimezoneOffset();
           const offsetHr = -offset / 60;
 
-          // format datestring to mimic date inputType format
+          // format datestring from UTC timezone in ISO (yyyy-mm-ddThh:mm:ss)
+          // to user timezone in "en-US" locale (mm/dd/yyyy hh:mm:ss) to mimic date inputType format
           const datetime = `${datetimeObj.toLocaleString("en-US").replace(",", "")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
 
           return datetime;
