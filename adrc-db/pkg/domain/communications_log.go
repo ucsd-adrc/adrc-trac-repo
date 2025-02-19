@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type CommunicationsLog struct {
 	ID              int64        `tbl:"tbl_communications_log" json:"id" validate:"isdefault"`
-	CreateDate      time.Time    `tbl:"tbl_communications_log" json:"create_date" validate:"omitempty"`
-	CreateBy        string       `tbl:"tbl_communications_log" json:"create_by" validate:"omitempty"`
 	ProtocolID      int64        `tbl:"tbl_communications_log" json:"protocol_id"`
 	SubjectID       int64        `tbl:"tbl_communications_log" json:"subject_id" validate:"required"`
 	ContactDateTime NullDateTime `tbl:"tbl_communications_log" json:"contact_date_and_time"`
