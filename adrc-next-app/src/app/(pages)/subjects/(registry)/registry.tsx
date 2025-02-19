@@ -170,6 +170,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
           <FormField
             inputType="date"
