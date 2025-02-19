@@ -1,13 +1,23 @@
 param(
-    [string]$Date
+    [switch]$contOnFail,
+    [string]$date=''
 )
+
+# This script migrates the migration schema and any explicit changes specified in ../migration/yyyy-mm-dd if specified to the adrc schema
+
+# Usage:
+# .\migration-script.ps1 -contOnFail : will upsert migration schema to adrc schema, not stopping upon error
+# .\migration-script.ps1 -contOnFail -date <yyyy-mm-dd> : will run structure and data for corresponding yyyy-mm-dd structure and ta files and upsert migration schema to adrc schema, not stopping upon error
+# .\migration-script.ps1 -date <yyyy-mm-dd> : will run structure and data for corresponding yyyy-mm-dd structure and ta files and upsert migration schema to adrc schema, stopping upon first error
+# .\migration-script.ps1 : will upsert migration schema to adrc schema, stopping upon first error
 
 $exec = "$PSScriptRoot\run-query.ps1 -asAdmin"
 $hasDate = $false
 $dateRegex = "^[0-9]+_[0-9]+_[0-9]+$"
 
-if ($PSBoundParameters.ContainsKey('Date')) {
-    if ($Date -match $dateRegex) {
+if ($PSBoundParameters.ContainsKey('date')) {
+    Write-Output "$date"
+    if ($date -match $dateRegex) {
         $hasDate = $true
     } else {
         Write-Output "Invalid Date"
@@ -16,7 +26,7 @@ if ($PSBoundParameters.ContainsKey('Date')) {
 }
 
 if ( $hasDate ) {
-    $migration_dir = "$PSScriptRoot\..\migration\$Date"
+    $migration_dir = "$PSScriptRoot\..\migration\$date"
 
     if (Test-Path -Path $migration_dir) {
         Write-Output "`nDump sql queries started"
@@ -26,7 +36,11 @@ if ( $hasDate ) {
             Write-Output "`n$($_.Name)"
             Invoke-Expression "$exec -file $($_.FullName)"
             if ($LASTEXITCODE -eq 1) {
-                exit 1
+                if ($contOnFail) {
+                    Write-Output "`n$($_.Name) failed, skipped"
+                } else {
+                    exit 1
+                }
             } 
         }
         
@@ -40,13 +54,17 @@ if ( $hasDate ) {
                 Write-Output "`n$($_.Name)"
                 Invoke-Expression "$exec -file $($_.FullName)"
                 if ($LASTEXITCODE -eq 1) {
-                    exit 1
+                    if ($contOnFail) {
+                        Write-Output "`n$($_.Name) failed, skipped"
+                    } else {
+                        exit 1
+                    }
                 } 
             }            
 
             Write-Output "`nStructure sql queries ended"   
         } else {
-            Write-Output "`nmigration\$Date\structure does not exist, skipped"
+            Write-Output "`nmigration\$date\structure does not exist, skipped"
         }
         
         if (Test-Path -Path "$migration_dir\data") {
@@ -57,17 +75,26 @@ if ( $hasDate ) {
                 Write-Output "`n$($_.Name)"
                 Invoke-Expression "$exec -file $($_.FullName)"
                 if ($LASTEXITCODE -eq 1) {
-                    exit 1
+                    if ($contOnFail) {
+                        Write-Output "`n$($_.Name) failed, skipped"
+                    } else {
+                        exit 1
+                    }
                 } 
             }
             
             Write-Output "`nData sql queries ended"
         } else {
-            Write-Output "`nmigration\$Date\data does not exist, skipped"
+            Write-Output "`nmigration\$date\data does not exist, skipped"
         }
 
     } else {
-        Write-Output "`nmigration\$Date does not exist"
+        Write-Output "`nmigration\$date does not exist"
+        if ($contOnFail) {
+            Write-Output "`nmigration\$date skipped"
+        } else {
+            exit 1
+        }
     }
 }
 
@@ -81,7 +108,11 @@ if (Test-Path -Path "$upsert_dir") {
         Write-Output "`n$($_.Name)"
         Invoke-Expression "$exec -file $($_.FullName)"
         if ($LASTEXITCODE -eq 1) {
-            exit 1
+            if ($contOnFail) {
+                Write-Output "`n$($_.Name) failed, skipped"
+            } else {
+                exit 1
+            }
         } 
     }
     
