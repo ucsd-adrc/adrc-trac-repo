@@ -184,7 +184,7 @@ export function parseChange(
       case "radio":
         return Number(value);
       case "date":
-        return isLocal ? value : `${value}T00:00`;
+        return isLocal ? value : value ? `${value}T00:00` : value;
       default:
         return value;
     }
