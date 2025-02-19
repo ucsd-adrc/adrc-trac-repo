@@ -68,7 +68,10 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                 <button
                   title="close"
                   className="l-36 absolute right-0 self-start rounded-3xl text-black"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    setIsOpen(false);
+                    window.location.reload();
+                  }}
                 >
                   {" "}
                   <XMarkIcon className="h-8" />{" "}
