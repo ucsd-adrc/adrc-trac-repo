@@ -192,7 +192,7 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "Jane Doe (AdrcLongId:71432, CreateDate: 06-20-20 Local)",
 			subject: domain.Subject{
-				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
+				CreateDate: domain.NullDate{NullTime: sql.NullTime{Valid: true, Time: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local)}},
 				CreateBy:   createBy,
 				ADRCLongId: 71432,
 				FirstName:  "Jane",
