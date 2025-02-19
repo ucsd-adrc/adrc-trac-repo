@@ -892,16 +892,18 @@ export function CommunicationsLogColumns({
       cell: InputCell,
       meta: {
         inputType: "text",
-        inputStyles: "w-52",
-        headerStyles: "whitespace-nowrap py-1 px-16",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-20",
       },
       accessorFn: (row) => {
         if (row.contact_date_and_time) {
           const datetimeObj = new Date(row.contact_date_and_time + ".000Z");
+          // calculate offset hours from UTC
           const offset = datetimeObj.getTimezoneOffset();
           const offsetHr = -offset / 60;
 
-          const datetime = `${datetimeObj.toLocaleString("sv-SE")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
+          // format datestring to mimic date inputType format
+          const datetime = `${datetimeObj.toLocaleString("en-US").replace(",", "")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
 
           return datetime;
         }
