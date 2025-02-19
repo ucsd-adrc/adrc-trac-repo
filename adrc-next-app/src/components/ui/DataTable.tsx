@@ -244,7 +244,13 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className={customTableHeaderStyle ? customTableHeaderStyle : "whitespace-nowrap py-1"}
+                  className={
+                    header.column.columnDef.meta?.headerStyles
+                      ? header.column.columnDef.meta?.headerStyles
+                      : customTableHeaderStyle
+                        ? customTableHeaderStyle
+                        : "whitespace-nowrap py-1"
+                  }
                   style={{ ...getCommonPinningStyles(header.column) }}
                 >
                   {header.isPlaceholder ? null : (
