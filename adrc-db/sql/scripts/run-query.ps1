@@ -26,7 +26,7 @@ $sql_cmd = "cat | psql -U$user -dadrc"
 #   -(i)nteractive:         specify an executable to run (/bin/bash to interpret command)
 #   -(c)ommand:             see above. pipes query into psql shell
 if ($file) {
-    $output = Get-Content $file | docker exec -i adrc-sql /bin/bash -c $sql_cmd 2>&1
+    $output = Get-Content $file | docker compose exec -T db /bin/bash -c $sql_cmd 2>&1
     if ($output -Match "ERROR") {
         Write-Output $output
         exit 1
@@ -46,5 +46,5 @@ else {
         "
         $sql_cmd += " -t"
     }
-    Write-Output $query | docker exec -i adrc-sql /bin/bash -c $sql_cmd
+    Write-Output $query | docker compose exec -T db /bin/bash -c $sql_cmd
 }
