@@ -59,8 +59,6 @@ export type SubjectInsertData = typeof DefaultSubjectInsertData;
 
 export const DefaultRecruitmentInfoData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 1,
   referral_source_combo: "",
   referral_is_nonprof_combo: "",
@@ -244,8 +242,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 export const DefaultStaffData = {
   create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -502,8 +498,6 @@ export type VisitsData = typeof DefaultVisitsData;
 export const DefaultStaffInfoData = {
   // create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -895,8 +889,6 @@ export const DefaultSubjectsContactsList = {
   adrc_long_id: "",
   email_primary: "",
   id: "",
-  create_date: "",
-  create_by: "",
   subject_id: "",
   contact_type: "",
   relationship_with_subject: "",

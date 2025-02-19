@@ -6,8 +6,6 @@ import (
 
 type Staff struct {
 	ID                 int64      `json:"id"`
-	CreateDate         NullDate   `json:"create_date" validate:"omitempty"`
-	CreateBy           NullString `json:"create_by" validate:"omitempty"`
 	FirstName          NullString `json:"first_name" validate:"required"`
 	MiddleName         NullString `json:"middle_name"`
 	LastName           NullString `json:"last_name" validate:"required"`

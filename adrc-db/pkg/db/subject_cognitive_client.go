@@ -11,8 +11,6 @@ import (
 var subjectCogSelectClause = fmt.Sprintf(`
 SELECT 
 	A.id, 
-	A.create_date,
-	A.create_by, 
 	A.subject_id,
 	A.contact_memory_prob_onset_yr,
 	A.contact_dx,
