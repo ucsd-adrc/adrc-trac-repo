@@ -135,6 +135,7 @@ export const PopupWindow: React.FC<{
             className="grid gap-1"
             inputStyles="w-fit border shadow-sm"
             onBlur={changeHandler}
+            readOnly
           />
         </div>
         <div id="uds_yr" className="flex-grow-2 space-y-1">
@@ -146,6 +147,7 @@ export const PopupWindow: React.FC<{
             className="grid gap-1"
             inputStyles="w-fit border shadow-sm"
             onBlur={changeHandler}
+            readOnly
           />
         </div>
       </div>
