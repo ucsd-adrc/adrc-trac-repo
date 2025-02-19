@@ -3,8 +3,10 @@
 # This script migrates the migration schema and any explicit changes specified in ../migration/yyyy-mm-dd if specified to the adrc schema
 
 # Usage:
-# ./migration-script.sh <yyyy-mm-dd> : will run structure and data for corresponding yyyy-mm-dd structure and ta files and upsert migration schema to adrc schema
-# ./migration-script.sh : will upsert migration schema to adrc schema
+# ./migration-script.sh -contOnFail : will upsert migration schema to adrc schema, not stopping upon error
+# ./migration-script.sh -contOnFail -date=<yyyy-mm-dd> : will run structure and data for corresponding yyyy-mm-dd structure and ta files and upsert migration schema to adrc schema, not stopping upon error
+# ./migration-script.sh -date=<yyyy-mm-dd> : will run structure and data for corresponding yyyy-mm-dd structure and ta files and upsert migration schema to adrc schema, stopping upon first error
+# ./migration-script.sh : will upsert migration schema to adrc schema, stopping upon first error
 
 # Paramters:
 # date <yyyy-mm-dd> : [optional] Will run ../migration/yyyy-mm-dd/structure then data files in alphanumerical order
@@ -12,18 +14,53 @@
 # Parameters
 hasDate=false
 date="NO_DATE"
+continueOnFail=false
 
-# Ask how we want this to be done, should the user feed in just the date, or the relative location?
-if [ "$#" -gt 0 ] ; then
-    date_regex="^[0-9]+_[0-9]+_[0-9]+$"
-    if [[ "$1" =~ $date_regex ]]; then
-        hasDate=true
-        date=$1
-    else
-        echo "Invalid Date"
+# if [ "$#" -gt 0 ] ; then
+#     date_regex="^[0-9]+_[0-9]+_[0-9]+$"
+#     if [[ "$1" =~ $date_regex ]]; then
+#         hasDate=true
+#         date=$1
+#     else
+#         echo "Invalid Date"
+#         exit 1
+#     fi
+# fi
+date_regex="^[0-9]+_[0-9]+_[0-9]+$"
+
+# Parse parameters
+while (( "$#" )); do
+  case "$1" in
+    -contOnFail)
+        continueOnFail=true
+        shift
+        ;;
+    -date=*)
+        date_pending="$1"
+        date_pending="${date_pending#"-date="}"
+        if [[ "$date_pending" =~ $date_regex ]]; then
+            hasDate=true
+            date=$date_pending
+        else
+            echo "Invalid Date"
+            exit 1
+        fi
+        shift
+        ;;
+    --) # end argument parsing
+        shift
+        break
+        ;;
+    -*|--*=) # unsupported flags
+        echo "Error: Unsupported flag $1" >&2
         exit 1
-    fi
-fi
+        ;;
+    *) # preserve positional arguments
+        PARAMS="$PARAMS $1"
+        shift
+        ;;
+  esac
+done
 
 script_dir=$(dirname "$0")
 exec="$script_dir/run-query.sh -asAdmin"
@@ -40,7 +77,11 @@ if [ "$hasDate" = true ] ; then
             echo -e "\n$(basename $file)"
             $exec -file $file
             if [ $? -eq 1 ]; then
-                exit 1
+                if [ "$continueOnFail" = true ]; then
+                    echo -e "\n$(basename $file) failed, skipped"
+                else
+                    exit 1
+                fi
             fi
         done
         echo -e "\nDump sql queries ended"
@@ -52,7 +93,11 @@ if [ "$hasDate" = true ] ; then
                 echo -e "\n$(basename $file)"
                 $exec -file $file
                 if [ $? -eq 1 ]; then
-                    exit 1
+                    if [ "$continueOnFail" = true ]; then
+                        echo -e "\n$(basename $file) failed, skipped"
+                    else
+                        exit 1
+                    fi
                 fi
             done
             echo -e "\nStructure sql queries ended"
@@ -67,7 +112,11 @@ if [ "$hasDate" = true ] ; then
                 echo -e "\n$(basename $file)"
                 $exec -file $file
                 if [ $? -eq 1 ]; then
-                    exit 1
+                    if [ "$continueOnFail" = true ]; then
+                        echo -e "\n$(basename $file) failed, skipped"
+                    else
+                        exit 1
+                    fi
                 fi
             done
             echo -e "\nData sql queries ended"
@@ -76,6 +125,11 @@ if [ "$hasDate" = true ] ; then
         fi
     else
         echo -e "\nmigration/$date does not exist"
+        if [ "$continueOnFail" = true ]; then
+            echo -e "\nmigration/$date skipped"
+        else
+            exit 1
+        fi
     fi
 fi
 
@@ -88,7 +142,11 @@ if [ -d "$upsert_dir" ]; then
         echo -e "\n$(basename $file)"
         $exec -file $file
         if [ $? -eq 1 ]; then
-            exit 1
+            if [ "$continueOnFail" = true ]; then
+                echo -e "\n$(basename $file) failed, skipped"
+            else
+                exit 1
+            fi
         fi
     done
     echo -e "\nUpserting from migration to adrc ended"
