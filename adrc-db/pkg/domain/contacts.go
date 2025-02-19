@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Contacts struct {
 	ID                             int64      `tbl:"tbl_subject_contacts" json:"id" validate:"isdefault"`
-	CreateDate                     time.Time  `tbl:"tbl_subject_contacts" json:"create_date" validate:"omitempty"`
-	CreateBy                       NullString `tbl:"tbl_subject_contacts" json:"create_by" validate:"omitempty"`
 	SubjectID                      int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	Contact_type                   NullString `tbl:"tbl_subject_contacts" json:"contact_type"`
 	Relationship_with_subject      NullString `tbl:"tbl_subject_contacts" json:"relationship_with_subject"`

@@ -47,13 +47,13 @@ type Staff struct {
 }
 
 type StaffLookup struct {
-	ID          int64      `json:"id" validate:"isdefault"`
-	LastName    NullString `json:"last_name" validate:"required"`
-	MiddleName  NullString `json:"middle_name"`
-	FirstName   NullString `json:"first_name" validate:"required"`
-	Credentials NullString `json:"credentials"`
-	IsActive    bool       `json:"is_active"`
-	EmailPrimary       NullString `json:"email_primary"`
+	ID           int64      `json:"id" validate:"isdefault"`
+	LastName     NullString `json:"last_name" validate:"required"`
+	MiddleName   NullString `json:"middle_name"`
+	FirstName    NullString `json:"first_name" validate:"required"`
+	Credentials  NullString `json:"credentials"`
+	IsActive     bool       `json:"is_active"`
+	EmailPrimary NullString `json:"email_primary"`
 }
 
 type StaffAccessor interface {

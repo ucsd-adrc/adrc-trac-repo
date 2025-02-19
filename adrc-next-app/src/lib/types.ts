@@ -35,8 +35,6 @@ export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -52,7 +50,6 @@ export type SubjectData = typeof DefaultSubjectData;
 
 export const DefaultSubjectInsertData = {
   id: 0,
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
