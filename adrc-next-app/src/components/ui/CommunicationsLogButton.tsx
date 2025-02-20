@@ -5,7 +5,7 @@ import { getDataByID } from "@/lib/functions";
 import { useModal } from "@/contexts/ModalContext";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
-  const { toggleIsOpen, setData, setContactsInfo, setSubjectId } = useModal();
+  const { isOpen, toggleIsOpen, setData, setContactsInfo, setSubjectId } = useModal();
 
   useEffect(() => {
     setSubjectId(subjectID);
@@ -32,7 +32,7 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
 
       setContactsInfo(responseData);
     });
-  }, [subjectID, setData, setSubjectId]);
+  }, [subjectID, setData, setSubjectId, isOpen]);
 
   return (
     <div>

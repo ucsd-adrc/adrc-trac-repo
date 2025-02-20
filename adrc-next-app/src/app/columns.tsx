@@ -891,13 +891,25 @@ export function CommunicationsLogColumns({
       header: "Contact Date/Time",
       cell: InputCell,
       meta: {
-        inputType: "datetime-local",
-        inputStyles: "w-[13rem]",
+        inputType: "text",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-20",
       },
       accessorFn: (row) => {
-        return row.contact_date_and_time
-          ? new Date(row.contact_date_and_time + ".000Z").toLocaleString("sv-SE").replace(" ", "T")
-          : "";
+        if (row.contact_date_and_time) {
+          const datetimeObj = new Date(row.contact_date_and_time + ".000Z");
+          // calculate offset hours from UTC
+          const offset = datetimeObj.getTimezoneOffset();
+          const offsetHr = -offset / 60;
+
+          // format datestring from UTC timezone in ISO (yyyy-mm-ddThh:mm:ss)
+          // to user timezone in "en-US" locale (mm/dd/yyyy hh:mm:ss) to mimic date inputType format
+          const datetime = `${datetimeObj.toLocaleString("en-US").replace(",", "")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
+
+          return datetime;
+        }
+
+        return "";
       },
     },
     {
