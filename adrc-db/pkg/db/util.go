@@ -12,6 +12,7 @@ import (
 	"github.com/jmoiron/sqlx"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/env"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/pgclient"
 )
 
@@ -366,6 +367,25 @@ func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[stri
 // Return PgSqlClient upon successful connection
 // Exit if unable to read configs or db connection fails
 func InitializePGSqlClient(isTest bool) domain.DBAccessor {
+	// slog verbosity
+	logFlag := os.Getenv("LOG_FLAG")
+	logMode := logger.HIGH
+
+	if logFlag != "" {
+		if logFlag == "HIGH" {
+			logMode = logger.HIGH
+		}
+		if logFlag == "LOW" {
+			logMode = logger.LOW
+		}
+	}
+
+	slogInitErr := logger.Init(logMode)
+
+	if slogInitErr != nil {
+		log.Fatalf("Error iniitalizing slog loggers\nERROR:%s", slogInitErr)
+	}
+
 	user := os.Getenv("POSTGRES_ADD_USER")
 	pswd := os.Getenv("POSTGRES_ADD_PASSWORD")
 

@@ -146,6 +146,7 @@ export function PopUp({
     }
     // Close the popup
     togglePopup(false);
+    window.location.reload();
   };
   const cancel = () => {
     if (toggleEdit !== undefined && rowID) {
