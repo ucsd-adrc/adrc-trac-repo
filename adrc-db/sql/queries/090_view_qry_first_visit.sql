@@ -15,7 +15,7 @@ SELECT
     adrc.tbl_visits.mmse,
     adrc.tbl_visits.drs_date,
     adrc.tbl_visits.drs,
-    adrc.tbl_subject.subject_status
+    adrc.tbl_subject.subject_status_old
 FROM adrc.tbl_visits
 INNER JOIN (
     adrc.tbl_subject INNER JOIN adrc.qry_tbl_visits_with_staff_names

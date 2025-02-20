@@ -14,7 +14,7 @@ CREATE OR REPLACE VIEW adrc.qry_mailing_list_hispanic AS (
         a.mailing_address_state,
         a.mailing_address_zip,
         a.is_mailing_address_combo,
-        b.subject_status,
+        b.subject_status_old,
         b.demographic_language_1,
         b.demographic_language_2,
         b.demographic_language_testing,
@@ -28,6 +28,6 @@ CREATE OR REPLACE VIEW adrc.qry_mailing_list_hispanic AS (
             UPPER(b.demographic_language_testing) = 'SPANISH'
             OR b.demographic_language_testing IS NULL
         )
-        AND b.subject_status = 'Active'
+        AND b.subject_status_old = 'Active'
     ORDER BY b.adrc_long_id
 )
