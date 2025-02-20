@@ -717,6 +717,14 @@ export function VisitsColumns({
   ];
 }
 
+export const sourceProtocolMap: Record<number, string> = {
+  1: "Memory screening",
+  2: "Outside medical records",
+  3: "Self-report/interviewer impression",
+  4: "Affiliated study",
+  5: "Annual registry refresh",
+};
+
 export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
   return [
     {
@@ -726,9 +734,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "visit_date",
       header: "Date",
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.visit_date),
     },
     {
       accessorKey: "contact_memory_prob",
@@ -853,6 +859,9 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "source_protocol",
       header: "Source Protocol",
+      accessorFn: (row) => {
+        return sourceProtocolMap[row.source_protocol] || row.source_protocol;
+      },
       cell: InputCell,
       meta: {
         inputType: "text",
