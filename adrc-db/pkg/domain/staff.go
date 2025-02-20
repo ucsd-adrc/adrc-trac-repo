@@ -5,7 +5,7 @@ import (
 )
 
 type Staff struct {
-	ID                 int64      `json:"id"`
+	ID                 int64      `json:"id" validate:"isdefault"`
 	FirstName          NullString `json:"first_name" validate:"required"`
 	MiddleName         NullString `json:"middle_name"`
 	LastName           NullString `json:"last_name" validate:"required"`

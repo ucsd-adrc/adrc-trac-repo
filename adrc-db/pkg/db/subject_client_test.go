@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -189,10 +188,8 @@ func TestSubjectClient_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (AdrcLongId:71432, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (AdrcLongId:71432)",
 			subject: domain.Subject{
-				CreateDate: domain.NullDate{NullTime: sql.NullTime{Valid: true, Time: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local)}},
-				CreateBy:   createBy,
 				ADRCLongId: 71432,
 				FirstName:  "Jane",
 				LastName:   "Doe",

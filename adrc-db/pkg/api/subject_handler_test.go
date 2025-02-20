@@ -265,7 +265,7 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 
 	tests := []handlerTestCase{
 		{
-			name:           "Jane Doe (CreateDate: domain.NullDate{NullTime: sql.NullTime{Time: time.Now(), Valid: true,}})",
+			name:           "Jane Doe",
 			rec:            httptest.NewRecorder(),
 			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"id":1}`,
