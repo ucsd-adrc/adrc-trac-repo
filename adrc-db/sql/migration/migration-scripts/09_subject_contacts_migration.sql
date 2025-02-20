@@ -1,3 +1,12 @@
+-- TODO FIX THIS!!
+-- (subject_id, contact_type)
+-- If 1 match = update
+-- If > 1 match = insert (no updates), raise notice
+-- -- new entries inserted but will not be visible
+-- -- number of entries
+-- -- subject_id, contact_type matched to
+-- If no match = insert
+
 DO
 $$
 BEGIN
