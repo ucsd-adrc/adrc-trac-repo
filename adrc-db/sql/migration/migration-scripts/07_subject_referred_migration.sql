@@ -14,7 +14,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_referred')) THEN
         MERGE INTO adrc.tbl_subject_referred t
         USING (
-            SELECT DISTINCT ON (id, protocol_id)
+            SELECT DISTINCT ON (subject_id, protocol_id)
                 a.subject_referred_rec_id AS id,
                 COALESCE(a.create_date, CURRENT_DATE) AS create_date,
                 COALESCE(a.create_by, '') AS create_by,
@@ -27,7 +27,7 @@ BEGIN
             )
             ORDER BY id, protocol_id, create_date DESC
         ) s
-            ON t.id = s.id
+            ON (t.subject_id = s.subject_id AND t.protocol_id = s.protocol_id)
         WHEN MATCHED THEN
             UPDATE SET
                 id = s.id,

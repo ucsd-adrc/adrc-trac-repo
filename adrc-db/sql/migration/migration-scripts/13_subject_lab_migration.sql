@@ -219,7 +219,7 @@ BEGIN
 END
 $$;
 
--- LAB AMYLOID IN PROGRESS, ON PAUSE TILL AKAR GIVES INSIGHT
+-- no id is inserted and subject_id, protocol_id pairs are not unique, so we only insert subject_lab_amyloid
 
 DO
 $$
