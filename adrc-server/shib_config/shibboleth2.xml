@@ -88,7 +88,7 @@
         Note that while we default checkAddress to "false", this has a negative impact on the
         security of your site. Stealing sessions via cookie theft is much easier with this disabled.
         -->
-        <Sessions redirectAllow="https://localhost/" handlerURL="https://localhost/Shibboleth.sso" lifetime="7200" timeout="3600" checkAddress="false" handlerSSL="false" cookieProps="http" idpHistory="true" idpHistoryDays="7">
+        <Sessions redirectAllow="https://132.249.242.175/" handlerURL="https://132.249.242.175/Shibboleth.sso" lifetime="7200" timeout="3600" checkAddress="false" handlerSSL="false" cookieProps="http" idpHistory="true" idpHistoryDays="7">
 
             <!--
             Configures SSO for a default IdP. To allow for >1 IdP, remove
