@@ -718,6 +718,7 @@ export function VisitsColumns({
 }
 
 export const sourceProtocolMap: Record<number, string> = {
+  0: " ",
   1: "Memory screening",
   2: "Outside medical records",
   3: "Self-report/interviewer impression",
