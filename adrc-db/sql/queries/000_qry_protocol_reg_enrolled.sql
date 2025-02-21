@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW adrc.qry_protocol_long_enrolled AS
+CREATE OR REPLACE VIEW adrc.qry_protocol_reg_enrolled AS
 SELECT
     a.*,
     b.subject_referred_status_combo AS subject_status
