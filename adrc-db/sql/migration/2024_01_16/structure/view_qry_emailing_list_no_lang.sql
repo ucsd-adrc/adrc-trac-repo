@@ -20,6 +20,10 @@ WHERE
         a.demographic_consent_caregiver <> 'No'
         OR a.demographic_consent_caregiver IS NULL
     )
-    AND NOT (a.subject_status IS NULL OR a.subject_status = 'POST-CONSENT-DIED')
-    AND b.contact_type <> 'Subject'
+    AND NOT (
+        a.subject_status IS NOT NULL 
+        AND a.subject_status = 'POST-CONSENT-DIED'
+        AND b.contact_type = 'Subject'
+    )
+
 GROUP BY b.email_primary;
