@@ -9,4 +9,4 @@ WHERE protocol_id = 55;
 CREATE OR REPLACE VIEW adrc.qry_protocol_long_enrolled AS
 SELECT *
 FROM adrc.qry_protocol_long_status
-WHERE subject_referred_status_combo = 'ENROLLED/CONSENTED';
+WHERE subject_status = 'ENROLLED/CONSENTED';
