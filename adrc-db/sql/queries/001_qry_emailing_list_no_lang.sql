@@ -21,7 +21,7 @@ WHERE
         OR a.demographic_consent_caregiver IS NULL
     )
     AND NOT (
-        a.subject_status IS NOT NULL 
+        a.subject_status IS NOT NULL
         AND a.subject_status = 'POST-CONSENT-DIED'
         AND b.contact_type = 'Subject'
     )
