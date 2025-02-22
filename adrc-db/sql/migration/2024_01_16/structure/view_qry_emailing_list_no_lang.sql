@@ -9,7 +9,7 @@ SELECT
     BOOL_OR(b.include_in_email_blasts) AS include_in_email_blasts,
     MIN(a.hispanic) AS hispanic,
     MIN(a.last_dx) AS last_dx
-FROM adrc.tbl_subject AS a
+FROM adrc.qry_protocol_reg_status AS a
 LEFT JOIN adrc.tbl_subject_contacts AS b
     ON a.id = b.subject_id
 WHERE
@@ -20,6 +20,6 @@ WHERE
         a.demographic_consent_caregiver <> 'No'
         OR a.demographic_consent_caregiver IS NULL
     )
-    AND NOT (a.subject_status IS NULL OR a.subject_status = 'Deceased')
+    AND NOT (a.subject_status IS NULL OR a.subject_status = 'POST-CONSENT-DIED')
     AND b.contact_type <> 'Subject'
 GROUP BY b.email_primary;
