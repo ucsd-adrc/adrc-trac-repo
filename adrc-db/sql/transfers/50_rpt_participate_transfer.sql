@@ -5,7 +5,7 @@ SET
     last_name = 'Jerry',
     dob = '1990-01-01',
     dod = '2023-05-15',
-    demographic_country_origin = 'USA',
+    demographic_country_origin = ARRAY['USA'],
     hispanic = 'Yes',
     education_level = 2,
     demographic_language_testing = 'English',
