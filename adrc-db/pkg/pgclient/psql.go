@@ -1,32 +1,67 @@
 package pgclient
 
 import (
+	"context"
 	"fmt"
 	"time"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/env"
 )
 
 type psqlClient struct {
-	db *sqlx.DB
+	dbConnMap   map[string]*sqlx.DB
+	db          *sqlx.DB
+	defaultUser string
+	ctx         context.Context
 }
 
-func NewPgDBClient(dsn string) (*psqlClient, error) {
+func newDbConn(dsn string) (*sqlx.DB, error) {
 	conn, err := sqlx.Open("pgx", dsn)
 
 	if err != nil {
 		return nil, err
 	}
+
 	conn.SetConnMaxLifetime(time.Minute * 5)
 	conn.SetMaxIdleConns(15)
 	conn.SetMaxOpenConns(15)
 	conn.Mapper = reflectx.NewMapper("json")
 
+	return conn, err
+}
+
+func NewPgDBClient(dsn string, defaultUser string) (*psqlClient, error) {
+	conn, err := newDbConn(dsn)
+
+	if err != nil {
+		return nil, err
+	}
+
 	return &psqlClient{
-		db: conn,
+		dbConnMap: map[string]*sqlx.DB{
+			defaultUser: conn,
+		},
+		defaultUser: defaultUser,
+		db:          conn,
 	}, nil
+}
+
+// Create copy of current psqlClient w/ added context
+func (pgc *psqlClient) NewCopyWithContext(ctx context.Context) domain.DBAccessor {
+	return &psqlClient{
+		dbConnMap:   pgc.dbConnMap,
+		db:          pgc.db,
+		defaultUser: pgc.defaultUser,
+		ctx:         ctx,
+	}
+}
+
+func (pgc *psqlClient) GetDefaultUser() string {
+	return pgc.defaultUser
 }
 
 func (pgc *psqlClient) Ping() error {
@@ -39,8 +74,59 @@ func (pgc *psqlClient) Close() {
 }
 
 // Return pointer to underlying DB instance.
+// Try to use context to use pre-mapped conn for current AdUser if possible
 func (pgc *psqlClient) DB() *sqlx.DB {
+	if pgc.ctx == nil {
+		return pgc.db
+	}
+	mappedConn, ok := pgc.ctx.Value(domain.DBConnKey).(*sqlx.DB)
+	if ok {
+		return mappedConn
+	}
 	return pgc.db
+}
+
+func (pgc *psqlClient) ResolvePostgresUserByAduser(username string) (string, error) {
+	var postgresuser string
+	const postgresuserQueryByAduser = `
+	SELECT
+		postgres_username
+	FROM
+		tbl_aduser
+	WHERE
+		aduser = $1
+	;`
+
+	err := pgc.DB().Get(&postgresuser, postgresuserQueryByAduser, username)
+
+	return postgresuser, err
+}
+
+// Update dbConnMap
+// user parameter passed in will be mapped to either a refreshed conn or a new conn
+func (pgc *psqlClient) UpdateSession(user string, is_test bool) (*sqlx.DB, error) {
+	// ping to refresh if user is mapped to a conn
+	if conn, exists := pgc.dbConnMap[user]; exists {
+		return conn, conn.Ping()
+	}
+
+	postgresuser, err := pgc.ResolvePostgresUserByAduser(user)
+	if err != nil {
+		return nil, err
+	}
+
+	// else, create a new connection and add it to the dbConnMap
+	dsn := env.GenDSN(is_test, postgresuser, "")
+
+	conn, err := newDbConn(dsn)
+
+	if err != nil {
+		return conn, err
+	}
+
+	pgc.dbConnMap[user] = conn
+
+	return conn, conn.Ping()
 }
 
 // Delete entry from table via ID.

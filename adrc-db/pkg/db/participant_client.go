@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var participantQueryByID = fmt.Sprintf(`
@@ -135,9 +137,21 @@ func NewParticipantClient(msc domain.DBAccessor) domain.ParticipantAccessor {
 }
 
 func (a participantClient) ReadByID(id int64) (domain.Participant, error) {
+	logger.DBLogger.Info("Start", "service", "participantClient", "function", "participantClient.ReadByID")
+
 	participant := domain.Participant{}
 
 	err := a.DBClient.DB().Get(&participant, participantQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on participantClient.DBClient.DB.Get()", slog.Group(
+			"params",
+			"participant", &participant,
+			"participantQueryByID", participantQueryByID,
+			"id", id), "error", err.Error(), "service", "participantClient", "function", "participantClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "participantClient", "function", "participantClient.ReadByID")
 
 	return participant, err
 }

@@ -177,14 +177,14 @@ export function parseChange(
         return checked;
       case "select-one":
         if (/^\d+$/.test(value)) {
-          return Number(value) > 0 ? Number(value) : null;
+          return Number(value) >= 0 ? Number(value) : null;
         }
         return String(value);
       case "number":
       case "radio":
         return Number(value);
       case "date":
-        return isLocal ? value : `${value}T00:00`;
+        return isLocal ? value : value ? `${value}T00:00` : value;
       default:
         return value;
     }

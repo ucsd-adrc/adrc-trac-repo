@@ -2,15 +2,15 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var subjectCogSelectClause = fmt.Sprintf(`
 SELECT 
 	A.id, 
-	A.create_date,
-	A.create_by, 
 	A.subject_id,
 	A.contact_memory_prob_onset_yr,
 	A.contact_dx,
@@ -136,6 +136,8 @@ type SubjectCognitiveClient struct {
 // Return ID of subjectCognitive inserted into table.
 // Return error upon encountering any failure in query or if ID is invalid.
 func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive) (int64, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+
 	tx := s.DBClient.DB().MustBegin()
 
 	newIDMap, err := ProcessMultiTableInsert(*tx, subjectCognitive, map[string][][]string{
@@ -143,8 +145,13 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 		subjectScreenTableName: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
+
 		return -1, fmt.Errorf("subjectCognitiveClient.Create: %s", err)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Create")
 
 	return newIDMap[subjectScreenTableName], nil
 }
@@ -154,9 +161,20 @@ func (s SubjectCognitiveClient) Create(subjectCognitive domain.SubjectCognitive)
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (s SubjectCognitiveClient) ReadByID(id int64) ([]domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadByID")
 	subjectCognitive := []domain.SubjectCognitive{}
 
 	err := s.DBClient.DB().Select(&subjectCognitive, subjectCognitiveQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"subjectCognitive", &subjectCognitive,
+			"subjectCognitiveQueryByID", subjectCognitiveQueryByID,
+			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadByID")
 
 	return subjectCognitive, err
 }
@@ -165,11 +183,22 @@ func (s SubjectCognitiveClient) ReadByID(id int64) ([]domain.SubjectCognitive, e
 // Return list of all SubjectCognitives currently in table.
 // Return empty list with error upon encountering any failure in query or parsing results.
 func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
 	subjectCogs := []domain.SubjectCognitive{}
 
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryAll); err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"subjectCogs", &subjectCogs,
+			"subjectCognitiveQueryAll", subjectCognitiveQueryAll), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
+
 		return make([]domain.SubjectCognitive, 0), err
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadAll")
 
 	return subjectCogs, nil
 }
@@ -177,9 +206,21 @@ func (s SubjectCognitiveClient) ReadAll() ([]domain.SubjectCognitive, error) {
 // Internal readByID
 // Returns a single domain.SubjectCognitive
 func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.readByID")
+
 	subjectCognitive := domain.SubjectCognitive{}
 
 	err := client.DBClient.DB().Get(&subjectCognitive, subjectCognitiveQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"subjectCognitive", &subjectCognitive,
+			"subjectCognitiveQueryByID", subjectCognitiveQueryByID,
+			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.readByID")
 
 	return subjectCognitive, err
 }
@@ -190,25 +231,48 @@ func (client SubjectCognitiveClient) readByID(id int64) (domain.SubjectCognitive
 // Client should use the id of last returned SubjectCognitive as offset for pagination purposes.
 // Return empty list (total 0) with error upon encountering any failure in query or parsing results.
 func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.SubjectCognitive, int64, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 	subjectCogs := []domain.SubjectCognitive{}
 	var count int64
 
 	if err := s.DBClient.DB().Get(&count, subjectCognitiveQueryCount); err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"count", &count,
+			"subjectCognitiveQueryCount", subjectCognitiveQueryCount), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 		return subjectCogs, count, err
 	}
 
 	if limit == 0 {
 		subjectCognitives, err := s.ReadAll()
 		if err != nil {
+			logger.DBLogger.Error("Error on SubjectCognitiveClient.ReadAll()", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+			logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 			return subjectCognitives, count, err
 		}
+
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 		return subjectCogs, count, nil
 	}
 
 	if err := s.DBClient.DB().Select(&subjectCogs, subjectCognitiveQueryLimit, offset, limit); err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"subjectCogs", &subjectCogs,
+			"subjectCognitiveQueryLimit", subjectCognitiveQueryLimit,
+			"offset", offset,
+			"limit", limit), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
+
 		return make([]domain.SubjectCognitive, 0), count, err
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.ReadRange")
 
 	return subjectCogs, count, nil
 }
@@ -217,7 +281,19 @@ func (s SubjectCognitiveClient) ReadRange(offset int64, limit int64) ([]domain.S
 // Delete all rows from subject table
 // Return error if TRUNCATE operation is unsuccessful.
 func (s SubjectCognitiveClient) DeleteAll() error {
-	return s.DBClient.DeleteAll(subjectScreenTableName)
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
+
+	err := s.DBClient.DeleteAll(subjectScreenTableName)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DeleteAll()", slog.Group(
+			"params",
+			"subjectScreenTableName", subjectScreenTableName), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteAll")
+
+	return err
 }
 
 func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAccessor {
@@ -227,12 +303,21 @@ func NewSubjectCognitiveClient(msc domain.DBAccessor) domain.SubjectCognitiveAcc
 }
 
 func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.SubjectCognitive, fields []string) (domain.SubjectCognitive, error) {
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 	emptySubjectCognitive := domain.SubjectCognitive{}
 	oldSubjectCognitive, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(fmt.Sprintf("Error on SubjectCognitiveClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return oldSubjectCognitive, err
 	}
 
@@ -244,21 +329,35 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 
 	subjectCognitive.ID = id
 	if err != nil {
+		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update GenerateInsertStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(subjectCognitive); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error("Executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+				logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 				return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error("Executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+			logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 			return emptySubjectCognitive, fmt.Errorf("subjectCognitiveClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subjectCognitive! Unable to complete transactions", "error", commitErr.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+		logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
+
 		return emptySubjectCognitive, fmt.Errorf("UPDATE failure on subjectCognitive! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.Update")
 
 	return client.readByID(id)
 }
@@ -268,5 +367,18 @@ func (client SubjectCognitiveClient) Update(id int64, subjectCognitive domain.Su
 // DeleteByID entry from SubjectCognitive table by ID.
 // Return error if deletion is unsuccessful.
 func (client SubjectCognitiveClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, subjectScreenTableName)
+	logger.DBLogger.Info("Start", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, subjectScreenTableName)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on SubjectCognitiveClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"subjectScreenTableName", subjectScreenTableName), "error", err.Error(), "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "SubjectCognitiveClient", "function", "SubjectCognitiveClient.DeleteByID")
+
+	return err
 }

@@ -48,7 +48,7 @@ export default function Titlebar() {
                     target="_blank"
                     rel="noreferrer noopener"
                     href={href}
-                    className={commonClasses}
+                    className={commonClasses + (isActive && activeClasses)}
                   >
                     {page}
                   </a>

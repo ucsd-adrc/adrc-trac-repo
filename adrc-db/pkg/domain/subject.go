@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Subject struct {
 	ID             int64      `json:"id" validate:"omitempty"`
-	CreateDate     time.Time  `json:"create_date" validate:"omitempty"`
-	CreateBy       string     `json:"create_by" validate:"omitempty"`
 	FirstName      string     `json:"first_name" validate:"required"`
 	MiddleName     string     `json:"middle_name"`
 	LastName       string     `json:"last_name" validate:"required"`
@@ -17,8 +13,6 @@ type Subject struct {
 	LongStatus     NullString `tbl:"tbl_subject" json:"long_status" validate:"omitempty"`
 	RegistryDate   NullDate   `tbl:"tbl_subject" json:"registry_date" validate:"omitempty"`
 	LongDate       NullDate   `tbl:"tbl_subject" json:"long_date" validate:"omitempty"`
-	RegistryId     NullInt64  `tbl:"tbl_subject" json:"registry_id" validate:"omitempty"`
-	LongId         NullInt64  `tbl:"tbl_subject" json:"long_id" validate:"omitempty"`
 	ADRCLongId     int64      `json:"adrc_long_id" validate:"omitempty"`
 	Initials       NullString `json:"initials" validate:"isdefault"`
 	InformantName  NullString `tbl:"tbl_contacts" json:"informant_name" validate:"omitempty"`

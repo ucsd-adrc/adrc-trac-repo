@@ -16,10 +16,11 @@ export const ProtocolSubjectsPopUp: React.FC<{
   subjectList: SubjectData[];
   protocolID: number;
   staffList: { [key: number]: string };
-}> = ({ changeHandler, rowData, subjectDropdown, subjectList, protocolID, staffList }) => {
+}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList }) => {
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
   const { protocolId } = useProtocolContext();
+  const [fullName, setFullName] = useState<string>();
 
   useEffect(() => {
     if (subjectSelected) {
@@ -29,12 +30,15 @@ export const ProtocolSubjectsPopUp: React.FC<{
       rowData.subject_id = participantData.id;
       rowData.protocol_id = protocolId;
     }
+    setFullName(
+      rowID
+        ? subjectDropdown[rowData.subject_id]
+        : `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim(),
+    );
   }, [subjectSelected, participantData, protocolId, rowData]);
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
-  const fullName =
-    `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim();
 
   return (
     <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
@@ -51,7 +55,20 @@ export const ProtocolSubjectsPopUp: React.FC<{
               defaultValue={fullName}
               className="flex w-fit items-center justify-between"
               readOnly
+              disabled
             />
+            <div className="flex items-center">
+              <FormField
+                inputType="string"
+                labelName="protocol_key"
+                labelPrompt="Protocol Participant ID"
+                labelStyles="text-sm w-40"
+                inputStyles="text-sm border shadow-sm w-96"
+                onBlur={changeHandler}
+                className="flex items-center"
+                defaultValue={rowData.protocol_key}
+              />
+            </div>
             <Dropdown
               labelName="subject_referred_status_combo"
               labelPrompt="Status"

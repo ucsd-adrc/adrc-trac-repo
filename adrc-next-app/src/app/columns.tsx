@@ -717,6 +717,15 @@ export function VisitsColumns({
   ];
 }
 
+export const sourceProtocolMap: Record<number, string> = {
+  0: " ",
+  1: "Memory screening",
+  2: "Outside medical records",
+  3: "Self-report/interviewer impression",
+  4: "Affiliated study",
+  5: "Annual registry refresh",
+};
+
 export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
   return [
     {
@@ -726,9 +735,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "visit_date",
       header: "Date",
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.visit_date),
     },
     {
       accessorKey: "contact_memory_prob",
@@ -853,6 +860,9 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "source_protocol",
       header: "Source Protocol",
+      accessorFn: (row) => {
+        return sourceProtocolMap[row.source_protocol] || row.source_protocol;
+      },
       cell: InputCell,
       meta: {
         inputType: "text",
@@ -891,13 +901,25 @@ export function CommunicationsLogColumns({
       header: "Contact Date/Time",
       cell: InputCell,
       meta: {
-        inputType: "datetime-local",
-        inputStyles: "w-[13rem]",
+        inputType: "text",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-20",
       },
       accessorFn: (row) => {
-        return row.contact_date_and_time
-          ? new Date(row.contact_date_and_time + ".000Z").toLocaleString("sv-SE").replace(" ", "T")
-          : "";
+        if (row.contact_date_and_time) {
+          const datetimeObj = new Date(row.contact_date_and_time + ".000Z");
+          // calculate offset hours from UTC
+          const offset = datetimeObj.getTimezoneOffset();
+          const offsetHr = -offset / 60;
+
+          // format datestring from UTC timezone in ISO (yyyy-mm-ddThh:mm:ss)
+          // to user timezone in "en-US" locale (mm/dd/yyyy hh:mm:ss) to mimic date inputType format
+          const datetime = `${datetimeObj.toLocaleString("en-US").replace(",", "")} UTC${offsetHr >= 0 ? "+" : ""}${offsetHr}`;
+
+          return datetime;
+        }
+
+        return "";
       },
     },
     {

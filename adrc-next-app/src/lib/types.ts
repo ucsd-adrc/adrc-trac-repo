@@ -8,6 +8,7 @@ declare module "@tanstack/react-table" {
   interface ColumnMeta<TData extends RowData, TValue> {
     inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
+    headerStyles?: HTMLProps<HTMLElement>["className"];
     options?: { [key: number]: string };
     byID?: boolean;
     disabled?: boolean;
@@ -35,25 +36,30 @@ export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
+  initials: "",
   registry_date: "",
   long_date: "",
   adrc_long_id: 0,
-  long_id: 0,
-  registry_id: 0,
   long_status: "",
   registry_status: "",
+  informant_name: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
+export const DefaultSubjectInsertData = {
+  id: 0,
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  adrc_long_id: 0,
+};
+export type SubjectInsertData = typeof DefaultSubjectInsertData;
+
 export const DefaultRecruitmentInfoData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 1,
   referral_source_combo: "",
   referral_is_nonprof_combo: "",
@@ -174,9 +180,9 @@ export const DefaultProtocolData = {
   status_combo: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff_id: 0, 
-  primary_investigator_id: 0, 
-  secondary_investigator_id: 0, 
+  primary_contact_staff_id: 0,
+  primary_investigator_id: 0,
+  secondary_investigator_id: 0,
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
@@ -237,8 +243,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 export const DefaultStaffData = {
   create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -289,12 +293,12 @@ export const DefaultMedicalData = {
   ms_dementia_dx_memo: "",
   ms_mci_dx: "",
   ms_mci_dx_memo: "",
-  procedure_agree_lumbar_puncture_con: "",
-  procedure_agree_consent_lumbar_puncture_note: "",
-  procedure_agree_consent_imaging_con: "",
-  procedure_agree_consent_imaging_note: "",
-  procedure_agree_consent_pet_imaging_con: "",
-  procedure_agree_consent_pet_note: "",
+  demographic_procedure_agree_lumbar_puncture_con: "",
+  demographic_procedure_agree_consent_lumbar_puncture_note: "",
+  demographic_procedure_agree_consent_imaging_con: "",
+  demographic_procedure_agree_consent_imaging_note: "",
+  demographic_procedure_agree_consent_pet_imaging_con: "",
+  demographic_procedure_agree_consent_pet_note: "",
   ad_disease_modifying: "",
   ad_disease_modifying_memo: "",
   ad_symptomatic: "",
@@ -387,6 +391,7 @@ export const DefaultSubjectRegistry = {
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
+  surrogate_name: "",
   consents_homebound: false,
   demographic_access_to_transportation: true,
   demographic_agree_to_release_address_to_driver: false,
@@ -494,8 +499,6 @@ export type VisitsData = typeof DefaultVisitsData;
 export const DefaultStaffInfoData = {
   // create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -854,6 +857,7 @@ export const DefaultMailingData = {
   demographic_language_caregiver: "",
   email_primary: "",
 };
+export type MailingData = typeof DefaultMailingData;
 
 export const DefaultEmailData = {
   email_primary: "",
@@ -886,8 +890,6 @@ export const DefaultSubjectsContactsList = {
   adrc_long_id: "",
   email_primary: "",
   id: "",
-  create_date: "",
-  create_by: "",
   subject_id: "",
   contact_type: "",
   relationship_with_subject: "",
@@ -1064,6 +1066,65 @@ export const DefaultAddendumData = {
   exam: "",
 };
 
+export const DefaultAdrcContactData = {
+  id: 0,
+  adrc_long_id: 0,
+  tracid: "",
+  adrc_visit: 0,
+  create_date: "",
+  dob: "",
+  subject_name: "",
+  visit_number: 0,
+  appointment_date: "",
+  neuro_date: "",
+  facilitating_program_combo: "",
+  address_street_1: "",
+  address_street_2: "",
+  address_city: "",
+  address_state: "",
+  address_zip: "",
+  home_phone: "",
+  office_phone: "",
+  other_phone: "",
+  email: "",
+  language_testing: "",
+  dual_language_testing_required: false,
+  visit_type: "",
+  language_1: "",
+  language_1_degree: "",
+  language_2: "",
+  language_2_degree: "",
+  referral_source_combo: "",
+  contact_type: "",
+  informant_name: "",
+  informant_relationship: "",
+  informant_duration: "",
+  informant_address_street_1: "",
+  informant_address_street_2: "",
+  informant_address_city: "",
+  informant_address_state: "",
+  informant_address_zip: "",
+  informant_home_phone: "",
+  informant_office_phone: "",
+  informant_other_phone: "",
+  informant_email: "",
+  next_of_kin_name: "",
+  next_of_kin_duration: "",
+  next_of_kin_relationship: "",
+  next_of_kin_address_street_1: "",
+  next_of_kin_address_street_2: "",
+  next_of_kin_address_city: "",
+  next_of_kin_address_state: "",
+  next_of_kin_address_zip: "",
+  next_of_kin_home_phone: "",
+  next_of_kin_office_phone: "",
+  next_of_kin_other_phone: "",
+  next_of_kin_email: "",
+  ftd_module_needed: "",
+};
+
+export type AdrcContactData = typeof DefaultAdrcContactData;
+
 export type AddendumData = typeof DefaultAddendumData;
 
 export type NamedData = {
@@ -1120,11 +1181,11 @@ export type AdUserData = {
 export const DefaultAdUserData: AdUserData = {
   aduser: "",
   auth_level: "affiliate",
-  authorized_protocol_ids: [],
+  authorized_protocol_ids: [0],
 };
 
 export const LocalDevAdUserData: AdUserData = {
   aduser: "adrc_developer",
   auth_level: "admin",
-  authorized_protocol_ids: [],
+  authorized_protocol_ids: [0],
 };
