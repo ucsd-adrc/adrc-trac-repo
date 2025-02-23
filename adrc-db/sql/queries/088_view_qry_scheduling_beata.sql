@@ -35,10 +35,9 @@ SELECT
     EXTRACT(YEAR FROM (AGE(CURRENT_DATE, a.dob))) AS age,
     a.ncrad_blood,
     a.demographic_agree_to_release_address_to_driver
-
-FROM adrc.tbl_subject AS a LEFT JOIN adrc.qry_last_sched_visit AS b
+FROM adrc.qry_protocol_long_status AS a LEFT JOIN adrc.qry_last_sched_visit AS b
     ON a.id = b.subject_id
-WHERE a.subject_status_old = 'Active'
+WHERE a.subject_status = 'ENROLLED/CONSENTED'
 ORDER BY
     CASE
         WHEN a.subject_status_description = 'Telephone Int' THEN 1 ELSE 0
