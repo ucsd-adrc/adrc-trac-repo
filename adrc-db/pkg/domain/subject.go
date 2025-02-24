@@ -6,8 +6,6 @@ import (
 
 type Subject struct {
 	ID             int64      `json:"id" validate:"omitempty"`
-	CreateDate     NullDate   `json:"create_date" validate:"omitempty"`
-	CreateBy       string     `json:"create_by" validate:"omitempty"`
 	FirstName      string     `json:"first_name" validate:"required"`
 	MiddleName     string     `json:"middle_name"`
 	LastName       string     `json:"last_name" validate:"required"`

@@ -30,6 +30,12 @@ func NewRedcapService() *RedcapService {
 func (rs *RedcapService) RedcapGetRecords(last_modified string, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
+
+	if URL == "" {
+		err := fmt.Errorf("ENV var REDCAP_API_BASE_URL was not provided")
+		return []byte{}, err
+	}
+
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
@@ -90,6 +96,12 @@ func (rs *RedcapService) RedcapGetRecords(last_modified string, project_type str
 func (rs *RedcapService) RedcapGetRecordIds(project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
+
+	if URL == "" {
+		err := fmt.Errorf("ENV var REDCAP_API_BASE_URL was not provided")
+		return []byte{}, err
+	}
+
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
@@ -140,6 +152,12 @@ func (rs *RedcapService) RedcapGetRecordIds(project_type string) ([]byte, error)
 func (rs *RedcapService) RedcapGetRecordsByIds(recordIds []int64, project_type string) ([]byte, error) {
 	// Define the API endpoint
 	URL := os.Getenv("REDCAP_API_BASE_URL")
+
+	if URL == "" {
+		err := fmt.Errorf("ENV var REDCAP_API_BASE_URL was not provided")
+		return []byte{}, err
+	}
+
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
