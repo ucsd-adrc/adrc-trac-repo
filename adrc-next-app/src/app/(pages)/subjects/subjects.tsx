@@ -306,7 +306,7 @@ export function Subjects({
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
     currSubject,
-    subjectlist,
+    subjectList,
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
