@@ -191,22 +191,22 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
           <div className="flex flex-row flex-wrap gap-5">
             <FormField
               inputType="text"
-              labelName="ucsd_IRB_key"
+              labelName="ucsd_irb_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_key}
+              defaultValue={protocolInfoData.ucsd_irb_key}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               className="flex flex-1"
             />
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_expire_date"
+              labelName="ucsd_irb_expire_date"
               labelPrompt="IRB Expires On:"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_expire_date}
+              defaultValue={protocolInfoData.ucsd_irb_expire_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -216,11 +216,11 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
           <div className="flex flex-row flex-wrap gap-5">
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_submit_date"
+              labelName="ucsd_irb_initial_approval_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_initial_approval_date}
+              defaultValue={protocolInfoData.ucsd_irb_initial_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -228,11 +228,11 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
             />
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_approval_date"
+              labelName="ucsd_irb_current_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_current_approval_date}
+              defaultValue={protocolInfoData.ucsd_irb_current_approval_date}
               onBlur={changeHandler}
               onChange={changeHandler}
               onKeyDown={changeHandler}
@@ -288,7 +288,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
           <div className="flex flex-col gap-5  pt-3">
             <FormField
               inputType="radio"
-              labelName="longEnrollmentReq"
+              labelName="adrc_enroll_is_necessary"
               labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
               labelStyles="w-[28rem] text-sm"
               inputStyles="text-sm"
