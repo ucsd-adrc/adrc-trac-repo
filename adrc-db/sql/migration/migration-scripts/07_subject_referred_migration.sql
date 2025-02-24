@@ -1,5 +1,5 @@
--- TODO: CHECK IF SHOULD MATCH id, protocol_id for the merging
-
+-- TODO: CHECK if should not be inserting/updating s.id at all
+-- (don't think i should, but 07_subject_referred_transfer does otherwise)
 DO
 $$
 BEGIN
@@ -25,12 +25,12 @@ BEGIN
                 SELECT id
                 FROM adrc.tbl_subject
             )
-            ORDER BY id, protocol_id, create_date DESC
+            ORDER BY subject_id, protocol_id, create_date DESC
         ) s
             ON (t.subject_id = s.subject_id AND t.protocol_id = s.protocol_id)
         WHEN MATCHED THEN
             UPDATE SET
-                id = s.id,
+                -- id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 subject_id = s.subject_id,
@@ -38,7 +38,7 @@ BEGIN
         WHEN NOT MATCHED THEN
             INSERT
                 (
-                    id,
+                    -- id,
                     create_date,
                     create_by,
                     subject_id,
@@ -46,7 +46,7 @@ BEGIN
                 )
             VALUES
             (
-                s.id,
+                -- s.id,
                 s.create_date,
                 s.create_by,
                 s.subject_id,
