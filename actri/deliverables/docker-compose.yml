@@ -108,8 +108,8 @@ services:
       - 443:443
       - 80:80
     volumes:
-      - ./apache_config/adrc:/etc/httpd/adrc
       - ./shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
+      - ./apache_config/adrc:/etc/httpd/adrc
       - ./certs:/adrc/tls
       - ./apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
       - ./apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
