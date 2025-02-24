@@ -1,12 +1,3 @@
--- TODO FIX THIS!!
--- (subject_id, contact_type)
--- If 1 match = update
--- If > 1 match = insert (no updates), raise notice
--- -- new entries inserted but will not be visible
--- -- number of entries
--- -- subject_id, contact_type matched to
--- If no match = insert
-
 DO
 $$
 BEGIN
@@ -16,8 +7,36 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject_contacts')) THEN
-        MERGE INTO adrc.tbl_subject_contacts t
-        USING (
+        -- SELECT * INTO #multiples 
+        -- FROM (
+        --     SELECT * FROM (
+        --         SELECT COUNT(*), subject_id, contact_type
+        --         FROM (
+        --             SELECT
+        --                 subject_rec_id AS subject_id,
+        --                 subject_contact_address1_type AS contact_type
+        --             FROM migration.tbl_subject_contacts AS src
+        --             WHERE src.subject_rec_id IN (
+        --                 SELECT id
+        --                 FROM adrc.tbl_subject
+        --             )
+        --         )
+        --     GROUP BY subject_id, contact_type
+        --     )
+        --     WHERE count > 1
+        -- ) AS X
+        
+        IF (SELECT COUNT(*) FROM multiples) > 0 THEN
+            RAISE NOTICE 'migration.tbl_subject__contacts has multiple entries with the same subject_id and contact_type.\n
+            only the first '
+            FOR items IN SELECT * FROM multiples LOOP
+                RAISE NOTICE 'multiple matches for subject_id: % and contact_type %'
+            END LOOP;
+        END IF;
+
+        DROP TABLE multiples;
+
+        WITH checkedS AS (
             SELECT
                 subject_rec_id AS subject_id,
                 subject_contact_address1_type AS contact_type
@@ -26,15 +45,31 @@ BEGIN
                 SELECT id
                 FROM adrc.tbl_subject
             )
-        ) s
+        )
+        MERGE INTO adrc.tbl_subject_contacts t
+        USING checkedS s
             ON (t.subject_id = s.subject_id AND t.contact_type = s.contact_type)
-        WHEN MATCHED THEN
-            IF (SELECT * FROM INFORMATION_SCHEMA.TABLES)
+        WHEN MATCHED AND (SELECT COUNT(*) FROM checkedS WHERE checkedS.subject_id = s.subject_id AND checked.contact_type = s.contact_type) = 1 THEN
             UPDATE SET
                 id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 subject_id = s.subject_id
+        WHEN MATCHED AND (SELECT COUNT(*) FROM checkedS WHERE checkedS.subject_id = s.subject_id AND checked.contact_type = s.contact_type) > 1 THEN
+            INSERT
+                (
+                    id,
+                    create_date,
+                    create_by,
+                    subject_id
+                )
+            VALUES
+            (
+                s.id,
+                s.create_date,
+                s.create_by,
+                s.subject_id
+            );
         WHEN NOT MATCHED THEN
             INSERT
                 (
