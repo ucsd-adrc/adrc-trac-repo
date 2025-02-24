@@ -316,7 +316,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
-            labelName="demographic_procedure_consent_autopsy_eyes "
+            labelName="demographic_procedure_consent_autopsy_eyes"
             labelPrompt="Agree to Eye Donation"
             labelStyles="w-fit] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}

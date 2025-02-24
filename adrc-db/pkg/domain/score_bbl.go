@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type ScoreBbl struct {
 	ID                   int64      `json:"id" validate:"isdefault"`
-	CreateDate           time.Time  `json:"create_date" validate:"omitempty"`
-	CreateBy             NullString `json:"create_by" validate:"omitempty"`
 	Subject_id           int64      `tbl:"tbl_visits" json:"subject_id" validate:"required"`
 	Yr_in_study          NullInt64  `tbl:"tbl_visits" json:"yr_in_study"`
 	Mmse_date            NullDate   `tbl:"tbl_visits" json:"mmse_date"`

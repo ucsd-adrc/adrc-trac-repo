@@ -13,8 +13,6 @@ const subjectScreenTableName = `tbl_subject_screen`
 var subjectMedicalQuerySelectClause = fmt.Sprintf(`
 SELECT
 	A.id,
-	A.create_date,
-	A.create_by,
 	A.subject_id,
 	A.ms_stroke,
 	A.ms_stroke_memo,

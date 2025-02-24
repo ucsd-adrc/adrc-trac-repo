@@ -14,8 +14,6 @@ const recruitmentTableName = `tbl_recruitment`
 const subjectSelectClause = `
 	SELECT
 		id,
-		create_date,
-		create_by,
 		first_name,
 		middle_name,
 		last_name,

@@ -148,10 +148,13 @@ export function PopUp({
     togglePopup(false);
     window.location.reload();
   };
+
   const cancel = () => {
     if (toggleEdit !== undefined && rowID) {
       toggleEdit(rowID.toString());
     }
+
+    setSubjectSelected(false);
     // Close the popup
     togglePopup(false);
   };
