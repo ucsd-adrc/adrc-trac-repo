@@ -28,8 +28,7 @@ services:
     volumes:
       - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
       - ./adrc-db/sql/data:/var/lib/postgresql/data
-      # If you later add a custom configuration folder, you can uncomment the following:
-      # - ./adrc-db/sql/config:/etc/var/postgresql
+      - ./adrc-db/sql/config:/etc/var/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPER_USER}"]
       interval: 10s
