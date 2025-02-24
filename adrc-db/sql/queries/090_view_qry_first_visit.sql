@@ -18,7 +18,7 @@ SELECT
     b.subject_status
 FROM adrc.tbl_visits AS a
 INNER JOIN (
-    adrc.qry_protocol_reg_status AS b
+    adrc.qry_protocol_long_status AS b
     INNER JOIN adrc.qry_tbl_visits_with_staff_names AS c
         ON b.id = c.subject_id
 ) ON (
