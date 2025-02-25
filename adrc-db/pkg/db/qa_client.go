@@ -301,8 +301,6 @@ var subjectsContactsList = fmt.Sprintf(`
 SELECT
 	adrc_long_id,
 	email_primary,
-	create_date,
-	create_by,
 	subject_id,
 	contact_type,
 	relationship_with_subject,

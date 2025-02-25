@@ -170,6 +170,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
           <FormField
             inputType="date"
@@ -201,7 +202,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex flex-1 grid-flow-row flex-row"
           />
           <FormField
-            inputType="text"
+            inputType="number"
             labelName="demographic_study_partner_adrc_long_id"
             labelPrompt="Study Partner ADRC LONG ID"
             labelStyles="w-fit text-sm pr-3"
@@ -315,7 +316,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
-            labelName="demographic_procedure_consent_autopsy_eyes "
+            labelName="demographic_procedure_consent_autopsy_eyes"
             labelPrompt="Agree to Eye Donation"
             labelStyles="w-fit] text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}

@@ -9,8 +9,6 @@ import (
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
-
-	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 // Initialize Client to access MySQL database
@@ -19,25 +17,6 @@ import (
 // Read http listener configurations from env vars
 // Start http listener/server to handle API calls
 func main() {
-	// slog verbosity
-	logFlag := os.Getenv("LOG_FLAG")
-	logMode := logger.HIGH
-
-	if logFlag != "" {
-		if logFlag == "HIGH" {
-			logMode = logger.HIGH
-		}
-		if logFlag == "LOW" {
-			logMode = logger.LOW
-		}
-	}
-
-	slogInitErr := logger.Init(logMode)
-
-	if slogInitErr != nil {
-		log.Fatalf("Error iniitalizing slog loggers\nERROR:%s", slogInitErr)
-	}
-
 	pgClient := db.InitializePGSqlClient(false)
 	validate := api.InitializeValidator()
 	router := api.InitializeRouter(pgClient, validate)

@@ -14,8 +14,6 @@ const recruitmentTableName = `tbl_recruitment`
 const subjectSelectClause = `
 	SELECT
 		id,
-		create_date,
-		create_by,
 		first_name,
 		middle_name,
 		last_name,
@@ -45,6 +43,7 @@ const subjectSelectClause = `
 			SELECT CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name
 			FROM adrc.tbl_subject_contacts AS B
 			WHERE A.id = B.subject_id AND contact_type = 'Informant'
+			LIMIT 1
 		)`
 const subjectOrderByClause = `order by id`
 

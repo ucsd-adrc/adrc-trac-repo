@@ -40,10 +40,6 @@ const FinalizeParticipant = () => {
     return 1;
   }, [subjectList]);
 
-  function getTodayRFC3339(): string {
-    return new Date().toISOString();
-  }
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -83,7 +79,6 @@ const FinalizeParticipant = () => {
       first_name: firstName,
       middle_name: middleName,
       last_name: lastName,
-      create_date: getTodayRFC3339(),
     };
     const newSubjectInsertData = {
       ...subjectData,
@@ -91,7 +86,6 @@ const FinalizeParticipant = () => {
       first_name: firstName,
       middle_name: middleName,
       last_name: lastName,
-      create_date: getTodayRFC3339(),
     };
 
     const updatedSubjectList = [...subjectList, newSubjectData];
