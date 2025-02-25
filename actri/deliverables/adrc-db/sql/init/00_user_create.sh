@@ -47,24 +47,12 @@ REPLICATION  -- Allows the user to initiate streaming replication and backups
 BYPASSRLS;  -- Allows the user to bypass row-level security policies (for superusers)
 
 -- Create passwordless Postgres accounts for each aduser
+CREATE USER e1flastname WITH PASSWORD NULL;
+CREATE USER e2flastname WITH PASSWORD NULL;
 CREATE USER l1ong WITH PASSWORD NULL;
 CREATE USER sjhargrave WITH PASSWORD NULL;
 CREATE USER cgigliotti WITH PASSWORD NULL;
 CREATE USER sedland WITH PASSWORD NULL;
 CREATE USER bshiffle WITH PASSWORD NULL;
 CREATE USER djacobs WITH PASSWORD NULL;
-
--- Grant each aduser the group 'group_aduser_postgres'
-GRANT group_aduser_postgres TO l1ong;
-GRANT group_aduser_postgres TO sjhargrave;
-GRANT group_aduser_postgres TO cgigliotti;
-GRANT group_aduser_postgres TO sedland;
-GRANT group_aduser_postgres TO bshiffle;
-GRANT group_aduser_postgres TO djacobs;
-
--- Map each aduser to its corresponding Postgres account
-UPDATE adrc.tbl_aduser
-SET postgres_username = aduser
-WHERE aduser IN ('l1ong', 'sjhargrave', 'cgigliotti', 'sedland', 'bshiffle', 'djacobs');
-
 
