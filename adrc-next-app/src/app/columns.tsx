@@ -19,7 +19,7 @@ import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
 import { formatPhoneNumber } from "@/lib/utils";
 
-const dropdownStyle = "w-32 overflow-ellipsis";
+const dropdownStyle = "w-32 text-clip";
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
