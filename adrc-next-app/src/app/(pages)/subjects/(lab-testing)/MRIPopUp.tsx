@@ -28,7 +28,7 @@ export const MRIPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
             defaultValue={rowData.protocol_id}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
             byID
@@ -42,7 +42,7 @@ export const MRIPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_availability}
             defaultValue={rowData.scan_available}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
@@ -68,7 +68,7 @@ export const MRIPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_type}
             defaultValue={rowData.combo_scanner_type}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
@@ -81,7 +81,7 @@ export const MRIPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_location}
             defaultValue={rowData.combo_scanner_location}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
@@ -93,7 +93,7 @@ export const MRIPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
             defaultValue={rowData.vmri_analyzed}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />

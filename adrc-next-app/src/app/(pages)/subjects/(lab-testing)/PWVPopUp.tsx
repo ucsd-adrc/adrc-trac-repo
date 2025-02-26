@@ -19,7 +19,7 @@ export const PWVPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
             defaultValue={rowData.protocol_id}
-            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
+            inputStyles="w-32 text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
             byID
