@@ -26,7 +26,7 @@ export const LPPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
             defaultValue={rowData.protocol_id}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
             byID
@@ -104,7 +104,7 @@ export const LPPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
             defaultValue={rowData.analyzed}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
@@ -155,7 +155,7 @@ export const LPPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={clinicianList}
             defaultValue={rowData.clinician}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
