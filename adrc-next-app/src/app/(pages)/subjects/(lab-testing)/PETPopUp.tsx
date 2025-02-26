@@ -26,7 +26,7 @@ export const PETPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={protocolList}
             defaultValue={rowData.protocol_id}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
             byID
@@ -53,7 +53,7 @@ export const PETPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_pet_image_type}
             defaultValue={rowData.combo_pet_image_type}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={(e) => {
               changeHandler(e);
@@ -69,7 +69,7 @@ export const PETPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_scanner_availability}
             defaultValue={rowData.combo_scan_available}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
@@ -82,7 +82,7 @@ export const PETPopUp: React.FC<{
             labelStyles="w-[13rem] text-sm"
             datalist={ENUM_COMBOS.combo_yes_no}
             defaultValue={rowData.combo_scan_analyzed}
-            inputStyles="w-32 text-sm border shadow-sm"
+            inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={changeHandler}
           />
