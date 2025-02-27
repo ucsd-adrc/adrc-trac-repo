@@ -37,8 +37,6 @@ BEGIN
             END LOOP;
         END IF;
 
-        DROP TABLE temp_multiples;
-
         WITH checkedS AS (
             SELECT
                 subject_rec_id AS subject_id,
@@ -81,12 +79,14 @@ BEGIN
         ) AS src 
         WHERE src.subject_id IN (
             SELECT subject_id
-            FROM temp_multiples_count
+            FROM temp_multiples
         ) AND
         src.contact_type IN (
             SELECT contact_type
-            FROM temp_multiples_count
+            FROM temp_multiples
         );
+
+        DROP TABLE temp_multiples;
 
         SELECT SETVAL('adrc.tbl_subject_contacts_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_contacts));
     ELSE
