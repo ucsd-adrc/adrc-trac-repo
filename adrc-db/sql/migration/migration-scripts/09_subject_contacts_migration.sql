@@ -1,3 +1,4 @@
+-- How does dest.id = src.newcontactinfo_rec_id match up with the correct entries for 17_contacts_migration.sql?
 DO
 $$
 DECLARE
@@ -9,8 +10,7 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject_contacts')) THEN
-        SELECT * INTO temp_multiples 
-        FROM (
+        CREATE TEMP TABLE temp_multiples AS (
             SELECT * FROM (
                 SELECT COUNT(*), subject_id, contact_type
                 FROM (
@@ -26,7 +26,7 @@ BEGIN
             GROUP BY subject_id, contact_type
             )
             WHERE count > 1
-        ) AS X;
+        );
         
         IF (SELECT COUNT(*) FROM temp_multiples) > 0 THEN
             RAISE NOTICE 'migration.tbl_subject_contacts has multiple entries with the same subject_id and contact_type.\n
@@ -42,7 +42,7 @@ BEGIN
         WITH checkedS AS (
             SELECT
                 subject_rec_id AS subject_id,
-                subject_contact_address1_type AS contact_type,
+                subject_contact_address1_type AS contact_type 
             FROM migration.tbl_subject_contacts AS src
             WHERE src.subject_rec_id IN (
                 SELECT id
@@ -56,17 +56,6 @@ BEGIN
             UPDATE SET
                 subject_id = s.subject_id,
                 contact_type = s.contact_type
-        WHEN MATCHED AND (SELECT COUNT(*) FROM checkedS WHERE checkedS.subject_id = s.subject_id AND checked.contact_type = s.contact_type) > 1 THEN
-            INSERT
-                (
-                    subject_id,
-                    contact_type
-                )
-            VALUES
-            (
-                s.subject_id,
-                s.contact_type
-            );
         WHEN NOT MATCHED THEN
             INSERT
                 (
@@ -78,6 +67,26 @@ BEGIN
                 s.subject_id,
                 s.contact_type
             );
+
+        INSERT INTO adrc.tbl_subject_contacts (subject_id, contact_type) 
+        SELECT subject_id, contact_type FROM (
+            SELECT
+                subject_rec_id AS subject_id,
+                subject_contact_address1_type AS contact_type
+            FROM migration.tbl_subject_contacts AS src
+            WHERE src.subject_rec_id IN (
+                SELECT id
+                FROM adrc.tbl_subject
+            )
+        ) AS src 
+        WHERE src.subject_id IN (
+            SELECT subject_id
+            FROM temp_multiples_count
+        ) AND
+        src.contact_type IN (
+            SELECT contact_type
+            FROM temp_multiples_count
+        );
 
         SELECT SETVAL('adrc.tbl_subject_contacts_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_contacts));
     ELSE
