@@ -97,7 +97,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         <div className="flex flex-row flex-wrap gap-5">
           <Dropdown
             labelName="demographic_consent_version"
-            labelPrompt="Longitude Consent Version:"
+            labelPrompt="Longitudinal Consent Version:"
             labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
