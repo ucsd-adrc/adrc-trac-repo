@@ -1,30 +1,30 @@
 CREATE OR REPLACE VIEW adrc.qry_dropped_deceased AS
 SELECT
-    adrc.tbl_subject.regtry_id,
-    adrc.tbl_subject.path_key,
-    adrc.tbl_subject.last_name,
-    adrc.tbl_subject.first_name,
-    adrc.tbl_subject.subject_status,
-    adrc.tbl_subject.death_date,
-    adrc.tbl_subject.drop_mo,
-    adrc.tbl_subject.drop_yr,
-    adrc.tbl_subject.in_uds,
-    adrc.tbl_subject.m1_done,
-    adrc.tbl_subject.autopsy
-FROM adrc.tbl_subject
+    a.regtry_id,
+    a.path_key,
+    a.last_name,
+    a.first_name,
+    a.subject_status,
+    a.death_date,
+    a.drop_mo,
+    a.drop_yr,
+    a.in_uds,
+    a.m1_done,
+    a.autopsy
+FROM adrc.tbl_subject AS a
 WHERE
-    COALESCE(adrc.tbl_subject.drop_yr, 0) >= 2020
+    COALESCE(a.drop_yr, 0) >= 2020
     OR (
-        adrc.tbl_subject.death_date IS NOT NULL
-        AND EXTRACT(YEAR FROM adrc.tbl_subject.death_date) >= 2020
+        a.death_date IS NOT NULL
+        AND EXTRACT(YEAR FROM a.death_date) >= 2020
     )
     OR (
-        adrc.tbl_subject.death_date IS NULL
-        AND adrc.tbl_subject.subject_status = 'Deceased'
-        AND adrc.tbl_subject.m1_done = 1
+        a.death_date IS NULL
+        AND a.subject_status = 'Deceased'
+        AND a.m1_done = 1
     )
     OR (
-        adrc.tbl_subject.drop_yr IS NULL
-        AND adrc.tbl_subject.subject_status = 'Dropped'
-        AND adrc.tbl_subject.m1_done = 1
+        a.drop_yr IS NULL
+        AND a.subject_status = 'Dropped'
+        AND a.m1_done = 1
     );
