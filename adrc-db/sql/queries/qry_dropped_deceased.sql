@@ -11,7 +11,7 @@ SELECT
     a.in_uds,
     a.m1_done,
     a.autopsy
-FROM adrc.tbl_subject AS a
+FROM adrc.qry_protocol_long_status AS a
 WHERE
     COALESCE(a.drop_yr, 0) >= 2020
     OR (
