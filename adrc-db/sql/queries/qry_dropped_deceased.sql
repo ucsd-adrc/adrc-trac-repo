@@ -5,7 +5,7 @@ SELECT
     a.last_name,
     a.first_name,
     a.subject_status,
-    a.death_date,
+    a.dod,
     a.drop_mo,
     a.drop_yr,
     a.in_uds,
@@ -15,11 +15,11 @@ FROM adrc.qry_protocol_long_status AS a
 WHERE
     COALESCE(a.drop_yr, 0) >= 2020
     OR (
-        a.death_date IS NOT NULL
-        AND EXTRACT(YEAR FROM a.death_date) >= 2020
+        a.dod IS NOT NULL
+        AND EXTRACT(YEAR FROM a.dod) >= 2020
     )
     OR (
-        a.death_date IS NULL
+        a.dod IS NULL
         AND a.subject_status = 'POST-CONSENT-DIED'
         AND a.m1_done = 1
     )
