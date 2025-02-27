@@ -1,6 +1,6 @@
 CREATE OR REPLACE VIEW adrc.qry_dropped_deceased AS
 SELECT
-    a.regtry_id,
+    a.adrc_long_id,
     a.path_key,
     a.last_name,
     a.first_name,
@@ -20,11 +20,11 @@ WHERE
     )
     OR (
         a.death_date IS NULL
-        AND a.subject_status = 'Deceased'
+        AND a.subject_status = 'POST-CONSENT-DIED'
         AND a.m1_done = 1
     )
     OR (
         a.drop_yr IS NULL
-        AND a.subject_status = 'Dropped'
+        AND a.subject_status = 'POST-CONSENT-DROPPED-UNKNOWN-WHY'
         AND a.m1_done = 1
     );
