@@ -40,6 +40,7 @@ type RedcapRecords struct {
 	PrefPersContact1       NullString `json:"pref_pers_contact__1"`
 	PrefPersContact2       NullString `json:"pref_pers_contact__2"`
 	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
+	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
 	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	Stroke                 NullString `tbl:"tbl_subject_screen" json:"ms_stroke"`
@@ -95,6 +96,7 @@ type InformantProcNotesStatus struct {
 	LPNote              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
 	ProtocolID          int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
+	AlzDecline          NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
 }
 
 // struct for inserting subject contact data and status
@@ -149,6 +151,7 @@ type RedcapRecordsFromDb struct {
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
 	PrefPersContact2       NullString `json:"prefer_contact_partner"`
 	AlzHistory             NullString `json:"ms_dementia_dx"`
+	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
 	AlzDescription         NullString `json:"ms_dementia_dx_memo"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	MetalPacemakerNote     NullString `json:"metal_pacemaker_note"`

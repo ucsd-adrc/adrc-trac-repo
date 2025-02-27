@@ -58,6 +58,7 @@ SELECT
 	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
     Record.consent_phone_partner,
     Medical.ms_dementia_dx,
+	Visit.contact_memory_prob AS ms_dementia_decline_dx,
     Medical.ms_dementia_dx_memo,
     Subject.demographic_procedure_agree_consent_imaging_con AS metal_pacemaker,
 	Subject.demographic_procedure_agree_consent_imaging_note AS metal_pacemaker_note,
@@ -84,9 +85,10 @@ FROM
 	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Subject') Contact1 ON Record.subject_id = Contact1.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Informant') Contact2 ON Record.subject_id = Contact2.subject_id
 	LEFT JOIN %s Medical ON Record.subject_id = Medical.subject_id
+	LEFT JOIN %s Visit ON Record.subject_id = Visit.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 346) Referred1 ON Record.subject_id = Referred1.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Record.subject_id = Referred2.subject_id
-`, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, subjectReferredTablename, subjectReferredTablename)
+`, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, visitsTablename, subjectReferredTablename, subjectReferredTablename)
 
 var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1\nORDER BY Record.record_id\nLIMIT 1", redcapRecordsQueryAllFromTables)
 
@@ -612,11 +614,15 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			informantInfoProcNotes.Status = domain.NewNullString("Pending")
 		}
 
+		// Prepare dementia decline dx
+		informantInfoProcNotes.AlzDecline = record.AlzDecline
+
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
+			visitsTablename:          {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
 			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting informant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
