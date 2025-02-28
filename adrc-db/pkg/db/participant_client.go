@@ -125,7 +125,7 @@ LEFT JOIN %s AS visits ON subject.id = visits.subject_id
 WHERE
     subject.id = $1  
 ORDER BY
-    visits.create_date DESC, visits.visit_date DESC;
+    visits.create_date DESC, visits.visit_date DESC NULLS LAST;
 `, subjectTablename, recruitmentTableName, contactsTablename, subjectScreenTableName, scoreBblTablename)
 
 type participantClient struct {
