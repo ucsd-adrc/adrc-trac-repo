@@ -56,3 +56,5 @@ CREATE USER sedland WITH PASSWORD NULL;
 CREATE USER bshiffle WITH PASSWORD NULL;
 CREATE USER djacobs WITH PASSWORD NULL;
 
+-- Create new group
+CREATE GROUP group_aduser_postgres; -- noqa: PRS
