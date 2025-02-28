@@ -32,7 +32,7 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
         d.nhome AS "NOK H tel",
         d.nmobile AS "NOK cell",
         a.dob,
-        extract(YEAR FROM age(current_date, a.dob)) + 1 AS "Currentage",
+        extract(YEAR FROM age(current_date, a.dob)) AS "Currentage",
         55 AS protocol_id,
         g.subject_referred_status_combo,
         e.nurse AS "MaxOfNurse"
