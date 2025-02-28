@@ -1,7 +1,7 @@
 UPDATE adrc.tbl_visits AS dest
 SET
     yr_in_study = src.yrinstudy,
-    uds_yr = src."UDSyr",
+    uds_yr = COALESCE(src."UDSyr", 0),
     exam_date = src."Exam",
     visit_coordinator = src.visit_nurse,
     neuro_date = src."Neuro",
