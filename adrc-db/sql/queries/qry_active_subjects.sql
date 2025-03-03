@@ -4,7 +4,7 @@ SELECT
     a.adrc_long_id,
     a.last_dx,
     a.lst_drs,
-    a.cdrglob,
+    -- a.cdrglob, -- tbl_visits.cdr_glob
     a.demographic_sex_at_birth,
     a.dob,
     EXTRACT(MONTH FROM a.dob) AS birthday_month,
@@ -16,7 +16,7 @@ SELECT
     a.demographic_language_2_degree,
     a.lst_mms,
     a.lst_moca,
-    a.status_of_registry_protocol,
+    -- a.status_of_registry_protocol,   -- qry_protocol_reg_status.subject_status
     a.demographic_agree_outside_contact,
     a.demographic_procedure_consent_autopsy,
     a.demographic_procedure_consent_autopsy_chord,
@@ -40,15 +40,15 @@ SELECT
     a.demographic_procedure_agree_consent_saliva,
     a.demographic_procedure_agree_consent_saliva_con,
     a.demographic_procedure_agree_consent_skin_punch,
-    a.pet_status,
-    a.pet_protocol_title,
-    a.pet_date_scanned,
-    a.mri_status,
-    a.mri_protocol_title,
-    a.mri_date_scanned,
-    a.lp_status,
-    a.lp_protocol_title,
-    a.lp_date_extracted,
+    -- a.pet_status,
+    -- a.pet_protocol_title,
+    -- a.pet_date_scanned,
+    -- a.mri_status,                        -- qry_subject_lab_mri_last
+    -- a.mri_protocol_title,                -- qry_subject_lab_mri_last
+    -- a.scanned_date AS mri_date_scanned,  -- qry_subject_lab_mri_last
+    -- a.lp_status,                         -- qry_subject_lab_lp_last
+    -- a.lp_protocol_title,                 -- qry_subject_lab_lp_last
+    -- a.lp_date_extracted,                 -- qry_subject_lab_lp_last
     f.exam AS first_visit_date,
     h.exam AS last_visit_date,
     a.demographic_access_to_transportation,
@@ -65,8 +65,8 @@ LEFT JOIN adrc.qry_subject_lab_lp_last AS c
     ON a.id = c.subject_id
 LEFT JOIN adrc.qry_subject_lab_mri_last AS d
     ON a.id = d.subject_id
-LEFT JOIN adrc.qry_subject_lab_pet_last AS e
-    ON a.id = e.subject_id
+-- LEFT JOIN adrc.qry_subject_lab_pet_last AS e
+--     ON a.id = e.subject_id
 LEFT JOIN adrc.qry_first_visit AS f
     ON f.subject_id = a.id
 LEFT JOIN adrc.tbl_recruitment AS g
