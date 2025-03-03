@@ -38,7 +38,7 @@ BEGIN
         FROM migration.tbl_subject_screen AS src2
         WHERE dest2.subject_id = src2.subject_rec_id;
 
-        SELECT SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
+        PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
     ELSE
         RAISE NOTICE 'One or more tables needed in 18_score_bbl_migration.sql missing, skipped';
     END IF;

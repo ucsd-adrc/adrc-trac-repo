@@ -53,7 +53,7 @@ BEGIN
                 s.protocol_id
             );
             
-        SELECT SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
+        PERFORM SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
     
     ELSE
         RAISE NOTICE 'One or more tables needed in 07_subject_referred_migration.sql missing, skipped';

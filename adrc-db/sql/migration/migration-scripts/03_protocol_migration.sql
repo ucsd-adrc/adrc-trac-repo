@@ -68,7 +68,7 @@ BEGIN
                 s.abbreviation
             );
             
-        SELECT SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));
+        PERFORM SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));
     ELSE
         RAISE NOTICE 'One or more tables needed in 03_protocol_migration.sql missing, skipped';
     END IF;

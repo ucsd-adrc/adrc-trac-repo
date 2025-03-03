@@ -194,7 +194,7 @@ BEGIN
                 s.visit_notes
             );
             
-        SELECT SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
+        PERFORM SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
     ELSE
         RAISE NOTICE 'One or more tables needed in 02_staff_migration.sql missing, skipped';
     END IF;

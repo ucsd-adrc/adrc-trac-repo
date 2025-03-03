@@ -56,7 +56,7 @@ BEGIN
         FROM migration.tbl_protocol AS src
         WHERE dest.id = protocol_rec_id;
 
-        SELECT SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));
+        PERFORM SETVAL('adrc.tbl_protocol_id_seq', (SELECT MAX(id) FROM adrc.tbl_protocol));
 
     ELSE
         RAISE NOTICE 'tbl_protocol in 30_protocol_info_migration.sql missing, skipped';
