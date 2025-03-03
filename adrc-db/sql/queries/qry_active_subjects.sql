@@ -4,7 +4,7 @@ SELECT
     a.adrc_long_id,
     a.last_dx,
     a.lst_drs,
-    -- a.cdrglob, -- tbl_visits.cdr_glob
+    a.cdrglob,
     a.demographic_sex_at_birth,
     a.dob,
     EXTRACT(MONTH FROM a.dob) AS birthday_month,
