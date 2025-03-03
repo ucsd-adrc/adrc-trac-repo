@@ -23,7 +23,6 @@ export default async function Wrapper({
   const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
   const subjectList = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
 
-
   const id = parseInt(resolveParam("id", searchParams) ?? "0");
   let index = protocolList.findIndex((protocol) => protocol.id === id);
   if (index == -1) {
@@ -37,7 +36,7 @@ export default async function Wrapper({
   }
 
   const page = resolveParam("page", searchParams) ?? "";
-  if (page === "finalize-participant"){
+  if (page === "finalize-participant") {
     return <FinalizeParticipant />;
   }
 
@@ -48,7 +47,7 @@ export default async function Wrapper({
   }
 
   if (page === "add-protocol") {
-    return <AddProtocol/>;
+    return <AddProtocol />;
   }
 
   return <Protocols initialIndex={index} staffList={staffList} subjectList={subjectList} />;

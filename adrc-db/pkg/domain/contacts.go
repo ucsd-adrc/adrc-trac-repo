@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Contacts struct {
 	ID                             int64      `tbl:"tbl_subject_contacts" json:"id" validate:"isdefault"`
-	CreateDate                     time.Time  `tbl:"tbl_subject_contacts" json:"create_date" validate:"omitempty"`
-	CreateBy                       NullString `tbl:"tbl_subject_contacts" json:"create_by" validate:"omitempty"`
 	SubjectID                      int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	Contact_type                   NullString `tbl:"tbl_subject_contacts" json:"contact_type"`
 	Relationship_with_subject      NullString `tbl:"tbl_subject_contacts" json:"relationship_with_subject"`
@@ -48,7 +44,7 @@ type ContactsAccessor interface {
 	GetTableCount() (int64, error)
 	GetMaxID() (int64, error)
 	Update(id int64, contacts Contacts, fields []string) (Contacts, error)
-	Create(contacts Contacts) (int64, error)
+	Create(contacts Contacts) (Contacts, error)
 	DeleteByID(id int64) error
 }
 
@@ -59,9 +55,9 @@ func GetContactsRenderer(contacts []Contacts) render.Renderer {
 	}
 }
 
-func PostContactsRenderer(id int64) render.Renderer {
-	return &postRenderer{
-		ID:             id,
+func PostContactsRenderer(contacts Contacts) render.Renderer {
+	return &patchRenderer[Contacts]{
+		Data:           contacts,
 		HTTPStatusCode: 201,
 	}
 }

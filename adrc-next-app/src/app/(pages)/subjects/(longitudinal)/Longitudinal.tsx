@@ -274,19 +274,6 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
                   />
                 </div>
               </div>
-              <div className="mb-5 flex">
-                <FormField
-                  inputType="text"
-                  labelName="adrc_year"
-                  labelPrompt="Next ADRC Year #:"
-                  labelStyles="w-[9rem] text-sm"
-                  inputStyles="w-[5rem] text-sm border shadow-sm"
-                  defaultValue={""}
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
-                  className="flex flex-1 gap-3"
-                />
-              </div>
 
               <hr />
 

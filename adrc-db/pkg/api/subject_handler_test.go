@@ -9,7 +9,6 @@ import (
 	"reflect"
 	"strconv"
 	"testing"
-	"time"
 
 	"github.com/go-chi/chi/v5"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
@@ -29,15 +28,11 @@ const createBy = "test_SubjectHandler"
 
 var initSubjects = []domain.Subject{
 	{
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
-		CreateBy:   createBy,
 		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
 	},
 	{
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
-		CreateBy:   createBy,
 		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
@@ -47,8 +42,6 @@ var initSubjects = []domain.Subject{
 var expectedSubjects = []domain.Subject{
 	{
 		ID:         1,
-		CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
-		CreateBy:   createBy,
 		ADRCLongId: 1,
 		FirstName:  "Jane",
 		LastName:   "Doe",
@@ -56,8 +49,6 @@ var expectedSubjects = []domain.Subject{
 	},
 	{
 		ID:         2,
-		CreateDate: time.Date(2021, 02, 21, 13, 13, 21, 0, time.Local),
-		CreateBy:   createBy,
 		ADRCLongId: 2,
 		FirstName:  "John",
 		LastName:   "Doe",
@@ -145,10 +136,8 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 	bulkInsertedSubjects := make([]domain.Subject, 20)
 	for i := range bulkInsertedSubjects {
 		subject := domain.Subject{
-			CreateBy:   createBy,
-			CreateDate: time.Now().Round(time.Minute).Local(),
-			FirstName:  fmt.Sprintf("%d", i+1),
-			LastName:   "",
+			FirstName: fmt.Sprintf("%d", i+1),
+			LastName:  "",
 		}
 		bulkInsertSubjects[i] = subject
 
@@ -267,7 +256,6 @@ func TestSubjectHandler_GetSubjects(t *testing.T) {
 }
 
 func TestSubjectHandler_PostSubject(t *testing.T) {
-	createBy := "test_SubjectHandlerPOST"
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := api.NewSubjectHandler(s, testMgr.v)
 
@@ -277,44 +265,44 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 
 	tests := []handlerTestCase{
 		{
-			name:           "Jane Doe (CreateDate: time.Now())",
+			name:           "Jane Doe",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"id":1}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "duplicate unique field combo: (FirstName,LastName)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateDate: time.Now(), CreateBy: createBy, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"internal server error","error":"subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: ERROR: duplicate key value violates unique constraint \"tbl_subject_name\" (SQLSTATE 23505)"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req fields: FirstName, LastName",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req field: LastName",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: ID)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, ID: 1, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{ID: 1, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: Initials)",
 			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{CreateBy: createBy, FirstName: "Jane", LastName: "Doe", Initials: domain.NewNullString("JD")}, api.SubjectRoute, t),
+			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe", Initials: domain.NewNullString("JD")}, api.SubjectRoute, t),
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
@@ -345,7 +333,6 @@ func generateExpectedSubjectBody(client domain.SubjectAccessor, subjectID int64,
 }
 
 func TestSubjectHandler_PatchSubject(t *testing.T) {
-	createBy := "test_SubjectHandlerPATCH"
 	s := db.NewSubjectClient(testMgr.dbClient)
 	h := api.NewSubjectHandler(s, testMgr.v)
 
@@ -359,7 +346,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "Jane Doe (Jane -> Jamie)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name"}, &domain.Subject{FirstName: "Jamie"}, api.SubjectRoute, t), map[string]string{
 					"id": "1",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 1, t),
@@ -371,7 +358,7 @@ func TestSubjectHandler_PatchSubject(t *testing.T) {
 			handlerTest: handlerTestCase{
 				name: "John Doe (John -> Jane)",
 				rec:  httptest.NewRecorder(),
-				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name", "create_by"}, &domain.Subject{CreateBy: createBy, FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
+				req: AddChiUrlParams(GeneratePatchRequest[domain.Subject]([]string{"first_name"}, &domain.Subject{FirstName: "Jane"}, api.SubjectRoute, t), map[string]string{
 					"id": "2",
 				}),
 				expectedBody:   generateExpectedSubjectBody(s, 2, t),

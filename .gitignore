@@ -6,3 +6,6 @@ adrc-db/sql/data
 tmp
 adrc-server/certs
 docker-compose-local.yml
+
+# Logs
+*.log

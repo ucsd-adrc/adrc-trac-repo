@@ -10,7 +10,7 @@ import (
 
 func TestDWSClient_ReadByID(t *testing.T) {
 	t.Parallel()
-	dwsClient := db.NewDwsClient(testMgr.dbClient)
+	dwsClient := db.NewDWSClient(testMgr.dbClient)
 
 	tests := []struct {
 		name           string

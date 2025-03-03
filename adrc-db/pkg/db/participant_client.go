@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 var participantQueryByID = fmt.Sprintf(`
@@ -84,6 +86,8 @@ SELECT
     visits.cs_immediate_recall,
     visits.cs_delayed_recall,
     visits.source_protocol,
+    visits.contact_memory_prob_onset_yr,
+    visits.contact_memory_prob,
     visits.cog_comment,
     visits.moca_mis,
     visits.t_moca
@@ -121,7 +125,7 @@ LEFT JOIN %s AS visits ON subject.id = visits.subject_id
 WHERE
     subject.id = $1  
 ORDER BY
-    subject.id;
+    visits.create_date DESC, visits.visit_date DESC;
 `, subjectTablename, recruitmentTableName, contactsTablename, subjectScreenTableName, scoreBblTablename)
 
 type participantClient struct {
@@ -135,9 +139,21 @@ func NewParticipantClient(msc domain.DBAccessor) domain.ParticipantAccessor {
 }
 
 func (a participantClient) ReadByID(id int64) (domain.Participant, error) {
+	logger.DBLogger.Info("Start", "service", "participantClient", "function", "participantClient.ReadByID")
+
 	participant := domain.Participant{}
 
 	err := a.DBClient.DB().Get(&participant, participantQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on participantClient.DBClient.DB.Get()", slog.Group(
+			"params",
+			"participant", &participant,
+			"participantQueryByID", participantQueryByID,
+			"id", id), "error", err.Error(), "service", "participantClient", "function", "participantClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "participantClient", "function", "participantClient.ReadByID")
 
 	return participant, err
 }

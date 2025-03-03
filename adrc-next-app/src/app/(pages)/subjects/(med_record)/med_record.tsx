@@ -181,22 +181,22 @@ export function Medical({ subject_id }: { subject_id: number }) {
             <div className="flex flex-col gap-3">
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_lumbar_puncture_con"
+                  labelName="demographic_procedure_agree_lumbar_puncture_con"
                   labelPrompt="LP Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                  defaultValue={SubjectMedicalData["procedure_agree_lumbar_puncture_con"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_lumbar_puncture_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
                   className="grid flex-1"
                   inputType="textarea"
-                  labelName="procedure_agree_consent_lumbar_puncture_note"
+                  labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
                   labelPrompt=""
                   rows={1}
                   labelStyles="w-[1rem]"
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_lumbar_puncture_note"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_lumbar_puncture_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm "
@@ -204,22 +204,22 @@ export function Medical({ subject_id }: { subject_id: number }) {
               </div>
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_consent_imaging_con"
+                  labelName="demographic_procedure_agree_consent_imaging_con"
                   labelPrompt="MRI Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_con"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
                   className="grid flex-1"
                   inputType="textarea"
-                  labelName="procedure_agree_consent_imaging_note"
+                  labelName="demographic_procedure_agree_consent_imaging_note"
                   rows={1}
                   labelPrompt=""
                   labelStyles="w-[1rem]"
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_imaging_note"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_imaging_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm"
@@ -227,22 +227,22 @@ export function Medical({ subject_id }: { subject_id: number }) {
               </div>
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_consent_pet_imaging_con"
+                  labelName="demographic_procedure_agree_consent_pet_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_pet_imaging_con"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_pet_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
                 />
                 <FormField
                   className="grid flex-1"
                   inputType="textarea"
-                  labelName="procedure_agree_consent_pet_note"
+                  labelName="demographic_procedure_agree_consent_pet_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
                   rows={1}
-                  defaultValue={SubjectMedicalData["procedure_agree_consent_pet_note"]}
+                  defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_pet_note"]}
                   onBlur={changeHandler}
                   onKeyDown={changeHandler}
                   inputStyles="text-sm border shadow-sm"

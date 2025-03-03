@@ -428,13 +428,13 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Subjective Complaint Date:</Text>
             <View style={styles.inputBox}>
-              <Text>{ParticpantData.subjective_complaint_date}</Text>
+              <Text>{ParticpantData.contact_memory_prob_onset_yr}</Text>
             </View>
           </View>
           <View style={styles.row}>
             <Text style={styles.smallerLabel}>Subjective Complaint:</Text>
             <View style={styles.inputBox}>
-              <Text>{ParticpantData.subjective_complaint}</Text>
+              <Text>{ParticpantData.contact_memory_prob}</Text>
             </View>
           </View>
           <View style={styles.row}>

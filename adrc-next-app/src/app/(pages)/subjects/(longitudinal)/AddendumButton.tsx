@@ -1,6 +1,7 @@
 import React from "react";
-import { AddendumData, DefaultAddendumData } from "@/lib/types";
 import AddenumPDF from "@/components/pdfs/ADRCContactInformation";
+import { AdrcContactData, DefaultAdrcContactData } from "@/lib/types";
+
 import { ENDPOINTS } from "@/app/constants";
 import { ReportButton } from "@/components/Reportbutton/ReportButton";
 
@@ -10,15 +11,15 @@ export function AddendumButton({ subject_id }: { subject_id: number }) {
       subject_id={subject_id}
       endpoints={[
         {
-          key: "addendum",
-          url: ENDPOINTS.addendum,
-          defaultData: DefaultAddendumData, // Default data specific to Addendum
+          key: "adrccontact",
+          url: ENDPOINTS.adrccontact,
+          defaultData: DefaultAdrcContactData, // Default data specific to Addendum
           processResponse: (responseData) => responseData[0], // Use the first element
         },
       ]}
-      fileNameTemplate={(data) => `Addendum_${data.addendum.adrc_long_id}_${null}.pdf`}
+      fileNameTemplate={(data) => `Addendum_${data.adrccontact.adrc_long_id}.pdf`}
       label="Print A1 Addendum"
-      documentComponent={(data) => <AddenumPDF />}
+      documentComponent={(data) => <AddenumPDF data={data.adrccontact} />}
     />
   );
 }

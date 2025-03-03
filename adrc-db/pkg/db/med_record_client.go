@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const medrecordTablename = `tbl_recruitment_med_record`
@@ -11,8 +13,6 @@ const medrecordTablename = `tbl_recruitment_med_record`
 var medrecordQuerySelectClause = fmt.Sprintf(`
 SELECT
     A.id,
-    A.create_date,
-    A.create_by,
     A.subject_id,
     COALESCE(A.staff_id, 0)         AS staff_id,
     A.request_date                  AS request_date,
@@ -48,6 +48,8 @@ type medrecordClient struct {
 
 // Create implements domain.MedRecordAccessor.
 func (client medrecordClient) Create(medRecord domain.MedRecord) (domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.Create")
+
 	emptyMedRecord := domain.MedRecord{}
 
 	tx := client.DBClient.DB().MustBegin()
@@ -57,17 +59,33 @@ func (client medrecordClient) Create(medRecord domain.MedRecord) (domain.MedReco
 		medrecordTablename: {{"id", "id"}},
 	}, false)
 	if err != nil {
+		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Create")
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Create")
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Create: %s", err)
 	}
 
 	id := newIDMap[medrecordTablename]
 
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Create")
 	return client.readByID(id)
 }
 
 // Delete implements domain.MedRecordAccessor.
 func (client medrecordClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, medrecordTablename)
+	logger.DBLogger.Info("Start", "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, medrecordTablename)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"medrecordTablename", medrecordTablename), "error", err.Error(), "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medrecordClient", "function", "medrecordClient.DeleteByID")
+
+	return err
 }
 
 // ReadBySubjectID implements domain.MedRecordAccessor.
@@ -75,9 +93,21 @@ func (client medrecordClient) DeleteByID(id int64) error {
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client medrecordClient) ReadBySubjectID(subjId int64) ([]domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
+
 	records := []domain.MedRecord{}
 
 	err := client.DBClient.DB().Select(&records, medrecordQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Select()", slog.Group(
+			"params",
+			"records", &records,
+			"medrecordQueryBySubjectID", medrecordQueryBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.ReadBySubjectID")
 
 	return records, err
 }
@@ -89,20 +119,40 @@ func NewMedRecordClient(msc domain.DBAccessor) domain.MedRecordAccessor {
 }
 
 func (client medrecordClient) readByID(id int64) (domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.readByID")
+
 	medRecord := domain.MedRecord{}
 
 	err := client.DBClient.DB().Get(&medRecord, medrecordQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on medrecordClient.DBClient.DB.Get()", slog.Group(
+			"params",
+			"medRecord", &medRecord,
+			"medrecordQueryByID", medrecordQueryByID,
+			"id", id), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.readByID")
 
 	return medRecord, err
 }
 
 func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, fields []string) (domain.MedRecord, error) {
+	logger.DBLogger.Info("Start", "service", "medredcordClient", "function", "medrecordClient.Update")
+
 	emptyMedRecord := domain.MedRecord{}
 	oldMedRecord, err := client.readByID(id)
 	if err != nil {
+		logger.DBLogger.Error(fmt.Sprintf("Error on medrecordClient.readByID(), Issue looking up by id [%d] ", id), slog.Group(
+			"params",
+			"id", id), "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 		return emptyMedRecord, fmt.Errorf("medrecordClient.Update issue looking up by id [%d] %s", id, err)
 	}
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
+
 		return oldMedRecord, err
 	}
 
@@ -117,21 +167,31 @@ func (client medrecordClient) Update(id int64, medRecord domain.MedRecord, field
 	medRecord.SubjectID = oldMedRecord.SubjectID
 	medRecord.StaffID = oldMedRecord.StaffID
 	if err != nil {
-		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateInsertStatements error: %s", err)
+		logger.DBLogger.Error("Error on GenerateUpdateStatements", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
+		return emptyMedRecord, fmt.Errorf("medrecordClient.Update GenerateUpdateStatements error: %s", err)
 	}
 
 	for _, namedStmt := range updateStmts {
 		if _, err := namedStmt.Exec(medRecord); err != nil {
 			if rollbackErr := tx.Rollback(); rollbackErr != nil {
+				logger.DBLogger.Error("executing UPDATE critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+				logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 				return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 			}
+			logger.DBLogger.Error("executing UPDATE error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+			logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 			return emptyMedRecord, fmt.Errorf("medrecordClient.Update executing UPDATE error. SUCCESSFUL ROLLBACK error: %s", err)
 		}
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on medRecord! Unable to complete transactions", "error", commitErr.Error(), "service", "medredcordClient", "function", "medrecordClient.Update")
+		logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 		return emptyMedRecord, fmt.Errorf("UPDATE failure on medRecord! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "medredcordClient", "function", "medrecordClient.Update")
 
 	return client.readByID(id)
 }
