@@ -5,7 +5,7 @@ DECLARE
     items record;
 BEGIN
     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
-    WHERE TABLE_SCHEMA = 'migrations'
+    WHERE TABLE_SCHEMA = 'migration'
     AND TABLE_NAME = 'tbl_subject_contacts')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
