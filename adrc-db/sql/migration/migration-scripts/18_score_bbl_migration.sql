@@ -2,13 +2,13 @@ DO
 $$
 BEGIN
     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
-    WHERE TABLE_SCHEMA = 'migration'
+    WHERE TABLE_SCHEMA = 'migrations'
     AND TABLE_NAME = 'tbl_visits')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_visits')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
-    WHERE TABLE_SCHEMA = 'migration'
+    WHERE TABLE_SCHEMA = 'migrations'
     AND TABLE_NAME = 'tbl_subject_screen')) THEN
         UPDATE adrc.tbl_visits as dest
         SET
