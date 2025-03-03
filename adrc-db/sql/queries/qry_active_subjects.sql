@@ -16,7 +16,7 @@ SELECT
     a.demographic_language_2_degree,
     a.lst_mms,
     a.lst_moca,
-    -- a.status_of_registry_protocol,   -- qry_protocol_reg_status.subject_status
+    a.subject_status,
     a.demographic_agree_outside_contact,
     a.demographic_procedure_consent_autopsy,
     a.demographic_procedure_consent_autopsy_chord,
@@ -49,16 +49,16 @@ SELECT
     -- a.lp_status,                         -- qry_subject_lab_lp_last
     -- a.lp_protocol_title,                 -- qry_subject_lab_lp_last
     -- a.lp_date_extracted,                 -- qry_subject_lab_lp_last
-    f.exam AS first_visit_date,
-    h.exam AS last_visit_date,
+    f.exam_date AS first_visit_date,
+    i.exam_date AS last_visit_date,
     a.demographic_access_to_transportation,
     a.demographic_agree_to_release_address_to_driver,
-    i.visit_transportation_provided,
-    a.recruitment_referral_source,
-    a.facilitating_program_id,
-    a.contact_dx,
+    j.visit_transportation_provided,
+    g.referral_source_combo,
+    g.facilitating_program_combo,
+    h.contact_dx,
     a.subject_status_description
-FROM adrc.tbl_subject AS a
+FROM adrc.qry_protocol_reg_status AS a
 LEFT JOIN adrc.qry_subject_referred_complete AS b
     ON a.id = b.subject_id
 LEFT JOIN adrc.qry_subject_lab_lp_last AS c
@@ -68,11 +68,13 @@ LEFT JOIN adrc.qry_subject_lab_mri_last AS d
 -- LEFT JOIN adrc.qry_subject_lab_pet_last AS e
 --     ON a.id = e.subject_id
 LEFT JOIN adrc.qry_first_visit AS f
-    ON f.subject_id = a.id
+    ON f.id = a.id
 LEFT JOIN adrc.tbl_recruitment AS g
     ON g.subject_id = a.id
-LEFT JOIN adrc.qry_last_visit AS h
+LEFT JOIN adrc.tbl_subject_screen AS h
     ON h.subject_id = a.id
-LEFT JOIN adrc.qry_transportation_provided AS i
+LEFT JOIN adrc.qry_last_visit AS i
     ON i.subject_id = a.id
-WHERE a.subject_status = 'Active';
+LEFT JOIN adrc.qry_transportation_provided AS j
+    ON j.subject_id = a.id
+WHERE a.subject_status = 'ENROLLED/CONSENTED';
