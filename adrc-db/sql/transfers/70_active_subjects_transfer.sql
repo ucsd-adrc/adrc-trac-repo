@@ -2,8 +2,8 @@ UPDATE adrc.tbl_subject AS dest
 SET
     demographic_procedure_agree_consent_pet_imaging_comm = src.subject_demographic_procedure_agree_consent_amyloid_imaging_comm,
     demographic_procedure_agree_lumbar_puncture_comment = src.subject_demographic_procedure_agree_lumbar_puncture_comment,
-    demographic_procedure_agree_lumbar_puncture_date = src.subject_demographic_procedure_agree_lumbar_puncture_date,
+    demographic_procedure_agree_lumbar_puncture_date = src.subject_demographic_procedure_agree_lumbar_puncture_date::Date,
     demographic_procedure_agree_consent_imaging_comment = src.subject_demographic_procedure_agree_consent_imaging_comment,
-    demographic_procedure_agree_consent_imaging_date = src.subject_demographic_procedure_agree_consent_imaging_date
+    demographic_procedure_agree_consent_imaging_date = src.subject_demographic_procedure_agree_consent_imaging_date::Date
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
