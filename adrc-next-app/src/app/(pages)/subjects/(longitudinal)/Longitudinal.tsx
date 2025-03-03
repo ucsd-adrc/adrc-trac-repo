@@ -177,6 +177,16 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               onChange={changeHandler}
               className="flex flex-1"
             />
+            <Dropdown
+              labelName="wants_biomarker"
+              labelPrompt="Participant wants to know biomarker results:"
+              labelStyles="w-[13rem] text-sm pr-3"
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
+              defaultValue={subjectLongitudinal["wants_biomarker"]}
+              inputStyles="text-sm border shadow-sm"
+              onChange={changeHandler}
+              className="flex flex-1"
+            />
             <FormField
               inputType="text"
               labelName="feedback_to"

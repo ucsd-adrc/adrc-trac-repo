@@ -441,6 +441,7 @@ export const DefaultSubjectLongitudinal = {
   demographic_procedure_agree_lumbar_puncture_signed: "",
   wants_diagnosis: "",
   wants_neuropsych: "",
+  wants_biomarker: "",
   feedback_to: "",
   feedback_by_email: "",
   release_records_signed: "",

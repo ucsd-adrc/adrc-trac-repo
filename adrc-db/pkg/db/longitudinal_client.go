@@ -64,6 +64,7 @@ SELECT
     A.demographic_procedure_agree_lumbar_puncture_signed,
     A.wants_diagnosis,
     A.wants_neuropsych,
+	A.wants_biomarker,
     A.feedback_to,
     A.feedback_by_email,
     A.release_records_signed,

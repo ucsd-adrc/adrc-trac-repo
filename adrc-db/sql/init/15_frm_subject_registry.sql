@@ -196,6 +196,7 @@ EXECUTE FUNCTION adrc.fn_set_status_date();
 -- ADD COLUMN demographic_consent_version_date                            DATE,
 -- ADD COLUMN wants_diagnosis                                             VARCHAR(255),
 -- ADD COLUMN wants_neuropsych                                            VARCHAR(255),
+-- ADD COLUMN wants_biomarker                                             VARCHAR(255),
 -- ADD COLUMN feedback_to                                                 VARCHAR(255),
 -- ADD COLUMN feedback_by_email                                           VARCHAR(255),
 -- ADD COLUMN demographic_procedure_agree_consent_autopsy_signed          VARCHAR(255),
