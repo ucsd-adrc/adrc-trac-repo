@@ -56,7 +56,7 @@ BEGIN
         from migration.tbl_subject as src1
         where dest1.id = src1.subject_rec_id;
 
-        select SETVAL('adrc.tbl_subject_id_seq', (select MAX(id) from adrc.tbl_subject));
+        PERFORM SETVAL('adrc.tbl_subject_id_seq', (select MAX(id) from adrc.tbl_subject));
 
     ELSE
         RAISE NOTICE 'tbl_subject in 18_tbl_subject_cognitive_migration.sql missing, skipped';
@@ -127,7 +127,7 @@ BEGIN
         from migration.tbl_subject_screen as src2
         where dest2.subject_id = src2.subject_rec_id;
 
-        select SETVAL('adrc.tbl_subject_screen_id_seq', (select MAX(id) from adrc.tbl_subject_screen));
+        PERFORM SETVAL('adrc.tbl_subject_screen_id_seq', (select MAX(id) from adrc.tbl_subject_screen));
     ELSE
         RAISE NOTICE 'tbl_subject_screen in 18_tbl_subject_cognitive_migration.sql missing, skipped';
     END IF;

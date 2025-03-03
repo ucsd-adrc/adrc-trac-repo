@@ -15,7 +15,7 @@ BEGIN
             demographic_study_partner_adrc_long_id = "Informant",
             demographic_consent_caregiver = subject_demographic_consent_caregiver,
             demographic_agree_consent_surrogate_signed = subject_demographic_agree_consent_surrogate_signed,
-            surrogate_date = "Surrogate_Date",
+            surrogate_date = DATE("Surrogate_Date"),
             consents_homebound = subject_consents_homebound,
             demographic_access_to_transportation = subject_demographic_access_to_transportation,
             demographic_agree_to_release_address_to_driver = subject_demographic_agree_transportation_info,
@@ -56,7 +56,7 @@ BEGIN
         FROM migration.tbl_subject AS src
         WHERE dest.id = src.subject_rec_id;
 
-        SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+        PERFORM SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
     ELSE
         RAISE NOTICE 'tbl_subject in 15_subject_registry_migration.sql missing, skipped';
     END IF;

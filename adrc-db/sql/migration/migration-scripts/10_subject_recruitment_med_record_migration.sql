@@ -60,7 +60,7 @@ BEGIN
                 s.request_note
             );
             
-        SELECT SETVAL('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));
+        PERFORM SETVAL('adrc.tbl_recruitment_med_record_id_seq', (SELECT MAX(id) FROM adrc.tbl_recruitment_med_record));
     ELSE
         RAISE NOTICE 'migration.tbl_recruitment_med_record_request or adrc.tbl_recruitment_med_record in 10_subject_recruitment_med_record_migration.sql missing, skipped';
     END IF;

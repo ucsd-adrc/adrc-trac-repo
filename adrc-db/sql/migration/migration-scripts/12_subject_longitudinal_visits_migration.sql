@@ -34,7 +34,7 @@ BEGIN
         FROM migration.tbl_visits AS src
         WHERE dest.id = src.visit_rec_id;
 
-        SELECT SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
+        PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
     ELSE
         RAISE NOTICE 'tbl_visits tables needed in 12_subject_longitudial_visits_migration.sql missing, skipped';
     END IF;

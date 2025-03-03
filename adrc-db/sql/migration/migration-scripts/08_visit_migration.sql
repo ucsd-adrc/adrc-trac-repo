@@ -39,7 +39,7 @@ BEGIN
                 s.subject_id
             );
             
-    SELECT SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
+    PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
     ELSE
         RAISE NOTICE 'tbl_visits in 08_visit_migration.sql missing, skipped';
     END IF;

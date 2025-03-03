@@ -52,16 +52,25 @@ BEGIN
                 s.adrc_long_id
             );
             
-        SELECT SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+        PERFORM SETVAL('adrc.tbl_subject_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject));
+        
+        IF NOT EXISTS (SELECT to_regclass('adrc.seq_non_hispanic_adrc_long_id')) THEN
+            CREATE SEQUENCE adrc.seq_non_hispanic_adrc_long_id;
+        END IF;
 
-        CREATE SEQUENCE adrc.seq_non_hispanic_adrc_long_id;
-        SELECT SETVAL('adrc.seq_non_hispanic_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 3000 AND 3999));
+        PERFORM SETVAL('adrc.seq_non_hispanic_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 3000 AND 3999));
 
-        CREATE SEQUENCE adrc.seq_hispanic_adrc_long_id;
-        SELECT SETVAL('adrc.seq_hispanic_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 8000 AND 8999));
+        IF NOT EXISTS (SELECT to_regclass('adrc.seq_hispanic_adrc_long_id')) THEN
+            CREATE SEQUENCE adrc.seq_hispanic_adrc_long_id;
+        END IF;
 
-        CREATE SEQUENCE adrc.seq_young_onset_adrc_long_id;
-        SELECT SETVAL('adrc.seq_young_onset_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 19000 AND 19999));
+        PERFORM SETVAL('adrc.seq_hispanic_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 8000 AND 8999));
+
+        IF NOT EXISTS (SELECT to_regclass('adrc.seq_young_onset_adrc_long_id')) THEN
+            CREATE SEQUENCE adrc.seq_young_onset_adrc_long_id;
+        END IF;
+        
+        PERFORM SETVAL('adrc.seq_young_onset_adrc_long_id', (SELECT MAX(adrc_long_id) FROM adrc.tbl_subject WHERE adrc_long_id BETWEEN 19000 AND 19999));
     ELSE
         RAISE NOTICE 'tbl_subject in 01_subject_migration.sql missing, skipped';
     END IF;
