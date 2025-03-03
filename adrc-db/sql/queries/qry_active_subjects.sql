@@ -40,9 +40,12 @@ SELECT
     a.demographic_procedure_agree_consent_saliva,
     a.demographic_procedure_agree_consent_saliva_con,
     a.demographic_procedure_agree_consent_skin_punch,
-    e.amy_status,
-    e.amy_protocol_title,
-    e.amy_scanned_date,
+    e_amy.amy_status,
+    e_amy.amy_protocol_title,
+    e_amy.amy_scanned_date,
+    e_tau.tau_status,
+    e_tau.tau_protocol_title,
+    e_tau.tau_scanned_date,
     d.mri_status,
     d.mri_protocol_title,
     d.scanned_date AS mri_date_scanned,
@@ -65,8 +68,10 @@ LEFT JOIN adrc.qry_subject_lab_lp_last AS c
     ON a.id = c.subject_id
 LEFT JOIN adrc.qry_subject_lab_mri_last AS d
     ON a.id = d.subject_id
-LEFT JOIN adrc.qry_subject_lab_pet_amy_last AS e
-    ON a.id = e.subject_id
+LEFT JOIN adrc.qry_subject_lab_pet_amy_last AS e_amy
+    ON a.id = e_amy.subject_id
+LEFT JOIN adrc.qry_subject_lab_pet_tau_last AS e_tau
+    ON a.id = e_tau.subject_id
 LEFT JOIN adrc.qry_first_visit AS f
     ON f.id = a.id
 LEFT JOIN adrc.tbl_recruitment AS g
