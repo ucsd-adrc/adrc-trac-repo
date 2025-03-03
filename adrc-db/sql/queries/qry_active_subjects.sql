@@ -43,12 +43,12 @@ SELECT
     -- a.pet_status,
     -- a.pet_protocol_title,
     -- a.pet_date_scanned,
-    -- a.mri_status,                        -- qry_subject_lab_mri_last
-    -- a.mri_protocol_title,                -- qry_subject_lab_mri_last
-    -- a.scanned_date AS mri_date_scanned,  -- qry_subject_lab_mri_last
-    -- a.lp_status,                         -- qry_subject_lab_lp_last
-    -- a.lp_protocol_title,                 -- qry_subject_lab_lp_last
-    -- a.lp_date_extracted,                 -- qry_subject_lab_lp_last
+    d.mri_status,
+    d.mri_protocol_title,
+    d.scanned_date AS mri_date_scanned,
+    c.lp_status,
+    c.lp_protocol_title,
+    c.lp_date_extracted,
     f.exam_date AS first_visit_date,
     i.exam_date AS last_visit_date,
     a.demographic_access_to_transportation,
