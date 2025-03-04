@@ -73,7 +73,7 @@ type Participant struct {
 	Moca                                                     NullInt64  `tbl:"tbl_visits" json:"moca"`
 	Mmse                                                     NullInt64  `tbl:"tbl_visits" json:"mmse"`
 	Cdr_glob                                                 NullInt64  `tbl:"tbl_visits" json:"cdr_glob"`
-	Visit_date                                               NullDate   `tbl:"tbl_visits" json:"visit_date"`
+	Visit_date                                               NullString `tbl:"tbl_visits" json:"visit_date"`
 	Lm_date                                                  NullDate   `tbl:"tbl_visits" json:"lm_date"`
 	Lm_immediate_recall                                      NullInt64  `tbl:"tbl_visits" json:"lm_immediate_recall"`
 	Lm_delayed_recall                                        NullInt64  `tbl:"tbl_visits" json:"lm_delayed_recall"`
@@ -81,8 +81,8 @@ type Participant struct {
 	Cs_immediate_recall                                      NullInt64  `tbl:"tbl_visits" json:"cs_immediate_recall"`
 	Cs_delayed_recall                                        NullInt64  `tbl:"tbl_visits" json:"cs_delayed_recall"`
 	Source_protocol                                          NullInt64  `tbl:"tbl_visits" json:"source_protocol"`
-	Subjective_complaint_date                                NullDate   `tbl:"tbl_visits" json:"subjective_complaint_date"`
-	Subjective_complaint                                     NullString `tbl:"tbl_visits" json:"subjective_complaint"`
+	Subjective_complaint_date                                NullDate   `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr"`
+	Subjective_complaint                                     NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
 	Cog_comment                                              NullString `tbl:"tbl_visits" json:"cog_comment"`
 	Moca_mis                                                 NullInt64  `tbl:"tbl_visits" json:"moca_mis"`
 	T_moca                                                   NullInt64  `tbl:"tbl_visits" json:"t_moca"`
