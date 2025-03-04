@@ -9,8 +9,8 @@ BEGIN
     AND TABLE_NAME = 'tbl_visits')) THEN
         UPDATE adrc.tbl_visits AS dest
         SET
-            yr_in_study = src.yrinstudy,
-            uds_yr = src."UDSyr",
+            yr_in_study = COALESCE(src.yrinstudy, 0),
+            uds_yr = COALESCE(src."UDSyr", 0),
             exam_date = src."Exam",
             visit_coordinator = src.visit_nurse,
             neuro_date = src."Neuro",
