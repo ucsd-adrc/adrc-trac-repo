@@ -55,7 +55,7 @@ type SubjectRegistry struct {
 	SympathyLetterDateSent                      NullDate   `tbl:"tbl_subject" json:"sympathy_letter_date_sent" validate:"omitempty"`
 	ProcedureAgreeBodyDonation                  NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_body_donation" validate:"omitempty"`
 	PathID                                      NullString `tbl:"tbl_subject" json:"path_id" validate:"omitempty"`
-	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy"`
+	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy" validate:"omitempty"`
 	DeathAutopsyNotes                           NullString `tbl:"tbl_subject" json:"death_autopsy_notes" validate:"omitempty"`
 	DemographicLastAgreementUpdateDate          NullDate   `tbl:"tbl_subject" json:"demographic_last_agreement_update_date" validate:"omitempty"`
 	// ConsentRegistryOnFile NullString `json:"consent_registry_on_file"`
