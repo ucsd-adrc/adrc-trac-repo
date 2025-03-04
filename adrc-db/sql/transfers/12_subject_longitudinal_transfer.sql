@@ -7,7 +7,6 @@ SET
     demographic_procedure_agree_lumbar_puncture_signed = subject_demographic_procedure_agree_lumbar_puncture_signed,
     wants_diagnosis = subject_wants_diagnosis,
     wants_neuropsych = subject_wants_neuropsych,
-    wants_biomarker = subject_wants_biomarker,
     feedback_to = subject_feedback_to,
     feedback_by_email = subject_feedback_by_email,
     release_records_signed = subject_release_records_signed,
