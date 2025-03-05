@@ -7,7 +7,6 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -18,52 +17,40 @@ const createBySubjectCognitive = "test_SubjectCognitiveHandler"
 
 var initSubjectCognitives = []domain.SubjectCognitive{
 	{
-		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
-		Moca:                     		domain.NewNullInt64(22),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2022"),
+		Moca:                         domain.NewNullInt64(22),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 	{
-		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
-		Moca:                     		domain.NewNullInt64(21),
-		Ms_brainscan:              		domain.NewNullString("No"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2021"),
+		Moca:                         domain.NewNullInt64(21),
+		Ms_brainscan:                 domain.NewNullString("No"),
 	},
 	{
-		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
-		Moca:                     		domain.NewNullInt64(25),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2020"),
+		Moca:                         domain.NewNullInt64(25),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 }
 
 var expectedSubjectCognitives = []domain.SubjectCognitive{
 	{
-		ID:                       		1,
-		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
-		Moca:                     		domain.NewNullInt64(22),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		ID:                           1,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2022"),
+		Moca:                         domain.NewNullInt64(22),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 	{
-		ID:                       		2,
-		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
-		Moca:                     		domain.NewNullInt64(21),
-		Ms_brainscan:              		domain.NewNullString("No"),
+		ID:                           2,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2021"),
+		Moca:                         domain.NewNullInt64(21),
+		Ms_brainscan:                 domain.NewNullString("No"),
 	},
 	{
-		ID:                       		3,
-		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
-		Moca:                     		domain.NewNullInt64(25),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		ID:                           3,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2020"),
+		Moca:                         domain.NewNullInt64(25),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 }
 

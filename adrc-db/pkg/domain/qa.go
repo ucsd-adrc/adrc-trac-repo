@@ -31,8 +31,6 @@ type QrySubjectsContactsList struct {
 	AdrcID                    NullInt64  `json:"adrc_long_id"`
 	Email                     NullString `json:"email_primary"`
 	ID                        int64      `json:"id"`
-	CreateDate                NullDate   `json:"create_date"`
-	CreateBy                  NullString `json:"create_by"`
 	SubjectID                 int64      `json:"subject_id"`
 	ContactType               NullString `json:"contact_type"`
 	RelationshipWithSubject   NullString `json:"relationship_with_subject"`

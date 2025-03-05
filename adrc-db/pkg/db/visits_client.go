@@ -12,8 +12,6 @@ const visitsTablename = `tbl_visits`
 const visitsSelectClause = `
 SELECT
     id,
-    create_date,
-    create_by,
     subject_id,
     COALESCE(yr_in_study, 0)                AS yr_in_study,
     COALESCE(uds_yr, 0)                     AS uds_yr,
