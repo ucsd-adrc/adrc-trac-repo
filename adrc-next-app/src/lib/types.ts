@@ -424,7 +424,7 @@ export const DefaultSubjectRegistry = {
   autopsy_letter_date_sent: "",
   sympathy_letter_date_sent: "",
   demographic_procedure_agree_body_donation: "",
-  path_id: "",
+  path_key: "",
   non_adc_autopsy: false,
   death_autopsy_notes: "",
   demographic_last_agreement_update_date: "",
@@ -1165,11 +1165,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => {},
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {

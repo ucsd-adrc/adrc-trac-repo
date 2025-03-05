@@ -20,7 +20,7 @@ type SubjectRegistry struct {
 	StudyPartnerADRCLONGID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrc_long_id" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver" validate:"omitempty"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
-	SurrogateDate                               NullDate `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
+	SurrogateDate                               NullDate   `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
 	SurrogateName                               NullString `tbl:"tbl_subject" json:"surrogate_name" validate:"omitempty"`
 	ConsentHomebound                            NullBool   `tbl:"tbl_subject" json:"consents_homebound"`
 	AccessToTransportation                      NullBool   `tbl:"tbl_subject" json:"demographic_access_to_transportation"`
@@ -54,7 +54,7 @@ type SubjectRegistry struct {
 	AutopsyLetterDateSent                       NullDate   `tbl:"tbl_subject" json:"autopsy_letter_date_sent" validate:"omitempty"`
 	SympathyLetterDateSent                      NullDate   `tbl:"tbl_subject" json:"sympathy_letter_date_sent" validate:"omitempty"`
 	ProcedureAgreeBodyDonation                  NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_body_donation" validate:"omitempty"`
-	PathID                                      NullString `tbl:"tbl_subject" json:"path_id" validate:"omitempty"`
+	PathKey                                     NullString `tbl:"tbl_subject" json:"path_key" validate:"omitempty"`
 	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy"`
 	DeathAutopsyNotes                           NullString `tbl:"tbl_subject" json:"death_autopsy_notes" validate:"omitempty"`
 	DemographicLastAgreementUpdateDate          NullDate   `tbl:"tbl_subject" json:"demographic_last_agreement_update_date" validate:"omitempty"`
