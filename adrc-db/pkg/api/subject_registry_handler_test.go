@@ -251,7 +251,6 @@ func TestSubjectRegistryHandler_PostSubjectRegistry(t *testing.T) {
 
 				subjectClient := db.NewSubjectClient(testMgr.dbClient)
 				subjID, err = subjectClient.Create(domain.Subject{
-					CreateBy:  "tester",
 					FirstName: "SubjectRegistryHandlerPost",
 					LastName:  "Test",
 				})

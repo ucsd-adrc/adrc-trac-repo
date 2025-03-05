@@ -36,8 +36,6 @@ export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export const DefaultSubjectData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -53,7 +51,6 @@ export type SubjectData = typeof DefaultSubjectData;
 
 export const DefaultSubjectInsertData = {
   id: 0,
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -63,8 +60,6 @@ export type SubjectInsertData = typeof DefaultSubjectInsertData;
 
 export const DefaultRecruitmentInfoData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 1,
   referral_source_combo: "",
   referral_is_nonprof_combo: "",
@@ -201,10 +196,10 @@ export const DefaultProtocolInfoData = {
   funding_start_date: "",
   funding_end_date: "",
   grant_key: "",
-  ucsd_IRB_key: "",
-  ucsd_IRB_initial_approval_date: "",
-  ucsd_IRB_current_approval_date: "",
-  ucsd_IRB_expire_date: "",
+  ucsd_irb_key: "",
+  ucsd_irb_initial_approval_date: "",
+  ucsd_irb_current_approval_date: "",
+  ucsd_irb_expire_date: "",
   start_date: "",
   end_date: "",
   enrollment_start_date: "",
@@ -248,8 +243,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 export const DefaultStaffData = {
   create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -506,8 +499,6 @@ export type VisitsData = typeof DefaultVisitsData;
 export const DefaultStaffInfoData = {
   // create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -701,8 +692,8 @@ export const DefaultParticipantReportData = {
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
   source_protocol: "",
-  subjective_complaint_date: "",
-  subjective_complaint: "",
+  contact_memory_prob_onset_yr: "",
+  contact_memory_prob: "",
   adrc_diagnosis: "",
   cog_comment: "",
   moca_mis: 0,
@@ -899,8 +890,6 @@ export const DefaultSubjectsContactsList = {
   adrc_long_id: "",
   email_primary: "",
   id: "",
-  create_date: "",
-  create_by: "",
   subject_id: "",
   contact_type: "",
   relationship_with_subject: "",

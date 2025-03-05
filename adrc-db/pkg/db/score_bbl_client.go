@@ -12,8 +12,6 @@ const scoreBblTablename = `tbl_visits`
 const scoreBblSelectClause = `
 SELECT
 	id,
-	create_date,
-	create_by,
 	subject_id,
 	yr_in_study,
 	mmse_date,
