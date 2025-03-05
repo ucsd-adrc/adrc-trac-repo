@@ -1,25 +1,18 @@
 CREATE OR REPLACE VIEW adrc.qry_cohort_call_only AS
 SELECT
-    adrc.tbl_subject.id,
-    adrc.tbl_subject.subject_status,
-    adrc.tbl_subject.consent_registry_on_file,
-    adrc.tbl_subject.status_of_registry_protocol,
-    adrc.tbl_subject.hispanic,
-    adrc.tbl_subject.demographic_language_1,
-    adrc.tbl_subject.demographic_language_1_degree,
-    adrc.tbl_subject.demographic_language_2,
-    adrc.tbl_subject.demographic_language_2_degree
-FROM adrc.tbl_subject
-RIGHT JOIN adrc.qry_no_email
-    ON adrc.tbl_subject.id = adrc.qry_no_email.subject_id
-WHERE (
-    adrc.tbl_subject.status_of_registry_protocol <> 'No'
-    OR adrc.tbl_subject.status_of_registry_protocol IS NULL
-)
-AND (
+    a.id,
+    a.subject_status,
+    a.hispanic,
+    a.demographic_language_1,
+    a.demographic_language_1_degree,
+    a.demographic_language_2,
+    a.demographic_language_2_degree
+FROM adrc.qry_protocol_long_status AS a
+RIGHT JOIN adrc.qry_no_email AS b
+    ON a.id = b.subject_id
+WHERE
     (
-        adrc.tbl_subject.subject_status <> 'Active'
-        AND adrc.tbl_subject.subject_status <> 'Deceased'
+        a.subject_status <> 'ENROLLED/CONSENTED'
+        AND a.subject_status <> 'POST-CONSENT-DIED'
     )
-    OR adrc.tbl_subject.subject_status IS NULL
-);
+    OR a.subject_status IS NULL;
