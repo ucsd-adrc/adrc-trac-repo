@@ -6,8 +6,8 @@ WITH filtered AS (
     WHERE
         sr.protocol_id <> 55
         AND (
-            sr.subject_referred_status_combo = 'Completed'
-            OR sr.subject_referred_status_date = 'Enrolled'
+            sr.subject_referred_status_combo = 'POST-CONSENT-COMPLETED'
+            OR sr.subject_referred_status_combo = 'ENROLLED/CONSENTED'
         )
 )
 
@@ -18,6 +18,5 @@ SELECT DISTINCT ON (filtered.subject_id)
     filtered.protocol_id
 FROM filtered
 ORDER BY
-    filtered.subject_id,
-    filtered.subject_rec_id DESC,
+    filtered.subject_id DESC,
     filtered.subject_referred_status_date DESC;
