@@ -327,22 +327,22 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
 });
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
-  is_homebound,
-  is_notransportation,
-  is_agree_to_release_address,
+  consents_homebound,
+  demographic_access_to_transportation,
+  demographic_agree_to_release_address_to_driver,
 }: {
-  is_homebound: boolean;
-  is_notransportation: boolean;
-  is_agree_to_release_address: boolean;
+  consents_homebound: boolean;
+  demographic_access_to_transportation: boolean;
+  demographic_agree_to_release_address_to_driver: boolean;
 }) => ({
-  is_homebound: { label: "Homebound", checked: is_homebound },
-  is_notransportation: {
+  consents_homebound: { label: "Homebound", checked: consents_homebound },
+  demographic_access_to_transportation: {
     label: "No Transportation",
-    checked: is_notransportation,
+    checked: demographic_access_to_transportation,
   },
-  is_agree_to_release_address: {
+  demographic_agree_to_release_address_to_driver: {
     label: "Agree to release address to driver",
-    checked: is_agree_to_release_address,
+    checked: demographic_agree_to_release_address_to_driver,
   },
 });
 

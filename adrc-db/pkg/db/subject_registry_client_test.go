@@ -232,7 +232,6 @@ func TestSubjectRegistryClient_Create(t *testing.T) {
 			// first create an unbinded entry in tbl_subject
 			subjectClient := db.NewSubjectClient(testMgr.dbClient)
 			subjID, err := subjectClient.Create(domain.Subject{
-				CreateBy:  "tester",
 				FirstName: "SubjectRegistryClientCreate",
 				LastName:  "Test",
 			})

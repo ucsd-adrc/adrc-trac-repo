@@ -209,12 +209,10 @@ export default function FinalizeContact() {
   const convertForAPI = (data: StaffInfoData) => {
     return {
       ...data,
-      create_by: adUserName,
       outreach_visit_date: toRFC3339(data.outreach_visit_date),
       inactive_date: toRFC3339(data.inactive_date),
     };
   };
-
 
   const handleSubmit = async () => {
     const validationErrors = validateFields();
@@ -333,7 +331,7 @@ export default function FinalizeContact() {
           leftFields={leftFields}
           rightFields={rightFields}
           welcomeHeader={welcomeHeader}
-          dataID={1} 
+          dataID={1}
           staffHeader
         />
       </div>
@@ -673,9 +671,13 @@ export default function FinalizeContact() {
                   </div>
                 </div>
                 <div className="flex justify-end">
-                <button type="button" onClick={handleSubmit} className="rounded bg-blue-500 px-4 py-2 mt-4 text-white">
-                  Submit
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    className="mt-4 rounded bg-blue-500 px-4 py-2 text-white"
+                  >
+                    Submit
+                  </button>
                 </div>
                 <div className="mt-4 space-y-2">
                   {errors.emailPrimary && (
