@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navigator from "@/components/ui/navigator";
 import FormField from "@/components/ui/formfield";
 import { HeaderComponent } from "@/components/ui/Header";
-import { ALLOWED_SUBJECT_TABS, ENDPOINTS, QUALTRICS_URL, SUBJECT_TABS_WIP_MAP } from "@/app/constants";
+import { ALLOWED_SUBJECT_TABS, ENDPOINTS, SURVEY_LINK, SUBJECT_TABS_WIP_MAP } from "@/app/constants";
 import { Demographics } from "./(demographics)/Demographics";
 import { Contacts } from "./(contacts)/contacts";
 import { Recruitments } from "./(recruitments)/recruitments";
@@ -31,6 +31,7 @@ import { Longitudinal } from "./(longitudinal)/Longitudinal";
 import { DefaultTab } from "@/components/ui/DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
+import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
 
 function Header({
   currIndex,
@@ -57,8 +58,7 @@ function Header({
               value={subjectName}
               label={
                 //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                // subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
-                ""
+                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
               }
             />
           );
@@ -120,9 +120,14 @@ function Header({
           />
           {subjectDataList}
         </div>
-        <div className="w-1/4">
-          <button className="btn btn-padding w-fit text-sm">Add New Participant</button>
+        <div className="">
+          <button className="btn btn-padding w-fit text-sm">
+            <Link target="_blank" href={SURVEY_LINK}>
+              Add New Participant
+            </Link>
+          </button>
         </div>
+        <ImportRedcapButton btnStyle="btn btn-padding w-fit text-sm" />
       </div>
     </div>
   );
@@ -170,7 +175,7 @@ function Header({
           />
         </div>
         <div id="initsCol" className="flex-1 space-y-1">
-          {/* <FormField
+          <FormField
             key={currSubject.initials}
             inputType="text"
             labelName="initials"
@@ -181,7 +186,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
-          /> */}
+          />
         </div>
       </div>
       <div className="w-1/4">
@@ -196,12 +201,12 @@ function Header({
         <FormField
           readOnly
           inputType="number"
-          labelName="registry_id"
+          labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
-          defaultValue={currSubject.registry_id}
+          defaultValue={currSubject.id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -239,7 +244,7 @@ function Header({
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles="text-sm"
           className="grid flex-1 gap-1"
-          defaultValue={currSubject.long_id}
+          defaultValue={currSubject.adrc_long_id}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -305,7 +310,7 @@ export function Subjects({
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
-      // data.initials = getInitials(data);
+      data.initials = getInitials(data);
     },
     setSubjectList,
   );

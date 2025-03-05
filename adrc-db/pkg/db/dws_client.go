@@ -2,8 +2,10 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const subjectLabLPLastViewname = `qry_subject_lab_lp_last`
@@ -34,7 +36,12 @@ SELECT
   A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
   A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
   A.demographic_procedure_consent_autopsy AS consent_autopsy,
-  A.subject_status AS status, 
+  (
+    SELECT i.subject_referred_status_combo
+    FROM %s AS i
+    WHERE a.id = i.subject_id
+    AND i.protocol_id = 55
+  ) AS status, 
   A.subject_status_description AS status_description, 
   C.lp_date_extracted AS last_lp,
   C.lp_protocol_title,
@@ -58,22 +65,34 @@ WHERE
   A.id = $1
 ORDER BY 
   A.id;
-`, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+`, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
 
 type dwsClient struct {
 	DBClient domain.DBAccessor
 }
 
-func NewDwsClient(msc domain.DBAccessor) domain.DWSAccessor {
+func NewDWSClient(msc domain.DBAccessor) domain.DWSAccessor {
 	return dwsClient{
 		DBClient: msc,
 	}
 }
 
 func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
+	logger.DBLogger.Info("Start", "service", "dwsClient", "function", "dwsClient.ReadByID")
+
 	dws := domain.DWS{}
 
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"dws", &dws,
+			"dwsQueryByID", dwsQueryByID,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.ReadByID")
 
 	return dws, err
 }
@@ -81,13 +100,25 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 var query = `
 SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
 FROM tbl_subject_referred
-WHERE (subject_referred_status_combo = 'Enrolled' OR subject_referred_status_combo = 'Completed') AND protocol_id = $1
+WHERE (subject_referred_status_combo = 'ENROLLED/CONSENTED' OR subject_referred_status_combo = 'POST-CONSENT-COMPLETED') AND subject_id = $1
 `
 
 func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferred, error) {
+	logger.DBLogger.Info("Start", "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
+
 	sub_dws := []domain.DWSSubjectReferred{}
 
 	err := c.DBClient.DB().Select(&sub_dws, query, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"sub_dws", &sub_dws,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
+	}
+
+	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
 
 	return sub_dws, err
 }

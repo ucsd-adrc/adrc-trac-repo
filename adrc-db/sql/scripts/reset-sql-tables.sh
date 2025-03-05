@@ -66,6 +66,7 @@ if [ "$skipADRC" = false ] ; then
 
     $exec -file $script_dir/drop-users.sql
     $exec -file $script_dir/drop-roles.sql
+    $exec -file $script_dir/drop-groups.sql
 fi
 
 if [ "$dump" = true ] ; then
@@ -83,6 +84,9 @@ if [ "$skipADRC" = false ] ; then
         if [[ ! $(basename $file) =~ db|\.sh$ ]]; then 
             echo -e "\n$(basename $file)"
             $exec -file $file 
+            if [ $? -eq 1 ]; then
+                exit 1
+            fi
         fi 
     done 
 fi 
@@ -91,6 +95,9 @@ if [ "$skipTransfer" = false ] ; then
     for file in $script_dir/../transfers/*; do 
         echo -e "\n$(basename $file)"
         $exec -file $file 
+        if [ $? -eq 1 ]; then
+            exit 1
+        fi
     done 
 fi 
 

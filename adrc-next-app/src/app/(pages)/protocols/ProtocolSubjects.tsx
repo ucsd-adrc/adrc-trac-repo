@@ -12,16 +12,17 @@ import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
+import { useData } from "@/contexts/DataContext";
 
 export function ProtocolSubjects({
   protocol_id,
   currProtocol,
-  subjectList,
+  subjectListFromPage,
   staffList,
 }: {
   protocol_id: number;
   currProtocol: ProtocolData;
-  subjectList: SubjectData[];
+  subjectListFromPage: SubjectData[];
   staffList: StaffData[];
 }) {
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
@@ -34,6 +35,7 @@ export function ProtocolSubjects({
 
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
+  const { setSubjectList, subjectList } = useData();
 
   useEffect(() => {
     setProtocolId(protocol_id);
@@ -162,7 +164,7 @@ export function ProtocolSubjects({
           initialData={tableData}
           defaultData={SubjectAssignedData}
           endpoint={ENDPOINTS.subject_referred}
-          subjectID={protocol_id}
+          protocolID={protocol_id}
           componentParams={{
             ...popupParams,
             subjectList: subjectList,

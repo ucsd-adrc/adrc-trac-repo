@@ -2,16 +2,16 @@ package db
 
 import (
 	"fmt"
+	"log/slog"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
+	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
 const visitsTablename = `tbl_visits`
 const visitsSelectClause = `
 SELECT
     id,
-    create_date,
-    create_by,
     subject_id,
     COALESCE(yr_in_study, 0)                AS yr_in_study,
     COALESCE(uds_yr, 0)                     AS uds_yr,
@@ -58,15 +58,29 @@ type visitsClient struct {
 }
 
 func (client visitsClient) readByID(id int64) (domain.Visits, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.readByID")
+
 	visits := domain.Visits{}
 
 	err := client.DBClient.DB().Get(&visits, visitsQueryByID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on visitsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"visits", &visits,
+			"visitsQueryByID", visitsQueryByID,
+			"id", id), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.readByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.readByID")
 
 	return visits, err
 }
 
 // Create implements domain.MedRecordAccessor.
 func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.Create")
+
 	var id int64
 	emptyVisits := domain.Visits{}
 	tx := client.DBClient.DB().MustBegin()
@@ -74,30 +88,64 @@ func (client visitsClient) Create(visits domain.Visits) (domain.Visits, error) {
 	query := CreateInsertQuery(visitsTablename, visits)
 	namedStmt, err := tx.PrepareNamed(query)
 	if err != nil {
+		logger.DBLogger.Error("Error on PrepareNamed", slog.Group(
+			"params",
+			"query", query), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create error w/ PrepareNamed for [%s] : %s", query, err)
 	}
 
 	if err := namedStmt.Get(&id, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+			logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
+
 			return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("Commit transaction error", "error", commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Create")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
+
 		return emptyVisits, fmt.Errorf("visitsClient.Create commit transaction error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Create")
 
 	return client.readByID(id)
 }
 
 // Delete implements domain.MedRecordAccessor.
 func (client visitsClient) DeleteByID(id int64) error {
-	return client.DBClient.DeleteByID(id, visitsTablename)
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.DeleteByID")
+
+	err := client.DBClient.DeleteByID(id, visitsTablename)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on visitsClient.DBClient.DeleteByID()", slog.Group(
+			"params",
+			"id", id,
+			"visitsTablename", visitsTablename), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.DeleteByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.DeleteByID")
+
+	return err
 }
 
 func (client visitsClient) Update(id int64, visits domain.Visits, fields []string) (domain.Visits, error) {
+
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.Update")
+
 	if len(fields) == 0 {
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
+
 		return client.readByID(id)
 	}
 
@@ -109,14 +157,25 @@ func (client visitsClient) Update(id int64, visits domain.Visits, fields []strin
 	visits.ID = id
 	if _, err := tx.NamedExec(query, visits); err != nil {
 		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on visits! Unable to rollback", "error", rollbackErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+			logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
+
 			return emptyVisits, fmt.Errorf("UPDATE critical error on visits! Unable to rolback, error: %s", rollbackErr)
 		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", visitsTablename), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
+
 		return emptyVisits, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", visitsTablename, err)
 	}
 
 	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on visits! Unable to complete transactions", "error", commitErr.Error(), "service", "visitsClient", "function", "visitsClient.Update")
+		logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
+
 		return emptyVisits, fmt.Errorf("UPDATE failure on visits! Unable to complete transactions, error: %s", commitErr)
 	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.Update")
 
 	return client.readByID(id)
 }
@@ -126,9 +185,21 @@ func (client visitsClient) Update(id int64, visits domain.Visits, fields []strin
 // Return result as either single entry in array or empty array.
 // Return error if query is unsuccessful.
 func (client visitsClient) ReadBySubjectID(subjId int64) ([]domain.Visits, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.ReadBySubjectID")
+
 	visits := []domain.Visits{}
 
 	err := client.DBClient.DB().Select(&visits, visitsQueryBySubjectID, subjId)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on visitsClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"visits", &visits,
+			"visitsQueryBySubjectID", visitsQueryBySubjectID,
+			"subjId", subjId), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.ReadBySubjectID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.ReadBySubjectID")
 
 	return visits, err
 }
@@ -140,17 +211,39 @@ func NewVisitsClient(msc domain.DBAccessor) domain.VisitsAccessor {
 }
 
 func (client visitsClient) GetTableCount() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.GetTableCount")
+
 	var count int64
 
 	err := client.DBClient.DB().Get(&count, visitsQueryCount)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on visitsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"count", &count,
+			"visitsQueryCount", visitsQueryCount), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.GetTableCount")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.GetTableCount")
 
 	return count, err
 }
 
 func (client visitsClient) GetMaxID() (int64, error) {
+	logger.DBLogger.Info("Start", "service", "visitsClient", "function", "visitsClient.GetMaxID")
+
 	var id int64
 
 	err := client.DBClient.DB().Get(&id, visitsQueryMaxID)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on visitsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"id", &id,
+			"visitsQueryMaxID", visitsQueryMaxID), "error", err.Error(), "service", "visitsClient", "function", "visitsClient.GetMaxID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "visitsClient", "function", "visitsClient.GetMaxID")
 
 	return id, err
 }
