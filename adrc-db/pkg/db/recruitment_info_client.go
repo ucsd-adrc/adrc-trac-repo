@@ -13,8 +13,6 @@ const recruitmentInfoTablename = `tbl_recruitment`
 const recruitmentInfoSelectClause = `
 SELECT
     id                                              AS id,
-	create_date                                     AS create_date,
-	create_by                                       AS create_by,
     subject_id                                      AS subject_id,
 		COALESCE(referral_source_combo, '')							AS referral_source_combo,
     COALESCE(referral_is_nonprof_combo, '')         AS referral_is_nonprof_combo,

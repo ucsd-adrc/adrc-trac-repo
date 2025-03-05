@@ -11,7 +11,7 @@ export const ProtocolPopUp: React.FC<{
   rowData: ProtoAssignedData;
   protocolDropdown: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData, protocolDropdown }) => {
+}> = ({ changeHandler, rowData, protocolDropdown, rowID }) => {
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   if (rowData.subject_referred_status_combo === "") {
@@ -33,6 +33,7 @@ export const ProtocolPopUp: React.FC<{
               onChange={changeHandler}
               className="flex items-center"
               byID
+              disabled={Boolean(rowID)}
             />
           </div>
           <div className="flex items-center">

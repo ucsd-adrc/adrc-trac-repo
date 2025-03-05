@@ -12,8 +12,6 @@ const contactsTablename = `tbl_subject_contacts`
 const contactsSelectClause = `
 SELECT
 	id,
-	create_date,
-	create_by,
 	A.subject_id,
 	contact_type,
 	relationship_with_subject,
