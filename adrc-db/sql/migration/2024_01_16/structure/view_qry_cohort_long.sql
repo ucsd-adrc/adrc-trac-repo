@@ -1,13 +1,12 @@
 CREATE OR REPLACE VIEW adrc.qry_cohort_long AS
 SELECT
-    id,
-    subject_status,
-    status_of_registry_protocol,
-    hispanic,
-    adrc.tbl_subject.demographic_language_1,
-    adrc.tbl_subject.demographic_language_1_degree,
-    adrc.tbl_subject.demographic_language_2,
-    adrc.tbl_subject.demographic_language_2_degree,
-    regtry_id
-FROM adrc.tbl_subject
-WHERE subject_status = 'Active';
+    a.id,
+    a.subject_status,
+    a.hispanic,
+    a.demographic_language_1,
+    a.demographic_language_1_degree,
+    a.demographic_language_2,
+    a.demographic_language_2_degree,
+    a.regtry_id
+FROM adrc.qry_protocol_long_status AS a
+WHERE a.subject_status = 'ENROLLED/CONSENTED';
