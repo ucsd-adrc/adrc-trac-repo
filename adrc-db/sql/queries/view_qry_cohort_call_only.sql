@@ -9,7 +9,7 @@ SELECT
     a.demographic_language_2_degree
 FROM adrc.qry_protocol_long_status AS a
 RIGHT JOIN adrc.qry_no_email AS b
-    ON a.id = b.subject_id
+    ON a.id = b.id
 WHERE
     (
         a.subject_status <> 'ENROLLED/CONSENTED'

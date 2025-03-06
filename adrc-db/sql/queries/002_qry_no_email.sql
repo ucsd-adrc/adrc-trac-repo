@@ -4,4 +4,4 @@ SELECT
 FROM adrc.qry_protocol_long_status AS a
 LEFT JOIN adrc.qry_emailing_list_no_lang AS b
     ON a.id = b.subject_id
-WHERE b.email_address IS NULL;
+WHERE b.email_primary IS NULL;
