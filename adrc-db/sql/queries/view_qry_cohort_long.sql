@@ -7,6 +7,6 @@ SELECT
     a.demographic_language_1_degree,
     a.demographic_language_2,
     a.demographic_language_2_degree,
-    a.regtry_id
+    a.adrc_long_id
 FROM adrc.qry_protocol_long_status AS a
 WHERE a.subject_status = 'ENROLLED/CONSENTED';
