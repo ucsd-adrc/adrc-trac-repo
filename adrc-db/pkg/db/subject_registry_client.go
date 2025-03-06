@@ -58,7 +58,7 @@ SELECT
 	A.autopsy_letter_date_sent,
 	A.sympathy_letter_date_sent,
 	A.demographic_procedure_agree_body_donation,
-	A.path_id,
+	A.path_key,
 	A.non_adc_autopsy,
 	A.death_autopsy_notes,
 	A.demographic_last_agreement_update_date
