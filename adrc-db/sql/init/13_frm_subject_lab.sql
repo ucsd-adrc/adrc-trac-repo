@@ -40,7 +40,7 @@ CREATE TABLE adrc.tbl_subject_lab_lp (
     scheduled_date DATE,
     extracted_date DATE,
     adrc_visit INTEGER,
-    ccs_extracted FLOAT,
+    ccs_extracted INTEGER,
     csf_sid VARCHAR(255),
     analyzed VARCHAR(255),
     ncrad_collected_date DATE,
