@@ -23,7 +23,7 @@ WITH C AS (
 	FROM
 		adrc.tbl_visits
 	WHERE
-        uds_yr IS NOT NULL
+        uds_yr IS NOT NULL AND exam_date IS NOT NULL
 ), 
 D AS (
 	SELECT A.id, 
