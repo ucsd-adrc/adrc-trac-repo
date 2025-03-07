@@ -186,6 +186,7 @@ function Header({
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
+            readOnly
           />
         </div>
       </div>
@@ -306,7 +307,7 @@ export function Subjects({
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
     currSubject,
-    subjectlist,
+    subjectList,
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {

@@ -24,7 +24,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
   useEffect(() => {
     (async () => {
-      const regInfo = await getDataByID(subjectID, ENDPOINTS.subject_registry, {
+      const regInfo = await getDataByID<SubjectRegistryData>(subjectID, ENDPOINTS.subject_registry, {
         ...DefaultSubjectRegistry,
         id: subjectID,
       });
@@ -80,15 +80,16 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             <div className="mr-5 flex items-center justify-center">
               <FormField
                 inputType="checkbox"
-                labelName="status_of_registry_protocol"
+                labelName=""
                 labelPrompt=""
                 inputStyles="text-sm"
                 checkOptionsMap={CHECK_STATUS_REGISTRY_MAP({
-                  is_homebound: registryData.consents_homebound,
-                  is_notransportation: registryData.demographic_access_to_transportation,
-                  is_agree_to_release_address: registryData.demographic_agree_to_release_address_to_driver,
+                  consents_homebound: registryData.consents_homebound,
+                  demographic_access_to_transportation: registryData.demographic_access_to_transportation,
+                  demographic_agree_to_release_address_to_driver:
+                    registryData.demographic_agree_to_release_address_to_driver,
                 })}
-                className=" flex-row"
+                className="flex-row"
                 onChange={changeHandler}
               />
             </div>

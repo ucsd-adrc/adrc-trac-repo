@@ -441,3 +441,28 @@ func (na NullStringArr) Value() (driver.Value, error) {
 func NewNullStringArr(a []string) NullStringArr {
 	return NullStringArr{Arr: a, Valid: true}
 }
+
+type NullFloat64 struct {
+	sql.NullFloat64
+}
+
+func (nf NullFloat64) MarshalJSON() ([]byte, error) {
+	if nf.Valid {
+		return json.Marshal(nf.Float64)
+	}
+	return json.Marshal(0.0)
+}
+
+func (nf *NullFloat64) UnmarshalJSON(data []byte) error {
+	var f float64
+	if err := json.Unmarshal(data, &f); err != nil {
+		return err
+	}
+	nf.Valid = true
+	nf.Float64 = f
+	return nil
+}
+
+func NewNullFloat64(f float64) NullFloat64 {
+	return NullFloat64{sql.NullFloat64{Float64: f, Valid: true}}
+}
