@@ -1,3 +1,4 @@
+CREATE OR REPLACE VIEW adrc.qry_emailing_list_active_no_lang AS
 SELECT DISTINCT ON (b.email_primary)
     b.email_primary,
     a.id AS subject_id,
