@@ -15,6 +15,7 @@ type Longitudinal struct {
 	Demographic_procedure_agree_lumbar_puncture_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
 	Wants_diagnosis                                    NullString `tbl:"tbl_subject" json:"wants_diagnosis"`
 	Wants_neuropsych                                   NullString `tbl:"tbl_subject" json:"wants_neuropsych"`
+	Wants_biomarker                                    NullString `tbl:"tbl_subject" json:"wants_biomarker"`
 	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
 	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
 	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`

@@ -97,7 +97,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         <div className="flex flex-row flex-wrap gap-5">
           <Dropdown
             labelName="demographic_consent_version"
-            labelPrompt="Longitude Consent Version:"
+            labelPrompt="Longitudinal Consent Version:"
             labelStyles="w-fit text-sm pr-2"
             datalist={ENUM_COMBOS.combo_subject_consent_version}
             defaultValue={subjectLongitudinal["demographic_consent_version"]}
@@ -173,6 +173,16 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
               labelStyles="w-[13rem] text-sm pr-3"
               datalist={ENUM_COMBOS.combo_yes_no_maybe}
               defaultValue={subjectLongitudinal["wants_neuropsych"]}
+              inputStyles="text-sm border shadow-sm"
+              onChange={changeHandler}
+              className="flex flex-1"
+            />
+            <Dropdown
+              labelName="wants_biomarker"
+              labelPrompt="Participant wants to know biomarker results:"
+              labelStyles="w-[13rem] text-sm pr-3"
+              datalist={ENUM_COMBOS.combo_yes_no_maybe}
+              defaultValue={subjectLongitudinal["wants_biomarker"]}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
               className="flex flex-1"
