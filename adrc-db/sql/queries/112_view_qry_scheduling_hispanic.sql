@@ -1,10 +1,4 @@
 CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
-    WITH longitudinal_protocol_participants AS (
-        SELECT *
-        FROM adrc.tbl_subject_referred
-        WHERE protocol_id = 55 AND subject_referred_status_combo = 'ENROLLED/CONSENTED'
-    )
-
     SELECT
         a.id AS subject_rec_id,
         a.adrc_long_id,
@@ -34,10 +28,10 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
         a.dob,
         extract(YEAR FROM age(current_date, a.dob)) AS "Currentage",
         55 AS protocol_id,
-        g.subject_referred_status_combo,
+        a.subject_status,
         e.nurse AS "MaxOfNurse"
     FROM
-        adrc.tbl_subject AS a
+        adrc.qry_protocol_long_status AS a
     LEFT JOIN adrc.qry_subject_contacts_subjects AS b
         ON a.id = b.subject_id
     LEFT JOIN adrc.qry_subject_contacts_informants AS c
@@ -48,10 +42,9 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
         ON a.id = e.subject_id
     LEFT JOIN adrc.qry_first_visit AS f
         ON a.id = f.id
-    JOIN longitudinal_protocol_participants AS g
-        ON a.id = g.subject_id
     WHERE
         (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000)
+        AND a.subject_status = 'ENROLLED/CONSENTED'
     ORDER BY
         date_part('month', f.exam_date)
 );
