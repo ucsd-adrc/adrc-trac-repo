@@ -1,4 +1,3 @@
---gah
 DO
 $$
 BEGIN
@@ -10,7 +9,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject')) THEN
         MERGE INTO adrc.tbl_subject t
         USING (
-            SELECT DISTINCT ON (id)
+            SELECT
                 subject_rec_id AS id,
                 COALESCE(create_date, CURRENT_TIMESTAMP) AS create_date,
                 COALESCE(create_by, '') AS create_by,
