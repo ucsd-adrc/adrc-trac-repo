@@ -31,7 +31,7 @@ BEGIN
         IF (SELECT COUNT(*) FROM temp_multiples) > 0 THEN
             RAISE NOTICE 'migration.tbl_subject_contacts has multiple entries with the same subject_id and contact_type.\n
             Entries will be inserted, but only the first entry created will be displayed.\n
-            (subject_id, contact_type) pairs with multiple matches:';
+            (subject_id, contact_type) pairs with multiple matches:\n';
             FOR items IN SELECT * FROM temp_multiples LOOP
                 RAISE NOTICE 'subject_id: %, contact_type: %, number of matching entries: %\n', quote_ident(items.subject_id), quote_ident(items.contact_type), quote_ident(items.count);
             END LOOP;
@@ -50,7 +50,7 @@ BEGIN
         MERGE INTO adrc.tbl_subject_contacts t
         USING checkedS s
             ON (t.subject_id = s.subject_id AND t.contact_type = s.contact_type)
-        WHEN MATCHED AND (SELECT COUNT(*) FROM checkedS WHERE checkedS.subject_id = s.subject_id AND checked.contact_type = s.contact_type) = 1 THEN
+        WHEN MATCHED AND (SELECT COUNT(*) FROM checkedS WHERE checkedS.subject_id = s.subject_id AND checkedS.contact_type = s.contact_type) = 1 THEN
             UPDATE SET
                 subject_id = s.subject_id,
                 contact_type = s.contact_type
