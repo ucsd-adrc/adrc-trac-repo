@@ -16,14 +16,13 @@ SELECT
     a.drs_date,
     a.drs,
     b.subject_status
-FROM adrc.tbl_visits AS a
-INNER JOIN (
-    adrc.qry_protocol_long_status AS b
-    INNER JOIN adrc.qry_tbl_visits_with_staff_names AS c
-        ON b.id = c.subject_id
-) ON (
-    (b.id = a.subject_id)
-    AND (a.id = c.id)
-)
+FROM qry_protocol_long_status AS b
+INNER JOIN adrc.qry_tbl_visits_with_staff_names AS c
+    ON (
+        (b.id = a.subject_id)
+        AND (a.id = c.id)
+    )
+INNER JOIN adrc.tbl_visits AS a
+    ON b.id = c.subject_id
 WHERE (a.yr_in_study) = 1
 ORDER BY b.adrc_long_id;
