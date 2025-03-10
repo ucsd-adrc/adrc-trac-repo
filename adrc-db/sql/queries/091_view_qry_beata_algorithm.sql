@@ -23,7 +23,7 @@ SELECT
     adrc.qry_transportation_provided.visit_transportation_provided,
     DATE_PART('month', adrc.qry_tbl_visits_with_staff_names.exam_date) AS expr1
 FROM ((((
-        adrc.tbl_subject INNER JOIN adrc.qry_tbl_visits_with_staff_names
+    adrc.tbl_subject INNER JOIN adrc.qry_tbl_visits_with_staff_names
         ON adrc.tbl_subject.id = adrc.qry_tbl_visits_with_staff_names.subject_id
 )
 LEFT JOIN adrc.qry_first_visit ON adrc.tbl_subject.id = qry_first_visit.id)
