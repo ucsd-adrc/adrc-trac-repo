@@ -37,23 +37,21 @@ CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS (
         g.subject_referred_status_combo,
         e.nurse AS "MaxOfNurse"
     FROM
-        (
-                (
-                        (
-                            adrc.tbl_subject a
-                            LEFT JOIN
-                                (
-                                    adrc.qry_subject_contacts_subjects b
-                                    LEFT JOIN adrc.qry_subject_contacts_informants c ON b.subject_id = c.subject_rec_id
-                                )
-                                ON a.id = b.subject_id
-                        )
-                    LEFT JOIN adrc.qry_subject_contacts_nok d ON a.id = d.subject_rec_id
-                )
-            LEFT JOIN adrc.qry_last_visit e ON a.id = e.subject_id
-        )
-    LEFT JOIN adrc.qry_first_visit f ON a.id = f.id
-    JOIN longitudinal_protocol_participants g ON a.id = g.subject_id
-    WHERE (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000)
-    ORDER BY date_part('month', f.exam_date)
+        adrc.tbl_subject AS a
+    LEFT JOIN adrc.qry_subject_contacts_subjects AS b
+        ON a.id = b.subject_id
+    LEFT JOIN adrc.qry_subject_contacts_informants AS c
+        ON a.id = c.subject_rec_id
+    LEFT JOIN adrc.qry_subject_contacts_nok AS d
+        ON a.id = d.subject_rec_id
+    LEFT JOIN adrc.qry_last_visit AS e
+        ON a.id = e.subject_id
+    LEFT JOIN adrc.qry_first_visit AS f
+        ON a.id = f.id
+    JOIN longitudinal_protocol_participants AS g
+        ON a.id = g.subject_id
+    WHERE
+        (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000)
+    ORDER BY
+        date_part('month', f.exam_date)
 );
