@@ -291,6 +291,7 @@ export const PopupWindow: React.FC<{
             className="flex flex-1"
             onBlur={changeHandler}
             defaultValue={rowData.cdr_glob > 0 ? rowData.cdr_glob : ""}
+            step={"any"}
           />
         </div>
       </div>
