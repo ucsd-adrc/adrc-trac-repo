@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW adrc.qry_first_visit AS
 SELECT
-    b.id,
-    b.adrc_long_id,
+    a.id,
+    a.adrc_long_id,
     c.yr_in_study,
     c.exam_date,
     c.nurse_first_name AS nurse,
@@ -9,20 +9,20 @@ SELECT
     c.md_full_name AS md,
     c.psych_date,
     c.psychometrist_first_name AS psychometrist,
-    a.dx_date,
-    a.dx,
-    a.mmse_date,
-    a.mmse,
-    a.drs_date,
-    a.drs,
-    b.subject_status
-FROM qry_protocol_long_status AS b
+    b.dx_date,
+    b.dx,
+    b.mmse_date,
+    b.mmse,
+    b.drs_date,
+    b.drs,
+    a.subject_status
+FROM adrc.qry_protocol_long_status AS a
+INNER JOIN adrc.tbl_visits AS b
+    ON a.id = b.subject_id
 INNER JOIN adrc.qry_tbl_visits_with_staff_names AS c
     ON (
-        (b.id = a.subject_id)
-        AND (a.id = c.id)
+        (b.subject_id = a.id)
+        AND (b.id = c.id)
     )
-INNER JOIN adrc.tbl_visits AS a
-    ON b.id = c.subject_id
-WHERE (a.yr_in_study) = 1
-ORDER BY b.adrc_long_id;
+WHERE (b.yr_in_study) = 1
+ORDER BY a.adrc_long_id;
