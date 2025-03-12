@@ -257,45 +257,32 @@ CREATE OR REPLACE FUNCTION adrc.fn_set_imaging_con()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
-DECLARE
-    con_result VARCHAR(255);
-    tbl_result RECORD;
 BEGIN
-    SELECT *
-    INTO tbl_result
-    FROM adrc.tbl_subject
-    WHERE id = NEW.id;
-
-    con_result :=
+    NEW.demographic_procedure_agree_consent_imaging_con =
     CASE
         WHEN (
-            tbl_result.mri_contraindicat_pacemaker = 'No' AND
-            tbl_result.mri_contraindicat_metalhead = 'No' AND
-            tbl_result.mri_contraindicat_metaleyes = 'No' AND
-            tbl_result.mri_contraindicat_metaldevice = 'No' AND
-            tbl_result.mri_metal_dental = 'No' AND
-            tbl_result.mri_bone_joint_surg = 'No' AND
-            tbl_result.mri_weight_req = 'No' AND
-            tbl_result.mri_claustrophobia = 'No' AND
-            tbl_result.mri_med_prob_laying = 'No' AND
-            tbl_result.mri_iud = 'No' AND
-            tbl_result.mri_surgey_vessels = 'No' AND
-            tbl_result.mri_metal_body = 'No' AND
-            tbl_result.mri_unremove_pierce = 'No' AND
-            tbl_result.mri_cerebrospinal_shunt = 'No' AND
-            tbl_result.mri_tattoo_dyes = 'No' AND
-            tbl_result.mri_prev_surgery = 'No' AND
-            tbl_result.mri_medcon_mri = 'No' AND
-            tbl_result.mri_transdermal_patch = 'No' AND
-            tbl_result.mri_hear_aids_dentures = 'No') THEN 'No'
-        WHEN (tbl_result.mri_contraindicat_pacemaker = 'Yes' OR tbl_result.mri_contraindicat_metaleyes = 'Yes') THEN 'Yes'
+            NEW.mri_contraindicat_pacemaker = 'No' AND
+            NEW.mri_contraindicat_metalhead = 'No' AND
+            NEW.mri_contraindicat_metaleyes = 'No' AND
+            NEW.mri_contraindicat_metaldevice = 'No' AND
+            NEW.mri_metal_dental = 'No' AND
+            NEW.mri_bone_joint_surg = 'No' AND
+            NEW.mri_weight_req = 'No' AND
+            NEW.mri_claustrophobia = 'No' AND
+            NEW.mri_med_prob_laying = 'No' AND
+            NEW.mri_iud = 'No' AND
+            NEW.mri_surgey_vessels = 'No' AND
+            NEW.mri_metal_body = 'No' AND
+            NEW.mri_unremove_pierce = 'No' AND
+            NEW.mri_cerebrospinal_shunt = 'No' AND
+            NEW.mri_tattoo_dyes = 'No' AND
+            NEW.mri_prev_surgery = 'No' AND
+            NEW.mri_medcon_mri = 'No' AND
+            NEW.mri_transdermal_patch = 'No' AND
+            NEW.mri_hear_aids_dentures = 'No') THEN 'No'
+        WHEN (NEW.mri_contraindicat_pacemaker = 'Yes' OR NEW.mri_contraindicat_metaleyes = 'Yes') THEN 'Yes'
         ELSE 'Maybe'
     END;
-
-    UPDATE adrc.tbl_subject
-    SET demographic_procedure_agree_consent_imaging_con = con_result
-    WHERE id = NEW.id;
-
     RETURN NEW;
 END;
 $$;
@@ -304,31 +291,18 @@ CREATE OR REPLACE FUNCTION adrc.fn_set_lp_con()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
-DECLARE
-    con_result VARCHAR(255);
-    tbl_result RECORD;
 BEGIN
-    SELECT *
-    INTO tbl_result
-    FROM adrc.tbl_subject
-    WHERE id = NEW.id;
-
-    con_result :=
+    NEW.demographic_procedure_agree_lumbar_puncture_con :=
     CASE
         WHEN (
-            tbl_result.lp_head_injuries = 'No' AND
-            tbl_result.lp_med_conflcit_clot = 'No' AND
-            tbl_result.lp_disease_conflcit_clot = 'No' AND
-            tbl_result.lp_neurological_problems = 'No' AND
-            tbl_result.lp_allergy_lla = 'No') THEN 'No'
-        WHEN (tbl_result.lp_med_conflcit_clot = 'Yes') THEN 'Yes'
+            NEW.lp_head_injuries = 'No' AND
+            NEW.lp_med_conflcit_clot = 'No' AND
+            NEW.lp_disease_conflcit_clot = 'No' AND
+            NEW.lp_neurological_problems = 'No' AND
+            NEW.lp_allergy_lla = 'No') THEN 'No'
+        WHEN (NEW.lp_med_conflcit_clot = 'Yes') THEN 'Yes'
         ELSE 'Maybe'
     END;
-
-    UPDATE adrc.tbl_subject
-    SET demographic_procedure_agree_lumbar_puncture_con = con_result
-    WHERE id = NEW.id;
-
     RETURN NEW;
 END;
 $$;
@@ -337,31 +311,18 @@ CREATE OR REPLACE FUNCTION adrc.fn_set_pet_con()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
-DECLARE
-    con_result VARCHAR(255);
-    tbl_result RECORD;
 BEGIN
-    SELECT *
-    INTO tbl_result
-    FROM adrc.tbl_subject
-    WHERE id = NEW.id;
-
-    con_result :=
+    NEW.demographic_procedure_agree_consent_pet_imaging_con :=
     CASE
-        WHEN (tbl_result.pet_hist_rad_therapy = 'No' AND tbl_result.pet_recent_pet_scan = 'No') THEN 'No'
+        WHEN (NEW.pet_hist_rad_therapy = 'No' AND NEW.pet_recent_pet_scan = 'No') THEN 'No'
         ELSE 'Maybe'
     END;
-
-    UPDATE adrc.tbl_subject
-    SET demographic_procedure_agree_consent_pet_imaging_con = con_result
-    WHERE id = NEW.id;
-
     RETURN NEW;
 END;
 $$;
 
 CREATE TRIGGER tgr_set_imaging_con
-AFTER INSERT OR UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_metalhead, mri_contraindicat_metaleyes,
+BEFORE INSERT OR UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_metalhead, mri_contraindicat_metaleyes,
 mri_contraindicat_metaldevice, mri_metal_dental, mri_bone_joint_surg, mri_weight_req,
 mri_claustrophobia, mri_med_prob_laying, mri_iud, mri_surgey_vessels, mri_metal_body,
 mri_unremove_pierce, mri_cerebrospinal_shunt, mri_tattoo_dyes, mri_prev_surgery, mri_medcon_mri,
@@ -370,12 +331,12 @@ FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_imaging_con();
 
 CREATE TRIGGER tgr_set_lp_con
-AFTER INSERT OR UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
+BEFORE INSERT OR UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
 lp_neurological_problems, lp_allergy_lla ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_lp_con();
 
 CREATE TRIGGER tgr_set_pet_con
-AFTER INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan ON adrc.tbl_subject
+BEFORE INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_pet_con();
