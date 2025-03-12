@@ -40,7 +40,8 @@ BEGIN
         WITH checkedS AS (
             SELECT
                 subject_rec_id AS subject_id,
-                subject_contact_address1_type AS contact_type 
+                subject_contact_address1_type AS contact_type,
+                newcontactinfo_rec_id AS id 
             FROM migration.tbl_subject_contacts AS src
             WHERE src.subject_rec_id IN (
                 SELECT id
@@ -58,19 +59,22 @@ BEGIN
             INSERT
                 (
                     subject_id,
-                    contact_type
+                    contact_type,
+                    id
                 )
             VALUES
             (
                 s.subject_id,
-                s.contact_type
+                s.contact_type,
+                s.id
             );
 
-        INSERT INTO adrc.tbl_subject_contacts (subject_id, contact_type) 
+        INSERT INTO adrc.tbl_subject_contacts (subject_id, contact_type, id) 
         SELECT subject_id, contact_type FROM (
             SELECT
                 subject_rec_id AS subject_id,
-                subject_contact_address1_type AS contact_type
+                subject_contact_address1_type AS contact_type,
+                newcontactinfo_rec_id AS id
             FROM migration.tbl_subject_contacts AS src
             WHERE src.subject_rec_id IN (
                 SELECT id
