@@ -23,7 +23,7 @@ WITH C AS (
 	FROM
 		adrc.tbl_visits
 	WHERE
-        uds_yr IS NOT NULL
+        uds_yr IS NOT NULL AND exam_date IS NOT NULL
 ), 
 D AS (
 	SELECT A.id, 
@@ -64,6 +64,7 @@ SELECT
     A.demographic_procedure_agree_lumbar_puncture_signed,
     A.wants_diagnosis,
     A.wants_neuropsych,
+	A.wants_biomarker,
     A.feedback_to,
     A.feedback_by_email,
     A.release_records_signed,

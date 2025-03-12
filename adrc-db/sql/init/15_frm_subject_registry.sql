@@ -188,20 +188,3 @@ BEFORE INSERT ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (new.subject_referred_status_combo IS NOT NULL)
 EXECUTE FUNCTION adrc.fn_set_status_date();
-
--- removal requested after initial TABLE definition
--- ALTER TABLE adrc.tbl_subject
--- ADD COLUMN consent_registry_on_file                                    VARCHAR(255),
--- ADD COLUMN demographic_consent_version                                 VARCHAR(255),
--- ADD COLUMN demographic_consent_version_date                            DATE,
--- ADD COLUMN wants_diagnosis                                             VARCHAR(255),
--- ADD COLUMN wants_neuropsych                                            VARCHAR(255),
--- ADD COLUMN feedback_to                                                 VARCHAR(255),
--- ADD COLUMN feedback_by_email                                           VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_consent_autopsy_signed          VARCHAR(255),
--- ADD COLUMN mortuary_plans                                              VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_consent_imaging_signed          VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_lumbar_puncture_signed          VARCHAR(255),
--- ADD COLUMN demographic_veteran                                         VARCHAR(255),
--- ADD COLUMN release_records_signed                                      VARCHAR(255),
--- ADD COLUMN release_records_physician                                   VARCHAR(255);
