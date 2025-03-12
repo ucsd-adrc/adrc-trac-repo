@@ -26,6 +26,20 @@ func generateExpectedSubjectRegistryBody(client domain.SubjectRegistryAccessor, 
 	return string(response)
 }
 
+func generateExpectedMriFormBody(client domain.SubjectRegistryAccessor, id int64, t *testing.T) string {
+	form, err := client.ReadMriFormByID(id)
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
+	}
+
+	response, err := json.Marshal(domain.GetMriFormRenderer([]domain.MriScreeningForm{form}))
+	if err != nil {
+		t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
+	}
+
+	return string(response)
+}
+
 func TestSubjectRegistryHandler_GetSubjectRegistry(t *testing.T) {
 	client := db.NewSubjectRegistryClient(testMgr.dbClient)
 	handler := api.NewSubjectRegistryHandler(client, testMgr.v)
@@ -57,6 +71,42 @@ func TestSubjectRegistryHandler_GetSubjectRegistry(t *testing.T) {
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_registry/0", nil), map[string]string{"id": "0"}),
 			expectedBody:   generateExpectedSubjectRegistryBody(client, 0, t),
+			expectedHeader: jsonHeader,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			handler.GetSubjectRegistry(tc.rec, tc.req)
+			ValidateHandlerResponse(tc, t)
+		})
+	}
+}
+
+func TestSubjectRegistryHandler_GetMriForm(t *testing.T) {
+	client := db.NewSubjectRegistryClient(testMgr.dbClient)
+	handler := api.NewSubjectRegistryHandler(client, testMgr.v)
+
+	tests := []handlerTestCase{
+		{
+			name:           "OK_1",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_registry/1/?queryBy=mri", nil), map[string]string{"id": "1"}),
+			expectedBody:   generateExpectedMriFormBody(client, 1, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_2",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_registry/2/?queryBy=mri", nil), map[string]string{"id": "2"}),
+			expectedBody:   generateExpectedMriFormBody(client, 2, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_3",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_registry/3/?queryBy=mri", nil), map[string]string{"id": "3"}),
+			expectedBody:   generateExpectedMriFormBody(client, 3, t),
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -207,6 +257,93 @@ func TestSubjectRegistryHandler_PatchSubjectRegistry(t *testing.T) {
 			defer res.Body.Close()
 
 			ValidateHandlerResponseV3[domain.SubjectRegistry](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
+func TestSubjectRegistryHandler_PatchMriForm(t *testing.T) {
+	client := db.NewSubjectRegistryClient(testMgr.dbClient)
+	handler := api.NewSubjectRegistryHandler(client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		form     string
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 string update check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:1 (mri_contraindicat_pacemaker => No): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("No")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("No")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 con trigger check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes"), "demographic_procedure_agree_consent_imaging_con": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes"), "demographic_procedure_agree_consent_imaging_con": domain.NewNullString("Yes")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:1 (mri_contraindicat_pacemaker => No): success",
+			id:       1,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("No")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("No"), "demographic_procedure_agree_consent_imaging_con": domain.NewNullString("Maybe")},
+			wantErr:  false,
+		},
+		{
+			name:     "[6 check invalid id] id:0 (mri_contraindicat_pacemaker => Yes): err no rows",
+			id:       0,
+			form:     "mri",
+			payload:  map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			expected: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NullString{}},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(fmt.Sprintf("%s/?queryBy=%s", api.SubjectRegistryRoute, tc.form), "PATCH", tc.payload, params, t)
+			handler.PatchSubjectRegistry(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.MriScreeningForm](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }

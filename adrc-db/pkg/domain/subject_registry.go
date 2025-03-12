@@ -61,11 +61,79 @@ type SubjectRegistry struct {
 	// ConsentRegistryOnFile NullString `json:"consent_registry_on_file"`
 	// MortuaryPlans         NullString `json:"mortuary_plans"`
 }
+type MriScreeningForm struct {
+	SubjectID           int64      `json:"id" validate:"required"`
+	Pacemaker           NullString `json:"mri_contraindicat_pacemaker"`
+	PacemakerYes        NullString `json:"mri_contraindicat_pacemaker_note"`
+	MetalHead           NullString `json:"mri_contraindicat_metalhead"`
+	MetalHeadYes        NullString `json:"mri_contraindicat_metalhead_note"`
+	MetalEyes           NullString `json:"mri_contraindicat_metaleyes"`
+	MetalImplants       NullString `json:"mri_contraindicat_metaldevice"`
+	MetalImplantsYes    NullString `json:"mri_contraindicat_metaldevice_note"`
+	MetalDental         NullString `json:"mri_metal_dental"`
+	BoneSurg            NullString `json:"mri_bone_joint_surg"`
+	WeightReq           NullString `json:"mri_weight_req"`
+	Pregnant            NullString `json:"mri_pregnant"`
+	Claustrophobia      NullString `json:"mri_claustrophobia"`
+	ProbLaying          NullString `json:"mri_med_prob_laying"`
+	ProbLayingYes       NullString `json:"mri_yes_laying_pain"`
+	Iud                 NullString `json:"mri_iud"`
+	SurgVessels         NullString `json:"mri_surgey_vessels"`
+	SurgVesselsYes      NullString `json:"mri_yes_surgery_vessels"`
+	MetalBody           NullString `json:"mri_metal_body"`
+	MetalBodyYes        NullString `json:"mri_yes_metal_body"`
+	Pierce              NullString `json:"mri_unremove_pierce"`
+	PierceYes           NullString `json:"mri_yes_unremove_pierce"`
+	CSFShunt            NullString `json:"mri_cerebrospinal_shunt"`
+	Tattoo              NullString `json:"mri_tattoo_dyes"`
+	TattooYes           NullString `json:"mri_yes_tats_dyes"`
+	PrevSurg            NullString `json:"mri_prev_surgery"`
+	SurgDate            NullString `json:"mri_surgery_date"`
+	SurgDetails         NullString `json:"mri_surgery_details"`
+	MedconMri           NullString `json:"mri_medcon_mri"`
+	MedconMriYes        NullString `json:"mri_yes_medcon_mri"`
+	AsthmaAllergy       NullString `json:"mri_asthma_allergies"`
+	AsthmaAllergyYes    NullString `json:"mri_yes_asthma_allergies"`
+	TransdermalPatch    NullString `json:"mri_transdermal_patch"`
+	TransdermalPatchYes NullString `json:"mri_yes_trans_patch"`
+	HearAidsDentures    NullString `json:"mri_hear_aids_dentures"`
+	MriNotes            NullString `json:"mri_notes"`
+	MriCon              NullString `json:"demographic_procedure_agree_consent_imaging_con"`
+	MriConsentNote      NullString `json:"demographic_procedure_agree_consent_imaging_note"`
+}
+
+type LpScreeningForm struct {
+	SubjectID     int64      `json:"id" validate:"required"`
+	HeadInjuries  NullString `json:"lp_head_injuries"`
+	MedInfrClot   NullString `json:"lp_med_conflcit_clot"`
+	DisInfrClot   NullString `json:"lp_disease_conflcit_clot"`
+	NeuroProblems NullString `json:"lp_neurological_problems"`
+	AllergyLla    NullString `json:"lp_allergy_lla"`
+	LpNotes       NullString `json:"lp_notes"`
+	LpCon         NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
+	LpConsentNote NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
+}
+
+type PetScreeningForm struct {
+	SubjectID      int64      `json:"id" validate:"required"`
+	HistRad        NullString `json:"pet_hist_rad_therapy"`
+	RecentPetScan  NullString `json:"pet_recent_pet_scan"`
+	LastPet        NullString `json:"pet_date_last_pet"`
+	PetNotes       NullString `json:"pet_notes"`
+	PetCon         NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
+	PetConsentNote NullString `json:"demographic_procedure_agree_consent_pet_note"`
+}
 
 type SubjectRegistryAccessor interface {
 	ReadBySubjectID(subject_id int64) ([]SubjectRegistry, error)
+	ReadMriFormByID(id int64) (MriScreeningForm, error)
+	ReadLpFormByID(id int64) (LpScreeningForm, error)
+	ReadPetFormByID(id int64) (PetScreeningForm, error)
 
 	Update(id int64, subjectRegistry SubjectRegistry, fields []string) (SubjectRegistry, error)
+	UpdateMriForm(id int64, mriForm MriScreeningForm, fields []string) (MriScreeningForm, error)
+	UpdateLpForm(id int64, lpForm LpScreeningForm, fields []string) (LpScreeningForm, error)
+	UpdatePetForm(id int64, petForm PetScreeningForm, fields []string) (PetScreeningForm, error)
 	Create(subjectRegistry SubjectRegistry) (int64, error)
 	DeleteByID(id int64) error
 }
@@ -73,6 +141,27 @@ type SubjectRegistryAccessor interface {
 func GetSubjectRegistryRenderer(subjectRegistry []SubjectRegistry) render.Renderer {
 	return &getRenderer[SubjectRegistry]{
 		Data:           subjectRegistry,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetMriFormRenderer(mriForm []MriScreeningForm) render.Renderer {
+	return &getRenderer[MriScreeningForm]{
+		Data:           mriForm,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetLpFormRenderer(lpForm []LpScreeningForm) render.Renderer {
+	return &getRenderer[LpScreeningForm]{
+		Data:           lpForm,
+		HTTPStatusCode: 200,
+	}
+}
+
+func GetPetFormRenderer(petForm []PetScreeningForm) render.Renderer {
+	return &getRenderer[PetScreeningForm]{
+		Data:           petForm,
 		HTTPStatusCode: 200,
 	}
 }
@@ -93,6 +182,27 @@ func DeleteSubjectRegistryRenderer() render.Renderer {
 func PatchSubjectRegistryRenderer(subjectRegistry SubjectRegistry) render.Renderer {
 	return &patchRenderer[SubjectRegistry]{
 		Data:           subjectRegistry,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PatchMriFormRenderer(mriForm MriScreeningForm) render.Renderer {
+	return &patchRenderer[MriScreeningForm]{
+		Data:           mriForm,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PatchLpFormRenderer(lpForm LpScreeningForm) render.Renderer {
+	return &patchRenderer[LpScreeningForm]{
+		Data:           lpForm,
+		HTTPStatusCode: 200,
+	}
+}
+
+func PatchPetFormRenderer(petForm PetScreeningForm) render.Renderer {
+	return &patchRenderer[PetScreeningForm]{
+		Data:           petForm,
 		HTTPStatusCode: 200,
 	}
 }
