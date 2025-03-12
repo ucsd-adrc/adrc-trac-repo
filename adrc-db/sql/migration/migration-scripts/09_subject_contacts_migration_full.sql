@@ -194,7 +194,7 @@ BEGIN
             phone_alt,
             phone_alt_mobile
         FROM temp_validSId as src
-        WHERE src.id NOT IN (
+        WHERE src.id IN (
             SELECT id
             FROM adrc.tbl_subject_contacts
         );
