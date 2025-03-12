@@ -9,6 +9,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_contacts')) THEN
         UPDATE adrc.tbl_subject_contacts AS dest
         SET
+            subject_id = src.subject_rec_id,
             contact_type = src.subject_contact_address1_type,
             relationship_with_subject = src.subject_contact_type,
             live_with_subject = src.subject_contact_live_with_subject,
@@ -55,7 +56,7 @@ BEGIN
                 ELSE FALSE
             END
 
-        FROM migration.tbl_subject_contacts AS src
+        FROM transfer.tbl_subject_contacts AS src
         WHERE dest.id = src.newcontactinfo_rec_id;
     ELSE
         RAISE NOTICE 'tbl_subject_contacts in 17_subject_contacts_migration.sql missing, skipped';
