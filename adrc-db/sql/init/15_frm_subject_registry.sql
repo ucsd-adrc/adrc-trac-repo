@@ -340,3 +340,47 @@ CREATE TRIGGER tgr_set_pet_con
 BEFORE INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_pet_con();
+
+CREATE OR REPLACE FUNCTION adrc.fn_concat_mri_fields()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.demographic_procedure_agree_consent_lumbar_puncture_note =
+    "UPD | " || "PACEMAKER: " || COALESCE(NEW.mri_contraindicat_pacemaker,'NULL') || " | PACEMAKER_NOTE: " || NEW.mri_contraindicat_pacemaker_note ||
+			" | METAL_HEAD: " || COALESCE(NEW.MetalHead, 'NULL') || " | METAL_HEAD_NOTE: " || COALESCE(NEW.MetalHeadYes, 'NULL') ||
+			" | METAL_EYES: " || COALESCE(NEW.MetalEyes, 'NULL') ||
+			" | IMPED_METAL_DEV: " || COALESCE(NEW.MetalImplants, 'NULL') || " " || COALESCE(NEW.MetalImplantsYes, 'NULL') ||
+			" | DENTAL_IMPL_METAL: " || COALESCE(NEW.MetalDental, 'NULL') ||
+			" | SURGY_BONE: " || COALESCE(NEW.BoneSurg, 'NULL') ||
+			" | WEIGH_GT_300: " || COALESCE(NEW.WeightReq, 'NULL') || " | PREGNANT: " || COALESCE(NEW.mri_pregnant, 'NULL') ||
+			" | PCLAUSTROPHOBIA: " || COALESCE(NEW.Claustrophobia, 'NULL') ||
+			" | MED_PROB_FLAT_ON_BCK: " || COALESCE(NEW.ProbLaying, 'NULL') || " " || COALESCE(NEW.ProbLayingYes, 'NULL') ||
+			" | IUD: " || COALESCE(NEW.Iud, 'NULL') ||
+			" | VESSELS_DEVICES: " || COALESCE(NEW.SurgVessels, 'NULL') || " " || COALESCE(NEW.SurgVesselsYes, 'NULL') ||
+			" | METAL_ON_BODY: " || COALESCE(NEW.MetalBody, 'NULL') || " " || COALESCE(NEW.MetalBodyYes, 'NULL') ||
+			" | PIERCING: " || COALESCE(NEW.Pierce, 'NULL') || " " || COALESCE(NEW.PierceYes, 'NULL') ||
+			" | CSF_SHUNT: " || COALESCE(NEW.CSFShunt, 'NULL') ||
+			" | TATTOO: " || COALESCE(NEW.Tattoo, 'NULL') || " " || COALESCE(NEW.TattooYes, 'NULL') ||
+			" | PREV_SURGERY: " || COALESCE(NEW.PrevSurg, 'NULL') || " " || COALESCE(NEW.SurgDate, 'NULL') ||
+			" " || COALESCE(NEW.SurgDetails, 'NULL') ||
+			" | COND_PREV_MRI: " || COALESCE(NEW.MedconMri, 'NULL') || " " || COALESCE(NEW.MedconMriYes, 'NULL') ||
+			" | ASTHMA_ALLERGY: " || COALESCE(NEW.AsthmaAllergy, 'NULL') ||
+			" | MED_ALLERGY: " || COALESCE(NEW.AsthmaAllergyYes, 'NULL') ||
+			" | TRANS_MED_PATCH: " || COALESCE(NEW.TransdermalPatch, 'NULL') || " " || COALESCE(NEW.TransdermalPatchYes, 'NULL') ||
+			" | HEARING_AID_OR_DENT: " || COALESCE(NEW.HearAidsDentures, 'NULL') || " | MRI_NOTES: " || COALESCE(NEW.mri_notes, 'NULL') ||
+			" | ENDUPD ";
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER tgr_concat_mri_fields
+BEFORE INSERT OR UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_pacemaker_note, mri_contraindicat_metalhead,
+mri_contraindicat_metalhead_note, mri_contraindicat_metaleyes, mri_contraindicat_metaldevice, mri_contraindicat_metaldevice_note,
+mri_metal_dental, mri_bone_joint_surg, mri_weight_req, mri_pregnant, mri_claustrophobia, mri_med_prob_laying,
+mri_yes_laying_pain, mri_iud, mri_surgey_vessels, mri_yes_surgery_vessels, mri_metal_body, mri_yes_metal_body, mri_unremove_pierce,
+mri_yes_unremove_pierce, mri_cerebrospinal_shunt, mri_tattoo_dyes, mri_yes_tats_dyes, mri_prev_surgery, mri_surgery_date,
+mri_surgery_details, mri_medcon_mri, mri_yes_medcon_mri, mri_asthma_allergies, mri_yes_asthma_allergies,
+mri_transdermal_patch, mri_yes_trans_patch, mri_hear_aids_dentures, mri_notes ON adrc.tbl_subject
+FOR EACH ROW
+EXECUTE FUNCTION adrc.fn_concat_mri_fields();
