@@ -762,6 +762,66 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
+export const DefaultMRIPopupData = {
+  id: 0,
+  have_pacemaker: "",
+  yes_pacemaker: "",
+  metal_head: "",
+  metal_head_yes: "",
+  metal_eyes: "",
+  implanted_metal_devices: "",
+  yes_metal_implants: "",
+  metal_dental: "",
+  bone_joint_surg: "",
+  weight_req: "",
+  pregnant: "",
+  claustrophobia: "",
+  med_prob_laying: "",
+  yes_laying_pain: "",
+  iud: "",
+  surgey_vessels: "",
+  yes_surgery_vessels: "",
+  metal_body: "",
+  yes_metal_body: "",
+  unremove_pierce: "",
+  yes_unremove_pierce: "",
+  cerebrospinal_shunt: "",
+  tattoo_dyes: "",
+  yes_tats_dyes: "",
+  prev_surgery: "",
+  surgery_date: "",
+  surgery_details: "",
+  medcon_mri: "",
+  yes_medcon_mri: "",
+  asthma_allergies: "",
+  yes_asthma_allergies: "",
+  transdermal_patch: "",
+  yes_trans_patch: "",
+  hear_aids_dentures: "",
+};
+
+export type MRIPopupData = typeof DefaultMRIPopupData;
+
+export const DefaultLPPopupData = {
+  id: 0,
+  head_injuries: "",
+  med_conflcit_clot: "",
+  disease_conflcit_clot: "",
+  neurological_problems: "",
+  allergy_lla: "",
+};
+
+export type LPPopupData = typeof DefaultLPPopupData;
+
+export const DefaultPETPopupData = {
+  id: 0,
+  hist_rad_therapy: "",
+  recent_pet_scan: "",
+  date_last_pet: "",
+};
+
+export type PETPopupData = typeof DefaultPETPopupData;
+
 export const DefaultReferredLabCountData = {
   subject_id: NaN,
   protocol_id: NaN,

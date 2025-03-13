@@ -7,21 +7,29 @@ import {
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
-import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
+import { DefaultLPPopupData, DefaultSubjectRegistry, LPPopupData, SubjectRegistryData } from "@/lib/types";
 import { AutopsyReportButton } from "./AutopsyReportButton";
 import { useAuthContext } from "@/app/contexts";
-import { useState } from "react";
+import { PopUp } from "@/components/ui/PopUp";
+import { MRINotePopUp } from "./MRINotePopUp";
+import { LPNotePopUp } from "./LPNotePopUp";
+import { PETNotePopUp } from "./PETNotePopUp";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
     DefaultSubjectRegistry,
     ENDPOINTS.subject_registry,
   );
+
   const { authLevel } = useAuthContext();
+
+  const [showMRIPopup, setShowMRIPopup] = useState(false);
+  const [showPETPopup, setShowPETPopup] = useState(false);
+  const [showLPPopup, setShowLPPopup] = useState(false);
 
   const [isEnrolled, setIsEnrolled] = useState(true);
 
@@ -368,7 +376,6 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-
           <Dropdown
             labelName="demographic_procedure_agree_consent_imaging_con"
             labelPrompt="MRI contraindication"
@@ -379,16 +386,38 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowMRIPopup(true)}>
+            MRI Note
+          </button>
+          {showMRIPopup && (
+            <PopUp
+              togglePopup={(show: boolean) => setShowMRIPopup(show)}
+              setLocalData={() => {
+                useChangeHandler;
+              }}
+              //endpoint={endpoint}
+              //defaultData={defaultData}
+              subjectID={subjectID}
+              //protocolID={protocolID}
+              //rowID={Number(currentRowID)}
+              component={MRINotePopUp}
+              //componentParams={componentParams}
+              //toggleEdit={table.options.meta!.toggleRowEdit}
+              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
+              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
+            />
+          )}
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
-            labelPrompt="MRI NOTE:"
+            labelPrompt=""
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_note}
-            labelStyles="w-[6rem] text-sm pr-3"
+            labelStyles=""
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
         <hr />
@@ -415,16 +444,38 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowLPPopup(true)}>
+            LP Note
+          </button>
+          {showLPPopup && (
+            <PopUp
+              togglePopup={(show: boolean) => setShowLPPopup(show)}
+              setLocalData={() => {
+                changeHandler;
+              }}
+              //endpoint={endpoint}
+              //defaultData={defaultData}
+              subjectID={subjectID}
+              //protocolID={protocolID}
+              //rowID={Number(currentRowID)}
+              component={LPNotePopUp}
+              //componentParams={componentParams}
+              //toggleEdit={table.options.meta!.toggleRowEdit}
+              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
+              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
+            />
+          )}
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
-            labelPrompt="LP NOTE:"
-            labelStyles="w-[6rem] text-sm pr-3"
+            labelPrompt=""
+            labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
 
@@ -451,16 +502,38 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowPETPopup(true)}>
+            PET Note
+          </button>
+          {showPETPopup && (
+            <PopUp
+              togglePopup={(show: boolean) => setShowPETPopup(show)}
+              setLocalData={() => {
+                useChangeHandler;
+              }}
+              //endpoint={endpoint}
+              //defaultData={defaultData}
+              subjectID={subjectID}
+              //protocolID={protocolID}
+              //rowID={Number(currentRowID)}
+              component={PETNotePopUp}
+              //componentParams={componentParams}
+              //toggleEdit={table.options.meta!.toggleRowEdit}
+              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
+              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
+            />
+          )}
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
-            labelPrompt="PET NOTE:"
-            labelStyles="w-[6rem] text-sm pr-3"
+            labelPrompt=""
+            labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_pet_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
 
