@@ -30,7 +30,7 @@ BEGIN
             ON (t.subject_id = s.subject_id AND t.protocol_id = s.protocol_id)
         WHEN MATCHED THEN
             UPDATE SET
-                -- id = s.id,
+                id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 subject_id = s.subject_id,
@@ -38,7 +38,7 @@ BEGIN
         WHEN NOT MATCHED THEN
             INSERT
                 (
-                    -- id,
+                    id,
                     create_date,
                     create_by,
                     subject_id,
@@ -46,7 +46,7 @@ BEGIN
                 )
             VALUES
             (
-                -- s.id,
+                s.id,
                 s.create_date,
                 s.create_by,
                 s.subject_id,
