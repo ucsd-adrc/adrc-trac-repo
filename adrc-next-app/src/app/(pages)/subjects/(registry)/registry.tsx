@@ -589,11 +589,11 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             <div className="flow-row flex">
               <FormField
                 inputType="text"
-                labelName="path_id"
+                labelName="path_key"
                 labelPrompt="PATH ID"
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-[9.3rem] text-sm border shadow-sm"
-                defaultValue={registryData.path_id}
+                defaultValue={registryData.path_key}
                 onChange={changeHandler}
                 className="flex flex-1 grid-flow-row flex-row"
               />
