@@ -28,7 +28,7 @@ BEGIN
                 s.subject_id
             );
     ELSE
-        RAISE NOTICE 'tbl_subject_screen in 04_subject_screen_migration.sql missing, skipped';
+        RAISE NOTICE 'tbl_subject_screen in 05_subject_screen_migration.sql missing, skipped';
     END IF;
 END
 $$;

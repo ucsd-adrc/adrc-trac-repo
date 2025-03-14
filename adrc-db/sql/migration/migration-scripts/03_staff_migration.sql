@@ -14,7 +14,7 @@ BEGIN
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'combo_staff_type')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
-    WHERE TABLE_SCHEMA = 'migration'
+    WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_medical_record')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
@@ -68,7 +68,7 @@ BEGIN
                     AND b.location_room = c.room
             LEFT JOIN adrc.combo_staff_type AS d
                 ON a.staff_type_rec_id = d.id
-            LEFT JOIN migration.tbl_medical_record AS e
+            LEFT JOIN adrc.tbl_medical_record AS e
                 ON a.staff_organization = e.staff_organization
             ORDER BY staff_rec_id
         ) s
@@ -100,8 +100,8 @@ BEGIN
                 tel_primary_note = s.tel_primary_note,
                 fax_primary = s.fax_primary,
                 fax_primary_note = s.fax_primary_note,
-                med_record_tel = s.med_record_tel,
-                med_record_fax = s.med_record_fax,
+                -- med_record_tel = s.med_record_tel,
+                -- med_record_fax = s.med_record_fax,
                 email_primary = s.email_primary,
                 email_alternate = s.email_alternate,
                 staff_url = s.staff_url,
@@ -140,8 +140,8 @@ BEGIN
                     tel_primary_note,
                     fax_primary,
                     fax_primary_note,
-                    med_record_tel,
-                    med_record_fax,
+                    -- med_record_tel,
+                    -- med_record_fax,
                     email_primary,
                     email_alternate,
                     staff_url,
@@ -180,8 +180,8 @@ BEGIN
                 s.tel_primary_note,
                 s.fax_primary,
                 s.fax_primary_note,
-                s.med_record_tel,
-                s.med_record_fax,
+                -- s.med_record_tel,
+                -- s.med_record_fax,
                 s.email_primary,
                 s.email_alternate,
                 s.staff_url,
@@ -196,7 +196,7 @@ BEGIN
             
         PERFORM SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
     ELSE
-        RAISE NOTICE 'One or more tables needed in 02_staff_migration.sql missing, skipped';
+        RAISE NOTICE 'One or more tables needed in 03_staff_migration.sql missing, skipped';
     END IF;
 END
 $$;
