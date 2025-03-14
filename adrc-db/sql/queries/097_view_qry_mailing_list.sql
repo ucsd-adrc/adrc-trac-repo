@@ -21,13 +21,13 @@ CREATE OR REPLACE VIEW adrc.qry_mailing_list AS (
         b.demographic_language_caregiver,
         a.email_primary
     FROM adrc.tbl_subject_contacts AS a
-    LEFT JOIN adrc.tbl_subject AS b ON a.subject_id = b.id
+    LEFT JOIN adrc.qry_protocol_long_status AS b ON a.subject_id = b.id
     WHERE
         (a.is_mailing_address_combo = 'Yes')
         AND (
             UPPER(b.demographic_language_testing) != 'SPANISH'
             OR b.demographic_language_testing IS NULL
         )
-        AND b.subject_status = 'Active'
+        AND b.subject_status = 'ENROLLED/CONSENTED'
     ORDER BY b.adrc_long_id
 )
