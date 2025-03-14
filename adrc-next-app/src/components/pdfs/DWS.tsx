@@ -95,7 +95,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         {/* Section 3: Status */}
         <View style={[styles.row, { marginBottom: "0" }]}>
           <Text style={styles.label}>Status:</Text>
-          <Text style={styles.inputBox}>{data.status}</Text>
+          <Text style={[styles.inputBox, { width: "auto" }]}>{data.status}</Text>
         </View>
 
         {/* Section 4: Status Description and Coordinator */}
@@ -185,7 +185,9 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <Text style={styles.label}>Agree Autopsy:</Text>
           <Text style={styles.inputBox}>{data.consent_autopsy}</Text>
         </View>
+      </Page>
 
+      <Page size="A4" style={styles.page}>
         {/* Protocols Assigned */}
         <Text style={{ fontSize: 9, fontWeight: "bold", marginTop: 20, color: "darkblue" }}>Protocols Assigned</Text>
         <View style={styles.table}>

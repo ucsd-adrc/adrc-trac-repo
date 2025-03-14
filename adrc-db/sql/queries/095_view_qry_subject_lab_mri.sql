@@ -73,7 +73,7 @@ qry_subject_lab_mri_right AS (
         SELECT * FROM qry_subject_referred AS a
         WHERE
             (a.require_mri = True)
-            AND (a.subject_referred_status_combo = 'Completed' OR a.subject_referred_status_combo = 'Enrolled')
+            AND (a.subject_referred_status_combo = 'POST-CONSENT-COMPLETED' OR a.subject_referred_status_combo = 'ENROLLED/CONSENTED')
     ) AS ref
         ON (ref.protocol_id = b.protocol_id) AND (ref.subject_id = b.subject_id)
 ),
