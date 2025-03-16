@@ -1,6 +1,6 @@
 create or replace function adrc.try_date_cast(a varchar)
-returns date 
-LANGUAGE plpgsql 
+returns date
+language plpgsql
 as $$
 begin
     begin
@@ -35,7 +35,7 @@ where dest.id = src.visit_rec_id;
 
 update adrc.tbl_visits as dest2
 set
-    visit_date = adrc.try_date_cast(src2.contact_diagnosis_date::varchar)    
+    visit_date = adrc.try_date_cast(src2.contact_diagnosis_date::varchar)
 from transfer.tbl_subject_screen as src2
 where dest2.subject_id = src2.subject_rec_id;
 
