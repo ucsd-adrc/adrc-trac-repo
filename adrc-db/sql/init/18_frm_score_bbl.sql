@@ -13,7 +13,7 @@ add column cdr_date date,
 add column cdr_glob double precision,
 -- add column neuro_date                           date,
 add column neuro_dx varchar(255),
-add column visit_date varchar(255),
+add column visit_date date,
 add column lm_date date,
 add column lm_immediate_recall varchar(255), --temp
 add column lm_delayed_recall varchar(255), --temp
