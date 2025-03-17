@@ -590,7 +590,7 @@ ALTER TABLE transfer.tbl_subject_contacts OWNER TO "adrc-admin";
 
 CREATE TABLE transfer.tbl_subject_contacts_list (
     "ID" integer,
-    "regtryid" double precision
+    "Regtryid" double precision
 );
 
 
@@ -17269,7 +17269,7 @@ COPY transfer.tbl_subject_contacts (newcontactinfo_rec_id, contact_for_schedulin
 -- Data for Name: tbl_subject_contacts_list; Type: TABLE DATA; Schema: transfer; Owner: adrc-admin
 --
 
-COPY transfer.tbl_subject_contacts_list ("ID", "regtryid") FROM stdin;
+COPY transfer.tbl_subject_contacts_list ("ID", "Regtryid") FROM stdin;
 1	3866
 2	3869
 3	3838
