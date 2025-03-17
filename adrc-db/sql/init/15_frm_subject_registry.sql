@@ -347,28 +347,28 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
     NEW.demographic_procedure_agree_consent_imaging_note =
-    'UPD' || ' | PACEMAKER: ' || COALESCE(NEW.mri_contraindicat_pacemaker,'NULL') || ' | PACEMAKER_NOTE: ' || NEW.mri_contraindicat_pacemaker_note ||
-			' | METAL_HEAD: ' || COALESCE(NEW.mri_contraindicat_metalhead, 'NULL') || ' | METAL_HEAD_NOTE: ' || COALESCE(NEW.mri_contraindicat_metalhead_note, 'NULL') ||
-			' | METAL_EYES: ' || COALESCE(NEW.mri_contraindicat_metaleyes, 'NULL') ||
-			' | IMPED_METAL_DEV: ' || COALESCE(NEW.mri_contraindicat_metaldevice, 'NULL') || ' | IMPED_METAL_DEV_NOTE: ' || COALESCE(NEW.mri_contraindicat_metaldevice_note, 'NULL') ||
-			' | DENTAL_IMPL_METAL: ' || COALESCE(NEW.mri_metal_dental, 'NULL') ||
-			' | SURGY_BONE: ' || COALESCE(NEW.mri_bone_joint_surg, 'NULL') ||
-			' | WEIGH_GT_300: ' || COALESCE(NEW.mri_weight_req, 'NULL') || ' | PREGNANT: ' || COALESCE(NEW.mri_pregnant, 'NULL') ||
-			' | PCLAUSTROPHOBIA: ' || COALESCE(NEW.mri_claustrophobia, 'NULL') ||
-			' | MED_PROB_FLAT_ON_BCK: ' || COALESCE(NEW.mri_med_prob_laying, 'NULL') || ' | MED_PROB_FLAT_ON_BCK_NOTE: ' || COALESCE(NEW.mri_yes_laying_pain, 'NULL') ||
-			' | IUD: ' || COALESCE(NEW.mri_iud, 'NULL') ||
-			' | VESSELS_DEVICES: ' || COALESCE(NEW.mri_surgey_vessels, 'NULL') || ' | VESSELS_DEVICES_NOTE: ' || COALESCE(NEW.mri_yes_surgery_vessels, 'NULL') ||
-			' | METAL_ON_BODY: ' || COALESCE(NEW.mri_metal_body, 'NULL') || ' | METAL_ON_BODY_NOTE: ' || COALESCE(NEW.mri_yes_metal_body, 'NULL') ||
-			' | PIERCING: ' || COALESCE(NEW.mri_unremove_pierce, 'NULL') || ' | PIERCING_NOTE: ' || COALESCE(NEW.mri_yes_unremove_pierce, 'NULL') ||
-			' | CSF_SHUNT: ' || COALESCE(NEW.mri_cerebrospinal_shunt, 'NULL') ||
-			' | TATTOO: ' || COALESCE(NEW.mri_tattoo_dyes, 'NULL') || ' | TATTOO_NOTE: ' || COALESCE(NEW.mri_yes_tats_dyes, 'NULL') ||
-			' | PREV_SURGERY: ' || COALESCE(NEW.mri_prev_surgery, 'NULL') || ' | PREV_SURGERY_DATE: ' || COALESCE(NEW.mri_surgery_date, 'NULL') ||
-			' | PREV_SURGERY_DETAILS: ' || COALESCE(NEW.mri_surgery_details, 'NULL') ||
-			' | COND_PREV_MRI: ' || COALESCE(NEW.mri_medcon_mri, 'NULL') || ' | COND_PREV_MRI_NOTE: ' || COALESCE(NEW.mri_yes_medcon_mri, 'NULL') ||
-			' | ASTHMA_ALLERGY: ' || COALESCE(NEW.mri_asthma_allergies, 'NULL') ||
-			' | MED_ALLERGY: ' || COALESCE(NEW.mri_yes_asthma_allergies, 'NULL') ||
-			' | TRANS_MED_PATCH: ' || COALESCE(NEW.mri_transdermal_patch, 'NULL') || ' | TRANS_MED_PATCH_NOTE: ' || COALESCE(NEW.mri_yes_trans_patch, 'NULL') ||
-			' | HEARING_AID_OR_DENT: ' || COALESCE(NEW.mri_hear_aids_dentures, 'NULL') || ' | MRI_NOTES: ' || COALESCE(NEW.mri_notes, 'NULL') ||
+    'UPD | ' || 'PACEMAKER: ' || COALESCE(NEW.mri_contraindicat_pacemaker,'NULL') || ', PACEMAKER_NOTE: ' || COALESCE(NEW.mri_contraindicat_pacemaker_note, 'NULL') ||
+			', METAL_HEAD: ' || COALESCE(NEW.mri_contraindicat_metalhead, 'NULL') || ', METAL_HEAD_NOTE: ' || COALESCE(NEW.mri_contraindicat_metalhead_note, 'NULL') ||
+			', METAL_EYES: ' || COALESCE(NEW.mri_contraindicat_metaleyes, 'NULL') ||
+			', IMPED_METAL_DEV: ' || COALESCE(NEW.mri_contraindicat_metaldevice, 'NULL') || ', IMPED_METAL_DEV_NOTE: ' || COALESCE(NEW.mri_contraindicat_metaldevice_note, 'NULL') ||
+			', DENTAL_IMPL_METAL: ' || COALESCE(NEW.mri_metal_dental, 'NULL') ||
+			', SURGY_BONE: ' || COALESCE(NEW.mri_bone_joint_surg, 'NULL') ||
+			', WEIGH_GT_300: ' || COALESCE(NEW.mri_weight_req, 'NULL') || ', PREGNANT: ' || COALESCE(NEW.mri_pregnant, 'NULL') ||
+			', PCLAUSTROPHOBIA: ' || COALESCE(NEW.mri_claustrophobia, 'NULL') ||
+			', MED_PROB_FLAT_ON_BCK: ' || COALESCE(NEW.mri_med_prob_laying, 'NULL') || ', MED_PROB_FLAT_ON_BCK_NOTE: ' || COALESCE(NEW.mri_yes_laying_pain, 'NULL') ||
+			', IUD: ' || COALESCE(NEW.mri_iud, 'NULL') ||
+			', VESSELS_DEVICES: ' || COALESCE(NEW.mri_surgey_vessels, 'NULL') || ', VESSELS_DEVICES_NOTE: ' || COALESCE(NEW.mri_yes_surgery_vessels, 'NULL') ||
+			', METAL_ON_BODY: ' || COALESCE(NEW.mri_metal_body, 'NULL') || ', METAL_ON_BODY_NOTE: ' || COALESCE(NEW.mri_yes_metal_body, 'NULL') ||
+			', PIERCING: ' || COALESCE(NEW.mri_unremove_pierce, 'NULL') || ', PIERCING_NOTE: ' || COALESCE(NEW.mri_yes_unremove_pierce, 'NULL') ||
+			', CSF_SHUNT: ' || COALESCE(NEW.mri_cerebrospinal_shunt, 'NULL') ||
+			', TATTOO: ' || COALESCE(NEW.mri_tattoo_dyes, 'NULL') || ', TATTOO_NOTE: ' || COALESCE(NEW.mri_yes_tats_dyes, 'NULL') ||
+			', PREV_SURGERY: ' || COALESCE(NEW.mri_prev_surgery, 'NULL') || ', PREV_SURGERY_DATE: ' || COALESCE(NEW.mri_surgery_date, 'NULL') ||
+			', PREV_SURGERY_DETAILS: ' || COALESCE(NEW.mri_surgery_details, 'NULL') ||
+			', COND_PREV_MRI: ' || COALESCE(NEW.mri_medcon_mri, 'NULL') || ', COND_PREV_MRI_NOTE: ' || COALESCE(NEW.mri_yes_medcon_mri, 'NULL') ||
+			', ASTHMA_ALLERGY: ' || COALESCE(NEW.mri_asthma_allergies, 'NULL') ||
+			', MED_ALLERGY: ' || COALESCE(NEW.mri_yes_asthma_allergies, 'NULL') ||
+			', TRANS_MED_PATCH: ' || COALESCE(NEW.mri_transdermal_patch, 'NULL') || ', TRANS_MED_PATCH_NOTE: ' || COALESCE(NEW.mri_yes_trans_patch, 'NULL') ||
+			', HEARING_AID_OR_DENT: ' || COALESCE(NEW.mri_hear_aids_dentures, 'NULL') || ', MRI_NOTES: ' || COALESCE(NEW.mri_notes, 'NULL') ||
 			' | ENDUPD ';
     RETURN NEW;
 END;
@@ -380,12 +380,12 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
     NEW.demographic_procedure_agree_consent_lumbar_puncture_note =
-    'UPD' || ' | RCNT_HEAD_INJURY: ' || COALESCE(NEW.lp_head_injuries, 'NULL') ||
-			' | MEDS_INFR_BLOOD_CLOT: ' || COALESCE(NEW.lp_med_conflcit_clot, 'NULL') ||
-			' | RHIST_DIS_INFR_CLOT: ' || COALESCE(NEW.lp_disease_conflcit_clot, 'NULL') ||
-			' | NEURO_PROBLEMS: ' || COALESCE(NEW.lp_neurological_problems, 'NULL') ||
-			' | RALLERGY_LATEX: ' || COALESCE(NEW.lp_allergy_lla, 'NULL') ||
-            ' | LP_NOTES: ' || COALESCE(NEW.lp_notes, 'NULL') ||
+    'UPD | ' || 'RCNT_HEAD_INJURY: ' || COALESCE(NEW.lp_head_injuries, 'NULL') ||
+			', MEDS_INFR_BLOOD_CLOT: ' || COALESCE(NEW.lp_med_conflcit_clot, 'NULL') ||
+			', RHIST_DIS_INFR_CLOT: ' || COALESCE(NEW.lp_disease_conflcit_clot, 'NULL') ||
+			', NEURO_PROBLEMS: ' || COALESCE(NEW.lp_neurological_problems, 'NULL') ||
+			', RALLERGY_LATEX: ' || COALESCE(NEW.lp_allergy_lla, 'NULL') ||
+            ', LP_NOTES: ' || COALESCE(NEW.lp_notes, 'NULL') ||
 			' | ENDUPD ';
     RETURN NEW;
 END;
@@ -397,10 +397,10 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
     NEW.demographic_procedure_agree_consent_pet_note =
-    'UPD' || ' | RADIATION_THERAPY: ' || COALESCE(NEW.pet_hist_rad_therapy, 'NULL') ||
-			' | RECENT_PET: ' || COALESCE(NEW.pet_recent_pet_scan, 'NULL') ||
-            ' | LAST_PET: ' || COALESCE(NEW.pet_date_last_pet, 'NULL') ||
-            ' | PET_NOTES: ' || COALESCE(NEW.pet_notes, 'NULL') ||
+    'UPD | ' || 'RADIATION_THERAPY: ' || COALESCE(NEW.pet_hist_rad_therapy, 'NULL') ||
+			', RECENT_PET: ' || COALESCE(NEW.pet_recent_pet_scan, 'NULL') ||
+            ', LAST_PET: ' || COALESCE(NEW.pet_date_last_pet, 'NULL') ||
+            ', PET_NOTES: ' || COALESCE(NEW.pet_notes, 'NULL') ||
 			' | ENDUPD ';
     RETURN NEW;
 END;
