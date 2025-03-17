@@ -209,7 +209,7 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
-            {state !== "Subject" && (
+            {state !== "Participant" && (
               <div className="flex flex-row">
                 <div className="w-[7rem] text-sm">Name</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
