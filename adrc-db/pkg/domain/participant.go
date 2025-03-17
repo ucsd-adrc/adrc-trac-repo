@@ -78,7 +78,7 @@ type Participant struct {
 	Lm_immediate_recall                                      NullInt64   `tbl:"tbl_visits" json:"lm_immediate_recall"`
 	Lm_delayed_recall                                        NullInt64   `tbl:"tbl_visits" json:"lm_delayed_recall"`
 	Cs_date                                                  NullDate    `tbl:"tbl_visits" json:"cs_date"`
-	Cs_immediate_recall                                      NullString  `tbl:"tbl_visits" json:"cs_immediate_recall"`
+	Cs_immediate_recall                                      NullInt64  `tbl:"tbl_visits" json:"cs_immediate_recall"`
 	Cs_delayed_recall                                        NullInt64   `tbl:"tbl_visits" json:"cs_delayed_recall"`
 	Source_protocol                                          NullInt64   `tbl:"tbl_visits" json:"source_protocol"`
 	Subjective_complaint_date                                NullDate    `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr"`
