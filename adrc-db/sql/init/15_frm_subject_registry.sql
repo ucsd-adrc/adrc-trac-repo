@@ -40,7 +40,7 @@ ADD COLUMN autopsy VARCHAR(255),
 ADD COLUMN autopsy_letter_date_sent DATE,
 ADD COLUMN sympathy_letter_date_sent DATE,
 ADD COLUMN demographic_procedure_agree_body_donation VARCHAR(255),
-ADD COLUMN path_id VARCHAR(255),
+ADD COLUMN path_key VARCHAR(255),
 ADD COLUMN non_adc_autopsy BOOLEAN,
 ADD COLUMN death_autopsy_notes TEXT,
 ADD COLUMN demographic_last_agreement_update_date DATE;
@@ -188,23 +188,6 @@ BEFORE INSERT ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (new.subject_referred_status_combo IS NOT NULL)
 EXECUTE FUNCTION adrc.fn_set_status_date();
-
--- removal requested after initial TABLE definition
--- ALTER TABLE adrc.tbl_subject
--- ADD COLUMN consent_registry_on_file                                    VARCHAR(255),
--- ADD COLUMN demographic_consent_version                                 VARCHAR(255),
--- ADD COLUMN demographic_consent_version_date                            DATE,
--- ADD COLUMN wants_diagnosis                                             VARCHAR(255),
--- ADD COLUMN wants_neuropsych                                            VARCHAR(255),
--- ADD COLUMN feedback_to                                                 VARCHAR(255),
--- ADD COLUMN feedback_by_email                                           VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_consent_autopsy_signed          VARCHAR(255),
--- ADD COLUMN mortuary_plans                                              VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_consent_imaging_signed          VARCHAR(255),
--- ADD COLUMN demographic_procedure_agree_lumbar_puncture_signed          VARCHAR(255),
--- ADD COLUMN demographic_veteran                                         VARCHAR(255),
--- ADD COLUMN release_records_signed                                      VARCHAR(255),
--- ADD COLUMN release_records_physician                                   VARCHAR(255);
 
 ALTER TABLE adrc.tbl_subject
 ADD COLUMN mri_contraindicat_pacemaker VARCHAR(255),
