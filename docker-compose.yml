@@ -128,6 +128,11 @@ services:
     volumes:
       - shib_data:/etc/shibboleth
       - ./adrc-server/shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
+      - ./adrc-server/shib_config/security-policy.xml:/etc/shibboleth/security-policy.xml
+      # - ./replace/to/current/sp-encrypt-cert.pem:/etc/shibboleth/sp-encrypt-cert.pem      
+      # - ./replace/to/current/sp-encrypt-key.pem:/etc/shibboleth/sp-encrypt-key.pem      
+      # - ./replace/to/current/sp-signing-cert.pem:/etc/shibboleth/sp-encrypt-cert.pem      
+      # - ./replace/to/currnet/sp-signing-key.pem:/etc/shibboleth/sp-signing-key.pem      
       - ./adrc-server/apache_config/adrc:/etc/httpd/adrc
       - ./adrc-server/certs/:/adrc/tls
       - ./adrc-server/apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
