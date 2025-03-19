@@ -1,5 +1,5 @@
--- TODO: CHECK if should not be inserting/updating s.id at all
--- (don't think i should, but 07_subject_referred_transfer does otherwise)
+-- do not add subject_referred_rec_id, subject id protocol id should be unique pair, and
+-- subject_referred_rec_id may have overlaps in migration vs. adrc
 DO
 $$
 BEGIN
@@ -19,7 +19,14 @@ BEGIN
                 COALESCE(a.create_date, CURRENT_DATE) AS create_date,
                 COALESCE(a.create_by, '') AS create_by,
                 a.subject_rec_id AS subject_id,
-                a.protocol_rec_id AS protocol_id
+                a.protocol_rec_id AS protocol_id,
+                -- vv equivalent to 11_subject_protocol_assigned_transfer/migration
+                a.recruitment_referral_source AS referral_source_combo,
+                a.status_date AS subject_referred_status_date,
+                a.status AS subject_referred_status_combo,
+                a.status_reason AS subject_referred_status_reason,
+                a.status_comment AS subject_referred_status_comment,
+                a.protocol_id AS protocol_key
             FROM migration.tbl_subject_referred AS a
             WHERE a.subject_rec_id IN (
                 SELECT id
@@ -30,27 +37,48 @@ BEGIN
             ON (t.subject_id = s.subject_id AND t.protocol_id = s.protocol_id)
         WHEN MATCHED THEN
             UPDATE SET
-                id = s.id,
+                -- id = s.id,
                 create_date = s.create_date,
                 create_by = s.create_by,
                 subject_id = s.subject_id,
-                protocol_id = s.protocol_id
+                protocol_id = s.protocol_id,
+                -- vv equivalent to 11_subject_protocol_assigned
+                referral_source_combo = s.referral_source_combo,
+                subject_referred_status_date = s.subject_referred_status_date,
+                subject_referred_status_combo = s.subject_referred_status_combo,
+                subject_referred_status_reason = s.subject_referred_status_reason,
+                subject_referred_status_comment = s.subject_referred_status_comment,
+                protocol_key = s.protocol_key
         WHEN NOT MATCHED THEN
             INSERT
                 (
-                    id,
+                    -- id,
                     create_date,
                     create_by,
                     subject_id,
-                    protocol_id
+                    protocol_id,
+                    -- vv equivalent to 11_subject_protocol_assigned
+                    referral_source_combo,
+                    subject_referred_status_date,
+                    subject_referred_status_combo,
+                    subject_referred_status_reason,
+                    subject_referred_status_comment,
+                    protocol_key = s.protocol_key
                 )
             VALUES
             (
-                s.id,
+                -- s.id,
                 s.create_date,
                 s.create_by,
                 s.subject_id,
-                s.protocol_id
+                s.protocol_id,
+                -- vv equivalent to 11_subject_protocol_assigned
+                referral_source_combo,
+                subject_referred_status_date,
+                subject_referred_status_combo,
+                subject_referred_status_reason,
+                subject_referred_status_comment,
+                protocol_key = s.protocol_key
             );
             
         PERFORM SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));

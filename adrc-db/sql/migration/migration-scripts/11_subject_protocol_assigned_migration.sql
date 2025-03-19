@@ -1,3 +1,4 @@
+-- extraneous and wrong, subject_referred_rec_id may not be correct
 DO
 $$
 BEGIN
