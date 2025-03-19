@@ -651,7 +651,8 @@ VALUES  ('Partner'),
         ('Ex-spouse'),
         ('Parent'),
         ('Spouse'),
-        ('In-law');
+        ('In-law'),
+        ('Self');
 
 
 CREATE TABLE adrc.combo_subject_contact_facility_type
