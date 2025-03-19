@@ -449,28 +449,6 @@ export const REPORT_QA = {
   "Procedure Compliance": "/subject-reports/procedure-compliance",
 } as const;
 
-export const ENUM_CONTACT_RELATIONSHIP = {
-  0: "",
-  1: "Partner",
-  2: "Sibling",
-  3: "Other NON RELATIVE",
-  4: "Child",
-  5: "Other relative",
-  6: "Ex-spouse",
-  7: "Parent",
-  8: "Spouse",
-  9: "In-law",
-  10: "Self",
-} as const;
-
-export const ENUM_CONTACTS_SALUTATION = {
-  0: "",
-  1: "Mr.",
-  2: "Mrs.",
-  3: "Ms.",
-  4: "Dr.",
-};
-
 export const REG_CHECKS = {
   t_moca: "^(1?\\d|2[012])$",
   moca_mis: "^(\\d|1[012345])$",
