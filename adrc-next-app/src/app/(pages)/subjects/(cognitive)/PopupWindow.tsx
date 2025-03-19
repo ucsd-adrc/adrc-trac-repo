@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -9,8 +9,10 @@ import React from "react";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CognitiveData;
+  clinicianDropdown: { [key: number]: string };
+  protocolDropdown: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData }) => {
+}> = ({ changeHandler, rowData, clinicianDropdown, protocolDropdown }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
@@ -25,6 +27,18 @@ export const PopupWindow: React.FC<{
     COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Outside medical records" ||
     COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Self-report/interviewer impression" ||
     COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Affiliated study";
+  const commentDropdownDatalist = () => {
+    switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
+      case "Outside medical records":
+        return clinicianDropdown;
+      case "Self-report/interviewer impression":
+        return clinicianDropdown;
+      case "Affiliated study":
+        return protocolDropdown;
+      default:
+        return [];
+    }
+  };
   const clinicalImpressionDropdownDatalist = () => {
     switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
       case "Memory screening":
@@ -71,19 +85,20 @@ export const PopupWindow: React.FC<{
           </div>
           {renderComment && (
             <div id="comment" className="flex-grow-3 space-y-1">
-              <FormField
-                inputType="text"
+              <Dropdown
                 labelName="cog_comment"
                 labelPrompt="Comment"
-                className="grid gap-1"
-                inputStyles="text-sm border shadow-sm"
-                onBlur={changeHandler}
+                datalist={commentDropdownDatalist()}
                 defaultValue={rowData.cog_comment}
+                labelStyles="text-sm"
+                inputStyles="text-sm border shadow-sm w-96"
+                onChange={changeHandler}
+                className="grid flex-1"
               />
             </div>
           )}
 
-          <label className="flex-grow-3 space-y-1">
+          <label className="flex-grow-3">
             <p className="text-sm">ADRC Row:</p>
             <input type="checkbox" className="h-6 w-6" checked={Number(rowData.yr_in_study) > 0} disabled />
           </label>
