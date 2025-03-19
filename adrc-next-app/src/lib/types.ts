@@ -690,6 +690,7 @@ export const DefaultParticipantReportData = {
   lm_date: "",
   lm_immediate_recall: 0,
   lm_delayed_recall: 0,
+  cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
   source_protocol: "",
@@ -1166,11 +1167,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {
