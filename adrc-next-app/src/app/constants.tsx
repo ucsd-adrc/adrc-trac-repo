@@ -460,6 +460,7 @@ export const ENUM_CONTACT_RELATIONSHIP = {
   7: "Parent",
   8: "Spouse",
   9: "In-law",
+  10: "Self",
 } as const;
 
 export const ENUM_CONTACTS_SALUTATION = {
