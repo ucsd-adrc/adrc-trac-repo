@@ -57,8 +57,8 @@ function Header({
               key={subject.id}
               value={subjectName}
               label={
-                //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                (subject.adrc_long_id ? `[LONGID: ${subject.adrc_long_id}]   ` : "") +
+                (subject.informant_name ? `[Informant: ${subject.informant_name}]` : "")
               }
             />
           );
