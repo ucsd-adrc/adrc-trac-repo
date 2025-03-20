@@ -51,6 +51,48 @@ func TestSubjectRegistryClient_ReadBySubjectID(t *testing.T) {
 	}
 }
 
+func TestSubjectRegistryClient_ReadMriFormByID(t *testing.T) {
+	client := db.NewSubjectRegistryClient(testMgr.dbClient)
+
+	tests := []struct {
+		name string
+		id   int64
+	}{
+		{
+			name: "GET id 1",
+			id:   1,
+		},
+		{
+			name: "GET id 2",
+			id:   2,
+		},
+		{
+			name: "GET id 0",
+			id:   0,
+		},
+		{
+			name: "GET id 7",
+			id:   7,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := client.ReadMriFormByID(tc.id)
+			if err != nil && err != sql.ErrNoRows {
+				t.Fatalf("query failed, error: %s", err)
+			}
+
+			jsonResult, err := json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+
+			t.Logf("query sucessful, received: %s", jsonResult)
+		})
+	}
+}
+
 func TestSubjectRegistryClient_Update(t *testing.T) {
 	subjectRegistryClient := db.NewSubjectRegistryClient(testMgr.dbClient)
 
@@ -203,6 +245,72 @@ func TestSubjectRegistryClient_Update(t *testing.T) {
 
 			if !tc.wantErr {
 				ValidateQueryResponse[domain.SubjectRegistry](got, tc.expectedFields, t)
+			}
+		})
+	}
+}
+
+func TestSubjectRegistryClient_UpdateMriForm(t *testing.T) {
+	subjectRegistryClient := db.NewSubjectRegistryClient(testMgr.dbClient)
+
+	tests := []struct {
+		name           string
+		id             int64
+		mriForm        domain.MriScreeningForm
+		expectedFields map[string]interface{}
+		wantErr        bool
+	}{
+		{
+			name:           "[1 string update check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:             1,
+			mriForm:        domain.MriScreeningForm{Pacemaker: domain.NewNullString("Yes")},
+			expectedFields: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 idempotency check] id:1 (mri_contraindicat_pacemaker => Yes): success",
+			id:             1,
+			mriForm:        domain.MriScreeningForm{Pacemaker: domain.NewNullString("Yes")},
+			expectedFields: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("Yes")},
+			wantErr:        false,
+		},
+		{
+			name:           "[1 cleanup \\ reset] id:1 (mri_contraindicat_pacemaker => No): success",
+			id:             1,
+			mriForm:        domain.MriScreeningForm{Pacemaker: domain.NewNullString("No")},
+			expectedFields: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NewNullString("No")},
+			wantErr:        false,
+		},
+		{
+			name:           "[2 check invalid id] id:0 (mri_contraindicat_pacemaker: Yes): err no rows",
+			id:             0,
+			mriForm:        domain.MriScreeningForm{Pacemaker: domain.NewNullString("Yes")},
+			expectedFields: map[string]interface{}{"mri_contraindicat_pacemaker": domain.NullString{}},
+			wantErr:        true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			fieldNames := make([]string, 0, len(tc.expectedFields))
+			for field := range tc.expectedFields {
+				fieldNames = append(fieldNames, field)
+			}
+
+			got, err := subjectRegistryClient.UpdateMriForm(tc.id, tc.mriForm, fieldNames)
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			_, err = json.MarshalIndent(got, "\n", "  ")
+			if err != nil {
+				t.Fatalf("json encoding failed, error: %s", err)
+			}
+			// t.Logf("query sucessful, received: %s", jsonResult)
+
+			if !tc.wantErr {
+				ValidateQueryResponse[domain.MriScreeningForm](got, tc.expectedFields, t)
 			}
 		})
 	}
