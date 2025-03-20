@@ -41,17 +41,69 @@ func (handler *SubjectRegistryHandler) GetSubjectRegistry(w http.ResponseWriter,
 		return
 	}
 
-	registry, err := handler.subjectRegistryClient.ReadBySubjectID(int64(id))
-	if err != nil {
-		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetSubjectRegistryRenderer([]domain.SubjectRegistry{}))
+	queryBy := r.URL.Query().Get("queryBy")
+
+	switch queryBy {
+	case "mri":
+		form, err := handler.subjectRegistryClient.ReadMriFormByID(int64(id))
+
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetMriFormRenderer([]domain.MriScreeningForm{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
 			return
 		}
-		render.Render(w, r, ErrServerError(err))
+
+		render.Render(w, r, domain.GetMriFormRenderer([]domain.MriScreeningForm{form}))
+
+	case "lp":
+		form, err := handler.subjectRegistryClient.ReadLpFormByID(int64(id))
+
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetLpFormRenderer([]domain.LpScreeningForm{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.GetLpFormRenderer([]domain.LpScreeningForm{form}))
+
+	case "pet":
+		form, err := handler.subjectRegistryClient.ReadPetFormByID(int64(id))
+
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetPetFormRenderer([]domain.PetScreeningForm{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.GetPetFormRenderer([]domain.PetScreeningForm{form}))
+
+	case "":
+		registry, err := handler.subjectRegistryClient.ReadBySubjectID(int64(id))
+
+		if err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetSubjectRegistryRenderer([]domain.SubjectRegistry{}))
+				return
+			}
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.GetSubjectRegistryRenderer(registry))
+
+	default:
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (queryBy). Expected: mri | lp | pet, Got: %s", queryBy)))
 		return
 	}
-
-	render.Render(w, r, domain.GetSubjectRegistryRenderer(registry))
 }
 
 // Handle HTTP PATCH request for inserting a single subjectRegistry into database.
@@ -60,8 +112,6 @@ func (handler *SubjectRegistryHandler) GetSubjectRegistry(w http.ResponseWriter,
 // Send err response if internal errors arise.
 // Send updated data in OK response if subjectRegistry was successfully updated.
 func (handler *SubjectRegistryHandler) PatchSubjectRegistry(w http.ResponseWriter, r *http.Request) {
-	var subjectRegistry domain.SubjectRegistry
-
 	idParam := chi.URLParam(r, subjectRegistryIdUrlParam)
 
 	id, err := strconv.ParseInt(idParam, 10, 64)
@@ -70,19 +120,81 @@ func (handler *SubjectRegistryHandler) PatchSubjectRegistry(w http.ResponseWrite
 		return
 	}
 
-	errRender, fields := ParsePayloadPATCH[domain.SubjectRegistry](handler.validate, r, &subjectRegistry)
-	if errRender != nil {
-		render.Render(w, r, errRender)
+	queryBy := r.URL.Query().Get("queryBy")
+
+	switch queryBy {
+	case "mri":
+		var mriForm domain.MriScreeningForm
+
+		errRender, fields := ParsePayloadPATCH[domain.MriScreeningForm](handler.validate, r, &mriForm)
+		if errRender != nil {
+			render.Render(w, r, errRender)
+			return
+		}
+
+		res, err := handler.subjectRegistryClient.UpdateMriForm(id, mriForm, fields)
+		if err != nil {
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.PatchMriFormRenderer(res))
+
+	case "lp":
+		var lpForm domain.LpScreeningForm
+
+		errRender, fields := ParsePayloadPATCH[domain.LpScreeningForm](handler.validate, r, &lpForm)
+		if errRender != nil {
+			render.Render(w, r, errRender)
+			return
+		}
+
+		res, err := handler.subjectRegistryClient.UpdateLpForm(id, lpForm, fields)
+		if err != nil {
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.PatchLpFormRenderer(res))
+
+	case "pet":
+		var petForm domain.PetScreeningForm
+
+		errRender, fields := ParsePayloadPATCH[domain.PetScreeningForm](handler.validate, r, &petForm)
+		if errRender != nil {
+			render.Render(w, r, errRender)
+			return
+		}
+
+		res, err := handler.subjectRegistryClient.UpdatePetForm(id, petForm, fields)
+		if err != nil {
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.PatchPetFormRenderer(res))
+
+	case "":
+		var subjectRegistry domain.SubjectRegistry
+
+		errRender, fields := ParsePayloadPATCH[domain.SubjectRegistry](handler.validate, r, &subjectRegistry)
+		if errRender != nil {
+			render.Render(w, r, errRender)
+			return
+		}
+
+		resSubjectRegistry, err := handler.subjectRegistryClient.Update(id, subjectRegistry, fields)
+		if err != nil {
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.PatchSubjectRegistryRenderer(resSubjectRegistry))
+
+	default:
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (queryBy). Expected: mri | lp | pet, Got: %s", queryBy)))
 		return
 	}
-
-	resSubjectRegistry, err := handler.subjectRegistryClient.Update(id, subjectRegistry, fields)
-	if err != nil {
-		render.Render(w, r, ErrServerError(err))
-		return
-	}
-
-	render.Render(w, r, domain.PatchSubjectRegistryRenderer(resSubjectRegistry))
 }
 
 // Handle HTTP POST request for inserting a single subjectRegistry into database.

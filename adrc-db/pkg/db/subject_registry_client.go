@@ -58,7 +58,7 @@ SELECT
 	A.autopsy_letter_date_sent,
 	A.sympathy_letter_date_sent,
 	A.demographic_procedure_agree_body_donation,
-	A.path_id,
+	A.path_key,
 	A.non_adc_autopsy,
 	A.death_autopsy_notes,
 	A.demographic_last_agreement_update_date
@@ -70,6 +70,73 @@ WHERE
 	A.id = $1 AND
 	(C.subject_id IS NULL OR C.protocol_id = 346)
 `, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
+
+var mriFormQueryBySubjectID = fmt.Sprintf(`
+SELECT
+	id,
+	mri_contraindicat_pacemaker,
+	mri_contraindicat_pacemaker_note,
+	mri_contraindicat_metalhead,
+	mri_contraindicat_metalhead_note,
+	mri_contraindicat_metaleyes,
+	mri_contraindicat_metaldevice,
+	mri_contraindicat_metaldevice_note,
+	mri_metal_dental,
+	mri_bone_joint_surg,
+	mri_weight_req,
+	mri_pregnant,
+	mri_claustrophobia,
+	mri_med_prob_laying,
+	mri_yes_laying_pain,
+	mri_iud,
+	mri_surgey_vessels,
+	mri_yes_surgery_vessels,
+	mri_metal_body,
+	mri_yes_metal_body,
+	mri_unremove_pierce,
+	mri_yes_unremove_pierce,
+	mri_cerebrospinal_shunt,
+	mri_tattoo_dyes,
+	mri_yes_tats_dyes,
+	mri_prev_surgery,
+	mri_surgery_date,
+	mri_surgery_details,
+	mri_medcon_mri,
+	mri_yes_medcon_mri,
+	mri_asthma_allergies,
+	mri_yes_asthma_allergies,
+	mri_transdermal_patch,
+	mri_yes_trans_patch,
+	mri_hear_aids_dentures,
+	demographic_procedure_agree_consent_imaging_con,
+	demographic_procedure_agree_consent_imaging_note
+FROM %s
+WHERE id = $1
+`, subjectTablename)
+
+var lpFormQueryBySubjectID = fmt.Sprintf(`
+SELECT
+	lp_head_injuries,
+	lp_med_conflcit_clot,
+	lp_disease_conflcit_clot,
+	lp_neurological_problems,
+	lp_allergy_lla,
+	demographic_procedure_agree_lumbar_puncture_con,
+	demographic_procedure_agree_consent_lumbar_puncture_note
+FROM %s
+WHERE id = $1
+`, subjectTablename)
+
+var petFormQueryBySubjectID = fmt.Sprintf(`
+SELECT
+	pet_hist_rad_therapy,
+	pet_recent_pet_scan,
+	pet_date_last_pet,
+	demographic_procedure_agree_consent_pet_imaging_con,
+	demographic_procedure_agree_consent_pet_note
+FROM %s
+WHERE id = $1
+`, subjectTablename)
 
 type subjectRegistryClient struct {
 	DBClient domain.DBAccessor
@@ -123,6 +190,66 @@ func (client subjectRegistryClient) readByID(id int64) (domain.SubjectRegistry, 
 	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.ReadBySubjectID")
 
 	return registry, err
+}
+
+func (client subjectRegistryClient) ReadMriFormByID(id int64) (domain.MriScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readMriFormByID")
+
+	form := domain.MriScreeningForm{}
+
+	err := client.DBClient.DB().Get(&form, mriFormQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectRegistryClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"registry", &form,
+			"mriFormQueryBySubjectID", mriFormQueryBySubjectID,
+			"id", id), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.readMriFormByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readMriFormByID")
+
+	return form, err
+}
+
+func (client subjectRegistryClient) ReadLpFormByID(id int64) (domain.LpScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readLpFormByID")
+
+	form := domain.LpScreeningForm{}
+
+	err := client.DBClient.DB().Get(&form, lpFormQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectRegistryClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"registry", &form,
+			"lpFormQueryBySubjectID", lpFormQueryBySubjectID,
+			"id", id), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.readLpFormByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readLpFormByID")
+
+	return form, err
+}
+
+func (client subjectRegistryClient) ReadPetFormByID(id int64) (domain.PetScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readPetFormByID")
+
+	form := domain.PetScreeningForm{}
+
+	err := client.DBClient.DB().Get(&form, petFormQueryBySubjectID, id)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on subjectRegistryClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"registry", &form,
+			"petFormQueryBySubjectID", petFormQueryBySubjectID,
+			"id", id), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.readPetFormByID")
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.readPetFormByID")
+
+	return form, err
 }
 
 func (client subjectRegistryClient) checkSubjectReferredUpdate(subjectRegistry domain.SubjectRegistry) bool {
@@ -185,6 +312,108 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 
 	return client.readByID(id)
+}
+
+func (client subjectRegistryClient) UpdateMriForm(id int64, mriForm domain.MriScreeningForm, fields []string) (domain.MriScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+
+	emptyForm := domain.MriScreeningForm{}
+
+	query := CreateUpdateQuery(subjectTablename, mriForm, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	mriForm.SubjectID = id
+	if _, err := tx.NamedExec(query, mriForm); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on subjectRegistry! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+			logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+
+			return emptyForm, fmt.Errorf("UPDATE critical error on subjectRegistry! Unable to rolback, error: %s", rollbackErr)
+		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+
+		return emptyForm, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subjectRegistry! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+
+		return emptyForm, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateMriForm")
+
+	return client.ReadMriFormByID(id)
+}
+
+func (client subjectRegistryClient) UpdateLpForm(id int64, lpForm domain.LpScreeningForm, fields []string) (domain.LpScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+
+	emptyForm := domain.LpScreeningForm{}
+
+	query := CreateUpdateQuery(subjectTablename, lpForm, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	lpForm.SubjectID = id
+	if _, err := tx.NamedExec(query, lpForm); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on subjectRegistry! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+			logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+
+			return emptyForm, fmt.Errorf("UPDATE critical error on subjectRegistry! Unable to rolback, error: %s", rollbackErr)
+		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+
+		return emptyForm, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subjectRegistry! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+
+		return emptyForm, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdateLpForm")
+
+	return client.ReadLpFormByID(id)
+}
+
+func (client subjectRegistryClient) UpdatePetForm(id int64, petForm domain.PetScreeningForm, fields []string) (domain.PetScreeningForm, error) {
+	logger.DBLogger.Info("Start", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+
+	emptyForm := domain.PetScreeningForm{}
+
+	query := CreateUpdateQuery(subjectTablename, petForm, fields)
+	tx := client.DBClient.DB().MustBegin()
+
+	petForm.SubjectID = id
+	if _, err := tx.NamedExec(query, petForm); err != nil {
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logger.DBLogger.Error("UPDATE critical error on subjectRegistry! Unable to rollback", "error", rollbackErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+			logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+
+			return emptyForm, fmt.Errorf("UPDATE critical error on subjectRegistry! Unable to rolback, error: %s", rollbackErr)
+		}
+		logger.DBLogger.Error(fmt.Sprintf("error on %s detected. ROLLBACK successful", subjectTablename), "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+
+		return emptyForm, fmt.Errorf("error on %s detected. ROLLBACK successful, error: %s", subjectTablename, err)
+	}
+
+	if commitErr := tx.Commit(); commitErr != nil {
+		logger.DBLogger.Error("UPDATE failure on subjectRegistry! Unable to complete transactions", "error", commitErr.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+
+		return emptyForm, fmt.Errorf("UPDATE failure on subjectRegistry! Unable to complete transactions, error: %s", commitErr)
+	}
+
+	logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.UpdatePetForm")
+
+	return client.ReadPetFormByID(id)
 }
 
 // Create implements domain.subjectRegistryAccessor.

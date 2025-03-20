@@ -155,6 +155,27 @@ func TestScoreBblClient_Update(t *testing.T) {
 			wantErr:        false,
 		},
 		{
+			name:           "[3 float64 update check] id:799 (cdr_glob => 5.4): success",
+			id:             799,
+			scoreBbl:       domain.ScoreBbl{Cdr_glob: domain.NewNullFloat64(5.4)},
+			expectedFields: map[string]interface{}{"cdr_glob": domain.NewNullFloat64(5.4)},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 idempotency check] id:799 (cdr_glob => 5.4): success",
+			id:             799,
+			scoreBbl:       domain.ScoreBbl{Cdr_glob: domain.NewNullFloat64(5.4)},
+			expectedFields: map[string]interface{}{"cdr_glob": domain.NewNullFloat64(5.4)},
+			wantErr:        false,
+		},
+		{
+			name:           "[3 cleanup \\ reset] id:799 (cdr_glob => 1): success",
+			id:             799,
+			scoreBbl:       domain.ScoreBbl{Cdr_glob: domain.NewNullFloat64(1)},
+			expectedFields: map[string]interface{}{"cdr_glob": domain.NewNullFloat64(1)},
+			wantErr:        false,
+		},
+		{
 			name:           "[5 check invalid id] id:1 (yr_in_stidy => 7): err no rows",
 			id:             1,
 			scoreBbl:       domain.ScoreBbl{Yr_in_study: domain.NewNullInt64(7)},
