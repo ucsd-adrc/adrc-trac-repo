@@ -1,5 +1,6 @@
 -- do not add subject_referred_rec_id, subject id protocol id should be unique pair, and
 -- subject_referred_rec_id may have overlaps in migration vs. adrc
+-- we do subject_referred_status_date separately to avoid trigger changing value.
 DO
 $$
 BEGIN
@@ -22,7 +23,7 @@ BEGIN
                 a.protocol_rec_id AS protocol_id,
                 -- vv equivalent to 11_subject_protocol_assigned_transfer/migration
                 a.recruitment_referral_source AS referral_source_combo,
-                a.status_date AS subject_referred_status_date,
+                -- a.status_date AS subject_referred_status_date,
                 a.status AS subject_referred_status_combo,
                 a.status_reason AS subject_referred_status_reason,
                 a.status_comment AS subject_referred_status_comment,
@@ -44,7 +45,7 @@ BEGIN
                 protocol_id = s.protocol_id,
                 -- vv equivalent to 11_subject_protocol_assigned
                 referral_source_combo = s.referral_source_combo,
-                subject_referred_status_date = s.subject_referred_status_date,
+                -- subject_referred_status_date = s.subject_referred_status_date,
                 subject_referred_status_combo = s.subject_referred_status_combo,
                 subject_referred_status_reason = s.subject_referred_status_reason,
                 subject_referred_status_comment = s.subject_referred_status_comment,
@@ -59,7 +60,7 @@ BEGIN
                     protocol_id,
                     -- vv equivalent to 11_subject_protocol_assigned
                     referral_source_combo,
-                    subject_referred_status_date,
+                    -- subject_referred_status_date,
                     subject_referred_status_combo,
                     subject_referred_status_reason,
                     subject_referred_status_comment,
@@ -74,13 +75,29 @@ BEGIN
                 s.protocol_id,
                 -- vv equivalent to 11_subject_protocol_assigned
                 referral_source_combo,
-                subject_referred_status_date,
+                -- subject_referred_status_date,
                 subject_referred_status_combo,
                 subject_referred_status_reason,
                 subject_referred_status_comment,
                 protocol_key = s.protocol_key
             );
             
+
+        UPDATE adrc.tbl_subject_referred AS dest
+        SET
+            subject_referred_status_date = src.subject_referred_status_date
+        FROM (
+            SELECT DISTINCT ON (subject_id, protocol_id)
+                a.status_date AS subject_referred_status_date,
+            FROM migration.tbl_subject_referred AS b
+            WHERE a.subject_rec_id IN (
+                SELECT id
+                FROM adrc.tbl_subject
+            )
+            ORDER BY subject_id, protocol_id, create_date DESC
+        ) AS src
+        WHERE (dest.subject_id = src.subject_rec_id AND dest.protcol_id = src.protocol_rec_id);
+
         PERFORM SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
     
     ELSE
