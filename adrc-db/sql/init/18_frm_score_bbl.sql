@@ -20,7 +20,7 @@ add column lm_delayed_recall varchar(255), --temp
 add column cs_date date,
 add column cs_immediate_recall varchar(255), --temp
 add column cs_delayed_recall varchar(255), --temp
-add column source_protocol integer,
+add column source_protocol varchar(255),
 add column cog_comment varchar(255),
 add column moca_mis integer,
 add column t_moca integer,
@@ -54,3 +54,20 @@ create trigger tgr_dx
 before insert or update of dx on adrc.tbl_visits
 for each row
 execute function adrc.fn_tgr_dx();
+
+--create or replace function adrc.fn_set_default_comment()
+--returns trigger
+--language plpgsql
+--as $$
+--BEGIN
+--    IF (NEW.yr_in_study IS NOT NULL AND NEW.source_protocol IS NULL) THEN
+--        NEW.cog_comment = 'Longitudinal Import';
+--    END IF;
+--    RETURN NEW;
+--END;
+--$$;
+
+--create trigger tgr_set_default_comment
+--before insert on adrc.tbl_visits
+--for each row
+--execute function adrc.fn_set_default_comment();

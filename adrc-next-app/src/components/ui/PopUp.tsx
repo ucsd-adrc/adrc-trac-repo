@@ -7,6 +7,7 @@ import React from "react";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { usePopupContext } from "@/contexts/PopupContext";
 import { useData } from "@/contexts/DataContext";
+import { toast } from "sonner";
 
 export function PopUp({
   togglePopup,
@@ -116,7 +117,7 @@ export function PopUp({
     });
 
     // push changes to db using passed in endpoint's PATCH handler
-    fetch(request)
+    const promise = fetch(request)
       .catch((err) => console.error(err))
       .then((res) => {
         if (!res?.ok) {
@@ -139,14 +140,21 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
+        return `New Entry Created`;
       });
+
+    toast.promise(promise, {
+      loading: "Loading...",
+      success: (msg) => msg,
+      error: (msg) => msg,
+    });
 
     if (toggleEdit !== undefined && rowID) {
       toggleEdit(rowID.toString());
     }
     // Close the popup
     togglePopup(false);
-    window.location.reload();
+    //window.location.reload();
   };
 
   const cancel = () => {

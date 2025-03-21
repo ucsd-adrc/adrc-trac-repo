@@ -24,11 +24,11 @@ export const PopupWindow: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   const renderComment =
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Outside medical records" ||
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Self-report/interviewer impression" ||
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Affiliated study";
+    rowData.source_protocol === "Outside medical records" ||
+    rowData.source_protocol === "Self-report/interviewer impression" ||
+    rowData.source_protocol === "Affiliated study";
   const commentDropdownDatalist = () => {
-    switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
+    switch (rowData.source_protocol) {
       case "Outside medical records":
         return clinicianDropdown;
       case "Self-report/interviewer impression":
@@ -40,7 +40,7 @@ export const PopupWindow: React.FC<{
     }
   };
   const clinicalImpressionDropdownDatalist = () => {
-    switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
+    switch (rowData.source_protocol) {
       case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
       case "Outside medical records":
@@ -78,7 +78,6 @@ export const PopupWindow: React.FC<{
               defaultValue={rowData.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
-              byID
               onChange={changeHandler}
               className="grid flex-1"
             />
