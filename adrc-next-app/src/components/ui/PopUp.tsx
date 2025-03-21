@@ -117,7 +117,6 @@ export function PopUp({
     });
 
     // push changes to db using passed in endpoint's PATCH handler
-    let passed = true;
     const promise = fetch(request)
       .then((res) => {
         if (!res?.ok) {
