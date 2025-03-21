@@ -233,9 +233,9 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
-    <div className="flex w-full flex-col justify-between rounded-md border border-black bg-white p-2">
+    <div className="flex max-h-[48vh] w-full flex-col justify-between rounded-md border border-black bg-white p-2 ">
       <Table>
-        <TableHeader>
+        <TableHeader className="sticky top-0 z-10 bg-white">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
