@@ -26,7 +26,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   columns,
   endpoint,
   editable = false,
-  initialPageSize = 10,
+  initialPageSize = 50,
   defaultData,
   subjectID,
   protocolID,
