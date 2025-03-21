@@ -27,7 +27,7 @@ type ScoreBbl struct {
 	Cs_date              NullDate    `tbl:"tbl_visits" json:"cs_date"`
 	Cs_immediate_recall  NullInt64   `tbl:"tbl_visits" json:"cs_immediate_recall"`
 	Cs_delayed_recall    NullInt64   `tbl:"tbl_visits" json:"cs_delayed_recall"`
-	Source_protocol      NullInt64   `tbl:"tbl_visits" json:"source_protocol"`
+	Source_protocol      NullString  `tbl:"tbl_visits" json:"source_protocol"`
 	Cog_comment          NullString  `tbl:"tbl_visits" json:"cog_comment"`
 	Moca_mis             NullInt64   `tbl:"tbl_visits" json:"moca_mis"`
 	T_moca               NullInt64   `tbl:"tbl_visits" json:"t_moca"`
