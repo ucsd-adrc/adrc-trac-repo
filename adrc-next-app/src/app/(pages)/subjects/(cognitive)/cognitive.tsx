@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, Dispatch } from "react";
+import React, { useState, useEffect, Dispatch, useMemo } from "react";
 import DataTable from "@/components/ui/DataTable";
 import { PopupWindow } from "./PopupWindow"; // Assuming PopupWindow is in the same directory
 import { CognitiveColumns } from "@/app/columns";
@@ -7,17 +7,54 @@ import { ENDPOINTS } from "@/app/constants";
 import { DefaultCognitiveData, CognitiveData } from "@/lib/types";
 import { useTableData } from "@/lib/hooks";
 import { Switch } from "@/components/ui/switch";
+import { useData } from "@/contexts/DataContext";
+import { getRefClinicianIdName } from "@/lib/functions";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
   const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData);
   const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
+  const { staffList, protocolList } = useData();
+
+  const clinicianIdSearchList = useMemo(
+    () =>
+      staffList
+        .filter((staff) => staff.is_active)
+        .map(getRefClinicianIdName)
+        .sort((a, b) => (a.name >= b.name ? 1 : -1))
+        .reduce(
+          (acc: { [key: number]: string }, clinician) => {
+            acc[clinician.id] = clinician.name;
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [staffList],
+  );
+
+  const protocolTitleSearchList = useMemo(
+    () =>
+      protocolList.reduce(
+        (acc: { [key: number]: string }, protocol) => {
+          acc[protocol.id] = protocol.title;
+          return acc;
+        },
+        { 0: "" },
+      ),
+    [protocolList],
+  );
+
+  const popupParams: {
+    clinicianDropdown: { [key: number]: string };
+    protocolDropdown: { [key: number]: string };
+    subjectID: number;
+  } = { clinicianDropdown: clinicianIdSearchList, protocolDropdown: protocolTitleSearchList, subjectID: subject_id };
 
   return (
     <div className="space-y-5 p-20">
       <div className="flex justify-center">
         <h1>Cognitive Scores Summary</h1>
       </div>
-      <div className="flex flex-col md:flex-row ">
+      <div className="flex flex-col md:flex-row">
         <DataTable<CognitiveData>
           initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != 0) : data}
           columns={CognitiveColumns({})}
@@ -26,6 +63,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           defaultData={DefaultCognitiveData}
           subjectID={subject_id}
           component={PopupWindow}
+          componentParams={popupParams}
           usePopup={true}
           readonlyRowDeterminer={({ yr_in_study }) => yr_in_study > 0}
         />
