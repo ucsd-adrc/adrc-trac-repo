@@ -860,9 +860,6 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "source_protocol",
       header: "Source Protocol",
-      accessorFn: (row) => {
-        return sourceProtocolMap[row.source_protocol] || row.source_protocol;
-      },
       cell: InputCell,
       meta: {
         inputType: "text",
