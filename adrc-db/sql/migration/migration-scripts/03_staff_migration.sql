@@ -1,3 +1,5 @@
+-- will be given updates on what to do about migration.combo_staff_location
+
 DO
 $$
 BEGIN
