@@ -553,7 +553,7 @@ export const DefaultCognitiveData = {
   neuro_dx: "",
   neuro_dx_other: "",
   visit_date: "",
-  source_protocol: 0,
+  source_protocol: "",
   cog_comment: "",
   mmse: 0,
   moca: 0,
