@@ -1,5 +1,6 @@
 UPDATE adrc.tbl_subject_contacts AS dest
 SET
+    subject_id = src.subject_rec_id,
     contact_type = src.subject_contact_address1_type,
     relationship_with_subject = src.subject_contact_type,
     live_with_subject = src.subject_contact_live_with_subject,

@@ -690,6 +690,7 @@ export const DefaultParticipantReportData = {
   lm_date: "",
   lm_immediate_recall: 0,
   lm_delayed_recall: 0,
+  cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
   source_protocol: "",
