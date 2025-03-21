@@ -29,7 +29,7 @@ type Visits struct {
 	Diagnosis_letter_sent         string     `json:"diagnosis_letter_sent"` // take a look later, docs want timestamp
 	Feedback_letter_sent          string     `json:"feedback_letter_sent"`  // take a look later, docs want timestamp
 	Apt_letter_sent               string     `json:"apt_letter_sent"`       // take a look later, docs want timestamp
-	Visit_transportation_provided bool       `json:"visit_transportation_provided"`
+	Visit_transportation_provided NullBool   `json:"visit_transportation_provided"`
 	Compensation_made             string     `json:"compensation_made"`
 	Compensation_note             string     `json:"compensation_note"`
 }
