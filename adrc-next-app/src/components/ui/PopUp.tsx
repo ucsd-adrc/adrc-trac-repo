@@ -154,7 +154,7 @@ export function PopUp({
     }
     // Close the popup
     togglePopup(false);
-    //window.location.reload();
+    window.location.reload();
   };
 
   const cancel = () => {

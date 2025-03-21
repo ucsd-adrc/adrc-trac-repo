@@ -54,20 +54,3 @@ create trigger tgr_dx
 before insert or update of dx on adrc.tbl_visits
 for each row
 execute function adrc.fn_tgr_dx();
-
---create or replace function adrc.fn_set_default_comment()
---returns trigger
---language plpgsql
---as $$
---BEGIN
---    IF (NEW.yr_in_study IS NOT NULL AND NEW.source_protocol IS NULL) THEN
---        NEW.cog_comment = 'Longitudinal Import';
---    END IF;
---    RETURN NEW;
---END;
---$$;
-
---create trigger tgr_set_default_comment
---before insert on adrc.tbl_visits
---for each row
---execute function adrc.fn_set_default_comment();
