@@ -233,10 +233,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
-    <div
-      className="flex w-full flex-col justify-between rounded-md border border-black bg-white p-2"
-      style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px` }}
-    >
+    <div className="flex w-full flex-col justify-between rounded-md border border-black bg-white p-2">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
