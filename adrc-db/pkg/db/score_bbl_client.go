@@ -30,7 +30,7 @@ SELECT
 	lm_date,
 	lm_immediate_recall,
 	lm_delayed_recall,
-	cs_date
+	cs_date,
 	cs_immediate_recall,
 	cs_delayed_recall,
 	source_protocol,
