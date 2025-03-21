@@ -76,7 +76,36 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+    IF (
+        -- check if all score fields are empty
+        NEW.mmse_date IS NULL AND 
+        NEW.mmse IS NULL AND 
+        NEW.moca_date IS NULL AND 
+        NEW.moca IS NULL AND 
+        NEW.drs_date IS NULL AND 
+        NEW.drs IS NULL AND 
+        NEW.dx_date IS NULL AND 
+        NEW.dx IS NULL AND 
+        NEW.cdr_date IS NULL AND 
+        NEW.cdr_glob IS NULL AND 
+        NEW.neuro_dx IS NULL AND 
+        NEW.visit_date IS NULL AND 
+        NEW.lm_date IS NULL AND 
+        NEW.lm_immediate_recall IS NULL AND 
+        NEW.lm_delayed_recall IS NULL AND 
+        NEW.cs_date IS NULL AND 
+        NEW.cs_immediate_recall IS NULL AND
+        NEW.cs_delayed_recall IS NULL AND 
+        NEW.source_protocol IS NULL AND 
+        NEW.cog_comment IS NULL AND 
+        NEW.moca_mis IS NULL AND 
+        NEW.t_moca IS NULL AND 
+        NEW.neuro_dx_other IS NULL AND 
+        NEW.contact_memory_prob IS NULL AND 
+        NEW.contact_memory_prob_onset_yr IS NULL
+    ) THEN
+        NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+    END IF;
     RETURN NEW;
 END;
 $$;
