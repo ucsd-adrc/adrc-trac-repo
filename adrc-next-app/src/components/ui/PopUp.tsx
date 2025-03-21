@@ -117,13 +117,13 @@ export function PopUp({
     });
 
     // push changes to db using passed in endpoint's PATCH handler
+    let passed = true;
     const promise = fetch(request)
-      .catch((err) => console.error(err))
       .then((res) => {
         if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
+          const err = `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`;
+          console.error(err);
+          throw err;
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
         }
@@ -140,7 +140,11 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
+        window.location.reload();
         return `New Entry Created`;
+      })
+      .catch((err) => {
+        throw err;
       });
 
     toast.promise(promise, {
@@ -154,7 +158,6 @@ export function PopUp({
     }
     // Close the popup
     togglePopup(false);
-    window.location.reload();
   };
 
   const cancel = () => {
