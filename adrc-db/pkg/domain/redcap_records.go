@@ -37,8 +37,8 @@ type RedcapRecords struct {
 	PartnerNumber          NullString `json:"partner_number"`
 	PartnerPhoneMobile     NullString `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
-	PrefPersContact1       NullString `json:"pref_pers_contact__1"`
-	PrefPersContact2       NullString `json:"pref_pers_contact__2"`
+	PrefPersContact1       NullString `json:"pref_pers_contact___1"`
+	PrefPersContact2       NullString `json:"pref_pers_contact___2"`
 	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
 	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
 	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
