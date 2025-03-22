@@ -20,7 +20,6 @@ BEGIN
             create_by,
             subject_id,
             -- vv from 12_longitudinal_visits_migration
-            yr_in_study,
             uds_yr,
             exam_date,
             visit_coordinator,
@@ -60,7 +59,6 @@ BEGIN
             COALESCE(src.create_by, '') AS create_by,
             src.subject_rec_id AS subject_id,
             -- vv from 12_longitudinal_visits_migration
-            COALESCE(src.yrinstudy, 0) AS yr_in_study,
             COALESCE(src."UDSyr", 0) AS uds_yr,
             src."Exam" AS exam_date,
             src.visit_nurse AS visit_coordinator,
