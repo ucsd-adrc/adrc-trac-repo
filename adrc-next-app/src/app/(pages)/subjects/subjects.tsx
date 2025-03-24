@@ -217,7 +217,7 @@ function Header({
           labelName="registry_status"
           labelPrompt="Registry Protocol Status"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={`text-sm ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
           defaultValue={currSubject.registry_status}
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
@@ -255,7 +255,7 @@ function Header({
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={`text-sm ${currSubject.long_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
