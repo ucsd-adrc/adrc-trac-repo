@@ -74,6 +74,7 @@ export default function Titlebar() {
               </li>
             );
           }
+          return (
             <li key={page}>
               <Link
                 href={href}
