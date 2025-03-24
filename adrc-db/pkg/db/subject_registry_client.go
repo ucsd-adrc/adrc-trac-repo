@@ -119,6 +119,7 @@ WHERE id = $1
 
 var lpFormQueryBySubjectID = fmt.Sprintf(`
 SELECT
+	id,
 	lp_head_injuries,
 	lp_med_conflcit_clot,
 	lp_disease_conflcit_clot,
@@ -132,6 +133,7 @@ WHERE id = $1
 
 var petFormQueryBySubjectID = fmt.Sprintf(`
 SELECT
+	id,
 	pet_hist_rad_therapy,
 	pet_recent_pet_scan,
 	pet_date_last_pet,
