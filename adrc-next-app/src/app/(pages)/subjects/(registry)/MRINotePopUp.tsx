@@ -1,16 +1,47 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import React from "react";
 
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import { useComboData } from "@/lib/hooks";
 import { COMBOS } from "@/app/constants";
+import { useChangeHandler } from "@/lib/hooks";
+import { DefaultMRIPopupData, MRIPopupData } from "@/lib/types";
+import { ENDPOINTS } from "@/app/constants";
+import { getDataByID } from "@/lib/functions";
 
 export const MRINotePopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
-}> = ({ changeHandler }) => {
-  const ComboTablenames = useMemo(() => [COMBOS.yes_no_unknown], []);
-  const COMBO_ENUM_MAP = useComboData(ComboTablenames);
+  subjectID: number;
+  params?: any;
+}> = ({ changeHandler, subjectID }) => {
+  const [MRIPopupData, setMRIPopupData, MRIChangeHandler] = useChangeHandler(
+    DefaultMRIPopupData,
+    ENDPOINTS.subject_registry,
+  );
+  const formFieldChangeHandler = (
+    event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent,
+  ) => {
+    let params = {
+      subjectID: subjectID,
+      queryBy: "mri",
+    };
+    MRIChangeHandler(event, params);
+  };
+  useEffect(() => {
+    (async () => {
+      const mriInfo = await getDataByID(
+        subjectID,
+        ENDPOINTS.subject_registry,
+        { ...DefaultMRIPopupData, id: subjectID },
+        { queryBy: "mri" },
+      );
+      setMRIPopupData(mriInfo[0]);
+    })();
+  }, [setMRIPopupData, subjectID]);
+  const comboTableNames = useMemo(() => [COMBOS.yes_no_unknown], []);
+
+  const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   const labelStyle = "w-[40rem] text-sm mr-2";
   const inputStyle = "w-50 overflow-ellipsis text-sm border shadow-sm";
@@ -19,121 +50,140 @@ export const MRINotePopUp: React.FC<{
       <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-scroll rounded border border-black bg-white p-4">
         <div className="flex flex-row gap-5">
           <Dropdown
-            labelName="have_pacemaker"
+            labelName="mri_contraindicat_pacemaker"
             labelPrompt="Do you have a heart pacemaker?"
             labelStyles={labelStyle}
-            defaultValue="No"
+            defaultValue={MRIPopupData.mri_contraindicat_pacemaker}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             inputStyles={inputStyle}
             className="flex flex-1"
-            onChange={changeHandler}
-            byID
+            onChange={formFieldChangeHandler}
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_pacemaker"
-            labelPrompt="If you answered Yes to the above question, please indicate where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            onBlur={changeHandler}
-            className="flex flex-1"
-          />
-        </div>
-
+        {MRIPopupData.mri_contraindicat_pacemaker == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_contraindicat_pacemaker_note"
+              labelPrompt="If you answered Yes to the above question, please indicate where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
+              defaultValue={MRIPopupData.mri_contraindicat_pacemaker_note}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="metal_head"
+            labelName="mri_contraindicat_metalhead"
             labelPrompt="Is there a possibility of metal in your head?"
+            defaultValue={MRIPopupData.mri_contraindicat_metalhead}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="metal_head_yes"
-            labelPrompt="If you answered Yes to the above question, please indicate any relevant Information. (e.g. Type of Material/How Long Ago)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-            onChange={changeHandler}
-          />
-        </div>
-
+        {MRIPopupData.mri_contraindicat_metalhead == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_contraindicat_metalhead_note"
+              labelPrompt="If you answered Yes to the above question, please indicate any relevant Information. (e.g. Type of Material/How Long Ago)"
+              defaultValue={MRIPopupData.mri_contraindicat_metalhead_note}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              className="flex flex-1"
+              onChange={formFieldChangeHandler}
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="metal_eyes"
+            labelName="mri_contraindicat_metaleyes"
             labelPrompt="Is there the possibility of metal in your eyes or have you ever needed an eyewash having worked with metals?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_contraindicat_metaleyes}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
             className="flex flex-1"
-            onChange={changeHandler}
+            onChange={formFieldChangeHandler}
           />
         </div>
 
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="implanted_metal_devices"
+            labelName="mri_contraindicat_metaldevice"
             labelPrompt="Do you have an implanted metal device? (cochlear implant, metal ear tubes. tens unit, bone simulator, insulin or other medication pump, automatic defibrillator, internal pacing wires)"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_contraindicat_metaldevice}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_metal_implants"
-            labelPrompt="If you answered Yes to the above question, please indicate what the device is, where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_contraindicat_metaldevice == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_contraindicat_metaldevice_note"
+              labelPrompt="If you answered Yes to the above question, please indicate what the device is, where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
+              defaultValue={MRIPopupData.mri_contraindicat_metaldevice_note}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="metal_dental"
+            labelName="mri_metal_dental"
             labelPrompt="Have you had any metallic dental implants (posts, crowns) within the past 6 weeks?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_metal_dental}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="bone_joint_surg"
+            labelName="mri_bone_joint_surg"
             labelPrompt="Have you had any bone, tendon, spine, or joint surgery in the last 6 weeks?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_bone_joint_surg}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="weight_req"
+            labelName="mri_weight_req"
             labelPrompt="Do you weigh more than 300 lbs (135kg)?"
+            defaultValue={MRIPopupData.mri_weight_req}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="pregnant"
+            labelName="mri_pregnant"
             labelPrompt="Is there any possibility that you may be pregnant?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_pregnant}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
@@ -142,238 +192,302 @@ export const MRINotePopUp: React.FC<{
             labelName="claustrophobia"
             labelPrompt="Do you suffer with claustrophobia?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_claustrophobia}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="med_prob_laying"
+            labelName="mri_med_prob_laying"
             labelPrompt="Do you have any medical problems when you lie flat on your back? (breathing problems, back pain, nausea)"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_med_prob_laying}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_laying_pain"
-            labelPrompt="If you answered yes to the above question, please explain condition"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_med_prob_laying == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="yes_laying_pain"
+              labelPrompt="If you answered yes to the above question, please explain condition"
+              defaultValue={MRIPopupData.mri_yes_laying_pain}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="iud"
+            labelName="mri_iud"
             labelPrompt="Do you have an IUD that may contain copper, or a contraceptive diaphragm?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_iud}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="surgey_vessels"
+            labelName="mri_surgey_vessels"
             labelPrompt="Have you had any stents, clips or surgery to any of your vessels (carotid artery vascular clamp, coronary stent, aortic clips, IVC filter, coils for blocked arteries)"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_surgey_vessels}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_surgery_vessels"
-            labelPrompt="If you answered yes to the above question, please indicate what the device is, where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_surgey_vessels == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_surgery_vessels"
+              labelPrompt="If you answered yes to the above question, please indicate what the device is, where on the body the device is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
+              defaultValue={MRIPopupData.mri_yes_surgery_vessels}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="metal_body"
+            labelName="mri_metal_body"
             labelPrompt="Do you have metal anywhere else in your body? (spinal rods, dental work, piercings, shrapnel, buckshot, bullets)"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_metal_body}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_metal_body"
-            labelPrompt="If you answered Yes to the above question, please indicate where on the body the metal is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_metal_body == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_metal_body"
+              labelPrompt="If you answered Yes to the above question, please indicate where on the body the metal is located, as well as any relevant information. (e.g. Type of Material/How Long Ago)"
+              defaultValue={MRIPopupData.mri_yes_metal_body}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="unremove_pierce"
+            labelName="mri_unremove_pierce"
             labelPrompt="Do you have any piercings that can't be removed?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_unremove_pierce}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_unremove_pierce"
-            labelPrompt="If you answered yes to the above question, state where the piercing(s) are located"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_unremove_pierce == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_unremove_pierce"
+              labelPrompt="If you answered yes to the above question, state where the piercing(s) are located"
+              defaultValue={MRIPopupData.mri_yes_unremove_pierce}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="cerebrospinal_shunt"
+            labelName="mri_cerebrospinal_shunt"
             labelPrompt="Do you have a cerebrospinal fluid (CSF) shunt? (treatment for hydrocephalus or water on the brain)"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_cerebrospinal_shunt}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="tattoo_dyes"
+            labelName="mri_tattoo_dyes"
             labelPrompt="Do you have tattooed eyeliner, tattooed eyebrows, or Bigen hair dye?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_tattoo_dyes}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_tats_dyes"
-            labelPrompt="If you currently have a tattoo please type the year in which it was placed below."
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_tattoo_dyes == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_tats_dyes"
+              labelPrompt="If you currently have a tattoo please type the year in which it was placed below."
+              defaultValue={MRIPopupData.mri_yes_tats_dyes}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="prev_surgery"
+            labelName="mri_prev_surgery"
             labelPrompt="Have you had any previous surgery?"
+            defaultValue={MRIPopupData.mri_prev_surgery}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName="surgery_date"
+            labelName="mri_surgery_date"
             labelPrompt="Date of Surgery (mm/dd/yyyy) ex: (09/15/2020)"
+            defaultValue={MRIPopupData.mri_surgery_date}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName="surgery_details"
+            labelName="mri_surgery_details"
             labelPrompt="Give details and indicate where the surgery took place"
+            defaultValue={MRIPopupData.mri_surgery_details}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="medcon_mri"
+            labelName="mri_medcon_mri"
             labelPrompt="Have you had any medical condition that has prevented you from completing an MRI exam in the past?"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            defaultValue={MRIPopupData.mri_medcon_mri}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_medcon_mri"
-            labelPrompt="Explain the Yes answer to the previous question"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_medcon_mri == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_medcon_mri"
+              labelPrompt="Explain the Yes answer to the previous question"
+              defaultValue={MRIPopupData.mri_yes_medcon_mri}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="asthma_allergies"
+            labelName="mri_asthma_allergies"
             labelPrompt="Do you suffer with asthma or allergies to any medication?"
+            defaultValue={MRIPopupData.mri_asthma_allergies}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_asthma_allergies"
-            labelPrompt="If you answered yes to the previous question, please state which medication(s)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_asthma_allergies == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_asthma_allergies"
+              labelPrompt="If you answered yes to the previous question, please state which medication(s)"
+              defaultValue={MRIPopupData.mri_yes_asthma_allergies}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="transdermal_patch"
+            labelName="mri_transdermal_patch"
             labelPrompt="Do you have a transdermal medicated patch? (nicotine patch, contraceptive patch, medicated pain relief patch)"
+            defaultValue={MRIPopupData.mri_transdermal_patch}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="textarea"
-            labelName="yes_trans_patch"
-            labelPrompt="If you answered yes to the previous question, please state the type of transdermal medicated patch(es)"
-            labelStyles={labelStyle}
-            inputStyles={inputStyle}
-            className="flex flex-1"
-          />
-        </div>
+        {MRIPopupData.mri_transdermal_patch == "Yes" && (
+          <div className="flex flex-1 flex-row gap-5">
+            <FormField
+              inputType="textarea"
+              labelName="mri_yes_trans_patch"
+              labelPrompt="If you answered yes to the previous question, please state the type of transdermal medicated patch(es)"
+              defaultValue={MRIPopupData.mri_yes_trans_patch}
+              labelStyles={labelStyle}
+              inputStyles={inputStyle}
+              onChange={formFieldChangeHandler}
+              className="flex flex-1"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-row gap-5">
           <Dropdown
-            labelName="hear_aids_dentures"
+            labelName="mri_hear_aids_dentures"
             labelPrompt="Do you have wear a hearing aid or dentures?"
+            defaultValue={MRIPopupData.mri_hear_aids_dentures}
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName=""
+            labelName="MRI_notes"
             labelPrompt="Notes"
+            defaultValue={MRIPopupData.MRI_notes}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
+            onChange={formFieldChangeHandler}
             className="flex flex-1"
           />
         </div>

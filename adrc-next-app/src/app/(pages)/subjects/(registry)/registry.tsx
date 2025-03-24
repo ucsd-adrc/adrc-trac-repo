@@ -11,7 +11,15 @@ import { useEffect, useMemo, useState } from "react";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
-import { DefaultLPPopupData, DefaultSubjectRegistry, LPPopupData, SubjectRegistryData } from "@/lib/types";
+import {
+  DefaultLPPopupData,
+  DefaultMRIPopupData,
+  DefaultSubjectRegistry,
+  LPPopupData,
+  SubjectRegistryData,
+  MRIPopupData,
+  DefaultPETPopupData,
+} from "@/lib/types";
 import { AutopsyReportButton } from "./AutopsyReportButton";
 import { useAuthContext } from "@/app/contexts";
 import { PopUp } from "@/components/ui/PopUp";
@@ -392,16 +400,14 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           {showMRIPopup && (
             <PopUp
               togglePopup={(show: boolean) => setShowMRIPopup(show)}
-              setLocalData={() => {
-                useChangeHandler;
-              }}
-              //endpoint={endpoint}
-              //defaultData={defaultData}
+              setLocalData={() => {}}
+              endpoint={ENDPOINTS.subject_registry}
+              defaultData={DefaultMRIPopupData}
               subjectID={subjectID}
               //protocolID={protocolID}
-              //rowID={Number(currentRowID)}
+              rowID={0}
               component={MRINotePopUp}
-              //componentParams={componentParams}
+              componentParams={{ subjectID: subjectID, params: { queryBy: "mri" } }}
               //toggleEdit={table.options.meta!.toggleRowEdit}
               //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
               //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
@@ -450,16 +456,14 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           {showLPPopup && (
             <PopUp
               togglePopup={(show: boolean) => setShowLPPopup(show)}
-              setLocalData={() => {
-                changeHandler;
-              }}
-              //endpoint={endpoint}
-              //defaultData={defaultData}
+              setLocalData={() => {}}
+              endpoint={ENDPOINTS.subject_registry}
+              defaultData={DefaultLPPopupData}
               subjectID={subjectID}
               //protocolID={protocolID}
-              //rowID={Number(currentRowID)}
+              rowID={0}
               component={LPNotePopUp}
-              //componentParams={componentParams}
+              componentParams={{ subjectID: subjectID, params: { queryBy: "lp" } }}
               //toggleEdit={table.options.meta!.toggleRowEdit}
               //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
               //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
@@ -508,16 +512,14 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           {showPETPopup && (
             <PopUp
               togglePopup={(show: boolean) => setShowPETPopup(show)}
-              setLocalData={() => {
-                useChangeHandler;
-              }}
-              //endpoint={endpoint}
-              //defaultData={defaultData}
+              setLocalData={() => {}}
+              endpoint={ENDPOINTS.subject_registry}
+              defaultData={DefaultPETPopupData}
               subjectID={subjectID}
               //protocolID={protocolID}
-              //rowID={Number(currentRowID)}
+              rowID={0}
               component={PETNotePopUp}
-              //componentParams={componentParams}
+              componentParams={{ subjectID: subjectID, params: { queryBy: "pet" } }}
               //toggleEdit={table.options.meta!.toggleRowEdit}
               //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
               //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
