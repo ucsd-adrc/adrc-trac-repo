@@ -54,10 +54,7 @@ export const MRINotePopUp: React.FC<{
         MRI Note
       </button>
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80"
-          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
-        >
+        <div className="fixed inset-0 z-50 bg-black/80">
           <div className="fixed left-[50%] top-[50%] z-50 flex h-4/5 w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-y-3">
               <div className="align-center relative flex flex-row justify-center">
@@ -69,6 +66,7 @@ export const MRINotePopUp: React.FC<{
                   className="l-36 absolute right-0 self-start rounded-3xl text-black"
                   onClick={() => {
                     setIsOpen(false);
+                    window.location.reload();
                   }}
                 >
                   {" "}
@@ -217,7 +215,7 @@ export const MRINotePopUp: React.FC<{
                 </div>
                 <div className="flex flex-1 flex-row gap-5">
                   <Dropdown
-                    labelName="claustrophobia"
+                    labelName="mri_claustrophobia"
                     labelPrompt="Do you suffer with claustrophobia?"
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     defaultValue={MRIPopupData.mri_claustrophobia}
@@ -243,7 +241,7 @@ export const MRINotePopUp: React.FC<{
                   <div className="flex flex-1 flex-row gap-5">
                     <FormField
                       inputType="textarea"
-                      labelName="yes_laying_pain"
+                      labelName="mri_yes_laying_pain"
                       labelPrompt="If you answered yes to the above question, please explain condition"
                       defaultValue={MRIPopupData.mri_yes_laying_pain}
                       labelStyles={labelStyle}
