@@ -111,6 +111,7 @@ SELECT
 	mri_transdermal_patch,
 	mri_yes_trans_patch,
 	mri_hear_aids_dentures,
+	mri_notes,
 	demographic_procedure_agree_consent_imaging_con,
 	demographic_procedure_agree_consent_imaging_note
 FROM %s
@@ -125,6 +126,7 @@ SELECT
 	lp_disease_conflcit_clot,
 	lp_neurological_problems,
 	lp_allergy_lla,
+	lp_notes,
 	demographic_procedure_agree_lumbar_puncture_con,
 	demographic_procedure_agree_consent_lumbar_puncture_note
 FROM %s
@@ -137,6 +139,7 @@ SELECT
 	pet_hist_rad_therapy,
 	pet_recent_pet_scan,
 	pet_date_last_pet,
+	pet_notes,
 	demographic_procedure_agree_consent_pet_imaging_con,
 	demographic_procedure_agree_consent_pet_note
 FROM %s

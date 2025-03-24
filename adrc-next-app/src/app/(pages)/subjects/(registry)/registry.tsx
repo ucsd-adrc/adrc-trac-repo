@@ -394,25 +394,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowMRIPopup(true)}>
-            MRI Note
-          </button>
-          {showMRIPopup && (
-            <PopUp
-              togglePopup={(show: boolean) => setShowMRIPopup(show)}
-              setLocalData={() => {}}
-              endpoint={ENDPOINTS.subject_registry}
-              defaultData={DefaultMRIPopupData}
-              subjectID={subjectID}
-              //protocolID={protocolID}
-              rowID={0}
-              component={MRINotePopUp}
-              componentParams={{ subjectID: subjectID, params: { queryBy: "mri" } }}
-              //toggleEdit={table.options.meta!.toggleRowEdit}
-              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
-              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
-            />
-          )}
+          <MRINotePopUp subjectID={subjectID} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
@@ -450,25 +432,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowLPPopup(true)}>
-            LP Note
-          </button>
-          {showLPPopup && (
-            <PopUp
-              togglePopup={(show: boolean) => setShowLPPopup(show)}
-              setLocalData={() => {}}
-              endpoint={ENDPOINTS.subject_registry}
-              defaultData={DefaultLPPopupData}
-              subjectID={subjectID}
-              //protocolID={protocolID}
-              rowID={0}
-              component={LPNotePopUp}
-              componentParams={{ subjectID: subjectID, params: { queryBy: "lp" } }}
-              //toggleEdit={table.options.meta!.toggleRowEdit}
-              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
-              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
-            />
-          )}
+          <LPNotePopUp subjectID={subjectID} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
@@ -506,25 +470,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <button type="button" className="btn btn-padding text-sm" onClick={() => setShowPETPopup(true)}>
-            PET Note
-          </button>
-          {showPETPopup && (
-            <PopUp
-              togglePopup={(show: boolean) => setShowPETPopup(show)}
-              setLocalData={() => {}}
-              endpoint={ENDPOINTS.subject_registry}
-              defaultData={DefaultPETPopupData}
-              subjectID={subjectID}
-              //protocolID={protocolID}
-              rowID={0}
-              component={PETNotePopUp}
-              componentParams={{ subjectID: subjectID, params: { queryBy: "pet" } }}
-              //toggleEdit={table.options.meta!.toggleRowEdit}
-              //hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
-              //hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
-            />
-          )}
+          <PETNotePopUp subjectID={subjectID} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
