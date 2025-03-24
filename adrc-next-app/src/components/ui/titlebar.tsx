@@ -29,41 +29,64 @@ function handleSignOutClick() {
 }
 
 export default function Titlebar() {
+  const pathname = usePathname();
   const { authPages } = useAuthContext();
 
-  const pathname = usePathname();
+  const pathsToStripParams = ["/protocols", "/subjects", "/staff"];
   const commonClasses = "p-2 rounded text-white text-lg hover:bg-charcoal flex";
   const activeClasses = "bg-charcoal font-bold";
   return (
-    <>
-      <nav className="sticky top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
-        <ol className="flex gap-3 px-5">
-          {Object.entries(authPages).map(([page, href]) => {
-            const isActive = pathname == href;
+    <nav className="sticky top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
+      <ol className="flex gap-3 px-5">
+        {Object.entries(authPages).map(([page, href]) => {
+          const isActive = pathname === href;
+          const shouldStripParams = pathsToStripParams.includes(href);
+
+          if (href === authPages.Administration) {
             return (
-              <li key={page} className="">
-                {href === authPages.Administration ? (
-                  <a
-                    title="admin login"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    href={href}
-                    className={commonClasses + (isActive && activeClasses)}
-                  >
-                    {page}
-                  </a>
-                ) : (
-                  <Link href={href} className={commonClasses + (isActive && activeClasses)}>
-                    {page}
-                  </Link>
-                )}
+              <li key={page}>
+                <a
+                  title="admin login"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  href={href}
+                  className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
+                >
+                  {page}
+                </a>
               </li>
             );
-          })}
-          <ProfileMenu commonClasses={commonClasses} activeClasses={activeClasses} />
-        </ol>
-      </nav>
-    </>
+          }
+
+          if (shouldStripParams) {
+            return (
+              <li key={page}>
+                <a
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.location.href = href;
+                  }}
+                  className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
+                >
+                  {page}
+                </a>
+              </li>
+            );
+          }
+            <li key={page}>
+              <Link
+                href={href}
+                className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
+              >
+                {page}
+              </Link>
+            </li>
+          );
+        })}
+        <ProfileMenu commonClasses={commonClasses} activeClasses={activeClasses} />
+      </ol>
+    </nav>
   );
 }
 
