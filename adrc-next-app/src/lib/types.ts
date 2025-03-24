@@ -798,7 +798,7 @@ export const DefaultMRIPopupData = {
   mri_transdermal_patch: "",
   mri_yes_trans_patch: "",
   mri_hear_aids_dentures: "",
-  MRI_notes: "",
+  mri_notes: "",
 };
 
 export type MRIPopupData = typeof DefaultMRIPopupData;
@@ -810,7 +810,7 @@ export const DefaultLPPopupData = {
   lp_disease_conflcit_clot: "",
   lp_neurological_problems: "",
   lp_allergy_lla: "",
-  LP_notes: "",
+  lp_notes: "",
 };
 
 export type LPPopupData = typeof DefaultLPPopupData;
@@ -820,7 +820,7 @@ export const DefaultPETPopupData = {
   pet_hist_rad_therapy: "",
   pet_recent_pet_scan: "",
   pet_date_last_pet: "",
-  PET_notes: "",
+  pet_notes: "",
 };
 
 export type PETPopupData = typeof DefaultPETPopupData;

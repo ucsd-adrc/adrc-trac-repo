@@ -114,10 +114,10 @@ export const LPNotePopUp: React.FC<{
         <div className="flex flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName="LP_notes"
+            labelName="lp_notes"
             labelPrompt="Notes"
             labelStyles="w-[20rem] text-sm mr-2"
-            defaultValue={LPPopupData.LP_notes}
+            defaultValue={LPPopupData.lp_notes}
             inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
             className="flex flex-1"
             onChange={formFieldChangeHandler}

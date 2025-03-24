@@ -482,9 +482,9 @@ export const MRINotePopUp: React.FC<{
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName="MRI_notes"
+            labelName="mri_notes"
             labelPrompt="Notes"
-            defaultValue={MRIPopupData.MRI_notes}
+            defaultValue={MRIPopupData.mri_notes}
             labelStyles={labelStyle}
             inputStyles={inputStyle}
             onChange={formFieldChangeHandler}

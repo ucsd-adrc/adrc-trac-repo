@@ -53,7 +53,7 @@ export const PETNotePopUp: React.FC<{
             labelName="pet_hist_rad_therapy"
             labelPrompt="Do you have a history of radiation therapy?"
             labelStyles="w-[20rem] text-sm mr-2"
-            defaultValue=""
+            defaultValue={PETPopupData.pet_hist_rad_therapy}
             inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             className="flex flex-1"
@@ -87,7 +87,7 @@ export const PETNotePopUp: React.FC<{
         <div className="flex flex-row gap-5">
           <FormField
             inputType="textarea"
-            labelName="PET_notes"
+            labelName="pet_notes"
             labelPrompt="Notes"
             labelStyles="w-[20rem] text-sm mr-2"
             defaultValue={PETPopupData.PET_notes}
