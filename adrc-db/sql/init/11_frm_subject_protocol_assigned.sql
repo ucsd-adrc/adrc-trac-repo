@@ -22,3 +22,23 @@ BEFORE INSERT OR UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_ref
 FOR EACH ROW
 WHEN (new.subject_referred_status_combo = 'ENROLLED/CONSENTED' AND new.consent_date IS NULL)
 EXECUTE FUNCTION adrc.fn_set_consent_date();
+
+CREATE OR REPLACE FUNCTION adrc.fn_set_status_combo_deceased()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF pg_trigger_depth() <= 1 THEN
+        UPDATE adrc.tbl_subject_referred
+        SET subject_referred_status_combo = 'POST-CONSENT-DIED'
+        WHERE subject_id = NEW.subject_id;
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER tgr_set_status_combo_deceased
+AFTER INSERT OR UPDATE OF subject_referred_status_combo ON adrc.tbl_subject_referred
+FOR EACH ROW
+WHEN (new.subject_referred_status_combo = 'POST-CONSENT-DIED')
+EXECUTE FUNCTION adrc.fn_set_status_combo_deceased();
