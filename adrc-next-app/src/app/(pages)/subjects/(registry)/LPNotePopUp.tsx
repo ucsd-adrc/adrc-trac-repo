@@ -30,7 +30,6 @@ export const LPNotePopUp: React.FC<{
 
   useEffect(() => {
     (async () => {
-      console.log(subjectID);
       const lpInfo = await getDataByID(
         subjectID,
         ENDPOINTS.subject_registry,
