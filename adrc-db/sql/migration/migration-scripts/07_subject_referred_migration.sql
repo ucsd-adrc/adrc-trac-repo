@@ -28,7 +28,7 @@ BEGIN
                 a.status_reason AS subject_referred_status_reason,
                 a.status_comment AS subject_referred_status_comment,
                 a.protocol_id AS protocol_key
-            FROM migration.tbl_subject_referred AS a
+            FROM migration.tbl_subject_referred AS a 
             WHERE a.subject_rec_id IN (
                 SELECT id
                 FROM adrc.tbl_subject
@@ -64,7 +64,7 @@ BEGIN
                     subject_referred_status_combo,
                     subject_referred_status_reason,
                     subject_referred_status_comment,
-                    protocol_key = s.protocol_key
+                    protocol_key
                 )
             VALUES
             (
@@ -79,7 +79,7 @@ BEGIN
                 subject_referred_status_combo,
                 subject_referred_status_reason,
                 subject_referred_status_comment,
-                protocol_key = s.protocol_key
+                protocol_key
             );
             
 
@@ -88,15 +88,18 @@ BEGIN
             subject_referred_status_date = src.subject_referred_status_date
         FROM (
             SELECT DISTINCT ON (subject_id, protocol_id)
-                a.status_date AS subject_referred_status_date,
+                b.status_date AS subject_referred_status_date,
+                COALESCE(b.create_date, CURRENT_DATE) AS create_date,
+                b.subject_rec_id AS subject_id,
+                b.protocol_rec_id AS protocol_id
             FROM migration.tbl_subject_referred AS b
-            WHERE a.subject_rec_id IN (
+            WHERE b.subject_rec_id IN (
                 SELECT id
                 FROM adrc.tbl_subject
             )
             ORDER BY subject_id, protocol_id, create_date DESC
         ) AS src
-        WHERE (dest.subject_id = src.subject_rec_id AND dest.protcol_id = src.protocol_rec_id);
+        WHERE (dest.subject_id = src.subject_id AND dest.protocol_id = src.protocol_id);
 
         PERFORM SETVAL('adrc.tbl_subject_referred_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_referred));
     

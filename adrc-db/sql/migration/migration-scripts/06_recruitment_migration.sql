@@ -21,6 +21,11 @@ BEGIN
             ORDER BY src.subject_rec_id
         ) s
             ON t.subject_id = s.subject_id
+        WHEN MATCHED THEN 
+            UPDATE SET
+                    create_date,
+                    create_by,
+                    subject_id
         WHEN NOT MATCHED THEN
             INSERT
                 (

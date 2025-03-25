@@ -9,7 +9,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_contacts')) THEN
         CREATE TEMP TABLE temp_validSId AS (
             SELECT
-                newcontactinfo_rec_id AS id 
+                newcontactinfo_rec_id AS id,
                 subject_rec_id AS subject_id,
                 subject_contact_address1_type AS contact_type,
                 subject_contact_type AS relationship_with_subject,
