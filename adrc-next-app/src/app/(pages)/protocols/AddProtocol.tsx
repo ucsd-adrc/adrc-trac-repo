@@ -2,11 +2,12 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { ENDPOINTS } from "@/app/constants";
+import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { useData } from "@/contexts/DataContext";
 import { getClinicianName } from "@/lib/functions";
 import Dropdown from "@/components/ui/dropdown";
 import { DefaultProtocolData, ProtocolData } from "@/lib/types";
+import { useComboData } from "@/lib/hooks";
 import FormField from "@/components/ui/formfield";
 
 export default function AddProtocol() {
@@ -31,6 +32,9 @@ export default function AddProtocol() {
         ),
     [staffList],
   );
+
+  const comboTableNames = useMemo(() => [COMBOS.protocol_status], []);
+  const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   const handleSubmit = async () => {
     try {
@@ -101,69 +105,68 @@ export default function AddProtocol() {
       <h2 className="mb-6 text-center text-xl font-bold">Add New Protocol</h2>
 
       <div className="space-y-4">
+        <FormField
+          inputType="text"
+          labelName="title"
+          labelPrompt="Title"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          defaultValue={protocolData.title}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
 
-      <FormField
-        inputType="text"
-        labelName="title"
-        labelPrompt="Title"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        defaultValue={protocolData.title}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
+        <FormField
+          inputType="text"
+          labelName="abbreviation"
+          labelPrompt="Abbreviation"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          defaultValue={protocolData.abbreviation}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
 
-      <FormField
-        inputType="text"
-        labelName="abbreviation"
-        labelPrompt="Abbreviation"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        defaultValue={protocolData.abbreviation}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
+        <Dropdown
+          labelName="primary_investigator_id"
+          labelPrompt="Primary PI"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          datalist={staffSearchList}
+          byID
+          defaultValue={protocolData.primary_investigator_id}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
 
-      <Dropdown
-        labelName="primary_investigator_id"
-        labelPrompt="Primary PI"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        datalist={staffSearchList}
-        byID
-        defaultValue={protocolData.primary_investigator_id}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
+        <Dropdown
+          labelName="secondary_investigator_id"
+          labelPrompt="Secondary Investigator"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          datalist={staffSearchList}
+          byID
+          defaultValue={protocolData.secondary_investigator_id}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
 
-      <Dropdown
-        labelName="secondary_investigator_id"
-        labelPrompt="Secondary Investigator"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        datalist={staffSearchList}
-        byID
-        defaultValue={protocolData.secondary_investigator_id}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
+        <Dropdown
+          labelName="status_combo"
+          labelPrompt="Status"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          datalist={COMBO_ENUM_MAP.combo_protocol_status}
+          defaultValue={protocolData.status_combo}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
 
-      <FormField
-        inputType="text"
-        labelName="status_combo"
-        labelPrompt="Status combo"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        defaultValue={protocolData.status_combo}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
-
-      <Dropdown
-        labelName="primary_contact_staff_id"
-        labelPrompt="Primary Contact"
-        inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
-        datalist={staffSearchList}
-        byID
-        defaultValue={protocolData.primary_contact_staff_id}
-        onChange={handleChange}
-        className="grid flex-1 gap-1"
-      />
+        <Dropdown
+          labelName="primary_contact_staff_id"
+          labelPrompt="Primary Contact"
+          inputStyles="block w-full h-[56px] rounded-md border px-3 py-2 shadow-sm"
+          datalist={staffSearchList}
+          byID
+          defaultValue={protocolData.primary_contact_staff_id}
+          onChange={handleChange}
+          className="grid flex-1 gap-1"
+        />
       </div>
 
       <button type="button" onClick={handleSubmit} className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
