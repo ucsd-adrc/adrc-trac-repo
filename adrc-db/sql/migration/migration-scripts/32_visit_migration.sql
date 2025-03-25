@@ -39,7 +39,7 @@ BEGIN
             apt_letter_sent,
             visit_transportation_provided,
             compensation_made,
-            compensation_note
+            compensation_note,
             -- vv from 18_score_bbl_migration
             yr_in_study,
             mmse_date,
@@ -100,7 +100,7 @@ BEGIN
         WHERE src.subject_rec_id IN (
             SELECT id
             FROM adrc.tbl_subject
-        )
+        );
 
         UPDATE adrc.tbl_visits AS dest2
         SET
