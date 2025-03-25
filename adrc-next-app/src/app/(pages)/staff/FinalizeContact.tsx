@@ -67,6 +67,10 @@ export default function FinalizeContact() {
   }
 
   function toRFC3339(dateString: string): string {
+    if (dateString === "") {
+      return dateString;
+    }
+
     const date = new Date(dateString);
     const year = date.getUTCFullYear();
     const month = String(date.getUTCMonth() + 1).padStart(2, "0");
@@ -116,18 +120,6 @@ export default function FinalizeContact() {
       }
     } else {
       newErrors.staffUrl = "";
-    }
-
-    if (!staffData.outreach_visit_date) {
-      newErrors.outreachVisitDate = "Outreach visit date is required";
-    } else {
-      newErrors.outreachVisitDate = "";
-    }
-
-    if (!staffData.inactive_date) {
-      newErrors.inactiveDate = "Inactive date is required";
-    } else {
-      newErrors.inactiveDate = "";
     }
 
     return newErrors;
@@ -196,13 +188,6 @@ export default function FinalizeContact() {
       }
     }
 
-    if (target.name === "outreach_visit_date") {
-      newErrors.outreachVisitDate = newValue ? "" : "Outreach visit date is required";
-    }
-
-    if (target.name === "inactive_date") {
-      newErrors.inactiveDate = newValue ? "" : "Inactive date is required";
-    }
     setErrors(newErrors);
   };
 

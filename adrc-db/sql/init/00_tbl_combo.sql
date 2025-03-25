@@ -890,7 +890,7 @@ VALUES  ('Unknown'),
         ('Consultant'),
         ('Promatora'),
         ('Community Partner'),
-        ('ADRC-Related P.I');
+        ('ADRC Affiliated Staff');
 
 CREATE TABLE adrc.combo_usps_state_abbrev
 (
