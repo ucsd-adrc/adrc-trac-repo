@@ -23,9 +23,9 @@ BEGIN
             ON t.subject_id = s.subject_id
         WHEN MATCHED THEN 
             UPDATE SET
-                    create_date,
-                    create_by,
-                    subject_id
+                    create_date = s.create_date,
+                    create_by = s.create_by,
+                    subject_id = s.subject_id
         WHEN NOT MATCHED THEN
             INSERT
                 (
