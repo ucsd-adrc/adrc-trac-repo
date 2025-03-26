@@ -48,6 +48,7 @@ DECLARE
     obj record;
     trigger_name TEXT;
     table_name TEXT;
+    has_id BOOLEAN;
 BEGIN
     FOR obj IN
         SELECT * FROM pg_event_trigger_ddl_commands()
@@ -55,6 +56,19 @@ BEGIN
     LOOP
         -- Extract table name (removing schema part)
         table_name := split_part(obj.object_identity, '.', 2);
+
+        -- Skip any tables that do not have an "id" field
+        SELECT EXISTS (
+            SELECT 1
+            FROM information_schema.columns AS A
+            WHERE A.table_schema = 'adrc'
+            AND A.table_name = obj.object_identity
+            AND A.column_name = 'id'
+        ) INTO has_id;
+
+        IF NOT has_id THEN
+            CONTINUE;
+        END IF;
         
         -- Generate the trigger name dynamically as 'trg_log_changes_table_name'
         trigger_name := format('trg_log_changes_%s', table_name);
