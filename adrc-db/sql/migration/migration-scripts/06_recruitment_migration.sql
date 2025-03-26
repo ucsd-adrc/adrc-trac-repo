@@ -10,8 +10,8 @@ BEGIN
         MERGE INTO adrc.tbl_recruitment t
         USING (
             SELECT
-                src.create_date,
-                src.create_by,
+                COALESCE(src.create_date, CURRENT_TIMESTAMP) AS create_date,
+                COALESCE(src.create_by, '') AS create_by,
                 src.subject_rec_id AS subject_id
             FROM migration.tbl_recruitment AS src
             WHERE src.subject_rec_id IN (
@@ -21,11 +21,6 @@ BEGIN
             ORDER BY src.subject_rec_id
         ) s
             ON t.subject_id = s.subject_id
-        WHEN MATCHED THEN 
-            UPDATE SET
-                    create_date = s.create_date,
-                    create_by = s.create_by,
-                    subject_id = s.subject_id
         WHEN NOT MATCHED THEN
             INSERT
                 (
