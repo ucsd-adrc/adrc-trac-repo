@@ -16,7 +16,6 @@ SELECT
     src."dateScanned" AS scanned_date,
     src."scannerType" AS combo_scanner_type,
     src."scannerLocation" AS combo_scanner_location,
-    --src."VMRIanalyzed"    AS vmri_analyzed,      
     CASE
         WHEN src."VMRIanalyzed" = 1 THEN (SELECT enum FROM adrc.combo_yes_no WHERE id = 2)
         WHEN src."VMRIanalyzed" = 0 THEN (SELECT enum FROM adrc.combo_yes_no WHERE id = 3)
