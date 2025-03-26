@@ -70,8 +70,8 @@ BEGIN
             CONTINUE;
         END IF;
         
-        -- Generate the trigger name dynamically as 'trg_log_changes_table_name'
-        trigger_name := format('trg_log_changes_%s', table_name);
+        -- Generate the trigger name dynamically as 'tgr_log_changes_table_name'
+        trigger_name := format('tgr_log_changes_%s', table_name);
         
 		-- Apply only for adrc schema
 		IF obj.object_identity LIKE 'adrc.%' THEN
@@ -88,7 +88,7 @@ END;
 $$;
 
 -- Creating the Event Trigger for log changes on new tables
-CREATE EVENT TRIGGER trg_apply_log_changes -- noqa: PRS
+CREATE EVENT TRIGGER tgr_apply_log_changes -- noqa: PRS
 ON ddl_command_end
 WHEN TAG IN ('CREATE TABLE')
 EXECUTE FUNCTION adrc.fn_log_changes_new_table();
