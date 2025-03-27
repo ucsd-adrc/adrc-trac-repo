@@ -41,13 +41,6 @@ export default function FinalizeContact() {
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
-  /*const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
-  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
-    tableName: COMBOS.staff_location,
-    defaultComboData: DefaultComboStaffLocationData,
-    comboMapperCallback: staffLocationEnumMapper,
-  });*/
-
   const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
     tableName: COMBOS.state_abbrev,
@@ -140,10 +133,6 @@ export default function FinalizeContact() {
     } else if (target instanceof HTMLSelectElement) {
       newValue = target.value;
     }
-
-    /*if (target.name === "staff_location_id") {
-      newValue = parseInt(newValue as string, 10);
-    }*/
 
     setStaffData((prevData) => {
       const updatedData = {
