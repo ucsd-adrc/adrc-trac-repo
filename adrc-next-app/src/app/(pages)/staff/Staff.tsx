@@ -104,12 +104,12 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
-  const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
+  /*const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
   const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
     tableName: COMBOS.staff_location,
     defaultComboData: DefaultComboStaffLocationData,
     comboMapperCallback: staffLocationEnumMapper,
-  });
+  });*/
 
   const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
@@ -185,16 +185,16 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                   />
-                  <Dropdown
+                  <FormField
+                    inputType="text"
                     labelName="staff_location_id"
                     labelPrompt="Suite/Rm"
                     labelStyles="w-[7rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
                     className="flex flex-1"
-                    datalist={COMBO_STAFF_LOCATION_ENUM}
-                    byID
                     defaultValue={staffData.staff_location_id}
-                    onChange={changeHandler}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
                   />
                 </div>
                 <div className="flex flex-row flex-wrap gap-8">

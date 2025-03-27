@@ -41,12 +41,12 @@ export default function FinalizeContact() {
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
-  const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
+  /*const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
   const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
     tableName: COMBOS.staff_location,
     defaultComboData: DefaultComboStaffLocationData,
     comboMapperCallback: staffLocationEnumMapper,
-  });
+  });*/
 
   const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
@@ -141,9 +141,9 @@ export default function FinalizeContact() {
       newValue = target.value;
     }
 
-    if (target.name === "staff_location_id") {
+    /*if (target.name === "staff_location_id") {
       newValue = parseInt(newValue as string, 10);
-    }
+    }*/
 
     setStaffData((prevData) => {
       const updatedData = {
@@ -382,14 +382,13 @@ export default function FinalizeContact() {
                       defaultValue={staffData.outreach_speciality}
                       onChange={handleChange}
                     />
-                    <Dropdown
+                    <FormField
+                      inputType="text"
                       labelName="staff_location_id"
                       labelPrompt="Suite/Rm"
                       labelStyles="w-[7rem] text-sm"
                       inputStyles="text-sm border shadow-sm"
                       className="flex flex-1"
-                      datalist={COMBO_STAFF_LOCATION_ENUM}
-                      byID
                       defaultValue={staffData.staff_location_id}
                       onChange={handleChange}
                     />
