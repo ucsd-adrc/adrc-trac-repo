@@ -114,19 +114,19 @@ $$;
 
 
 -- Creating the Event Trigger for role_combo_modifier
-CREATE EVENT TRIGGER trg_grant_privileges_on_new_combo_table -- noqa: PRS
+CREATE EVENT TRIGGER tgr_grant_privileges_on_new_combo_table -- noqa: PRS
 ON ddl_command_end
 WHEN TAG IN ('CREATE TABLE')
 EXECUTE FUNCTION adrc.fn_grant_privileges_on_new_combo_table();
 
 -- Creating the Event Trigger for role_query_executor
-CREATE EVENT TRIGGER trg_grant_select_on_new_view -- noqa: PRS
+CREATE EVENT TRIGGER tgr_grant_select_on_new_view -- noqa: PRS
 ON ddl_command_end
 WHEN TAG IN ('CREATE VIEW')
 EXECUTE FUNCTION adrc.fn_grant_select_on_new_view();
 
 -- Creating the Event Trigger for group_aduser_postgres
-CREATE EVENT TRIGGER trg_grant_all_on_new_sequences -- noqa: PRS
+CREATE EVENT TRIGGER tgr_grant_all_on_new_sequences -- noqa: PRS
 ON ddl_command_end
 WHEN TAG IN ('CREATE SEQUENCE')
 EXECUTE FUNCTION adrc.fn_grant_all_on_new_sequences();
