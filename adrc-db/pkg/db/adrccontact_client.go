@@ -14,10 +14,7 @@ SELECT
   qry_subject_lab_lp.adrc_visit,
   tbl_subject.dob AS dob,
   tbl_subject.create_date,
-  (SELECT CONCAT(last_name, ' ', first_name, ' ', middle_name)
-   FROM tbl_subject_contacts
-   WHERE tbl_subject.id = tbl_subject_contacts.subject_id
-     AND tbl_subject_contacts.contact_type = 'Subject') AS subject_name,
+  CONCAT(tbl_subject.last_name, ' ', tbl_subject.first_name, ' ', tbl_subject.middle_name) AS subject_name,
   tbl_visits.uds_yr AS visit_number,
   tbl_visits.exam_date AS appointment_date,
   tbl_visits.neuro_date AS neuro_date,
@@ -136,8 +133,8 @@ SELECT
   qry_old_pending_protocols.tracid
 FROM
   tbl_subject
-  LEFT JOIN tbl_visits ON tbl_subject.id = tbl_visits.id
-  LEFT JOIN tbl_subject_contacts ON tbl_subject.id = tbl_subject_contacts.id
+  LEFT JOIN tbl_visits ON tbl_subject.id = tbl_visits.subject_id
+  LEFT JOIN tbl_subject_contacts ON tbl_subject.id = tbl_subject_contacts.subject_id AND tbl_subject_contacts.contact_type = 'Subject'
   LEFT JOIN qry_old_pending_protocols ON tbl_subject.adrc_long_id = qry_old_pending_protocols.adrc_long_id
   LEFT JOIN qry_subject_lab_lp ON  tbl_subject.adrc_long_id = qry_subject_lab_lp.adrc_long_id
   LEFT JOIN tbl_recruitment ON tbl_subject.id = tbl_recruitment.subject_id

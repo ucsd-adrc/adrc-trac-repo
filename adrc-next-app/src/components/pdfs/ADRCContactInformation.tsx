@@ -317,16 +317,12 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <Text style={styles.bold}>Who to contact for appointment:</Text>
           </View>
           <View style={[styles.row, { marginBottom: 0 }]}>
-            <Entry label="1.) SUBJECT" widthVal={100} inputText={data.contact_type === "subject" ? "Subject" : ""} />
-            <Entry
-              label="2.) INFORMANT"
-              widthVal={115}
-              inputText={data.contact_type === "informant" ? "informant" : ""}
-            />
+            <Entry label="1.) SUBJECT" widthVal={100} inputText={data.contact_type === "Subject" ? "Yes" : ""} />
+            <Entry label="2.) INFORMANT" widthVal={115} inputText={data.contact_type === "Informant" ? "Yes" : ""} />
             <Entry
               label="3.) NEXT OF KIN"
               widthVal={120}
-              inputText={data.contact_type === "Next of Kin" ? "Next of Kin" : ""}
+              inputText={data.contact_type === "Next of Kin" ? "Yes" : ""}
             />
             <Entry label="4.) OTHER, Specify:" inputText={data.contact_type === "Other" ? "Other" : ""} />
           </View>
@@ -341,7 +337,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               widthVal={270}
               inputData={data.informant_name ? data.informant_name.split(" ") : ["", ""]}
             />
-            <Entry label="Relationship:" />
+            <Entry label="Relationship:" inputText={data.informant_relationship || ""} />
             <EntryWithLineLabel
               mainLabel="Duration:"
               sublabels={["Years"]}
@@ -354,7 +350,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <EntryWithLineLabel
               mainLabel="Address:"
               sublabels={["Street 1", "Street 2"]}
-              inputData={[data.informant_address_street_1 || "", data.informant_address_street_2 || ""]}
+              inputData={[data.informant_address_street1 || "", data.informant_address_street2 || ""]}
             />
           </View>
           <View style={styles.row}>
@@ -382,7 +378,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               widthVal={270}
               inputData={data.next_of_kin_name ? data.next_of_kin_name.split(" ") : ["", ""]}
             />
-            <Entry label="Relationship:" />
+            <Entry label="Relationship:" inputText={data.next_of_kin_relationship || ""} />
             <EntryWithLineLabel
               mainLabel="Duration:"
               sublabels={["Years"]}
@@ -395,7 +391,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <EntryWithLineLabel
               mainLabel="Address:"
               sublabels={["Street 1", "Street 2"]}
-              inputData={[data.next_of_kin_address_street_1 || "", data.next_of_kin_address_street_2 || ""]}
+              inputData={[data.next_of_kin_address_street1 || "", data.next_of_kin_address_street2 || ""]}
             />
           </View>
           <View style={styles.row}>
