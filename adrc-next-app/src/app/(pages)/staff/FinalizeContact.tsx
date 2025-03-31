@@ -4,14 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { useChangeHandler, useComboData, useCustomComboData, usePostHandler } from "@/lib/hooks";
-import {
-  ComboStaffLocationData,
-  ComboStateAbbrevData,
-  DefaultComboStaffLocationData,
-  DefaultComboStateAbbrevData,
-  DefaultStaffInfoData,
-  StaffInfoData,
-} from "@/lib/types";
+import { ComboStateAbbrevData, DefaultComboStateAbbrevData, DefaultStaffInfoData, StaffInfoData } from "@/lib/types";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useData } from "@/contexts/DataContext";
@@ -41,13 +34,6 @@ export default function FinalizeContact() {
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
-  const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
-  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
-    tableName: COMBOS.staff_location,
-    defaultComboData: DefaultComboStaffLocationData,
-    comboMapperCallback: staffLocationEnumMapper,
-  });
-
   const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
     tableName: COMBOS.state_abbrev,
@@ -67,6 +53,10 @@ export default function FinalizeContact() {
   }
 
   function toRFC3339(dateString: string): string {
+    if (dateString === "") {
+      return dateString;
+    }
+
     const date = new Date(dateString);
     const year = date.getUTCFullYear();
     const month = String(date.getUTCMonth() + 1).padStart(2, "0");
@@ -118,18 +108,6 @@ export default function FinalizeContact() {
       newErrors.staffUrl = "";
     }
 
-    if (!staffData.outreach_visit_date) {
-      newErrors.outreachVisitDate = "Outreach visit date is required";
-    } else {
-      newErrors.outreachVisitDate = "";
-    }
-
-    if (!staffData.inactive_date) {
-      newErrors.inactiveDate = "Inactive date is required";
-    } else {
-      newErrors.inactiveDate = "";
-    }
-
     return newErrors;
   };
 
@@ -147,10 +125,6 @@ export default function FinalizeContact() {
       }
     } else if (target instanceof HTMLSelectElement) {
       newValue = target.value;
-    }
-
-    if (target.name === "staff_location_id") {
-      newValue = parseInt(newValue as string, 10);
     }
 
     setStaffData((prevData) => {
@@ -196,13 +170,6 @@ export default function FinalizeContact() {
       }
     }
 
-    if (target.name === "outreach_visit_date") {
-      newErrors.outreachVisitDate = newValue ? "" : "Outreach visit date is required";
-    }
-
-    if (target.name === "inactive_date") {
-      newErrors.inactiveDate = newValue ? "" : "Inactive date is required";
-    }
     setErrors(newErrors);
   };
 
@@ -397,14 +364,13 @@ export default function FinalizeContact() {
                       defaultValue={staffData.outreach_speciality}
                       onChange={handleChange}
                     />
-                    <Dropdown
+                    <FormField
+                      inputType="text"
                       labelName="staff_location_id"
                       labelPrompt="Suite/Rm"
                       labelStyles="w-[7rem] text-sm"
                       inputStyles="text-sm border shadow-sm"
                       className="flex flex-1"
-                      datalist={COMBO_STAFF_LOCATION_ENUM}
-                      byID
                       defaultValue={staffData.staff_location_id}
                       onChange={handleChange}
                     />
