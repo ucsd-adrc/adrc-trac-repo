@@ -77,6 +77,7 @@ var validComboTbl = []string{
 	"combo_communications_log_type_of_contact_email",
 	"combo_communications_log_type_of_contact_phone",
 	"combo_communications_log_type_of_contact_other",
+	"combo_referred_reason",
 }
 
 const ComboTblRoute = "/combo"

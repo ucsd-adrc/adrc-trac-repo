@@ -117,6 +117,7 @@ export const COMBOS = {
   outcome_email: "combo_communications_log_outcome_email",
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
+  referred_reason: "combo_referred_reason",
 } as const;
 
 export const MAIN_PAGES = {
