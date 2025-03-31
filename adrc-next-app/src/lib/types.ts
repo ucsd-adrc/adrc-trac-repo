@@ -1071,7 +1071,6 @@ export const DefaultAddendumData = {
 export const DefaultAdrcContactData = {
   id: 0,
   adrc_long_id: 0,
-  tracid: "",
   adrc_visit: 0,
   create_date: "",
   dob: "",
@@ -1089,6 +1088,7 @@ export const DefaultAdrcContactData = {
   office_phone: "",
   other_phone: "",
   email: "",
+  subject_agree_contact: "",
   language_testing: "",
   dual_language_testing_required: false,
   visit_type: "",
@@ -1110,6 +1110,7 @@ export const DefaultAdrcContactData = {
   informant_office_phone: "",
   informant_other_phone: "",
   informant_email: "",
+  informant_agree_contact: "",
   next_of_kin_name: "",
   next_of_kin_duration: "",
   next_of_kin_relationship: "",
@@ -1122,6 +1123,7 @@ export const DefaultAdrcContactData = {
   next_of_kin_office_phone: "",
   next_of_kin_other_phone: "",
   next_of_kin_email: "",
+  next_of_kin_agree_contact: "",
   ftd_module_needed: "",
 };
 

@@ -1,17 +1,14 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Adrccontact struct {
 	ID                       int64      `json:"id" validate:"isdefault"`
 	AdrcLongId               NullInt64  `json:"adrc_long_id"`
-	TracID                   NullString `json:"tracid"`
 	ADRCVis                  NullInt64  `json:"adrc_visit"`
-	CreateDate               time.Time  `json:"create_date" validate:"omitempty"`
+	CreateDate               NullDate   `json:"create_date" validate:"omitempty"`
 	DateOfBirth              NullDate   `json:"dob" validate:"omitempty"`
 	SubjectName              NullString `json:"subject_name"`
 	VisitNumber              NullInt64  `json:"visit_number"`
@@ -27,6 +24,7 @@ type Adrccontact struct {
 	OfficePhone              NullString `json:"office_phone"`
 	OtherPhone               NullString `json:"other_phone"`
 	Email                    NullString `json:"email"`
+	SubjectAgreeContact      NullString `json:"subject_agree_contact"`
 	LanguageTesting          NullString `json:"language_testing"`
 	DualLanguageTesting      NullBool   `json:"dual_language_testing_required"`
 	VisitType                NullString `json:"visit_type"`
@@ -48,6 +46,7 @@ type Adrccontact struct {
 	InformantOfficePhone     NullString `json:"informant_office_phone"`
 	InformantOtherPhone      NullString `json:"informant_other_phone"`
 	InformantEmail           NullString `json:"informant_email"`
+	InformantAgreeContact    NullString `json:"informant_agree_contact"`
 	NextOfKinName            NullString `json:"next_of_kin_name"`
 	NextOfKinRelationship    NullString `json:"next_of_kin_relationship"`
 	NextOfKinDuration        NullString `json:"next_of_kin_duration"`
@@ -60,6 +59,7 @@ type Adrccontact struct {
 	NextOfKinOfficePhone     NullString `json:"next_of_kin_office_phone"`
 	NextOfKinOtherPhone      NullString `json:"next_of_kin_other_phone"`
 	NextOfKinEmail           NullString `json:"next_of_kin_email"`
+	NextOfKinAgreeContact    NullString `json:"next_of_kin_agree_contact"`
 	FTDModuleNeeded          NullString `json:"ftd_module_needed"`
 }
 
