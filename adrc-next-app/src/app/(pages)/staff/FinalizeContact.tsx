@@ -4,14 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { useChangeHandler, useComboData, useCustomComboData, usePostHandler } from "@/lib/hooks";
-import {
-  ComboStaffLocationData,
-  ComboStateAbbrevData,
-  DefaultComboStaffLocationData,
-  DefaultComboStateAbbrevData,
-  DefaultStaffInfoData,
-  StaffInfoData,
-} from "@/lib/types";
+import { ComboStateAbbrevData, DefaultComboStateAbbrevData, DefaultStaffInfoData, StaffInfoData } from "@/lib/types";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import { HeaderComponent } from "@/components/ui/Header";
 import { useData } from "@/contexts/DataContext";

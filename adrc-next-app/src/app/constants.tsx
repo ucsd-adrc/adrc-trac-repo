@@ -99,7 +99,6 @@ export const COMBOS = {
   staff_type: "combo_staff_type",
   visits_comp_made: "combo_accepted_rejected",
   salutation: "combo_salutation",
-  staff_location: "combo_staff_location",
   language_contact_type: "combo_subject_contact_type",
   source_protocol: "combo_source_protocol",
   subject_language: "combo_subject_language",

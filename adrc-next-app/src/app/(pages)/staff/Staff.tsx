@@ -16,9 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import {
-  ComboStaffLocationData,
   ComboStateAbbrevData,
-  DefaultComboStaffLocationData,
   DefaultComboStateAbbrevData,
   DefaultStaffInfoData,
   StaffData,
