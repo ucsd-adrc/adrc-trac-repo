@@ -683,7 +683,7 @@ export function VisitsColumns({
     },
     {
       accessorKey: "diagnosis_call_date",
-      header: "Diagnosis Call Made",
+      header: "Diagnosis Call Date",
     },
     {
       accessorKey: "diagnosis_call_clinician",
@@ -695,15 +695,15 @@ export function VisitsColumns({
     },
     {
       accessorKey: "diagnosis_letter_send_date",
-      header: "Diagnosis Letter Sent",
+      header: "Diagnosis Letter Send Date",
     },
     {
       accessorKey: "feedback_letter_send_date",
-      header: "Feedback Letter Sent",
+      header: "Feedback Letter Send Date",
     },
     {
       accessorKey: "apt_letter_send_date",
-      header: "Appointment Letter Sent",
+      header: "Appointment Letter Send Date",
     },
     {
       accessorKey: "visit_transportation_provided",
