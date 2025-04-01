@@ -16,11 +16,12 @@ ADD COLUMN ncrad_date_collected DATE,
 ADD COLUMN ncrad_date_sent DATE,
 ADD COLUMN local_lab_date_sent DATE,
 ADD COLUMN notes TEXT,
-ADD COLUMN diagnosis_call_made VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN diagnosis_call_date VARCHAR(255),
+ADD COLUMN diagnosis_call_clinician VARCHAR(255),
 ADD COLUMN diagnosis_call_note VARCHAR(255),
-ADD COLUMN diagnosis_letter_sent VARCHAR(255), --take a look later, docs want timestamp
-ADD COLUMN feedback_letter_sent VARCHAR(255), --take a look later, docs want timestamp
-ADD COLUMN apt_letter_sent VARCHAR(255), --take a look later, docs want timestamp
+ADD COLUMN diagnosis_letter_send_date VARCHAR(255),
+ADD COLUMN feedback_letter_send_date VARCHAR(255),
+ADD COLUMN apt_letter_send_date VARCHAR(255),
 ADD COLUMN visit_transportation_provided BOOLEAN,
 ADD COLUMN compensation_made VARCHAR(255),
 ADD COLUMN compensation_note VARCHAR(255);
