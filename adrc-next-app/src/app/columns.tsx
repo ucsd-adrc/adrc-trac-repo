@@ -684,6 +684,7 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_call_date",
       header: "Diagnosis Call Date",
+      accessorFn: (row) => formatDate(row.diagnosis_call_date),
     },
     {
       accessorKey: "diagnosis_call_clinician",
@@ -696,14 +697,17 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_letter_send_date",
       header: "Diagnosis Letter Send Date",
+      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
     },
     {
       accessorKey: "feedback_letter_send_date",
       header: "Feedback Letter Send Date",
+      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
     },
     {
       accessorKey: "apt_letter_send_date",
       header: "Appointment Letter Send Date",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
     },
     {
       accessorKey: "visit_transportation_provided",

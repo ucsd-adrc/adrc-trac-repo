@@ -24,12 +24,12 @@ type Visits struct {
 	Ncrad_date_sent               NullDate   `json:"ncrad_date_sent" validate:"omitempty"`
 	Local_lab_date_sent           NullDate   `json:"local_lab_date_sent" validate:"omitempty"`
 	Notes                         string     `json:"notes"`
-	Diagnosis_call_date           NullString `json:"diagnosis_call_date"`
+	Diagnosis_call_date           NullDate   `json:"diagnosis_call_date"`
 	Diagnosis_call_clinician      NullString `json:"diagnosis_call_clinician"`
 	Diagnosis_call_note           string     `json:"diagnosis_call_note"`
-	Diagnosis_letter_send_date    NullString `json:"diagnosis_letter_send_date"`
-	Feedback_letter_send_date     NullString `json:"feedback_letter_send_date"`
-	Apt_letter_send_date          NullString `json:"apt_letter_send_date"`
+	Diagnosis_letter_send_date    NullDate   `json:"diagnosis_letter_send_date"`
+	Feedback_letter_send_date     NullDate   `json:"feedback_letter_send_date"`
+	Apt_letter_send_date          NullDate   `json:"apt_letter_send_date"`
 	Visit_transportation_provided NullBool   `json:"visit_transportation_provided"`
 	Compensation_made             string     `json:"compensation_made"`
 	Compensation_note             string     `json:"compensation_note"`
