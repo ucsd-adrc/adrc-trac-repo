@@ -250,7 +250,7 @@ export const DefaultStaffData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -507,7 +507,7 @@ export const DefaultStaffInfoData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -578,15 +578,6 @@ export const DefaultComboStateAbbrevData = {
   abbrev: "",
 };
 export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
-
-export const DefaultComboStaffLocationData = {
-  id: 0,
-  suite: "",
-  room: "",
-  description: "",
-  sort_order: "",
-};
-export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: 0,

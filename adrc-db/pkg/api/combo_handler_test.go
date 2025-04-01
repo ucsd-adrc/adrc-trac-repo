@@ -11,21 +11,6 @@ import (
 )
 
 func generateExpectedComboTblBody(client domain.ComboTblAccessor, tblname string, t *testing.T) string {
-	if tblname == "combo_staff_location" {
-		comboTbl, err := client.ReadStaffLocation(tblname)
-		if err != nil {
-			t.Fatalf("generateExpectedBody: issue encountered while reading from DB: %s", err)
-		}
-
-		response, err := json.Marshal(domain.GetComboTblStaffLocationRenderer(comboTbl))
-		if err != nil {
-			t.Fatalf("generateExpectedBody: issue encountered while encoding into JSON: %s", err)
-		}
-
-		return string(response)
-
-	}
-
 	if tblname == "combo_usps_state_abbrev" {
 		comboTbl, err := client.ReadUSPSStateAbbrev(tblname)
 		if err != nil {
@@ -84,13 +69,6 @@ func TestComboTblHandler_GetComboTbl(t *testing.T) {
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_demographic_gender", nil), map[string]string{"tbl_name": "combo_demographic_gender"}),
 			expectedBody:   generateExpectedComboTblBody(client, "combo_demographic_gender", t),
-			expectedHeader: jsonHeader,
-		},
-		{
-			name:           "OK_combo_staff_location",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/combo/combo_staff_location", nil), map[string]string{"tbl_name": "combo_staff_location"}),
-			expectedBody:   generateExpectedComboTblBody(client, "combo_staff_location", t),
 			expectedHeader: jsonHeader,
 		},
 		{
