@@ -137,11 +137,12 @@ function Header({
       <div id="subjectName" className="flex gap-1">
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles="text-sm outline-none"
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -150,11 +151,12 @@ function Header({
         </div>
         <div id="mnameCol" className="flex-grow-2 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles="text-sm outline-none"
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -163,11 +165,12 @@ function Header({
         </div>
         <div id="lnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles="text-sm outline-none"
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -181,7 +184,7 @@ function Header({
             labelName="initials"
             labelPrompt="Initials"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles="text-sm outline-none"
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
@@ -197,15 +200,15 @@ function Header({
   );
 
   const rightFields = (
-    <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-1 flex-row gap-2">
+    <div className="flex flex-1 flex-row gap-2">
+      <div className="flex flex-1 flex-col gap-3">
         <FormField
           readOnly
           inputType="number"
           labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles="text-sm outline-none"
           className="grid flex-1 gap-1"
           defaultValue={currSubject.id}
           onBlur={changeHandler}
@@ -213,39 +216,27 @@ function Header({
         />
         <FormField
           readOnly
-          inputType="text"
-          labelName="registry_status"
-          labelPrompt="Registry Protocol Status"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
-          defaultValue={currSubject.registry_status}
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-        <FormField
-          readOnly
-          inputType="date"
-          labelName="registry_date"
-          labelPrompt="RP Status Change Date"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
-          defaultValue={currSubject.registry_date}
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <FormField
-          readOnly
           inputType="number"
           labelName="long_id"
           labelPrompt="ADRC Long ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles="text-sm outline-none"
           className="grid flex-1 gap-1"
           defaultValue={currSubject.adrc_long_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3">
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="registry_status"
+          labelPrompt="Registry Protocol Status"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles={`text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          defaultValue={currSubject.registry_status}
+          className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -255,9 +246,23 @@ function Header({
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm ${currSubject.long_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          inputStyles={`text-sm outline-none ${currSubject.long_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_status}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3">
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="registry_date"
+          labelPrompt="RP Status Change Date"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles="text-sm outline-none"
+          defaultValue={currSubject.registry_date}
+          className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -267,7 +272,7 @@ function Header({
           labelName="long_date"
           labelPrompt="ADRC Status Change Date"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles="text-sm outline-none"
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_date}
           onBlur={changeHandler}
