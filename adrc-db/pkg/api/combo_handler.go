@@ -59,7 +59,6 @@ var validComboTbl = []string{
 	"combo_yes_no_empty",
 	"combo_staff_type",
 	"combo_usps_state_abbrev",
-	"combo_staff_location",
 	"combo_xfer_center",
 	"combo_xfer_direction",
 	"combo_salutation",
@@ -105,20 +104,6 @@ func (handler *ComboTblHandler) GetComboTbl(w http.ResponseWriter, r *http.Reque
 	validate_name := slices.Contains(validComboTbl, tblnameParam)
 	if !validate_name {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", comboTblnameUrlParam, tblnameParam)))
-		return
-	}
-
-	if tblnameParam == "combo_staff_location" {
-		comboTbl, err := handler.comboTblClient.ReadStaffLocation(tblnameParam)
-		if err != nil {
-			if err == sql.ErrNoRows {
-				render.Render(w, r, domain.GetComboTblRenderer([]domain.ComboTbl{}))
-				return
-			}
-			render.Render(w, r, ErrServerError(err))
-			return
-		}
-		render.Render(w, r, domain.GetComboTblStaffLocationRenderer(comboTbl))
 		return
 	}
 
