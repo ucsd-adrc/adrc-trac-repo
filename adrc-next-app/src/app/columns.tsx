@@ -682,24 +682,32 @@ export function VisitsColumns({
       header: "Note",
     },
     {
-      accessorKey: "diagnosis_call_made",
-      header: "Diagnosis Call Made",
+      accessorKey: "diagnosis_call_date",
+      header: "Diagnosis Call Date",
+      accessorFn: (row) => formatDate(row.diagnosis_call_date),
+    },
+    {
+      accessorKey: "diagnosis_call_clinician",
+      header: "Diagnosis Call Clinician",
     },
     {
       accessorKey: "diagnosis_call_note",
       header: "Diagnosis Call Note",
     },
     {
-      accessorKey: "diagnosis_letter_sent",
-      header: "Diagnosis Letter Sent",
+      accessorKey: "diagnosis_letter_send_date",
+      header: "Diagnosis Letter Send Date",
+      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
     },
     {
-      accessorKey: "feedback_letter_sent",
-      header: "Feedback Letter Sent",
+      accessorKey: "feedback_letter_send_date",
+      header: "Feedback Letter Send Date",
+      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
     },
     {
-      accessorKey: "apt_letter_sent",
-      header: "Appointment Letter Sent",
+      accessorKey: "apt_letter_send_date",
+      header: "Appointment Letter Send Date",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
     },
     {
       accessorKey: "visit_transportation_provided",
