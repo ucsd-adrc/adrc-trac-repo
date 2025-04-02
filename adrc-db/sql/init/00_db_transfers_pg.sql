@@ -84291,6 +84291,62 @@ COPY transfer.tbl_visits (visit_rec_id, subject_rec_id, yrinstudy, create_date, 
 20368	13555	\N	2023-06-28 14:56:40+00	\N	2023-08-22 00:00:00+00	2175	\N	0	\N	2023-08-31 00:00:00+00	2023-08-31 00:00:00+00	2549	\N	\N	\N	tbl_visits.notes placeholder	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	tbl_visits.DiagnosisCallNote placeholder	\N	\N	\N	No	\N	\N	\N	\N	0	f	\N	\N
 20369	13552	\N	2023-06-28 15:28:27+00	\N	2023-08-22 00:00:00+00	2175	\N	0	\N	2023-08-31 00:00:00+00	2023-08-31 00:00:00+00	2196	\N	\N	\N	tbl_visits.notes placeholder	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	tbl_visits.DiagnosisCallNote placeholder	\N	\N	\N	No	\N	\N	\N	\N	0	f	\N	\N
 \.
+
+CREATE TABLE transfer.combo_referred_reason
+(
+    referred_status_reason_id INTEGER PRIMARY KEY,
+    reason_title VARCHAR(255),
+    status_type VARCHAR(255),
+    "isActive" BOOLEAN
+);
+
+ALTER TABLE transfer.combo_referred_reason
+    OWNER TO "adrc-admin";
+
+INSERT INTO transfer.combo_referred_reason (referred_status_reason_id, reason_title, status_type, "isActive")
+VALUES 
+    (1,'awaiting call back from participant/family','Pending',TRUE),
+    (2,'awaiting completed paperwork/forms','Pending',TRUE),
+    (3,'awaiting completion of another research protocol','Pending',TRUE),
+    (4,'awaiting external medical/clinical procedure/testing','Pending',TRUE),
+    (5,'awaiting follow up call/correspondence from ADRC','Pending',TRUE),
+    (6,'awaiting literacy screening (verify with Frances)','Pending',TRUE),
+    (7,'awaiting MAP','Pending',TRUE),
+    (8,'awaiting medical records','Pending',TRUE),
+    (9,'awaiting review of medical records','Pending',TRUE),
+    (10,'awaiting stabilization of medical condition/medication','Pending',TRUE),
+    (11,'awaiting verification of study partner''s availability','Pending',TRUE),
+    (12,'Age','Declined',TRUE),
+    (13,'Currently enrolled in another clinical trial','Declined',TRUE),
+    (14,'Health / Med Hx Exclusion','Declined',TRUE),
+    (15,'In SNF','Declined',TRUE),
+    (16,'Not interested','Declined',TRUE),
+    (17,'Other (personal reasons, traveling,moving,fam emergency/commitments, etc)','Declined',TRUE),
+    (18,'Transportation','Declined',TRUE),
+    (19,'Travel distance Too Far / Geographically Unsuitable','Declined',TRUE),
+    (20,'Unknown','Declined',TRUE),
+    (21,'Unwilling to do study procedure','Declined',TRUE),
+    (22,'Deceased','Excluded',TRUE),
+    (23,'English not Primary Language','Excluded',TRUE),
+    (24,'Too Cognitively/Behaviorally Impaired','Excluded',TRUE),
+    (25,'No/Inadequate Study partner / Informant','Excluded',TRUE),
+    (26,'Insufficient health Information','Excluded',TRUE),
+    (27,'Unable to contact','Excluded',TRUE),
+    (28,'Educ Level','Excluded',TRUE),
+    (29,'Unreliable - Missed Appointments','Excluded',TRUE),
+    (30,'Study Closed','Excluded',TRUE),
+    (31,'Complaints but Cognition within NORMAL limits','Excluded',TRUE),
+    (42,'Age','Excluded',TRUE),
+    (43,'Currently Enrolled In Another Clinical Trial','Excluded',TRUE),
+    (44,'Health / Med Hx Exclusion','Excluded',TRUE),
+    (45,'In SNF','Excluded',TRUE),
+    (46,'Not Interested','Excluded',TRUE),
+    (47,'Other (Personal Reasons, Traveling, Moving, Fam Emergency/Commitments, etc)','Excluded',TRUE),
+    (48,'Transportation','Excluded',TRUE),
+    (49,'Travel Distance Too Far / Geographically Unsuitable','Excluded',TRUE),
+    (50,'Unknown','Excluded',TRUE),
+    (51,'Unwilling to do study procedure','Excluded',TRUE),
+    (52,'awaiting future studies','Pending',TRUE);
 --
 -- PostgreSQL database dump complete
 --
