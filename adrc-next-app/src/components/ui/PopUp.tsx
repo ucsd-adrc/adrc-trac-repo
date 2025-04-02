@@ -134,28 +134,12 @@ export function PopUp({
             setLocalData({ ...rowData, ...res_data.data });
             setSubjectSelected(false);
           } else if ("id" in res_data) {
-            // Chain get request to get updated value
-            /*fetch(`${endpoint}/${res_data.id}`)
-              .then((res) => {
-                if (!res?.ok) {
-                  throw `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed get request`;
-                } else {
-                  console.log(`${res?.status} ${res?.statusText} - successful get request`);
-                }
-                return res ? res.json() : null;
-              })
-              .then((res_data) => {
-                if (res_data) {
-                  console.log(res_data.data);
-                  setLocalData(res_data.data);
-                }
-              });*/
             setLocalData({ ...rowData, id: res_data.id });
           }
         } else {
           setLocalData(rowData);
         }
-        //window.location.reload();
+        window.location.reload();
         return `Successful`;
       })
       .catch((err) => {
