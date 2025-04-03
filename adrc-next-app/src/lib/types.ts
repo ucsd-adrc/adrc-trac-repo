@@ -250,7 +250,7 @@ export const DefaultStaffData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -485,11 +485,12 @@ export const DefaultVisitsData = {
   ncrad_date_sent: "",
   local_lab_date_sent: "",
   notes: "",
-  diagnosis_call_made: "",
+  diagnosis_call_date: "",
+  diagnosis_call_clinician: "",
   diagnosis_call_note: "",
-  diagnosis_letter_sent: "",
-  feedback_letter_sent: "",
-  apt_letter_sent: "",
+  diagnosis_letter_send_date: "",
+  feedback_letter_send_date: "",
+  apt_letter_send_date: "",
   visit_transportation_provided: false,
   compensation_made: "",
   compensation_note: "",
@@ -507,7 +508,7 @@ export const DefaultStaffInfoData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -578,15 +579,6 @@ export const DefaultComboStateAbbrevData = {
   abbrev: "",
 };
 export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
-
-export const DefaultComboStaffLocationData = {
-  id: 0,
-  suite: "",
-  room: "",
-  description: "",
-  sort_order: "",
-};
-export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
 
 export const DefaultAutopsyReportData = {
   id: 0,
