@@ -261,7 +261,7 @@ func (ns NullInt64) MarshalJSON() ([]byte, error) {
 	if ns.Valid {
 		return json.Marshal(ns.Int64)
 	}
-	return json.Marshal(0)
+	return json.Marshal(nil)
 }
 
 func (ns *NullInt64) UnmarshalJSON(data []byte) error {
