@@ -49,7 +49,7 @@ export default function FormField({
   rows?: number;
   checkOptionsMap?: { [key: string]: { label: string; checked: boolean } };
   radioOptionsMap?: { [key: string]: { label: string; checked: boolean; value: number }[] };
-  defaultValue?: string | number | readonly string[];
+  defaultValue?: null | string | number | readonly string[];
   value?: string | number | readonly string[];
   readOnly?: boolean;
   flipped?: boolean;
@@ -187,7 +187,7 @@ export default function FormField({
           name={labelName}
           rows={rows}
           className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
-          defaultValue={defaultValue}
+          defaultValue={defaultValue ?? ""}
           placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}
@@ -209,7 +209,7 @@ export default function FormField({
             defaultValue={
               inputType === "date"
                 ? (defaultValue as string).replace(/T\d\d(:\d\d)*$/, "")
-                : formatDefaultValueForInput(defaultValue, inputType)
+                : formatDefaultValueForInput(defaultValue ?? "", inputType)
             }
             value={value}
             max={max}
@@ -239,7 +239,7 @@ export default function FormField({
             }}
             disabled={overrideReadonly ? false : disabled || isReadonlyTab}
             readOnly={overrideReadonly ? false : readOnly || isReadonlyTab}
-            defaultChecked={defaultValue.toString().toLowerCase() === "true"}
+            defaultChecked={defaultValue?.toString().toLowerCase() === "true"}
             step={step}
           />
           {phoneError && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{phoneError}</div>}
