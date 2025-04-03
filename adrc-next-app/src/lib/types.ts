@@ -1025,13 +1025,13 @@ export const DefaultDWSData = {
 
 export type DWSData = typeof DefaultDWSData;
 
-export const DefaultProtocolAssignedData = {
+export const DefaultDWSProtocolAssignedData = {
   protocol_id: 0,
   subject_referred_status_date: "",
   subject_referred_status_combo: "",
 };
 
-export type ProtocolAssignedData = typeof DefaultProtocolAssignedData;
+export type ProtocolAssignedData = typeof DefaultDWSProtocolAssignedData;
 
 export const DefaultSubjectIdentifierData = {
   id: 0,
