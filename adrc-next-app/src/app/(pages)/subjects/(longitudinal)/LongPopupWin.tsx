@@ -202,9 +202,10 @@ export const PopupWindow: React.FC<{
               );
             })}
           </div>
-          <div className="flex flex-col content-start gap-5">
+          <div className="grid grid-cols-4 items-center gap-5">
+            <div className="w-[5rem]" />
             {formFields2.map((field) => (
-              <div key={field.labelName} className="flex flex-row items-center gap-5">
+              <div key={field.labelName} className="flex flex-col">
                 <FormField
                   inputType="date"
                   labelName={field.labelName}
@@ -226,6 +227,7 @@ export const PopupWindow: React.FC<{
             labelStyles="text-base text-sm"
             onBlur={changeHandler}
             inputStyles="border shadow-sm"
+            className="grid gap-1"
           />
         </div>
         <div id="right col" className="flex flex-1 flex-row content-start gap-8">
@@ -257,6 +259,7 @@ export const PopupWindow: React.FC<{
                     })}
                     onChange={field.inputType === "checkbox" ? changeHandler : () => {}}
                     inputStyles={field.inputType === "checkbox" ? "flex flex-1" : "border shadow-sm flex flex-1"}
+                    className={field.inputType === "textarea" ? "grid gap-1" : ""}
                   />
                 </div>
               ),
