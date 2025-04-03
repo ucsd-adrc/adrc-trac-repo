@@ -37,7 +37,10 @@ export const ProtocolSubjectsPopUp: React.FC<{
     );
   }, [subjectSelected, participantData, protocolId, rowData]);
 
-  const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
+  const comboTableNames = useMemo(
+    () => [COMBOS.referral_src, COMBOS.subject_referred_status, COMBOS.referred_reason],
+    [],
+  );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   return (
@@ -89,13 +92,13 @@ export const ProtocolSubjectsPopUp: React.FC<{
               defaultValue={rowData.subject_referred_status_date}
               className="flex w-fit items-center justify-between"
             />
-            <FormField
-              inputType="textarea"
+            <Dropdown
               labelName="subject_referred_status_reason"
               labelPrompt="Status Reason"
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
-              onBlur={changeHandler}
+              onChange={changeHandler}
+              datalist={COMBO_ENUM_MAP[COMBOS.referred_reason]}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex w-fit items-center justify-between"
             />

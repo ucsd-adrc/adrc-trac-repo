@@ -74,10 +74,16 @@ export const PopupWindow: React.FC<{
 
   const formFields3 = [
     {
-      labelPrompt: "Diagnosis Call Made",
-      labelName: "diagnosis_call_made",
+      labelPrompt: "Diagnosis Call Date",
+      labelName: "diagnosis_call_date",
+      inputType: "date",
+      datalist: [],
+    },
+    {
+      labelPrompt: "Diagnosis Call Clinician",
+      labelName: "diagnosis_call_clinician",
       inputType: "dropdown",
-      datalist: ENUM_COMBOS.combo_yes_no_na,
+      datalist: clinicianDropdown,
     },
     {
       labelPrompt: "Diagnosis Call Note",
@@ -86,22 +92,22 @@ export const PopupWindow: React.FC<{
       datalist: [],
     },
     {
-      labelPrompt: "Diagnosis Letter Sent",
-      labelName: "diagnosis_letter_sent",
-      inputType: "dropdown",
-      datalist: ENUM_COMBOS.combo_yes_no_na,
+      labelPrompt: "Diagnosis Letter Send Date",
+      labelName: "diagnosis_letter_send_date",
+      inputType: "date",
+      datalist: [],
     },
     {
-      labelPrompt: "Feedback Letter Sent",
-      labelName: "feedback_letter_sent",
-      inputType: "dropdown",
-      datalist: ENUM_COMBOS.combo_feedback_letter_sent,
+      labelPrompt: "Feedback Letter Send Date",
+      labelName: "feedback_letter_send_date",
+      inputType: "date",
+      datalist: [],
     },
     {
-      labelPrompt: "Appointment Letter Sent",
-      labelName: "apt_letter_sent",
-      inputType: "dropdown",
-      datalist: ENUM_COMBOS.combo_yes_no_maybe,
+      labelPrompt: "Appointment Letter Send Date",
+      labelName: "apt_letter_send_date",
+      inputType: "date",
+      datalist: [],
     },
     {
       labelPrompt: "Transportation Provided",

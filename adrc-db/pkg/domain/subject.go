@@ -5,7 +5,7 @@ import (
 )
 
 type Subject struct {
-	ID             int64      `json:"id" validate:"omitempty"`
+	ID             int64      `json:"id" validate:"isdefault"`
 	FirstName      string     `json:"first_name" validate:"required"`
 	MiddleName     string     `json:"middle_name"`
 	LastName       string     `json:"last_name" validate:"required"`
