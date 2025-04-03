@@ -56,7 +56,7 @@ BEGIN
                     WHEN phone_alt = src.subject_contact_tel_mobile THEN TRUE
                     ELSE FALSE
                 END phone_alt_mobile
-            FROM mitration.tbl_subject_contacts as src
+            FROM migration.tbl_subject_contacts as src
             WHERE src.subject_rec_id IN (
                 SELECT id
                 FROM adrc.tbl_subject
