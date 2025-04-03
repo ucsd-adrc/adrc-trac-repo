@@ -34,6 +34,8 @@ export type ComboTableName = ValueOf<typeof COMBOS>;
 export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
+export type NullInt = number | null;
+
 export const DefaultSubjectData = {
   id: 0,
   first_name: "",
@@ -685,7 +687,7 @@ export const DefaultParticipantReportData = {
   cs_date: "",
   cs_immediate_recall: 0,
   cs_delayed_recall: 0,
-  source_protocol: "",
+  source_protocol: 0 as NullInt,
   contact_memory_prob_onset_yr: "",
   contact_memory_prob: "",
   adrc_diagnosis: "",
@@ -781,7 +783,7 @@ export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
 export const DefaultConsentAutopsyData = {
   subject_id: NaN,
-  adrc_long_id: "",
+  adrc_long_id: 0 as NullInt,
   last_name: "",
   first_name: "",
   demographic_procedure_consent_autopsy: "",
@@ -831,7 +833,7 @@ export const DefaultSubjectLabMri = {
 
 export const DefaultMailingData = {
   contact_type: "",
-  adrc_long_id: "",
+  adrc_long_id: 0 as NullInt,
   last_name: "",
   first_name: "",
   contact_last_name: "",
@@ -855,7 +857,7 @@ export type MailingData = typeof DefaultMailingData;
 
 export const DefaultEmailData = {
   email_primary: "",
-  subject_id: "",
+  subject_id: 0 as NullInt,
   contact_type: "",
   subject_status: "",
   subject_demographic_consent_contact: "",
@@ -1051,11 +1053,11 @@ export const DefaultAddendumData = {
   marital_status: "",
   race_additional: "",
   hispanic: "",
-  education_level: "",
+  education_level: 0 as NullInt,
   language_1: "",
   handedness: "",
   nurse: "",
-  uds_yr: "",
+  uds_yr: 0 as NullInt,
   subject_contact_address1_zip: "",
   exam: "",
 };
