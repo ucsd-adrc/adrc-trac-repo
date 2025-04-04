@@ -450,7 +450,7 @@ func (nf NullFloat64) MarshalJSON() ([]byte, error) {
 	if nf.Valid {
 		return json.Marshal(nf.Float64)
 	}
-	return json.Marshal(0.0)
+	return json.Marshal(nil)
 }
 
 func (nf *NullFloat64) UnmarshalJSON(data []byte) error {
