@@ -117,6 +117,13 @@ func (nb NullBool) MarshalJSON() ([]byte, error) {
 }
 
 func (nb *NullBool) UnmarshalJSON(data []byte) error {
+	// detect "null" values immediately
+	if string(data) == "null" {
+		nb.Valid = false
+		nb.Bool = false
+		return nil
+	}
+
 	// try to parse as bool (1/2 allowed forms); early terminate on success
 	if err := json.Unmarshal(data, &nb.Bool); err == nil {
 		nb.Valid = true
@@ -173,7 +180,7 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 		return err
 	}
 
-	if str == "" {
+	if str == "" || str == "null" {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
@@ -210,7 +217,7 @@ func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
 		return err
 	}
 
-	if str == "" {
+	if str == "" || str == "null" {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
@@ -302,7 +309,7 @@ func (na *NullIntArr) UnmarshalJSON(data []byte) error {
 
 	str = string(data)
 
-	if str == "" {
+	if str == "" || str == "null" {
 		na.Valid = false
 		na.Arr = []int64{}
 	} else {
