@@ -265,11 +265,17 @@ func (ns NullInt64) MarshalJSON() ([]byte, error) {
 }
 
 func (ns *NullInt64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		ns.Valid = false
+		ns.Int64 = 0
+		return nil
+	}
+
 	var i int64
 	if err := json.Unmarshal(data, &i); err != nil {
 		return err
 	}
-	ns.Valid = (i != 0)
+	ns.Valid = true
 	ns.Int64 = i
 	return nil
 }
@@ -454,6 +460,12 @@ func (nf NullFloat64) MarshalJSON() ([]byte, error) {
 }
 
 func (nf *NullFloat64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		nf.Valid = false
+		nf.Float64 = 0
+		return nil
+	}
+
 	var f float64
 	if err := json.Unmarshal(data, &f); err != nil {
 		return err
