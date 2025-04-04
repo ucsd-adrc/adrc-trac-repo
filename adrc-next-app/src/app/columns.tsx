@@ -712,7 +712,14 @@ export function VisitsColumns({
     {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
-      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
+      cell: ({ row }) => (
+        <input
+          title="visit_transportation_provided"
+          type="checkbox"
+          checked={row.original.visit_transportation_provided}
+          disabled
+        />
+      ),
     },
     {
       accessorKey: "compensation_made",
