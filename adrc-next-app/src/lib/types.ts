@@ -35,6 +35,7 @@ export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
 export type NullInt = number | null;
+export type NullFloat = number | null;
 
 export const DefaultSubjectData = {
   id: 0,
@@ -561,7 +562,7 @@ export const DefaultCognitiveData = {
   mmse: 0 as NullInt,
   moca: 0 as NullInt,
   drs: 0 as NullInt,
-  cdr_glob: 0,
+  cdr_glob: 0 as NullFloat,
   moca_mis: 0,
   t_moca: 0,
   contact_memory_prob: "",
@@ -696,7 +697,7 @@ export const DefaultParticipantReportData = {
   t_moca: 0 as NullInt,
   moca: 0 as NullInt,
   mmse: 0 as NullInt,
-  cdr_glob: 0,
+  cdr_glob: 0 as NullFloat,
   drs: 0 as NullInt,
   adrc_visit: 0,
 };
