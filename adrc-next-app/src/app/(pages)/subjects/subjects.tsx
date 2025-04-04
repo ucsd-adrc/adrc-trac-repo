@@ -32,6 +32,7 @@ import { DefaultTab } from "@/components/ui/DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
+import { useData } from "@/contexts/DataContext";
 
 function Header({
   currIndex,
@@ -288,17 +289,7 @@ function Header({
   );
 }
 
-export function Subjects({
-  subjectlist,
-  stafflist,
-  initialIndex,
-  protocollist,
-}: {
-  subjectlist: SubjectData[];
-  stafflist: StaffData[];
-  initialIndex: number;
-  protocollist: ProtocolData[];
-}) {
+export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectData[]; initialIndex: number }) {
   const [subjectList, setSubjectList] = useState(subjectlist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList);
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex]);
@@ -328,17 +319,12 @@ export function Subjects({
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id} />,
     "Cognitive Profile": () => <Cognitive subject_id={currSubject.id} />,
     Registry: () => <Registry subjectID={currSubject.id} key={currSubject.id} />,
-    Longitudinal: () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id} />,
-    Procedure: () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
+    Longitudinal: () => <Longitudinal subjectID={currSubject.id} key={currSubject.id} />,
+    Procedure: () => <Lab_Testing subject_id={currSubject.id} />,
     "Protocols Assigned": () => (
-      <ProtocolsAssigned
-        subject_id={currSubject.id}
-        currSubject={currSubject}
-        protocolList={protocollist}
-        key={currSubject.id}
-      />
+      <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} key={currSubject.id} />
     ),
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist} />,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} />,
   } as const;
 
   return (
