@@ -7,7 +7,7 @@ psql -v ON_ERROR_STOP=1 <<-EOSQL
 GRANT USAGE ON SCHEMA adrc TO group_aduser_postgres; -- access to adrc schema
 GRANT ALL ON ALL TABLES IN SCHEMA adrc TO group_aduser_postgres; -- access to all tables in adrc schema
 GRANT ALL ON ALL SEQUENCES IN SCHEMA adrc TO group_aduser_postgres; -- needed for INSERT (some tables may use sequences to auto-increment columns)
-SELECT grant_select_on_current_adrc_views('group_aduser_postgres'); -- access to all views in adrc schma
+SELECT adrc.grant_select_on_current_adrc_views('group_aduser_postgres'); -- access to all views in adrc schma
 
 -- Grant each aduser the group 'group_aduser_postgres'
 GRANT group_aduser_postgres TO e1flastname;
