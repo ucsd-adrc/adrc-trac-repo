@@ -394,7 +394,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <MRINotePopUp subjectID={subjectID} />
+          <MRINotePopUp defaultData={DefaultMRIPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
@@ -432,7 +432,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <LPNotePopUp subjectID={subjectID} />
+          <LPNotePopUp defaultData={DefaultLPPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
@@ -470,7 +470,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <PETNotePopUp subjectID={subjectID} />
+          <PETNotePopUp defaultData={DefaultPETPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
