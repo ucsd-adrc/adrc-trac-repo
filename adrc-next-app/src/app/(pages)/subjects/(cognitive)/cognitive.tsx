@@ -11,8 +11,14 @@ import { useData } from "@/contexts/DataContext";
 import { getRefClinicianIdName } from "@/lib/functions";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
-  const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData);
   const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
+  const data = useTableData<CognitiveData>(
+    subject_id,
+    ENDPOINTS.score_bbl,
+    DefaultCognitiveData,
+    undefined,
+    toggleAdrcFilter,
+  );
   const { staffList, protocolList } = useData();
 
   const clinicianIdSearchList = useMemo(
