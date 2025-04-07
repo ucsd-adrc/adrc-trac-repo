@@ -65,7 +65,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           component={PopupWindow}
           componentParams={popupParams}
           usePopup={true}
-          readonlyRowDeterminer={({ yr_in_study }) => yr_in_study > 0}
+          readonlyRowDeterminer={({ yr_in_study }) => (yr_in_study ?? 0) > 0}
         />
       </div>
       <div className="flex justify-center">
