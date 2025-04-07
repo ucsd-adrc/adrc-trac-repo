@@ -181,6 +181,7 @@ export function parseChange(
         }
         return String(value);
       case "number":
+        return value === "" ? null : Number(value);
       case "radio":
         return Number(value);
       case "date":

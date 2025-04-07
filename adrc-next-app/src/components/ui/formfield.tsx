@@ -197,6 +197,7 @@ export default function FormField({
       ) : (
         <>
           <input
+            key={labelName + defaultValue}
             ref={inputRef}
             list={datalistID}
             type={inputType}
