@@ -206,7 +206,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.mmse}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={rowData.mmse > 0 ? rowData.mmse : ""}
+            defaultValue={rowData.mmse}
           />
         </div>
 
@@ -230,7 +230,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.moca}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={rowData.moca > 0 ? rowData.moca : ""}
+            defaultValue={rowData.moca}
           />
         </div>
 
@@ -282,7 +282,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={rowData.drs > 0 ? rowData.drs : ""}
+            defaultValue={rowData.drs}
           />
         </div>
 
@@ -304,7 +304,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={rowData.cdr_glob > 0 ? rowData.cdr_glob : ""}
+            defaultValue={rowData.cdr_glob}
             step={"any"}
           />
         </div>
