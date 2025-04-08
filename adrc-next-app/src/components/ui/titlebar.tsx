@@ -8,6 +8,9 @@ import { SHIB_LOGOUT_URL } from "@/app/constants";
 
 import { UserCircleIcon } from "@heroicons/react/24/solid";
 import { HTMLProps, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import LoadingSpinner from "./LoadingSpinner";
 
 function handleSignOutClick() {
   fetch("/api/logout", { method: "DELETE" })
@@ -32,62 +35,84 @@ export default function Titlebar() {
   const pathname = usePathname();
   const { authPages } = useAuthContext();
 
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setLoading(false);
+  }, [pathname]);
+
   const pathsToStripParams = ["/protocols", "/subjects", "/staff"];
   const commonClasses = "p-2 rounded text-white text-lg hover:bg-charcoal flex";
   const activeClasses = "bg-charcoal font-bold";
   return (
-    <nav className="sticky top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
-      <ol className="flex gap-3 px-5">
-        {Object.entries(authPages).map(([page, href]) => {
-          const isActive = pathname === href;
-          const shouldStripParams = pathsToStripParams.includes(href);
+    <>
+      {loading && <LoadingSpinner />}
+      <nav className="sticky top-0 z-[1000] h-auto min-w-full bg-gunmetal py-3 bg-blend-darken">
+        <ol className="flex gap-3 px-5">
+          {Object.entries(authPages).map(([page, href]) => {
+            const isActive = pathname === href;
+            const shouldStripParams = pathsToStripParams.includes(href);
+            if (href === authPages.Administration) {
+              return (
+                <li key={page}>
+                  <a
+                    title="admin login"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    href={href}
+                    className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
+                    onClick={() => setLoading(true)}
+                  >
+                    {page}
+                  </a>
+                </li>
+              );
+            }
 
-          if (href === authPages.Administration) {
+            if (shouldStripParams) {
+              return (
+                <li key={page}>
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = href;
+                      pathname == authPages.Home || pathname == authPages["Participant Reports"]
+                        ? pathname == href
+                          ? setLoading(false)
+                          : setLoading(true)
+                        : setLoading(true);
+                    }}
+                    className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
+                  >
+                    {page}
+                  </a>
+                </li>
+              );
+            }
             return (
               <li key={page}>
-                <a
-                  title="admin login"
-                  target="_blank"
-                  rel="noreferrer noopener"
+                <Link
                   href={href}
                   className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
-                >
-                  {page}
-                </a>
-              </li>
-            );
-          }
-
-          if (shouldStripParams) {
-            return (
-              <li key={page}>
-                <a
-                  href={href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.href = href;
+                  onClick={() => {
+                    pathname == authPages.Home || pathname == authPages["Participant Reports"]
+                      ? pathname == href
+                        ? setLoading(false)
+                        : setLoading(true)
+                      : setLoading(true);
                   }}
-                  className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
                 >
                   {page}
-                </a>
+                </Link>
               </li>
             );
-          }
-          return (
-            <li key={page}>
-              <Link
-                href={href}
-                className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
-              >
-                {page}
-              </Link>
-            </li>
-          );
-        })}
-        <ProfileMenu commonClasses={commonClasses} activeClasses={activeClasses} />
-      </ol>
-    </nav>
+          })}
+          <ProfileMenu commonClasses={commonClasses} activeClasses={activeClasses} />
+        </ol>
+      </nav>
+    </>
   );
 }
 

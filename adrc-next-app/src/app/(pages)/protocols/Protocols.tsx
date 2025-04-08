@@ -24,6 +24,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
 import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 function Header({
   currProtocol,
@@ -218,7 +219,7 @@ function Header({
       staffHeader
     />
   ) : (
-    <div>Loading...</div>
+    <LoadingSpinner />
   );
 }
 
@@ -257,7 +258,7 @@ export default function Protocols({
   }, [currIndex, protocolList, setIsReadonlyTab]);
 
   if (protocolList.length === 0) {
-    return <div>Loading...</div>;
+    return <LoadingSpinner />;
   }
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
