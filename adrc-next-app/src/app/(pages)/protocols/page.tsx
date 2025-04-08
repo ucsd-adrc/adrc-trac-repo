@@ -20,7 +20,6 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
   const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData);
-  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
   const subjectList = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
 
   const id = parseInt(resolveParam("id", searchParams) ?? "0");
@@ -50,5 +49,5 @@ export default async function Wrapper({
     return <AddProtocol />;
   }
 
-  return <Protocols initialIndex={index} staffList={staffList} subjectList={subjectList} />;
+  return <Protocols initialIndex={index} />;
 }

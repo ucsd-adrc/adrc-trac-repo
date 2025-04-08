@@ -1,6 +1,6 @@
 -- Generic function to GRANT select on all views in the ADRC schema
 -- PARAM: group_name to specify which role/user to apply the permissions to
-CREATE OR REPLACE FUNCTION grant_select_on_current_adrc_views(group_name text)
+CREATE OR REPLACE FUNCTION adrc.grant_select_on_current_adrc_views(group_name text)
 RETURNS integer AS
 $$
 DECLARE
@@ -25,7 +25,7 @@ $$ LANGUAGE plpgsql;
 
 -- Generic function to GRANT ALL on all combo_ tables in the ADRC schema
 -- PARAM: group_name to specify which role/user to apply the permissions to
-CREATE OR REPLACE FUNCTION grant_all_on_current_adrc_combos(group_name text)
+CREATE OR REPLACE FUNCTION adrc.grant_all_on_current_adrc_combos(group_name text)
 RETURNS integer AS
 $$
 DECLARE
