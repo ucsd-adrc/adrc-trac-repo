@@ -1071,7 +1071,6 @@ export const DefaultAddendumData = {
 export const DefaultAdrcContactData = {
   id: 0,
   adrc_long_id: 0,
-  adrc_visit: 0,
   create_date: "",
   dob: "",
   subject_name: "",

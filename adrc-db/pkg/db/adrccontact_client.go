@@ -11,7 +11,6 @@ var adrccontactQueryByID = `
 SELECT
   tbl_subject.id AS id,
   tbl_subject.adrc_long_id AS adrc_long_id,
-  qry_subject_lab_lp.adrc_visit,
   tbl_subject.dob AS dob,
   CURRENT_DATE AS create_date,
   CONCAT(tbl_subject.last_name, ' ', tbl_subject.first_name, ' ', tbl_subject.middle_name) AS subject_name,
@@ -73,7 +72,6 @@ FROM
   LEFT JOIN tbl_subject_contacts contacts_subject ON (tbl_subject.id = contacts_subject.subject_id AND contacts_subject.contact_type = 'Subject')
   LEFT JOIN tbl_subject_contacts contacts_informant ON (tbl_subject.id = contacts_informant.subject_id AND contacts_informant.contact_type = 'Informant')
   LEFT JOIN tbl_subject_contacts contacts_nok ON (tbl_subject.id = contacts_nok.subject_id AND contacts_nok.contact_type = 'Next of Kin')
-  LEFT JOIN qry_subject_lab_lp ON  tbl_subject.adrc_long_id = qry_subject_lab_lp.adrc_long_id
   LEFT JOIN tbl_recruitment ON tbl_subject.id = tbl_recruitment.subject_id
 
 WHERE tbl_subject.id = $1

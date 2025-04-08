@@ -254,9 +254,6 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             />
           </View>
           <View style={styles.row}>
-            <Entry label="Facility:" isFirstInRow={true} inputText={data.facilitating_program_combo || ""} />
-          </View>
-          <View style={styles.row}>
             <EntryWithLineLabel
               mainLabel="Address:"
               sublabels={["Street 1", "Street 2"]}
@@ -278,15 +275,10 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
           </View>
           <View style={styles.row}>
             <View style={{ flexDirection: "column", flex: 1 }}>
-              <Checkbox label="FTD Module Needed?" checked={data.ftd_module_needed === "Yes" ? true : false} />
-              <Checkbox label="Dual Language Testing Required" checked={!!data.dual_language_testing_required} />
               <View style={styles.row}>
-                <Entry
-                  label="LANGUAGE of current testing:"
-                  isFirstInRow={true}
-                  inputText={data.language_testing || ""}
-                />
+                <Entry label="FTD Module Needed?" isFirstInRow={true} inputText={data.ftd_module_needed || ""} />
               </View>
+              <Checkbox label="Dual Language Testing Required" checked={!!data.dual_language_testing_required} />
               <View style={styles.row}>
                 <Entry label="Type of visit:" isFirstInRow={true} inputText={data.visit_type || ""} />
               </View>
@@ -350,13 +342,6 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               inputData={data.informant_name ? data.informant_name.split(" ") : ["", ""]}
             />
             <Entry label="Relationship:" inputText={data.informant_relationship || ""} />
-            <EntryWithLineLabel
-              mainLabel="Duration:"
-              sublabels={["Years"]}
-              widthVal={100}
-              paddingLeft={4}
-              inputData={data.informant_relationship ? data.informant_duration.split("-") : ["", "", ""]}
-            />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
@@ -369,7 +354,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <Entry label="Town/City:" isFirstInRow={true} inputText={data.informant_address_city || ""} />
             <Entry label="State:" isFirstInRow={false} inputText={data.informant_address_state || ""} />
             <Entry label="Zip Code:" inputText={data.informant_address_zip || ""} />
-            <Entry label="Country:" inputText={data.informant_address_state || ""} />
+            <Entry label="Country:" />
           </View>
           <View style={styles.row}>
             <Entry label="Home Phone:" isFirstInRow={true} inputText={data.informant_home_phone || ""} />
@@ -391,13 +376,6 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               inputData={data.next_of_kin_name ? data.next_of_kin_name.split(" ") : ["", ""]}
             />
             <Entry label="Relationship:" inputText={data.next_of_kin_relationship || ""} />
-            <EntryWithLineLabel
-              mainLabel="Duration:"
-              sublabels={["Years"]}
-              widthVal={100}
-              paddingLeft={4}
-              inputData={data.next_of_kin_duration ? data.next_of_kin_duration.split("-") : ["", "", ""]}
-            />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
@@ -410,7 +388,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <Entry label="Town/City:" isFirstInRow={true} inputText={data.next_of_kin_address_city || ""} />
             <Entry label="State:" isFirstInRow={false} inputText={data.next_of_kin_address_state || ""} />
             <Entry label="Zip Code:" inputText={data.next_of_kin_address_zip || ""} />
-            <Entry label="Country:" inputText={data.next_of_kin_address_state || ""} />
+            <Entry label="Country:" />
           </View>
           <View style={styles.row}>
             <Entry label="Home Phone:" isFirstInRow={true} inputText={data.next_of_kin_home_phone || ""} />
