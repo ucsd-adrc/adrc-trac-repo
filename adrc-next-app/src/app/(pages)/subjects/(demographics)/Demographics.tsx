@@ -92,7 +92,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelPrompt="Age:"
               labelStyles="w-fit text-sm pr-3"
               inputStyles="w-[4rem] text-sm border shadow-sm"
-              value={subjectDemographicData.age}
+              value={subjectDemographicData.age ?? ""}
               readOnly
               className="flex grid-flow-row"
             />
