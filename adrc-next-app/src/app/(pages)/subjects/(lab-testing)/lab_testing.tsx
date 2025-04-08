@@ -26,22 +26,17 @@ import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import { useData } from "@/contexts/DataContext";
 
-export function Lab_Testing({
-  subject_id,
-  protocolList,
-  staffList,
-}: {
-  subject_id: number;
-  protocolList: ProtocolData[];
-  staffList: StaffData[];
-}) {
+export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData);
   const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData);
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+
+  const { staffList, protocolList } = useData();
 
   // get protocol list
   const protocolSearchList = useMemo(
