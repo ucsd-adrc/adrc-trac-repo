@@ -14,15 +14,6 @@ SELECT
 	enum
 `
 
-const comboTblStaffLocationSelectClause = `
-SELECT
-	id,
-	suite,
-	room,
-	description,
-	sort_order
-`
-
 const comboTblUSPSStateAbbrevSelectClause = `
 SELECT
 	id,
@@ -51,26 +42,6 @@ func (client comboTblClient) ReadAll(tblname string) ([]domain.ComboTbl, error) 
 	}
 
 	logger.DBLogger.Info("Done", "service", "comboTblClient", "function", "comboTblClient.ReadAll")
-	return comboTbl, err
-}
-
-func (client comboTblClient) ReadStaffLocation(tblname string) ([]domain.ComboTblStaffLocation, error) {
-	logger.DBLogger.Info("Start", "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
-
-	comboTbl := []domain.ComboTblStaffLocation{}
-
-	comboTblQueryAll := fmt.Sprintf("%s\nFROM %s\n%s\n", comboTblStaffLocationSelectClause, tblname, orderClause)
-
-	err := client.DBClient.DB().Select(&comboTbl, comboTblQueryAll)
-
-	if err != nil {
-		logger.DBLogger.Error("Error on comboTblClient.DBClient.DB().Select()", slog.Group(
-			"params",
-			"comboTbl", &comboTbl,
-			"SqlQuery", comboTblQueryAll), "error", err.Error(), "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
-	}
-
-	logger.DBLogger.Info("Done", "service", "comboTblClient", "function", "comboTblClient.ReadStaffLocation")
 	return comboTbl, err
 }
 

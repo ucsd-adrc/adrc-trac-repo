@@ -139,8 +139,7 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
-        window.location.reload();
-        return `New Entry Created`;
+        return `Successful`;
       })
       .catch((err) => {
         throw err;

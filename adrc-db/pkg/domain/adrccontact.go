@@ -7,7 +7,6 @@ import (
 type Adrccontact struct {
 	ID                       int64      `json:"id" validate:"isdefault"`
 	AdrcLongId               NullInt64  `json:"adrc_long_id"`
-	ADRCVis                  NullInt64  `json:"adrc_visit"`
 	CreateDate               NullDate   `json:"create_date" validate:"omitempty"`
 	DateOfBirth              NullDate   `json:"dob" validate:"omitempty"`
 	SubjectName              NullString `json:"subject_name"`

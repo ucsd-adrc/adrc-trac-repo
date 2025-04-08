@@ -143,11 +143,11 @@ export function ProtocolAssignedColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       accessorFn: (row) => {
-        const protocolTitle = protocolTitleSearchList[row.protocol_id];
+        const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
         return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
-        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
+        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
         const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
         return (
           <div className="group relative inline-block">
@@ -682,29 +682,44 @@ export function VisitsColumns({
       header: "Note",
     },
     {
-      accessorKey: "diagnosis_call_made",
-      header: "Diagnosis Call Made",
+      accessorKey: "diagnosis_call_date",
+      header: "Diagnosis Call Date",
+      accessorFn: (row) => formatDate(row.diagnosis_call_date),
+    },
+    {
+      accessorKey: "diagnosis_call_clinician",
+      header: "Diagnosis Call Clinician",
     },
     {
       accessorKey: "diagnosis_call_note",
       header: "Diagnosis Call Note",
     },
     {
-      accessorKey: "diagnosis_letter_sent",
-      header: "Diagnosis Letter Sent",
+      accessorKey: "diagnosis_letter_send_date",
+      header: "Diagnosis Letter Send Date",
+      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
     },
     {
-      accessorKey: "feedback_letter_sent",
-      header: "Feedback Letter Sent",
+      accessorKey: "feedback_letter_send_date",
+      header: "Feedback Letter Send Date",
+      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
     },
     {
-      accessorKey: "apt_letter_sent",
-      header: "Appointment Letter Sent",
+      accessorKey: "apt_letter_send_date",
+      header: "Appointment Letter Send Date",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
     },
     {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
-      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
+      cell: ({ row }) => (
+        <input
+          title="visit_transportation_provided"
+          type="checkbox"
+          checked={row.original.visit_transportation_provided}
+          disabled
+        />
+      ),
     },
     {
       accessorKey: "compensation_made",
