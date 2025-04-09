@@ -1,11 +1,15 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { ALLOWED_MAIN_PAGES, AUTH_READONLY_TABS } from "@/app/constants";
+import { useRouter, usePathname } from "next/navigation";
+import LoadingSpinner from "./LoadingSpinner";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function Navigator<ALLOWED_TABS extends string>({
   defaultTab,
@@ -38,7 +42,15 @@ export default function Navigator<ALLOWED_TABS extends string>({
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
+  const router = useRouter();
   const [currTab, setCurrTab] = useTabState(defaultTab, allowedTabs, reloadTab);
+
+  const [loading, setLoading] = useState(false);
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    setLoading(false);
+  }, [searchParams]);
 
   // set readonly auth context based off authLevel, page, and tab
   const { authLevel, setIsReadonlyTab } = useAuthContext();
@@ -51,6 +63,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   }, [authLevel, currTab, page, setIsReadonlyTab]);
 
   const setTab = (tab: string) => {
+    setLoading(true);
     setCurrTab(tab);
     setReload && setReload(false);
   };
@@ -72,6 +85,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
 
   return (
     <section>
+      {loading && <LoadingSpinner />}
       <ul className={className}>
         {Object.keys(tabMappings)
           .filter((tab) => tab)

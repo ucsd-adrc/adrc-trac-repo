@@ -26,6 +26,8 @@ import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { Suspense } from "react";
 
 export function Lab_Testing({
   subject_id,
@@ -36,6 +38,10 @@ export function Lab_Testing({
   protocolList: ProtocolData[];
   staffList: StaffData[];
 }) {
+  // const mriTableData = new Promise((resolve, reject) => {
+  //   const data = resolve(useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData));
+  //   return data;
+  // });
   const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData);
   const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData);
   const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
