@@ -72,3 +72,4 @@ CREATE USER isduran WITH PASSWORD NULL;
 
 -- Create new group
 CREATE GROUP group_aduser_postgres; -- noqa: PRS
+EOSQL
