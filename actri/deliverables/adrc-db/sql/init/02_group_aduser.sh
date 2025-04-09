@@ -32,8 +32,4 @@ GRANT group_aduser_postgres TO ttruscott;
 GRANT group_aduser_postgres TO bsescobedo;
 GRANT group_aduser_postgres TO kportillo;
 GRANT group_aduser_postgres TO isduran;
-
--- Map each aduser to its corresponding Postgres account
-UPDATE adrc.tbl_aduser
-SET postgres_username = aduser
-WHERE aduser IN ('e1flastname', 'e2flastname', 'l1ong', 'sjhargrave', 'cgigliotti', 'sedland', 'bshiffle', 'djacobs');
+EOSQL
