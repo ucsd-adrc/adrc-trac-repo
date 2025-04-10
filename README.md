@@ -6,7 +6,7 @@ Welcome, this repo will host the implementation of a web interface for the
 ## Overview
 
 Prior, the group was using a set of AccessDB forms as an interface. We are
-currently in the process of porting over some sample data into a MySQL database
+currently in the process of porting over some sample data into a PostgreSQL database
 and porting the existing form interface to a React App.
 
 ![](images/2023-10-03-22-04-18.png)
@@ -44,7 +44,7 @@ See [Backend README.md](./adrc-db/README.md) for more details.
 - GoLang
   - API endpoint handler
   - client DB abstraction
-- MySQL DB
+- PostgreSQL DB
   - hosts data
 
 ### Prescribed Reading
@@ -170,7 +170,7 @@ git clone git@gitlab.com:sdsc-rds/client-repos/adrc.git
     - Localhost setup
   - [ ] Dev environment set up
     - VSCode extensions
-    - Go/MySQL/node versions
+    - Go/PostgreSQL/node versions
     - Linting for style/standards (eslint)
   - [x] Frontend (reading + reference material)
     - HTML -> React -> nextJS
@@ -178,13 +178,13 @@ git clone git@gitlab.com:sdsc-rds/client-repos/adrc.git
     - Tailwind CSS
   - [ ] Backend (reading + interactive material)
     - Go backend API
-    - MySQL DB
+    - PostgreSQL DB
     - Testing
     - Qualtrics interactions
 - [ ] Write onboarding docs for devops
   - [ ] Production builds
     - NextJS
-    - Go-MySQL docker containers
+    - Go-PostgreSQL docker containers
   - [ ] RHEL VMs
     - UCSD Health ITS
 - [ ] Add Visuals or a link hosting the production deployment of theproject
