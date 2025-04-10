@@ -18,8 +18,8 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
     subject_id,
     ENDPOINTS.score_bbl,
     DefaultCognitiveData,
-    setIsTableLoaded,
     undefined,
+    setIsTableLoaded,
     toggleAdrcFilter,
   );
   const { staffList, protocolList } = useData();

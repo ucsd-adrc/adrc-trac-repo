@@ -1,6 +1,6 @@
 "use client";
 import React, { ReactNode } from "react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { MRIPopUp } from "./MRIPopUp";
 import { LPPopUp } from "./LPPopUp";
 import { PETPopUp } from "./PETPopUp";
@@ -28,18 +28,40 @@ import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
-import { Suspense } from "react";
-import { useState } from "react";
 
 export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const [mriReady, setMriReady] = useState(false);
   const [lpReady, setLpReady] = useState(false);
   const [petReady, setPETReady] = useState(false);
   const [pwvReady, setPwvReady] = useState(false);
-  const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData, setMriReady);
-  const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData, setLpReady);
-  const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData, setPETReady);
-  const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData, setPwvReady);
+  const mriTableData = useTableData<LabMriData>(
+    subject_id,
+    ENDPOINTS.subject_lab_mri,
+    DefaultLabMriData,
+    undefined,
+    setMriReady,
+  );
+  const lpTableData = useTableData<LabLpData>(
+    subject_id,
+    ENDPOINTS.subject_lab_lp,
+    DefaultLabLpData,
+    undefined,
+    setLpReady,
+  );
+  const petTableData = useTableData<LabPetData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pet,
+    DefaultLabPetData,
+    undefined,
+    setPETReady,
+  );
+  const pwvTableData = useTableData<LabPwvData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pwv,
+    DefaultLabPwvData,
+    undefined,
+    setPwvReady,
+  );
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 

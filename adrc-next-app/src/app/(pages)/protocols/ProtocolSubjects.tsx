@@ -22,8 +22,8 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     protocol_id,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
-    setIsTableLoaded,
     params,
+    setIsTableLoaded,
   );
 
   const { protocolId, setProtocolId } = useProtocolContext();

@@ -186,8 +186,8 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
     subject_id,
     ENDPOINTS.subject_referred,
     DefaultProtoAssignedData,
-    setIsTableLoaded,
     params,
+    setIsTableLoaded,
   );
 
   const { protocolList } = useData();

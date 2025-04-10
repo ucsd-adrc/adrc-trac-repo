@@ -48,8 +48,8 @@ export function Recruitments({ subjectID }: { subjectID: number }) {
     subjectID,
     ENDPOINTS.med_records,
     DefaultMedRecordData,
-    setIsTableLoaded,
     params,
+    setIsTableLoaded,
   );
 
   const { staffList } = useData();

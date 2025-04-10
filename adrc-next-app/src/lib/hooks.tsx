@@ -115,14 +115,15 @@ export function useCustomComboData<T>({
  * @param endpoint - API endpoint to make data request to
  * @param defaultData - expected defaultData type to expect from endpoint
  * @param params - additional params to send when making data request
+ * @param setLoaded - setter function for a variable that displays loading icon if implemented
  * @returns data
  */
 export function useTableData<Data extends { id: number }>(
   id: number,
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
-  setLoaded?: React.Dispatch<React.SetStateAction<boolean>>,
   params?: Record<string, string>,
+  setLoaded?: React.Dispatch<React.SetStateAction<boolean>>,
   fetchTrigger?: boolean,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
@@ -136,13 +137,13 @@ export function useTableData<Data extends { id: number }>(
       // empty results should be displayed as such by tables though
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
         setData([]);
-        setLoaded && setLoaded(true);
+        setLoaded?.(true);
         return;
       }
 
       // do a deep copy to ensure states track separate references
       setData(responseData);
-      setLoaded && setLoaded(true);
+      setLoaded?.(true);
     });
   }, [defaultData, endpoint, id, params, fetchTrigger, setLoaded]);
 

@@ -67,8 +67,8 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
     subjectID,
     ENDPOINTS.visits,
     DefaultVisitsData,
-    setIsTableLoaded,
     params,
+    setIsTableLoaded,
   );
 
   const comboTableNames = useMemo(
