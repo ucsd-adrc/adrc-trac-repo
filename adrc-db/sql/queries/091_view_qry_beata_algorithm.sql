@@ -39,4 +39,4 @@ LEFT JOIN
     adrc.qry_transportation_provided
     ON adrc.qry_transportation_provided.subject_id = tbl_subject.id
 WHERE
-    ((DATE_PART('year', adrc.qry_tbl_visits_with_staff_names.exam_date)) = 2023);
+    ((DATE_PART('year', adrc.qry_tbl_visits_with_staff_names.exam_date)) IN (2024, 2025));

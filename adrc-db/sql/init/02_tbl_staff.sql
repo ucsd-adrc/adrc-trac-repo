@@ -13,9 +13,7 @@ CREATE TABLE adrc.tbl_staff
     department VARCHAR(255),
     medical_group VARCHAR(255),
     outreach_speciality VARCHAR(255),
-    staff_location_id INT
-    REFERENCES adrc.combo_staff_location
-    ON UPDATE CASCADE,
+    staff_location_id VARCHAR(255),
     ucsd_mail_code VARCHAR(255),
     inactive_date DATE,
     is_active BOOLEAN,

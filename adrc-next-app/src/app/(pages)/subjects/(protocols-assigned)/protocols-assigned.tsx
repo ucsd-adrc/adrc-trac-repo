@@ -23,6 +23,7 @@ import { ProtocolPopUp } from "./ProtocolPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
+import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
@@ -176,15 +177,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
   );
 }
 
-export function ProtocolsAssigned({
-  subject_id,
-  currSubject,
-  protocolList,
-}: {
-  subject_id: number;
-  currSubject: SubjectData;
-  protocolList: ProtocolData[];
-}) {
+export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: number; currSubject: SubjectData }) {
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
   const [isTableLoaded, setIsTableLoaded] = useState(false);
@@ -196,6 +189,8 @@ export function ProtocolsAssigned({
     setIsTableLoaded,
     params,
   );
+
+  const { protocolList } = useData();
 
   const protocolTitleSearchList = useMemo(
     () =>

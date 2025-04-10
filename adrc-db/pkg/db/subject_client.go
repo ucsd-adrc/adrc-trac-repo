@@ -12,44 +12,36 @@ const subjectTablename = `tbl_subject`
 const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
+	WITH informant_info AS (
+		SELECT
+			subject_id,
+			CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name
+		FROM adrc.tbl_subject_contacts
+		WHERE contact_type = 'Informant'
+		LIMIT 1
+	)
 	SELECT
-		id,
-		first_name,
-		middle_name,
-		last_name,
-		(
-			SELECT subject_referred_status_combo
-			FROM adrc.tbl_subject_referred AS B
-			WHERE A.id = B.subject_id AND B.protocol_id = 346
-		) AS registry_status,
-		(
-			SELECT subject_referred_status_combo
-			FROM adrc.tbl_subject_referred AS B
-			WHERE A.id = B.subject_id AND B.protocol_id = 55
-		) AS long_status,
-		(
-			SELECT subject_referred_status_date
-			FROM adrc.tbl_subject_referred AS B
-			WHERE A.id = B.subject_id AND B.protocol_id = 346
-		) AS registry_date,
-		(
-			SELECT subject_referred_status_date
-			FROM adrc.tbl_subject_referred AS B
-			WHERE A.id = B.subject_id AND B.protocol_id = 55
-		) AS long_date,
-		COALESCE(adrc_long_id, 0) as adrc_long_id,
-		initials,
-		(
-			SELECT CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name
-			FROM adrc.tbl_subject_contacts AS B
-			WHERE A.id = B.subject_id AND contact_type = 'Informant'
-			LIMIT 1
-		)`
+		A.id,
+		A.first_name,
+		A.middle_name,
+		A.last_name,
+		B.subject_referred_status_combo AS registry_status,
+		C.subject_referred_status_combo AS long_status,
+		B.subject_referred_status_date AS registry_date,
+		C.subject_referred_status_date AS long_date,
+		COALESCE(A.adrc_long_id, 0) AS adrc_long_id,
+		A.initials,
+		(SELECT informant_name FROM informant_info WHERE subject_id = A.id) AS informant_name
+	FROM adrc.tbl_subject AS A
+	LEFT JOIN adrc.tbl_subject_referred AS B ON A.id = B.subject_id AND B.protocol_id = 346
+	LEFT JOIN adrc.tbl_subject_referred AS C ON A.id = C.subject_id AND C.protocol_id = 55
+`
+
 const subjectOrderByClause = `order by id`
 
-var subjectQueryAll = fmt.Sprintf("%s\nFROM %s AS A \n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
-var subjectQueryByID = fmt.Sprintf("%s\nFROM %s AS A \nWHERE id = $1\n%s", subjectSelectClause, subjectTablename, subjectOrderByClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nFROM %s AS A \nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectTablename, subjectOrderByClause)
+var subjectQueryAll = fmt.Sprintf("%s\n%s", subjectSelectClause, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nWHERE id = $1\n%s", subjectSelectClause, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s

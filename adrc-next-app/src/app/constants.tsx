@@ -99,7 +99,6 @@ export const COMBOS = {
   staff_type: "combo_staff_type",
   visits_comp_made: "combo_accepted_rejected",
   salutation: "combo_salutation",
-  staff_location: "combo_staff_location",
   language_contact_type: "combo_subject_contact_type",
   source_protocol: "combo_source_protocol",
   subject_language: "combo_subject_language",
@@ -117,6 +116,7 @@ export const COMBOS = {
   outcome_email: "combo_communications_log_outcome_email",
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
+  referred_reason: "combo_referred_reason",
 } as const;
 
 export const MAIN_PAGES = {

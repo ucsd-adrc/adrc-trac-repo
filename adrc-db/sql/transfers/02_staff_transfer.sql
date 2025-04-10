@@ -51,7 +51,7 @@ SELECT
     staff_department AS department,
     staff_medical_group AS medical_group,
     outreach_speciality,
-    c.id AS staff_location_id,
+    CONCAT(b.locaton_suite, ' ', b.location_room) AS staff_location_id,
     staff_ucsd_mail_code AS ucsd_mail_code,
     inactive_date,
     staff_active_ck AS is_active,
@@ -79,10 +79,6 @@ SELECT
 FROM transfer.tbl_staff AS a
 LEFT JOIN transfer.combo_staff_location AS b
     ON a.location_rec_id = b.location_rec_id
-LEFT JOIN adrc.combo_staff_location AS c
-    ON
-        b.locaton_suite = c.suite
-        AND b.location_room = c.room
 LEFT JOIN adrc.combo_staff_type AS d
     ON a.staff_type_rec_id = d.id
 LEFT JOIN transfer.tbl_medical_record AS e

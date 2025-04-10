@@ -139,7 +139,6 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
-        window.location.reload();
         return `Successful`;
       })
       .catch((err) => {

@@ -26,19 +26,12 @@ import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { Suspense } from "react";
 import { useState } from "react";
 
-export function Lab_Testing({
-  subject_id,
-  protocolList,
-  staffList,
-}: {
-  subject_id: number;
-  protocolList: ProtocolData[];
-  staffList: StaffData[];
-}) {
+export function Lab_Testing({ subject_id }: { subject_id: number }) {
   // const mriTableData = new Promise((resolve, reject) => {
   //   const data = resolve(useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData));
   //   return data;
@@ -53,6 +46,8 @@ export function Lab_Testing({
   const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData, setPwvReady);
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+
+  const { staffList, protocolList } = useData();
 
   // get protocol list
   const protocolSearchList = useMemo(

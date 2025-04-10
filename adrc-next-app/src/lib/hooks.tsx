@@ -123,6 +123,7 @@ export function useTableData<Data extends { id: number }>(
   defaultData: Data,
   setLoaded?: React.Dispatch<React.SetStateAction<boolean>>,
   params?: Record<string, string>,
+  fetchTrigger?: boolean,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
 
@@ -143,7 +144,7 @@ export function useTableData<Data extends { id: number }>(
       setData(responseData);
       setLoaded && setLoaded(true);
     });
-  }, [defaultData, endpoint, id, params, setLoaded]);
+  }, [defaultData, endpoint, id, params, fetchTrigger, setLoaded]);
 
   return data;
 }
@@ -264,22 +265,17 @@ export function usePostHandler<Data extends { id?: number }>(
 
   const postHandler = async (apiData: Data) => {
     try {
-      console.log("POST Request to:", endpoint);
-      console.log("Payload being sent:", apiData);
+      const { id: _, ...datafields } = apiData;
 
       const request = new Request(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(apiData),
+        body: JSON.stringify(datafields),
       });
 
-      console.log("Constructed request:", request);
-
       const response = await fetch(request);
-
-      console.log("Response received:", response);
 
       if (!response.ok) {
         console.error(`${response.status} ${response.statusText} - failed ${request.method} request [${request.body}]`);
@@ -294,8 +290,6 @@ export function usePostHandler<Data extends { id?: number }>(
       }
 
       const responseData = await response.json();
-
-      console.log("Parsed response data:", responseData);
 
       if (responseData?.id) {
         console.log("Response contains valid ID:", responseData.id);

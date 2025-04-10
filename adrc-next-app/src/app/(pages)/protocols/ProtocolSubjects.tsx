@@ -15,17 +15,7 @@ import { usePopupContext } from "@/contexts/PopupContext";
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function ProtocolSubjects({
-  protocol_id,
-  currProtocol,
-  subjectListFromPage,
-  staffList,
-}: {
-  protocol_id: number;
-  currProtocol: ProtocolData;
-  subjectListFromPage: SubjectData[];
-  staffList: StaffData[];
-}) {
+export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: number; currProtocol: ProtocolData }) {
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
   const [isTableLoaded, setIsTableLoaded] = useState(false);
   const tableData = useTableData<SubjReferredData>(
@@ -38,7 +28,7 @@ export function ProtocolSubjects({
 
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
-  const { setSubjectList, subjectList } = useData();
+  const { setSubjectList, subjectList, staffList } = useData();
 
   useEffect(() => {
     setProtocolId(protocol_id);

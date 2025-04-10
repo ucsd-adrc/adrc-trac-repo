@@ -13,8 +13,15 @@ import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
   const [isTableLoaded, setIsTableLoaded] = useState(false);
-  const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData, setIsTableLoaded);
   const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
+  const data = useTableData<CognitiveData>(
+    subject_id,
+    ENDPOINTS.score_bbl,
+    DefaultCognitiveData,
+    setIsTableLoaded,
+    undefined,
+    toggleAdrcFilter,
+  );
   const { staffList, protocolList } = useData();
 
   const clinicianIdSearchList = useMemo(
@@ -67,7 +74,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
           component={PopupWindow}
           componentParams={popupParams}
           usePopup={true}
-          readonlyRowDeterminer={({ yr_in_study }) => yr_in_study > 0}
+          readonlyRowDeterminer={({ yr_in_study }) => (yr_in_study ?? 0) > 0}
         />
       </div>
       <div className="flex justify-center">

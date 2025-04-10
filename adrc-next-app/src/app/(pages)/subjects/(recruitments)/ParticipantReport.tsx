@@ -365,100 +365,105 @@ export default function ParticipantReport({ subject_id, data }: { data: Particip
         </View>
 
         {/* Cognitive Hx*/}
-        <Text style={styles.label_ex}>Medical Hx</Text>
-        <View style={styles.box}>
-          <View style={[styles.row, { justifyContent: "space-between" }]}>
-            <View style={{ flexDirection: "row", width: 260 }}>
-              <Text style={styles.smallerLabel}>ADRC Visit # (most recent):</Text>
-              <View style={styles.inputBox}>
-                <Text>{ParticpantData.adrc_visit}</Text>
+        <View wrap={false}>
+          <Text style={styles.label_ex}>Cognitive Scores/History</Text>
+          <View style={styles.box}>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <View style={{ flexDirection: "row", width: 260 }}>
+                <Text style={styles.smallerLabel}>ADRC Visit # (most recent):</Text>
+                <View style={styles.inputBox}>
+                  <Text>{ParticpantData.adrc_visit}</Text>
+                </View>
+              </View>
+              <View style={{ flexDirection: "row", width: 260 }}>
+                <Text style={styles.smallerLabel}>Date:</Text>
+                <View style={styles.inputBox}>
+                  <Text>{ParticpantData.visit_date}</Text>
+                </View>
               </View>
             </View>
-            <View style={{ flexDirection: "row", width: 260 }}>
-              <Text style={styles.smallerLabel}>Date:</Text>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <Text style={styles.smallerLabel}>MMSE:</Text>
               <View style={styles.inputBox}>
-                <Text>{ParticpantData.visit_date}</Text>
+                <Text>{ParticpantData.mmse}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.moca}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA MIS:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.moca_mis}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>T-MoCA:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.t_moca}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>DRS:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.drs}</Text>
               </View>
             </View>
-          </View>
-          <View style={[styles.row, { justifyContent: "space-between" }]}>
-            <Text style={styles.smallerLabel}>MMSE:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.mmse}</Text>
+            <View style={[styles.row, { justifyContent: "space-between" }]}>
+              <Text style={styles.smallerLabel}>CDR:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.cdr_glob}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-I:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.lm_immediate_recall}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-D:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.lm_delayed_recall}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-I:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.cs_immediate_recall}</Text>
+              </View>
+              <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-D:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.cs_delayed_recall}</Text>
+              </View>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.moca}</Text>
+            <View style={styles.row}>
+              <Text style={styles.smallerLabel}>Subjective Complaint Date:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.contact_memory_prob_onset_yr}</Text>
+              </View>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>MoCA MIS:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.moca_mis}</Text>
+
+            <View wrap={false}>
+              <View style={styles.row}>
+                <Text style={styles.smallerLabel}>Subjective Complaint:</Text>
+                <View style={styles.inputBox}>
+                  <Text>{ParticpantData.contact_memory_prob}</Text>
+                </View>
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.smallerLabel}>Clinical Impression:</Text>
+                <View style={styles.inputBox}>
+                  <Text>{ParticpantData.cog_comment}</Text>
+                </View>
+              </View>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>T-MoCA:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.t_moca}</Text>
+            <View style={styles.row}>
+              <Text style={styles.smallerLabel}>ADRC Diagnosis:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.adrc_diagnosis}</Text>
+              </View>
             </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>DRS:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.drs}</Text>
+            <View style={styles.row}>
+              <Text style={styles.smallerLabel}>Source Protocol:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.source_protocol}</Text>
+              </View>
             </View>
-          </View>
-          <View style={[styles.row, { justifyContent: "space-between" }]}>
-            <Text style={styles.smallerLabel}>CDR:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.cdr_glob}</Text>
-            </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-I:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.lm_immediate_recall}</Text>
-            </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>LM-D:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.lm_delayed_recall}</Text>
-            </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-I:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.cs_immediate_recall}</Text>
-            </View>
-            <Text style={[styles.smallerLabel, { paddingLeft: 10 }]}>CS-D:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.cs_delayed_recall}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Subjective Complaint Date:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.contact_memory_prob_onset_yr}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Subjective Complaint:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.contact_memory_prob}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Clinical Impression:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.cog_comment}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>ADRC Diagnosis:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.adrc_diagnosis}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Source Protocol:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.source_protocol}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.smallerLabel}>Comment:</Text>
-            <View style={styles.inputBox}>
-              <Text>{ParticpantData.cog_comment}</Text>
+            <View style={styles.row}>
+              <Text style={styles.smallerLabel}>Comment:</Text>
+              <View style={styles.inputBox}>
+                <Text>{ParticpantData.cog_comment}</Text>
+              </View>
             </View>
           </View>
         </View>

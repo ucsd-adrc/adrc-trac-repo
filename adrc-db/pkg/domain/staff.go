@@ -15,7 +15,7 @@ type Staff struct {
 	Department         NullString `json:"department"`
 	MedicalGroup       NullString `json:"medical_group"`
 	OutreachSpeciality NullString `json:"outreach_speciality"`
-	StaffLocationID    NullInt64  `json:"staff_location_id" validate:"omitempty"`
+	StaffLocationID    NullString `json:"staff_location_id" validate:"omitempty"`
 	UCSDMailCode       NullString `json:"ucsd_mail_code"`
 	InactiveDate       NullDate   `json:"inactive_date"`
 	IsActive           bool       `json:"is_active"`

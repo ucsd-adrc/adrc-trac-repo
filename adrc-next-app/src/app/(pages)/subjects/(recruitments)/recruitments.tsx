@@ -20,9 +20,10 @@ import { RecruitmentPopUp } from "./RecruitmentPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { PreviewReportButton } from "./PreviewReportButton";
+import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function Recruitments({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
+export function Recruitments({ subjectID }: { subjectID: number }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
     DefaultRecruitmentInfoData,
     ENDPOINTS.subject_recruitment,
@@ -50,6 +51,8 @@ export function Recruitments({ staffList, subjectID }: { staffList: StaffData[];
     setIsTableLoaded,
     params,
   );
+
+  const { staffList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>

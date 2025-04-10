@@ -20,8 +20,6 @@ export default async function Wrapper({
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
   const subjectList = await getData<SubjectData>(ENDPOINTS.subjects, DefaultSubjectData);
-  const staffList = await getData<StaffData>(ENDPOINTS.staff, DefaultStaffData);
-  const protocolList = await getData<ProtocolData>(ENDPOINTS.protocols, DefaultProtocolData);
 
   const id = parseInt(resolveParam("id", searchParams) ?? "0");
   let index = subjectList.findIndex((subject) => subject.id === id);
@@ -29,5 +27,5 @@ export default async function Wrapper({
     redirect(MAIN_PAGES.Participants);
   }
 
-  return <Subjects initialIndex={index} subjectlist={subjectList} stafflist={staffList} protocollist={protocolList} />;
+  return <Subjects initialIndex={index} subjectlist={subjectList} />;
 }

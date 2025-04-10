@@ -13,9 +13,10 @@ import { PopupWindow } from "./LongPopupWin";
 import { PrintButton } from "./PrintButton";
 
 import { AddendumButton } from "./AddendumButton";
+import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
+export function Longitudinal({ subjectID }: { subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
     DefaultSubjectLongitudinal,
     ENDPOINTS.subject_longitudinal,
@@ -31,6 +32,8 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
       setSubjectLongitudinal(longitudinalInfo[0]);
     })();
   }, [setSubjectLongitudinal, subjectID]);
+
+  const { staffList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>

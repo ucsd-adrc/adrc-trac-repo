@@ -4,7 +4,7 @@ CREATE GROUP group_aduser_postgres; -- noqa: PRS
 GRANT USAGE ON SCHEMA adrc TO group_aduser_postgres; -- access to adrc schema
 GRANT ALL ON ALL TABLES IN SCHEMA adrc TO group_aduser_postgres; -- access to all tables in adrc schema
 GRANT ALL ON ALL SEQUENCES IN SCHEMA adrc TO group_aduser_postgres; -- needed for INSERT (some tables may use sequences to auto-increment columns)
-SELECT grant_select_on_current_adrc_views('group_aduser_postgres'); -- access to all views in adrc schma
+SELECT adrc.grant_select_on_current_adrc_views('group_aduser_postgres'); -- access to all views in adrc schma
 
 -- Create the admin role with full privileges
 CREATE ROLE role_admin
@@ -24,7 +24,7 @@ GRANT CONNECT ON DATABASE adrc TO role_combo_modifier;
 GRANT USAGE ON SCHEMA adrc TO role_combo_modifier;
 
 -- Step 3: Dynamically grant SELECT, INSERT, UPDATE, DELETE on all combo tables in the adrc schema
-SELECT grant_all_on_current_adrc_combos('role_combo_modifier');
+SELECT adrc.grant_all_on_current_adrc_combos('role_combo_modifier');
 
 -- Ensure that this role can insert into the tbl_changelog table after modifying a combo table
 GRANT INSERT ON adrc.tbl_changelog TO role_combo_modifier;
@@ -37,7 +37,7 @@ GRANT CONNECT ON DATABASE adrc TO role_query_executor;
 GRANT USAGE ON SCHEMA adrc TO role_query_executor;
 
 -- Step 3: Dynamically grant SELECT on all existing views in the adrc schema
-SELECT grant_select_on_current_adrc_views('role_query_executor');
+SELECT adrc.grant_select_on_current_adrc_views('role_query_executor');
 
 -- Step 1: Create read only role with NOLOGIN
 CREATE ROLE role_read_only NOLOGIN;
