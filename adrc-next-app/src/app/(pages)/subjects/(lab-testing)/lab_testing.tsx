@@ -32,10 +32,6 @@ import { Suspense } from "react";
 import { useState } from "react";
 
 export function Lab_Testing({ subject_id }: { subject_id: number }) {
-  // const mriTableData = new Promise((resolve, reject) => {
-  //   const data = resolve(useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData));
-  //   return data;
-  // });
   const [mriReady, setMriReady] = useState(false);
   const [lpReady, setLpReady] = useState(false);
   const [petReady, setPETReady] = useState(false);
