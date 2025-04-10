@@ -17,8 +17,9 @@ import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
+import { useData } from "@/contexts/DataContext";
 
-export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; staffList: StaffData[] }) {
+export function ProtocolInfo({ protocolId }: { protocolId: number }) {
   const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
     DefaultProtocolInfoData,
     ENDPOINTS.protocol_info,
@@ -38,6 +39,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
     })();
   }, [protocolId, setProtocolInfoData]);
 
+  const { staffList } = useData();
   const staffSearchList = useMemo(
     () =>
       staffList

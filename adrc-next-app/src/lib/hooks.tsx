@@ -122,6 +122,7 @@ export function useTableData<Data extends { id: number }>(
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
+  fetchTrigger?: boolean,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
 
@@ -140,7 +141,7 @@ export function useTableData<Data extends { id: number }>(
       // do a deep copy to ensure states track separate references
       setData(responseData);
     });
-  }, [defaultData, endpoint, id, params]);
+  }, [defaultData, endpoint, id, params, fetchTrigger]);
 
   return data;
 }

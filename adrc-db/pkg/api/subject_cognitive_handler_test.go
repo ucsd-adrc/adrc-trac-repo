@@ -121,6 +121,34 @@ func TestSubjectCognitiveHandler_GetSubjectCognitive(t *testing.T) {
 			expectedBody:   generateExpectedSubjectCognitiveBody(client, 0, t),
 			expectedHeader: jsonHeader,
 		},
+		{
+			name:           "OK_INT_NOT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/2411", nil), map[string]string{"id": "2411"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 2411, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_INT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/630", nil), map[string]string{"id": "630"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 630, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_FLOAT_NOT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/19", nil), map[string]string{"id": "19"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 19, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_FLOAT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/1", nil), map[string]string{"id": "1"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 1, t),
+			expectedHeader: jsonHeader,
+		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -247,6 +275,20 @@ func TestSubjectCognitiveHandler_PatchSubjectCognitive(t *testing.T) {
 			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("No")},
 			expected: map[string]interface{}{"contact_dx": nil},
 			wantErr:  true,
+		},
+		{
+			name:     "[4 check nullInt write] id:1 (moca_visual => NULL): success",
+			id:       1,
+			payload:  map[string]interface{}{"moca_visual": nil},
+			expected: map[string]interface{}{"moca_visual": domain.NullInt64{}},
+			wantErr:  false,
+		},
+		{
+			name:     "[5 check nullFloat write] id:19 (cdrglob => NULL): success",
+			id:       19,
+			payload:  map[string]interface{}{"cdrglob": nil},
+			expected: map[string]interface{}{"cdrglob": domain.NullFloat64{}},
+			wantErr:  false,
 		},
 	}
 

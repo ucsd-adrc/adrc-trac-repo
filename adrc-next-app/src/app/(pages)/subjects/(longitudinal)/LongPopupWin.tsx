@@ -88,7 +88,7 @@ export const PopupWindow: React.FC<{
     {
       labelPrompt: "Diagnosis Call Note",
       labelName: "diagnosis_call_note",
-      inputType: "text",
+      inputType: "textarea",
       datalist: [],
     },
     {
@@ -172,7 +172,7 @@ export const PopupWindow: React.FC<{
                     labelStyles="text-base text-sm"
                     defaultValue={rowData[field.labelName1 as keyof typeof rowData] as string}
                     className="grid gap-2"
-                    inputStyles="border shadow-sm flex flex-1"
+                    inputStyles="border shadow-sm"
                     onBlur={changeHandler}
                   />
                   <Dropdown
@@ -202,9 +202,10 @@ export const PopupWindow: React.FC<{
               );
             })}
           </div>
-          <div className="flex flex-col content-start gap-5">
+          <div className="grid grid-cols-4 items-center gap-5">
+            <div className="w-[5rem]" />
             {formFields2.map((field) => (
-              <div key={field.labelName} className="flex flex-row items-center gap-5">
+              <div key={field.labelName} className="flex flex-col">
                 <FormField
                   inputType="date"
                   labelName={field.labelName}
@@ -226,9 +227,10 @@ export const PopupWindow: React.FC<{
             labelStyles="text-base text-sm"
             onBlur={changeHandler}
             inputStyles="border shadow-sm"
+            className="grid gap-1"
           />
         </div>
-        <div id="right col" className="flex flex-1 flex-row content-start gap-8">
+        <div id="right col" className="flex-2 flex flex-row content-start gap-8">
           <div id="diagnosis" className="flex flex-1 flex-col gap-5">
             {formFields3.map((field, index) =>
               field.inputType === "dropdown" ? (
@@ -239,8 +241,9 @@ export const PopupWindow: React.FC<{
                     defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     datalist={field.datalist}
                     onChange={changeHandler}
-                    inputStyles="flex flex-1 text-clip overflow-hidden border shadow-sm"
-                    labelStyles="text-base w-[13rem] text-sm"
+                    inputStyles="flex flex-initial text-clip overflow-hidden border shadow-sm w-[15rem]"
+                    labelStyles="text-base text-sm w-[13rem]"
+                    className="flex justify-between gap-3"
                   />
                 </div>
               ) : (
@@ -249,14 +252,17 @@ export const PopupWindow: React.FC<{
                     inputType={field.inputType}
                     labelName={field.labelName}
                     labelPrompt={field.labelPrompt}
-                    labelStyles="text-base w-[13rem] text-sm"
+                    labelStyles="text-base text-sm w-[13rem]"
                     defaultValue={rowData[field.labelName as keyof typeof rowData] as string}
                     onBlur={changeHandler}
                     checkOptionsMap={CHECK_OPTIONS_TRANSPORTATION_MAP({
                       visit_transportation_provided: (rowData as any)[field.labelName],
                     })}
                     onChange={field.inputType === "checkbox" ? changeHandler : () => {}}
-                    inputStyles={field.inputType === "checkbox" ? "flex flex-1" : "border shadow-sm flex flex-1"}
+                    inputStyles={
+                      field.inputType === "checkbox" ? "w-[15rem]" : "border shadow-sm flex-initial w-[15rem]"
+                    }
+                    className={"flex justify-between gap-3"}
                   />
                 </div>
               ),

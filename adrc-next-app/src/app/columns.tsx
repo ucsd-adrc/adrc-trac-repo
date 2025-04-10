@@ -143,11 +143,11 @@ export function ProtocolAssignedColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       accessorFn: (row) => {
-        const protocolTitle = protocolTitleSearchList[row.protocol_id];
+        const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
         return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
-        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
+        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
         const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
         return (
           <div className="group relative inline-block">
@@ -712,7 +712,14 @@ export function VisitsColumns({
     {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
-      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
+      cell: ({ row }) => (
+        <input
+          title="visit_transportation_provided"
+          type="checkbox"
+          checked={row.original.visit_transportation_provided}
+          disabled
+        />
+      ),
     },
     {
       accessorKey: "compensation_made",
