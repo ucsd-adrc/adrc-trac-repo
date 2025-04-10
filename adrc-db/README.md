@@ -47,7 +47,7 @@ Docker Desktop and Go
 #### cmd
 
 Main entry point of project. Very minimal, calls on utility functions from other
-internal packages to set up MySQL driver, data validaters, json parser, and
+internal packages to set up PostgreSQL driver, data validaters, json parser, and
 route handling for API.
 
 #### vendor
@@ -73,7 +73,7 @@ packages.
 - struct definitions for data types that will be used to interpret the values stored within the database.
 - interface definitions. Mainly "Accessor" definitions that describe methods for interacting with the database that a implementation ("client") would need to support.
 
-  > db.go contains a generic "DBAccessor" interface that is only implemented by a MySqlClient struct (we don't use any other types of databases).
+  > db.go contains a generic "DBAccessor" interface that is only implemented by a PostgreSQLClient struct (we don't use any other types of databases).
 
 - utility custom structs including
 
@@ -83,7 +83,7 @@ packages.
 
 <details>
 <summary>
-<b>msclient</b> defines a mysql "client" implementation for the "DBAcessor" interface
+<b>msclient</b> defines a PostgreSQL "client" implementation for the "DBAcessor" interface
 </summary>
 
 > Note: the reflect Mapper stuff is for using a custom "json" struct tag
@@ -100,7 +100,7 @@ packages.
   > db_test package is "outside" the db package. Read [this SO post][2] for what this implies.
 
 - utility function for programatically generating certain queries
-- utility function for initializing a MySQL client used by **cmd** and main_test
+- utility function for initializing a PostgreSQL client used by **cmd** and main_test
 </details>
 
 <details>
@@ -127,7 +127,7 @@ packages.
 ![](../images/adrc-db%20services%20overview.svg)
 
 The above is a demo of the related Go internal packages and how they interact
-with eachother, the incoming http requests, and the MySQL database.
+with eachother, the incoming http requests, and the PostgreSQL database.
 
 This demo exclusively looks GET Subject(s) using the:
 
