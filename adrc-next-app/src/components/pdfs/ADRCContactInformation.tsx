@@ -298,11 +298,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               <Text style={styles.marginBottom}>3.) Home Visit</Text>
               <Text style={styles.marginBottom}>4.) Nursing Home Visit</Text>
               <View style={styles.row}>
-                <Entry
-                  label="5). Other(Please Specify):"
-                  isFirstInRow={true}
-                  inputText={data.referral_source_combo || ""}
-                />
+                <Entry label="5). Other(Please Specify):" isFirstInRow={true} />
               </View>
             </View>
           </View>
