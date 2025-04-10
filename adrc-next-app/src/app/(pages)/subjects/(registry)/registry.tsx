@@ -14,6 +14,7 @@ import React from "react";
 import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
 import { AutopsyReportButton } from "./AutopsyReportButton";
 import { useAuthContext } from "@/app/contexts";
+import { useState } from "react";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
@@ -22,12 +23,20 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   );
   const { authLevel } = useAuthContext();
 
+  const [isEnrolled, setIsEnrolled] = useState(true);
+
   useEffect(() => {
     (async () => {
-      const regInfo = await getDataByID<SubjectRegistryData>(subjectID, ENDPOINTS.subject_registry, {
-        ...DefaultSubjectRegistry,
-        id: subjectID,
-      });
+      const regInfo = await getDataByID<SubjectRegistryData>(
+        subjectID,
+        ENDPOINTS.subject_registry,
+        {
+          ...DefaultSubjectRegistry,
+          id: subjectID,
+        },
+        undefined,
+        setIsEnrolled,
+      );
       setRegistryData({
         ...regInfo[0],
         id: (regInfo[0] as unknown as { subject_id: number }).subject_id,
@@ -42,7 +51,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
-  return (
+  return isEnrolled ? (
     <div className="flex flex-col gap-2 py-5" key={registryData.id}>
       {/* NAACCR */}
       <div className="rounded-md border border-black bg-white p-4">
@@ -628,5 +637,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
         </div>
       </div>
     </div>
+  ) : (
+    <div> Subject has not consented to enroll in the register protocol.</div>
   );
 }
