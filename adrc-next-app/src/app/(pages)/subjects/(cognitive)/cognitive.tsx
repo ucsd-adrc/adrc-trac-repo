@@ -9,9 +9,11 @@ import { useTableData } from "@/lib/hooks";
 import { Switch } from "@/components/ui/switch";
 import { useData } from "@/contexts/DataContext";
 import { getRefClinicianIdName } from "@/lib/functions";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function Cognitive({ subject_id }: { subject_id: number }) {
-  const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData);
+  const [isTableLoaded, setIsTableLoaded] = useState(false);
+  const data = useTableData<CognitiveData>(subject_id, ENDPOINTS.score_bbl, DefaultCognitiveData, setIsTableLoaded);
   const [toggleAdrcFilter, setToggleAdrcFilter] = useState(false);
   const { staffList, protocolList } = useData();
 
@@ -49,7 +51,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
     subjectID: number;
   } = { clinicianDropdown: clinicianIdSearchList, protocolDropdown: protocolTitleSearchList, subjectID: subject_id };
 
-  return (
+  return isTableLoaded ? (
     <div className="space-y-5 p-20">
       <div className="flex justify-center">
         <h1>Cognitive Scores Summary</h1>
@@ -74,6 +76,8 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
         </div>
       </div>
     </div>
+  ) : (
+    <LoadingSpinner />
   );
 }
 

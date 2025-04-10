@@ -23,6 +23,7 @@ import { ProtocolPopUp } from "./ProtocolPopUp";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadButton";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function ADRCButton({ subjectID }: { subjectID: number }) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
@@ -186,10 +187,13 @@ export function ProtocolsAssigned({
 }) {
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
+  const [isTableLoaded, setIsTableLoaded] = useState(false);
+
   const tableData = useTableData<ProtoAssignedData>(
     subject_id,
     ENDPOINTS.subject_referred,
     DefaultProtoAssignedData,
+    setIsTableLoaded,
     params,
   );
 
@@ -243,7 +247,7 @@ export function ProtocolsAssigned({
       text: "Old Pending Protocols Assigned",
     },
   };
-  return (
+  return isTableLoaded ? (
     <div className="m-5 space-y-3">
       <div id="protoAssignHeader" className="flex">
         {last_non_empty_index && (
@@ -305,5 +309,7 @@ export function ProtocolsAssigned({
         />
       </section>
     </div>
+  ) : (
+    <LoadingSpinner />
   );
 }

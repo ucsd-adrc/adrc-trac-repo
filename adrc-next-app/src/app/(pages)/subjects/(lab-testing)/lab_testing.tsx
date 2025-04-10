@@ -28,6 +28,7 @@ import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { Suspense } from "react";
+import { useState } from "react";
 
 export function Lab_Testing({
   subject_id,
@@ -42,10 +43,14 @@ export function Lab_Testing({
   //   const data = resolve(useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData));
   //   return data;
   // });
-  const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData);
-  const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData);
-  const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
-  const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
+  const [mriReady, setMriReady] = useState(false);
+  const [lpReady, setLpReady] = useState(false);
+  const [petReady, setPETReady] = useState(false);
+  const [pwvReady, setPwvReady] = useState(false);
+  const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData, setMriReady);
+  const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData, setLpReady);
+  const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData, setPETReady);
+  const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData, setPwvReady);
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
@@ -96,7 +101,7 @@ export function Lab_Testing({
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
-  return (
+  return mriReady && lpReady && petReady && pwvReady ? (
     <div className="space-y-10 p-4">
       <TableWrapper
         procedureType="MRI"
@@ -185,6 +190,8 @@ export function Lab_Testing({
         />
       </TableWrapper>
     </div>
+  ) : (
+    <LoadingSpinner />
   );
 }
 

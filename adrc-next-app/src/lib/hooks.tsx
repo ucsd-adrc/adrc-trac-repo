@@ -121,6 +121,7 @@ export function useTableData<Data extends { id: number }>(
   id: number,
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
+  setLoaded?: React.Dispatch<React.SetStateAction<boolean>>,
   params?: Record<string, string>,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
@@ -134,13 +135,15 @@ export function useTableData<Data extends { id: number }>(
       // empty results should be displayed as such by tables though
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
         setData([]);
+        setLoaded && setLoaded(true);
         return;
       }
 
       // do a deep copy to ensure states track separate references
       setData(responseData);
+      setLoaded && setLoaded(true);
     });
-  }, [defaultData, endpoint, id, params]);
+  }, [defaultData, endpoint, id, params, setLoaded]);
 
   return data;
 }

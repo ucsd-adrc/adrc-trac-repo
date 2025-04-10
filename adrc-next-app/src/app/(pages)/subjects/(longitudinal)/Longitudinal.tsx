@@ -1,5 +1,5 @@
 import React from "react";
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState } from "react";
 import DataTable from "@/components/ui/DataTable";
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
@@ -13,6 +13,7 @@ import { PopupWindow } from "./LongPopupWin";
 import { PrintButton } from "./PrintButton";
 
 import { AddendumButton } from "./AddendumButton";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[]; subjectID: number }) {
   const [subjectLongitudinal, setSubjectLongitudinal, changeHandler] = useChangeHandler<SubjectLongitudinal>(
@@ -57,8 +58,15 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
   );
 
   const params = useMemo(() => ({ queryBy: "subject" }), []);
+  const [isTableLoaded, setIsTableLoaded] = useState(false);
 
-  const visitsTableData = useTableData<VisitsData>(subjectID, ENDPOINTS.visits, DefaultVisitsData, params);
+  const visitsTableData = useTableData<VisitsData>(
+    subjectID,
+    ENDPOINTS.visits,
+    DefaultVisitsData,
+    setIsTableLoaded,
+    params,
+  );
 
   const comboTableNames = useMemo(
     () => [
@@ -89,7 +97,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
     params: { queryBy: string };
   } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };
 
-  return (
+  return isTableLoaded ? (
     <div className="flex w-full flex-col py-5">
       <div className="mb-2 rounded border border-black bg-white  p-4">
         <div className="mb-3 flex flex-col font-bold">Longitudinal Consents</div>
@@ -431,5 +439,7 @@ export function Longitudinal({ staffList, subjectID }: { staffList: StaffData[];
         <PrintButton subject_id={subjectID} />
       </section>
     </div>
+  ) : (
+    <LoadingSpinner />
   );
 }
