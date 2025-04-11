@@ -638,6 +638,6 @@ export default function Registry({ subjectID }: { subjectID: number }) {
       </div>
     </div>
   ) : (
-    <div> Subject has not consented to enroll in the register protocol.</div>
+    <div> Participant has not consented to enroll in the Registry protocol.</div>
   );
 }
