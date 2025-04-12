@@ -68,7 +68,7 @@ FROM
 	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	(C.subject_id IS NULL OR C.protocol_id = 346)
+	C.protocol_id = 346
 `, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 var mriFormQueryBySubjectID = fmt.Sprintf(`
