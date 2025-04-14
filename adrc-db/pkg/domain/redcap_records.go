@@ -11,6 +11,7 @@ type RedcapRecords struct {
 	LastModified           NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
 	ReferralSource         NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
 	ReferralSourceOther    NullString `json:"referral_source_combo_other"`
+	ReferralComment        NullString `tbl:"tbl_recruitment" json:"referral_comments"`
 	Status                 NullString `json:"status"`
 	NewsletterEmail        NullString `tbl:"tbl_redcap_registry_records" json:"newsletter_email"`
 	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
