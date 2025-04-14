@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { ENDPOINTS } from "@/app/constants";
-import { DefaultCommunicationsLogData, CommunicationsLogData, DefaultContactsData } from "@/lib/types";
+import {
+  DefaultCommunicationsLogData,
+  CommunicationsLogData,
+  DefaultContactsData,
+  DefaultSubjReferredData,
+} from "@/lib/types";
 import { getDataByID } from "@/lib/functions";
 import { useModal } from "@/contexts/ModalContext";
 
 export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
-  const { isOpen, toggleIsOpen, setData, setContactsInfo, setSubjectId } = useModal();
+  const { isOpen, toggleIsOpen, setData, setContactsInfo, setSubjectId, setprotocolAssignedContextInfo } = useModal();
 
   useEffect(() => {
     setSubjectId(subjectID);
@@ -31,6 +36,23 @@ export function CommunicationsLogButton({ subjectID }: { subjectID: number }) {
       }
 
       setContactsInfo(responseData);
+    });
+
+    getDataByID(
+      subjectID,
+      ENDPOINTS.subject_referred,
+      {
+        ...DefaultSubjReferredData,
+        subject_id: subjectID,
+      },
+      { queryBy: "subject" },
+    ).then((responseData) => {
+      if (JSON.stringify(responseData) === JSON.stringify([DefaultSubjReferredData])) {
+        setData([]);
+        return;
+      }
+
+      setprotocolAssignedContextInfo(responseData);
     });
   }, [subjectID, setData, setSubjectId, isOpen]);
 
