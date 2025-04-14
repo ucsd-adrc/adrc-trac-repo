@@ -109,7 +109,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  adrc_long_id: 0 as NullInt,
+  adrc_long_id: null as NullInt,
   initial_contact_date: "",
   referral_source_combo: "",
   referring_clinician_name: "",
