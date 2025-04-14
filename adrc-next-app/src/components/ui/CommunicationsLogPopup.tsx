@@ -3,7 +3,7 @@ import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
 import { COMBOS } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 function getCurrentDateTime() {
   // The swedish locale formats the current datetime string in the user's timezone to yyyy-mm-dd hh:mm:ss
@@ -25,7 +25,7 @@ export const CommunicationsLogPopup: React.FC<{
   // Handle auto-populating protocol status
   const handleProtocol = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
-    rowData.protocol_status = protocolStatusList[selected as any];
+    rowData.protocol_status = protocolStatusList[selected as any] ?? "";
     changeHandler(e);
   };
 
@@ -33,12 +33,18 @@ export const CommunicationsLogPopup: React.FC<{
   const [isContactedByDocumenter, setIsContactedByDocumenter] = useState(false);
   const [contactedBy, setContactedBy] = useState("");
 
+  useEffect(() => {
+    setIsContactedByDocumenter(rowData.documented_by === rowData.contacted_by);
+    setContactedBy(rowData.contacted_by);
+  }, [rowData.contacted_by]);
+
   const handleContactedByDocumenter = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
       setContactedBy(rowData.documented_by);
       rowData.contacted_by = rowData.documented_by;
     } else {
       setContactedBy("");
+      rowData.contacted_by = "";
     }
     setIsContactedByDocumenter(e.target.checked);
   };
@@ -54,7 +60,6 @@ export const CommunicationsLogPopup: React.FC<{
       COMBOS.outcome_email,
       COMBOS.outcome_phone,
       COMBOS.outcome_other,
-      COMBOS.protocol_status,
     ],
     [],
   );
@@ -65,8 +70,25 @@ export const CommunicationsLogPopup: React.FC<{
     /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/;
   const phonePattern = /^(?:\d{3}|\(\d{3}\))([-/.]?)\d{3}/;
 
-  const [typeOfContactDatalist, setTypeOfContactDatalist] = useState([""]);
-  const [outcomeDatalist, setOutcomeDatalist] = useState([""]);
+  const outcomeList = () => {
+    if (RegExp(emailPattern).test(rowData.method_of_contact)) {
+      return COMBO_ENUM_MAP.combo_communications_log_outcome_email;
+    } else if (RegExp(phonePattern).test(rowData.method_of_contact)) {
+      return COMBO_ENUM_MAP.combo_communications_log_outcome_phone;
+    } else {
+      return COMBO_ENUM_MAP.combo_communications_log_outcome_other;
+    }
+  };
+
+  const typeOfContactList = () => {
+    if (RegExp(emailPattern).test(rowData.method_of_contact)) {
+      return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email;
+    } else if (RegExp(phonePattern).test(rowData.method_of_contact)) {
+      return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone;
+    } else {
+      return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other;
+    }
+  };
 
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
@@ -76,16 +98,10 @@ export const CommunicationsLogPopup: React.FC<{
     }
 
     if (RegExp(emailPattern).test(selected)) {
-      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email);
-      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_email);
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email[0];
     } else if (RegExp(phonePattern).test(selected)) {
-      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone);
-      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_phone);
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone[0];
     } else {
-      setTypeOfContactDatalist(COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other);
-      setOutcomeDatalist(COMBO_ENUM_MAP.combo_communications_log_outcome_other);
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other[0];
       rowData.spoke_to = "";
     }
@@ -134,7 +150,9 @@ export const CommunicationsLogPopup: React.FC<{
         labelName=""
         labelPrompt="Contacted by Documenter"
         labelStyles="w-[12.25rem] text-sm"
-        checkOptionsMap={{ key: { label: "", checked: isContactedByDocumenter } }}
+        checkOptionsMap={{
+          key: { label: "", checked: isContactedByDocumenter },
+        }}
         onChange={handleContactedByDocumenter}
       />
       <FormField
@@ -164,7 +182,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="contact_type"
         labelPrompt="Type of Contact"
         labelStyles="w-[13rem] text-sm"
-        datalist={typeOfContactDatalist}
+        datalist={typeOfContactList()}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -195,7 +213,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="outcome"
         labelPrompt="Outcome"
         labelStyles="w-[13rem] text-sm"
-        datalist={outcomeDatalist}
+        datalist={outcomeList()}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={changeHandler}
@@ -211,15 +229,16 @@ export const CommunicationsLogPopup: React.FC<{
         onBlur={changeHandler}
         defaultValue={rowData.comments}
       />
-      <Dropdown
+      <FormField
+        inputType="text"
         labelName="protocol_status"
         labelPrompt="Protocol Status"
         labelStyles="w-[13rem] text-sm"
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
-        datalist={COMBO_ENUM_MAP.combo_protocol_status}
         className="flex flex-1"
         onChange={changeHandler}
         defaultValue={rowData.protocol_status}
+        readOnly
       />
     </div>
   );
