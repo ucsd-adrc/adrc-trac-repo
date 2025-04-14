@@ -710,6 +710,11 @@ export function VisitsColumns({
       accessorFn: (row) => formatDate(row.apt_letter_send_date),
     },
     {
+      accessorKey: "Label",
+      header: "",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
+    },
+    {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
       cell: ({ row }) => (
