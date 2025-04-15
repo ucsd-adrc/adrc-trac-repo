@@ -243,11 +243,3 @@ export const LinkCell = <T extends unknown>(info: CellContext<T, unknown>) => {
     </Link>
   );
 };
-
-export const ButtonCell = <T extends unknown>(info: CellContext<T, unknown>) => {
-  return (
-    <button onClick={info.getValue} className="btn flex border-gray-300 py-1">
-      ${info.column.id}
-    </button>
-  );
-};

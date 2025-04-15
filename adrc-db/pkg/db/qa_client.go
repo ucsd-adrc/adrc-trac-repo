@@ -353,14 +353,17 @@ func getEmailingListQuery(tableName string) string {
 
 var nursingLabelQueryByIDAndYrInStudy = fmt.Sprintf(`
 SELECT
-	adrc_long_id || initials AS subject_id,
+	subject_id,
+	adrc_long_id,
+	initials,
 	exam_date,
 	yr_in_study,
-	nurse_initials || nurse_id AS exmr_id
+	nurse_initials,
+	nurse_id
 FROM
 	%s
 WHERE
-	subject_id = $1
+	subject_id = $1 AND
 	yr_in_study = $2
 `, nursingLabelViewname)
 

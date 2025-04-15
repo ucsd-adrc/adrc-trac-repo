@@ -1,27 +1,20 @@
 import { ENDPOINTS } from "@/app/constants";
-import MailingListTemplate from "@/components/pdfs/MailingListTemplate";
+import { NursingLabelTemplate } from "@/components/pdfs/MailingListTemplate";
 import { getData, getDataByID } from "@/lib/functions";
-import { DefaultMailingData, MailingData } from "@/lib/types";
+import { DefaultNursingLabelData, NursingLabelData, VisitsData } from "@/lib/types";
 import { PDFDownloadLink } from "@react-pdf/renderer";
+import { CellContext } from "@tanstack/react-table";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { useEffect, useState } from "react";
 
-export function MailingLabelsPDFButton({
-  className,
-  endpoint,
-  defaultData,
-  text,
-}: {
-  className?: string;
-  endpoint: ValueOf<typeof ENDPOINTS>;
-  defaultData: MailingData;
-  text: string;
-}) {
-  const [data, setData] = useState<MailingData[]>([]);
-  const fileName = text.split(" ").join("_") + ".pdf";
+export function LabelsPDFButton({ row }: CellContext<VisitsData, unknown>) {
+  const [data, setData] = useState<NursingLabelData[]>([]);
+  const fileName = `${row.original.subject_id}_${row.original.yr_in_study}_labels.pdf`;
 
   useEffect(() => {
-    getData(endpoint, DefaultMailingData).then((responseData) => setData(responseData));
+    getDataByID(row.original.subject_id, ENDPOINTS.nursing_label, DefaultNursingLabelData, {
+      yrInStudy: row.original.yr_in_study.toString(),
+    }).then((responseData) => setData(responseData));
   }, []);
 
   console.log(data);
@@ -29,10 +22,10 @@ export function MailingLabelsPDFButton({
   return (
     <div>
       {data.length > 0 && (
-        <PDFDownloadLink document={<MailingListTemplate entries={data} />} fileName={fileName}>
+        <PDFDownloadLink document={<NursingLabelTemplate entries={data} />} fileName={fileName}>
           {({ loading }) => (
-            <section id="PrintButtons" className={className}>
-              <button>{loading ? "Loading document..." : text}</button>
+            <section id="PrintButtons">
+              <button className="btn flex border-gray-300 px-2 ">{loading ? "Loading document..." : "Label"}</button>
             </section>
           )}
         </PDFDownloadLink>

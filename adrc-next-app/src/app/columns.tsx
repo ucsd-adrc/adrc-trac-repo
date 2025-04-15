@@ -18,10 +18,11 @@ import {
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
 import { formatPhoneNumber } from "@/lib/utils";
+import { LabelsPDFButton } from "./(pages)/subjects/(longitudinal)/labelsPDF";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
-function formatDate(dateString: string): string {
+export function formatDate(dateString: string): string {
   const date = new Date(dateString);
   if (isNaN(date.getTime())) {
     return "";
@@ -711,8 +712,9 @@ export function VisitsColumns({
     },
     {
       accessorKey: "Label",
-      header: "",
+      header: "Label",
       accessorFn: (row) => formatDate(row.apt_letter_send_date),
+      cell: LabelsPDFButton,
     },
     {
       accessorKey: "visit_transportation_provided",
