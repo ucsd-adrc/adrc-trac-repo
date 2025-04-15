@@ -40,12 +40,14 @@ function Header({
   subjectList,
   setIndex,
   changeHandler,
+  bgColor,
 }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  bgColor?: string;
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectDataList = useMemo(
@@ -68,7 +70,6 @@ function Header({
     ),
     [subjectList],
   );
-
   //console.log(subjectList);
 
   // handle search for subject name
@@ -290,6 +291,7 @@ function Header({
       welcomeHeader={welcomeHeader}
       dataID={currSubject.id}
       staffHeader
+      bgColor={bgColor}
     />
   );
 }
@@ -332,6 +334,10 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} />,
   } as const;
 
+  const subjectCompleted =
+    currSubject.registry_status == "POST-CONSENT-DIED" || currSubject.long_status == "POST-CONSENT-DIED";
+  const headerColor = subjectCompleted ? "bg-gray-500" : "bg-charcoal";
+
   return (
     <main className="h-screen min-w-[640px]">
       <div className="sticky top-16">
@@ -343,6 +349,7 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
           subjectList={subjectList}
           setIndex={setIndexState}
           changeHandler={handleChange}
+          bgColor={headerColor}
         />
         {/* TODO: make the tabs more intuitive */}
         {currSubject.id ? (
@@ -354,6 +361,7 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
             selectionClass="p-5"
             id={currSubject.id}
             page="Participants"
+            bgColor={headerColor}
           />
         ) : (
           ""
