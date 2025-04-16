@@ -195,7 +195,7 @@
 --                 s.outreach_visit_date,
 --                 s.visit_notes
 --             );
-            
+
 --         PERFORM SETVAL('adrc.tbl_staff_id_seq', (SELECT MAX(id) FROM adrc.tbl_staff));
 --     ELSE
 --         RAISE NOTICE 'One or more tables needed in 03_staff_migration.sql missing, skipped';
