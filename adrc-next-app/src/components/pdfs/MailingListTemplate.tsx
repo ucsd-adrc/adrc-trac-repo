@@ -118,7 +118,7 @@ export function NursingLabelTemplate({ entries }: { entries: NursingLabelData[] 
           <View key={rowIndex} style={styles.row}>
             {row.map((entry, _) => (
               <Entry
-                key={entry.adrc_long_id}
+                key={entry?.adrc_long_id}
                 stringData={
                   entry
                     ? [

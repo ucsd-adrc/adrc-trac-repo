@@ -9,25 +9,37 @@ import { useEffect, useState } from "react";
 
 export function LabelsPDFButton({ row }: CellContext<VisitsData, unknown>) {
   const [data, setData] = useState<NursingLabelData[]>([]);
+  const [ready, setReady] = useState(false);
   const fileName = `${row.original.subject_id}_${row.original.yr_in_study}_labels.pdf`;
 
-  useEffect(() => {
+  const handleClick = () => {
     getDataByID(row.original.subject_id, ENDPOINTS.nursing_label, DefaultNursingLabelData, {
       yrInStudy: row.original.yr_in_study.toString(),
-    }).then((responseData) => setData(responseData));
-  }, []);
-
-  console.log(data);
+    }).then((responseData) => {
+      setData(responseData);
+      setReady(true);
+    });
+  };
 
   return (
     <div>
-      {data.length > 0 && (
+      <section id="PrintButtons">
+        <button className="btn flex border-gray-300 px-2 " onClick={handleClick}>
+          Label
+        </button>
+      </section>
+      {ready && (
         <PDFDownloadLink document={<NursingLabelTemplate entries={data} />} fileName={fileName}>
-          {({ loading }) => (
-            <section id="PrintButtons">
-              <button className="btn flex border-gray-300 px-2 ">{loading ? "Loading document..." : "Label"}</button>
-            </section>
-          )}
+          {({ url, loading }) => {
+            if (ready && !loading && url) {
+              setReady(false);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = fileName;
+              a.click();
+            }
+            return null;
+          }}
         </PDFDownloadLink>
       )}
     </div>
