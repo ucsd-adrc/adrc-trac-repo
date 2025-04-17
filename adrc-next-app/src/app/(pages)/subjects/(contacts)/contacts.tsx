@@ -33,7 +33,6 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     DefaultContactsData,
     ENDPOINTS.contacts,
   );
-  const { setContactsInfo } = useModal();
 
   const updateContacts = (contact_type: string, contact_data: ContactsData) => {
     contacts.current[contact_type] = contact_data;
@@ -69,7 +68,6 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         contacts.current.Informant.valid = false;
       }
 
-      setContactsInfo(contactsInfo);
       setContactsData(contacts.current[contactType]);
     })();
   }, [setContactsData, subjectID, contactsData.agree_contact_for_scheduling_combo]);
