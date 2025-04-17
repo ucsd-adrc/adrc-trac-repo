@@ -103,6 +103,8 @@ function Header({
     }
   };
 
+  const inputStyling = `text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`;
+
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
       <div className="text-center text-3xl font-bold text-white">Welcome to Participants</div>
@@ -144,7 +146,7 @@ function Header({
             labelName="first_name"
             labelPrompt="First"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -158,7 +160,7 @@ function Header({
             labelName="middle_name"
             labelPrompt="Middle"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -172,7 +174,7 @@ function Header({
             labelName="last_name"
             labelPrompt="Last"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -186,7 +188,7 @@ function Header({
             labelName="initials"
             labelPrompt="Initials"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
@@ -210,7 +212,7 @@ function Header({
           labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.id}
           onBlur={changeHandler}
@@ -222,7 +224,7 @@ function Header({
           labelName="long_id"
           labelPrompt="ADRC Long ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.adrc_long_id}
           onBlur={changeHandler}
@@ -236,7 +238,7 @@ function Header({
           labelName="registry_status"
           labelPrompt="Registry Protocol Status"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          inputStyles={inputStyling}
           defaultValue={currSubject.registry_status}
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
@@ -248,7 +250,7 @@ function Header({
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm outline-none ${currSubject.long_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
@@ -262,7 +264,7 @@ function Header({
           labelName="registry_date"
           labelPrompt="RP Status Change Date"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           defaultValue={currSubject.registry_date}
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
@@ -274,7 +276,7 @@ function Header({
           labelName="long_date"
           labelPrompt="ADRC Status Change Date"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_date}
           onBlur={changeHandler}
