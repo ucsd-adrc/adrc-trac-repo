@@ -53,9 +53,9 @@ type RedcapRecords struct {
 	BloodThinner           NullString `json:"blood_thinner"`
 	ParticipateOos         NullString `json:"participate_oos"`
 	ClinicalTrials         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication"`
-	MriScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con"`
-	LumbarPuncture         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
-	PetScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con"`
+	MriScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging"`
+	LumbarPuncture         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture"`
+	PetScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging"`
 	BrainAutopsy           NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy"`
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
@@ -123,6 +123,7 @@ type RedcapRecordsFromDb struct {
 	RecordID               int64      `json:"record_id" validate:"required"`
 	LastModified           NullString `json:"last_modified" validate:"isdefault"`
 	ReferralSource         NullString `json:"referral_source_combo"`
+	ReferralComment        NullString `json:"referral_comments"`
 	Status                 NullString `json:"status"`
 	NewsletterEmail        NullString `json:"newsletter_email"`
 	Newsletter             NullString `json:"newsletter"`
@@ -166,9 +167,10 @@ type RedcapRecordsFromDb struct {
 	BloodThinnerNote       NullString `json:"blood_thinner_note"`
 	ParticipateOos         NullString `json:"participate_oos"`
 	ClinicalTrials         NullString `json:"demographic_procedure_agree_experimental_medication"`
-	MriScan                NullString `json:"demographic_procedure_agree_consent_imaging_con"`
-	LumbarPuncture         NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
-	PetScan                NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
+	MriScan                NullString `json:"demographic_procedure_agree_consent_imaging"`
+	LumbarPuncture         NullString `json:"demographic_procedure_agree_lumbar_puncture"`
+	PetScan                NullString `json:"demographic_procedure_agree_consent_pet_imaging"`
+	PetScanCon             NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
 	PetScanNote            NullString `json:"demographic_procedure_agree_consent_pet_note"`
 	BrainAutopsy           NullString `json:"demographic_procedure_consent_autopsy"`
 	ShileyQuestionComplete NullString `json:"shileymarcos_adrc_registry_questionnaire_complete"`
