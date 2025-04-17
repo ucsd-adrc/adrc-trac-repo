@@ -2,7 +2,6 @@ package api
 
 import (
 	"database/sql"
-	"errors"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -50,6 +49,7 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 	id, err := strconv.ParseInt(idParam, 10, 64)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
+		return
 	}
 
 	var results []T = []T{}
@@ -72,36 +72,29 @@ func (handler *queryHandler[T]) GetQueryByIdAndYrInStudy(w http.ResponseWriter, 
 	id, err := strconv.ParseInt(idParam, 10, 64)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
+		return
 	}
 
 	yrInStudy := r.URL.Query().Get("yrInStudy")
 
 	yr, err := strconv.ParseInt(yrInStudy, 10, 64)
-	isNum := err == nil
-
-	switch {
-	case isNum:
-		var results []T = []T{}
-		err := handler.queryClient.ReadByIDAndYrInStudy(&results, int64(id), yr)
-		if err != nil {
-			if err == sql.ErrNoRows {
-				render.Render(w, r, domain.GetQueryRenderer[T](results))
-				return
-			}
-			render.Render(w, r, ErrServerError(err))
-			return
-		}
-
-		render.Render(w, r, domain.GetQueryRenderer[T](results))
-
-	case !isNum:
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (yrInStudy). Expected: <int>, Got: %s", yrInStudy)))
-		return
-
-	case yrInStudy == "":
-		render.Render(w, r, ErrInvalidRequest(errors.New("missing query param yrInStudy=<int>")))
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (yrInStudy). Expected: int, Got: %s", yrInStudy)))
 		return
 	}
+
+	var results []T = []T{}
+	err = handler.queryClient.ReadByIDAndYrInStudy(&results, int64(id), yr)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			return
+		}
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetQueryRenderer[T](results))
 }
 
 func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
