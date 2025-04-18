@@ -10,13 +10,16 @@ import { useEffect, useState } from "react";
 export function LabelsPDFButton({ row }: CellContext<VisitsData, unknown>) {
   const [data, setData] = useState<NursingLabelData[]>([]);
   const [ready, setReady] = useState(false);
-  const fileName = `${row.original.subject_id}_${row.original.yr_in_study}_labels.pdf`;
+  const [fileName, setFileName] = useState("");
 
   const handleClick = () => {
     getDataByID(row.original.subject_id, ENDPOINTS.nursing_label, DefaultNursingLabelData, {
       yrInStudy: row.original.yr_in_study.toString(),
     }).then((responseData) => {
       setData(responseData);
+      setFileName(
+        `ADRClongid_${responseData[0].adrc_long_id ?? 0}_visit_${row.original.yr_in_study}_neuro_page_label.pdf`,
+      );
       setReady(true);
     });
   };
