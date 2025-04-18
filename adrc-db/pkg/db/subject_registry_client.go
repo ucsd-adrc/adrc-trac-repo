@@ -18,6 +18,7 @@ SELECT
 	A.naccid,
 	A.guid,
 	A.ucsd_mrn,
+	A.uds_redcapid,
 	C.subject_referred_status_combo,
 	C.enrollment_date,
 	C.subject_referred_status_date,

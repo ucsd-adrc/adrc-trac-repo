@@ -386,6 +386,7 @@ export const DefaultSubjectRegistry = {
   naccid: "",
   guid: "0",
   ucsd_mrn: "",
+  uds_redcapid: 0,
   subject_referred_status_combo: "",
   enrollment_date: "",
   subject_referred_status_date: "",
