@@ -18,6 +18,7 @@ import {
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
 import { formatPhoneNumber } from "@/lib/utils";
+import EntryHover from "@/components/ui/HoverText";
 import { LabelsPDFButton } from "./(pages)/subjects/(longitudinal)/labelsPDF";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
@@ -145,20 +146,19 @@ export function ProtocolAssignedColumns({
       header: "Protocol",
       accessorFn: (row) => {
         const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
-        return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        return protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
         const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
-        const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        const truncatedTitle = protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
         return (
-          <div className="group relative inline-block">
-            <span className="cursor-pointer">{truncatedTitle}</span>
-            <div className="bottom pointer-events-none absolute mb-1 hidden group-hover:block">
-              <div className="max-w-xl whitespace-normal break-words rounded bg-charcoal p-2 text-sm text-white text-opacity-95 shadow-lg">
-                {protocolTitle}
-              </div>
-            </div>
-          </div>
+          <>
+            <EntryHover
+              protocolTitle={protocolTitle}
+              truncatedTitle={truncatedTitle}
+              id={String(info.row.original.id)}
+            />
+          </>
         );
       },
     },
