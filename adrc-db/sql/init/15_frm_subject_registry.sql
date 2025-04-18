@@ -411,20 +411,3 @@ BEFORE INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan,
 pet_date_last_pet, pet_notes ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_concat_pet_fields();
-
-CREATE FUNCTION adrc.update_status()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-AS $$ 
-BEGIN
-    -- SET 
-    -- subject_referred_status_combo = 'POST-CONSENT-DIED'
-    -- FROM transfer.tbl_subject AS src
-    -- WHERE src."DOD" IS NOT NULL OR src."PATHID" IS NOT NULL AND dest.id = src.subject_rec_id
-END;
-$$;
-
-CREATE TRIGGER tgr_update_status
-BEFORE UPDATE OF dod, path_key ON adrc.tbl_subject_referred
-FOR EACH ROW
-EXECUTE FUNCTION adrc.update_status()
