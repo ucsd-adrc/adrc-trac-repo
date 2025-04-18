@@ -856,6 +856,16 @@ export const DefaultMailingData = {
 };
 export type MailingData = typeof DefaultMailingData;
 
+export const DefaultNursingLabelData = {
+  adrc_long_id: 0,
+  initials: "",
+  exam_date: "",
+  yr_in_study: 0,
+  nurse_initials: "",
+  nurse_id: "",
+};
+export type NursingLabelData = typeof DefaultNursingLabelData;
+
 export const DefaultEmailData = {
   email_primary: "",
   subject_id: 0 as NullInt,

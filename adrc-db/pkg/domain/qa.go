@@ -231,9 +231,20 @@ type QryOldPendingProtocols struct {
 	StatusComment NullString `json:"status_comment"`
 }
 
+type QryNursingLabel struct {
+	SubjectID     int64      `json:"subject_id"`
+	AdrcLongId    NullString `json:"adrc_long_id"`
+	Initials      NullString `json:"initials"`
+	ExamDate      NullDate   `json:"exam_date"`
+	YrInStudy     NullInt64  `json:"yr_in_study"`
+	NurseInitials NullString `json:"nurse_initials"`
+	NurseId       NullString `json:"nurse_id"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T, string) error
+	ReadByIDAndYrInStudy(*[]T, int64, int64) error
 }
 
 func GetQueryRenderer[T any](data []T) render.Renderer {
