@@ -237,7 +237,7 @@ function Header({
           inputType="text"
           labelName="registry_status"
           labelPrompt="Registry Protocol Status"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles={inputStyling}
           defaultValue={currSubject.registry_status}
           className="grid flex-1 gap-1"
