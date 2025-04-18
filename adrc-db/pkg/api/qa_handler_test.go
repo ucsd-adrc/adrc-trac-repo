@@ -130,6 +130,59 @@ func TestQueryByIdHandler_GetOldPendingProtocols(t *testing.T) {
 	}
 }
 
+func TestQueryByIdAndYrInStudyHandler_GetNursingLabels(t *testing.T) {
+	type T = domain.QryNursingLabel
+	client := db.NewQueryClient[T](testMgr.dbClient)
+	handler := api.NewQueryHandler[T](client, testMgr.v)
+
+	tests := []struct {
+		name           string
+		id             int64
+		yr_in_study    int64
+		expectedFields map[string]interface{}
+		wantErr        bool
+		wantEmpty      bool
+	}{
+		{
+			name:           "GET id 1 yr_in_study 1",
+			id:             1,
+			yr_in_study:    1,
+			expectedFields: map[string]interface{}{"subject_id": int64(1), "yr_in_study": domain.NewNullInt64(1)},
+			wantErr:        false,
+			wantEmpty:      false,
+		},
+		{
+			name:           "GET id 1 yr_in_study 2",
+			id:             1,
+			yr_in_study:    2,
+			expectedFields: map[string]interface{}{"subject_id": int64(1), "yr_in_study": domain.NewNullInt64(2)},
+			wantErr:        false,
+			wantEmpty:      false,
+		},
+		{
+			name:           "GET id 0 (empty)",
+			id:             0,
+			yr_in_study:    0,
+			expectedFields: map[string]interface{}{},
+			wantErr:        false,
+			wantEmpty:      false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			req := AddChiUrlParams(httptest.NewRequest("GET", fmt.Sprintf("%s/%d/?yrInStudy=%d", api.QueryNursingLabel, tc.id, tc.yr_in_study), nil), map[string]string{"id": fmt.Sprintf("%d", tc.id)})
+			handler.GetQueryByIdAndYrInStudy(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV4[T](res, tc.expectedFields, tc.wantErr, tc.wantEmpty, t)
+		})
+	}
+}
+
 func TestQueryAllHandler_GetSubjectReferredLabCount(t *testing.T) {
 	type T = domain.QrySubjectReferredLabCount
 	client := db.NewQueryClient[T](testMgr.dbClient)
