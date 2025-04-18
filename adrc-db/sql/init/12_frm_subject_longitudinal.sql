@@ -14,6 +14,8 @@ ADD COLUMN release_records_clinician VARCHAR(255), --take a look later, docs wan
 ADD COLUMN uds_enrollment_date DATE,
 ADD COLUMN uds_last_visit_date DATE,
 ADD COLUMN uds_next_date DATE,
+ADD COLUMN status_change_date DATE,
+ADD COLUMN changed_uds_status VARCHAR(255),
 ADD COLUMN subject_status_adrc_xfer VARCHAR(255),
 ADD COLUMN subject_status_adrc_xfer_direction VARCHAR(255),
 ADD COLUMN subject_status_adrc_xfer_name VARCHAR(255),

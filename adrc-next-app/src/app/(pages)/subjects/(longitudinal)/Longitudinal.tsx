@@ -76,6 +76,7 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
       COMBOS.visits_comp_made,
       COMBOS.consent_version,
       COMBOS.xfer_direction,
+      COMBOS.uds_new_status,
     ],
     [],
   );
@@ -290,7 +291,7 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
 
               <hr />
 
-              <div className=" mt-5 flex flex-col flex-wrap gap-5">
+              <div className=" mb-5 mt-5 flex flex-col flex-wrap gap-5">
                 <FormField
                   inputType="textarea"
                   labelName="visit_notes"
@@ -302,6 +303,40 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
                   onKeyDown={changeHandler}
                   className="flex flex-1"
                 />
+              </div>
+
+              <hr />
+
+              <div className="mt-5 flex flex-row gap-3">
+                <div className="w-[10rem] text-sm">Date of status change:</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-5">
+                  <FormField
+                    inputType="date"
+                    labelName="status_change_date"
+                    labelPrompt=""
+                    labelStyles="w-fit text-sm"
+                    inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["status_change_date"]}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-row gap-3">
+                <div className="w-[10rem] text-sm">UDS data collection status changed; subject's new status is:</div>
+                <div className="flex flex-1 flex-row flex-wrap gap-5">
+                  <Dropdown
+                    labelName="changed_uds_status"
+                    labelPrompt=""
+                    labelStyles="w-fit text-sm"
+                    datalist={ENUM_COMBOS.combo_uds_new_status}
+                    inputStyles="w-[5rem] text-sm border shadow-sm"
+                    defaultValue={subjectLongitudinal["changed_uds_status"]}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
               </div>
             </div>
 
