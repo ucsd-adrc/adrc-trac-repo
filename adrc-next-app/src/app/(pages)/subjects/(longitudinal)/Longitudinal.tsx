@@ -324,7 +324,9 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
               </div>
 
               <div className="mt-5 flex flex-row gap-3">
-                <div className="w-[10rem] text-sm">UDS data collection status changed; subject's new status is:</div>
+                <div className="w-[10rem] text-sm">
+                  {"UDS data collection status changed; subject's new status is:"}
+                </div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
                   <Dropdown
                     labelName="changed_uds_status"
