@@ -29,6 +29,7 @@ SELECT
     Record.subject_id,
     Record.last_modified,
     Recruitment.referral_source_combo,
+	Recruitment.referral_comments,
     Referred1.subject_referred_status_combo AS status,
     Record.newsletter,
     Record.newsletter_email,
@@ -72,8 +73,9 @@ SELECT
 	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
     Referred2.subject_referred_status_combo AS participate_oos,
     Subject.demographic_procedure_agree_experimental_medication,
-    Subject.demographic_procedure_agree_consent_imaging_con,
-    Subject.demographic_procedure_agree_lumbar_puncture_con,
+    Subject.demographic_procedure_agree_consent_imaging,
+    Subject.demographic_procedure_agree_lumbar_puncture,
+	Subject.demographic_procedure_agree_consent_pet_imaging,
     Subject.demographic_procedure_agree_consent_pet_imaging_con,
 	Subject.demographic_procedure_agree_consent_pet_note,
     Subject.demographic_procedure_consent_autopsy,
@@ -599,12 +601,10 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		// Prepare procedure notes
 		if record.MetalPacemaker.String == "Yes" {
 			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
-			record.MriScan = domain.NewNullString("Yes")
 			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
 		}
 		if record.BloodThinner.String == "Yes" {
 			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
-			record.LumbarPuncture = domain.NewNullString("Yes")
 			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
 		}
 
@@ -672,7 +672,8 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare referral_source_combo value
 		if record.ReferralSource.String == "Other (specify)" {
-			record.ReferralSource = domain.NewNullString(fmt.Sprintf("OTHER - %s", record.ReferralSourceOther.String))
+			record.ReferralSource = domain.NewNullString("Other")
+			record.ReferralComment = domain.NewNullString(record.ReferralSourceOther.String + "; " + dbRecord.ReferralComment.String)
 		}
 
 		// Insert record into redcap table
