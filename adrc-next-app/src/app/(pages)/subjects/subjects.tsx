@@ -40,12 +40,14 @@ function Header({
   subjectList,
   setIndex,
   changeHandler,
+  bgColor,
 }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  bgColor?: string;
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectDataList = useMemo(
@@ -68,7 +70,6 @@ function Header({
     ),
     [subjectList],
   );
-
   //console.log(subjectList);
 
   // handle search for subject name
@@ -101,6 +102,8 @@ function Header({
       }
     }
   };
+
+  const inputStyling = `text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`;
 
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
@@ -143,7 +146,7 @@ function Header({
             labelName="first_name"
             labelPrompt="First"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -157,7 +160,7 @@ function Header({
             labelName="middle_name"
             labelPrompt="Middle"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -171,7 +174,7 @@ function Header({
             labelName="last_name"
             labelPrompt="Last"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -185,7 +188,7 @@ function Header({
             labelName="initials"
             labelPrompt="Initials"
             labelStyles="text-sm"
-            inputStyles="text-sm outline-none"
+            inputStyles={inputStyling}
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
@@ -209,7 +212,7 @@ function Header({
           labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.id}
           onBlur={changeHandler}
@@ -221,7 +224,7 @@ function Header({
           labelName="long_id"
           labelPrompt="ADRC Long ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.adrc_long_id}
           onBlur={changeHandler}
@@ -234,8 +237,8 @@ function Header({
           inputType="text"
           labelName="registry_status"
           labelPrompt="Registry Protocol Status"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles={inputStyling}
           defaultValue={currSubject.registry_status}
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
@@ -247,7 +250,7 @@ function Header({
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles={`text-sm outline-none ${currSubject.long_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`}
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
@@ -261,7 +264,7 @@ function Header({
           labelName="registry_date"
           labelPrompt="RP Status Change Date"
           labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           defaultValue={currSubject.registry_date}
           className="grid flex-1 gap-1"
           onBlur={changeHandler}
@@ -273,7 +276,7 @@ function Header({
           labelName="long_date"
           labelPrompt="ADRC Status Change Date"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm outline-none"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_date}
           onBlur={changeHandler}
@@ -290,6 +293,7 @@ function Header({
       welcomeHeader={welcomeHeader}
       dataID={currSubject.id}
       staffHeader
+      bgColor={bgColor}
     />
   );
 }
@@ -332,6 +336,10 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
     Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} />,
   } as const;
 
+  const subjectCompleted =
+    currSubject.registry_status == "POST-CONSENT-DIED" || currSubject.long_status == "POST-CONSENT-DIED";
+  const headerColor = subjectCompleted ? "bg-gray-500" : "bg-charcoal";
+
   return (
     <main className="h-screen min-w-[640px]">
       <div className="sticky top-16">
@@ -343,6 +351,7 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
           subjectList={subjectList}
           setIndex={setIndexState}
           changeHandler={handleChange}
+          bgColor={headerColor}
         />
         {/* TODO: make the tabs more intuitive */}
         {currSubject.id ? (
@@ -354,6 +363,7 @@ export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectDa
             selectionClass="p-5"
             id={currSubject.id}
             page="Participants"
+            bgColor={headerColor}
           />
         ) : (
           ""
