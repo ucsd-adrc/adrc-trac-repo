@@ -62,7 +62,6 @@ export default function Titlebar() {
                     rel="noreferrer noopener"
                     href={href}
                     className={commonClasses + (isActive ? ` ${activeClasses}` : "")}
-                    onClick={() => setLoading(true)}
                   >
                     {page}
                   </a>
