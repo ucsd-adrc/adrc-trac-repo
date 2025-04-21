@@ -76,8 +76,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="w-[8rem] text-sm border shadow-sm"
               defaultValue={subjectDemographicData.dob}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
               onChange={changeHandler}
               className="flex grid-flow-row"
               max={

@@ -208,8 +208,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     inputStyles="text-sm border shadow-sm"
                     className="flex flex-1"
                     defaultValue={staffData.inactive_date}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
+                    onChange={changeHandler}
                   />
                 </div>
                 <FormField
