@@ -72,6 +72,9 @@ if [ "$hasDate" = true ] ; then
     if [ -d "$migration_dir" ]; then
         # Assumes glob sorts in alphanumerical order
         echo -e "\nDump sql queries started"
+
+        echo "DROP SCHEMA IF EXISTS migration CASCADE;" | $exec
+
         for file in $migration_dir/*.sql; do
             [ -f "$file" ] || continue
             echo -e "\n$(basename $file)"
