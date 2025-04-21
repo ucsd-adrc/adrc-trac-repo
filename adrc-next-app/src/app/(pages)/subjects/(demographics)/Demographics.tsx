@@ -131,6 +131,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 inputStyles="w-[6.5rem] text-sm border shaow-sm"
                 defaultValue={subjectDemographicData.demographic_gender_other}
                 onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 className="flex flex-1"
               />
             )}
@@ -232,6 +233,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 activeValidation
                 className="flex-2 flex"
               />

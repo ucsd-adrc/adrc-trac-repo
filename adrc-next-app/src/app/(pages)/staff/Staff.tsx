@@ -242,8 +242,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   inputStyles="text-sm border shadow-sm"
                   className="flex flex-1"
                   defaultValue={staffData.outreach_visit_date}
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
+                  onChange={changeHandler}
                 />
                 <FormField
                   inputType="textarea"
