@@ -69,6 +69,8 @@ SELECT
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_clinician,
+	A.status_change_date,
+	A.changed_uds_status,
     A.subject_status_adrc_xfer,
 		A.subject_status_adrc_xfer_direction,
     A.subject_status_adrc_xfer_name,

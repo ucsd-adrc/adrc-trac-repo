@@ -452,6 +452,8 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
+  status_change_date: "",
+  changed_uds_status: "",
   subject_status_adrc_xfer: "",
   subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
