@@ -30,6 +30,8 @@ if ( $hasDate ) {
 
     if (Test-Path -Path $migration_dir) {
         Write-Output "`nDump sql queries started"
+
+        Invoke-Expression "`"DROP SCHEMA IF EXISTS migration CASCADE;`" | $exec"
             
         # Iterate through dumped files and execute them all
         Get-ChildItem -Path "$migration_dir\*.sql" | ForEach-Object {
