@@ -264,8 +264,7 @@ function Header({
           inputStyles="text-sm outline-none"
           defaultValue={currSubject.registry_date}
           className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
+          onChange={changeHandler}
         />
         <FormField
           readOnly
@@ -276,8 +275,7 @@ function Header({
           inputStyles="text-sm outline-none"
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_date}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
+          onChange={changeHandler}
         />
       </div>
     </div>
