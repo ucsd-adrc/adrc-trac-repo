@@ -127,7 +127,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="NAACCR ID"
             labelStyles="w-[fit] text-sm pr-3"
             defaultValue={registryData.naccid}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
+            inputStyles="w-[8rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
@@ -138,7 +138,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="GUID"
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.guid}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
+            inputStyles="w-[8rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
@@ -149,9 +149,20 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="UCSD MRN"
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.ucsd_mrn}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
+            inputStyles="w-[8rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
+            className="flex flex-1 grid-flow-row flex-row"
+          />
+          <FormField
+            inputType="number"
+            labelName="uds_redcapid"
+            labelPrompt="UDS REDCap ID"
+            labelStyles="w-fit text-sm pr-3"
+            defaultValue={registryData.uds_redcapid}
+            inputStyles="w-[8rem] text-sm border shadow-sm"
+            onKeyDown={changeHandler}
+            onBlur={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
         </div>
