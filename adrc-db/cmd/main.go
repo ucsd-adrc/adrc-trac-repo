@@ -11,7 +11,7 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 )
 
-// Initialize Client to access MySQL database
+// Initialize Client to access PostgreSQL database
 // Initialize Validator to validate using struct tags
 // Initialize Router to handle requests to API endpoints
 // Read http listener configurations from env vars

@@ -135,6 +135,7 @@ export async function getDataByID<Data>(
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
+  setIsEnrolled?: React.Dispatch<React.SetStateAction<boolean>>,
 ) {
   // Prepare ID targetting URL
   const paramStr = params ? `?${new URLSearchParams(params)}` : "";
@@ -159,6 +160,7 @@ export async function getDataByID<Data>(
 
   // check for empty list (return default otherwise)
   if (!data.length) {
+    setIsEnrolled?.(false);
     return [defaultData];
   }
 
