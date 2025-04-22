@@ -210,6 +210,8 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     className="flex flex-1"
                     defaultValue={staffData.inactive_date}
                     onChange={changeHandler}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
                   />
                 </div>
                 <FormField
@@ -228,6 +230,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   className="gap-7"
                   flipped
                   onChange={changeHandler}
+                  disabledVals={staffData.inactive_date == "" ? ["is_active"] : []}
                 />
               </div>
             </div>
