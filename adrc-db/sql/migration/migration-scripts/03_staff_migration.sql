@@ -63,7 +63,7 @@ BEGIN
                 ON a.location_rec_id = b.location_rec_id
             LEFT JOIN adrc.combo_staff_type AS d
                 ON a.staff_type_rec_id = d.id
-            LEFT JOIN adrc.tbl_medical_record AS e
+            LEFT JOIN transfer.tbl_medical_record AS e
                 ON a.staff_organization = e.staff_organization
             ORDER BY staff_rec_id
         ) s
