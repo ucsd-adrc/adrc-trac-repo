@@ -12,6 +12,7 @@ import {
 } from "@/lib/types";
 import { filterObjectEntries } from "@/lib/functions";
 import MOCK_SHIB_DATA from "./mock_shib_data.json" assert { type: "json" };
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 const authContext = createContext<AuthContext>(DefaultAuthContext);
 
@@ -31,7 +32,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     excludeKeys: AUTH_RESTRICTED_PAGES[auth_level],
   });
 
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
+    setLoading(true);
     fetch("/Shibboleth.sso/Session", { mode: "no-cors", cache: "no-store" })
       .then((response) => {
         if (response.ok && response.status === 200) {
@@ -40,19 +43,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           throw new Error(`Failed to retrieve Shibboleth Session. [${response.status}] code: ${response.statusText}`);
         }
       })
-      .then((json) => setShibData(json))
+      .then((json) => {
+        setLoading(false);
+        setShibData(json);
+      })
       .catch((error) => {
         if (process.env.NODE_ENV === "development") {
           setShibData(MOCK_SHIB_DATA);
           return;
         }
         console.error(error);
+        setLoading(false);
       });
   }, []);
 
   useEffect(() => {
     if (adUserName === "") return;
-
+    setLoading(true);
     fetch(`${ENDPOINTS.aduser}?user=${adUserName}`)
       .then((response) => {
         if (response.ok && response.status === 200) {
@@ -77,6 +84,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           auth_level,
           aduser,
         });
+        setLoading(false);
       })
       .catch((err) => {
         if (process.env.NODE_ENV === "development") {
@@ -84,23 +92,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         console.error(err);
+        setLoading(false);
       });
   }, [adUserName]);
 
   return (
-    <authContext.Provider
-      value={{
-        authLevel: auth_level,
-        authorized_protocol_ids,
-        isReadonlyTab,
-        setIsReadonlyTab,
-        authPages,
-        shibData,
-        adUserName,
-        setAdUserData,
-      }}
-    >
-      {children}
-    </authContext.Provider>
+    <>
+      {loading && <LoadingSpinner />}
+      <authContext.Provider
+        value={{
+          authLevel: auth_level,
+          authorized_protocol_ids,
+          isReadonlyTab,
+          setIsReadonlyTab,
+          authPages,
+          shibData,
+          adUserName,
+          setAdUserData,
+        }}
+      >
+        {children}
+      </authContext.Provider>
+    </>
   );
 }

@@ -130,9 +130,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
                 className="flex flex-1"
                 inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_start_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="date"
@@ -142,9 +140,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
                 className="flex flex-1"
                 inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_end_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
             </div>
             <FormField
@@ -168,9 +164,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
               labelStyles="w-[8rem] text-sm"
               inputStyles="text-sm border shadow-sm w-52"
               defaultValue={protocolInfoData.start_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
@@ -180,9 +174,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
               inputStyles="text-sm border shadow-sm w-52"
               className="flex-2 flex"
               defaultValue={protocolInfoData.end_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -209,9 +201,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               defaultValue={protocolInfoData.ucsd_irb_expire_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
           </div>
@@ -223,9 +213,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               defaultValue={protocolInfoData.ucsd_irb_initial_approval_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
             <FormField
@@ -235,9 +223,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
               defaultValue={protocolInfoData.ucsd_irb_current_approval_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
           </div>
@@ -253,9 +239,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
                 className="flex flex-1"
                 inputStyles="w-14 text-sm border shadow-sm"
                 defaultValue={protocolInfoData.enrollment_start_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="date"
@@ -265,9 +249,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
                 className="flex flex-1"
                 inputStyles="w-14 text-sm border shadow-sm"
                 defaultValue={protocolInfoData.enrollment_end_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"

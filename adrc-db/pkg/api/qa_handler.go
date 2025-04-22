@@ -29,6 +29,7 @@ const QueryEmailingListEBlastsOK = "/qry_emailing_list_eblasts_ok"
 const QueryEmailingListEBlastsOKNoLong = "/qry_emailing_list_eblasts_ok_no_long"
 const QueryEmailingStaff = "/qry_emailing_staff"
 const QuerySubjectContactsList = "/qry_subjects_contacts_list"
+const QueryNursingLabel = "/qry_nursing_label"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
@@ -48,6 +49,7 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 	id, err := strconv.ParseInt(idParam, 10, 64)
 	if err != nil {
 		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
+		return
 	}
 
 	var results []T = []T{}
@@ -57,6 +59,37 @@ func (handler *queryHandler[T]) GetQueryById(w http.ResponseWriter, r *http.Requ
 			return
 		}
 
+		render.Render(w, r, ErrServerError(err))
+		return
+	}
+
+	render.Render(w, r, domain.GetQueryRenderer[T](results))
+}
+
+func (handler *queryHandler[T]) GetQueryByIdAndYrInStudy(w http.ResponseWriter, r *http.Request) {
+	idParam := chi.URLParam(r, "id")
+
+	id, err := strconv.ParseInt(idParam, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid %s: %s", "id", idParam)))
+		return
+	}
+
+	yrInStudy := r.URL.Query().Get("yrInStudy")
+
+	yr, err := strconv.ParseInt(yrInStudy, 10, 64)
+	if err != nil {
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (yrInStudy). Expected: int, Got: %s", yrInStudy)))
+		return
+	}
+
+	var results []T = []T{}
+	err = handler.queryClient.ReadByIDAndYrInStudy(&results, int64(id), yr)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			return
+		}
 		render.Render(w, r, ErrServerError(err))
 		return
 	}

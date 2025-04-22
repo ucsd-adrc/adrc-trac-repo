@@ -29,6 +29,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthContext } from "@/app/contexts";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 function SearchBar({ setIndex, placeholder }: { setIndex: Dispatch<SetStateAction<number>>; placeholder?: string }) {
   const { staffList } = useData();
@@ -208,8 +209,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     inputStyles="text-sm border shadow-sm"
                     className="flex flex-1"
                     defaultValue={staffData.inactive_date}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
+                    onChange={changeHandler}
                   />
                 </div>
                 <FormField
@@ -242,8 +242,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   inputStyles="text-sm border shadow-sm"
                   className="flex flex-1"
                   defaultValue={staffData.outreach_visit_date}
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
+                  onChange={changeHandler}
                 />
                 <FormField
                   inputType="textarea"
@@ -533,7 +532,7 @@ export default function Staff({ initialIndex }: { initialIndex: number }) {
         {staffList && staffList.length > 0 && currIndex < staffList.length ? (
           <SearchBar key={staffList[currIndex].id} setIndex={setIndex} placeholder="Search" />
         ) : (
-          <div>Loading...</div>
+          <LoadingSpinner />
         )}
         <div>
           <button className="btn btn-padding w-fit text-sm" onClick={addContactHandler}>
@@ -644,7 +643,7 @@ export default function Staff({ initialIndex }: { initialIndex: number }) {
             </section>
           </>
         ) : (
-          <div>Loading staff data...</div>
+          <LoadingSpinner />
         )}
       </div>
     </main>
