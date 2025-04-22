@@ -6,12 +6,12 @@ import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
 import { useModal } from "@/contexts/ModalContext";
-import { CommunicationsLogData, DefaultCommunicationsLogData, DefaultContactsData } from "@/lib/types";
+import { CommunicationsLogData, DefaultCommunicationsLogData } from "@/lib/types";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
-  const { data, isOpen, toggleIsOpen, subjectId, contactsInfo } = useModal();
+  const { data, isOpen, toggleIsOpen, subjectId, contactsInfo, protocolAssignedContextInfo } = useModal();
   const { adUserName } = useAuthContext();
 
   const { protocolList, setProtocolList } = useData();
@@ -28,16 +28,16 @@ export function CommunicationsLogModal() {
     [protocolList],
   );
 
-  const protocolStatusMatchList = useMemo(
+  const protocolAssignedStatusMatchList = useMemo(
     () =>
-      protocolList.reduce(
+      protocolAssignedContextInfo?.reduce(
         (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.status_combo;
+          acc[protocol.protocol_id as number] = protocol.subject_referred_status_combo;
           return acc;
         },
         { 0: "" },
       ),
-    [protocolList],
+    [protocolAssignedContextInfo],
   );
 
   const contactsMethodList = useMemo(
@@ -79,7 +79,7 @@ export function CommunicationsLogModal() {
     params: { queryBy: string };
   } = {
     protocolDropdown: protocolTitleSearchList,
-    protocolStatusList: protocolStatusMatchList,
+    protocolStatusList: protocolAssignedStatusMatchList,
     contactsMethodDropdown: contactsMethodList,
     subjectID: subjectId,
     params: params,

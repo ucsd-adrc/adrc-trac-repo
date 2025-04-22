@@ -59,6 +59,7 @@ export const ENDPOINTS = {
   subject_contacts_list: `${API_BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${API_BASE_URL}/qry_mailing_list`,
   mailing_list_hispanic: `${API_BASE_URL}/qry_mailing_list_hispanic`,
+  nursing_label: `${API_BASE_URL}/qry_nursing_label`,
   redcap: `${API_BASE_URL}/redcap_records`,
 } as const;
 
@@ -117,6 +118,7 @@ export const COMBOS = {
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
   referred_reason: "combo_referred_reason",
+  uds_new_status: "combo_uds_new_status",
 } as const;
 
 export const MAIN_PAGES = {

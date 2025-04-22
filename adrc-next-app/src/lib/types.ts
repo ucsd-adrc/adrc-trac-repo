@@ -109,7 +109,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  adrc_long_id: 0 as NullInt,
+  adrc_long_id: null as NullInt,
   initial_contact_date: "",
   referral_source_combo: "",
   referring_clinician_name: "",
@@ -386,6 +386,7 @@ export const DefaultSubjectRegistry = {
   naccid: "",
   guid: "0",
   ucsd_mrn: "",
+  uds_redcapid: 0,
   subject_referred_status_combo: "",
   enrollment_date: "",
   subject_referred_status_date: "",
@@ -452,6 +453,8 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
+  status_change_date: "",
+  changed_uds_status: "",
   subject_status_adrc_xfer: "",
   subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
@@ -856,6 +859,16 @@ export const DefaultMailingData = {
 };
 export type MailingData = typeof DefaultMailingData;
 
+export const DefaultNursingLabelData = {
+  adrc_long_id: 0,
+  initials: "",
+  exam_date: "",
+  yr_in_study: 0,
+  nurse_initials: "",
+  nurse_id: "",
+};
+export type NursingLabelData = typeof DefaultNursingLabelData;
+
 export const DefaultEmailData = {
   email_primary: "",
   subject_id: 0 as NullInt,
@@ -1066,8 +1079,6 @@ export const DefaultAddendumData = {
 export const DefaultAdrcContactData = {
   id: 0,
   adrc_long_id: 0 as NullInt,
-  tracid: "",
-  adrc_visit: 0 as NullInt,
   create_date: "",
   dob: "",
   subject_name: "",
@@ -1084,6 +1095,7 @@ export const DefaultAdrcContactData = {
   office_phone: "",
   other_phone: "",
   email: "",
+  subject_agree_contact: "",
   language_testing: "",
   dual_language_testing_required: false,
   visit_type: "",
@@ -1096,8 +1108,8 @@ export const DefaultAdrcContactData = {
   informant_name: "",
   informant_relationship: "",
   informant_duration: "",
-  informant_address_street_1: "",
-  informant_address_street_2: "",
+  informant_address_street1: "",
+  informant_address_street2: "",
   informant_address_city: "",
   informant_address_state: "",
   informant_address_zip: "",
@@ -1105,11 +1117,12 @@ export const DefaultAdrcContactData = {
   informant_office_phone: "",
   informant_other_phone: "",
   informant_email: "",
+  informant_agree_contact: "",
   next_of_kin_name: "",
   next_of_kin_duration: "",
   next_of_kin_relationship: "",
-  next_of_kin_address_street_1: "",
-  next_of_kin_address_street_2: "",
+  next_of_kin_address_street1: "",
+  next_of_kin_address_street2: "",
   next_of_kin_address_city: "",
   next_of_kin_address_state: "",
   next_of_kin_address_zip: "",
@@ -1117,6 +1130,7 @@ export const DefaultAdrcContactData = {
   next_of_kin_office_phone: "",
   next_of_kin_other_phone: "",
   next_of_kin_email: "",
+  next_of_kin_agree_contact: "",
   ftd_module_needed: "",
 };
 
@@ -1162,11 +1176,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => { },
+  setIsReadonlyTab: () => {},
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => { },
+  setAdUserData: () => {},
 };
 
 export type AdUserData = {

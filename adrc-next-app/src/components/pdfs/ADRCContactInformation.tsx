@@ -202,17 +202,17 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
         <View style={[styles.section, styles.text]}>
           <View style={styles.row}>
             <Entry label="ADRC Long ID:" isFirstInRow={true} bold={true} inputText={String(data.adrc_long_id)} />
-            <Entry label="TRAC ID:" bold={true} inputText={String(data.tracid)} />
+            <Entry label="TRAC ID:" bold={true} inputText={String(data.id)} />
           </View>
           <View style={styles.row}>
-            <Entry label="ADRC Visit Number:" bold={true} isFirstInRow={true} inputText={String(data.adrc_visit)} />
+            <Entry label="ADRC Visit Number:" bold={true} isFirstInRow={true} inputText={String(data.visit_number)} />
             <EntryWithLineLabel
               mainLabel="Date:"
               sublabels={["Month/Date/Year"]}
               bold={true}
               widthVal={115}
               paddingLeft={4}
-              inputData={data.create_date ? data.create_date.split("-") : ["", "", ""]}
+              inputData={data.create_date ? [data.create_date.replace(/(\d+)-(\d{2})-(\d{2})T.*/, "$2/$3/$1")] : [""]}
             />
           </View>
           <View style={styles.row}>
@@ -228,7 +228,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               mainLabel="Birth Date:"
               sublabels={["Month/Date/Year"]}
               widthVal={140}
-              inputData={data.dob ? data.dob.split("-") : ["", "", ""]}
+              inputData={data.dob ? [data.dob.replace(/(\d+)-(\d{2})-(\d{2})T.*/, "$2/$3/$1")] : [""]}
             />
             <Entry label="Language of Testing:" inputText={data.language_testing} />
           </View>
@@ -240,17 +240,18 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               mainLabel="Appointment Date:"
               sublabels={["Month/Date/Year"]}
               widthVal={180}
-              inputData={data.appointment_date ? data.appointment_date.split("-") : ["", "", ""]}
+              inputData={
+                data.appointment_date ? [data.appointment_date.replace(/(\d+)-(\d{2})-(\d{2})T.*/, "$2/$3/$1")] : [""]
+              }
             />
             <EntryWithLineLabel
               mainLabel="Neuro Date:"
               sublabels={["Month/Date/Year"]}
               widthVal={150}
-              inputData={data.neuro_date ? data.neuro_date.split("-") : ["", "", ""]}
+              inputData={
+                data.neuro_date ? [data.neuro_date.replace(/(\d+)-(\d{2})-(\d{2})T.*/, "$2/$3/$1")] : ["", "", ""]
+              }
             />
-          </View>
-          <View style={styles.row}>
-            <Entry label="Facility:" isFirstInRow={true} inputText={data.facilitating_program_combo || ""} />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
@@ -274,15 +275,10 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
           </View>
           <View style={styles.row}>
             <View style={{ flexDirection: "column", flex: 1 }}>
-              <Checkbox label="FTD Module Needed?" checked={!!data.ftd_module_needed} />
-              <Checkbox label="Dual Language Testing Required" checked={!!data.dual_language_testing_required} />
               <View style={styles.row}>
-                <Entry
-                  label="LANGUAGE of current testing:"
-                  isFirstInRow={true}
-                  inputText={data.language_testing || ""}
-                />
+                <Entry label="FTD Module Needed?" isFirstInRow={true} inputText={data.ftd_module_needed || ""} />
               </View>
+              <Checkbox label="Dual Language Testing Required" checked={!!data.dual_language_testing_required} />
               <View style={styles.row}>
                 <Entry label="Type of visit:" isFirstInRow={true} inputText={data.visit_type || ""} />
               </View>
@@ -302,11 +298,7 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               <Text style={styles.marginBottom}>3.) Home Visit</Text>
               <Text style={styles.marginBottom}>4.) Nursing Home Visit</Text>
               <View style={styles.row}>
-                <Entry
-                  label="5). Other(Please Specify):"
-                  isFirstInRow={true}
-                  inputText={data.referral_source_combo || ""}
-                />
+                <Entry label="5). Other(Please Specify):" isFirstInRow={true} />
               </View>
             </View>
           </View>
@@ -317,18 +309,22 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
             <Text style={styles.bold}>Who to contact for appointment:</Text>
           </View>
           <View style={[styles.row, { marginBottom: 0 }]}>
-            <Entry label="1.) SUBJECT" widthVal={100} inputText={data.contact_type === "subject" ? "Subject" : ""} />
+            <Entry
+              label="1.) SUBJECT"
+              widthVal={100}
+              inputText={["Yes", "No"].includes(data.subject_agree_contact) ? data.subject_agree_contact : ""}
+            />
             <Entry
               label="2.) INFORMANT"
               widthVal={115}
-              inputText={data.contact_type === "informant" ? "informant" : ""}
+              inputText={["Yes", "No"].includes(data.informant_agree_contact) ? data.informant_agree_contact : ""}
             />
             <Entry
               label="3.) NEXT OF KIN"
               widthVal={120}
-              inputText={data.contact_type === "Next of Kin" ? "Next of Kin" : ""}
+              inputText={["Yes", "No"].includes(data.next_of_kin_agree_contact) ? data.next_of_kin_agree_contact : ""}
             />
-            <Entry label="4.) OTHER, Specify:" inputText={data.contact_type === "Other" ? "Other" : ""} />
+            <Entry label="4.) OTHER, Specify:" />
           </View>
         </View>
         {/*Section 4: Informant*/}
@@ -341,27 +337,20 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               widthVal={270}
               inputData={data.informant_name ? data.informant_name.split(" ") : ["", ""]}
             />
-            <Entry label="Relationship:" />
-            <EntryWithLineLabel
-              mainLabel="Duration:"
-              sublabels={["Years"]}
-              widthVal={100}
-              paddingLeft={4}
-              inputData={data.informant_relationship ? data.informant_duration.split("-") : ["", "", ""]}
-            />
+            <Entry label="Relationship:" inputText={data.informant_relationship || ""} />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
               mainLabel="Address:"
               sublabels={["Street 1", "Street 2"]}
-              inputData={[data.informant_address_street_1 || "", data.informant_address_street_2 || ""]}
+              inputData={[data.informant_address_street1 || "", data.informant_address_street2 || ""]}
             />
           </View>
           <View style={styles.row}>
             <Entry label="Town/City:" isFirstInRow={true} inputText={data.informant_address_city || ""} />
             <Entry label="State:" isFirstInRow={false} inputText={data.informant_address_state || ""} />
             <Entry label="Zip Code:" inputText={data.informant_address_zip || ""} />
-            <Entry label="Country:" inputText={data.informant_address_state || ""} />
+            <Entry label="Country:" />
           </View>
           <View style={styles.row}>
             <Entry label="Home Phone:" isFirstInRow={true} inputText={data.informant_home_phone || ""} />
@@ -382,27 +371,20 @@ export default function AddenumPDF({ data }: { data: AdrcContactData }) {
               widthVal={270}
               inputData={data.next_of_kin_name ? data.next_of_kin_name.split(" ") : ["", ""]}
             />
-            <Entry label="Relationship:" />
-            <EntryWithLineLabel
-              mainLabel="Duration:"
-              sublabels={["Years"]}
-              widthVal={100}
-              paddingLeft={4}
-              inputData={data.next_of_kin_duration ? data.next_of_kin_duration.split("-") : ["", "", ""]}
-            />
+            <Entry label="Relationship:" inputText={data.next_of_kin_relationship || ""} />
           </View>
           <View style={styles.row}>
             <EntryWithLineLabel
               mainLabel="Address:"
               sublabels={["Street 1", "Street 2"]}
-              inputData={[data.next_of_kin_address_street_1 || "", data.next_of_kin_address_street_2 || ""]}
+              inputData={[data.next_of_kin_address_street1 || "", data.next_of_kin_address_street2 || ""]}
             />
           </View>
           <View style={styles.row}>
             <Entry label="Town/City:" isFirstInRow={true} inputText={data.next_of_kin_address_city || ""} />
             <Entry label="State:" isFirstInRow={false} inputText={data.next_of_kin_address_state || ""} />
             <Entry label="Zip Code:" inputText={data.next_of_kin_address_zip || ""} />
-            <Entry label="Country:" inputText={data.next_of_kin_address_state || ""} />
+            <Entry label="Country:" />
           </View>
           <View style={styles.row}>
             <Entry label="Home Phone:" isFirstInRow={true} inputText={data.next_of_kin_home_phone || ""} />
