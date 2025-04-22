@@ -453,6 +453,8 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
+  status_change_date: "",
+  changed_uds_status: "",
   subject_status_adrc_xfer: "",
   subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
@@ -856,6 +858,16 @@ export const DefaultMailingData = {
   email_primary: "",
 };
 export type MailingData = typeof DefaultMailingData;
+
+export const DefaultNursingLabelData = {
+  adrc_long_id: 0,
+  initials: "",
+  exam_date: "",
+  yr_in_study: 0,
+  nurse_initials: "",
+  nurse_id: "",
+};
+export type NursingLabelData = typeof DefaultNursingLabelData;
 
 export const DefaultEmailData = {
   email_primary: "",

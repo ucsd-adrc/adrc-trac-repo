@@ -1075,6 +1075,21 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	r.Route(QueryNursingLabel, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryNursingLabel]](msClient, db.NewQueryClient[domain.QryNursingLabel]))
+
+		r.Get("/{id}", withClientHandler[domain.QueryAccessor[domain.QryNursingLabel]](
+			validate,
+			NewQueryHandler[domain.QryNursingLabel],
+			(*queryHandler[domain.QryNursingLabel]).GetQueryByIdAndYrInStudy,
+		))
+		r.Get("/", withClientHandler[domain.QueryAccessor[domain.QryNursingLabel]](
+			validate,
+			NewQueryHandler[domain.QryNursingLabel],
+			(*queryHandler[domain.QryNursingLabel]).GetQuery,
+		))
+	})
+
 	// Route for endpoint: /communications_log
 	r.Route(CommunicationsLogRoute, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.CommunicationsLogAccessor](msClient, db.NewCommunicationsLogClient))
