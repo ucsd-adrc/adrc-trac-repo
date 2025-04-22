@@ -1,6 +1,7 @@
 import React from "react";
 import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
-import { DefaultMailingData, MailingData } from "@/lib/types";
+import { DefaultMailingData, DefaultNursingLabelData, MailingData, NursingLabelData } from "@/lib/types";
+import { formatDate } from "@/app/columns";
 
 // Create styles
 const styles = StyleSheet.create({
@@ -49,7 +50,7 @@ Entry.defaultProps = {
 };
 
 // Final Rendered PDF
-export default function MailingListTemplate({ entries }: { entries: MailingData[] }) {
+export function MailingListTemplate({ entries }: { entries: MailingData[] }) {
   const chunks = [];
   const paddedEntries = [...entries];
   const NUM_LABELS = 30;
@@ -84,6 +85,47 @@ export default function MailingListTemplate({ entries }: { entries: MailingData[
                         entry.mailing_address_city,
                         entry.mailing_address_state,
                         entry.mailing_address_zip,
+                      ].filter((value) => value !== "")
+                    : []
+                }
+              />
+            ))}
+          </View>
+        ))}
+      </Page>
+    </Document>
+  );
+}
+
+export function NursingLabelTemplate({ entries }: { entries: NursingLabelData[] }) {
+  const chunks = [];
+  const paddedEntries = [...entries];
+  const NUM_LABELS = 30;
+  paddedEntries.shift();
+
+  for (let i = paddedEntries.length; i < NUM_LABELS; i++) {
+    paddedEntries.push(entries[0]);
+  }
+
+  for (let i = 0; i < NUM_LABELS; i += 3) {
+    chunks.push(paddedEntries.slice(i, i + 3));
+  }
+
+  return (
+    <Document>
+      <Page style={styles.page}>
+        {chunks.map((row, rowIndex) => (
+          <View key={rowIndex} style={styles.row}>
+            {row.map((entry, _) => (
+              <Entry
+                key={entry?.adrc_long_id}
+                stringData={
+                  entry
+                    ? [
+                        `Subject ID: ${entry.adrc_long_id}-${entry.initials}`,
+                        `Date: ${formatDate(entry.exam_date)}`,
+                        `ADRC Visit: ${entry.yr_in_study}`,
+                        `Exmr ID: ${entry.nurse_initials}-${entry.nurse_id}`,
                       ].filter((value) => value !== "")
                     : []
                 }

@@ -76,8 +76,6 @@ export function Demographics({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="w-[8rem] text-sm border shadow-sm"
               defaultValue={subjectDemographicData.dob}
-              onKeyDown={changeHandler}
-              onBlur={changeHandler}
               onChange={changeHandler}
               className="flex grid-flow-row"
               max={
@@ -131,6 +129,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 inputStyles="w-[6.5rem] text-sm border shaow-sm"
                 defaultValue={subjectDemographicData.demographic_gender_other}
                 onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 className="flex flex-1"
               />
             )}
@@ -232,6 +231,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 pattern={REG_CHECKS.education_level}
                 defaultValue={subjectDemographicData.education_level}
                 onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 activeValidation
                 className="flex-2 flex"
               />

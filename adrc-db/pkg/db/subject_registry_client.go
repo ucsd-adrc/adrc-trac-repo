@@ -18,6 +18,7 @@ SELECT
 	A.naccid,
 	A.guid,
 	A.ucsd_mrn,
+	A.uds_redcapid,
 	C.subject_referred_status_combo,
 	C.enrollment_date,
 	C.subject_referred_status_date,
@@ -68,7 +69,7 @@ FROM
 	%s AS C ON A.id = C.subject_id
 WHERE 
 	A.id = $1 AND
-	(C.subject_id IS NULL OR C.protocol_id = 346)
+	C.protocol_id = 346
 `, subjectTablename, recruitmentInfoTablename, subjectReferredTablename)
 
 var mriFormQueryBySubjectID = fmt.Sprintf(`

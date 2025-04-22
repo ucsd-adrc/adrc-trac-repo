@@ -8,6 +8,12 @@ SET
 FROM transfer.tbl_subject_referred AS a
 WHERE dest.id = a.subject_referred_rec_id;
 
+UPDATE adrc.tbl_subject_referred AS dest
+SET
+    subject_referred_status_combo = 'POST-CONSENT-DIED'
+FROM transfer.tbl_subject AS src
+WHERE dest.id = src.subject_rec_id AND (src."DOD" IS NOT NULL OR src."PATHID" IS NOT NULL);
+
 -- isolated this column to avoid trigger changing value after transfer
 UPDATE adrc.tbl_subject_referred AS dest
 SET
