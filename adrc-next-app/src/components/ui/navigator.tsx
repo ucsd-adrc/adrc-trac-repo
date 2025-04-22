@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
