@@ -52,6 +52,12 @@ BEGIN
         NEW.address_city = subj_addr.address_city;
         NEW.address_state = subj_addr.address_state;
         NEW.address_zip = subj_addr.address_zip;
+    ELSEIF (NEW.live_with_subject = FALSE AND NEW.contact_type IN ('Informant', 'Next of Kin') AND NEW.live_with_subject IS DISTINCT FROM OLD.live_with_subject) THEN
+        NEW.address_street1 = '';
+        NEW.address_street2 = '';
+        NEW.address_city = '';
+        NEW.address_state = '';
+        NEW.address_zip = '';
     END IF;
     RETURN NEW;
 END;
