@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, HTMLProps, SetStateAction, useEffect } from "react";
+import { Dispatch, HTMLProps, SetStateAction, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useTabState } from "@/lib/hooks";
 import { DefaultTab } from "./DefaultTab";
@@ -21,6 +21,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   setContactType,
   id,
   page,
+  bgColor,
 }: {
   defaultTab: ALLOWED_TABS;
   reloadTab?: string;
@@ -35,6 +36,7 @@ export default function Navigator<ALLOWED_TABS extends string>({
   setContactType?: Dispatch<SetStateAction<string>>;
   id?: number;
   page?: ALLOWED_MAIN_PAGES;
+  bgColor?: string;
 }) {
   // state management of selected tabs w/ custom hook
   const allowedTabs = Object.keys(tabMappings);
@@ -61,7 +63,12 @@ export default function Navigator<ALLOWED_TABS extends string>({
     tabClasses,
     isContactsTab ? "bg-gray-300 border-b-0" : "bg-white border-l-0",
   );
-  className = cn("flex bg-charcoal z-20", page ? "w-full left-0 right-0" : "", className ? className : " ");
+  className = cn(
+    "flex bg-charcoal z-20",
+    page ? "w-full left-0 right-0" : "",
+    className ? className : " ",
+    bgColor ? bgColor : "",
+  );
   currTabClass = cn(
     currTabClass,
     "border-b-pearl",

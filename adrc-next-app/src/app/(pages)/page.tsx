@@ -1,13 +1,23 @@
 "use client";
+import { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuthContext } from "../contexts";
 import NIH_Logo from "../../../public/nih-nia-logo.svg";
 import UCSD_ADRC_Logo from "../../../public/UCSD-ADRC-logo.jpg";
 
 import Image from "next/image";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export default function Home() {
   const { authPages } = useAuthContext();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setLoading(false);
+  }, [pathname]);
 
   return (
     <main className="min-w-[640px] min-w-full space-y-5 sm:overflow-auto">
@@ -23,6 +33,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {loading && <LoadingSpinner />}
+
       <section id="homeNav" className="m-5 ml-[2rem] mr-[2rem] rounded-md bg-[#FFF] p-4 4xl:container">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 whitespace-nowrap">
           {Object.entries(authPages).map(([tabName, link]) => {
@@ -43,7 +56,7 @@ export default function Home() {
                     {tabName}
                   </a>
                 ) : (
-                  <Link href={link} className={commonClasses}>
+                  <Link href={link} className={commonClasses} onClick={() => setLoading(true)}>
                     {tabName}
                   </Link>
                 )}
