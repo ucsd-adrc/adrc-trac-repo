@@ -1,5 +1,14 @@
 "use client";
-import { useEffect, useState, useRef, useMemo, useCallback, HTMLInputTypeAttribute } from "react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  useMemo,
+  useCallback,
+  HTMLInputTypeAttribute,
+  Dispatch,
+  SetStateAction,
+} from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
@@ -29,14 +38,14 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
   });
 
+  const updateContacts = (contact_type: string, contact_data: ContactsData) => {
+    contacts.current[contact_type] = contact_data;
+  };
+
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
     DefaultContactsData,
     ENDPOINTS.contacts,
   );
-
-  const updateContacts = (contact_type: string, contact_data: ContactsData) => {
-    contacts.current[contact_type] = contact_data;
-  };
 
   useEffect(() => {
     (async () => {
@@ -155,6 +164,22 @@ export function PopupWindow({
       }
     })();
   }, [subjectID, reload]);
+
+  const [addressFields, setAddressFields] = useState({
+    address_street1: "",
+    address_street2: "",
+    address_city: "",
+    address_zip: "",
+  });
+
+  useEffect(() => {
+    setAddressFields({
+      address_street1: currContacts.address_street1,
+      address_street2: currContacts.address_street2,
+      address_city: currContacts.address_city,
+      address_zip: currContacts.address_zip,
+    });
+  }, [subjectID, reload, currContacts.live_with_subject]);
 
   const ComboTablenames = useMemo(
     () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
@@ -288,9 +313,13 @@ export function PopupWindow({
                             }
                           : changeHandler
                       }
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        setAddressFields((prev: any) => ({ ...prev, address_street1: e.target.value }));
+                      }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
                       defaultValue={currContacts["address_street1"]}
+                      value={addressFields.address_street1}
                       className="flex-1"
                     />
                     <FormField
@@ -312,9 +341,13 @@ export function PopupWindow({
                             }
                           : changeHandler
                       }
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        setAddressFields((prev: any) => ({ ...prev, address_street2: e.target.value }));
+                      }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
                       defaultValue={currContacts["address_street2"]}
+                      value={addressFields.address_street2}
                       className="flex-1"
                     />
                   </div>
@@ -339,9 +372,13 @@ export function PopupWindow({
                               }
                             : changeHandler
                         }
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          setAddressFields((prev: any) => ({ ...prev, address_city: e.target.value }));
+                        }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         defaultValue={currContacts["address_city"]}
+                        value={addressFields.address_city}
                         className="flex-1"
                       />
                     </div>
@@ -384,9 +421,13 @@ export function PopupWindow({
                               }
                             : changeHandler
                         }
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          setAddressFields((prev: any) => ({ ...prev, address_zip: e.target.value }));
+                        }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         defaultValue={currContacts["address_zip"]}
+                        value={addressFields.address_zip}
                         className="flex-1"
                       />
                     </div>

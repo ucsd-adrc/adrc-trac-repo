@@ -36,28 +36,30 @@ AS $$
 DECLARE
     subj_addr RECORD;
 BEGIN
-    IF (NEW.live_with_subject = TRUE AND NEW.contact_type IN ('Informant', 'Next of Kin')) THEN
-        SELECT
-            address_street1,
-            address_street2,
-            address_city,
-            address_state,
-            address_zip
-        INTO subj_addr
-        FROM adrc.tbl_subject_contacts
-        WHERE subject_id = NEW.subject_id AND contact_type = 'Subject';
+    IF (NEW.live_with_subject IS DISTINCT FROM OLD.live_with_subject) THEN
+        IF (NEW.live_with_subject = TRUE AND NEW.contact_type IN ('Informant', 'Next of Kin')) THEN
+            SELECT
+                address_street1,
+                address_street2,
+                address_city,
+                address_state,
+                address_zip
+            INTO subj_addr
+            FROM adrc.tbl_subject_contacts
+            WHERE subject_id = NEW.subject_id AND contact_type = 'Subject';
 
-        NEW.address_street1 = subj_addr.address_street1;
-        NEW.address_street2 = subj_addr.address_street2;
-        NEW.address_city = subj_addr.address_city;
-        NEW.address_state = subj_addr.address_state;
-        NEW.address_zip = subj_addr.address_zip;
-    ELSEIF (NEW.live_with_subject = FALSE AND NEW.contact_type IN ('Informant', 'Next of Kin') AND NEW.live_with_subject IS DISTINCT FROM OLD.live_with_subject) THEN
-        NEW.address_street1 = '';
-        NEW.address_street2 = '';
-        NEW.address_city = '';
-        NEW.address_state = '';
-        NEW.address_zip = '';
+            NEW.address_street1 = subj_addr.address_street1;
+            NEW.address_street2 = subj_addr.address_street2;
+            NEW.address_city = subj_addr.address_city;
+            NEW.address_state = subj_addr.address_state;
+            NEW.address_zip = subj_addr.address_zip;
+        ELSEIF (NEW.live_with_subject = FALSE AND NEW.contact_type IN ('Informant', 'Next of Kin')) THEN
+            NEW.address_street1 = '';
+            NEW.address_street2 = '';
+            NEW.address_city = '';
+            NEW.address_state = '';
+            NEW.address_zip = '';
+        END IF;
     END IF;
     RETURN NEW;
 END;
