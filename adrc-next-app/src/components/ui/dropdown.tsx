@@ -12,6 +12,7 @@ export default function Dropdown({
   placeholder,
   defaultValue = "",
   byID = false,
+  isBool = false,
   onChange,
   alertCheck = true,
   alertMessage,
@@ -26,6 +27,7 @@ export default function Dropdown({
   placeholder?: string;
   defaultValue?: null | string | number | readonly string[];
   byID?: boolean;
+  isBool?: boolean;
   onChange?: ChangeEventHandler;
   alertCheck?: boolean;
   alertMessage?: string;
@@ -59,14 +61,14 @@ export default function Dropdown({
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
-        value={byID ? Number(defaultValue) : defaultValue ?? ""}
+        value={byID ? (isBool ? Number(defaultValue) - 2 : Number(defaultValue)) : defaultValue ?? ""}
         onChange={onChange}
       >
         <option selected={!defaultValue} disabled>
           -- please select an option --
         </option>
         {Object.entries(datalist).map(([id, val], _) => (
-          <option key={id} value={byID ? Number(id) : val}>
+          <option key={id} value={byID ? (isBool ? Number(id === "1") - 2 : Number(id)) : val}>
             {val}
           </option>
         ))}

@@ -297,11 +297,11 @@ func (client subjectRegistryClient) Update(id int64, subjectRegistry domain.Subj
 	if client.checkSubjectReferredUpdate(subjectRegistry) {
 		subjectRegistry.ProtocolID = 346
 	}
-	_, err = ProcessMultiTableInsert(*tx, subjectRegistry, map[string][][]string{
+	_, err = ProcessMultiTableUpdate(*tx, subjectRegistry, map[string][][]string{
 		subjectTablename:         {{"id", "subject_id"}},
 		subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
 		recruitmentInfoTablename: {{"subject_id", "subject_id"}},
-	}, true)
+	}, fields, true)
 	if err != nil {
 		logger.DBLogger.Error("Error on ProcessMultiTableInsert", "error", err.Error(), "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")
 		logger.DBLogger.Info("Done", "service", "subjectRegistryClient", "function", "subjectRegistryClient.Update")

@@ -178,11 +178,16 @@ export function parseChange(
       case "checkbox":
         return checked;
       case "select-one":
-        if (/^\d+$/.test(value)) {
-          return Number(value) >= 0 ? Number(value) : null;
+        if (/^-?\d+$/.test(value)) {
+          return Number(value) > 0
+            ? Number(value)
+            : Number(value) === -1 || Number(value) === -2
+              ? Number(value) + 2
+              : null;
         }
         return String(value);
       case "number":
+        return value === "" ? null : Number(value);
       case "radio":
         return Number(value);
       case "date":

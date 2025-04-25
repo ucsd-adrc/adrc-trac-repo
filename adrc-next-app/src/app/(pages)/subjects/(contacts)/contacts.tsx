@@ -537,6 +537,7 @@ export function PopupWindow({
                     className="flex-2 flex"
                     defaultValue={resolveBoolDropdown(currContacts.include_in_email_blasts)}
                     byID
+                    isBool
                   />
                 </div>
                 <div className="mb-4 flex flex-1 flex-row gap-5">
@@ -561,6 +562,7 @@ export function PopupWindow({
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
                     byID
+                    isBool
                   />
                 </div>
                 <div className="flex flex-1 flex-row gap-5">
@@ -585,6 +587,7 @@ export function PopupWindow({
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
                     byID
+                    isBool
                   />
                 </div>
               </div>
