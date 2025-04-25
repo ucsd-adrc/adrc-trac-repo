@@ -197,12 +197,12 @@ export function ProtocolAssignedColumns({
       },
     },
     {
-      accessorKey: "subject_referred_status_reason",
-      header: "Status Reason",
-    },
-    {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "textarea",
+      },
     },
     {
       accessorKey: "protocol_key",
