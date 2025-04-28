@@ -34,7 +34,7 @@ export default function Dropdown({
   disabled?: boolean;
 }): React.JSX.Element {
   const updatedValues = byID ? [...Object.keys(datalist), 0] : [...Object.values(datalist), ""];
-  const isValid = updatedValues.includes(String(defaultValue));
+  const isValid = isBool ? true : updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
   return (
@@ -61,14 +61,14 @@ export default function Dropdown({
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
-        value={byID ? (isBool ? Number(defaultValue) - 2 : Number(defaultValue)) : defaultValue ?? ""}
+        value={byID ? Number(defaultValue) : isBool ? (Number(defaultValue) === 1 ? "T" : "F") : defaultValue ?? ""}
         onChange={onChange}
       >
         <option selected={!defaultValue} disabled>
           -- please select an option --
         </option>
         {Object.entries(datalist).map(([id, val], _) => (
-          <option key={id} value={byID ? (isBool ? Number(id === "1") - 2 : Number(id)) : val}>
+          <option key={id} value={byID ? Number(id) : isBool ? (Number(id) === 1 ? "T" : "F") : val}>
             {val}
           </option>
         ))}

@@ -425,7 +425,7 @@ export function PopupWindow({
                       onChange={changeHandler}
                       inputStyles="w-32 text-sm border border-sm border-shadow"
                       className="flex-2 flex"
-                      byID
+                      isBool
                     />
                   )}
                 </div>
@@ -536,7 +536,6 @@ export function PopupWindow({
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
                     defaultValue={resolveBoolDropdown(currContacts.include_in_email_blasts)}
-                    byID
                     isBool
                   />
                 </div>
@@ -561,7 +560,6 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
-                    byID
                     isBool
                   />
                 </div>
@@ -586,7 +584,6 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
-                    byID
                     isBool
                   />
                 </div>

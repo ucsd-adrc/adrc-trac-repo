@@ -178,12 +178,11 @@ export function parseChange(
       case "checkbox":
         return checked;
       case "select-one":
-        if (/^-?\d+$/.test(value)) {
-          return Number(value) > 0
-            ? Number(value)
-            : Number(value) === -1 || Number(value) === -2
-              ? Number(value) + 2
-              : null;
+        if (/^\d+$/.test(value)) {
+          return Number(value) > 0 ? Number(value) : null;
+        }
+        if (["T", "F"].includes(value)) {
+          return value === "T" ? 1 : 0;
         }
         return String(value);
       case "number":
