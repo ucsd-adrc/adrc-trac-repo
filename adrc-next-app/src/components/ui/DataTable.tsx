@@ -366,7 +366,6 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             title={addButtonHoverText}
             disabled={isReadonlyTab}
             onClick={() => {
-              setLoading(false);
               if (redirectTo) {
                 router.push(redirectTo);
               } else {
