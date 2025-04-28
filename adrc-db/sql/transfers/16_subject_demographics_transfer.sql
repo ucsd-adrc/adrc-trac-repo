@@ -9,6 +9,7 @@ SET
     demographic_race =
     CASE
         WHEN (src.subject_demographic_race = 'Other') THEN ARRAY_APPEND(demographic_race, src.subject_demographic_race_additional)
+        WHEN (src.subject_demographic_race = 'Hispanic') THEN ARRAY_APPEND(demographic_race, 'Hispanic or Latino')
         ELSE ARRAY_APPEND(demographic_race, src.subject_demographic_race)
     END,
     hispanic = subject_demographic_hispanic,
@@ -23,6 +24,13 @@ SET
     demographic_language_testing = subject_demographic_language_testing,
     demographic_language_caregiver = subject_demographic_language_caregiver,
     subject_contact_type = subject_demographic_language_info_from
+FROM transfer.tbl_subject AS src
+WHERE dest.id = src.subject_rec_id;
+
+-- separate column to revert trigger changes
+UPDATE adrc.tbl_subject AS dest
+SET
+    hispanic = subject_demographic_hispanic
 FROM transfer.tbl_subject AS src
 WHERE dest.id = src.subject_rec_id;
 
