@@ -154,8 +154,8 @@ export function ProtocolAssignedColumns({
         return (
           <>
             <EntryHover
-              protocolTitle={protocolTitle}
-              truncatedTitle={truncatedTitle}
+              fullText={protocolTitle}
+              truncatedText={truncatedTitle}
               id={String(info.row.original.id + "-protocol")}
             />
           </>
@@ -190,8 +190,8 @@ export function ProtocolAssignedColumns({
         const valid = info.row.original.valid;
         return (
           <EntryHover
-            protocolTitle={status}
-            truncatedTitle={status}
+            fullText={status}
+            truncatedText={status}
             id={String(info.row.original.id + "-status")}
             innerCode={
               !valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>
