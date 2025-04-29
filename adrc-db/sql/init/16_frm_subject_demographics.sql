@@ -29,3 +29,22 @@ ADD COLUMN agreements_last_reviewed DATE,
 
 ADD CONSTRAINT tbl_subject_name
 UNIQUE (first_name, middle_name, last_name, dob);
+
+CREATE OR REPLACE FUNCTION adrc.fn_demographic_race_hispanic()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF 'Hispanic or Latino' = ANY (NEW.demographic_race) THEN
+        NEW.hispanic = 'Yes';
+    ELSE
+        NEW.hispanic = 'No';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER tgr_demographic_race_hispanic
+BEFORE INSERT OR UPDATE OF demographic_race ON adrc.tbl_subject
+FOR EACH ROW
+EXECUTE FUNCTION adrc.fn_demographic_race_hispanic();
