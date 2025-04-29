@@ -2,6 +2,7 @@ ALTER TABLE adrc.tbl_subject
 ADD COLUMN naccid VARCHAR(15),
 ADD COLUMN guid VARCHAR(255),
 ADD COLUMN ucsd_mrn VARCHAR(255),
+ADD COLUMN uds_redcapid INTEGER,
 ADD COLUMN demographic_study_partner VARCHAR(255),
 ADD COLUMN demographic_study_partner_adrc_long_id INTEGER,
 ADD COLUMN demographic_consent_caregiver VARCHAR(255),

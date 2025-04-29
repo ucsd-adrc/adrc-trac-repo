@@ -21,6 +21,7 @@ import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { PreviewReportButton } from "./PreviewReportButton";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function Recruitments({ subjectID }: { subjectID: number }) {
   const [recruitmentData, setRecruitmentData, changeHandler] = useChangeHandler<RecruitmentInfoData>(
@@ -42,7 +43,14 @@ export function Recruitments({ subjectID }: { subjectID: number }) {
   }, [setRecruitmentData, subjectID]);
 
   const params = useMemo(() => ({ queryBy: "subject" }), []);
-  const tableData = useTableData<MedRecordData>(subjectID, ENDPOINTS.med_records, DefaultMedRecordData, params);
+  const [isTableLoaded, setIsTableLoaded] = useState(false);
+  const tableData = useTableData<MedRecordData>(
+    subjectID,
+    ENDPOINTS.med_records,
+    DefaultMedRecordData,
+    params,
+    setIsTableLoaded,
+  );
 
   const { staffList } = useData();
 
@@ -108,6 +116,7 @@ export function Recruitments({ subjectID }: { subjectID: number }) {
 
   return (
     <div className="space-y-2 py-5" key={recruitmentData.id}>
+      {!isTableLoaded && <LoadingSpinner />}
       <section id="recruitInfo" className="space-y-5 rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Referral Source</div>
         <div id="initInfo" className="gap-5 space-y-5 lg:flex lg:space-y-0">

@@ -13,14 +13,17 @@ import { cn } from "@/lib/utils";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: number; currProtocol: ProtocolData }) {
   const params = useMemo(() => ({ queryBy: "protocol" }), []);
+  const [isTableLoaded, setIsTableLoaded] = useState(false);
   const tableData = useTableData<SubjReferredData>(
     protocol_id,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
     params,
+    setIsTableLoaded,
   );
 
   const { protocolId, setProtocolId } = useProtocolContext();
@@ -116,7 +119,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     URL.revokeObjectURL(url);
   };
 
-  return (
+  return isTableLoaded ? (
     <section className="" id="subjectAssignTable">
       <div className="m-5 space-y-3">
         <div id="protoSubjectsHeader" className="flex">
@@ -175,5 +178,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
         </div>
       </div>
     </section>
+  ) : (
+    <LoadingSpinner />
   );
 }

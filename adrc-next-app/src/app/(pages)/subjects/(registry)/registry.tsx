@@ -127,8 +127,9 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="NAACCR ID"
             labelStyles="w-[fit] text-sm pr-3"
             defaultValue={registryData.naccid}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
-            onChange={changeHandler}
+            inputStyles="w-[8rem] text-sm border shadow-sm"
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
           <FormField
@@ -137,8 +138,9 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="GUID"
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.guid}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
-            onChange={changeHandler}
+            inputStyles="w-[8rem] text-sm border shadow-sm"
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
           <FormField
@@ -147,8 +149,20 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="UCSD MRN"
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.ucsd_mrn}
-            inputStyles="w-[16rem] text-sm border shadow-sm"
-            onChange={changeHandler}
+            inputStyles="w-[8rem] text-sm border shadow-sm"
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
+            className="flex flex-1 grid-flow-row flex-row"
+          />
+          <FormField
+            inputType="number"
+            labelName="uds_redcapid"
+            labelPrompt="UDS REDCap ID"
+            labelStyles="w-fit text-sm pr-3"
+            defaultValue={registryData.uds_redcapid}
+            inputStyles="w-[8rem] text-sm border shadow-sm"
+            onKeyDown={changeHandler}
+            onBlur={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
         </div>
@@ -176,9 +190,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             inputStyles="w-[9rem] text-sm border shadow-sm"
             disabled
             overrideReadonly={authLevel === "admin"}
-            onBlur={changeHandler}
             onChange={changeHandler}
-            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
             readOnly
           />
@@ -189,9 +201,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.subject_referred_status_date}
             inputStyles="w-[9rem] text-sm border shadow-sm"
-            onBlur={changeHandler}
             onChange={changeHandler}
-            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
             disabled
             overrideReadonly={authLevel === "admin"}
@@ -218,7 +228,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             defaultValue={registryData.demographic_study_partner_adrc_long_id}
             inputStyles="w-[9rem] text-sm border shadow-sm"
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
           <Dropdown
@@ -254,9 +265,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="w-[9rem] text-sm border shadow-sm"
               defaultValue={registryData.surrogate_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1 grid-flow-row flex-row"
             />
             <FormField
@@ -267,7 +276,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputStyles="text-sm border shadow-sm"
               className="flex flex-1 grid-flow-row flex-row"
               defaultValue={registryData.surrogate_name}
-              onChange={changeHandler}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -285,9 +295,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             inputStyles="w-[9rem] text-sm border shadow-sm"
             defaultValue={registryData.demographic_last_agreement_update_date}
-            onBlur={changeHandler}
             onChange={changeHandler}
-            onKeyDown={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
@@ -378,7 +386,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_note}
             labelStyles="w-[6rem] text-sm pr-3"
             inputStyles="text-sm border shadow-sm"
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
         </div>
@@ -412,7 +421,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="LP NOTE:"
             labelStyles="w-[6rem] text-sm pr-3"
             defaultValue={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -447,7 +457,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelPrompt="PET NOTE:"
             labelStyles="w-[6rem] text-sm pr-3"
             defaultValue={registryData.demographic_procedure_agree_consent_pet_note}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
           />
@@ -483,7 +494,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="w-fit text-sm pr-3"
             inputStyles="text-sm border shadow-sm"
             defaultValue={registryData.demographic_procedure_agree_consent_saliva_note}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
           />
         </div>
@@ -522,9 +534,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelPrompt="Date of Death"
               labelStyles="w-fit text-sm pr-3"
               defaultValue={registryData.dod}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               inputStyles="text-sm w-[8rem] border shadow-sm"
               className="flex flex-1 grid-flow-row flex-row"
             />
@@ -557,9 +567,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-[8rem] text-sm pr-3"
               defaultValue={registryData.autopsy_letter_date_sent}
               inputStyles="text-sm border shadow-sm"
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1 grid-flow-row flex-row"
             />
           </div>
@@ -571,7 +579,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm"
               defaultValue={registryData.cause_of_death}
-              onChange={changeHandler}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
               className="flex flex-1 grid-flow-row flex-row"
             />
             <Dropdown
@@ -592,7 +601,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               labelStyles="w-fit text-sm pr-3"
               inputStyles="text-sm border shadow-sm"
               defaultValue={registryData.where_died}
-              onChange={changeHandler}
+              onBlur={changeHandler}
+              onKeyDown={changeHandler}
               className="flex grid-flow-row flex-row"
             />
             <div className="flow-row flex">
@@ -603,7 +613,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
                 labelStyles="w-fit text-sm pr-3"
                 inputStyles="w-[9.3rem] text-sm border shadow-sm"
                 defaultValue={registryData.path_key}
-                onChange={changeHandler}
+                onBlur={changeHandler}
+                onKeyDown={changeHandler}
                 className="flex flex-1 grid-flow-row flex-row"
               />
               <FormField
@@ -628,7 +639,8 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelStyles="text-sm pr-3"
             inputStyles="min-h-[5rem] text-sm border shadow-sm"
             defaultValue={registryData.death_autopsy_notes}
-            onChange={changeHandler}
+            onBlur={changeHandler}
+            onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row items-center justify-center"
           />
           <div className="flex items-center justify-center">
