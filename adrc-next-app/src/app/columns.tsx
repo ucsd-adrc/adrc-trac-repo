@@ -108,6 +108,10 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
+      cell: (info) => {
+        const status = info.row.original.subject_referred_status_combo;
+        return <EntryHover fullText={status} truncatedText={status} id={String(info.row.original.id + "-status")} />;
+      },
     },
     {
       accessorKey: "subject_referred_status_date",
