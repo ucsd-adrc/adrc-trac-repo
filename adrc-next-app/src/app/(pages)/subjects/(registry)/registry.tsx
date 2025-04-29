@@ -40,6 +40,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   const [showLPPopup, setShowLPPopup] = useState(false);
 
   const [isEnrolled, setIsEnrolled] = useState(true);
+  const [reloadTrigger, setReloadTrigger] = useState<number>(1);
 
   useEffect(() => {
     (async () => {
@@ -58,7 +59,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
         id: (regInfo[0] as unknown as { subject_id: number }).subject_id,
       });
     })();
-  }, [setRegistryData, subjectID]);
+  }, [setRegistryData, subjectID, reloadTrigger]);
 
   const comboTableNames = useMemo(
     () => [COMBOS.subject_referred_status, COMBOS.yes_no_unknown, COMBOS.agree_outside_contact],
@@ -394,12 +395,18 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <MRINotePopUp defaultData={DefaultMRIPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
+          <MRINotePopUp
+            defaultData={DefaultMRIPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
             labelPrompt=""
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_note}
+            value={registryData.demographic_procedure_agree_consent_imaging_note}
             labelStyles=""
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
@@ -432,13 +439,19 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <LPNotePopUp defaultData={DefaultLPPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
+          <LPNotePopUp
+            defaultData={DefaultLPPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
             labelPrompt=""
             labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
+            value={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
@@ -470,13 +483,19 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-          <PETNotePopUp defaultData={DefaultPETPopupData} subjectID={subjectID} endpoint={ENDPOINTS.subject_registry} />
+          <PETNotePopUp
+            defaultData={DefaultPETPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
             labelPrompt=""
             labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_pet_note}
+            value={registryData.demographic_procedure_agree_consent_pet_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"

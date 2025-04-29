@@ -17,7 +17,8 @@ export const LPNotePopUp: React.FC<{
   defaultData?: any;
   subjectID: number;
   endpoint?: ValueOf<typeof ENDPOINTS>;
-}> = ({ defaultData, subjectID, endpoint }) => {
+  setReloadTrigger: React.Dispatch<React.SetStateAction<number>>;
+}> = ({ defaultData, subjectID, endpoint, setReloadTrigger }) => {
   type RData = typeof defaultData;
   const [rowData, setRowData] = useState<LPPopupData>(subjectID ? { ...defaultData, id: subjectID } : defaultData);
   const comboTableNames = useMemo(() => [COMBOS.yes_no_unknown], []);
@@ -57,6 +58,7 @@ export const LPNotePopUp: React.FC<{
           throw err;
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+          setReloadTrigger((prev) => 1 - prev);
           return `LP Notes Updated`;
         }
         return res ? res.json() : null;

@@ -6,7 +6,7 @@ import Dropdown from "@/components/ui/dropdown";
 import { useComboData } from "@/lib/hooks";
 import { COMBOS } from "@/app/constants";
 import { useChangeHandler } from "@/lib/hooks";
-import { DefaultMRIPopupData, MRIPopupData } from "@/lib/types";
+import { DefaultMRIPopupData, MRIPopupData, SubjectRegistryData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { getDataByID, parseEvent } from "@/lib/functions";
 import { XMarkIcon } from "@heroicons/react/24/solid";
@@ -17,7 +17,8 @@ export const MRINotePopUp: React.FC<{
   defaultData?: any;
   subjectID: number;
   endpoint?: ValueOf<typeof ENDPOINTS>;
-}> = ({ defaultData, subjectID, endpoint }) => {
+  setReloadTrigger: React.Dispatch<React.SetStateAction<number>>;
+}> = ({ defaultData, subjectID, endpoint, setReloadTrigger }) => {
   type RData = typeof defaultData;
   const [rowData, setRowData] = useState<MRIPopupData>(subjectID ? { ...defaultData, id: subjectID } : defaultData);
   const [isOpen, setIsOpen] = useState(false);
@@ -61,6 +62,7 @@ export const MRINotePopUp: React.FC<{
           throw err;
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
+          setReloadTrigger((prev) => 1 - prev);
           return `MRI Notes Updated`;
         }
         return res ? res.json() : null;
