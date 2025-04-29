@@ -61,9 +61,7 @@ exec="$script_dir/run-query.sh -asAdmin"
 if [ "$structAndData" = true ] ; then
     echo "Checking if the Migration Log table exists in adrc"
 
-    # TABLE_EXISTS=$(docker exec -i adrc-sql psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
-    TABLE_EXISTS=$(docker compose exec db psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
-    echo "$TABLE_EXISTS"
+    TABLE_EXISTS=$(docker compose exec -i db psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
 
     if [[ "$TABLE_EXISTS" == "adrc.tbl_migrations_log" ]]; then
         echo "Migration Log table already exists. Skipping creation of Migration Log table."
@@ -73,8 +71,7 @@ if [ "$structAndData" = true ] ; then
     fi
 
     # Fetch list of applied migrations
-    APPLIED_MIGRATIONS=$(docker compose exec db psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log;" | tr -d '[:space:]')
-    # APPLIED_MIGRATIONS=$(docker exec -i adrc-sql psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log" | tr -d '[:space:]')
+    APPLIED_MIGRATIONS=$(docker compose exec -i db psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log" | tr -d '[:space:]')
 
     echo "$APPLIED_MIGRATIONS"
     echo "applied migrations"
@@ -85,8 +82,8 @@ if [ "$structAndData" = true ] ; then
 
     # echo "$migration_dir_2"
     # # Check if migration files exist in the container
-    # if ! docker compose exec db find "$migration_dir_2" -maxdepth 1 -type f -name "*.sql" | grep -q ".sql"; then
-    #     echo "Error: No structure/data migration files found in $MIGRATIONS_DIR. Ensure the directory is correctly mounted."
+    # if ! docker exec -i db find "$MIGRATIONS_DIR" -type f -name "*.sql" | grep -q ".sql"; then
+    #     echo "Error: No migration files found in $MIGRATIONS_DIR. Ensure the directory is correctly mounted."
     #     exit 1
     # fi
 
@@ -107,10 +104,7 @@ if [ "$structAndData" = true ] ; then
                 echo "Applying migration: $BASENAME"
                 echo "$file"
                 # Execute the migration file with error handling
-                # if ! docker compose exec -i adrc-sql psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc -f "$FILE"; then
-                
-                if ! cat $file | docker compose exec -T db psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc; then
-                # if ! cat $file | docker exec -i adrc-sql psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc; then
+                if ! docker compose exec -i db psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc -f "$FILE"; then
                     echo "Failed to apply migration: $BASENAME"
                     MIGRATION_FAILED=1
                     if [ "$continueOnFail" = true ]; then
@@ -120,8 +114,7 @@ if [ "$structAndData" = true ] ; then
                     fi
                 else
                     # Insert migration record
-                    # docker exec -i adrc-sql psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
-                    docker compose exec db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
+                    docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
                     echo "Successfully applied migration: $BASENAME"
                 fi
             fi
