@@ -4,10 +4,12 @@ export default function EntryHover({
   protocolTitle,
   truncatedTitle,
   id,
+  innerCode,
 }: {
   protocolTitle: string;
   truncatedTitle: string;
   id: string;
+  innerCode?: any;
 }) {
   const [isActive, setIsActive] = useState(false);
   const el = document.getElementById(id) || document.body;
@@ -24,6 +26,7 @@ export default function EntryHover({
         >
           {truncatedTitle}
         </span>
+        {innerCode}
       </div>
       {isActive &&
         createPortal(
