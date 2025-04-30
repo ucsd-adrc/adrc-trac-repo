@@ -17,11 +17,11 @@ BEGIN
             veteran = subject_demographic_veteran,
             demographic_race =
             CASE
-                WHEN (src.subject_demographic_race = 'Other') THEN ARRAY_CONSTRUCT(src.subject_demographic_race_additional)
-                ELSE ARRAY_CONSTRUCT(src.subject_demographic_race)
+                WHEN (src.subject_demographic_race = 'Other') THEN ARRAY[CAST(src.subject_demographic_race_additional AS VARCHAR(255))]
+                ELSE ARRAY[CAST(src.subject_demographic_race AS VARCHAR(255))]
             END,
             hispanic = subject_demographic_hispanic,
-            demographic_country_origin = ARRAY_CONSTRUCT(subject_demographic_histanic_country_origin),
+            demographic_country_origin = ARRAY[CAST(subject_demographic_histanic_country_origin AS VARCHAR(255))],
             education_level = subject_demographic_education_level,
             demographic_language_1 = subject_demographic_language_1,
             demographic_language_1_degree = subject_demographic_language_1_degree,
