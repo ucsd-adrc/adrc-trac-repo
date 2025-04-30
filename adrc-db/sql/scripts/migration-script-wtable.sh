@@ -62,7 +62,7 @@ if [ "$structAndData" = true ] ; then
     echo "Checking if the Migration Log table exists in adrc"
 
     # TABLE_EXISTS=$(docker exec -i adrc-sql psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
-    TABLE_EXISTS=$(docker compose exec -T db psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
+    TABLE_EXISTS=$(docker compose exec db psql -U adrc-admin -d adrc -tAc "SELECT to_regclass('adrc.tbl_migrations_log');")
     echo "$TABLE_EXISTS"
 
     if [[ "$TABLE_EXISTS" == "adrc.tbl_migrations_log" ]]; then
@@ -73,23 +73,26 @@ if [ "$structAndData" = true ] ; then
     fi
 
     # Fetch list of applied migrations
-    APPLIED_MIGRATIONS=$(docker compose exec -T db psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log" | tr -d '[:space:]')
+    APPLIED_MIGRATIONS=$(docker compose exec db psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log;" | tr -d '[:space:]')
     # APPLIED_MIGRATIONS=$(docker exec -i adrc-sql psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log" | tr -d '[:space:]')
 
     echo "$APPLIED_MIGRATIONS"
+    echo "applied migrations"
 
-    migration_dir="$script_dir/../migration/$date"
+    # migration_dir="$script_dir/../migration/$date"
     migration_dir="$script_dir/../migration"
+    # migration_dir_2=$(docker compose exec db find / -type d -name migration 2> /dev/null)
 
-    # Check if migration files exist in the container
-    # if ! docker exec -i adrc-sql find "$migration_dir" -maxdepth 1 -type f -name "*.sql" | grep -q ".sql"; then
+    # echo "$migration_dir_2"
+    # # Check if migration files exist in the container
+    # if ! docker compose exec db find "$migration_dir_2" -maxdepth 1 -type f -name "*.sql" | grep -q ".sql"; then
     #     echo "Error: No structure/data migration files found in $MIGRATIONS_DIR. Ensure the directory is correctly mounted."
     #     exit 1
     # fi
 
-    # MIGRATION_FILES=$(docker exec -i adrc-sql find "$migration_dir" -maxdepth 1 -type f -name "*.sql" ! -path "$MIGRATIONS_DIR/init/*")
+    # MIGRATION_FILES=$(docker compose exec db find "$migration_dir_2" -maxdepth 1 -type f -name "*.sql" | grep -q ".sql")
 
-    # echo "$MIGRATION_FILES"
+    echo "$MIGRATION_FILES"
     if [ -d "$migration_dir" ]; then
         # Assumes glob sorts in alphanumerical order
         echo -e "\nData/Structure sql queries started"
@@ -118,7 +121,7 @@ if [ "$structAndData" = true ] ; then
                 else
                     # Insert migration record
                     # docker exec -i adrc-sql psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
-                    docker compose exec -T db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
+                    docker compose exec db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
                     echo "Successfully applied migration: $BASENAME"
                 fi
             fi
