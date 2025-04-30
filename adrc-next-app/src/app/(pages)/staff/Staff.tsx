@@ -111,7 +111,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
   });
 
   return (
-    <div className="flex-co my-5 flex w-full p-5 ">
+    <div className="flex-co my-5 flex w-full p-5 " key={staffData.id}>
       <div className="flex w-full flex-row flex-wrap">
         <div className="mb-2 flex w-full flex-1 flex-col rounded border border-black bg-white p-4 sm:mr-2 lg:w-1/2">
           <div className="flex flex-col gap-6">
@@ -228,6 +228,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   className="gap-7"
                   flipped
                   onChange={changeHandler}
+                  disabledVals={staffData.inactive_date == "" ? [] : ["is_active"]}
                 />
               </div>
             </div>
