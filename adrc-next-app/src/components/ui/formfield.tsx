@@ -39,6 +39,7 @@ export default function FormField({
   min,
   max,
   step,
+  disabledVals,
 }: {
   labelName: string;
   labelPrompt: string;
@@ -66,6 +67,7 @@ export default function FormField({
   min?: string | number;
   max?: string | number;
   step?: string;
+  disabledVals?: string[];
 }): React.JSX.Element {
   const [isOverdue, setIsOverdue] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
@@ -109,7 +111,7 @@ export default function FormField({
           onBlur={onBlur}
           onChange={onChange}
           onKeyDown={onKeyDown}
-          disabled={isReadonlyTab}
+          disabled={disabledVals?.includes(key) || isReadonlyTab}
         />
         <label htmlFor={label}>{label}</label>
       </div>
