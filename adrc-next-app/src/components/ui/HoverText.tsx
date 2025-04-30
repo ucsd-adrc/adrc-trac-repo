@@ -1,13 +1,15 @@
 import { createPortal } from "react-dom";
 import { useState } from "react";
 export default function EntryHover({
-  protocolTitle,
-  truncatedTitle,
+  fullText,
+  truncatedText,
   id,
+  innerCode,
 }: {
-  protocolTitle: string;
-  truncatedTitle: string;
+  fullText: string;
+  truncatedText: string;
   id: string;
+  innerCode?: any;
 }) {
   const [isActive, setIsActive] = useState(false);
   const el = document.getElementById(id) || document.body;
@@ -22,16 +24,17 @@ export default function EntryHover({
           }}
           onMouseOut={() => setIsActive(false)}
         >
-          {truncatedTitle}
+          {truncatedText}
         </span>
+        {innerCode}
       </div>
       {isActive &&
         createPortal(
           <div
-            className="max-w-20 fixed whitespace-normal break-words rounded bg-slate-100 p-2 text-xs text-black text-opacity-95 shadow-sm"
+            className="max-w-20 fixed z-50 whitespace-normal break-words rounded bg-slate-100 p-2 text-xs text-black text-opacity-95 shadow-sm"
             style={{ top: rect.top - 42, left: rect.left - 10 }}
           >
-            {protocolTitle}
+            {fullText}
           </div>,
           document.body,
         )}
