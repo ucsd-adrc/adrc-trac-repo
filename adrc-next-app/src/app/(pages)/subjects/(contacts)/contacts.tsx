@@ -299,20 +299,8 @@ export function PopupWindow({
                       labelName="address_street1"
                       labelPrompt=""
                       placeholder="Street 1"
-                      onBlur={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street1" });
-                            }
-                          : changeHandler
-                      }
-                      onKeyDown={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street1" });
-                            }
-                          : changeHandler
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         setAddressFields((prev: any) => ({ ...prev, address_street1: e.target.value }));
                       }}
@@ -327,20 +315,8 @@ export function PopupWindow({
                       labelName="address_street2"
                       labelPrompt=""
                       placeholder="Street 2"
-                      onBlur={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street2" });
-                            }
-                          : changeHandler
-                      }
-                      onKeyDown={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street2" });
-                            }
-                          : changeHandler
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         setAddressFields((prev: any) => ({ ...prev, address_street2: e.target.value }));
                       }}
@@ -358,20 +334,8 @@ export function PopupWindow({
                         labelName="address_city"
                         labelPrompt=""
                         placeholder="City"
-                        onBlur={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_city" });
-                              }
-                            : changeHandler
-                        }
-                        onKeyDown={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_city" });
-                              }
-                            : changeHandler
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                           setAddressFields((prev: any) => ({ ...prev, address_city: e.target.value }));
                         }}
@@ -388,13 +352,7 @@ export function PopupWindow({
                         labelPrompt={""}
                         defaultValue={currContacts["address_state"]}
                         datalist={COMBO_STATE_ABBREV_ENUM}
-                        onChange={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_state" });
-                              }
-                            : changeHandler
-                        }
+                        onChange={changeHandler}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         className="w-full"
@@ -407,20 +365,8 @@ export function PopupWindow({
                         labelName="address_zip"
                         labelPrompt=""
                         placeholder="Zip"
-                        onBlur={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_zip" });
-                              }
-                            : changeHandler
-                        }
-                        onKeyDown={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_zip" });
-                              }
-                            : changeHandler
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                           setAddressFields((prev: any) => ({ ...prev, address_zip: e.target.value }));
                         }}
