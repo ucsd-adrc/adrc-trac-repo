@@ -81,8 +81,8 @@ if [ "$structAndData" = true ] ; then
     APPLIED_MIGRATIONS=$(docker compose exec db psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log;" | tr -d '[:space:]')
     # APPLIED_MIGRATIONS=$(docker exec -i adrc-sql psql -U adrc-admin -d adrc -t -c "SELECT filename FROM adrc.tbl_migrations_log" | tr -d '[:space:]')
 
-    echo "$APPLIED_MIGRATIONS"
-    echo "applied migrations"
+    # echo "applied migrations"
+    # echo "$APPLIED_MIGRATIONS"
 
     # migration_dir="$script_dir/../migration/$date"
     migration_dir="$script_dir/../migration"
@@ -97,7 +97,7 @@ if [ "$structAndData" = true ] ; then
 
     # MIGRATION_FILES=$(docker compose exec db find "$migration_dir_2" -maxdepth 1 -type f -name "*.sql" | grep -q ".sql")
 
-    echo "$MIGRATION_FILES"
+    # echo "$MIGRATION_FILES"
     if [ -d "$migration_dir" ]; then
         # Assumes glob sorts in alphanumerical order
         echo -e "\nData/Structure sql queries started"
