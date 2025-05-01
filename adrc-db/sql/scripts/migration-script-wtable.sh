@@ -14,6 +14,7 @@
 
 # Parameters
 structAndData=false
+upsertData=false
 continueOnFail=false
 
 # if [ "$#" -gt 0 ] ; then
@@ -37,6 +38,10 @@ while (( "$#" )); do
         ;;
     -structAndData)
         structAndData=true
+        shift
+        ;;
+    -upsertData)
+        upsertData=true
         shift
         ;;
     --) # end argument parsing
@@ -126,7 +131,7 @@ fi
 
 upsert_dir="$script_dir/../migration/migration-scripts"
 
-if [ -d "$upsert_dir" ]; then
+if [ "$upsertData" = true -a -d "$upsert_dir" ]; then
     echo -e "\nUpserting from migration to adrc started"
     for file in $upsert_dir/*.sql; do
         [ -f "$file" ] || continue
