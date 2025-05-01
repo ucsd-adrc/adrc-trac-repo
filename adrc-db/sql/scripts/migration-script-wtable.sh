@@ -61,6 +61,7 @@ done
 
 script_dir=$(dirname "$0")
 exec="$script_dir/run-query.sh -asAdmin"
+sql_cmd="psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc"
 
 # run the explicit changes first, then do upserting?
 if [ "$structAndData" = true ] ; then
@@ -112,10 +113,9 @@ if [ "$structAndData" = true ] ; then
                 echo "Applying migration: $BASENAME"
                 echo "$file"
                 # Execute the migration file with error handling
-                # if ! docker compose exec -i adrc-sql psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc -f "$FILE"; then
-                
-                if ! cat $file | docker compose exec -T db psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc; then
-                # if ! cat $file | docker exec -i adrc-sql psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc; then
+                output=$(cat $file | docker compose exec -i db /bin/bash -c "$sql_cmd" 2>&1)
+                if [[ "$output" == *"ERROR"* ]]; then
+                    echo "$output"
                     echo "Failed to apply migration: $BASENAME"
                     MIGRATION_FAILED=1
                     if [ "$continueOnFail" = true ]; then
@@ -124,9 +124,10 @@ if [ "$structAndData" = true ] ; then
                         exit 1
                     fi
                 else
+                    echo "$output"
+
                     # Insert migration record
-                    # docker exec -i adrc-sql psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
-                    docker compose exec db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
+                    docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
                     echo "Successfully applied migration: $BASENAME"
                 fi
             fi
