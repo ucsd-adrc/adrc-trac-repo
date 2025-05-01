@@ -99,36 +99,47 @@ if [ "$structAndData" = true ] ; then
     if [ -d "$migration_dir" ]; then
         # Assumes glob sorts in alphanumerical order
         echo -e "\nData/Structure sql queries started"
-
-        for file in $migration_dir/*.sql; do
-            [ -f "$file" ] || continue
-            BASENAME=$(basename "$file")
-            echo -e "\n$BASENAME"
-            if echo "$APPLIED_MIGRATIONS" | grep -q "$BASENAME"; then
-                echo "Skipping already applied migration: $BASENAME"
+        for dir in $migration_dir/*; do
+            if [[ -d "$dir" && "$(basename "$dir")" =~ ^[0-9]{4}_[0-9]{2}_[0-9]{2}$ ]]; then
+                echo "Processing directory: $dir"
             else
-                echo "Applying migration: $BASENAME"
-                echo "$file"
-                # Execute the migration file with error handling
-                output=$(cat $file | docker compose exec -i db /bin/bash -c "$sql_cmd" 2>&1)
-                if [[ "$output" == *"ERROR"* ]]; then
-                    echo "$output"
-                    echo "Failed to apply migration: $BASENAME"
-                    MIGRATION_FAILED=1
-                    if [ "$continueOnFail" = true ]; then
-                        echo -e "\n$BASENAME failed, skipped"
-                    else
-                        exit 1
-                    fi
-                else
-                    echo "$output"
-
-                    # Insert migration record
-                    docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
-                    echo "Successfully applied migration: $BASENAME"
-                fi
+                echo "Skipping non-date directory: $dir"
+                continue
             fi
+            for file in $dir/*.sql; do
+                [ -f "$file" ] || continue
+                BASENAME=$(basename "$file")
+                if echo "$APPLIED_MIGRATIONS" | grep -q "$BASENAME"; then
+                    echo "Skipping already applied migration: $BASENAME"
+                else
+                    if [[ "$BASENAME" == *"_db_migration_pg.sql" ]]; then
+                        echo "Applying data migration: $BASENAME"
+                        docker compose exec db psql -c "DROP SCHEMA IF EXISTS migration CASCADE;"
+                    else
+                        echo "Applying structure migration: $BASENAME"
+                    fi
+                    
+                    # Execute the migration file with error handling
+                    output=$(cat $file | docker compose exec -i db /bin/bash -c "$sql_cmd" 2>&1)
+                    if [[ "$output" == *"ERROR"* ]]; then
+                        echo "$output"
+                        echo "Failed to apply migration: $BASENAME"
+                        MIGRATION_FAILED=1
+                        if [ "$continueOnFail" = true ]; then
+                            echo -e "\n$BASENAME failed, skipped"
+                        else
+                            exit 1
+                        fi
+                    else
+                        echo "$output"
 
+                        # Insert migration record
+                        docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
+                        echo "Successfully applied migration: $BASENAME"
+                    fi
+                fi
+
+            done
         done
         echo -e "\nData/Structure sql queries ended"
     fi
