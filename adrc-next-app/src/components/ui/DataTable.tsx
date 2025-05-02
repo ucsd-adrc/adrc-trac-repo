@@ -26,7 +26,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
   columns,
   endpoint,
   editable = false,
-  initialPageSize = 10,
+  initialPageSize = 50,
   defaultData,
   subjectID,
   protocolID,
@@ -109,6 +109,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
       },
       toggleRowEdit: (rowId) => {
         if (usePopup) {
+          setLoading(true);
           setShowPopup(true);
         }
 
@@ -231,14 +232,14 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
     }
   }, [showPopup]);
 
+  //sets loading screen icon
+  const [loading, setLoading] = useState(false);
+
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
-    <div
-      className="flex w-full flex-col justify-between rounded-md border border-black bg-white p-2"
-      style={{ minHeight: `${pageSize * rowHeight + 48 + 34 + 35 + 16}px` }}
-    >
+    <div className="flex max-h-[48vh] w-full flex-col justify-between rounded-md border border-black bg-white p-2 ">
       <Table>
-        <TableHeader>
+        <TableHeader className="sticky top-0 z-10 bg-white">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -390,6 +391,8 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             toggleEdit={table.options.meta!.toggleRowEdit}
             hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
             hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
+            loading={loading}
+            setLoading={setLoading}
           />
         )}
       </div>

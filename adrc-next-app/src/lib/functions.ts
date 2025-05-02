@@ -135,6 +135,7 @@ export async function getDataByID<Data>(
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
+  setIsEnrolled?: React.Dispatch<React.SetStateAction<boolean>>,
 ) {
   // Prepare ID targetting URL
   const paramStr = params ? `?${new URLSearchParams(params)}` : "";
@@ -159,6 +160,7 @@ export async function getDataByID<Data>(
 
   // check for empty list (return default otherwise)
   if (!data.length) {
+    setIsEnrolled?.(false);
     return [defaultData];
   }
 
@@ -177,10 +179,14 @@ export function parseChange(
         return checked;
       case "select-one":
         if (/^\d+$/.test(value)) {
-          return Number(value) >= 0 ? Number(value) : null;
+          return Number(value) > 0 ? Number(value) : null;
+        }
+        if (["T", "F"].includes(value)) {
+          return value === "T" ? 1 : 0;
         }
         return String(value);
       case "number":
+        return value === "" ? null : Number(value);
       case "radio":
         return Number(value);
       case "date":

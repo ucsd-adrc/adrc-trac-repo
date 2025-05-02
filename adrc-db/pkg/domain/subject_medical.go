@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type SubjectMedical struct {
 	ID           int64      `tbl:"tbl_subject_screen" json:"id" validate:"isdefault"`
-	CreateDate   time.Time  `tbl:"tbl_subject_screen" json:"create_date" validate:"omitempty"`
-	CreateBy     NullString `tbl:"tbl_subject_screen" json:"create_by" validate:"omitempty"`
 	SubjectID    int64      `tbl:"tbl_subject_screen" json:"subject_id" validate:"required"`
 	Stroke       NullString `tbl:"tbl_subject_screen" json:"ms_stroke"`
 	StrokeMemo   NullString `tbl:"tbl_subject_screen" json:"ms_stroke_memo"`

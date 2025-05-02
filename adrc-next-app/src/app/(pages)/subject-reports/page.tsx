@@ -25,12 +25,12 @@ export default function SubjectReports() {
     "Beata's Scheduling Query": {
       endpoint: ENDPOINTS.scheduling_beata_qa,
       defaultData: DefaultSchedulingBeataData,
-      text: "Beata's Scheduling Query",
+      text: "Longitudinal Study Scheduling",
     },
     Algorithm: {
       endpoint: ENDPOINTS.beata_algorithm_qa,
       defaultData: DefaultBeataAlgorithm,
-      text: "Algorithm",
+      text: "Longitudinal Visit Summary",
     },
     "Autopsy Consents": {
       endpoint: ENDPOINTS.consent_autopsy_qa,

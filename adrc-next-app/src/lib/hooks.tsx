@@ -115,6 +115,7 @@ export function useCustomComboData<T>({
  * @param endpoint - API endpoint to make data request to
  * @param defaultData - expected defaultData type to expect from endpoint
  * @param params - additional params to send when making data request
+ * @param setLoaded - setter function for a variable that displays loading icon if implemented
  * @returns data
  */
 export function useTableData<Data extends { id: number }>(
@@ -122,6 +123,8 @@ export function useTableData<Data extends { id: number }>(
   endpoint: ValueOf<typeof ENDPOINTS>,
   defaultData: Data,
   params?: Record<string, string>,
+  setLoaded?: React.Dispatch<React.SetStateAction<boolean>>,
+  fetchTrigger?: boolean,
 ): Data[] {
   const [data, setData] = useState<Data[]>([]);
 
@@ -134,13 +137,15 @@ export function useTableData<Data extends { id: number }>(
       // empty results should be displayed as such by tables though
       if (JSON.stringify(responseData) === JSON.stringify([defaultData])) {
         setData([]);
+        setLoaded?.(true);
         return;
       }
 
       // do a deep copy to ensure states track separate references
       setData(responseData);
+      setLoaded?.(true);
     });
-  }, [defaultData, endpoint, id, params]);
+  }, [defaultData, endpoint, id, params, fetchTrigger, setLoaded]);
 
   return data;
 }
@@ -261,22 +266,17 @@ export function usePostHandler<Data extends { id?: number }>(
 
   const postHandler = async (apiData: Data) => {
     try {
-      console.log("POST Request to:", endpoint);
-      console.log("Payload being sent:", apiData);
+      const { id: _, ...datafields } = apiData;
 
       const request = new Request(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(apiData),
+        body: JSON.stringify(datafields),
       });
 
-      console.log("Constructed request:", request);
-
       const response = await fetch(request);
-
-      console.log("Response received:", response);
 
       if (!response.ok) {
         console.error(`${response.status} ${response.statusText} - failed ${request.method} request [${request.body}]`);
@@ -291,8 +291,6 @@ export function usePostHandler<Data extends { id?: number }>(
       }
 
       const responseData = await response.json();
-
-      console.log("Parsed response data:", responseData);
 
       if (responseData?.id) {
         console.log("Response contains valid ID:", responseData.id);

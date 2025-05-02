@@ -24,6 +24,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { useAuthContext } from "@/app/contexts";
 import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 function Header({
   currProtocol,
@@ -218,19 +219,11 @@ function Header({
       staffHeader
     />
   ) : (
-    <div>Loading...</div>
+    <LoadingSpinner />
   );
 }
 
-export default function Protocols({
-  initialIndex,
-  staffList,
-  subjectList,
-}: {
-  initialIndex: number;
-  staffList: StaffData[];
-  subjectList: SubjectData[];
-}) {
+export default function Protocols({ initialIndex }: { initialIndex: number }) {
   const { protocolList, setProtocolList } = useData();
   const [currIndex, setIndexState] = useIndexState(initialIndex, protocolList);
   const [currProtocol, setProtocol] = useState<ProtocolData>(protocolList[currIndex]);
@@ -257,20 +250,14 @@ export default function Protocols({
   }, [currIndex, protocolList, setIsReadonlyTab]);
 
   if (protocolList.length === 0) {
-    return <div>Loading...</div>;
+    return <LoadingSpinner />;
   }
 
   const PROTOCOL_TABS: Record<ALLOWED_PROTOCOL_TABS, () => React.ReactNode> = {
     "": () => <DefaultTab />,
-    "Protocol Info": () => <ProtocolInfo staffList={staffList} key={currProtocol.id} protocolId={currProtocol.id} />,
+    "Protocol Info": () => <ProtocolInfo key={currProtocol.id} protocolId={currProtocol.id} />,
     "Protocol Participants": () => (
-      <ProtocolSubjects
-        protocol_id={currProtocol.id}
-        currProtocol={currProtocol}
-        subjectListFromPage={subjectList}
-        staffList={staffList}
-        key={currProtocol.id}
-      />
+      <ProtocolSubjects protocol_id={currProtocol.id} currProtocol={currProtocol} key={currProtocol.id} />
     ),
   } as const;
 

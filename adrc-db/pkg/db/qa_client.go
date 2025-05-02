@@ -26,6 +26,7 @@ const emailingListEBlastsOKViewname = `qry_emailing_list_eblasts_ok`
 const emailingListEBlastsOKNoLongViewname = `qry_emailing_list_eblasts_ok_no_long`
 const emailingStaffViewname = `qry_emailing_staff`
 const subjectContactsListViewname = `qry_subjects_contacts_list`
+const nursingLabelViewname = `qry_nursing_label`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -301,8 +302,6 @@ var subjectsContactsList = fmt.Sprintf(`
 SELECT
 	adrc_long_id,
 	email_primary,
-	create_date,
-	create_by,
 	subject_id,
 	contact_type,
 	relationship_with_subject,
@@ -352,6 +351,22 @@ func getEmailingListQuery(tableName string) string {
 	return query
 }
 
+var nursingLabelQueryByIDAndYrInStudy = fmt.Sprintf(`
+SELECT
+	subject_id,
+	adrc_long_id,
+	initials,
+	exam_date,
+	yr_in_study,
+	nurse_initials,
+	nurse_id
+FROM
+	%s
+WHERE
+	subject_id = $1 AND
+	yr_in_study = $2
+`, nursingLabelViewname)
+
 type queryClient[T any] struct {
 	DBClient domain.DBAccessor
 }
@@ -385,6 +400,31 @@ func (client queryClient[T]) ReadByID(dest *[]T, id int64) error {
 	}
 
 	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadByID")
+
+	return err
+}
+
+func (client queryClient[T]) ReadByIDAndYrInStudy(dest *[]T, id int64, yr_in_study int64) error {
+	logger.DBLogger.Info("Start", "service", "queryClient", "function", "queryClient.ReadByIDAndYrInStudy")
+
+	var query string
+
+	switch reflect.TypeOf(dest).Elem().Elem() {
+	case reflect.TypeOf(domain.QryNursingLabel{}):
+		query = nursingLabelQueryByIDAndYrInStudy
+	}
+
+	err := client.DBClient.DB().Select(dest, query, id, yr_in_study)
+
+	if err != nil {
+		logger.DBLogger.Error("Error on queryClient.DBClient.DB().Select()", slog.Group(
+			"params",
+			"dest", dest,
+			"query", query,
+			"id", id), "error", err.Error(), "service", "queryClient", "function", "queryClient.ReadByIDAndYrInStudy")
+	}
+
+	logger.DBLogger.Info("Done", "service", "queryClient", "function", "queryClient.ReadByIDAndYrInStudy")
 
 	return err
 }

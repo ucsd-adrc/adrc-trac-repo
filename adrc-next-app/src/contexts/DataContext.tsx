@@ -14,9 +14,9 @@ import { useAuthContext } from "@/app/contexts";
 
 interface DataContextType {
   staffList: StaffData[];
-  setStaffList: (staffList: StaffData[]) => void;
+  setStaffList: Dispatch<SetStateAction<StaffData[]>>;
   subjectList: SubjectData[];
-  setSubjectList: (subjectList: SubjectData[]) => void;
+  setSubjectList: Dispatch<SetStateAction<SubjectData[]>>;
   protocolList: ProtocolData[];
   setProtocolList: Dispatch<SetStateAction<ProtocolData[]>>;
   addProtocol: (protocol: ProtocolData) => void;

@@ -16,14 +16,14 @@ WITH C AS (
 		exam_date,
 		subject_id,
 		uds_yr,
-		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, exam_date ASC ) AS row_num_uds_yr_inc,
+		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY uds_yr ASC, yr_in_study ASC ) AS row_num_uds_yr_inc,
 		ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY 
-						   CASE WHEN exam_date IS NOT NULL 
-						   THEN uds_yr END DESC NULLS LAST, exam_date DESC NULLS LAST) AS row_num_uds_yr_desc
+						   CASE WHEN yr_in_study IS NOT NULL 
+						   THEN uds_yr END DESC NULLS LAST, yr_in_study DESC NULLS LAST) AS row_num_uds_yr_desc
 	FROM
 		adrc.tbl_visits
 	WHERE
-        uds_yr IS NOT NULL
+        uds_yr IS NOT NULL AND exam_date IS NOT NULL
 ), 
 D AS (
 	SELECT A.id, 
@@ -64,10 +64,13 @@ SELECT
     A.demographic_procedure_agree_lumbar_puncture_signed,
     A.wants_diagnosis,
     A.wants_neuropsych,
+	A.wants_biomarker,
     A.feedback_to,
     A.feedback_by_email,
     A.release_records_signed,
     A.release_records_clinician,
+	A.status_change_date,
+	A.changed_uds_status,
     A.subject_status_adrc_xfer,
 		A.subject_status_adrc_xfer_direction,
     A.subject_status_adrc_xfer_name,

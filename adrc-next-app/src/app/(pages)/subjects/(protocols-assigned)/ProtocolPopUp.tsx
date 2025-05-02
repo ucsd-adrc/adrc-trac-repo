@@ -11,8 +11,11 @@ export const ProtocolPopUp: React.FC<{
   rowData: ProtoAssignedData;
   protocolDropdown: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData, protocolDropdown }) => {
-  const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
+}> = ({ changeHandler, rowData, protocolDropdown, rowID }) => {
+  const comboTableNames = useMemo(
+    () => [COMBOS.referral_src, COMBOS.subject_referred_status, COMBOS.referred_reason],
+    [],
+  );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   if (rowData.subject_referred_status_combo === "") {
     rowData.subject_referred_status_combo = "PENDING";
@@ -33,6 +36,7 @@ export const ProtocolPopUp: React.FC<{
               onChange={changeHandler}
               className="flex items-center"
               byID
+              disabled={Boolean(rowID)}
             />
           </div>
           <div className="flex items-center">
@@ -84,13 +88,13 @@ export const ProtocolPopUp: React.FC<{
             />
           </div>
           <div className="flex items-center">
-            <FormField
-              inputType="text"
+            <Dropdown
               labelName="subject_referred_status_reason"
               labelPrompt="Status Reason"
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
-              onBlur={changeHandler}
+              onChange={changeHandler}
+              datalist={COMBO_ENUM_MAP[COMBOS.referred_reason]}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex items-center"
             />

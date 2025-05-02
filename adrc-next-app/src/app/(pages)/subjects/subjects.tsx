@@ -32,6 +32,7 @@ import { DefaultTab } from "@/components/ui/DefaultTab";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogButton } from "@/components/ui/CommunicationsLogButton";
 import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
+import { useData } from "@/contexts/DataContext";
 
 function Header({
   currIndex,
@@ -39,12 +40,14 @@ function Header({
   subjectList,
   setIndex,
   changeHandler,
+  bgColor,
 }: {
   currIndex: number;
   currSubject: SubjectData;
   subjectList: SubjectData[];
   setIndex: Dispatch<SetStateAction<number>>;
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
+  bgColor?: string;
 }) {
   // <datalist> used by <input> for searching by SubjectName
   const subjectDataList = useMemo(
@@ -57,8 +60,8 @@ function Header({
               key={subject.id}
               value={subjectName}
               label={
-                //(subject.long_id ? `[LONGID: ${subject.long_id}]   ` : "") +
-                subject.informant_name ? `[Informant: ${subject.informant_name}]` : ""
+                (subject.adrc_long_id ? `[LONGID: ${subject.adrc_long_id}]   ` : "") +
+                (subject.informant_name ? `[Informant: ${subject.informant_name}]` : "")
               }
             />
           );
@@ -67,7 +70,6 @@ function Header({
     ),
     [subjectList],
   );
-
   //console.log(subjectList);
 
   // handle search for subject name
@@ -100,6 +102,8 @@ function Header({
       }
     }
   };
+
+  const inputStyling = `text-sm outline-none ${currSubject.registry_status == "POST-CONSENT-DIED" ? "bg-red-200 border-2 border-red-500" : ""}`;
 
   const welcomeHeader = (
     <div className="flex flex-col gap-5">
@@ -137,11 +141,12 @@ function Header({
       <div id="subjectName" className="flex gap-1">
         <div id="fnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="first_name"
             labelPrompt="First"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.first_name}
             onBlur={changeHandler}
@@ -150,11 +155,12 @@ function Header({
         </div>
         <div id="mnameCol" className="flex-grow-2 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="middle_name"
             labelPrompt="Middle"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.middle_name}
             onBlur={changeHandler}
@@ -163,11 +169,12 @@ function Header({
         </div>
         <div id="lnameCol" className="flex-grow-3 space-y-1">
           <FormField
+            readOnly
             inputType="text"
             labelName="last_name"
             labelPrompt="Last"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles={inputStyling}
             className="grid gap-1"
             defaultValue={currSubject.last_name}
             onBlur={changeHandler}
@@ -181,11 +188,12 @@ function Header({
             labelName="initials"
             labelPrompt="Initials"
             labelStyles="text-sm"
-            inputStyles="text-sm"
+            inputStyles={inputStyling}
             className="bg- grid gap-1"
             defaultValue={currSubject.initials}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
+            readOnly
           />
         </div>
       </div>
@@ -196,15 +204,15 @@ function Header({
   );
 
   const rightFields = (
-    <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-1 flex-row gap-2">
+    <div className="flex flex-1 flex-row gap-2">
+      <div className="flex flex-1 flex-col gap-3">
         <FormField
           readOnly
           inputType="number"
           labelName="id"
           labelPrompt="Registry Protocol ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.id}
           onBlur={changeHandler}
@@ -212,39 +220,27 @@ function Header({
         />
         <FormField
           readOnly
-          inputType="text"
-          labelName="registry_status"
-          labelPrompt="Registry Protocol Status"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
-          defaultValue={currSubject.registry_status}
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-        <FormField
-          readOnly
-          inputType="date"
-          labelName="registry_date"
-          labelPrompt="RP Status Change Date"
-          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
-          defaultValue={currSubject.registry_date}
-          className="grid flex-1 gap-1"
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <FormField
-          readOnly
           inputType="number"
           labelName="long_id"
           labelPrompt="ADRC Long ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.adrc_long_id}
+          onBlur={changeHandler}
+          onKeyDown={changeHandler}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3">
+        <FormField
+          readOnly
+          inputType="text"
+          labelName="registry_status"
+          labelPrompt="Registry Protocol Status"
+          labelStyles="text-sm whitespace-nowrap rtl:truncate"
+          inputStyles={inputStyling}
+          defaultValue={currSubject.registry_status}
+          className="grid flex-1 gap-1"
           onBlur={changeHandler}
           onKeyDown={changeHandler}
         />
@@ -254,11 +250,24 @@ function Header({
           labelName="long_status"
           labelPrompt="ADRC Long Status"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_status}
           onBlur={changeHandler}
           onKeyDown={changeHandler}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3">
+        <FormField
+          readOnly
+          inputType="date"
+          labelName="registry_date"
+          labelPrompt="RP Status Change Date"
+          labelStyles="text-sm  whitespace-nowrap rtl:truncate"
+          inputStyles={inputStyling}
+          defaultValue={currSubject.registry_date}
+          className="grid flex-1 gap-1"
+          onChange={changeHandler}
         />
         <FormField
           readOnly
@@ -266,11 +275,10 @@ function Header({
           labelName="long_date"
           labelPrompt="ADRC Status Change Date"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
-          inputStyles="text-sm"
+          inputStyles={inputStyling}
           className="grid flex-1 gap-1"
           defaultValue={currSubject.long_date}
-          onBlur={changeHandler}
-          onKeyDown={changeHandler}
+          onChange={changeHandler}
         />
       </div>
     </div>
@@ -283,21 +291,12 @@ function Header({
       welcomeHeader={welcomeHeader}
       dataID={currSubject.id}
       staffHeader
+      bgColor={bgColor}
     />
   );
 }
 
-export function Subjects({
-  subjectlist,
-  stafflist,
-  initialIndex,
-  protocollist,
-}: {
-  subjectlist: SubjectData[];
-  stafflist: StaffData[];
-  initialIndex: number;
-  protocollist: ProtocolData[];
-}) {
+export function Subjects({ subjectlist, initialIndex }: { subjectlist: SubjectData[]; initialIndex: number }) {
   const [subjectList, setSubjectList] = useState(subjectlist);
   const [currIndex, setIndexState] = useIndexState(initialIndex, subjectList);
   const [currSubject, setSubject] = useState<SubjectData>(subjectList[currIndex]);
@@ -306,7 +305,7 @@ export function Subjects({
   // handle setting data
   const handleChange = generateChangeHandler<SubjectData>(
     currSubject,
-    subjectlist,
+    subjectList,
     currIndex,
     ENDPOINTS.subjects,
     (data: SubjectData) => {
@@ -327,18 +326,17 @@ export function Subjects({
     "Medical Hx": () => <Medical subject_id={currSubject.id} key={currSubject.id} />,
     "Cognitive Profile": () => <Cognitive subject_id={currSubject.id} />,
     Registry: () => <Registry subjectID={currSubject.id} key={currSubject.id} />,
-    Longitudinal: () => <Longitudinal subjectID={currSubject.id} staffList={stafflist} key={currSubject.id} />,
-    Procedure: () => <Lab_Testing subject_id={currSubject.id} protocolList={protocollist} staffList={stafflist} />,
+    Longitudinal: () => <Longitudinal subjectID={currSubject.id} key={currSubject.id} />,
+    Procedure: () => <Lab_Testing subject_id={currSubject.id} />,
     "Protocols Assigned": () => (
-      <ProtocolsAssigned
-        subject_id={currSubject.id}
-        currSubject={currSubject}
-        protocolList={protocollist}
-        key={currSubject.id}
-      />
+      <ProtocolsAssigned subject_id={currSubject.id} currSubject={currSubject} key={currSubject.id} />
     ),
-    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} staffList={stafflist} />,
+    Recruitment: () => <Recruitments subjectID={currSubject.id} key={currSubject.id} />,
   } as const;
+
+  const subjectCompleted =
+    currSubject.registry_status == "POST-CONSENT-DIED" || currSubject.long_status == "POST-CONSENT-DIED";
+  const headerColor = subjectCompleted ? "bg-gray-500" : "bg-charcoal";
 
   return (
     <main className="h-screen min-w-[640px]">
@@ -351,6 +349,7 @@ export function Subjects({
           subjectList={subjectList}
           setIndex={setIndexState}
           changeHandler={handleChange}
+          bgColor={headerColor}
         />
         {/* TODO: make the tabs more intuitive */}
         {currSubject.id ? (
@@ -362,6 +361,7 @@ export function Subjects({
             selectionClass="p-5"
             id={currSubject.id}
             page="Participants"
+            bgColor={headerColor}
           />
         ) : (
           ""

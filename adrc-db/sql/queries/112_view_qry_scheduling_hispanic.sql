@@ -1,0 +1,50 @@
+CREATE OR REPLACE VIEW adrc.qry_scheduling_hispanic AS
+SELECT
+    a.id AS subject_rec_id,
+    a.adrc_long_id,
+    a.last_name AS "Partic Last Name",
+    a.first_name AS "Partic First Name",
+    b.street1 AS "Part Address",
+    b.city
+    || ', '
+    || b.state
+    || ' '
+    || b.zip AS "Part City St Zip",
+    b.home AS "Part Phone",
+    e.yr_in_study_nursing AS "Max Yr",
+    e.exam_date AS "Last Seen",
+    e.psych_date AS "Last Psych Date",
+    f.exam_date AS "Initial Visit Dat",
+    date_part('month', f.exam_date) AS "Month",
+    c.ifname || ' ' || c.ilname AS "Inf Name",
+    c.irelation AS "Inf Relat",
+    c.ihome AS "Inf H tel",
+    c.iwork AS "Inf W ph",
+    c.imobile AS "Inf cell",
+    d.nlname AS "NOK Name",
+    d.nrelation AS "NOK Rel",
+    d.nhome AS "NOK H tel",
+    d.nmobile AS "NOK cell",
+    a.dob,
+    extract(YEAR FROM age(current_date, a.dob)) AS "Currentage",
+    55 AS protocol_id,
+    a.subject_status,
+    e.nurse AS "MaxOfNurse"
+FROM
+    adrc.qry_protocol_long_status AS a
+LEFT JOIN adrc.qry_subject_contacts_subjects AS b
+    ON a.id = b.subject_id
+LEFT JOIN adrc.qry_subject_contacts_informants AS c
+    ON a.id = c.subject_rec_id
+LEFT JOIN adrc.qry_subject_contacts_nok AS d
+    ON a.id = d.subject_rec_id
+LEFT JOIN adrc.qry_last_visit AS e
+    ON a.id = e.subject_id
+LEFT JOIN adrc.qry_first_visit AS f
+    ON a.id = f.id
+WHERE
+    (a.adrc_long_id >= 6000) AND (a.adrc_long_id < 9000)
+    AND a.subject_status = 'ENROLLED/CONSENTED'
+ORDER BY
+    date_part('month', f.exam_date)
+;

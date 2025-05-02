@@ -1,5 +1,5 @@
 import React from "react";
-import { DWSData, DefaultDWSData, ProtocolAssignedData, DefaultProtocolAssignedData } from "@/lib/types";
+import { DWSData, DefaultDWSData, ProtocolAssignedData, DefaultDWSProtocolAssignedData } from "@/lib/types";
 import DWS from "@/components/pdfs/DWS";
 import { ENDPOINTS } from "@/app/constants";
 import { ReportButton } from "@/components/Reportbutton/ReportButton";
@@ -18,7 +18,7 @@ export function PrintButton({ subject_id }: { subject_id: number }) {
         {
           key: "protocol",
           url: ENDPOINTS.Protocol_DWS,
-          defaultData: [DefaultProtocolAssignedData], // Specific to ProtocolAssignedData
+          defaultData: [DefaultDWSProtocolAssignedData], // Specific to ProtocolAssignedData
           processResponse: (responseData) => responseData, // Use the entire response
         },
       ]}

@@ -204,7 +204,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
               </div>
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_consent_imaging_con"
+                  labelName="demographic_procedure_agree_consent_imaging_con"
                   labelPrompt="MRI Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
@@ -215,7 +215,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 <FormField
                   className="grid flex-1"
                   inputType="textarea"
-                  labelName="procedure_agree_consent_imaging_note"
+                  labelName="demographic_procedure_agree_consent_imaging_note"
                   rows={1}
                   labelPrompt=""
                   labelStyles="w-[1rem]"
@@ -227,7 +227,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
               </div>
               <div className="flex gap-11">
                 <Dropdown
-                  labelName="procedure_agree_consent_pet_imaging_con"
+                  labelName="demographic_procedure_agree_consent_pet_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
                   datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
@@ -238,7 +238,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                 <FormField
                   className="grid flex-1"
                   inputType="textarea"
-                  labelName="procedure_agree_consent_pet_note"
+                  labelName="demographic_procedure_agree_consent_pet_note"
                   labelPrompt=""
                   labelStyles="w-[1rem]"
                   rows={1}

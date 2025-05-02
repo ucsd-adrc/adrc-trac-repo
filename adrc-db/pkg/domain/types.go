@@ -117,6 +117,13 @@ func (nb NullBool) MarshalJSON() ([]byte, error) {
 }
 
 func (nb *NullBool) UnmarshalJSON(data []byte) error {
+	// detect "null" values immediately
+	if string(data) == "null" {
+		nb.Valid = false
+		nb.Bool = false
+		return nil
+	}
+
 	// try to parse as bool (1/2 allowed forms); early terminate on success
 	if err := json.Unmarshal(data, &nb.Bool); err == nil {
 		nb.Valid = true
@@ -173,7 +180,7 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 		return err
 	}
 
-	if str == "" {
+	if str == "" || str == "null" {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
@@ -210,7 +217,7 @@ func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
 		return err
 	}
 
-	if str == "" {
+	if str == "" || str == "null" {
 		nt.Valid = false
 		nt.Time = time.Time{}
 	} else {
@@ -261,15 +268,21 @@ func (ns NullInt64) MarshalJSON() ([]byte, error) {
 	if ns.Valid {
 		return json.Marshal(ns.Int64)
 	}
-	return json.Marshal(0)
+	return json.Marshal(nil)
 }
 
 func (ns *NullInt64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		ns.Valid = false
+		ns.Int64 = 0
+		return nil
+	}
+
 	var i int64
 	if err := json.Unmarshal(data, &i); err != nil {
 		return err
 	}
-	ns.Valid = (i != 0)
+	ns.Valid = true
 	ns.Int64 = i
 	return nil
 }
@@ -296,7 +309,7 @@ func (na *NullIntArr) UnmarshalJSON(data []byte) error {
 
 	str = string(data)
 
-	if str == "" {
+	if str == "" || str == "null" {
 		na.Valid = false
 		na.Arr = []int64{}
 	} else {
@@ -440,4 +453,35 @@ func (na NullStringArr) Value() (driver.Value, error) {
 
 func NewNullStringArr(a []string) NullStringArr {
 	return NullStringArr{Arr: a, Valid: true}
+}
+
+type NullFloat64 struct {
+	sql.NullFloat64
+}
+
+func (nf NullFloat64) MarshalJSON() ([]byte, error) {
+	if nf.Valid {
+		return json.Marshal(nf.Float64)
+	}
+	return json.Marshal(nil)
+}
+
+func (nf *NullFloat64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		nf.Valid = false
+		nf.Float64 = 0
+		return nil
+	}
+
+	var f float64
+	if err := json.Unmarshal(data, &f); err != nil {
+		return err
+	}
+	nf.Valid = true
+	nf.Float64 = f
+	return nil
+}
+
+func NewNullFloat64(f float64) NullFloat64 {
+	return NullFloat64{sql.NullFloat64{Float64: f, Valid: true}}
 }

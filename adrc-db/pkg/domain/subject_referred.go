@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type SubjectReferred struct {
 	ID                     int64      `tbl:"tbl_subject_referred" json:"id" validate:"isdefault"`
-	CreateDate             time.Time  `tbl:"tbl_subject_referred" json:"create_date" validate:"omitempty"`
-	CreateBy               string     `tbl:"tbl_subject_referred" json:"create_by" validate:"omitempty"`
 	SubjectID              int64      `tbl:"tbl_subject_referred" json:"subject_id" validate:"required"`
 	ProtocolID             NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
 	ProtocolTitle          string     `tbl:"tbl_protocol" json:"title" validate:"omitempty"`

@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -181,7 +180,6 @@ func TestSubjectClient_ReadRange(t *testing.T) {
 }
 
 func TestSubjectClient_Create(t *testing.T) {
-	createBy := "test_SubjectClientCreate"
 	subjectClient := db.NewSubjectClient(testMgr.dbClient)
 
 	tests := []struct {
@@ -190,10 +188,8 @@ func TestSubjectClient_Create(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "Jane Doe (AdrcLongId:71432, CreateDate: 06-20-20 Local)",
+			name: "Jane Doe (AdrcLongId:71432)",
 			subject: domain.Subject{
-				CreateDate: time.Date(2020, 06, 20, 14, 15, 20, 0, time.Local),
-				CreateBy:   createBy,
 				ADRCLongId: 71432,
 				FirstName:  "Jane",
 				LastName:   "Doe",
@@ -203,7 +199,6 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "John Doe ()",
 			subject: domain.Subject{
-				CreateBy:  createBy,
 				FirstName: "John",
 				LastName:  "Doe",
 			},
@@ -212,7 +207,6 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "Jamie Doe (AdrcLongId:71433)",
 			subject: domain.Subject{
-				CreateBy:   createBy,
 				ADRCLongId: 71433,
 				FirstName:  "Jamie",
 				LastName:   "Doe",
@@ -222,7 +216,6 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "invalid AdrcLongId value (-1)",
 			subject: domain.Subject{
-				CreateBy:   createBy,
 				ADRCLongId: -1,
 				FirstName:  "Jeremy",
 				LastName:   "Doe",
@@ -232,7 +225,6 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "duplicate unique AdrcLongId",
 			subject: domain.Subject{
-				CreateBy:   createBy,
 				ADRCLongId: 2,
 				FirstName:  "Jacob",
 				LastName:   "Doe",
@@ -242,7 +234,6 @@ func TestSubjectClient_Create(t *testing.T) {
 		{
 			name: "duplicate unique field combo: (FirstName,LastName) (would not show err due to diff dob)",
 			subject: domain.Subject{
-				CreateBy:  createBy,
 				FirstName: "2",
 				LastName:  "BLANK",
 			},

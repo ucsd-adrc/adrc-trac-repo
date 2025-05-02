@@ -1,0 +1,6 @@
+ALTER TABLE adrc.tbl_subject
+ADD COLUMN demographic_procedure_agree_consent_pet_imaging_comm VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_lumbar_puncture_comment TEXT,
+ADD COLUMN demographic_procedure_agree_lumbar_puncture_date DATE,
+ADD COLUMN demographic_procedure_agree_consent_imaging_comment TEXT,
+ADD COLUMN demographic_procedure_agree_consent_imaging_date DATE;

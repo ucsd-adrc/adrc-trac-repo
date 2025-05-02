@@ -6,8 +6,6 @@ import (
 
 type RecruitmentInfo struct {
 	ID                         int64      `json:"id" validate:"isdefault"`
-	CreateDate                 NullDate   `json:"create_date" validate:"omitempty"`
-	CreateBy                   NullString `json:"create_by" validate:"omitempty"`
 	SubjectID                  int64      `json:"subject_id" validate:"required"`
 	ReferralSourceCombo        string     `json:"referral_source_combo"`
 	ReferralIsNonProfCombo     string     `json:"referral_is_nonprof_combo"`

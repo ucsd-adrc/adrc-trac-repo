@@ -12,6 +12,7 @@ export default function Dropdown({
   placeholder,
   defaultValue = "",
   byID = false,
+  isBool = false,
   onChange,
   alertCheck = true,
   alertMessage,
@@ -24,17 +25,16 @@ export default function Dropdown({
   inputStyles?: HTMLProps<HTMLElement>["className"];
   datalist?: { [key: number]: string };
   placeholder?: string;
-  defaultValue?: string | number | readonly string[];
+  defaultValue?: null | string | number | readonly string[];
   byID?: boolean;
+  isBool?: boolean;
   onChange?: ChangeEventHandler;
   alertCheck?: boolean;
   alertMessage?: string;
   disabled?: boolean;
 }): React.JSX.Element {
-  const updatedValues = byID 
-    ? [...Object.keys(datalist), 0] 
-    : [...Object.values(datalist), ""];
-  const isValid = updatedValues.includes(String(defaultValue));
+  const updatedValues = byID ? [...Object.keys(datalist), 0] : [...Object.values(datalist), ""];
+  const isValid = isBool ? true : updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
   return (
@@ -56,24 +56,24 @@ export default function Dropdown({
           " " +
           ((defaultValue == "" && placeholder == "State") || (defaultValue == "State" && placeholder == "State")
             ? "text-gray-400"
-            : "") + 
-            (!isValid ? "border-red-500 bg-red-200" : "")
+            : "") +
+          (!isValid ? "border-red-500 bg-red-200" : "")
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
-        value={byID ? Number(defaultValue) : defaultValue}
+        value={byID ? Number(defaultValue) : isBool ? (Number(defaultValue) === 1 ? "T" : "F") : defaultValue ?? ""}
         onChange={onChange}
       >
         <option selected={!defaultValue} disabled>
           -- please select an option --
         </option>
         {Object.entries(datalist).map(([id, val], _) => (
-          <option key={id} value={byID ? Number(id) : val}>
+          <option key={id} value={byID ? Number(id) : isBool ? (Number(id) === 1 ? "T" : "F") : val}>
             {val}
           </option>
         ))}
         {!Object.values(datalist).includes(defaultValue as string) && (
-          <option hidden value={byID ? 0 : defaultValue}>
+          <option hidden value={byID ? 0 : defaultValue ?? ""}>
             {defaultValue}
           </option>
         )}

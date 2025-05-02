@@ -9,9 +9,10 @@ export function ImportRedcapButton({ className = "", btnStyle = "" }: { classNam
   async function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
     setIsDisabled(true);
     const promise = fetch(url, { cache: "no-cache" })
-      .then((response) => {
+      .then(async (response) => {
         if (!response?.ok) {
-          throw `Failed to import Redcap records`;
+          const { error } = await response.json();
+          throw `${response.status} - ${error}`;
         } else {
           return response ? response.json() : null;
         }

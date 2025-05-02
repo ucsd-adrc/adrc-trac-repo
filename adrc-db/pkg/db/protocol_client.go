@@ -12,8 +12,6 @@ const protocolTablename = `tbl_protocol`
 const protocolSelectClause = `
 SELECT
 	id,
-	create_date,
-	create_by,
 	(
 		SELECT CONCAT(last_name, ', ', first_name, ' ', middle_name, ' ', credentials)
 		FROM tbl_staff

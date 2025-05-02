@@ -13,8 +13,6 @@ const staffTablename = `tbl_staff`
 var staffQueryByID = fmt.Sprintf(`
 SELECT 
 	A.id,
-	A.create_date,
-	A.create_by,
 	A.first_name,
 	A.middle_name,
 	A.last_name,

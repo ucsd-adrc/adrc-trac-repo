@@ -20,6 +20,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
   const { protocolId } = useProtocolContext();
+  const [fullName, setFullName] = useState<string>();
 
   useEffect(() => {
     if (subjectSelected) {
@@ -29,13 +30,18 @@ export const ProtocolSubjectsPopUp: React.FC<{
       rowData.subject_id = participantData.id;
       rowData.protocol_id = protocolId;
     }
+    setFullName(
+      rowID
+        ? subjectDropdown[rowData.subject_id]
+        : `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim(),
+    );
   }, [subjectSelected, participantData, protocolId, rowData]);
 
-  const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
+  const comboTableNames = useMemo(
+    () => [COMBOS.referral_src, COMBOS.subject_referred_status, COMBOS.referred_reason],
+    [],
+  );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
-  const fullName = rowID
-    ? subjectDropdown[rowData.subject_id]
-    : `${participantData.firstName} ${participantData.middleName ? participantData.middleName + " " : ""}${participantData.lastName}`.trim();
 
   return (
     <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
@@ -52,6 +58,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               defaultValue={fullName}
               className="flex w-fit items-center justify-between"
               readOnly
+              disabled
             />
             <div className="flex items-center">
               <FormField
@@ -85,13 +92,13 @@ export const ProtocolSubjectsPopUp: React.FC<{
               defaultValue={rowData.subject_referred_status_date}
               className="flex w-fit items-center justify-between"
             />
-            <FormField
-              inputType="textarea"
+            <Dropdown
               labelName="subject_referred_status_reason"
               labelPrompt="Status Reason"
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
-              onBlur={changeHandler}
+              onChange={changeHandler}
+              datalist={COMBO_ENUM_MAP[COMBOS.referred_reason]}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex w-fit items-center justify-between"
             />

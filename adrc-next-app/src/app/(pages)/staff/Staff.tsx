@@ -16,9 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CHECK_STAFF_CHARACTERISTICS_MAP, COMBOS, ENDPOINTS } from "@/app/constants";
 import {
-  ComboStaffLocationData,
   ComboStateAbbrevData,
-  DefaultComboStaffLocationData,
   DefaultComboStateAbbrevData,
   DefaultStaffInfoData,
   StaffData,
@@ -31,6 +29,7 @@ import { HeaderComponent } from "@/components/ui/Header";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthContext } from "@/app/contexts";
 import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 function SearchBar({ setIndex, placeholder }: { setIndex: Dispatch<SetStateAction<number>>; placeholder?: string }) {
   const { staffList } = useData();
@@ -103,13 +102,6 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
 
   const ComboTablenames = useMemo(() => [COMBOS.staff_type], []);
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
-
-  const staffLocationEnumMapper = useCallback(({ suite, room }: ComboStaffLocationData) => `${suite} ${room}`, []);
-  const COMBO_STAFF_LOCATION_ENUM = useCustomComboData<ComboStaffLocationData>({
-    tableName: COMBOS.staff_location,
-    defaultComboData: DefaultComboStaffLocationData,
-    comboMapperCallback: staffLocationEnumMapper,
-  });
 
   const stateAbbrevEnumMapper = useCallback(({ abbrev }: ComboStateAbbrevData) => `${abbrev}`, []);
   const COMBO_STATE_ABBREV_ENUM = useCustomComboData<ComboStateAbbrevData>({
@@ -185,16 +177,16 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     onBlur={changeHandler}
                     onKeyDown={changeHandler}
                   />
-                  <Dropdown
+                  <FormField
+                    inputType="text"
                     labelName="staff_location_id"
                     labelPrompt="Suite/Rm"
                     labelStyles="w-[7rem] text-sm"
                     inputStyles="text-sm border shadow-sm"
                     className="flex flex-1"
-                    datalist={COMBO_STAFF_LOCATION_ENUM}
-                    byID
                     defaultValue={staffData.staff_location_id}
-                    onChange={changeHandler}
+                    onBlur={changeHandler}
+                    onKeyDown={changeHandler}
                   />
                 </div>
                 <div className="flex flex-row flex-wrap gap-8">
@@ -217,8 +209,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                     inputStyles="text-sm border shadow-sm"
                     className="flex flex-1"
                     defaultValue={staffData.inactive_date}
-                    onBlur={changeHandler}
-                    onKeyDown={changeHandler}
+                    onChange={changeHandler}
                   />
                 </div>
                 <FormField
@@ -251,8 +242,7 @@ const StaffInfo = ({ staffId }: { staffId: number }) => {
                   inputStyles="text-sm border shadow-sm"
                   className="flex flex-1"
                   defaultValue={staffData.outreach_visit_date}
-                  onBlur={changeHandler}
-                  onKeyDown={changeHandler}
+                  onChange={changeHandler}
                 />
                 <FormField
                   inputType="textarea"
@@ -542,7 +532,7 @@ export default function Staff({ initialIndex }: { initialIndex: number }) {
         {staffList && staffList.length > 0 && currIndex < staffList.length ? (
           <SearchBar key={staffList[currIndex].id} setIndex={setIndex} placeholder="Search" />
         ) : (
-          <div>Loading...</div>
+          <LoadingSpinner />
         )}
         <div>
           <button className="btn btn-padding w-fit text-sm" onClick={addContactHandler}>
@@ -653,7 +643,7 @@ export default function Staff({ initialIndex }: { initialIndex: number }) {
             </section>
           </>
         ) : (
-          <div>Loading staff data...</div>
+          <LoadingSpinner />
         )}
       </div>
     </main>

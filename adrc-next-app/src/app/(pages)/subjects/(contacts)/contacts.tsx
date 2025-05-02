@@ -33,7 +33,6 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     DefaultContactsData,
     ENDPOINTS.contacts,
   );
-  const { setContactsInfo } = useModal();
 
   const updateContacts = (contact_type: string, contact_data: ContactsData) => {
     contacts.current[contact_type] = contact_data;
@@ -69,7 +68,6 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         contacts.current.Informant.valid = false;
       }
 
-      setContactsInfo(contactsInfo);
       setContactsData(contacts.current[contactType]);
     })();
   }, [setContactsData, subjectID, contactsData.agree_contact_for_scheduling_combo]);
@@ -209,7 +207,7 @@ export function PopupWindow({
                 </div>
               </div>
             </div>
-            {state !== "Subject" && (
+            {state !== "Participant" && (
               <div className="flex flex-row">
                 <div className="w-[7rem] text-sm">Name</div>
                 <div className="flex flex-1 flex-row flex-wrap gap-5">
@@ -427,7 +425,7 @@ export function PopupWindow({
                       onChange={changeHandler}
                       inputStyles="w-32 text-sm border border-sm border-shadow"
                       className="flex-2 flex"
-                      byID
+                      isBool
                     />
                   )}
                 </div>
@@ -538,7 +536,7 @@ export function PopupWindow({
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
                     defaultValue={resolveBoolDropdown(currContacts.include_in_email_blasts)}
-                    byID
+                    isBool
                   />
                 </div>
                 <div className="mb-4 flex flex-1 flex-row gap-5">
@@ -562,7 +560,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
-                    byID
+                    isBool
                   />
                 </div>
                 <div className="flex flex-1 flex-row gap-5">
@@ -586,7 +584,7 @@ export function PopupWindow({
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex-2 flex"
-                    byID
+                    isBool
                   />
                 </div>
               </div>

@@ -218,7 +218,7 @@ func TestStaffHandler_PatchStaff(t *testing.T) {
 			name:     "[5 null int conv check] id:1 (staff_location_id => null): success",
 			id:       1,
 			payload:  map[string]interface{}{"staff_location_id": nil},
-			expected: map[string]interface{}{"staff_location_id": domain.NewNullInt64(0)},
+			expected: map[string]interface{}{"staff_location_id": domain.NullInt64{NullInt64: sql.NullInt64{Int64: 0, Valid: false}}},
 			wantErr:  false,
 		},
 	}

@@ -1,6 +1,6 @@
 "use client";
 import React, { ReactNode } from "react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { MRIPopUp } from "./MRIPopUp";
 import { LPPopUp } from "./LPPopUp";
 import { PETPopUp } from "./PETPopUp";
@@ -26,22 +26,46 @@ import { useTableData, useComboData, useMissingLabRecordsMap } from "@/lib/hooks
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
+import { useData } from "@/contexts/DataContext";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function Lab_Testing({
-  subject_id,
-  protocolList,
-  staffList,
-}: {
-  subject_id: number;
-  protocolList: ProtocolData[];
-  staffList: StaffData[];
-}) {
-  const mriTableData = useTableData<LabMriData>(subject_id, ENDPOINTS.subject_lab_mri, DefaultLabMriData);
-  const lpTableData = useTableData<LabLpData>(subject_id, ENDPOINTS.subject_lab_lp, DefaultLabLpData);
-  const petTableData = useTableData<LabPetData>(subject_id, ENDPOINTS.subject_lab_pet, DefaultLabPetData);
-  const pwvTableData = useTableData<LabPwvData>(subject_id, ENDPOINTS.subject_lab_pwv, DefaultLabPwvData);
+export function Lab_Testing({ subject_id }: { subject_id: number }) {
+  const [mriReady, setMriReady] = useState(false);
+  const [lpReady, setLpReady] = useState(false);
+  const [petReady, setPETReady] = useState(false);
+  const [pwvReady, setPwvReady] = useState(false);
+  const mriTableData = useTableData<LabMriData>(
+    subject_id,
+    ENDPOINTS.subject_lab_mri,
+    DefaultLabMriData,
+    undefined,
+    setMriReady,
+  );
+  const lpTableData = useTableData<LabLpData>(
+    subject_id,
+    ENDPOINTS.subject_lab_lp,
+    DefaultLabLpData,
+    undefined,
+    setLpReady,
+  );
+  const petTableData = useTableData<LabPetData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pet,
+    DefaultLabPetData,
+    undefined,
+    setPETReady,
+  );
+  const pwvTableData = useTableData<LabPwvData>(
+    subject_id,
+    ENDPOINTS.subject_lab_pwv,
+    DefaultLabPwvData,
+    undefined,
+    setPwvReady,
+  );
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
+
+  const { staffList, protocolList } = useData();
 
   // get protocol list
   const protocolSearchList = useMemo(
@@ -90,7 +114,7 @@ export function Lab_Testing({
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
-  return (
+  return mriReady && lpReady && petReady && pwvReady ? (
     <div className="space-y-10 p-4">
       <TableWrapper
         procedureType="MRI"
@@ -104,7 +128,6 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList,
           })}
-          initialPageSize={5}
           subjectID={subject_id}
           defaultData={DefaultLabMriData}
           editable={true}
@@ -127,7 +150,6 @@ export function Lab_Testing({
             protocol_list: protocolSearchList,
             clinician_list: clinicianSearchList,
           })}
-          initialPageSize={5}
           subjectID={subject_id}
           defaultData={DefaultLabLpData}
           editable={true}
@@ -150,7 +172,6 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList,
           })}
-          initialPageSize={5}
           subjectID={subject_id}
           defaultData={DefaultLabPetData}
           editable={true}
@@ -173,7 +194,6 @@ export function Lab_Testing({
             ...ENUM_COMBOS,
             protocol_list: protocolSearchList,
           })}
-          initialPageSize={5}
           subjectID={subject_id}
           defaultData={DefaultLabPwvData}
           editable={true}
@@ -183,6 +203,8 @@ export function Lab_Testing({
         />
       </TableWrapper>
     </div>
+  ) : (
+    <LoadingSpinner />
   );
 }
 

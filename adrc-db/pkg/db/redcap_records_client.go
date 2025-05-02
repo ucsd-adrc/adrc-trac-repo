@@ -29,6 +29,7 @@ SELECT
     Record.subject_id,
     Record.last_modified,
     Recruitment.referral_source_combo,
+	Recruitment.referral_comments,
     Referred1.subject_referred_status_combo AS status,
     Record.newsletter,
     Record.newsletter_email,
@@ -58,6 +59,7 @@ SELECT
 	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
     Record.consent_phone_partner,
     Medical.ms_dementia_dx,
+	Visit.contact_memory_prob AS ms_dementia_decline_dx,
     Medical.ms_dementia_dx_memo,
     Subject.demographic_procedure_agree_consent_imaging_con AS metal_pacemaker,
 	Subject.demographic_procedure_agree_consent_imaging_note AS metal_pacemaker_note,
@@ -71,8 +73,9 @@ SELECT
 	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
     Referred2.subject_referred_status_combo AS participate_oos,
     Subject.demographic_procedure_agree_experimental_medication,
-    Subject.demographic_procedure_agree_consent_imaging_con,
-    Subject.demographic_procedure_agree_lumbar_puncture_con,
+    Subject.demographic_procedure_agree_consent_imaging,
+    Subject.demographic_procedure_agree_lumbar_puncture,
+	Subject.demographic_procedure_agree_consent_pet_imaging,
     Subject.demographic_procedure_agree_consent_pet_imaging_con,
 	Subject.demographic_procedure_agree_consent_pet_note,
     Subject.demographic_procedure_consent_autopsy,
@@ -84,9 +87,10 @@ FROM
 	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Subject') Contact1 ON Record.subject_id = Contact1.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Informant') Contact2 ON Record.subject_id = Contact2.subject_id
 	LEFT JOIN %s Medical ON Record.subject_id = Medical.subject_id
+	LEFT JOIN %s Visit ON Record.subject_id = Visit.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 346) Referred1 ON Record.subject_id = Referred1.subject_id
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Record.subject_id = Referred2.subject_id
-`, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, subjectReferredTablename, subjectReferredTablename)
+`, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, visitsTablename, subjectReferredTablename, subjectReferredTablename)
 
 var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1\nORDER BY Record.record_id\nLIMIT 1", redcapRecordsQueryAllFromTables)
 
@@ -597,12 +601,10 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		// Prepare procedure notes
 		if record.MetalPacemaker.String == "Yes" {
 			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
-			record.MriScan = domain.NewNullString("Yes")
 			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
 		}
 		if record.BloodThinner.String == "Yes" {
 			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
-			record.LumbarPuncture = domain.NewNullString("Yes")
 			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
 		}
 
@@ -612,11 +614,15 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			informantInfoProcNotes.Status = domain.NewNullString("Pending")
 		}
 
+		// Prepare dementia decline dx
+		informantInfoProcNotes.AlzDecline = record.AlzDecline
+
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
+			visitsTablename:          {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
 			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting informant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
@@ -666,7 +672,8 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare referral_source_combo value
 		if record.ReferralSource.String == "Other (specify)" {
-			record.ReferralSource = domain.NewNullString(fmt.Sprintf("OTHER - %s", record.ReferralSourceOther.String))
+			record.ReferralSource = domain.NewNullString("Other")
+			record.ReferralComment = domain.NewNullString(record.ReferralSourceOther.String + "; " + dbRecord.ReferralComment.String)
 		}
 
 		// Insert record into redcap table

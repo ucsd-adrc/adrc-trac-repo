@@ -17,8 +17,9 @@ import { useEffect, useMemo } from "react";
 import { getDataByID, getClinicianName } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
+import { useData } from "@/contexts/DataContext";
 
-export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; staffList: StaffData[] }) {
+export function ProtocolInfo({ protocolId }: { protocolId: number }) {
   const [protocolInfoData, setProtocolInfoData, changeHandler] = useChangeHandler<ProtocolInfoData>(
     DefaultProtocolInfoData,
     ENDPOINTS.protocol_info,
@@ -38,6 +39,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
     })();
   }, [protocolId, setProtocolInfoData]);
 
+  const { staffList } = useData();
   const staffSearchList = useMemo(
     () =>
       staffList
@@ -58,7 +60,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
   const COMBO_ENUM_MAP = useComboData(ComboTablenames);
 
   return (
-    <section className="w-full space-y-2">
+    <section className="w-full space-y-2" key={protocolInfoData.id}>
       <div className="w-full rounded-md border border-black bg-white p-4">
         <div className="text-base font-bold">Protocol Info</div>
         <div className="flex flex-col flex-wrap gap-5 pb-5 pt-3">
@@ -128,9 +130,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 className="flex flex-1"
                 inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_start_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="date"
@@ -140,9 +140,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 className="flex flex-1"
                 inputStyles="text-sm border shadow-sm w-28"
                 defaultValue={protocolInfoData.funding_end_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
             </div>
             <FormField
@@ -166,9 +164,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               labelStyles="w-[8rem] text-sm"
               inputStyles="text-sm border shadow-sm w-52"
               defaultValue={protocolInfoData.start_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
             />
             <FormField
               inputType="date"
@@ -178,9 +174,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
               inputStyles="text-sm border shadow-sm w-52"
               className="flex-2 flex"
               defaultValue={protocolInfoData.end_date}
-              onBlur={changeHandler}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
             />
           </div>
         </div>
@@ -191,51 +185,45 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
           <div className="flex flex-row flex-wrap gap-5">
             <FormField
               inputType="text"
-              labelName="ucsd_IRB_key"
+              labelName="ucsd_irb_key"
               labelPrompt="IRB Approval #"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_key}
+              defaultValue={protocolInfoData.ucsd_irb_key}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
               className="flex flex-1"
             />
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_expire_date"
+              labelName="ucsd_irb_expire_date"
               labelPrompt="IRB Expires On:"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_expire_date}
-              onBlur={changeHandler}
+              defaultValue={protocolInfoData.ucsd_irb_expire_date}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
           </div>
           <div className="flex flex-row flex-wrap gap-5">
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_submit_date"
+              labelName="ucsd_irb_initial_approval_date"
               labelPrompt="Initial IRB Approval Date"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_initial_approval_date}
-              onBlur={changeHandler}
+              defaultValue={protocolInfoData.ucsd_irb_initial_approval_date}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
             <FormField
               inputType="date"
-              labelName="ucsd_IRB_approval_date"
+              labelName="ucsd_irb_current_approval_date"
               labelPrompt="Current IRB Approval Date"
               labelStyles="w-[12rem] text-sm"
               inputStyles="text-sm border shadow-sm"
-              defaultValue={protocolInfoData.ucsd_IRB_current_approval_date}
-              onBlur={changeHandler}
+              defaultValue={protocolInfoData.ucsd_irb_current_approval_date}
               onChange={changeHandler}
-              onKeyDown={changeHandler}
               className="flex flex-1"
             />
           </div>
@@ -251,9 +239,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 className="flex flex-1"
                 inputStyles="w-14 text-sm border shadow-sm"
                 defaultValue={protocolInfoData.enrollment_start_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="date"
@@ -263,9 +249,7 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
                 className="flex flex-1"
                 inputStyles="w-14 text-sm border shadow-sm"
                 defaultValue={protocolInfoData.enrollment_end_date}
-                onBlur={changeHandler}
                 onChange={changeHandler}
-                onKeyDown={changeHandler}
               />
               <FormField
                 inputType="number"
@@ -287,8 +271,9 @@ export function ProtocolInfo({ protocolId, staffList }: { protocolId: number; st
           <div className="text-base font-bold">Types of Participants Being Recruited:</div>
           <div className="flex flex-col gap-5  pt-3">
             <FormField
+              key={String(protocolInfoData.adrc_enroll_is_necessary)}
               inputType="radio"
-              labelName="longEnrollmentReq"
+              labelName="adrc_enroll_is_necessary"
               labelPrompt="ADRC Longitudinal Enrollment Necessary (well-characterized)?"
               labelStyles="w-[28rem] text-sm"
               inputStyles="text-sm"

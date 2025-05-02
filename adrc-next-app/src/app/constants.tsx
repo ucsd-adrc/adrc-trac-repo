@@ -59,6 +59,7 @@ export const ENDPOINTS = {
   subject_contacts_list: `${API_BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${API_BASE_URL}/qry_mailing_list`,
   mailing_list_hispanic: `${API_BASE_URL}/qry_mailing_list_hispanic`,
+  nursing_label: `${API_BASE_URL}/qry_nursing_label`,
   redcap: `${API_BASE_URL}/redcap_records`,
 } as const;
 
@@ -99,7 +100,6 @@ export const COMBOS = {
   staff_type: "combo_staff_type",
   visits_comp_made: "combo_accepted_rejected",
   salutation: "combo_salutation",
-  staff_location: "combo_staff_location",
   language_contact_type: "combo_subject_contact_type",
   source_protocol: "combo_source_protocol",
   subject_language: "combo_subject_language",
@@ -117,6 +117,8 @@ export const COMBOS = {
   outcome_email: "combo_communications_log_outcome_email",
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
+  referred_reason: "combo_referred_reason",
+  uds_new_status: "combo_uds_new_status",
 } as const;
 
 export const MAIN_PAGES = {
@@ -327,22 +329,22 @@ export const CHECK_STAFF_CHARACTERISTICS_MAP = ({
 });
 
 export const CHECK_STATUS_REGISTRY_MAP = ({
-  is_homebound,
-  is_notransportation,
-  is_agree_to_release_address,
+  consents_homebound,
+  demographic_access_to_transportation,
+  demographic_agree_to_release_address_to_driver,
 }: {
-  is_homebound: boolean;
-  is_notransportation: boolean;
-  is_agree_to_release_address: boolean;
+  consents_homebound: boolean;
+  demographic_access_to_transportation: boolean;
+  demographic_agree_to_release_address_to_driver: boolean;
 }) => ({
-  is_homebound: { label: "Homebound", checked: is_homebound },
-  is_notransportation: {
+  consents_homebound: { label: "Homebound", checked: consents_homebound },
+  demographic_access_to_transportation: {
     label: "No Transportation",
-    checked: is_notransportation,
+    checked: demographic_access_to_transportation,
   },
-  is_agree_to_release_address: {
+  demographic_agree_to_release_address_to_driver: {
     label: "Agree to release address to driver",
-    checked: is_agree_to_release_address,
+    checked: demographic_agree_to_release_address_to_driver,
   },
 });
 
@@ -448,27 +450,6 @@ export const REPORT_BUTTONS_MAILING = {
 export const REPORT_QA = {
   "Procedure Compliance": "/subject-reports/procedure-compliance",
 } as const;
-
-export const ENUM_CONTACT_RELATIONSHIP = {
-  0: "",
-  1: "Partner",
-  2: "Sibling",
-  3: "Other NON RELATIVE",
-  4: "Child",
-  5: "Other relative",
-  6: "Ex-spouse",
-  7: "Parent",
-  8: "Spouse",
-  9: "In-law",
-} as const;
-
-export const ENUM_CONTACTS_SALUTATION = {
-  0: "",
-  1: "Mr.",
-  2: "Mrs.",
-  3: "Ms.",
-  4: "Dr.",
-};
 
 export const REG_CHECKS = {
   t_moca: "^(1?\\d|2[012])$",

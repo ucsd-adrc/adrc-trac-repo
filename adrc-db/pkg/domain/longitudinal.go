@@ -15,6 +15,7 @@ type Longitudinal struct {
 	Demographic_procedure_agree_lumbar_puncture_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
 	Wants_diagnosis                                    NullString `tbl:"tbl_subject" json:"wants_diagnosis"`
 	Wants_neuropsych                                   NullString `tbl:"tbl_subject" json:"wants_neuropsych"`
+	Wants_biomarker                                    NullString `tbl:"tbl_subject" json:"wants_biomarker"`
 	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
 	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
 	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
@@ -22,6 +23,8 @@ type Longitudinal struct {
 	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
 	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
 	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
+	Status_change_date                                 NullDate   `tbl:"tbl_subject" json:"status_change_date" validate:"omitempty"`
+	Changed_uds_status                                 NullString `tbl:"tbl_subject" json:"changed_uds_status"`
 	Subject_status_adrc_xfer                           NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
 	Subject_status_adrc_xfer_dir                       NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_direction"`
 	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`

@@ -7,6 +7,7 @@ import React from "react";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { usePopupContext } from "@/contexts/PopupContext";
 import { useData } from "@/contexts/DataContext";
+import { toast } from "sonner";
 
 export function PopUp({
   togglePopup,
@@ -21,6 +22,8 @@ export function PopUp({
   toggleEdit,
   hasRequiredFields,
   hasDateTimeLocal,
+  loading,
+  setLoading,
 }: {
   togglePopup: (show: boolean) => void;
   setLocalData: (rowData: any) => void;
@@ -34,6 +37,8 @@ export function PopUp({
   toggleEdit?: (rowId: string) => void;
   hasRequiredFields?: boolean;
   hasDateTimeLocal?: boolean;
+  loading: boolean;
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   type RData = typeof defaultData;
 
@@ -41,6 +46,7 @@ export function PopUp({
   const { participantData, setParticipantData } = useParticipant();
   const { subjectSelected, setSubjectSelected } = usePopupContext();
   const { staffList, setStaffList } = useData();
+  //const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (rowID && !defaultData.score) {
@@ -58,15 +64,18 @@ export function PopUp({
         .catch((err) => console.error(err))
         .then((res) => {
           if (!res?.ok) {
+            setLoading(false);
             console.error(
               `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
             );
           } else {
+            setLoading(false);
             console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
           }
           return res ? res.json() : null;
         })
         .then((res_data) => {
+          setLoading(false);
           const matchedScore = res_data.data.find((score: any) => score.id === rowID);
           if (matchedScore) {
             // Update rowData with matched score
@@ -116,13 +125,12 @@ export function PopUp({
     });
 
     // push changes to db using passed in endpoint's PATCH handler
-    fetch(request)
-      .catch((err) => console.error(err))
+    const promise = fetch(request)
       .then((res) => {
         if (!res?.ok) {
-          console.error(
-            `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`,
-          );
+          const err = `${res?.status ?? "NO STATUS"} ${res?.statusText ?? "NO STATUS TEXT"} - failed ${request.method} request [${request.body}]`;
+          console.error(err);
+          throw err;
         } else {
           console.log(`${res?.status} ${res?.statusText} - successful ${request.method} request [${request.body}]`);
         }
@@ -139,7 +147,17 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
+        return `Successful`;
+      })
+      .catch((err) => {
+        throw err;
       });
+
+    toast.promise(promise, {
+      loading: "Loading...",
+      success: (msg) => msg,
+      error: (msg) => msg,
+    });
 
     if (toggleEdit !== undefined && rowID) {
       toggleEdit(rowID.toString());
@@ -147,45 +165,59 @@ export function PopUp({
     // Close the popup
     togglePopup(false);
   };
+
   const cancel = () => {
     if (toggleEdit !== undefined && rowID) {
       toggleEdit(rowID.toString());
     }
+
+    setSubjectSelected(false);
     // Close the popup
     togglePopup(false);
   };
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center overflow-y-auto backdrop-brightness-50">
-      <div className="mt-20 max-h-screen">
-        <div className="flex flex-col rounded-md bg-[#DCD2B4] p-4">
-          <div className="align-center relative flex flex-row justify-center">
-            <div className="py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
-            <button title="close" className="l-36 absolute right-0 self-start rounded-3xl text-black" onClick={cancel}>
-              <XMarkIcon className="h-8" />
-            </button>
-          </div>
-          {component == null ? (
-            <div>
-              <h4> *Customized Component Here* </h4>
+    <>
+      {/* {loading && <LoadingSpinner />} */}
+      <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center overflow-y-auto backdrop-brightness-50">
+        {loading ? (
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-white border-t-transparent" />
+        ) : (
+          <div className="mt-20 max-h-screen">
+            <div className="flex flex-col rounded-md bg-[#DCD2B4] p-4">
+              <div className="align-center relative flex flex-row justify-center">
+                <div className="py-3 text-lg font-bold">Enter data for visit and push SUBMIT </div>
+                <button
+                  title="close"
+                  className="l-36 absolute right-0 self-start rounded-3xl text-black"
+                  onClick={cancel}
+                >
+                  <XMarkIcon className="h-8" />
+                </button>
+              </div>
+              {component == null ? (
+                <div>
+                  <h4> *Customized Component Here* </h4>
+                </div>
+              ) : (
+                React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
+              )}
+              <div className="align-center relative flex flex-row justify-center">
+                <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
+              </div>
+              <div className="align-center relative flex flex-row justify-center">
+                <button
+                  title="close"
+                  className="tn btn-padding h-1/6 w-1/3 rounded-3xl bg-black text-white"
+                  onClick={handleSave}
+                >
+                  SUBMIT
+                </button>
+              </div>
             </div>
-          ) : (
-            React.createElement(component, { changeHandler, rowData, rowID, ...componentParams })
-          )}
-          <div className="align-center relative flex flex-row justify-center">
-            <div className="py-3 text-sm">NOTE: Data will automatically be added into row by date</div>
           </div>
-          <div className="align-center relative flex flex-row justify-center">
-            <button
-              title="close"
-              className="tn btn-padding h-1/6 w-1/3 rounded-3xl bg-black text-white"
-              onClick={handleSave}
-            >
-              SUBMIT
-            </button>
-          </div>
-        </div>
+        )}
       </div>
-    </div>
+    </>
   );
 }

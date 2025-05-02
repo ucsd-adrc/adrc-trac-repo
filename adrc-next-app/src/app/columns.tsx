@@ -18,10 +18,12 @@ import {
 import { getClinicianName } from "@/lib/functions";
 import { Tooltip } from "react-tooltip";
 import { formatPhoneNumber } from "@/lib/utils";
+import EntryHover from "@/components/ui/HoverText";
+import { LabelsPDFButton } from "./(pages)/subjects/(longitudinal)/labelsPDF";
 
 const dropdownStyle = "w-32 overflow-ellipsis";
 
-function formatDate(dateString: string): string {
+export function formatDate(dateString: string): string {
   const date = new Date(dateString);
   if (isNaN(date.getTime())) {
     return "";
@@ -143,21 +145,20 @@ export function ProtocolAssignedColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       accessorFn: (row) => {
-        const protocolTitle = protocolTitleSearchList[row.protocol_id];
-        return protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
+        return protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
-        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id];
-        const truncatedTitle = protocolTitle.length > 20 ? `${protocolTitle.slice(0, 20)}...` : protocolTitle;
+        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
+        const truncatedTitle = protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
         return (
-          <div className="group relative inline-block">
-            <span className="cursor-pointer">{truncatedTitle}</span>
-            <div className="bottom pointer-events-none absolute mb-1 hidden group-hover:block">
-              <div className="max-w-xl whitespace-normal break-words rounded bg-charcoal p-2 text-sm text-white text-opacity-95 shadow-lg">
-                {protocolTitle}
-              </div>
-            </div>
-          </div>
+          <>
+            <EntryHover
+              protocolTitle={protocolTitle}
+              truncatedTitle={truncatedTitle}
+              id={String(info.row.original.id)}
+            />
+          </>
         );
       },
     },
@@ -196,12 +197,12 @@ export function ProtocolAssignedColumns({
       },
     },
     {
-      accessorKey: "subject_referred_status_reason",
-      header: "Status Reason",
-    },
-    {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "textarea",
+      },
     },
     {
       accessorKey: "protocol_key",
@@ -682,29 +683,50 @@ export function VisitsColumns({
       header: "Note",
     },
     {
-      accessorKey: "diagnosis_call_made",
-      header: "Diagnosis Call Made",
+      accessorKey: "diagnosis_call_date",
+      header: "Diagnosis Call Date",
+      accessorFn: (row) => formatDate(row.diagnosis_call_date),
+    },
+    {
+      accessorKey: "diagnosis_call_clinician",
+      header: "Diagnosis Call Clinician",
     },
     {
       accessorKey: "diagnosis_call_note",
       header: "Diagnosis Call Note",
     },
     {
-      accessorKey: "diagnosis_letter_sent",
-      header: "Diagnosis Letter Sent",
+      accessorKey: "diagnosis_letter_send_date",
+      header: "Diagnosis Letter Send Date",
+      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
     },
     {
-      accessorKey: "feedback_letter_sent",
-      header: "Feedback Letter Sent",
+      accessorKey: "feedback_letter_send_date",
+      header: "Feedback Letter Send Date",
+      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
     },
     {
-      accessorKey: "apt_letter_sent",
-      header: "Appointment Letter Sent",
+      accessorKey: "apt_letter_send_date",
+      header: "Appointment Letter Send Date",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
+    },
+    {
+      accessorKey: "Label",
+      header: "Label",
+      accessorFn: (row) => formatDate(row.apt_letter_send_date),
+      cell: LabelsPDFButton,
     },
     {
       accessorKey: "visit_transportation_provided",
       header: "Transportation Provided",
-      cell: ({ row }) => <input type="checkbox" checked={row.original.visit_transportation_provided} disabled />,
+      cell: ({ row }) => (
+        <input
+          title="visit_transportation_provided"
+          type="checkbox"
+          checked={row.original.visit_transportation_provided}
+          disabled
+        />
+      ),
     },
     {
       accessorKey: "compensation_made",
@@ -717,6 +739,15 @@ export function VisitsColumns({
   ];
 }
 
+export const sourceProtocolMap: Record<number, string> = {
+  0: " ",
+  1: "Memory screening",
+  2: "Outside medical records",
+  3: "Self-report/interviewer impression",
+  4: "Affiliated study",
+  5: "Annual registry refresh",
+};
+
 export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
   return [
     {
@@ -726,9 +757,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "visit_date",
       header: "Date",
-      meta: {
-        inputType: "date",
-      },
+      accessorFn: (row) => formatDate(row.visit_date),
     },
     {
       accessorKey: "contact_memory_prob",

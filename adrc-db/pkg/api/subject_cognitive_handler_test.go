@@ -7,7 +7,6 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"testing"
-	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/api"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
@@ -18,52 +17,40 @@ const createBySubjectCognitive = "test_SubjectCognitiveHandler"
 
 var initSubjectCognitives = []domain.SubjectCognitive{
 	{
-		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
-		Moca:                     		domain.NewNullInt64(22),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2022"),
+		Moca:                         domain.NewNullInt64(22),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 	{
-		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
-		Moca:                     		domain.NewNullInt64(21),
-		Ms_brainscan:              		domain.NewNullString("No"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2021"),
+		Moca:                         domain.NewNullInt64(21),
+		Ms_brainscan:                 domain.NewNullString("No"),
 	},
 	{
-		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
-		Moca:                     		domain.NewNullInt64(25),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		Contact_memory_prob_onset_yr: domain.NewNullString("2020"),
+		Moca:                         domain.NewNullInt64(25),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 }
 
 var expectedSubjectCognitives = []domain.SubjectCognitive{
 	{
-		ID:                       		1,
-		CreateDate:               		time.Date(2020, 06, 20, 14, 15, 20, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2022"),
-		Moca:                     		domain.NewNullInt64(22),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		ID:                           1,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2022"),
+		Moca:                         domain.NewNullInt64(22),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 	{
-		ID:                       		2,
-		CreateDate:               		time.Date(2021, 02, 21, 13, 13, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2021"),
-		Moca:                     		domain.NewNullInt64(21),
-		Ms_brainscan:              		domain.NewNullString("No"),
+		ID:                           2,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2021"),
+		Moca:                         domain.NewNullInt64(21),
+		Ms_brainscan:                 domain.NewNullString("No"),
 	},
 	{
-		ID:                       		3,
-		CreateDate:               		time.Date(2022, 04, 15, 13, 17, 21, 0, time.UTC),
-		CreateBy:                 		domain.NewNullString(createBySubjectCognitive),
-		Contact_memory_prob_onset_yr: 	domain.NewNullString("2020"),
-		Moca:                     		domain.NewNullInt64(25),
-		Ms_brainscan:              		domain.NewNullString("Yes"),
+		ID:                           3,
+		Contact_memory_prob_onset_yr: domain.NewNullString("2020"),
+		Moca:                         domain.NewNullInt64(25),
+		Ms_brainscan:                 domain.NewNullString("Yes"),
 	},
 }
 
@@ -132,6 +119,34 @@ func TestSubjectCognitiveHandler_GetSubjectCognitive(t *testing.T) {
 			rec:            httptest.NewRecorder(),
 			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/0", nil), map[string]string{"id": "0"}),
 			expectedBody:   generateExpectedSubjectCognitiveBody(client, 0, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_INT_NOT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/2411", nil), map[string]string{"id": "2411"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 2411, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_INT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/630", nil), map[string]string{"id": "630"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 630, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_FLOAT_NOT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/19", nil), map[string]string{"id": "19"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 19, t),
+			expectedHeader: jsonHeader,
+		},
+		{
+			name:           "OK_FLOAT_NULL",
+			rec:            httptest.NewRecorder(),
+			req:            AddChiUrlParams(httptest.NewRequest("GET", "/subject_cognitive/1", nil), map[string]string{"id": "1"}),
+			expectedBody:   generateExpectedSubjectCognitiveBody(client, 1, t),
 			expectedHeader: jsonHeader,
 		},
 	}
@@ -260,6 +275,20 @@ func TestSubjectCognitiveHandler_PatchSubjectCognitive(t *testing.T) {
 			payload:  map[string]interface{}{"contact_dx": domain.NewNullString("No")},
 			expected: map[string]interface{}{"contact_dx": nil},
 			wantErr:  true,
+		},
+		{
+			name:     "[4 check nullInt write] id:1 (moca_visual => NULL): success",
+			id:       1,
+			payload:  map[string]interface{}{"moca_visual": nil},
+			expected: map[string]interface{}{"moca_visual": domain.NullInt64{}},
+			wantErr:  false,
+		},
+		{
+			name:     "[5 check nullFloat write] id:19 (cdrglob => NULL): success",
+			id:       19,
+			payload:  map[string]interface{}{"cdrglob": nil},
+			expected: map[string]interface{}{"cdrglob": domain.NullFloat64{}},
+			wantErr:  false,
 		},
 	}
 

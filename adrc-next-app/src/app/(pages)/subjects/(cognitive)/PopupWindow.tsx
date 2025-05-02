@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import FormField from "@/components/ui/formfield";
 import { CognitiveData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -9,8 +9,10 @@ import React from "react";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CognitiveData;
+  clinicianDropdown: { [key: number]: string };
+  protocolDropdown: { [key: number]: string };
   rowID?: Number;
-}> = ({ changeHandler, rowData }) => {
+}> = ({ changeHandler, rowData, clinicianDropdown, protocolDropdown }) => {
   const comboTableNames = useMemo(
     () => [
       COMBOS.source_protocol,
@@ -22,11 +24,23 @@ export const PopupWindow: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   const renderComment =
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Outside medical records" ||
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Self-report/interviewer impression" ||
-    COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol] === "Affiliated study";
+    rowData.source_protocol === "Outside medical records" ||
+    rowData.source_protocol === "Self-report/interviewer impression" ||
+    rowData.source_protocol === "Affiliated study";
+  const commentDropdownDatalist = () => {
+    switch (rowData.source_protocol) {
+      case "Outside medical records":
+        return clinicianDropdown;
+      case "Self-report/interviewer impression":
+        return clinicianDropdown;
+      case "Affiliated study":
+        return protocolDropdown;
+      default:
+        return [];
+    }
+  };
   const clinicalImpressionDropdownDatalist = () => {
-    switch (COMBO_ENUM_MAP.combo_source_protocol[rowData.source_protocol]) {
+    switch (rowData.source_protocol) {
       case "Memory screening":
         return COMBO_ENUM_MAP.combo_clinical_impression_options_memory_screening;
       case "Outside medical records":
@@ -64,26 +78,26 @@ export const PopupWindow: React.FC<{
               defaultValue={rowData.source_protocol}
               labelStyles="text-sm"
               inputStyles="text-sm border shadow-sm"
-              byID
               onChange={changeHandler}
               className="grid flex-1"
             />
           </div>
           {renderComment && (
             <div id="comment" className="flex-grow-3 space-y-1">
-              <FormField
-                inputType="text"
+              <Dropdown
                 labelName="cog_comment"
                 labelPrompt="Comment"
-                className="grid gap-1"
-                inputStyles="text-sm border shadow-sm"
-                onBlur={changeHandler}
+                datalist={commentDropdownDatalist()}
                 defaultValue={rowData.cog_comment}
+                labelStyles="text-sm"
+                inputStyles="text-sm border shadow-sm w-96"
+                onChange={changeHandler}
+                className="grid flex-1"
               />
             </div>
           )}
 
-          <label className="flex-grow-3 space-y-1">
+          <label className="flex-grow-3">
             <p className="text-sm">ADRC Row:</p>
             <input type="checkbox" className="h-6 w-6" checked={Number(rowData.yr_in_study) > 0} disabled />
           </label>
@@ -192,7 +206,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.mmse}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={rowData.mmse > 0 ? rowData.mmse : ""}
+            defaultValue={rowData.mmse}
           />
         </div>
 
@@ -216,7 +230,7 @@ export const PopupWindow: React.FC<{
             pattern={REG_CHECKS.moca}
             onBlur={changeHandler}
             activeValidation={true}
-            defaultValue={rowData.moca > 0 ? rowData.moca : ""}
+            defaultValue={rowData.moca}
           />
         </div>
 
@@ -268,7 +282,7 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={rowData.drs > 0 ? rowData.drs : ""}
+            defaultValue={rowData.drs}
           />
         </div>
 
@@ -290,7 +304,8 @@ export const PopupWindow: React.FC<{
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1"
             onBlur={changeHandler}
-            defaultValue={rowData.cdr_glob > 0 ? rowData.cdr_glob : ""}
+            defaultValue={rowData.cdr_glob}
+            step={"any"}
           />
         </div>
       </div>

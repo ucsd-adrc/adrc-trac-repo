@@ -37,7 +37,7 @@ SET
     autopsy = "Autopsy",
     autopsy_letter_date_sent = "AutopsyLetterDateSent",
     demographic_procedure_agree_body_donation = subject_demographic_procedure_agree_body_donation,
-    path_id = "PATHID",
+    path_key = "PATHID",
     non_adc_autopsy = private_pay,
     death_autopsy_notes = src.patient_type_notes,
     patient_type = src.patient_type,

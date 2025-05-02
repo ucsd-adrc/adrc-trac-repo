@@ -1,15 +1,11 @@
 package domain
 
 import (
-	"time"
-
 	"github.com/go-chi/render"
 )
 
 type Visits struct {
 	ID                            int64      `json:"id" validate:"isdefault"`
-	CreateDate                    time.Time  `json:"create_date" validate:"omitempty"`
-	CreateBy                      string     `json:"create_by" validate:"omitempty"`
 	SubjectID                     int64      `json:"subject_id" validate:"required"`
 	Yr_in_study                   int64      `json:"yr_in_study"`
 	Uds_yr                        int64      `json:"uds_yr"`
@@ -28,12 +24,13 @@ type Visits struct {
 	Ncrad_date_sent               NullDate   `json:"ncrad_date_sent" validate:"omitempty"`
 	Local_lab_date_sent           NullDate   `json:"local_lab_date_sent" validate:"omitempty"`
 	Notes                         string     `json:"notes"`
-	Diagnosis_call_made           string     `json:"diagnosis_call_made"` // take a look later, docs want timestamp
+	Diagnosis_call_date           NullDate   `json:"diagnosis_call_date"`
+	Diagnosis_call_clinician      NullString `json:"diagnosis_call_clinician"`
 	Diagnosis_call_note           string     `json:"diagnosis_call_note"`
-	Diagnosis_letter_sent         string     `json:"diagnosis_letter_sent"` // take a look later, docs want timestamp
-	Feedback_letter_sent          string     `json:"feedback_letter_sent"`  // take a look later, docs want timestamp
-	Apt_letter_sent               string     `json:"apt_letter_sent"`       // take a look later, docs want timestamp
-	Visit_transportation_provided bool       `json:"visit_transportation_provided"`
+	Diagnosis_letter_send_date    NullDate   `json:"diagnosis_letter_send_date"`
+	Feedback_letter_send_date     NullDate   `json:"feedback_letter_send_date"`
+	Apt_letter_send_date          NullDate   `json:"apt_letter_send_date"`
+	Visit_transportation_provided NullBool   `json:"visit_transportation_provided"`
 	Compensation_made             string     `json:"compensation_made"`
 	Compensation_note             string     `json:"compensation_note"`
 }

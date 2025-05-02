@@ -18,8 +18,6 @@ const labPetTableName = `tbl_subject_lab_amyloid`
 const subjectLabSelectClause = `
 SELECT
 	id,
-	create_date,
-	create_by,
 	subject_id, 
 	protocol_id, 
 `

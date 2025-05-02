@@ -14,10 +14,10 @@ type ProtocolInfo struct {
 	FundingStartDate           NullDate  `json:"funding_start_date" validate:"omitempty"`
 	FundingEndDate             NullDate  `json:"funding_end_date" validate:"omitempty"`
 	GrantKey                   string    `json:"grant_key"`
-	UcsdIRBKey                 string    `json:"ucsd_IRB_key"`
-	UcsdIRBInitialApprovalDate NullDate  `json:"ucsd_IRB_initial_approval_date" validate:"omitempty"`
-	UcsdIRBCurrentApprovalDate NullDate  `json:"ucsd_IRB_current_approval_date" validate:"omitempty"`
-	UcsdIRBExpireDate          NullDate  `json:"ucsd_IRB_expire_date" validate:"omitempty"`
+	UcsdIRBKey                 string    `json:"ucsd_irb_key"`
+	UcsdIRBInitialApprovalDate NullDate  `json:"ucsd_irb_initial_approval_date" validate:"omitempty"`
+	UcsdIRBCurrentApprovalDate NullDate  `json:"ucsd_irb_current_approval_date" validate:"omitempty"`
+	UcsdIRBExpireDate          NullDate  `json:"ucsd_irb_expire_date" validate:"omitempty"`
 	StartDate                  NullDate  `json:"start_date" validate:"omitempty"`
 	EndDate                    NullDate  `json:"end_date" validate:"omitempty"`
 	EnrollmentStartDate        NullDate  `json:"enrollment_start_date" validate:"omitempty"`
@@ -47,9 +47,9 @@ type ProtocolInfo struct {
 	RequireNeuropsychTesting   NullBool  `json:"require_neuropsych_testing"`
 	RequireLumbarPuncture      NullBool  `json:"require_lumbar_puncture"`
 	RequirePetTau              NullBool  `json:"require_pet_tau"`
-	TauPetTracers              string  	 `json:"tau_pet_tracers"`
+	TauPetTracers              string    `json:"tau_pet_tracers"`
 	RequirePetAmyloid          NullBool  `json:"require_pet_amyloid"`
-	AmyloidPetTracers          string  	 `json:"amyloid_pet_tracers"`
+	AmyloidPetTracers          string    `json:"amyloid_pet_tracers"`
 	RequireSkinBiopsy          NullBool  `json:"require_skin_biopsy"`
 	RequireBrainAutopsy        NullBool  `json:"require_brain_autopsy"`
 	RequireOther               NullBool  `json:"require_other"`

@@ -34,10 +34,11 @@ export type ComboTableName = ValueOf<typeof COMBOS>;
 export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
+export type NullInt = number | null;
+export type NullFloat = number | null;
+
 export const DefaultSubjectData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -53,7 +54,6 @@ export type SubjectData = typeof DefaultSubjectData;
 
 export const DefaultSubjectInsertData = {
   id: 0,
-  create_by: "",
   first_name: "",
   middle_name: "",
   last_name: "",
@@ -63,8 +63,6 @@ export type SubjectInsertData = typeof DefaultSubjectInsertData;
 
 export const DefaultRecruitmentInfoData = {
   id: 0,
-  create_date: "",
-  create_by: "",
   subject_id: 1,
   referral_source_combo: "",
   referral_is_nonprof_combo: "",
@@ -102,7 +100,7 @@ export type MedRecordData = typeof DefaultMedRecordData;
 export const DefaultSubjReferredData = {
   id: 0,
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   title: "",
   protocol_key: "",
   subject_referred_status_combo: "",
@@ -111,7 +109,7 @@ export const DefaultSubjReferredData = {
   subject_referred_status_comment: "",
   first_name: "",
   last_name: "",
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   initial_contact_date: "",
   referral_source_combo: "",
   referring_clinician_name: "",
@@ -130,7 +128,7 @@ export type ProtoAssignedData = typeof DefaultProtoAssignedData;
 export const DefaultLabMriData = {
   id: 0,
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   scan_available: "",
   scanned_date: "",
   combo_scanner_type: "",
@@ -143,11 +141,11 @@ export type LabMriData = typeof DefaultLabMriData;
 export const DefaultLabLpData = {
   id: 0,
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   scheduled_date: "",
   extracted_date: "",
-  adrc_visit: 0,
-  ccs_extracted: 0,
+  adrc_visit: null as NullInt,
+  ccs_extracted: null as NullInt,
   csf_sid: "",
   analyzed: "",
   ncrad_collected_date: "",
@@ -161,7 +159,7 @@ export type LabLpData = typeof DefaultLabLpData;
 export const DefaultLabPetData = {
   id: 0,
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   scanned_date: "",
   combo_pet_image_type: "",
   combo_scan_available: "",
@@ -173,9 +171,9 @@ export type LabPetData = typeof DefaultLabPetData;
 export const DefaultLabPwvData = {
   id: 0,
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   test_date: "",
-  adrc_visit: 0,
+  adrc_visit: null as NullInt,
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
@@ -185,26 +183,26 @@ export const DefaultProtocolData = {
   status_combo: "",
   title: "",
   abbreviation: "",
-  primary_contact_staff_id: 0,
-  primary_investigator_id: 0,
-  secondary_investigator_id: 0,
+  primary_contact_staff_id: null as NullInt,
+  primary_investigator_id: null as NullInt,
+  secondary_investigator_id: null as NullInt,
 };
 export type ProtocolData = typeof DefaultProtocolData;
 
 export const DefaultProtocolInfoData = {
   id: 0,
   description: "",
-  primary_contact_staff_id: 0,
-  primary_investigator_id: 0,
-  secondary_investigator_id: 0,
+  primary_contact_staff_id: null as NullInt,
+  primary_investigator_id: null as NullInt,
+  secondary_investigator_id: null as NullInt,
   funding_source_combo: "",
   funding_start_date: "",
   funding_end_date: "",
   grant_key: "",
-  ucsd_IRB_key: "",
-  ucsd_IRB_initial_approval_date: "",
-  ucsd_IRB_current_approval_date: "",
-  ucsd_IRB_expire_date: "",
+  ucsd_irb_key: "",
+  ucsd_irb_initial_approval_date: "",
+  ucsd_irb_current_approval_date: "",
+  ucsd_irb_expire_date: "",
   start_date: "",
   end_date: "",
   enrollment_start_date: "",
@@ -248,8 +246,6 @@ export type ProtocolInfoData = typeof DefaultProtocolInfoData;
 export const DefaultStaffData = {
   create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -257,7 +253,7 @@ export const DefaultStaffData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -355,7 +351,7 @@ export const DefaultSubjectDemographics = {
   id: 0,
   dob: "",
   dod: "",
-  age: 0,
+  age: null as NullInt,
   demographic_sex_at_birth: "",
   demographic_gender: "",
   demographic_gender_other: "",
@@ -367,7 +363,7 @@ export const DefaultSubjectDemographics = {
   demographic_race_additional: "",
   hispanic: "",
   demographic_country_origin: [] as string[],
-  education_level: 0,
+  education_level: null as NullInt,
   education_highest: "",
   demographic_language_1: "",
   demographic_language_1_degree: "",
@@ -390,11 +386,12 @@ export const DefaultSubjectRegistry = {
   naccid: "",
   guid: "0",
   ucsd_mrn: "",
+  uds_redcapid: 0,
   subject_referred_status_combo: "",
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_long_id: 0,
+  demographic_study_partner_adrc_long_id: null as NullInt,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -431,7 +428,7 @@ export const DefaultSubjectRegistry = {
   autopsy_letter_date_sent: "",
   sympathy_letter_date_sent: "",
   demographic_procedure_agree_body_donation: "",
-  path_id: "",
+  path_key: "",
   non_adc_autopsy: false,
   death_autopsy_notes: "",
   demographic_last_agreement_update_date: "",
@@ -448,6 +445,7 @@ export const DefaultSubjectLongitudinal = {
   demographic_procedure_agree_lumbar_puncture_signed: "",
   wants_diagnosis: "",
   wants_neuropsych: "",
+  wants_biomarker: "",
   feedback_to: "",
   feedback_by_email: "",
   release_records_signed: "",
@@ -455,12 +453,14 @@ export const DefaultSubjectLongitudinal = {
   uds_enrollment_date: "",
   uds_last_visit_date: "",
   uds_next_date: "",
+  status_change_date: "",
+  changed_uds_status: "",
   subject_status_adrc_xfer: "",
   subject_status_adrc_xfer_direction: "",
   subject_status_adrc_xfer_name: "",
   scheduling_notes: "",
   visit_notes: "",
-  informant: 0,
+  informant: null as NullInt,
   dual_language_testing_required: false,
   ftd_forms: "",
   dlb_forms: "",
@@ -491,11 +491,12 @@ export const DefaultVisitsData = {
   ncrad_date_sent: "",
   local_lab_date_sent: "",
   notes: "",
-  diagnosis_call_made: "",
+  diagnosis_call_date: "",
+  diagnosis_call_clinician: "",
   diagnosis_call_note: "",
-  diagnosis_letter_sent: "",
-  feedback_letter_sent: "",
-  apt_letter_sent: "",
+  diagnosis_letter_send_date: "",
+  feedback_letter_send_date: "",
+  apt_letter_send_date: "",
   visit_transportation_provided: false,
   compensation_made: "",
   compensation_note: "",
@@ -506,8 +507,6 @@ export type VisitsData = typeof DefaultVisitsData;
 export const DefaultStaffInfoData = {
   // create_data: "",
   id: 0,
-  create_date: "",
-  create_by: "",
   is_active: false,
   inactive_date: "",
   has_clinician: false,
@@ -515,7 +514,7 @@ export const DefaultStaffInfoData = {
   is_from_adrc: false,
   is_promatora: false,
   staff_type_combo: "",
-  staff_location_id: 0,
+  staff_location_id: "",
   staff_url: "",
   first_name: "",
   middle_name: "",
@@ -550,7 +549,7 @@ export type StaffInfoData = typeof DefaultStaffInfoData;
 export const DefaultCognitiveData = {
   id: 0,
   subject_id: 0,
-  yr_in_study: 0,
+  yr_in_study: null as NullInt,
   mmse_date: "",
   moca_date: "",
   drs_date: "",
@@ -561,12 +560,12 @@ export const DefaultCognitiveData = {
   neuro_dx: "",
   neuro_dx_other: "",
   visit_date: "",
-  source_protocol: 0,
+  source_protocol: "",
   cog_comment: "",
-  mmse: 0,
-  moca: 0,
-  drs: 0,
-  cdr_glob: 0,
+  mmse: null as NullInt,
+  moca: null as NullInt,
+  drs: null as NullInt,
+  cdr_glob: null as NullFloat,
   moca_mis: 0,
   t_moca: 0,
   contact_memory_prob: "",
@@ -587,23 +586,14 @@ export const DefaultComboStateAbbrevData = {
 };
 export type ComboStateAbbrevData = typeof DefaultComboStateAbbrevData;
 
-export const DefaultComboStaffLocationData = {
-  id: 0,
-  suite: "",
-  room: "",
-  description: "",
-  sort_order: "",
-};
-export type ComboStaffLocationData = typeof DefaultComboStaffLocationData;
-
 export const DefaultAutopsyReportData = {
   id: 0,
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
-  age: 0,
+  age: null as NullInt,
   dod: "",
   demographic_sex_at_birth: "",
   demographic_gender: "",
@@ -630,14 +620,14 @@ export type AutopsyReportData = typeof DefaultAutopsyReportData;
 export const DefaultParticipantReportData = {
   id: 0,
   regtry_id: 0,
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   first_name: "",
   middle_name: "",
   last_name: "",
   dob: "",
   dod: "",
-  age: 0,
-  yr_in_study: 0,
+  age: null as NullInt,
+  yr_in_study: null as NullInt,
   education_level: "",
   hispanic: "",
   demographic_country_origin: "",
@@ -696,21 +686,22 @@ export const DefaultParticipantReportData = {
   demographic_procedure_agree_lumbar_puncture: "",
   visit_date: "",
   lm_date: "",
-  lm_immediate_recall: 0,
-  lm_delayed_recall: 0,
-  cs_immediate_recall: 0,
-  cs_delayed_recall: 0,
-  source_protocol: "",
-  subjective_complaint_date: "",
-  subjective_complaint: "",
+  lm_immediate_recall: null as NullInt,
+  lm_delayed_recall: null as NullInt,
+  cs_date: "",
+  cs_immediate_recall: null as NullInt,
+  cs_delayed_recall: null as NullInt,
+  source_protocol: null as NullInt,
+  contact_memory_prob_onset_yr: "",
+  contact_memory_prob: "",
   adrc_diagnosis: "",
   cog_comment: "",
-  moca_mis: 0,
-  t_moca: 0,
-  moca: 0,
-  mmse: 0,
-  cdr_glob: 0,
-  drs: 0,
+  moca_mis: null as NullInt,
+  t_moca: null as NullInt,
+  moca: null as NullInt,
+  mmse: null as NullInt,
+  cdr_glob: 0 as NullFloat,
+  drs: null as NullInt,
   adrc_visit: 0,
 };
 
@@ -764,13 +755,13 @@ export type LabRecordCountEntry = typeof DefaultLabRecordCountEntry;
 
 export const DefaultSchedulingBeataData = {
   visit_status: "",
-  telephone: -1,
+  telephone: -1 as NullInt,
   stat_desc: "",
-  adrc_long_id: -1,
-  informant: -1,
+  adrc_long_id: -1 as NullInt,
+  informant: -1 as NullInt,
   last_name: "",
   first_name: "",
-  mmax_of_yr_in_study: -1,
+  mmax_of_yr_in_study: -1 as NullInt,
   exam_date: "",
   nurse: "",
   md: "",
@@ -782,13 +773,13 @@ export const DefaultSchedulingBeataData = {
   demographic_language_1: "",
   demographic_language_2: "",
   demographic_language_testing: "",
-  lst_drs: -1,
+  lst_drs: -1 as NullInt,
   lst_drs_dat: "",
   last_dx: "",
   lst_dx_dat: "",
   demographic_procedure_agree_lumbar_puncture_signed: "",
   demographic_procedure_agree_consent_imaging_signed: "",
-  age: -1,
+  age: -1 as NullInt,
   ncrad_blood: "",
   demographic_agree_to_release_address_to_driver: "",
 };
@@ -796,7 +787,7 @@ export type SchedulingBeataData = typeof DefaultSchedulingBeataData;
 
 export const DefaultConsentAutopsyData = {
   subject_id: NaN,
-  adrc_long_id: "",
+  adrc_long_id: null as NullInt,
   last_name: "",
   first_name: "",
   demographic_procedure_consent_autopsy: "",
@@ -805,16 +796,16 @@ export const DefaultConsentAutopsyData = {
 export type ConsentAutopsyData = typeof DefaultConsentAutopsyData;
 
 export const DefaultSubjectLabLP = {
-  adrc_long_id: -1,
+  adrc_long_id: -1 as NullInt,
   demographic_sex_at_birth: "",
   age: "",
   last_dx: "",
   subject_id: 0,
   lp_date_extracted: 0,
-  protocol_id: 0,
-  lp_ccs_extracted: 0,
+  protocol_id: null as NullInt,
+  lp_ccs_extracted: null as NullInt,
   notes: "",
-  adrc_visit: 0,
+  adrc_visit: null as NullInt,
   lp_csfid: "",
   lp_analyzed: "",
   lp_date_ncrad_collected: "",
@@ -827,12 +818,12 @@ export const DefaultSubjectLabLP = {
 };
 
 export const DefaultSubjectLabMri = {
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   demographic_sex_at_birth: "",
-  age: 0,
+  age: null as NullInt,
   last_dx: "",
-  subject_id: 0,
-  protocol_id: 0,
+  subject_id: null as NullInt,
+  protocol_id: null as NullInt,
   scanned_date: "",
   combo_scanner_type: "",
   combo_scanner_location: "",
@@ -846,7 +837,7 @@ export const DefaultSubjectLabMri = {
 
 export const DefaultMailingData = {
   contact_type: "",
-  adrc_long_id: "",
+  adrc_long_id: null as NullInt,
   last_name: "",
   first_name: "",
   contact_last_name: "",
@@ -868,9 +859,19 @@ export const DefaultMailingData = {
 };
 export type MailingData = typeof DefaultMailingData;
 
+export const DefaultNursingLabelData = {
+  adrc_long_id: 0,
+  initials: "",
+  exam_date: "",
+  yr_in_study: 0,
+  nurse_initials: "",
+  nurse_id: "",
+};
+export type NursingLabelData = typeof DefaultNursingLabelData;
+
 export const DefaultEmailData = {
   email_primary: "",
-  subject_id: "",
+  subject_id: null as NullInt,
   contact_type: "",
   subject_status: "",
   subject_demographic_consent_contact: "",
@@ -899,8 +900,6 @@ export const DefaultSubjectsContactsList = {
   adrc_long_id: "",
   email_primary: "",
   id: "",
-  create_date: "",
-  create_by: "",
   subject_id: "",
   contact_type: "",
   relationship_with_subject: "",
@@ -928,10 +927,10 @@ export const DefaultSubjectsContactsList = {
 export type SubjectsContactsList = typeof DefaultSubjectsContactsList;
 
 export const DefaultBeataAlgorithm = {
-  adrc_long_id: -1,
+  adrc_long_id: -1 as NullInt,
   last_name: "",
   first_name: "",
-  yr_in_study: -1,
+  yr_in_study: -1 as NullInt,
   nurse_first_name: "",
   exam: "",
   md: "",
@@ -954,12 +953,12 @@ export const DefaultBeataAlgorithm = {
 export type BeataAlgorithmData = typeof DefaultBeataAlgorithm;
 
 export const DefaultSubjectLabPet = {
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   demographic_sex_at_birth: "",
   age: "",
   last_dx: "",
   subject_id: 0,
-  protocol_id: 0,
+  protocol_id: null as NullInt,
   scanned_date: "",
   combo_scan_available: "",
   combo_pet_image_type: "",
@@ -969,11 +968,11 @@ export const DefaultSubjectLabPet = {
 };
 
 export const DefaultNeuroNotEnteredAtSDSC = {
-  adrcid: 0,
+  adrcid: null as NullInt,
   subject_id: 0,
-  yr_in_study: 0,
+  yr_in_study: null as NullInt,
   neuro_date: "",
-  visit_md: 0,
+  visit_md: null as NullInt,
   neuro_dx: "",
 };
 
@@ -1007,12 +1006,12 @@ export type CommunicationsLogData = typeof DefaultCommunicationsLogData;
 
 export const DefaultDWSData = {
   id: 0,
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   initials: "",
   dob: "",
   dod: "",
-  age: 0,
-  yr_in_study: 0,
+  age: null as NullInt,
+  yr_in_study: null as NullInt,
   exam_date: "",
   last_psych_date: "",
   last_diagnosis: "",
@@ -1042,13 +1041,13 @@ export const DefaultDWSData = {
 
 export type DWSData = typeof DefaultDWSData;
 
-export const DefaultProtocolAssignedData = {
+export const DefaultDWSProtocolAssignedData = {
   protocol_id: 0,
   subject_referred_status_date: "",
   subject_referred_status_combo: "",
 };
 
-export type ProtocolAssignedData = typeof DefaultProtocolAssignedData;
+export type ProtocolAssignedData = typeof DefaultDWSProtocolAssignedData;
 
 export const DefaultSubjectIdentifierData = {
   id: 0,
@@ -1061,31 +1060,29 @@ export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
 export const DefaultAddendumData = {
   id: 0,
-  adrc_long_id: 0,
+  adrc_long_id: null as NullInt,
   dob: "",
   gender: "",
   race: "",
   marital_status: "",
   race_additional: "",
   hispanic: "",
-  education_level: "",
+  education_level: null as NullInt,
   language_1: "",
   handedness: "",
   nurse: "",
-  uds_yr: "",
+  uds_yr: null as NullInt,
   subject_contact_address1_zip: "",
   exam: "",
 };
 
 export const DefaultAdrcContactData = {
   id: 0,
-  adrc_long_id: 0,
-  tracid: "",
-  adrc_visit: 0,
+  adrc_long_id: null as NullInt,
   create_date: "",
   dob: "",
   subject_name: "",
-  visit_number: 0,
+  visit_number: null as NullInt,
   appointment_date: "",
   neuro_date: "",
   facilitating_program_combo: "",
@@ -1098,6 +1095,7 @@ export const DefaultAdrcContactData = {
   office_phone: "",
   other_phone: "",
   email: "",
+  subject_agree_contact: "",
   language_testing: "",
   dual_language_testing_required: false,
   visit_type: "",
@@ -1110,8 +1108,8 @@ export const DefaultAdrcContactData = {
   informant_name: "",
   informant_relationship: "",
   informant_duration: "",
-  informant_address_street_1: "",
-  informant_address_street_2: "",
+  informant_address_street1: "",
+  informant_address_street2: "",
   informant_address_city: "",
   informant_address_state: "",
   informant_address_zip: "",
@@ -1119,11 +1117,12 @@ export const DefaultAdrcContactData = {
   informant_office_phone: "",
   informant_other_phone: "",
   informant_email: "",
+  informant_agree_contact: "",
   next_of_kin_name: "",
   next_of_kin_duration: "",
   next_of_kin_relationship: "",
-  next_of_kin_address_street_1: "",
-  next_of_kin_address_street_2: "",
+  next_of_kin_address_street1: "",
+  next_of_kin_address_street2: "",
   next_of_kin_address_city: "",
   next_of_kin_address_state: "",
   next_of_kin_address_zip: "",
@@ -1131,6 +1130,7 @@ export const DefaultAdrcContactData = {
   next_of_kin_office_phone: "",
   next_of_kin_other_phone: "",
   next_of_kin_email: "",
+  next_of_kin_agree_contact: "",
   ftd_module_needed: "",
 };
 
@@ -1163,7 +1163,7 @@ export type AuthLevelTypes = (typeof ValidAuthLevels)[number];
 
 export type AuthContext = {
   authLevel: AuthLevelTypes;
-  authorized_protocol_ids: number[];
+  authorized_protocol_ids: NullInt[];
   isReadonlyTab: boolean;
   setIsReadonlyTab: Dispatch<SetStateAction<boolean>>;
   authPages: Partial<typeof MAIN_PAGES>;

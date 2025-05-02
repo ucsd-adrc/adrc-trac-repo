@@ -13,8 +13,6 @@ const medrecordTablename = `tbl_recruitment_med_record`
 var medrecordQuerySelectClause = fmt.Sprintf(`
 SELECT
     A.id,
-    A.create_date,
-    A.create_by,
     A.subject_id,
     COALESCE(A.staff_id, 0)         AS staff_id,
     A.request_date                  AS request_date,
