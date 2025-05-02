@@ -12,6 +12,7 @@ import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId, contactsInfo, protocolAssignedContextInfo } = useModal();
+  const { subjectList } = useData();
   const { adUserName } = useAuthContext();
 
   const { protocolList, setProtocolList } = useData();
@@ -26,6 +27,20 @@ export function CommunicationsLogModal() {
         { 0: "" },
       ),
     [protocolList],
+  );
+
+  const subjectNameSearchList = useMemo(
+    () =>
+      subjectList
+        .map((subject) => ({ id: subject.id, name: `${subject.first_name} ${subject.last_name}` }))
+        .reduce(
+          (acc: { [key: number]: string }, subject) => {
+            acc[subject.id] = subject.name;
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [subjectList],
   );
 
   const protocolAssignedStatusMatchList = useMemo(
@@ -45,20 +60,25 @@ export function CommunicationsLogModal() {
       contactsInfo.reduce(
         (acc: { [key: number]: string }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
-            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
+            const person =
+              contacts.contact_type === "Subject"
+                ? `${subjectNameSearchList[subjectId]}`
+                : `${contacts.first_name} ${contacts.last_name}`;
+            const contactsMethod = `(${person} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
+
             if (contacts.phone_primary !== "") {
               acc[Object.keys(acc).length] =
-                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;
+                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
             }
             if (contacts.phone_alt !== "") {
               acc[Object.keys(acc).length] =
-                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${person}`;
+                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
             }
             if (contacts.email_primary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_primary} ${person}`;
+              acc[Object.keys(acc).length] = `${contacts.email_primary} ${contactsMethod}`;
             }
             if (contacts.email_secondary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${person}`;
+              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
             }
           }
           return acc;

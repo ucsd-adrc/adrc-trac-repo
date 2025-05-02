@@ -68,7 +68,7 @@ export const CommunicationsLogPopup: React.FC<{
   // For handling dropdown options conditional on the selected "Method of Contact"
   const emailPattern =
     /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/;
-  const phonePattern = /^(?:\d{3}|\(\d{3}\))([-/.]?)\d{3}/;
+  const phonePattern = /^(?:\d+|\(\d{3}\))([-/.]?)\d*([-/.]?)\d* [\(\[]*/;
 
   const outcomeList = () => {
     if (RegExp(emailPattern).test(rowData.method_of_contact)) {
