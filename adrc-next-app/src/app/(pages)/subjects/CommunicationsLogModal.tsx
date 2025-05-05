@@ -58,7 +58,7 @@ export function CommunicationsLogModal() {
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
-        (acc: { [key: number]: string }, contacts) => {
+        (acc: { [key: string]: { call: boolean; email: boolean } }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
             const person =
               contacts.contact_type === "Subject"
@@ -67,23 +67,25 @@ export function CommunicationsLogModal() {
             const contactsMethod = `(${person} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
 
             if (contacts.phone_primary !== "") {
-              acc[Object.keys(acc).length] =
-                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
+              let key = `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
+              acc[key] = { call: true, email: false };
             }
             if (contacts.phone_alt !== "") {
-              acc[Object.keys(acc).length] =
-                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
+              let key = `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
+              acc[key] = { call: true, email: false };
             }
             if (contacts.email_primary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_primary} ${contactsMethod}`;
+              let key = `${contacts.email_primary} ${contactsMethod}`;
+              acc[key] = { call: false, email: true };
             }
             if (contacts.email_secondary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
+              let key = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
+              acc[key] = { call: false, email: true };
             }
           }
           return acc;
         },
-        { 0: "Other (specify type below)" },
+        { "Other (specify type below)": { call: false, email: false } },
       ),
     [contactsInfo],
   );
@@ -94,7 +96,7 @@ export function CommunicationsLogModal() {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
     protocolStatusList: { [key: number]: string };
-    contactsMethodDropdown: { [key: number]: string };
+    contactsMethodDropdown: { [key: string]: { call: boolean; email: boolean } };
     subjectID: number;
     params: { queryBy: string };
   } = {
