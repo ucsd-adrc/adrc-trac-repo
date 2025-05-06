@@ -109,6 +109,7 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
       },
       toggleRowEdit: (rowId) => {
         if (usePopup) {
+          setLoading(true);
           setShowPopup(true);
         }
 
@@ -230,6 +231,9 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
       setOpenPopup(false);
     }
   }, [showPopup]);
+
+  //sets loading screen icon
+  const [loading, setLoading] = useState(false);
 
   return (
     // minHeight = pageSize * rowHeight + headerHeight + scrollbarHeight + various padding
@@ -387,6 +391,8 @@ export default function DataTable<TData extends { id: number; valid?: boolean }>
             toggleEdit={table.options.meta!.toggleRowEdit}
             hasRequiredFields={hasRequiredFields ? hasRequiredFields : false}
             hasDateTimeLocal={hasDateTimeLocal ? hasDateTimeLocal : false}
+            loading={loading}
+            setLoading={setLoading}
           />
         )}
       </div>
