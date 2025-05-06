@@ -65,6 +65,8 @@ export const CommunicationsLogPopup: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
+  const methodOfContactList = Object.fromEntries(Object.entries(contactsMethodDropdown).map(([k, _], i) => [i, k]));
+
   const outcomeList = () => {
     if (contactsMethodDropdown[rowData.method_of_contact]?.email ?? false) {
       return COMBO_ENUM_MAP.combo_communications_log_outcome_email;
@@ -163,7 +165,7 @@ export const CommunicationsLogPopup: React.FC<{
         labelName="method_of_contact"
         labelPrompt="Method of Contact"
         labelStyles="w-[13rem] text-sm"
-        datalist={Object.fromEntries(Object.entries(contactsMethodDropdown).map(([k, _], i) => [i, k]))}
+        datalist={methodOfContactList}
         inputStyles="w-32 overflow-ellipsis text-sm border shadow-sm"
         className="flex flex-1"
         onChange={handleMethodOfContact}
