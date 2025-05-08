@@ -58,7 +58,7 @@ export function CommunicationsLogModal() {
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
-        (acc: { [key: string]: { call: boolean; email: boolean } }, contacts) => {
+        (acc: { [key: string]: string }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
             const person =
               contacts.contact_type === "Subject"
@@ -68,24 +68,24 @@ export function CommunicationsLogModal() {
 
             if (contacts.phone_primary !== "") {
               let key = `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
-              acc[key] = { call: true, email: false };
+              acc[key] = "call";
             }
             if (contacts.phone_alt !== "") {
               let key = `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
-              acc[key] = { call: true, email: false };
+              acc[key] = "call";
             }
             if (contacts.email_primary !== "") {
               let key = `${contacts.email_primary} ${contactsMethod}`;
-              acc[key] = { call: false, email: true };
+              acc[key] = "email";
             }
             if (contacts.email_secondary !== "") {
               let key = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
-              acc[key] = { call: false, email: true };
+              acc[key] = "email";
             }
           }
           return acc;
         },
-        { "Other (specify type below)": { call: false, email: false } },
+        { "Other (specify type below)": "" },
       ),
     [contactsInfo],
   );
@@ -96,7 +96,7 @@ export function CommunicationsLogModal() {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
     protocolStatusList: { [key: number]: string };
-    contactsMethodDropdown: { [key: string]: { call: boolean; email: boolean } };
+    contactsMethodDropdown: { [key: string]: string };
     subjectID: number;
     params: { queryBy: string };
   } = {
