@@ -609,9 +609,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		}
 
 		// Prepare ParticipateOos status
-		informantInfoProcNotes.ProtocolID = 55
-		if record.ParticipateOos.String == "Yes" && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
-			informantInfoProcNotes.Status = domain.NewNullString("Pending")
+		if record.ParticipateOos.String == "Yes" {
+			informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
+			informantInfoProcNotes.Status = domain.NewNullString("REFERRED")
 		}
 
 		// Prepare dementia decline dx

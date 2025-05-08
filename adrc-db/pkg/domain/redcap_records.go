@@ -95,8 +95,8 @@ type InformantProcNotesStatus struct {
 	ImagingNote         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note"`
 	LPCon               NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
 	LPNote              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
-	ProtocolID          int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
-	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
+	ProtocolID          NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
+	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
 	AlzDecline          NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
 }
 
