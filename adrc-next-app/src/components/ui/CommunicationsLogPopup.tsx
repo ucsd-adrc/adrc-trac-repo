@@ -1,7 +1,7 @@
 import Dropdown from "@/components/ui/dropdown";
 import FormField from "@/components/ui/formfield";
 import { CommunicationsLogData } from "@/lib/types";
-import { COMBOS } from "@/app/constants";
+import { COMBOS, contactMethodType } from "@/app/constants";
 import { useComboData } from "@/lib/hooks";
 import { useState, useMemo, useEffect } from "react";
 
@@ -19,7 +19,7 @@ export const CommunicationsLogPopup: React.FC<{
   rowData: CommunicationsLogData;
   protocolDropdown: { [key: number]: string };
   protocolStatusList: { [key: number]: string };
-  contactsMethodDropdown: { [key: string]: string };
+  contactsMethodDropdown: { [key: string]: contactMethodType };
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, protocolStatusList, contactsMethodDropdown }) => {
   // Handle auto-populating protocol status
@@ -68,9 +68,9 @@ export const CommunicationsLogPopup: React.FC<{
   const methodOfContactList = Object.fromEntries(Object.entries(contactsMethodDropdown).map(([k, _], i) => [i, k]));
 
   const outcomeList = () => {
-    if (contactsMethodDropdown[rowData.method_of_contact] === "email") {
+    if (contactsMethodDropdown[rowData.method_of_contact] === contactMethodType.email) {
       return COMBO_ENUM_MAP.combo_communications_log_outcome_email;
-    } else if (contactsMethodDropdown[rowData.method_of_contact] === "call") {
+    } else if (contactsMethodDropdown[rowData.method_of_contact] === contactMethodType.call) {
       return COMBO_ENUM_MAP.combo_communications_log_outcome_phone;
     } else {
       return COMBO_ENUM_MAP.combo_communications_log_outcome_other;
@@ -78,9 +78,9 @@ export const CommunicationsLogPopup: React.FC<{
   };
 
   const typeOfContactList = () => {
-    if (contactsMethodDropdown[rowData.method_of_contact] === "email") {
+    if (contactsMethodDropdown[rowData.method_of_contact] === contactMethodType.email) {
       return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email;
-    } else if (contactsMethodDropdown[rowData.method_of_contact] === "call") {
+    } else if (contactsMethodDropdown[rowData.method_of_contact] === contactMethodType.call) {
       return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone;
     } else {
       return COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other;
@@ -90,9 +90,9 @@ export const CommunicationsLogPopup: React.FC<{
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
 
-    if (contactsMethodDropdown[selected] === "email") {
+    if (contactsMethodDropdown[selected] === contactMethodType.email) {
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email[0];
-    } else if (contactsMethodDropdown[selected] === "call") {
+    } else if (contactsMethodDropdown[selected] === contactMethodType.call) {
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_phone[0];
     } else {
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_other[0];

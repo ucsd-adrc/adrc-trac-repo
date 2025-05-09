@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
-import { ENDPOINTS } from "@/app/constants";
+import { contactMethodType, ENDPOINTS } from "@/app/constants";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
@@ -58,7 +58,7 @@ export function CommunicationsLogModal() {
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
-        (acc: { [key: string]: string }, contacts) => {
+        (acc: { [key: string]: contactMethodType }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
             const person =
               contacts.contact_type === "Subject"
@@ -68,24 +68,24 @@ export function CommunicationsLogModal() {
 
             if (contacts.phone_primary !== "") {
               let key = `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
-              acc[key] = "call";
+              acc[key] = contactMethodType.call;
             }
             if (contacts.phone_alt !== "") {
               let key = `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
-              acc[key] = "call";
+              acc[key] = contactMethodType.call;
             }
             if (contacts.email_primary !== "") {
               let key = `${contacts.email_primary} ${contactsMethod}`;
-              acc[key] = "email";
+              acc[key] = contactMethodType.email;
             }
             if (contacts.email_secondary !== "") {
               let key = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
-              acc[key] = "email";
+              acc[key] = contactMethodType.email;
             }
           }
           return acc;
         },
-        { "Other (specify type below)": "" },
+        { "Other (specify type below)": contactMethodType.other },
       ),
     [contactsInfo],
   );
@@ -96,7 +96,7 @@ export function CommunicationsLogModal() {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
     protocolStatusList: { [key: number]: string };
-    contactsMethodDropdown: { [key: string]: string };
+    contactsMethodDropdown: { [key: string]: contactMethodType };
     subjectID: number;
     params: { queryBy: string };
   } = {
