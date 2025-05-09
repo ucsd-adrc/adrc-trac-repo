@@ -45,6 +45,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      http:
+        condition: service_started
     restart: on-failure
     environment:
       POSTGRES_HOST: "adrc-sql"
@@ -76,6 +78,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
+      http:
+        condition: service_started
     networks:
       - adrc-network
 
@@ -87,6 +91,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      http:
+        condition: service_started
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
@@ -113,10 +119,6 @@ services:
       - ./certs:/adrc/tls
       - ./apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
       - ./apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
-    depends_on:
-      - web
-      - api
-      - dashboard
     networks:
       - adrc-network
 
@@ -127,4 +129,3 @@ networks:
 volumes:
   shib_data:
     driver: local
-
