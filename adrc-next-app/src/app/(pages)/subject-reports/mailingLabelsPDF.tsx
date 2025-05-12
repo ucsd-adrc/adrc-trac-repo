@@ -24,8 +24,6 @@ export function MailingLabelsPDFButton({
     getData(endpoint, DefaultMailingData).then((responseData) => setData(responseData));
   }, []);
 
-  console.log(data);
-
   return (
     <div>
       {data.length > 0 && (

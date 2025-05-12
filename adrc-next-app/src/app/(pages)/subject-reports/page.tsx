@@ -97,7 +97,7 @@ export default function SubjectReports() {
     },
     "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
       endpoint: ENDPOINTS.email_list_eblasts_no_long,
-      defaultData: DefaultEmailData,
+      defaultData: DefaultEmailingStaff,
       text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
     },
     "Email List \n Professional Contacts": {
