@@ -458,3 +458,9 @@ export const REG_CHECKS = {
   moca: "^([12]?\\d|30)$",
   education_level: "^(0|[1-9]\\d*)$",
 };
+
+export enum contactMethodType {
+  other = 0,
+  call = 1,
+  email = 2,
+}

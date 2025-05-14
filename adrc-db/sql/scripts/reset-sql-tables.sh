@@ -22,6 +22,7 @@ dump=false
 skipADRC=false
 skipTransfer=false
 skipTest=false
+prodRelease=false
 
 # Parse parameters
 while (( "$#" )); do
@@ -40,6 +41,10 @@ while (( "$#" )); do
       ;;
     -skipTest)
       skipTest=true
+      shift
+      ;;
+    -prodRelease)
+      prodRelease=true
       shift
       ;;
     --) # end argument parsing
@@ -100,6 +105,19 @@ if [ "$skipTransfer" = false ] ; then
         fi
     done 
 fi 
+
+if [ "$prodRelease" = false ] ; then 
+    echo -e "\nRunning mock-data inserts..."
+    for file in $script_dir/../mock-data/*.sql; do 
+        echo -e "\n$(basename $file)"
+        $exec -file $file 
+        if [ $? -eq 1 ]; then
+            exit 1
+        fi
+    done 
+else
+    echo -e "\nSkipping mock-data inserts (-prodRelease is set)."
+fi
 
 if [ "$skipTest" = false ] ; then 
     # for file in $script_dir/../init/99_db*; do 
