@@ -32,4 +32,28 @@ GRANT group_aduser_postgres TO ttruscott;
 GRANT group_aduser_postgres TO bsescobedo;
 GRANT group_aduser_postgres TO kportillo;
 GRANT group_aduser_postgres TO isduran;
+
+INSERT INTO adrc.tbl_aduser (aduser, auth_level, postgres_username)
+VALUES 
+    ('l1ong', 'admin', 'l1ong'),
+    ('sjhargrave', 'admin', 'sjhargrave'),
+    ('cgigliotti', 'admin', 'cgigliotti'),
+    ('bshiffle', 'admin', 'bshiffle'),
+    ('sedland', 'admin', 'sedland'),
+    ('djacobs', 'staff', 'djacobs'),
+    ('clino', 'staff', 'clino'),
+    ('mgp001', 'staff', 'mgp001'),
+    ('b1castillo', 'staff', 'b1castillo'),
+    ('b1pulido', 'staff', 'b1pulido'),
+    ('chikim', 'staff', 'chikim'),
+    ('e2little', 'staff', 'e2little'),
+    ('jfrascino', 'staff', 'jfrascino'),
+    ('j5vargas', 'staff', 'j5vargas'),
+    ('lpacheco', 'staff', 'lpacheco'),
+    ('angama', 'staff', 'angama'),
+    ('ttruscott', 'staff', 'ttruscott'),
+    ('bsescobedo', 'staff', 'bsescobedo'),
+    ('kportillo', 'staff', 'kportillo'),
+    ('isduran', 'staff', 'isduran');
+
 EOSQL
