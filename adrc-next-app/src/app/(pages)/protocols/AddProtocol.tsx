@@ -86,6 +86,7 @@ export default function AddProtocol() {
         console.error("No valid ID returned in the POST response");
       }
     } catch (error) {
+      setLoading(false);
       console.error("Error handling submit:", error);
     }
   };
