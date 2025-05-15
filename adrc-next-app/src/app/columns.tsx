@@ -1024,10 +1024,14 @@ export function CommunicationsLogColumns({
     {
       accessorKey: "protocol_status",
       header: "Protocol Status",
-      cell: InputCell,
+      cell: (info) => {
+        const status = info.row.original.protocol_status;
+        return <EntryHover fullText={status} truncatedText={status} id={String(info.row.original.id + "-status")} />;
+      },
       meta: {
         inputType: "text",
-        inputStyles: "w-28",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-16",
       },
     },
   ];
