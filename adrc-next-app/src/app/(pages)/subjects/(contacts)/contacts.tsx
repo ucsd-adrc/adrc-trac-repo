@@ -179,7 +179,15 @@ export function PopupWindow({
       address_city: currContacts.address_city,
       address_zip: currContacts.address_zip,
     });
-  }, [subjectID, reload, currContacts.live_with_subject]);
+  }, [
+    subjectID,
+    reload,
+    currContacts.live_with_subject,
+    currContacts.address_street1,
+    currContacts.address_street2,
+    currContacts.address_city,
+    currContacts.address_zip,
+  ]);
 
   const ComboTablenames = useMemo(
     () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
@@ -194,6 +202,14 @@ export function PopupWindow({
     defaultComboData: DefaultComboStateAbbrevData,
     comboMapperCallback: stateAbbrevEnumMapper,
   });
+
+  function addressChangeHandler(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, fieldName: string) {
+    changeHandler!(event);
+    setAddressFields((prev: any) => ({
+      ...prev,
+      [fieldName]: (event.target as HTMLInputElement).value,
+    }));
+  }
 
   return (
     <div className="flex w-2/3 flex-col gap-5">
@@ -299,20 +315,12 @@ export function PopupWindow({
                       labelName="address_street1"
                       labelPrompt=""
                       placeholder="Street 1"
-                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                        changeHandler!(event);
-                        setAddressFields((prev: any) => ({
-                          ...prev,
-                          address_street1: (event.target as HTMLInputElement).value,
-                        }));
-                      }}
-                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                        changeHandler!(event);
-                        setAddressFields((prev: any) => ({
-                          ...prev,
-                          address_street1: (event.target as HTMLInputElement).value,
-                        }));
-                      }}
+                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                        addressChangeHandler(event, "address_street1")
+                      }
+                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                        addressChangeHandler(event, "address_street1")
+                      }
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         changeHandler!(e);
                         setAddressFields((prev: any) => ({ ...prev, address_street1: e.target.value }));
@@ -328,20 +336,12 @@ export function PopupWindow({
                       labelName="address_street2"
                       labelPrompt=""
                       placeholder="Street 2"
-                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                        changeHandler!(event);
-                        setAddressFields((prev: any) => ({
-                          ...prev,
-                          address_street2: (event.target as HTMLInputElement).value,
-                        }));
-                      }}
-                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                        changeHandler!(event);
-                        setAddressFields((prev: any) => ({
-                          ...prev,
-                          address_street2: (event.target as HTMLInputElement).value,
-                        }));
-                      }}
+                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                        addressChangeHandler(event, "address_street2")
+                      }
+                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                        addressChangeHandler(event, "address_street2")
+                      }
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         changeHandler!(e);
                         setAddressFields((prev: any) => ({ ...prev, address_street2: e.target.value }));
@@ -360,20 +360,12 @@ export function PopupWindow({
                         labelName="address_city"
                         labelPrompt=""
                         placeholder="City"
-                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                          changeHandler!(event);
-                          setAddressFields((prev: any) => ({
-                            ...prev,
-                            address_city: (event.target as HTMLInputElement).value,
-                          }));
-                        }}
-                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                          changeHandler!(event);
-                          setAddressFields((prev: any) => ({
-                            ...prev,
-                            address_city: (event.target as HTMLInputElement).value,
-                          }));
-                        }}
+                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                          addressChangeHandler(event, "address_city")
+                        }
+                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                          addressChangeHandler(event, "address_city")
+                        }
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                           changeHandler!(e);
                           setAddressFields((prev: any) => ({ ...prev, address_city: e.target.value }));
@@ -404,20 +396,12 @@ export function PopupWindow({
                         labelName="address_zip"
                         labelPrompt=""
                         placeholder="Zip"
-                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                          changeHandler!(event);
-                          setAddressFields((prev: any) => ({
-                            ...prev,
-                            address_zip: (event.target as HTMLInputElement).value,
-                          }));
-                        }}
-                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                          changeHandler!(event);
-                          setAddressFields((prev: any) => ({
-                            ...prev,
-                            address_zip: (event.target as HTMLInputElement).value,
-                          }));
-                        }}
+                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                          addressChangeHandler(event, "address_zip")
+                        }
+                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
+                          addressChangeHandler(event, "address_zip")
+                        }
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                           changeHandler!(e);
                           setAddressFields((prev: any) => ({ ...prev, address_zip: e.target.value }));
