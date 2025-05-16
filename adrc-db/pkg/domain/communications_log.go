@@ -17,7 +17,7 @@ type CommunicationsLog struct {
 	Regarding       NullString   `tbl:"tbl_communications_log" json:"regarding"`
 	Outcome         NullString   `tbl:"tbl_communications_log" json:"outcome"`
 	Comments        NullString   `tbl:"tbl_communications_log" json:"comments"`
-	ProtocolStatus  NullString   `tbl:"tbl_communications_log" json:"protocol_status"`
+	ProtocolStatus  NullString   `json:"protocol_status"`
 }
 
 type CommunicationsLogAccessor interface {
