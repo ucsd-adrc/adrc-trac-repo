@@ -203,12 +203,9 @@ export function PopupWindow({
     comboMapperCallback: stateAbbrevEnumMapper,
   });
 
-  function addressChangeHandler(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, fieldName: string) {
-    changeHandler!(event);
-    setAddressFields((prev: any) => ({
-      ...prev,
-      [fieldName]: (event.target as HTMLInputElement).value,
-    }));
+  function addressOnChangeHandler(e: React.ChangeEvent<HTMLInputElement>, fieldName: string) {
+    changeHandler!(e);
+    setAddressFields((prev: any) => ({ ...prev, [fieldName]: e.target.value }));
   }
 
   return (
@@ -315,15 +312,10 @@ export function PopupWindow({
                       labelName="address_street1"
                       labelPrompt=""
                       placeholder="Street 1"
-                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                        addressChangeHandler(event, "address_street1")
-                      }
-                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                        addressChangeHandler(event, "address_street1")
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        changeHandler!(e);
-                        setAddressFields((prev: any) => ({ ...prev, address_street1: e.target.value }));
+                        addressOnChangeHandler(e, "address_street1");
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
@@ -336,15 +328,10 @@ export function PopupWindow({
                       labelName="address_street2"
                       labelPrompt=""
                       placeholder="Street 2"
-                      onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                        addressChangeHandler(event, "address_street2")
-                      }
-                      onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                        addressChangeHandler(event, "address_street2")
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        changeHandler!(e);
-                        setAddressFields((prev: any) => ({ ...prev, address_street2: e.target.value }));
+                        addressOnChangeHandler(e, "address_street2");
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
@@ -360,15 +347,10 @@ export function PopupWindow({
                         labelName="address_city"
                         labelPrompt=""
                         placeholder="City"
-                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                          addressChangeHandler(event, "address_city")
-                        }
-                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                          addressChangeHandler(event, "address_city")
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          changeHandler!(e);
-                          setAddressFields((prev: any) => ({ ...prev, address_city: e.target.value }));
+                          addressOnChangeHandler(e, "address_city");
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
@@ -396,15 +378,10 @@ export function PopupWindow({
                         labelName="address_zip"
                         labelPrompt=""
                         placeholder="Zip"
-                        onBlur={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                          addressChangeHandler(event, "address_zip")
-                        }
-                        onKeyDown={(event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) =>
-                          addressChangeHandler(event, "address_zip")
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          changeHandler!(e);
-                          setAddressFields((prev: any) => ({ ...prev, address_zip: e.target.value }));
+                          addressOnChangeHandler(e, "address_zip");
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
