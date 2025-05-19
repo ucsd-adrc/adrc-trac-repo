@@ -384,6 +384,7 @@ export function useMissingLabRecordsMap(subject_id: number) {
       pet_amyloid: [] as number[],
       pet_tau: [] as number[],
       lumbar_puncture: [] as number[],
+      skin: [] as number[],
     }),
     [],
   );
@@ -391,7 +392,7 @@ export function useMissingLabRecordsMap(subject_id: number) {
   useEffect(() => {
     getDataByID(subject_id, ENDPOINTS.referred_lab_count, DefaultReferredLabCountData)
       .then((arr) =>
-        arr.reduce((acc, { protocol_id, mri_count, pwv_count, amy_count, tau_count, lp_count }) => {
+        arr.reduce((acc, { protocol_id, mri_count, pwv_count, amy_count, tau_count, lp_count, skin_count }) => {
           if (mri_count === 0) {
             acc["mri"].push(protocol_id);
           }
@@ -406,6 +407,9 @@ export function useMissingLabRecordsMap(subject_id: number) {
           }
           if (lp_count === 0) {
             acc["lumbar_puncture"].push(protocol_id);
+          }
+          if (skin_count === 0) {
+            acc["skin"].push(protocol_id);
           }
           return acc;
         }, defaultMap),
