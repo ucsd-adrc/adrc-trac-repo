@@ -30,5 +30,7 @@ BEGIN
     ELSE
         RAISE NOTICE 'tbl_subject_screen in 05_subject_screen_migration.sql missing, skipped';
     END IF;
+
+    PERFORM SETVAL('adrc.tbl_subject_screen_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_screen));
 END
 $$;
