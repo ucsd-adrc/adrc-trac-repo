@@ -37,6 +37,7 @@ SELECT
 	amy_count,
 	tau_count,
 	pwv_count,
+	skin_count,
 	lp_count
 FROM
 	%s
@@ -53,6 +54,7 @@ SELECT
 	amy_count,
 	tau_count,
 	pwv_count,
+	skin_count
 	lp_count
 FROM
 	%s

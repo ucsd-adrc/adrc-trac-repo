@@ -240,6 +240,63 @@ func TestSubjectLabPwvHandler_Get(t *testing.T) {
 	}
 }
 
+func TestSubjectLabSkinHandler_Get(t *testing.T) {
+	client := db.NewSubjectLabClient[domain.SubjectLabSkin](testMgr.dbClient)
+	handler := api.NewSubjectLabHandler[domain.SubjectLabSkin](client, testMgr.v)
+
+	tests := []struct {
+		name       string
+		subject_id int64
+		payload    map[string]interface{}
+		expected   map[string]interface{}
+		wantErr    bool
+	}{
+		{
+			name:       "GET by subject_id 1",
+			subject_id: 1,
+			expected:   map[string]interface{}{"subject_id": int64(1)},
+			wantErr:    false,
+		},
+		{
+			name:       "GET by subject_id 624",
+			subject_id: 624,
+			expected:   map[string]interface{}{"subject_id": int64(624)},
+			wantErr:    false,
+		},
+		{
+			name:       "GET by subject_id 761",
+			subject_id: 761,
+			expected:   map[string]interface{}{"subject_id": int64(761)},
+			wantErr:    false,
+		},
+		{
+			name:       "GET by subject_id 1121",
+			subject_id: 1121,
+			expected:   map[string]interface{}{"subject_id": int64(1121)},
+			wantErr:    false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"id": strconv.Itoa(int(tc.subject_id)),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectLabSkinRoute, "GET", nil, params, t)
+
+			// Execute request
+			handler.GetSubjectLab(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			ValidateHandlerResponseV3[domain.SubjectLabSkin](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
 func TestSubjectLabMriHandler_Patch(t *testing.T) {
 	client := db.NewSubjectLabClient[domain.SubjectLabMri](testMgr.dbClient)
 	handler := api.NewSubjectLabHandler[domain.SubjectLabMri](client, testMgr.v)
@@ -494,6 +551,85 @@ func TestSubjectLabPwvHandler_Patch(t *testing.T) {
 			defer res.Body.Close()
 
 			ValidateHandlerResponseV3[domain.SubjectLabPwv](res, tc.expected, tc.wantErr, t)
+		})
+	}
+}
+
+func TestSubjectLabSkinHandler_Patch(t *testing.T) {
+	client := db.NewSubjectLabClient[domain.SubjectLabSkin](testMgr.dbClient)
+	handler := api.NewSubjectLabHandler[domain.SubjectLabSkin](client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[1 text update check] id:16 (notes => notes on pwv): success",
+			id:       16,
+			payload:  map[string]interface{}{"notes": domain.NewNullString("notes on skin")},
+			expected: map[string]interface{}{"notes": domain.NewNullString("notes on skin")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 idempotency check] id:16 (notes => notes on pwv): success",
+			id:       16,
+			payload:  map[string]interface{}{"notes": domain.NewNullString("notes on skin")},
+			expected: map[string]interface{}{"notes": domain.NewNullString("notes on skin")},
+			wantErr:  false,
+		},
+		{
+			name:     "[1 cleanup \\ reset] id:16 (notes => ''): success",
+			id:       16,
+			payload:  map[string]interface{}{"notes": domain.NewNullString("")},
+			expected: map[string]interface{}{"notes": domain.NewNullString("")},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 date update check] id:16 (test_date => TestDate): success",
+			id:       16,
+			payload:  map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 idempotency check] id:16 (test_date => TestDate): success",
+			id:       16,
+			payload:  map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{"test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			wantErr:  false,
+		},
+		{
+			name:     "[2 cleanup \\ reset] id:16 (test_date => Null): success",
+			id:       16,
+			payload:  map[string]interface{}{"test_date": domain.NullDate{}},
+			expected: map[string]interface{}{"test_date": domain.NullDate{}},
+			wantErr:  false,
+		},
+		{
+			name:     "[3 check invalid id] id:0 (combo_scanner_type => ''): err no rows",
+			id:       0,
+			payload:  map[string]interface{}{"combo_scanner_type": domain.NewNullString("")},
+			expected: map[string]interface{}{"combo_scanner_type": nil},
+			wantErr:  true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			params := map[string]string{
+				"id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectLabSkinRoute, "PATCH", tc.payload, params, t)
+			handler.PatchSubjectLab(rec, req)
+
+			res := rec.Result()
+			defer res.Body.Close()
+
+			ValidateHandlerResponseV3[domain.SubjectLabSkin](res, tc.expected, tc.wantErr, t)
 		})
 	}
 }
@@ -769,6 +905,66 @@ func TestSubjectLabPwvHandler_Post(t *testing.T) {
 			// Validate response w/ expected
 			// -- POST only expects ID to be returned
 			ValidateHandlerResponseV3[domain.SubjectLabPwv](res, tc.expected, tc.wantErr, t)
+
+			// cleanup afterwards
+			if err := client.DeleteByID(expectedId); err != nil {
+				t.Errorf("unexpected error while cleaning up w/ DeleteByID: %s", err)
+			}
+		})
+	}
+}
+
+func TestSubjectLabSkinHandler_Post(t *testing.T) {
+	client := db.NewSubjectLabClient[domain.SubjectLabSkin](testMgr.dbClient)
+	handler := api.NewSubjectLabHandler[domain.SubjectLabSkin](client, testMgr.v)
+
+	tests := []struct {
+		name     string
+		id       int64
+		payload  map[string]interface{}
+		expected map[string]interface{}
+		wantErr  bool
+	}{
+		{
+			name:     "[date upload check] id:3 (test_date => testDate): success",
+			id:       3,
+			payload:  map[string]interface{}{"subject_id": 3, "test_date": domain.NullDate{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+		{
+			name:     "[text upload check] id:3 (notes => notes on pwv): success",
+			id:       3,
+			payload:  map[string]interface{}{"subject_id": 3, "notes": domain.NewNullString("notes on skin")},
+			expected: map[string]interface{}{},
+			wantErr:  false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// Prepare request
+			params := map[string]string{
+				"subject_id": fmt.Sprintf("%d", tc.id),
+			}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.SubjectLabSkinRoute, "POST", tc.payload, params, t)
+
+			// get expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject_lab_skin"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			tc.expected["id"] = expectedId
+
+			// Execute the request
+			handler.PostSubjectLab(rec, req)
+			res := rec.Result()
+			defer res.Body.Close()
+
+			// Validate response w/ expected
+			// -- POST only expects ID to be returned
+			ValidateHandlerResponseV3[domain.SubjectLabSkin](res, tc.expected, tc.wantErr, t)
 
 			// cleanup afterwards
 			if err := client.DeleteByID(expectedId); err != nil {
