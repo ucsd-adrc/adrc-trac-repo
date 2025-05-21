@@ -85,7 +85,8 @@ func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error 
 }
 
 // Render implements render.Renderer.
-func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error {
-	render.Status(r, resp.HTTPStatusCode)
+func (resp csvRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
+	w.Header().Set("Content-Type", "text/csv")
+
 	return nil
 }
