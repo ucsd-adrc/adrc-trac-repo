@@ -755,7 +755,6 @@ export const DefaultReferredLabCountData = {
   tau_count: -1,
   pwv_count: -1,
   lp_count: -1,
-  skin_count: -1,
 };
 export type ReferredLabCountData = typeof DefaultReferredLabCountData;
 
