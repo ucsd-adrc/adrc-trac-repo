@@ -165,6 +165,4 @@ if [ "$upsertData" = true -a -d "$upsert_dir" ]; then
         fi
     done
     echo -e "\nUpserting from migration to adrc ended"
-else
-    echo -e "\nmigration/migration-scripts does not exist, skipped"
 fi
