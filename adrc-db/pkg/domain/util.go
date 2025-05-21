@@ -48,6 +48,12 @@ type patchRenderer[T any] struct {
 	Data           T   `json:"data"`
 }
 
+// HTTP response w/ CSV data for GET requests
+type csvRenderer[T any] struct {
+	Data           [][]string `json:"-"`
+	HTTPStatusCode int        `json:"-"`
+}
+
 // Render implements render.Renderer.
 func (resp getRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
@@ -68,6 +74,12 @@ func (resp postRenderer) Render(w http.ResponseWriter, r *http.Request) error {
 
 // Render implements render.Renderer.
 func (resp patchRenderer[T]) Render(w http.ResponseWriter, r *http.Request) error {
+	render.Status(r, resp.HTTPStatusCode)
+	return nil
+}
+
+// Render implements render.Renderer.
+func (resp deleteRenderer) Render(w http.ResponseWriter, r *http.Request) error {
 	render.Status(r, resp.HTTPStatusCode)
 	return nil
 }
