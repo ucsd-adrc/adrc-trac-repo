@@ -5,12 +5,12 @@ CREATE TABLE adrc.tbl_communications_log
     create_date DATE DEFAULT CURRENT_DATE,
     create_by VARCHAR(255) DEFAULT current_user::CHARACTER VARYING,
     protocol_id INTEGER
-    CONSTRAINT tbl_contacts_protocol_id_fk
+    CONSTRAINT tbl_communications_log_protocol_id_fk
     REFERENCES adrc.tbl_protocol
     ON UPDATE CASCADE
     ON DELETE CASCADE,
     subject_id INTEGER
-    CONSTRAINT tbl_contacts_subject_id_fk
+    CONSTRAINT tbl_communications_log_subject_id_fk
     REFERENCES adrc.tbl_subject
     ON UPDATE CASCADE
     ON DELETE CASCADE
