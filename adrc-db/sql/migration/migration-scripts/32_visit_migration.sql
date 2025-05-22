@@ -13,7 +13,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_visits')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
-    AND TABLE_NAME = 'tbL_subject_screen')) THEN
+    AND TABLE_NAME = 'tbl_subject_screen')) THEN
         INSERT INTO adrc.tbl_visits
         (
             create_date,
