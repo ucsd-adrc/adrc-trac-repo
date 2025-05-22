@@ -179,7 +179,15 @@ export function PopupWindow({
       address_city: currContacts.address_city,
       address_zip: currContacts.address_zip,
     });
-  }, [subjectID, reload, currContacts.live_with_subject]);
+  }, [
+    subjectID,
+    reload,
+    currContacts.live_with_subject,
+    currContacts.address_street1,
+    currContacts.address_street2,
+    currContacts.address_city,
+    currContacts.address_zip,
+  ]);
 
   const ComboTablenames = useMemo(
     () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
@@ -194,6 +202,11 @@ export function PopupWindow({
     defaultComboData: DefaultComboStateAbbrevData,
     comboMapperCallback: stateAbbrevEnumMapper,
   });
+
+  function addressOnChangeHandler(e: React.ChangeEvent<HTMLInputElement>, fieldName: string) {
+    changeHandler!(e);
+    setAddressFields((prev: any) => ({ ...prev, [fieldName]: e.target.value }));
+  }
 
   return (
     <div className="flex w-2/3 flex-col gap-5">
@@ -302,7 +315,7 @@ export function PopupWindow({
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        setAddressFields((prev: any) => ({ ...prev, address_street1: e.target.value }));
+                        addressOnChangeHandler(e, "address_street1");
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
@@ -318,7 +331,7 @@ export function PopupWindow({
                       onBlur={changeHandler}
                       onKeyDown={changeHandler}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        setAddressFields((prev: any) => ({ ...prev, address_street2: e.target.value }));
+                        addressOnChangeHandler(e, "address_street2");
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
@@ -337,7 +350,7 @@ export function PopupWindow({
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setAddressFields((prev: any) => ({ ...prev, address_city: e.target.value }));
+                          addressOnChangeHandler(e, "address_city");
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
@@ -368,7 +381,7 @@ export function PopupWindow({
                         onBlur={changeHandler}
                         onKeyDown={changeHandler}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setAddressFields((prev: any) => ({ ...prev, address_zip: e.target.value }));
+                          addressOnChangeHandler(e, "address_zip");
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
