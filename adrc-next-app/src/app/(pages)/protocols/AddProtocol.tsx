@@ -77,7 +77,7 @@ export default function AddProtocol() {
       if (Array.isArray(updatedProtocolList)) {
         setProtocolList(updatedProtocolList);
       } else {
-        toast.error("Updated protocol list is not an array");
+        toast.error("Error: Updated protocol list is not an array");
         console.error("Updated protocol list is not an array:", updatedProtocolList);
       }
 
@@ -88,12 +88,12 @@ export default function AddProtocol() {
           id: toastId,
         });
       } else {
-        toast.error("No valid ID returned in the POST response");
+        toast.error("Error: No valid ID returned in the POST response");
         console.error("No valid ID returned in the POST response");
       }
     } catch (error) {
       setLoading(false);
-      toast.error(String(error), {
+      toast.error("Failed to add protocol. Please try again.", {
         id: toastId,
       });
       console.error("Error handling submit:", error);

@@ -213,7 +213,7 @@ export default function FinalizeContact() {
       if (Array.isArray(updatedStaffList)) {
         setStaffList(updatedStaffList);
       } else {
-        toast.error("Updated staff list is not an array");
+        toast.error("Error: Updated staff list is not an array");
         console.error("Updated staff list is not an array:", updatedStaffList);
       }
 
@@ -222,7 +222,7 @@ export default function FinalizeContact() {
         id: toastId,
       });
     } catch (error) {
-      toast.error(String(error), {
+      toast.error("Failed to add new contact. Please try again.", {
         id: toastId,
       });
       setLoading(false);
