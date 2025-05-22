@@ -52,7 +52,6 @@ BEGIN
             dx,
             cdr_date,
             cdr_glob ,
-            neuro_date,
             neuro_dx
         ) SELECT
             COALESCE(src.create_date, CURRENT_DATE) AS create_date,
@@ -91,12 +90,21 @@ BEGIN
             src."DX" as dx,
             src."CDRDate" AS cdr_date,
             src."CDRGLOB" AS cdr_glob,
+            src."NEURODX" AS neuro_dx
+        FROM migration.tbl_visits as src
+        WHERE src.subject_rec_id IN (
+            SELECT id
+            FROM adrc.tbl_subject
+        );
+
+        UPDATE adrc.tbl_visits AS dest
+        SET
+            neuro_date = 
             CASE
                 WHEN (src."NEUROdate" IS NOT NULL AND src."NEUROdate" != neuro_date) THEN src."NEUROdate"
                 ELSE neuro_date
-            END neuro_date,
-            src."NEURODX" AS neuro_dx
-        FROM migration.tbl_visits as src
+            END
+        FROM migration.tbl_visits AS src
         WHERE src.subject_rec_id IN (
             SELECT id
             FROM adrc.tbl_subject
