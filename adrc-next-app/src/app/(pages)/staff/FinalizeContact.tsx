@@ -12,6 +12,7 @@ import { useContact } from "@/contexts/ContactContext";
 import validator from "validator";
 import { useAuthContext } from "@/app/contexts";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { toast } from "sonner";
 
 export default function FinalizeContact() {
   const router = useRouter();
@@ -195,6 +196,7 @@ export default function FinalizeContact() {
       setErrors(validationErrors);
       return;
     }
+    const toastId = toast.loading("Creating new contact...");
     try {
       setLoading(true);
       const apiData = convertForAPI(staffData);
@@ -211,11 +213,18 @@ export default function FinalizeContact() {
       if (Array.isArray(updatedStaffList)) {
         setStaffList(updatedStaffList);
       } else {
+        toast.error("Error: Updated staff list is not an array");
         console.error("Updated staff list is not an array:", updatedStaffList);
       }
 
       router.push(`/staff?id=${id}`);
+      toast.success(`New contact added`, {
+        id: toastId,
+      });
     } catch (error) {
+      toast.error("Failed to add new contact. Please try again.", {
+        id: toastId,
+      });
       setLoading(false);
       console.error("Error handling submit:", error);
     }

@@ -10,6 +10,7 @@ import { DefaultProtocolData, ProtocolData } from "@/lib/types";
 import { useComboData } from "@/lib/hooks";
 import FormField from "@/components/ui/formfield";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { toast } from "sonner";
 
 export default function AddProtocol() {
   const router = useRouter();
@@ -44,6 +45,7 @@ export default function AddProtocol() {
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
   const handleSubmit = async () => {
+    const toastId = toast.loading("Creating new protocol...");
     try {
       console.log("protocolData before submit:", protocolData);
       setLoading(true);
@@ -61,9 +63,8 @@ export default function AddProtocol() {
       });
 
       if (!response.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error("The response from the network request is invalid or incomplete");
       }
-
       const responseData = await response.json();
       console.log("Complete POST response data:", responseData);
       const id = responseData?.id;
@@ -76,17 +77,25 @@ export default function AddProtocol() {
       if (Array.isArray(updatedProtocolList)) {
         setProtocolList(updatedProtocolList);
       } else {
+        toast.error("Error: Updated protocol list is not an array");
         console.error("Updated protocol list is not an array:", updatedProtocolList);
       }
 
       if (id) {
         addProtocol({ ...protocolDataWithId, id });
         router.push(`/protocols?id=${id}`);
+        toast.success(`New protocol added`, {
+          id: toastId,
+        });
       } else {
+        toast.error("Error: No valid ID returned in the POST response");
         console.error("No valid ID returned in the POST response");
       }
     } catch (error) {
       setLoading(false);
+      toast.error("Failed to add protocol. Please try again.", {
+        id: toastId,
+      });
       console.error("Error handling submit:", error);
     }
   };
