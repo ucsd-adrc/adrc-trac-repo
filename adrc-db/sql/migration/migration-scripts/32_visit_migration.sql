@@ -13,7 +13,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_visits')
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
-    AND TABLE_NAME = 'tbL_subject_screen')) THEN
+    AND TABLE_NAME = 'tbl_subject_screen')) THEN
         INSERT INTO adrc.tbl_visits
         (
             create_date,
@@ -110,7 +110,7 @@ BEGIN
 
         PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
     ELSE
-        RAISE NOTICE 'tbl_visits or tbl_subject_screen or tbl_subject in 08_visit_migration.sql missing, skipped';
+        RAISE NOTICE 'tbl_visits or tbl_subject_screen in 32_visit_migration.sql missing, skipped';
     END IF;
 END
 $$;
