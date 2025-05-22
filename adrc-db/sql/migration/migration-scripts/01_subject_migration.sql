@@ -25,9 +25,9 @@ BEGIN
             UPDATE SET
                 create_date = s.create_date,
                 create_by = s.create_by,
-                first_name = s.first_name,
+                first_name = COALESCE(s.first_name, t.first_name),
                 middle_name = s.middle_name,
-                last_name = s.last_name,
+                last_name = COALESCE(s.last_name, t.last_name),
                 adrc_long_id = s.adrc_long_id
         WHEN NOT MATCHED THEN
             INSERT
