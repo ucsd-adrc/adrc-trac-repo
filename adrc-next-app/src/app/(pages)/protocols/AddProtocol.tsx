@@ -63,7 +63,7 @@ export default function AddProtocol() {
       });
 
       if (!response.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error("The response from the network request is invalid or incomplete");
       }
       const responseData = await response.json();
       console.log("Complete POST response data:", responseData);
