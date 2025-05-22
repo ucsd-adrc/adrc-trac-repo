@@ -114,7 +114,7 @@ BEGIN
         -- A (akar): we should check both. We'll do adrc here to set existing values and then we'll do migrations below to set new values
         UPDATE adrc.tbl_visits AS dest2
         SET
-            visit_date = src2.contact_diagnosis_date
+            visit_date = adrc.try_date_cast(src2.contact_diagnosis_date::varchar)
         FROM adrc.tbl_subject_screen AS src2
         WHERE dest2.subject_id = src2.subject_id;
 
@@ -131,7 +131,7 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject_screen')) THEN
         UPDATE adrc.tbl_visits AS dest2
         SET
-            visit_date = src2.contact_diagnosis_date
+            visit_date = adrc.try_date_cast(src2.contact_diagnosis_date::varchar)
         FROM migration.tbl_subject_screen AS src2
         WHERE dest2.subject_id = src2.subject_rec_id;
 
