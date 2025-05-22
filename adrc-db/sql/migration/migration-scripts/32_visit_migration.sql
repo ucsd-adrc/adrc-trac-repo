@@ -110,15 +110,34 @@ BEGIN
             FROM adrc.tbl_subject
         );
 
+        -- Q (sue) : why is it pulling from migration, change to adrc? that could lead to empty...
+        -- A (akar): we should check both. We'll do adrc here to set existing values and then we'll do migrations below to set new values
         UPDATE adrc.tbl_visits AS dest2
         SET
             visit_date = src2.contact_diagnosis_date
-        FROM adrc.tbl_subject_screen AS src2 -- why is it pulling from migration, change to adrc? that could lead to empty...
-        WHERE dest2.subject_id = src2.subject_rec_id;
+        FROM adrc.tbl_subject_screen AS src2
+        WHERE dest2.subject_id = src2.subject_id;
 
         PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
     ELSE
         RAISE NOTICE 'tbl_visits or tbl_subject_screen in 32_visit_migration.sql missing, skipped';
+    END IF;
+
+    IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
+    WHERE TABLE_SCHEMA = 'migration'
+    AND TABLE_NAME = 'tbl_visits')
+    AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
+    WHERE TABLE_SCHEMA = 'migration'
+    AND TABLE_NAME = 'tbl_subject_screen')) THEN
+        UPDATE adrc.tbl_visits AS dest2
+        SET
+            visit_date = src2.contact_diagnosis_date
+        FROM migration.tbl_subject_screen AS src2
+        WHERE dest2.subject_id = src2.subject_rec_id;
+
+        PERFORM SETVAL('adrc.tbl_visits_id_seq', (SELECT MAX(id) FROM adrc.tbl_visits));
+    ELSE
+        RAISE NOTICE 'migration.tbl_visits & migration.tbl_subject_screen in 32_visit_migration.sql missing, skipped';
     END IF;
 END
 $$;
