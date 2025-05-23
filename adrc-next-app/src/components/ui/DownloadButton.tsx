@@ -9,6 +9,7 @@ export type DownloadButtonProps<Data> = {
   endpoint: ValueOf<typeof ENDPOINTS>;
   defaultData: Data;
   text: string;
+  csv?: boolean;
 };
 
 export function DownloadButton<Data extends Object>({
@@ -17,12 +18,26 @@ export function DownloadButton<Data extends Object>({
   endpoint,
   defaultData,
   text,
+  csv,
 }: DownloadButtonProps<Data>) {
   // download report data as CSV
   const [csvUrl, setCsvUrl] = useState<string>("");
 
   useEffect(() => {
-    if (subject_id) {
+    if (csv) {
+      const setUrl = async () => {
+        const res = await fetch(endpoint, { cache: "no-cache" });
+        if (!res.ok) {
+          console.error(`${res?.status ?? "NO STATUS"}`);
+        }
+
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+
+        setCsvUrl(url);
+      };
+      setUrl();
+    } else if (subject_id) {
       getDataByID<Data>(subject_id, endpoint, defaultData)
         .then((data) => (data[0] === defaultData ? convertToCSV(data) : convertToCSV([defaultData, ...data])))
         .then((CSV) => setCsvUrl(CSV));

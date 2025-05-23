@@ -74,11 +74,13 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.mailing_list_english,
       defaultData: DefaultMailingData,
       text: "Mailing List English",
+      csv: true,
     },
     "Mailing List Spanish": {
       endpoint: ENDPOINTS.mailing_list_hispanic,
       defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
+      csv: true,
     },
     "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
       endpoint: ENDPOINTS.email_list_active,

@@ -1,7 +1,9 @@
 package api_test
 
 import (
+	"context"
 	"fmt"
+	"io"
 	"net/http/httptest"
 	"testing"
 
@@ -387,4 +389,28 @@ func TestQueryHandler_GetSubjectLabPet(t *testing.T) {
 			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
 		})
 	}
+}
+
+func TestQueryHandler_GetCSVQryMailingList(t *testing.T) {
+	type T = domain.QryMailingList
+	client := db.NewQueryClient[T](testMgr.dbClient)
+	handler := api.NewQueryHandler[T](client, testMgr.v)
+
+	t.Run("GET CSV", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		ctx := context.WithValue(context.Background(), "queryType", "mailingList")
+		req := httptest.NewRequestWithContext(ctx, "GET", api.QueryMailingList, nil)
+		handler.GetCSV(rec, req)
+
+		res := rec.Result()
+		defer res.Body.Close()
+
+		var data []byte
+		data, err := io.ReadAll(res.Body)
+		if err != nil {
+			t.Errorf("unexpected error while reading response body, got: %v", err)
+		}
+
+		fmt.Println(string(data))
+	})
 }

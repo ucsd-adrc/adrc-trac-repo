@@ -254,7 +254,7 @@ func GetQueryRenderer[T any](data []T) render.Renderer {
 	}
 }
 
-func CSVRenderer[T any](data [][]string) render.Renderer {
+func CSVRenderer[T any](data []T) render.Renderer {
 	return &csvRenderer[T]{
 		Data:           data,
 		HTTPStatusCode: 200,

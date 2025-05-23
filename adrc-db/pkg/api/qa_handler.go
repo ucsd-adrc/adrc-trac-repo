@@ -2,7 +2,6 @@ package api
 
 import (
 	"database/sql"
-	"encoding/csv"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -129,7 +128,7 @@ func (handler *queryHandler[T]) GetCSV(w http.ResponseWriter, r *http.Request) {
 
 	if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
 		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetQueryRenderer[T](results))
+			render.Render(w, r, domain.CSVRenderer[T](results))
 			return
 		}
 
@@ -137,18 +136,8 @@ func (handler *queryHandler[T]) GetCSV(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writer := csv.NewWriter(w)
-	data := [][]string{}
-
-	if err := writer.WriteAll(data); err != nil {
-		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetQueryRenderer[T](results))
-			return
-		}
-
+	if err := domain.CSVRenderer[T](results).Render(w, r); err != nil {
 		render.Render(w, r, ErrServerError(err))
 		return
 	}
-
-	render.Render(w, r, domain.GetQueryRenderer[T](results))
 }
