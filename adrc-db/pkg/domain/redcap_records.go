@@ -40,9 +40,9 @@ type RedcapRecords struct {
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
 	PrefPersContact1       NullString `json:"pref_pers_contact___1"`
 	PrefPersContact2       NullString `json:"pref_pers_contact___2"`
-	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
 	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
-	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
+	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_famhxad"`
+	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"adhx_comment"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	Stroke                 NullString `tbl:"tbl_subject_screen" json:"ms_stroke"`
 	Cancer                 NullString `tbl:"tbl_subject_screen" json:"ms_cancer"`
@@ -50,6 +50,8 @@ type RedcapRecords struct {
 	HeadTraum              NullString `tbl:"tbl_subject_screen" json:"ms_headtraum_wloss"`
 	PsychiatricDx          NullString `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx"`
 	MCI                    NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx"`
+	Dementia               NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
+	ClinicalImpression     NullString `json:"neuro_dx"`
 	BloodThinner           NullString `json:"blood_thinner"`
 	ParticipateOos         NullString `json:"participate_oos"`
 	ClinicalTrials         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication"`
@@ -77,6 +79,14 @@ type RedcapIdentifier struct {
 	Dob       NullString `tbl:"tbl_subject" json:"dob"`
 }
 
+// struct for inserting new visit entry
+type RedcapVisits struct {
+	SubjectID          int64      `tbl:"tbl_visits" json:"subject_id"`
+	Source             NullString `tbl:"tbl_visits" json:"source_protocol"`
+	AlzDecline         NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
+	ClinicalImpression NullString `tbl:"tbl_visits" json:"neuro_dx"`
+}
+
 // struct for inserting informant contact data, procedure data, and status
 type InformantProcNotesStatus struct {
 	SubjectID           int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
@@ -96,7 +106,6 @@ type InformantProcNotesStatus struct {
 	LPNote              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
 	ProtocolID          NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
 	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
-	AlzDecline          NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
 }
 
 // struct for inserting subject contact data and status

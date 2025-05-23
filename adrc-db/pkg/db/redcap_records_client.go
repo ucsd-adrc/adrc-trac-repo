@@ -58,9 +58,9 @@ SELECT
     Contact2.phone_primary_mobile AS study_partner_phone_mobile,
 	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
     Record.consent_phone_partner,
-    Medical.ms_dementia_dx,
+    Medical.ms_famhxad,
 	Visit.contact_memory_prob AS ms_dementia_decline_dx,
-    Medical.ms_dementia_dx_memo,
+    Medical.adhx_comment,
     Subject.demographic_procedure_agree_consent_imaging_con AS metal_pacemaker,
 	Subject.demographic_procedure_agree_consent_imaging_note AS metal_pacemaker_note,
     Medical.ms_stroke,
@@ -69,6 +69,7 @@ SELECT
     Medical.ms_headtraum_wloss,
     Medical.ms_psychiatric_dx,
     Medical.ms_mci_dx,
+	Medical.ms_dementia_dx,
     Subject.demographic_procedure_agree_lumbar_puncture_con AS blood_thinner,
 	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
     Referred2.subject_referred_status_combo AS participate_oos,
@@ -606,11 +607,10 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		}
 
 		// Prepare ParticipateOos status
-		if record.ParticipateOos.String == "Yes" && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
-			informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
+		informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
+		if (record.ParticipateOos.String == "Yes" || record.ParticipateOos.String == "Maybe") && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
 			informantInfoProcNotes.Status = domain.NewNullString("PENDING")
 		} else if record.ParticipateOos.String == "No" {
-			informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
 			informantInfoProcNotes.Status = domain.NewNullString("Participant DECLINED")
 		}
 
@@ -622,7 +622,6 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
-			visitsTablename:          {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
 			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting informant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
