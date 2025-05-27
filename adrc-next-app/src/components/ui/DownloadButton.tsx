@@ -22,6 +22,7 @@ export function DownloadButton<Data extends Object>({
 }: DownloadButtonProps<Data>) {
   // download report data as CSV
   const [csvUrl, setCsvUrl] = useState<string>("");
+  const [isDisabled, setIsDisabled] = useState<boolean>(true);
 
   useEffect(() => {
     if (csv) {
@@ -35,16 +36,19 @@ export function DownloadButton<Data extends Object>({
         const url = window.URL.createObjectURL(blob);
 
         setCsvUrl(url);
+        setIsDisabled(false);
       };
       setUrl();
     } else if (subject_id) {
       getDataByID<Data>(subject_id, endpoint, defaultData)
         .then((data) => (data[0] === defaultData ? convertToCSV(data) : convertToCSV([defaultData, ...data])))
-        .then((CSV) => setCsvUrl(CSV));
+        .then((CSV) => setCsvUrl(CSV))
+        .then(() => setIsDisabled(false));
     } else {
       getData<Data>(endpoint, defaultData)
         .then(convertToCSV)
-        .then((CSV) => setCsvUrl(CSV));
+        .then((CSV) => setCsvUrl(CSV))
+        .then(() => setIsDisabled(false));
     }
   }, [endpoint, defaultData]);
 
@@ -56,7 +60,12 @@ export function DownloadButton<Data extends Object>({
     .replace(/\s+/g, "_");
 
   return (
-    <a className={className} download={downloadName} href={csvUrl}>
+    <a
+      className={className}
+      download={downloadName}
+      href={csvUrl}
+      style={{ pointerEvents: isDisabled ? "none" : "auto", color: isDisabled ? "gray" : "white" }}
+    >
       {text}
     </a>
   );

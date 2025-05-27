@@ -58,7 +58,9 @@ export const ENDPOINTS = {
   email_list_staff: `${API_BASE_URL}/qry_emailing_staff`,
   subject_contacts_list: `${API_BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${API_BASE_URL}/qry_mailing_list`,
+  mailing_list_english_csv: `${API_BASE_URL}/qry_mailing_list/csv`,
   mailing_list_hispanic: `${API_BASE_URL}/qry_mailing_list_hispanic`,
+  mailing_list_hispanic_csv: `${API_BASE_URL}/qry_mailing_list_hispanic/csv`,
   nursing_label: `${API_BASE_URL}/qry_nursing_label`,
   redcap: `${API_BASE_URL}/redcap_records`,
 } as const;

@@ -71,13 +71,13 @@ export default function SubjectReports() {
       text: "Mailing List Spanish Labels",
     },
     "Mailing List English": {
-      endpoint: ENDPOINTS.mailing_list_english,
+      endpoint: ENDPOINTS.mailing_list_english_csv,
       defaultData: DefaultMailingData,
       text: "Mailing List English",
       csv: true,
     },
     "Mailing List Spanish": {
-      endpoint: ENDPOINTS.mailing_list_hispanic,
+      endpoint: ENDPOINTS.mailing_list_hispanic_csv,
       defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
       csv: true,
