@@ -70,6 +70,7 @@ SELECT
     Medical.ms_psychiatric_dx,
     Medical.ms_mci_dx,
 	Medical.ms_dementia_dx,
+	Visit.neuro_dx,
     Subject.demographic_procedure_agree_lumbar_puncture_con AS blood_thinner,
 	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
     Referred2.subject_referred_status_combo AS participate_oos,
@@ -577,6 +578,38 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			}
 		}
 
+		// Prepare visits table entry
+		if record.AlzDecline.String != "" || record.ClinicalImpression.String != "" {
+			var redcapVisits = domain.RedcapVisits{
+				SubjectID:          record.SubjectID,
+				Source:             domain.NewNullString("Self-report/interviewer impression"),
+				AlzDecline:         record.AlzDecline,
+				ClinicalImpression: record.ClinicalImpression,
+			}
+
+			query := CreateInsertQuery(visitsTablename, redcapVisits)
+			namedStmt, err := tx.PrepareNamed(query)
+			if err != nil {
+				logger.DBLogger.Error("Error on PrepareNamed, redcap prepare visits insert query", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcap prepare visits insert query error: %s", err)
+			}
+
+			if _, err := namedStmt.Exec(redcapVisits); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+					logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecord")
+
+					return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.InsertRecord executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecord")
+
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.InsertRecord executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
+			}
+		}
+
 		// Prepare informant info
 		var informantInfoProcNotes = domain.InformantProcNotesStatus{
 			SubjectID:           record.SubjectID,
@@ -613,9 +646,6 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		} else if record.ParticipateOos.String == "No" {
 			informantInfoProcNotes.Status = domain.NewNullString("Participant DECLINED")
 		}
-
-		// Prepare dementia decline dx
-		informantInfoProcNotes.AlzDecline = record.AlzDecline
 
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{

@@ -160,9 +160,9 @@ type RedcapRecordsFromDb struct {
 	PartnerPhoneMobile     NullBool   `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
 	PrefPersContact2       NullString `json:"prefer_contact_partner"`
-	AlzHistory             NullString `json:"ms_dementia_dx"`
+	AlzHistory             NullString `json:"ms_famhxad"`
 	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
-	AlzDescription         NullString `json:"ms_dementia_dx_memo"`
+	AlzDescription         NullString `json:"adhx_comment"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	MetalPacemakerNote     NullString `json:"metal_pacemaker_note"`
 	Stroke                 NullString `json:"ms_stroke"`
@@ -171,6 +171,8 @@ type RedcapRecordsFromDb struct {
 	HeadTraum              NullString `json:"ms_headtraum_wloss"`
 	PsychiatricDx          NullString `json:"ms_psychiatric_dx"`
 	MCI                    NullString `json:"ms_mci_dx"`
+	Dementia               NullString `json:"ms_dementia_dx"`
+	ClinicalImpression     NullString `json:"neuro_dx"`
 	BloodThinner           NullString `json:"blood_thinner"`
 	BloodThinnerNote       NullString `json:"blood_thinner_note"`
 	ParticipateOos         NullString `json:"participate_oos"`
