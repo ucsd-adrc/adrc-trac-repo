@@ -384,6 +384,7 @@ export function useMissingLabRecordsMap(subject_id: number) {
       pet_amyloid: [] as number[],
       pet_tau: [] as number[],
       lumbar_puncture: [] as number[],
+      skin: [] as number[],
     }),
     [],
   );

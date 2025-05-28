@@ -14,6 +14,7 @@ const labMriTableName = `tbl_subject_lab_mri`
 const labLpTableName = `tbl_subject_lab_lp`
 const labPwvTableName = `tbl_subject_lab_pwv`
 const labPetTableName = `tbl_subject_lab_amyloid`
+const labSkinTableName = `tbl_subject_lab_skin`
 
 const subjectLabSelectClause = `
 SELECT
@@ -51,6 +52,12 @@ var labPwvSelectClause = fmt.Sprintf(`%s
 	notes   				AS notes
 `, subjectLabSelectClause)
 
+var labSkinSelectClause = fmt.Sprintf(`%s
+	test_date,
+	adrc_visit 				AS adrc_visit,
+	notes   				AS notes
+`, subjectLabSelectClause)
+
 var labPetSelectClause = fmt.Sprintf(`%s
 	scanned_date,
 	combo_pet_image_type    AS combo_pet_image_type,
@@ -64,7 +71,7 @@ SELECT COUNT(ID)
 	FROM %s
 `, subjectLabTableName)
 
-type SubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv] struct {
+type SubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv | domain.SubjectLabSkin] struct {
 	DBClient domain.DBAccessor
 }
 
@@ -145,6 +152,10 @@ func (s SubjectLabClient[T]) ReadBySubjectID(id int64) ([]T, error) {
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
 		orderByClause = `ORDER BY test_date DESC`
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		selectClause = labSkinSelectClause
+		tableName = labSkinTableName
+		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
@@ -190,6 +201,10 @@ func (s SubjectLabClient[T]) ReadAll() ([]T, error) {
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
+		orderByClause = `ORDER BY test_date DESC`
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		selectClause = labSkinSelectClause
+		tableName = labSkinTableName
 		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
@@ -258,6 +273,10 @@ func (s SubjectLabClient[T]) ReadRange(offset int64, limit int64) ([]T, int64, e
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
 		orderByClause = `ORDER BY test_date DESC`
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		selectClause = labSkinSelectClause
+		tableName = labSkinTableName
+		orderByClause = `ORDER BY test_date DESC`
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
@@ -297,6 +316,8 @@ func (s SubjectLabClient[T]) DeleteAll() error {
 		tableName = labLpTableName
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		tableName = labSkinTableName
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		tableName = labPetTableName
 	}
@@ -332,6 +353,9 @@ func (s SubjectLabClient[T]) readByID(id int64) (T, error) {
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		selectClause = labPwvSelectClause
 		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		selectClause = labSkinSelectClause
+		tableName = labSkinTableName
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		selectClause = labPetSelectClause
 		tableName = labPetTableName
@@ -367,6 +391,8 @@ func (client SubjectLabClient[T]) Update(id int64, subjectLab *T, fields []strin
 		tableName = labLpTableName
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		tableName = labSkinTableName
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		tableName = labPetTableName
 	}
@@ -453,6 +479,8 @@ func (client SubjectLabClient[T]) DeleteByID(id int64) error {
 		tableName = labLpTableName
 	case reflect.TypeOf(domain.SubjectLabPwv{}):
 		tableName = labPwvTableName
+	case reflect.TypeOf(domain.SubjectLabSkin{}):
+		tableName = labSkinTableName
 	case reflect.TypeOf(domain.SubjectLabPet{}):
 		tableName = labPetTableName
 	}
@@ -471,7 +499,7 @@ func (client SubjectLabClient[T]) DeleteByID(id int64) error {
 	return err
 }
 
-func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {
+func NewSubjectLabClient[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv | domain.SubjectLabSkin](msc domain.DBAccessor) domain.SubjectLabAccessor[T] {
 	return SubjectLabClient[T]{
 		DBClient: msc,
 	}
