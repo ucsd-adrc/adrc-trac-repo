@@ -1010,6 +1010,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			(*queryHandler[domain.QryNeuroNotEnteredAtSDSC]).GetQuery,
 		))
 	})
+
+	r.Route(QueryCgReferralInfo1, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryCgReferralInfo1]](msClient, db.NewQueryClient[domain.QryCgReferralInfo1]))
+
+		r.Get("/", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
+			validate,
+			NewQueryHandler[domain.QryCgReferralInfo1],
+			(*queryHandler[domain.QryCgReferralInfo1]).GetQuery,
+		))
+	})
+
 	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryOldPendingProtocols]](msClient, db.NewQueryClient[domain.QryOldPendingProtocols]))
 

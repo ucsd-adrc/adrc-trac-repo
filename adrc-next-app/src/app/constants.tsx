@@ -48,6 +48,7 @@ export const ENDPOINTS = {
   Protocol_DWS: `${API_BASE_URL}/subject_referred/dws`,
   subject_identifier: `${API_BASE_URL}/subject_identifier`,
   aduser: `${API_BASE_URL}/aduser`,
+  qry_cg_referral_info1: `${API_BASE_URL}/qry_cg_referral_info1`,
   qry_subject_lab_pet: `${API_BASE_URL}/qry_subject_lab_pet`,
   qry_neuro_not_entered_at_sdsc: `${API_BASE_URL}/qry_neuro_not_entered_at_sdsc`,
   qry_old_pending_protocols: `${API_BASE_URL}/qry_old_pending_protocols`,
@@ -432,6 +433,7 @@ export const REPORT_BUTTONS_SUBJECTS = {
   "MRI List": "",
   "PET List": "",
   "Neuros not at SDSC": "",
+  "Referrals": "",
 } as const;
 
 export const REPORT_BUTTONS_MAILING = {

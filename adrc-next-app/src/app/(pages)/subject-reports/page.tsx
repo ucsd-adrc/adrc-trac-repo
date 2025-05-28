@@ -13,6 +13,7 @@ import {
   DefaultSubjectLabMri,
   DefaultSubjectLabPet,
   DefaultNeuroNotEnteredAtSDSC,
+  DefaultCgReferralInfo1,
   DefaultEmailData,
   DefaultEmailingStaff,
   DefaultSubjectsContactsList,
@@ -56,6 +57,11 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.qry_neuro_not_entered_at_sdsc,
       defaultData: DefaultNeuroNotEnteredAtSDSC,
       text: "Neuros not at SDSC",
+    },
+    "Referrals": {
+      endpoint: ENDPOINTS.qry_cg_referral_info1,
+      defaultData: DefaultCgReferralInfo1,
+      text: "Referrals",
     },
   };
 

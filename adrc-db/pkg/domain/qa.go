@@ -241,6 +241,26 @@ type QryNursingLabel struct {
 	NurseId       NullString `json:"nurse_id"`
 }
 
+type QryCgReferralInfo1 struct {
+	SubjectID                   int64      `json:"id"`
+	AdrcID                      NullInt64  `json:"adrc_long_id"`
+	Dob                         NullString `json:"dob"`
+	DemographicSexAtBirth       NullString `json:"demographic_sex_at_birth"`
+	Hispanic                    NullString `json:"hispanic"`
+	SubjectStatus               NullString `json:"subject_status"`
+	DemographicConsentCareGiver NullString `json:"demographic_consent_caregiver"`
+	InitialContactDate          NullDate   `json:"initial_contact_date"`
+	ReferralSourceCombo         NullString `json:"referral_source_combo"`
+	FacilitatingProgramCombo    NullString `json:"facilitating_program_combo"`
+	ReferringClinicianName      NullString `json:"referring_clinician_name"`
+	ReferralComments            NullString `json:"referral_comments"`
+	ProtocolID                  NullInt64  `json:"protocol_id"`
+	StatusCombo                 NullString `json:"subject_referred_status_combo"`
+	StatusReason                NullString `json:"subject_referred_status_reason"`
+	StatusComment               NullString `json:"subject_referred_status_comment"`
+	StatusDate                  NullDate   `json:"subject_referred_status_date"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T, string) error
