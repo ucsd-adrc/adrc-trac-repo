@@ -30,6 +30,7 @@ const QueryEmailingListEBlastsOKNoLong = "/qry_emailing_list_eblasts_ok_no_long"
 const QueryEmailingStaff = "/qry_emailing_staff"
 const QuerySubjectContactsList = "/qry_subjects_contacts_list"
 const QueryNursingLabel = "/qry_nursing_label"
+const QueryCgReferralInfo1 = "/qry_cg_referral_info1"
 
 type queryHandler[T any] struct {
 	queryClient domain.QueryAccessor[T]
