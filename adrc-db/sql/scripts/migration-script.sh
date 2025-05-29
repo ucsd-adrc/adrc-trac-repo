@@ -17,18 +17,6 @@ structAndData=false
 upsertData=false
 continueOnFail=false
 
-# if [ "$#" -gt 0 ] ; then
-#     date_regex="^[0-9]+_[0-9]+_[0-9]+$"
-#     if [[ "$1" =~ $date_regex ]]; then
-#         hasDate=true
-#         date=$1
-#     else
-#         echo "Invalid Date"
-#         exit 1
-#     fi
-# fi
-# date_regex="^[0-9]+_[0-9]+_[0-9]+$"
-
 # Parse parameters
 while (( "$#" )); do
   case "$1" in
@@ -85,8 +73,7 @@ if [ "$structAndData" = true ] ; then
     # echo "applied migrations"
     # echo "$APPLIED_MIGRATIONS"
 
-    # migration_dir="$script_dir/../migration/$date"
-    migration_dir="$script_dir/../migration"
+        migration_dir="$script_dir/../migration"
     # migration_dir_2=$(docker compose exec db find / -type d -name migration 2> /dev/null)
 
     # echo "$migration_dir_2"
