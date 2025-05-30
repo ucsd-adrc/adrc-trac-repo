@@ -1,2 +1,0 @@
-ALTER TABLE adrc.tbl_redcap_registry_records
-DROP CONSTRAINT tbl_redcap_registry_records_subject_id_fk;
