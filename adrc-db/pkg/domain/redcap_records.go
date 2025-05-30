@@ -17,6 +17,7 @@ type RedcapRecords struct {
 	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
 	EndSurvey              NullString `tbl:"tbl_redcap_registry_records" json:"end_survey"`
 	FirstName              NullString `json:"first_name"`
+	MiddleName             NullString `json:"middle_name"`
 	LastName               NullString `json:"last_name"`
 	Email                  NullString `json:"email_primary"`
 	EmailConsent           NullString `json:"consent_email"`
@@ -73,10 +74,12 @@ type RedcapNewsletter struct {
 
 // struct for retrieving corresponding subject id for record
 type RedcapIdentifier struct {
-	ID        int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
-	FirstName NullString `tbl:"tbl_subject" json:"first_name"`
-	LastName  NullString `tbl:"tbl_subject" json:"last_name"`
-	Dob       NullString `tbl:"tbl_subject" json:"dob"`
+	ID         int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName  NullString `tbl:"tbl_subject" json:"first_name"`
+	MiddleName NullString `tbl:"tbl_subject" json:"middle_name"`
+	LastName   NullString `tbl:"tbl_subject" json:"last_name"`
+	Dob        NullString `tbl:"tbl_subject" json:"dob"`
+	Email      NullString `tbl:"tbl_subject" json:"email_primary"`
 }
 
 // struct for inserting new visit entry

@@ -209,25 +209,13 @@ func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (d
 }
 
 // get subject id from db given the participant name and dob
-func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob string) (int64, error) {
+func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string, email string) (int64, error) {
 	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
 
 	var SubjectId int64
 	var recordMatchSubjectIdQuery string
 
-	if dob == "" {
-		recordMatchSubjectIdQuery = fmt.Sprintf(`
-		WITH subject AS (
-			SELECT
-				s.id AS subject_id
-			FROM %s as s
-			WHERE s.first_name = '%s' AND
-				s.last_name = '%s'
-		)
-		SELECT
-			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, lname)
-	} else {
+	if mname == "" {
 		recordMatchSubjectIdQuery = fmt.Sprintf(`
 		WITH subject AS (
 			SELECT
@@ -235,11 +223,27 @@ func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob s
 			FROM %s as s
 			WHERE s.first_name = '%s' AND
 				s.last_name = '%s' AND
-				s.dob = '%s'
+				s.dob = '%s' AND
+				s.email_primary = '%s'
 		)
 		SELECT
 			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, lname, dob)
+		`, subjectTablename, fname, lname, dob, email)
+	} else {
+		recordMatchSubjectIdQuery = fmt.Sprintf(`
+		WITH subject AS (
+			SELECT
+				s.id AS subject_id
+			FROM %s as s
+			WHERE s.first_name = '%s' AND
+			 	s.middle_name = '%s' AND
+				s.last_name = '%s' AND
+				s.dob = '%s' AND
+				s.email_primary = '%s'
+		)
+		SELECT
+			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
+		`, subjectTablename, fname, mname, lname, dob, email)
 	}
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
@@ -257,11 +261,7 @@ func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob s
 func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
 	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 
-	if identifier.Dob.String == "" {
-		identifier.Dob = domain.NullString{}
-	}
-
-	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.LastName.String, identifier.Dob.String)
+	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String, identifier.Email.String)
 	if err != nil {
 		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
@@ -549,9 +549,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Extract First_Name, Last_Name, dob, to get matching subject id
 		var participantIdentifier = domain.RedcapIdentifier{
-			FirstName: record.FirstName,
-			LastName:  record.LastName,
-			Dob:       record.Dob,
+			FirstName:  record.FirstName,
+			MiddleName: record.MiddleName,
+			LastName:   record.LastName,
+			Dob:        record.Dob,
+			Email:      record.Email,
 		}
 
 		subject_id, err := client.extractSubjectId(participantIdentifier)
