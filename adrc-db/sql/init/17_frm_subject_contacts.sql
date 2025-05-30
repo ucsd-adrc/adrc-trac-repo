@@ -83,7 +83,7 @@ END;
 $$;
 
 CREATE TRIGGER tgr_update_email_primary
-BEFORE UPDATE OF email_primary ON adrc.tbl_subject_contacts
+BEFORE INSERT OR UPDATE OF email_primary ON adrc.tbl_subject_contacts
 FOR EACH ROW
 WHEN (new.contact_type = 'Subject')
 EXECUTE FUNCTION adrc.fn_update_email_primary();
