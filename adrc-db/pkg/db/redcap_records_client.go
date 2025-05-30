@@ -58,9 +58,9 @@ SELECT
     Contact2.phone_primary_mobile AS study_partner_phone_mobile,
 	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
     Record.consent_phone_partner,
-    Medical.ms_dementia_dx,
+    Medical.ms_famhxad,
 	Visit.contact_memory_prob AS ms_dementia_decline_dx,
-    Medical.ms_dementia_dx_memo,
+    Medical.adhx_comment,
     Subject.demographic_procedure_agree_consent_imaging_con AS metal_pacemaker,
 	Subject.demographic_procedure_agree_consent_imaging_note AS metal_pacemaker_note,
     Medical.ms_stroke,
@@ -69,6 +69,8 @@ SELECT
     Medical.ms_headtraum_wloss,
     Medical.ms_psychiatric_dx,
     Medical.ms_mci_dx,
+	Medical.ms_dementia_dx,
+	Visit.neuro_dx,
     Subject.demographic_procedure_agree_lumbar_puncture_con AS blood_thinner,
 	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
     Referred2.subject_referred_status_combo AS participate_oos,
@@ -207,7 +209,7 @@ func (client redcapRecordsClient) getScreeningRecord(id int64, idType string) (d
 }
 
 // get subject id from db given the participant name and dob
-func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string) (int64, error) {
+func (client redcapRecordsClient) getSubjectId(fname string, lname string, dob string) (int64, error) {
 	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
 
 	var SubjectId int64
@@ -220,12 +222,11 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 				s.id AS subject_id
 			FROM %s as s
 			WHERE s.first_name = '%s' AND
-				s.middle_name = '%s' AND
 				s.last_name = '%s'
 		)
 		SELECT
 			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, mname, lname)
+		`, subjectTablename, fname, lname)
 	} else {
 		recordMatchSubjectIdQuery = fmt.Sprintf(`
 		WITH subject AS (
@@ -233,13 +234,12 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 				s.id AS subject_id
 			FROM %s as s
 			WHERE s.first_name = '%s' AND
-				s.middle_name = '%s' AND
 				s.last_name = '%s' AND
 				s.dob = '%s'
 		)
 		SELECT
 			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, mname, lname, dob)
+		`, subjectTablename, fname, lname, dob)
 	}
 
 	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
@@ -261,7 +261,7 @@ func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdent
 		identifier.Dob = domain.NullString{}
 	}
 
-	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String)
+	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.LastName.String, identifier.Dob.String)
 	if err != nil {
 		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
@@ -549,10 +549,9 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Extract First_Name, Last_Name, dob, to get matching subject id
 		var participantIdentifier = domain.RedcapIdentifier{
-			FirstName:  record.FirstName,
-			MiddleName: domain.NewNullString(""),
-			LastName:   record.LastName,
-			Dob:        record.Dob,
+			FirstName: record.FirstName,
+			LastName:  record.LastName,
+			Dob:       record.Dob,
 		}
 
 		subject_id, err := client.extractSubjectId(participantIdentifier)
@@ -576,6 +575,38 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
 
 				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcap get old records error: %s", err)
+			}
+		}
+
+		// Prepare visits table entry
+		if record.AlzDecline.String != "" || record.ClinicalImpression.String != "" {
+			var redcapVisits = domain.RedcapVisits{
+				SubjectID:          record.SubjectID,
+				Source:             domain.NewNullString("Self-report/interviewer impression"),
+				AlzDecline:         record.AlzDecline,
+				ClinicalImpression: record.ClinicalImpression,
+			}
+
+			query := CreateInsertQuery(visitsTablename, redcapVisits)
+			namedStmt, err := tx.PrepareNamed(query)
+			if err != nil {
+				logger.DBLogger.Error("Error on PrepareNamed, redcap prepare visits insert query", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcap prepare visits insert query error: %s", err)
+			}
+
+			if _, err := namedStmt.Exec(redcapVisits); err != nil {
+				if rollbackErr := tx.Rollback(); rollbackErr != nil {
+					logger.DBLogger.Error("Executing INSERT critical error!! FAILED ROLLBACK error", "error", rollbackErr.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+					logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecord")
+
+					return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.InsertRecord executing INSERT critical error!! FAILED ROLLBACK error: %s", rollbackErr)
+				}
+				logger.DBLogger.Error("Executing INSERT error. SUCCESSFUL ROLLBACK error", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
+				logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecord")
+
+				return oldRedcapRecords, emptySubjectIds, fmt.Errorf("redcapRecordsClient.InsertRecord executing INSERT error. SUCCESSFUL ROLLBACK error: %s", err)
 			}
 		}
 
@@ -609,20 +640,18 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		}
 
 		// Prepare ParticipateOos status
-		informantInfoProcNotes.ProtocolID = 55
-		if record.ParticipateOos.String == "Yes" && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
-			informantInfoProcNotes.Status = domain.NewNullString("Pending")
+		informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
+		if (record.ParticipateOos.String == "Yes" || record.ParticipateOos.String == "Maybe") && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
+			informantInfoProcNotes.Status = domain.NewNullString("PENDING")
+		} else if record.ParticipateOos.String == "No" {
+			informantInfoProcNotes.Status = domain.NewNullString("Participant DECLINED")
 		}
-
-		// Prepare dementia decline dx
-		informantInfoProcNotes.AlzDecline = record.AlzDecline
 
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
-			visitsTablename:          {{"subject_id", "subject_id"}},
 		}, true)
 		if err != nil {
 			logger.DBLogger.Error("Error on ProcessMultiTableInsertTxNoCommit, error inserting informant info", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.InsertRecords")
