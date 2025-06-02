@@ -42,13 +42,30 @@ func (rs *RedcapService) RedcapGetRecords(last_modified string, project_type str
 	// parse last modified date into "YYYY-MM-DD HH:MM:SS"
 	formattedTime := ""
 
+	var parsedLastModifiedTime time.Time
+	var err error
 	if last_modified != "" {
-		parsedTime, err := time.Parse(time.RFC3339, last_modified)
+		parsedLastModifiedTime, err = time.Parse(time.RFC3339, last_modified)
 		if err != nil {
 			err = fmt.Errorf("error parsing date: %s", err)
 			return []byte{}, err
 		}
-		formattedTime = parsedTime.Format("2006-01-02 15:04:05")
+		formattedTime = parsedLastModifiedTime.Format("2006-01-02 15:04:05")
+	}
+
+	// parse ingestion accept date
+	ingestion_start_date := os.Getenv("REDCAP_INGESTION_START_DATE")
+
+	var parsedStartTime time.Time
+	if ingestion_start_date != "" {
+		parsedStartTime, err = time.Parse("2006-01-02 03:04PM", ingestion_start_date)
+		if err != nil {
+			err = fmt.Errorf("error parsing date: %s", err)
+			return []byte{}, err
+		}
+		if parsedStartTime.After(parsedLastModifiedTime) {
+			formattedTime = parsedStartTime.Format("2006-01-02 15:04:05")
+		}
 	}
 
 	// Create a map with the data you want to send in the POST request
@@ -105,6 +122,21 @@ func (rs *RedcapService) RedcapGetRecordIds(project_type string) ([]byte, error)
 	registry_token := os.Getenv("REDCAP_REGISTRY_API_TOKEN")
 	screening_token := os.Getenv("REDCAP_SCREENING_API_TOKEN")
 
+	// parse ingestion accept date
+	ingestion_start_date := os.Getenv("REDCAP_INGESTION_START_DATE")
+	formattedTime := ""
+
+	var parsedStartTime time.Time
+	var err error
+	if ingestion_start_date != "" {
+		parsedStartTime, err = time.Parse("2006-01-02 03:04PM", ingestion_start_date)
+		if err != nil {
+			err = fmt.Errorf("error parsing date: %s", err)
+			return []byte{}, err
+		}
+		formattedTime = parsedStartTime.Format("2006-01-02 15:04:05")
+	}
+
 	// Create a map with the data you want to send in the POST request
 	requestData := map[string]string{
 		"token":                  registry_token,
@@ -121,6 +153,7 @@ func (rs *RedcapService) RedcapGetRecordIds(project_type string) ([]byte, error)
 		"exportDataAccessGroups": "false",
 		"returnFormat":           "json",
 		"filterLogic":            "[shileymarcos_adrc_registry_questionnaire_complete] = \"2\"",
+		"dateRangeBegin":         formattedTime,
 	}
 	if project_type == "screening" {
 		requestData["token"] = screening_token
