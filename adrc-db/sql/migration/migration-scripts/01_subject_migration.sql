@@ -16,7 +16,8 @@ BEGIN
                 subject_fname AS first_name,
                 COALESCE(subject_mname, '') AS middle_name,
                 subject_lname AS last_name,
-                "Regtryid" AS adrc_long_id
+                "Regtryid" AS adrc_long_id,
+                subject_demographic_dob AS dob,
             FROM migration.tbl_subject
             ORDER BY id, create_date DESC
         ) s
@@ -26,7 +27,7 @@ BEGIN
                 t.first_name = s.first_name
                 AND t.last_name = s.last_name
                 AND t.middle_name = s.middle_name
-                AND t.dob = s.subject_demographic_dob
+                AND t.dob = s.dob
             )
         WHEN MATCHED THEN
             UPDATE SET
