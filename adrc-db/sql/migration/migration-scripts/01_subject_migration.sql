@@ -23,9 +23,9 @@ BEGIN
             ON (
                 t.id = s.id
             ) OR (
-                t.first_name = s.subject_fname
-                AND t.last_name = s.subject_lname
-                AND t.middle_name = s.subject_mname
+                t.first_name = s.first_name
+                AND t.last_name = s.last_name
+                AND t.middle_name = s.middle_name
                 AND t.dob = s.subject_demographic_dob
             )
         WHEN MATCHED THEN
