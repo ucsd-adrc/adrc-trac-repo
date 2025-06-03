@@ -190,77 +190,7 @@ type RedcapRecordsFromDb struct {
 	SubjectID              int64      `json:"subject_id" validate:"required"`
 }
 
-// struct for unmarshaling screening records from Redcap
-type RedcapScreeningRecords struct {
-	RecordID            int64      `json:"record_id" validate:"required"`
-	LastModified        NullString `json:"last_modified" validate:"isdefault"`
-	AdrcId              NullString `json:"id_num"`
-	Examiner            NullString `json:"examiner"`
-	VisitDate           NullString `json:"visit_date"`
-	VisitNumber         NullString `json:"visit_number"`
-	ContactMoreStudies  NullString `json:"contact_more_studies"`
-	Birthday            NullString `json:"subject_birthdate"`
-	Pacemaker           NullString `json:"have_pacemaker"`
-	PacemakerYes        NullString `json:"yes_pacemaker"`
-	MetalHead           NullString `json:"metal_head"`
-	MetalHeadYes        NullString `json:"metal_head_yes"`
-	MetalEyes           NullString `json:"metal_eyes"`
-	MetalImplants       NullString `json:"implanted_metal_devices"`
-	MetalImplantsYes    NullString `json:"yes_metal_implants"`
-	MetalDental         NullString `json:"metal_dental"`
-	BoneSurg            NullString `json:"bone_joint_surg"`
-	WeightReq           NullString `json:"weight_req"`
-	Pregnant            NullString `json:"pregnant"`
-	Claustrophobia      NullString `json:"claustrophobia"`
-	ProbLaying          NullString `json:"med_prob_laying"`
-	ProbLayingYes       NullString `json:"yes_laying_pain"`
-	Iud                 NullString `json:"iud"`
-	SurgVessels         NullString `json:"surgey_vessels"`
-	SurgVesselsYes      NullString `json:"yes_surgery_vessels"`
-	MetalBody           NullString `json:"metal_body"`
-	MetalBodyYes        NullString `json:"yes_metal_body"`
-	Pierce              NullString `json:"unremove_pierce"`
-	PierceYes           NullString `json:"yes_unremove_pierce"`
-	CSFShunt            NullString `json:"cerebrospinal_shunt"`
-	Tattoo              NullString `json:"tattoo_dyes"`
-	TattooYes           NullString `json:"yes_tats_dyes"`
-	PrevSurg            NullString `json:"prev_surgery"`
-	SurgDate            NullString `json:"surgery_date"`
-	SurgDetails         NullString `json:"surgery_details"`
-	MedconMri           NullString `json:"medcon_mri"`
-	MedconMriYes        NullString `json:"yes_medcon_mri"`
-	AsthmaAllergy       NullString `json:"asthma_allergies"`
-	AsthmaAllergyYes    NullString `json:"yes_asthma_allergies"`
-	TransdermalPatch    NullString `json:"transdermal_patch"`
-	TransdermalPatchYes NullString `json:"yes_trans_patch"`
-	HearAidsDentures    NullString `json:"hear_aids_dentures"`
-	HeadInjuries        NullString `json:"head_injuries"`
-	MedInfrClot         NullString `json:"med_conflcit_clot"`
-	DisInfrClot         NullString `json:"disease_conflcit_clot"`
-	NeuroProblems       NullString `json:"neurological_problems"`
-	AllergyLla          NullString `json:"allergy_lla"`
-	HistRad             NullString `json:"hist_rad_therapy"`
-	RecentPetScan       NullString `json:"recent_pet_scan"`
-	Signature           NullString `json:"signature"`
-	ScreeningComplete   NullString `json:"mri_lumbar_puncture_pet_advanced_screening_complete"`
-	SubjectID           int64      `json:"subject_id" validate:"required"`
-}
-
-// struct for inserting processed screening records data
-type ProcedureNoteCon struct {
-	SubjectId NullInt64  `tbl:"tbl_redcap_screening_records" json:"subject_id" validate:"required"`
-	AdrcId    NullInt64  `tbl:"tbl_redcap_screening_records" json:"adrc_long_id" validate:"required"`
-	LpNote    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
-	LpCon     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
-	MriNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note"`
-	MriCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con"`
-	PetNote   NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_note"`
-	PetCon    NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging_con"`
-	RecordID  NullInt64  `tbl:"tbl_redcap_screening_records" json:"record_id"`
-}
-
 type RedcapRecordsAccessor interface {
-	GetRecords() ([]RedcapRecords, error)
 	GetDBRecords() ([]RedcapRecordsFromDb, error)
 	GetDBRecord(subject_id int64) (RedcapRecordsFromDb, error)
 	InsertRegistryRecords(redcapRecords []RedcapRecords) ([]RedcapRecordsFromDb, []int64, error)
