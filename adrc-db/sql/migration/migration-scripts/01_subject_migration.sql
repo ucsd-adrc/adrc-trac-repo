@@ -17,7 +17,7 @@ BEGIN
                 COALESCE(subject_mname, '') AS middle_name,
                 subject_lname AS last_name,
                 "Regtryid" AS adrc_long_id,
-                subject_demographic_dob AS dob,
+                subject_demographic_dob AS dob
             FROM migration.tbl_subject
             ORDER BY id, create_date DESC
         ) s
