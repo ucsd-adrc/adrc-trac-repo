@@ -20,7 +20,14 @@ BEGIN
             FROM migration.tbl_subject
             ORDER BY id, create_date DESC
         ) s
-            ON t.id = s.id
+            ON (
+                t.id = s.id
+            ) OR (
+                t.first_name = s.subject_fname
+                AND t.last_name = s.subject_lname
+                AND t.middle_name = s.subject_mname
+                AND t.dob = s.subject_demographic_dob
+            )
         WHEN MATCHED THEN
             UPDATE SET
                 create_date = s.create_date,
