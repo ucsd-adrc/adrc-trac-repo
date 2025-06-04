@@ -31,9 +31,9 @@ BEGIN
                 WHERE subject_demographic_dob IS NULL
             ) s
             ON (
-                LOWER(REGEX_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(s.subject_fname, '\s+', '', 'g'))
-                AND LOWER(REGEX_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
-                AND LOWER(REGEX_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(s.subject_lname, '\s+', '', 'g'))
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
             )
         LOOP
             RAISE WARNING 'Potential ovewrite on "false duplicate" (i.e. evil twin) subject found with NULL DOB: existing_id=%, incoming_id=%, name=% % %',
@@ -59,9 +59,9 @@ BEGIN
             ORDER BY id, create_date DESC
         ) s
             ON (
-                LOWER(REGEX_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(s.first_name, '\s+', '', 'g'))
-                AND LOWER(REGEX_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(s.last_name, '\s+', '', 'g'))
-                AND LOWER(REGEX_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEX_REPLACE(s.middle_name, '\s+', '', 'g'))
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.first_name, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.last_name, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.middle_name, '\s+', '', 'g'))
                 AND t.dob = s.dob
             )
         WHEN MATCHED THEN
