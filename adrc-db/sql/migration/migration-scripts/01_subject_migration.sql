@@ -9,7 +9,37 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject')) THEN
-        -- Pre-check: warn if matching name and NULL dob (potential overwrite of "false duplicatse")
+        -- Pre-check 1: Raise exception if predict inserts on any entries w/ adrc_long_id ("Regtryid") conflicting w/ id in TRAC
+        -- requires user to fix the data in migration.tbl_subject before running this script
+        FOR r IN
+            SELECT
+                s.subject_rec_id AS incoming_id,
+                s.subject_fname,
+                COALESCE(s.subject_mname, '') AS middle_name,
+                s.subject_lname,
+                s.subject_demographic_dob AS dob,
+                s."Regtryid" AS adrc_long_id
+            FROM migration.tbl_subject s
+            WHERE EXISTS (
+                SELECT 1 FROM adrc.tbl_subject t
+                WHERE t.adrc_long_id = s."Regtryid"
+                AND NOT (
+                    LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                    AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+                    AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
+                    AND t.dob = s.subject_demographic_dob
+                )
+            )
+        LOOP
+            RAISE EXCEPTION 'Stopping subject migration due to conflicting adrc_long_id on what was identified as a NEW ENTRY. Please fix this before running the script: incoming_id=%, name=% % %, dob=%, adrc_long_id=%',
+                        r.incoming_id,
+                        r.subject_fname,
+                        r.middle_name,
+                        r.subject_lname,
+                        r.dob,
+                        r.adrc_long_id;
+
+        -- Pre-check 2: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
         FOR r IN
             SELECT
                 t.id AS existing_id,
@@ -31,9 +61,9 @@ BEGIN
                 WHERE subject_demographic_dob IS NULL
             ) s
             ON (
-                t.first_name = s.subject_fname
-                AND t.middle_name = COALESCE(s.subject_mname, '')
-                AND t.last_name = s.subject_lname
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
             )
         LOOP
             RAISE WARNING 'Potential ovewrite on "false duplicate" (i.e. evil twin) subject found with NULL DOB: existing_id=%, incoming_id=%, name=% % %',
@@ -59,9 +89,9 @@ BEGIN
             ORDER BY id, create_date DESC
         ) s
             ON (
-                t.first_name = s.first_name
-                AND t.last_name = s.last_name
-                AND t.middle_name = s.middle_name
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.first_name, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.last_name, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.middle_name, '\s+', '', 'g'))
                 AND t.dob = s.dob
             )
         WHEN MATCHED THEN
