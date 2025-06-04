@@ -40,9 +40,9 @@ type RedcapRecords struct {
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
 	PrefPersContact1       NullString `json:"pref_pers_contact___1"`
 	PrefPersContact2       NullString `json:"pref_pers_contact___2"`
-	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
 	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
-	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx_memo"`
+	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_famhxad"`
+	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"adhx_comment"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	Stroke                 NullString `tbl:"tbl_subject_screen" json:"ms_stroke"`
 	Cancer                 NullString `tbl:"tbl_subject_screen" json:"ms_cancer"`
@@ -50,6 +50,8 @@ type RedcapRecords struct {
 	HeadTraum              NullString `tbl:"tbl_subject_screen" json:"ms_headtraum_wloss"`
 	PsychiatricDx          NullString `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx"`
 	MCI                    NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx"`
+	Dementia               NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx"`
+	ClinicalImpression     NullString `json:"neuro_dx"`
 	BloodThinner           NullString `json:"blood_thinner"`
 	ParticipateOos         NullString `json:"participate_oos"`
 	ClinicalTrials         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication"`
@@ -71,11 +73,18 @@ type RedcapNewsletter struct {
 
 // struct for retrieving corresponding subject id for record
 type RedcapIdentifier struct {
-	ID         int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
-	FirstName  NullString `tbl:"tbl_subject" json:"first_name"`
-	MiddleName NullString `tbl:"tbl_subject" json:"middle_name"`
-	LastName   NullString `tbl:"tbl_subject" json:"last_name"`
-	Dob        NullString `tbl:"tbl_subject" json:"dob"`
+	ID        int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName NullString `tbl:"tbl_subject" json:"first_name"`
+	LastName  NullString `tbl:"tbl_subject" json:"last_name"`
+	Dob       NullString `tbl:"tbl_subject" json:"dob"`
+}
+
+// struct for inserting new visit entry
+type RedcapVisits struct {
+	SubjectID          int64      `tbl:"tbl_visits" json:"subject_id"`
+	Source             NullString `tbl:"tbl_visits" json:"source_protocol"`
+	AlzDecline         NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
+	ClinicalImpression NullString `tbl:"tbl_visits" json:"neuro_dx"`
 }
 
 // struct for inserting informant contact data, procedure data, and status
@@ -95,9 +104,8 @@ type InformantProcNotesStatus struct {
 	ImagingNote         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note"`
 	LPCon               NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con"`
 	LPNote              NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
-	ProtocolID          int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
-	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo"`
-	AlzDecline          NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
+	ProtocolID          NullInt64  `tbl:"tbl_subject_referred" json:"protocol_id" validate:"omitempty"`
+	Status              NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitempty"`
 }
 
 // struct for inserting subject contact data and status
@@ -152,9 +160,9 @@ type RedcapRecordsFromDb struct {
 	PartnerPhoneMobile     NullBool   `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString `json:"consent_phone_partner"`
 	PrefPersContact2       NullString `json:"prefer_contact_partner"`
-	AlzHistory             NullString `json:"ms_dementia_dx"`
+	AlzHistory             NullString `json:"ms_famhxad"`
 	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
-	AlzDescription         NullString `json:"ms_dementia_dx_memo"`
+	AlzDescription         NullString `json:"adhx_comment"`
 	MetalPacemaker         NullString `json:"metal_pacemaker"`
 	MetalPacemakerNote     NullString `json:"metal_pacemaker_note"`
 	Stroke                 NullString `json:"ms_stroke"`
@@ -163,6 +171,8 @@ type RedcapRecordsFromDb struct {
 	HeadTraum              NullString `json:"ms_headtraum_wloss"`
 	PsychiatricDx          NullString `json:"ms_psychiatric_dx"`
 	MCI                    NullString `json:"ms_mci_dx"`
+	Dementia               NullString `json:"ms_dementia_dx"`
+	ClinicalImpression     NullString `json:"neuro_dx"`
 	BloodThinner           NullString `json:"blood_thinner"`
 	BloodThinnerNote       NullString `json:"blood_thinner_note"`
 	ParticipateOos         NullString `json:"participate_oos"`
