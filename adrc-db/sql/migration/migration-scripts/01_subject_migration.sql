@@ -15,11 +15,11 @@ BEGIN
                 t.id AS existing_id,
                 t.first_name,
                 t.middle_name,
-                t.last_name
+                t.last_name,
                 s.subject_rec_id AS incoming_id,
                 s.subject_fname AS incoming_first_name,
                 COALESCE(s.subject_mname, '') AS incoming_middle_name,
-                s.subject_lname AS incoming_last_name,
+                s.subject_lname AS incoming_last_name
             FROM adrc.tbl_subject t
             JOIN (
                 SELECT
