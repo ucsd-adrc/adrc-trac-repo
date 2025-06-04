@@ -26,9 +26,7 @@ BEGIN
                 AND t.last_name = s.last_name
                 AND t.middle_name = s.middle_name
                 AND t.dob = s.dob
-            ) OR (
-                t.id = s.id
-            )
+                        )
         WHEN MATCHED THEN
             UPDATE SET
                 create_date = s.create_date,
