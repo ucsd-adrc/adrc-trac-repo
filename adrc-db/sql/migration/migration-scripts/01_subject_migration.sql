@@ -38,6 +38,7 @@ BEGIN
                         r.subject_lname,
                         r.dob,
                         r.adrc_long_id;
+        END LOOP;
 
         -- Pre-check 2: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
         FOR r IN
