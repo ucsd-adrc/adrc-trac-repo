@@ -11,7 +11,6 @@ BEGIN
     AND TABLE_NAME = 'tbl_subject')) THEN
         -- Pre-check 1: Raise exception if predict inserts on any entries w/ adrc_long_id ("Regtryid") conflicting w/ id in TRAC
         -- requires user to fix the data in migration.tbl_subject before running this script
-
         FOR r IN
             SELECT
                 s.subject_rec_id AS incoming_id,
@@ -32,7 +31,7 @@ BEGIN
                 )
             )
         LOOP
-            RAISE EXCEPTION 'Stopping subject migration due to conflicting adrc_long_id on what was identified as a NEW ENTRY: incoming_id=%, name=% % %, dob=%, adrc_long_id=%',
+            RAISE EXCEPTION 'Stopping subject migration due to conflicting adrc_long_id on what was identified as a NEW ENTRY. Please fix this before running the script: incoming_id=%, name=% % %, dob=%, adrc_long_id=%',
                         r.incoming_id,
                         r.subject_fname,
                         r.middle_name,
@@ -40,7 +39,7 @@ BEGIN
                         r.dob,
                         r.adrc_long_id;
 
-        -- Pre-check 2: Warn if matching name and NULL dob (potential overwrite of "false duplicatse")
+        -- Pre-check 2: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
         FOR r IN
             SELECT
                 t.id AS existing_id,
