@@ -1,5 +1,7 @@
 DO
 $$
+DECLARE
+    r RECORD;
 BEGIN
     IF (EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'migration'
@@ -7,6 +9,41 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject')) THEN
+        -- Pre-check: warn if matching name and NULL dob (potential overwrite of "false duplicatse")
+        FOR r IN
+            SELECT
+                t.id AS existing_id,
+                t.first_name,
+                t.middle_name,
+                t.last_name
+                s.subject_rec_id AS incoming_id,
+                s.subject_fname AS incoming_first_name,
+                COALESCE(s.subject_mname, '') AS incoming_middle_name,
+                s.subject_lname AS incoming_last_name,
+            FROM adrc.tbl_subject t
+            JOIN (
+                SELECT
+                    subject_rec_id,
+                    subject_fname,
+                    COALESCE(subject_mname, '') AS subject_mname,
+                    subject_lname
+                FROM migration.tbl_subject
+                WHERE subject_demographic_dob IS NULL
+            ) s
+            ON (
+                t.first_name = s.subject_fname
+                AND t.middle_name = COALESCE(s.subject_mname, '')
+                AND t.last_name = s.subject_lname
+            )
+        LOOP
+            RAISE WARNING 'Potential ovewrite on "false duplicate" (i.e. evil twin) subject found with NULL DOB: existing_id=%, incoming_id=%, name=% % %',
+                        r.existing_id,
+                        r.incoming_id,
+                        r.first_name,
+                        r.middle_name,
+                        r.last_name;
+        END LOOP;
+
         MERGE INTO adrc.tbl_subject t
         USING (
             SELECT
@@ -26,7 +63,7 @@ BEGIN
                 AND t.last_name = s.last_name
                 AND t.middle_name = s.middle_name
                 AND t.dob = s.dob
-                        )
+            )
         WHEN MATCHED THEN
             UPDATE SET
                 create_date = s.create_date,
