@@ -374,7 +374,7 @@ describe("Check if values for the fields match respsective API call", () => {
         // Registry Profile
         let regProfEntries  = [];
         let regProfAPIVals = [];
-        let regProfLabels = ["Exclude from ALL Studies", "Date Excluded", "Comments regarding Exclusion from ALL Studies", "NAACCR ID", "GUID", "UCSD MRN", "Status of Registry Protocol", "Enrollment Date", "Status Date", "Study Partner", "Study Partner ADRC LONG ID", "If caregiver, agreed to contact for caregiver study", "Agree to Surrogate (signed)", "Surrogate Date", "Surrogate Name"]; 
+        let regProfLabels = ["Exclude from ALL Studies", "Date Excluded", "Comments regarding Exclusion from ALL Studies", "NACCID ID", "GUID", "UCSD MRN", "Status of Registry Protocol", "Enrollment Date", "Status Date", "Study Partner", "Study Partner ADRC LONG ID", "If caregiver, agreed to contact for caregiver study", "Agree to Surrogate (signed)", "Surrogate Date", "Surrogate Name"]; 
 
         // Agreements
         let agreEntries = [];
