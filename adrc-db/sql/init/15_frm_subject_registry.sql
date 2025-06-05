@@ -43,6 +43,7 @@ ADD COLUMN sympathy_letter_date_sent DATE,
 ADD COLUMN demographic_procedure_agree_body_donation VARCHAR(255),
 ADD COLUMN path_key VARCHAR(255),
 ADD COLUMN non_adc_autopsy BOOLEAN,
+ADD COLUMN sympathy_card_sent DATE,
 ADD COLUMN death_autopsy_notes TEXT,
 ADD COLUMN demographic_last_agreement_update_date DATE;
 
