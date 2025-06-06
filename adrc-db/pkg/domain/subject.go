@@ -16,6 +16,7 @@ type Subject struct {
 	ADRCLongId     int64      `json:"adrc_long_id" validate:"omitempty"`
 	Initials       NullString `json:"initials" validate:"isdefault"`
 	InformantName  NullString `tbl:"tbl_contacts" json:"informant_name" validate:"omitempty"`
+	DateOfBirth    NullDate   `tbl:"tbl_subject" json:"dob" validate:"omitempty"`
 }
 
 type SubjectAccessor interface {
