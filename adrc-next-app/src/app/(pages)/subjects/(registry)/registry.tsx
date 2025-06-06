@@ -124,7 +124,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           <FormField
             inputType="text"
             labelName="naccid"
-            labelPrompt="NAACCR ID"
+            labelPrompt="NACCID ID"
             labelStyles="w-[fit] text-sm pr-3"
             defaultValue={registryData.naccid}
             inputStyles="w-[8rem] text-sm border shadow-sm"
