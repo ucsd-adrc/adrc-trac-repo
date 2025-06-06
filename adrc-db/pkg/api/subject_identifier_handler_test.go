@@ -107,7 +107,7 @@ func TestSubjectIdentifierHandler_PatchSubjectIdentifier(t *testing.T) {
 			id:       2,
 			seq:      "non_hispanic_adrc_long_id",
 			payload:  map[string]interface{}{"subject_id": 1},
-			expected: map[string]interface{}{"adrc_long_id": int64(3909)},
+			expected: map[string]interface{}{"adrc_long_id": domain.NewNullInt64(int64(3909))},
 			wantErr:  false,
 		},
 		{
