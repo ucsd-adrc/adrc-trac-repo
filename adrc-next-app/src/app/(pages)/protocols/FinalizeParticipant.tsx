@@ -238,7 +238,7 @@ const FinalizeParticipant = () => {
               backgroundColor: isDisabled ? "lightgray" : "#22c55e",
             }}
           >
-            Use existing subject
+            Use Existing Subject
           </button>
         )}
         {duplicates.length > 0 && (
