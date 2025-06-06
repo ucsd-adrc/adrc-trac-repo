@@ -103,10 +103,10 @@ type QrySubjectLabLP struct {
 	ADRCVis                  NullInt64  `json:"adrc_visit"`
 	CSFID                    NullString `json:"lp_csfid"`
 	Analyzed                 NullString `json:"lp_analyzed"`
-	DateBioStacCollected     NullString `json:"lp_date_ncrad_collected"`
-	DateBioStacSent          NullString `json:"lp_date_ncrad_sent"`
-	DateLocalLabSent         NullString `json:"lp_date_local_lab_sent"`
-	DateScheduled            NullString `json:"lp_date_scheduled"`
+	DateBioStacCollected     NullDate   `json:"lp_date_ncrad_collected"`
+	DateBioStacSent          NullDate   `json:"lp_date_ncrad_sent"`
+	DateLocalLabSent         NullDate   `json:"lp_date_local_lab_sent"`
+	DateScheduled            NullDate   `json:"lp_date_scheduled"`
 	ProtocolTitle            NullString `json:"protocol_title"`
 	StatusCombo              NullString `json:"subject_referred_status_combo"`
 	StatusDate               NullDate   `json:"subject_referred_status_date"`
