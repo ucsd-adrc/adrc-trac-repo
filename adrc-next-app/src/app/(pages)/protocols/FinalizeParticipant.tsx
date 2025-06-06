@@ -10,6 +10,7 @@ import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData } from 
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
 import { getInitials } from "@/lib/functions";
+import { formatDate } from "@/app/columns";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
@@ -30,8 +31,11 @@ const FinalizeParticipant = () => {
 
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [duplicates, setDuplicates] = useState<{ id: number; firstName: string; lastName: string }[]>([]);
+  const [duplicates, setDuplicates] = useState<
+    { id: number; firstName: string; middleName: string; lastName: string; dob: string }[]
+  >([]);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const defaultID = useMemo(() => {
     if (subjectList && subjectList.length > 0) {
@@ -51,8 +55,13 @@ const FinalizeParticipant = () => {
     const lowerLastName = lastName.toLowerCase();
     const nameDuplicates = subjectList.filter((subject) => {
       const subjectFirstName = subject.first_name?.toLowerCase() || "";
+      const subjectMiddleName = subject.middle_name?.toLowerCase() || "";
       const subjectLastName = subject.last_name?.toLowerCase() || "";
-      return subjectFirstName === lowerFirstName && subjectLastName === lowerLastName;
+      return (
+        subjectFirstName === lowerFirstName &&
+        subjectMiddleName === lowerMiddleName &&
+        subjectLastName === lowerLastName
+      );
     });
 
     if (nameDuplicates.length > 0) {
@@ -61,10 +70,11 @@ const FinalizeParticipant = () => {
         firstName: subject.first_name || "",
         middleName: subject.middle_name || "",
         lastName: subject.last_name || "",
+        dob: subject.dob || "",
       }));
 
       setDuplicates(formattedDuplicates);
-      setError("Duplicate participants found.");
+      setError("Potential duplicate participants found.");
       return;
     }
     setSubjectSelected(true);
@@ -202,11 +212,14 @@ const FinalizeParticipant = () => {
                         name="participant"
                         value={dup.id}
                         checked={selectedParticipantId === dup.id}
-                        onChange={() => setSelectedParticipantId(dup.id)}
+                        onChange={() => {
+                          setSelectedParticipantId(dup.id);
+                          setIsDisabled(false);
+                        }}
                         className="mr-2"
                       />
                       <label htmlFor={`participant-${dup.id}`} className="cursor-pointer">
-                        {dup.firstName} {dup.lastName}
+                        {dup.firstName} {dup.lastName} {formatDate(dup.dob)}
                       </label>
                     </li>
                   ))}
@@ -220,8 +233,12 @@ const FinalizeParticipant = () => {
             type="button"
             onClick={handleUseDuplicate}
             className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+            style={{
+              pointerEvents: isDisabled ? "none" : "auto",
+              backgroundColor: isDisabled ? "lightgray" : "#22c55e",
+            }}
           >
-            Use Duplicate Subject
+            Use Existing Subject
           </button>
         )}
         {duplicates.length > 0 && (

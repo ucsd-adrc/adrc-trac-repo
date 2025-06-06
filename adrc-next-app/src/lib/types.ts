@@ -49,6 +49,7 @@ export const DefaultSubjectData = {
   long_status: "",
   registry_status: "",
   informant_name: "",
+  dob: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
