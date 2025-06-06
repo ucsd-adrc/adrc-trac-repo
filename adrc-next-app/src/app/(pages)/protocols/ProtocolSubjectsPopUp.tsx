@@ -43,6 +43,10 @@ export const ProtocolSubjectsPopUp: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
 
+  if (rowData.subject_referred_status_combo === "") {
+    rowData.subject_referred_status_combo = "PENDING";
+  }
+
   return (
     <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
       <div className="flex w-fit flex-col gap-3 rounded border border-black bg-white p-4">
