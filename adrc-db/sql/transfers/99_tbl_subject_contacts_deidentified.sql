@@ -19327,49 +19327,38 @@ COPY adrc.tbl_subject_contacts (id, create_date, create_by, subject_id, contact_
 --
 -- Name: tbl_subject_contacts_id_seq; Type: SEQUENCE SET; Schema: adrc; Owner: adrc-admin
 --
-
-SELECT pg_catalog.setval('adrc.tbl_subject_contacts_id_seq', 459, true);
-
+-- Edit: Removed from dump because this is alr defined in the init file
+--
 
 --
 -- Name: tbl_subject_contacts tbl_subject_contacts_pkey; Type: CONSTRAINT; Schema: adrc; Owner: adrc-admin
 --
-
-ALTER TABLE ONLY adrc.tbl_subject_contacts
-    ADD CONSTRAINT tbl_subject_contacts_pkey PRIMARY KEY (id);
-
+-- Edit: Removed from dump because this is alr defined in the init file
+--
 
 --
 -- Name: tbl_subject_contacts tgr_log_changes_tbl_subject_contacts; Type: TRIGGER; Schema: adrc; Owner: adrc-admin
 --
-
-CREATE TRIGGER tgr_log_changes_tbl_subject_contacts AFTER INSERT OR UPDATE ON adrc.tbl_subject_contacts FOR EACH ROW EXECUTE FUNCTION adrc.fn_log_changes();
-
+-- Edit: Removed from dump because this is alr defined in the init file
+--
 
 --
 -- Name: tbl_subject_contacts tbl_subject_contacts_subject_id_fk; Type: FK CONSTRAINT; Schema: adrc; Owner: adrc-admin
 --
-
-ALTER TABLE ONLY adrc.tbl_subject_contacts
-    ADD CONSTRAINT tbl_subject_contacts_subject_id_fk FOREIGN KEY (subject_id) REFERENCES adrc.tbl_subject(id) ON UPDATE CASCADE ON DELETE CASCADE;
-
+-- Edit: Removed from dump because this is alr defined in the init file
+--
 
 --
 -- Name: TABLE tbl_subject_contacts; Type: ACL; Schema: adrc; Owner: adrc-admin
 --
-
-GRANT ALL ON TABLE adrc.tbl_subject_contacts TO group_aduser_postgres;
-GRANT SELECT ON TABLE adrc.tbl_subject_contacts TO role_read_only;
-GRANT ALL ON TABLE adrc.tbl_subject_contacts TO adrc_user;
-
+-- Edit: Removed from dump because this is alr handled in another transfer file
+--
 
 --
 -- Name: SEQUENCE tbl_subject_contacts_id_seq; Type: ACL; Schema: adrc; Owner: adrc-admin
 --
-
-GRANT ALL ON SEQUENCE adrc.tbl_subject_contacts_id_seq TO group_aduser_postgres;
-GRANT ALL ON SEQUENCE adrc.tbl_subject_contacts_id_seq TO adrc_user;
-
+-- Edit: Removed from dump because this is alr handled in another transfer file
+--
 
 --
 -- PostgreSQL database dump complete
