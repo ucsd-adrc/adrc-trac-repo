@@ -49,6 +49,7 @@ export const DefaultSubjectData = {
   long_status: "",
   registry_status: "",
   informant_name: "",
+  dob: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 
@@ -177,6 +178,17 @@ export const DefaultLabPwvData = {
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
+
+export const DefaultLabSkinData = {
+  id: 0,
+  subject_id: 0,
+  protocol_id: null as NullInt,
+  test_date: "",
+  adrc_visit: null as NullInt,
+  notes: "",
+};
+
+export type LabSkinData = typeof DefaultLabSkinData;
 
 export const DefaultProtocolData = {
   id: 0,

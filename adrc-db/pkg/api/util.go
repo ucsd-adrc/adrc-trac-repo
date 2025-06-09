@@ -735,6 +735,39 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	// Route for endpoint: /subject_lab_skin
+	r.Route(SubjectLabSkinRoute, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.SubjectLabAccessor[domain.SubjectLabSkin]](msClient, db.NewSubjectLabClient[domain.SubjectLabSkin]))
+
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).GetSubjectLabs,
+		))
+
+		r.Get("/{id}", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).GetSubjectLab,
+		))
+
+		r.Post("/", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).PostSubjectLab,
+		))
+
+		r.Patch("/{id}", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).PatchSubjectLab,
+		))
+	})
+
 	// Route for endpoint: /visits
 	r.Route(VisitsRoute, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.VisitsAccessor](msClient, db.NewVisitsClient))

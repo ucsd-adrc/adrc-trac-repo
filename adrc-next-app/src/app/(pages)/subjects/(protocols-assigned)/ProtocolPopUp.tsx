@@ -18,7 +18,7 @@ export const ProtocolPopUp: React.FC<{
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   if (rowData.subject_referred_status_combo === "") {
-    rowData.subject_referred_status_combo = "PENDING";
+    rowData.subject_referred_status_combo = COMBO_ENUM_MAP[COMBOS.subject_referred_status][0];
   }
 
   return (

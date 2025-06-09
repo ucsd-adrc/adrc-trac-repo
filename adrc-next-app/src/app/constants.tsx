@@ -25,6 +25,7 @@ export const ENDPOINTS = {
   subject_lab_lp: `${API_BASE_URL}/subject_lab_lp`,
   subject_lab_pet: `${API_BASE_URL}/subject_lab_pet`,
   subject_lab_pwv: `${API_BASE_URL}/subject_lab_pwv`,
+  subject_lab_skin: `${API_BASE_URL}/subject_lab_skin`,
   contacts: `${API_BASE_URL}/contacts`,
   subject_demographics: `${API_BASE_URL}/subject_demographics`,
   subject_registry: `${API_BASE_URL}/subject_registry`,
