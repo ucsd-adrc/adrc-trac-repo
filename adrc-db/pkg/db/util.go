@@ -365,6 +365,8 @@ func CheckIsSpace(field reflect.StructField, value reflect.Value) bool {
 	switch field.Type {
 	case reflect.TypeOf(domain.NullString{}):
 		return value.FieldByName("String").String() == ""
+	case reflect.TypeOf(domain.NullStringArr{}):
+		return value.FieldByName("Arr").Len() == 0
 	default:
 		return false
 	}

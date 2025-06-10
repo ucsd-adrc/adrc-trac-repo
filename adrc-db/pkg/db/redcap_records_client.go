@@ -41,6 +41,7 @@ SELECT DISTINCT
     Record.consent_phone,
     Subject.veteran,
     Subject.hispanic,
+	Subject.demographic_race,
     Subject.dob,
     Contact1.address_street1,
     Contact1.address_zip,
@@ -106,6 +107,7 @@ SELECT
 	Contact1.agree_contact_for_scheduling_combo AS prefer_contact_participant,
     Subject.veteran,
     Subject.hispanic,
+	Subject.demographic_race,
     Subject.dob,
     Contact1.address_street1,
     Contact1.address_zip,
@@ -478,6 +480,13 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		if record.BloodThinner.String == "Yes" {
 			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
 			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
+		}
+
+		// Prepare race field
+		if record.Hispanic.String == "Yes" {
+			if !slices.Contains(dbRecord.Race.Arr, "Hispanic or Latino") {
+				informantInfoProcNotes.Race = domain.NewNullStringArr(append(dbRecord.Race.Arr, "Hispanic or Latino"))
+			}
 		}
 
 		// Prepare ParticipateOos status
