@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"slices"
+	"strings"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -477,7 +478,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
 			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
 		}
-		if record.BloodThinner.String == "Yes" {
+		if strings.Contains(record.BloodThinner.String, "Yes") {
 			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
 			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
 		}
