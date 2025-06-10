@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"slices"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
@@ -20,7 +21,7 @@ FROM %s r
 `, redcapRecordsTablename)
 
 var redcapRecordsQueryAllFromTables = fmt.Sprintf(`
-SELECT
+SELECT DISTINCT
 	Record.record_id,
     Record.subject_id,
     Record.last_modified,
@@ -90,7 +91,69 @@ FROM
 	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Record.subject_id = Referred2.subject_id
 `, redcapRecordsTablename, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, visitsTablename, subjectReferredTablename, subjectReferredTablename)
 
-var redcapRecordsQueryFromTables = fmt.Sprintf("%s\nWHERE Record.subject_id = $1\nORDER BY Record.record_id\nLIMIT 1", redcapRecordsQueryAllFromTables)
+var redcapRecordsQueryFromTables = fmt.Sprintf(`
+SELECT
+	Subject.id AS subject_id,
+    Recruitment.referral_source_combo,
+	Recruitment.referral_comments,
+    Referred1.subject_referred_status_combo AS status,
+    Subject.first_name,
+    Subject.last_name,
+    Contact1.email_primary,
+    Contact1.include_in_email_blasts AS consent_email,
+    Contact1.phone_primary,
+    Contact1.phone_primary_mobile,
+	Contact1.agree_contact_for_scheduling_combo AS prefer_contact_participant,
+    Subject.veteran,
+    Subject.hispanic,
+    Subject.dob,
+    Contact1.address_street1,
+    Contact1.address_zip,
+    Subject.demographic_study_partner,
+    Contact2.first_name AS study_partner_fn,
+    Contact2.middle_name AS study_partner_mn,
+    Contact2.last_name AS study_partner_ln,
+    Contact2.relationship_with_subject AS partner_relationship,
+    Contact2.email_primary AS partner_email,
+    Contact2.include_in_email_blasts AS consent_email_partner,
+    Contact2.phone_primary AS partner_number,
+    Contact2.phone_primary_mobile AS study_partner_phone_mobile,
+	Contact2.agree_contact_for_scheduling_combo AS prefer_contact_partner,
+    Medical.ms_famhxad,
+	Visit.contact_memory_prob AS ms_dementia_decline_dx,
+    Medical.adhx_comment,
+    Subject.demographic_procedure_agree_consent_imaging_con AS metal_pacemaker,
+	Subject.demographic_procedure_agree_consent_imaging_note AS metal_pacemaker_note,
+    Medical.ms_stroke,
+    Medical.ms_cancer,
+    Medical.ms_diabetes_insulindep,
+    Medical.ms_headtraum_wloss,
+    Medical.ms_psychiatric_dx,
+    Medical.ms_mci_dx,
+	Medical.ms_dementia_dx,
+	Visit.neuro_dx,
+    Subject.demographic_procedure_agree_lumbar_puncture_con AS blood_thinner,
+	Subject.demographic_procedure_agree_consent_lumbar_puncture_note AS blood_thinner_note,
+    Referred2.subject_referred_status_combo AS participate_oos,
+    Subject.demographic_procedure_agree_experimental_medication,
+    Subject.demographic_procedure_agree_consent_imaging,
+    Subject.demographic_procedure_agree_lumbar_puncture,
+	Subject.demographic_procedure_agree_consent_pet_imaging,
+    Subject.demographic_procedure_agree_consent_pet_imaging_con,
+	Subject.demographic_procedure_agree_consent_pet_note,
+    Subject.demographic_procedure_consent_autopsy
+FROM 
+	%s Subject
+	LEFT JOIN %s Recruitment ON Subject.id = Recruitment.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Subject') Contact1 ON Subject.id = Contact1.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE contact_type = 'Informant') Contact2 ON Subject.id = Contact2.subject_id
+	LEFT JOIN %s Medical ON Subject.id = Medical.subject_id
+	LEFT JOIN %s Visit ON Subject.id = Visit.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 346) Referred1 ON Subject.id = Referred1.subject_id
+	LEFT JOIN (SELECT * FROM %s WHERE protocol_id = 55) Referred2 ON Subject.id = Referred2.subject_id
+WHERE Subject.id = $1
+LIMIT 1
+`, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, visitsTablename, subjectReferredTablename, subjectReferredTablename)
 
 type redcapRecordsClient struct {
 	DBClient      domain.DBAccessor
@@ -419,7 +482,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare ParticipateOos status
 		informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
-		if (record.ParticipateOos.String == "Yes" || record.ParticipateOos.String == "Maybe") && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
+		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
 			informantInfoProcNotes.Status = domain.NewNullString("PENDING")
 		} else if record.ParticipateOos.String == "No" {
 			informantInfoProcNotes.Status = domain.NewNullString("Participant DECLINED")
