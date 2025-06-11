@@ -442,6 +442,7 @@ export const DefaultSubjectRegistry = {
   demographic_procedure_agree_body_donation: "",
   path_key: "",
   non_adc_autopsy: false,
+  sympathy_card_sent: "",
   death_autopsy_notes: "",
   demographic_last_agreement_update_date: "",
 };
