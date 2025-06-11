@@ -77,14 +77,16 @@ export default function SubjectReports() {
       text: "Mailing List Spanish Labels",
     },
     "Mailing List English": {
-      endpoint: ENDPOINTS.mailing_list_english,
+      endpoint: ENDPOINTS.mailing_list_english_csv,
       defaultData: DefaultMailingData,
       text: "Mailing List English",
+      csv: true,
     },
     "Mailing List Spanish": {
-      endpoint: ENDPOINTS.mailing_list_hispanic,
+      endpoint: ENDPOINTS.mailing_list_hispanic_csv,
       defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
+      csv: true,
     },
     "Email List - Active \n consent_contact=Yes \n longitudinal_active=Yes": {
       endpoint: ENDPOINTS.email_list_active,
@@ -103,7 +105,7 @@ export default function SubjectReports() {
     },
     "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No": {
       endpoint: ENDPOINTS.email_list_eblasts_no_long,
-      defaultData: DefaultEmailData,
+      defaultData: DefaultEmailingStaff,
       text: "Email List (Trials Ready) \n consent_contact=Yes \n eblasts_OK=Yes\n longitudinal_active=No",
     },
     "Email List \n Professional Contacts": {

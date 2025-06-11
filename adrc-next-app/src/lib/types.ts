@@ -442,6 +442,7 @@ export const DefaultSubjectRegistry = {
   demographic_procedure_agree_body_donation: "",
   path_key: "",
   non_adc_autopsy: false,
+  sympathy_card_sent: "",
   death_autopsy_notes: "",
   demographic_last_agreement_update_date: "",
 };
@@ -813,7 +814,7 @@ export const DefaultSubjectLabLP = {
   age: "",
   last_dx: "",
   subject_id: 0,
-  lp_date_extracted: 0,
+  lp_date_extracted: "",
   protocol_id: null as NullInt,
   lp_ccs_extracted: null as NullInt,
   notes: "",
@@ -826,7 +827,7 @@ export const DefaultSubjectLabLP = {
   lp_date_scheduled: "",
   protocol_title: "",
   subject_referred_status_combo: "",
-  subject_referred_status_date: 0,
+  subject_referred_status_date: "",
 };
 
 export const DefaultSubjectLabMri = {

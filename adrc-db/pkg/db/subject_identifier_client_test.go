@@ -84,14 +84,14 @@ func TestSubjectIdentifierClient_Update(t *testing.T) {
 			name:           "[1 adrc_long_id update check] id:2 (adrc_long_id => 3909): success",
 			id:             2,
 			seq:            "seq_non_hispanic_adrc_long_id",
-			expectedFields: map[string]interface{}{"adrc_long_id": int64(3909)},
+			expectedFields: map[string]interface{}{"adrc_long_id": domain.NewNullInt64(int64(3909))},
 			wantErr:        false,
 		},
 		{
 			name:           "[2 adrc_long_id update check] id:2 (adrc_long_id => 3910): success",
 			id:             2,
 			seq:            "seq_non_hispanic_adrc_long_id",
-			expectedFields: map[string]interface{}{"adrc_long_id": int64(3910)},
+			expectedFields: map[string]interface{}{"adrc_long_id": domain.NewNullInt64(int64(3910))},
 			wantErr:        false,
 		},
 		{
