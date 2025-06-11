@@ -158,6 +158,20 @@ WHERE Subject.id = $1
 LIMIT 1
 `, subjectTablename, recruitmentInfoTablename, contactsTablename, contactsTablename, subjectScreenTableName, visitsTablename, subjectReferredTablename, subjectReferredTablename)
 
+var recordMatchSubjectIdSelectClause = fmt.Sprintf(`
+WITH subject AS (
+	SELECT
+		s.id AS subject_id
+	FROM %s as s
+	WHERE s.first_name = $1 AND
+		s.last_name = $2 AND
+		s.dob = $3 AND
+		s.email_primary = $4
+`, subjectTablename)
+
+var recordMatchSubjectIdMNameQuery = fmt.Sprintf("%s\nAND s.middle_name = $5)\nSELECT\n COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id", recordMatchSubjectIdSelectClause)
+var recordMatchSubjectIdNoMNameQuery = fmt.Sprintf("%s\n)\nSELECT\n COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id", recordMatchSubjectIdSelectClause)
+
 type redcapRecordsClient struct {
 	DBClient      domain.DBAccessor
 	RedcapService *services.RedcapService
@@ -222,44 +236,21 @@ func (client redcapRecordsClient) GetDBRecord(subject_id int64) (domain.RedcapRe
 }
 
 // get subject id from db given the participant name and dob
-func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname string, dob string, email string) (int64, error) {
+func (client redcapRecordsClient) getSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
 	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
 
 	var SubjectId int64
 	var recordMatchSubjectIdQuery string
+	var args = []interface{}{identifier.FirstName.String, identifier.LastName.String, identifier.Dob.String, identifier.Email.String}
 
-	if mname == "" {
-		recordMatchSubjectIdQuery = fmt.Sprintf(`
-		WITH subject AS (
-			SELECT
-				s.id AS subject_id
-			FROM %s as s
-			WHERE s.first_name = '%s' AND
-				s.last_name = '%s' AND
-				s.dob = '%s' AND
-				s.email_primary = '%s'
-		)
-		SELECT
-			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, lname, dob, email)
+	if identifier.MiddleName.String == "" {
+		recordMatchSubjectIdQuery = recordMatchSubjectIdNoMNameQuery
 	} else {
-		recordMatchSubjectIdQuery = fmt.Sprintf(`
-		WITH subject AS (
-			SELECT
-				s.id AS subject_id
-			FROM %s as s
-			WHERE s.first_name = '%s' AND
-			 	s.middle_name = '%s' AND
-				s.last_name = '%s' AND
-				s.dob = '%s' AND
-				s.email_primary = '%s'
-		)
-		SELECT
-			COALESCE((SELECT DISTINCT subject_id FROM subject), 0) AS subject_id
-		`, subjectTablename, fname, mname, lname, dob, email)
+		recordMatchSubjectIdQuery = recordMatchSubjectIdMNameQuery
+		args = append(args, identifier.MiddleName.String)
 	}
 
-	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery)
+	err := client.DBClient.DB().Get(&SubjectId, recordMatchSubjectIdQuery, args...)
 
 	if err != nil {
 		logger.DBLogger.Error("Error on redcapRecordsClient.DBClient.DB().Get()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.getSubjectId")
@@ -274,7 +265,7 @@ func (client redcapRecordsClient) getSubjectId(fname string, mname string, lname
 func (client redcapRecordsClient) extractSubjectId(identifier domain.RedcapIdentifier) (int64, error) {
 	logger.DBLogger.Info("Start", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 
-	subject_id, err := client.getSubjectId(identifier.FirstName.String, identifier.MiddleName.String, identifier.LastName.String, identifier.Dob.String, identifier.Email.String)
+	subject_id, err := client.getSubjectId(identifier)
 	if err != nil {
 		logger.DBLogger.Error("Error on redcapRecordsClient.getSubjectId()", "error", err.Error(), "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
 		logger.DBLogger.Info("Done", "service", "redcapRecordsClient", "function", "redcapRecordsClient.extractSubjectId")
