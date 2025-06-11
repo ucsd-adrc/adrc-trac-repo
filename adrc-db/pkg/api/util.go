@@ -1012,6 +1012,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			NewQueryHandler[domain.QryMailingList],
 			(*queryHandler[domain.QryMailingList]).GetQuery,
 		))
+
+		r.With(setQueryType("mailingList")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryMailingList]](
+			validate,
+			NewQueryHandler[domain.QryMailingList],
+			(*queryHandler[domain.QryMailingList]).GetCSV,
+		))
 	})
 
 	r.Route(QueryEmailingListActive, func(r chi.Router) {
@@ -1031,6 +1037,12 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			validate,
 			NewQueryHandler[domain.QryMailingList],
 			(*queryHandler[domain.QryMailingList]).GetQuery,
+		))
+
+		r.With(setQueryType("mailingListHispanic")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryMailingList]](
+			validate,
+			NewQueryHandler[domain.QryMailingList],
+			(*queryHandler[domain.QryMailingList]).GetCSV,
 		))
 	})
 
