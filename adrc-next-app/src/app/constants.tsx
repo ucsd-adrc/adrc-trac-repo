@@ -25,6 +25,7 @@ export const ENDPOINTS = {
   subject_lab_lp: `${API_BASE_URL}/subject_lab_lp`,
   subject_lab_pet: `${API_BASE_URL}/subject_lab_pet`,
   subject_lab_pwv: `${API_BASE_URL}/subject_lab_pwv`,
+  subject_lab_skin: `${API_BASE_URL}/subject_lab_skin`,
   contacts: `${API_BASE_URL}/contacts`,
   subject_demographics: `${API_BASE_URL}/subject_demographics`,
   subject_registry: `${API_BASE_URL}/subject_registry`,
@@ -58,7 +59,9 @@ export const ENDPOINTS = {
   email_list_staff: `${API_BASE_URL}/qry_emailing_staff`,
   subject_contacts_list: `${API_BASE_URL}/qry_subjects_contacts_list`,
   mailing_list_english: `${API_BASE_URL}/qry_mailing_list`,
+  mailing_list_english_csv: `${API_BASE_URL}/qry_mailing_list/csv`,
   mailing_list_hispanic: `${API_BASE_URL}/qry_mailing_list_hispanic`,
+  mailing_list_hispanic_csv: `${API_BASE_URL}/qry_mailing_list_hispanic/csv`,
   nursing_label: `${API_BASE_URL}/qry_nursing_label`,
   redcap: `${API_BASE_URL}/redcap_records`,
 } as const;
@@ -458,3 +461,9 @@ export const REG_CHECKS = {
   moca: "^([12]?\\d|30)$",
   education_level: "^(0|[1-9]\\d*)$",
 };
+
+export enum contactMethodType {
+  other = 0,
+  call = 1,
+  email = 2,
+}

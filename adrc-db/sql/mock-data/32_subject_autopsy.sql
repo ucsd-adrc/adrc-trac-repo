@@ -52,3 +52,13 @@ VALUES (
     'NewEmailPrimary',
     'NewEmailSecondary'
 );
+
+-- Separate these columns to overwrite trigger changes
+UPDATE adrc.tbl_subject_contacts AS dest
+SET
+    address_street1 = '123 Main St',
+    address_street2 = 'Apt 456',
+    address_city = 'Cityville',
+    address_state = 'Stateville',
+    address_zip = '12345'
+WHERE dest.subject_id = 100 AND dest.contact_type = 'Informant';

@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useEffect, useState, ReactNode } from "react";
 import { CommunicationsLogColumns } from "@/app/columns";
-import { ENDPOINTS } from "@/app/constants";
+import { contactMethodType, ENDPOINTS } from "@/app/constants";
 import { useAuthContext } from "@/app/contexts";
 import { CommunicationsLogPopup } from "@/components/ui/CommunicationsLogPopup";
 import DataTable from "@/components/ui/DataTable";
@@ -12,6 +12,7 @@ import { useData } from "@/contexts/DataContext";
 
 export function CommunicationsLogModal() {
   const { data, isOpen, toggleIsOpen, subjectId, contactsInfo, protocolAssignedContextInfo } = useModal();
+  const { subjectList } = useData();
   const { adUserName } = useAuthContext();
 
   const { protocolList, setProtocolList } = useData();
@@ -26,6 +27,20 @@ export function CommunicationsLogModal() {
         { 0: "" },
       ),
     [protocolList],
+  );
+
+  const subjectNameSearchList = useMemo(
+    () =>
+      subjectList
+        .map((subject) => ({ id: subject.id, name: `${subject.first_name} ${subject.last_name}` }))
+        .reduce(
+          (acc: { [key: number]: string }, subject) => {
+            acc[subject.id] = subject.name;
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [subjectList],
   );
 
   const protocolAssignedStatusMatchList = useMemo(
@@ -43,27 +58,34 @@ export function CommunicationsLogModal() {
   const contactsMethodList = useMemo(
     () =>
       contactsInfo.reduce(
-        (acc: { [key: number]: string }, contacts) => {
+        (acc: { [key: string]: contactMethodType }, contacts) => {
           if (["Subject", "Informant"].includes(contacts.contact_type)) {
-            const person = `(${contacts.first_name} ${contacts.last_name} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
+            const person =
+              contacts.contact_type === "Subject"
+                ? `${subjectNameSearchList[subjectId]}`
+                : `${contacts.first_name} ${contacts.last_name}`;
+            const contactsMethod = `(${person} - ${contacts.contact_type === "Subject" ? "Participant" : contacts.contact_type})`;
+
             if (contacts.phone_primary !== "") {
-              acc[Object.keys(acc).length] =
-                `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${person}`;
+              let key = `${contacts.phone_primary} ${contacts.phone_primary_mobile ? "[mobile]" : ""} ${contactsMethod}`;
+              acc[key] = contactMethodType.call;
             }
             if (contacts.phone_alt !== "") {
-              acc[Object.keys(acc).length] =
-                `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${person}`;
+              let key = `${contacts.phone_alt} ${contacts.phone_alt_mobile ? "[mobile]" : ""} [Alt] ${contactsMethod}`;
+              acc[key] = contactMethodType.call;
             }
             if (contacts.email_primary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_primary} ${person}`;
+              let key = `${contacts.email_primary} ${contactsMethod}`;
+              acc[key] = contactMethodType.email;
             }
             if (contacts.email_secondary !== "") {
-              acc[Object.keys(acc).length] = `${contacts.email_secondary} [Alt] ${person}`;
+              let key = `${contacts.email_secondary} [Alt] ${contactsMethod}`;
+              acc[key] = contactMethodType.email;
             }
           }
           return acc;
         },
-        { 0: "Other (specify type below)" },
+        { "Other (specify type below)": contactMethodType.other },
       ),
     [contactsInfo],
   );
@@ -74,7 +96,7 @@ export function CommunicationsLogModal() {
     togglePopup?: (show: boolean) => void;
     protocolDropdown: { [key: number]: string };
     protocolStatusList: { [key: number]: string };
-    contactsMethodDropdown: { [key: number]: string };
+    contactsMethodDropdown: { [key: string]: contactMethodType };
     subjectID: number;
     params: { queryBy: string };
   } = {

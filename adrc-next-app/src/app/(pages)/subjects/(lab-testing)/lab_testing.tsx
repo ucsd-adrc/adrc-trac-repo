@@ -19,6 +19,8 @@ import {
   LabPwvData,
   ProtocolData,
   StaffData,
+  LabSkinData,
+  DefaultLabSkinData,
 } from "@/lib/types";
 import { getRefClinicianName } from "@/lib/functions";
 import { ENDPOINTS, COMBOS } from "@/app/constants";
@@ -28,12 +30,14 @@ import { Tooltip } from "react-tooltip";
 import { cn } from "@/lib/utils";
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { SkinPopUp } from "./SkinPopUp";
 
 export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const [mriReady, setMriReady] = useState(false);
   const [lpReady, setLpReady] = useState(false);
   const [petReady, setPETReady] = useState(false);
   const [pwvReady, setPwvReady] = useState(false);
+  const [skinRead, setSkinReady] = useState(false);
   const mriTableData = useTableData<LabMriData>(
     subject_id,
     ENDPOINTS.subject_lab_mri,
@@ -61,6 +65,13 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
     DefaultLabPwvData,
     undefined,
     setPwvReady,
+  );
+  const skinTableData = useTableData<LabSkinData>(
+    subject_id,
+    ENDPOINTS.subject_lab_skin,
+    DefaultLabSkinData,
+    undefined,
+    setSkinReady,
   );
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
@@ -202,6 +213,26 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
           customAddHoverText="add protocol"
         />
       </TableWrapper>
+      <TableWrapper
+        procedureType="Skin Sample"
+        missingLabRecordProtocolsList={missingLabRecordsMap.skin}
+        protocolSearchList={protocolSearchList}
+      >
+        <DataTable<LabPwvData>
+          initialData={skinTableData}
+          endpoint={ENDPOINTS.subject_lab_skin}
+          columns={LabPulseColumns({
+            ...ENUM_COMBOS,
+            protocol_list: protocolSearchList,
+          })}
+          subjectID={subject_id}
+          defaultData={DefaultLabSkinData}
+          editable={true}
+          component={SkinPopUp}
+          componentParams={popupParams}
+          customAddHoverText="add protocol"
+        />
+      </TableWrapper>
     </div>
   ) : (
     <LoadingSpinner />
@@ -215,7 +246,7 @@ function TableWrapper({
   protocolSearchList,
   children: table,
 }: {
-  procedureType: "MRI" | "PWV" | "LP" | "PET";
+  procedureType: "MRI" | "PWV" | "LP" | "PET" | "Skin Sample";
   missingLabRecordProtocolsList: number[];
   missingLabRecordProtocolsList2?: number[];
   protocolSearchList: { [key: number]: string };

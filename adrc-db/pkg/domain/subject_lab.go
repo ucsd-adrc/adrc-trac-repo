@@ -55,8 +55,16 @@ type SubjectLabPwv struct {
 	ADRCVisit  NullInt64  `tbl:"tbl_subject_lab_pwv" json:"adrc_visit"`
 	Notes      NullString `tbl:"tbl_subject_lab_pwv" json:"notes"`
 }
+type SubjectLabSkin struct {
+	SubjectLab
+	SubjectID  int64      `tbl:"tbl_subject_lab_skin" json:"subject_id" validate:"omitempty"`
+	ProtocolID NullInt64  `tbl:"tbl_subject_lab_skin" json:"protocol_id" validate:"omitempty"`
+	TestDate   NullDate   `tbl:"tbl_subject_lab_skin" json:"test_date"  validate:"omitempty"`
+	ADRCVisit  NullInt64  `tbl:"tbl_subject_lab_skin" json:"adrc_visit"`
+	Notes      NullString `tbl:"tbl_subject_lab_skin" json:"notes"`
+}
 
-type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv] interface {
+type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv | SubjectLabSkin] interface {
 	GetSubjectLabPtr(*T) (*SubjectLab, error)
 	ReadBySubjectID(id int64) ([]T, error)
 	ReadAll() ([]T, error)
@@ -67,14 +75,14 @@ type SubjectLabAccessor[T SubjectLabMri | SubjectLabLp | SubjectLabPet | Subject
 	DeleteByID(id int64) error
 }
 
-func GetSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLabs []T) render.Renderer {
+func GetSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv | SubjectLabSkin](subjectLabs []T) render.Renderer {
 	return &getRenderer[T]{
 		Data:           subjectLabs,
 		HTTPStatusCode: 200,
 	}
 }
 
-func GetSubjectLabRangeRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLabs []T, total int64, offset int64) render.Renderer {
+func GetSubjectLabRangeRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv | SubjectLabSkin](subjectLabs []T, total int64, offset int64) render.Renderer {
 	return &getRangeRenderer[T]{
 		Data:           subjectLabs,
 		Offset:         offset,
@@ -83,14 +91,14 @@ func GetSubjectLabRangeRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet |
 	}
 }
 
-func PostSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLab T) render.Renderer {
+func PostSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv | SubjectLabSkin](subjectLab T) render.Renderer {
 	return &patchRenderer[T]{
 		Data:           subjectLab,
 		HTTPStatusCode: 201,
 	}
 }
 
-func PatchSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv](subjectLab T) render.Renderer {
+func PatchSubjectLabRenderer[T SubjectLabMri | SubjectLabLp | SubjectLabPet | SubjectLabPwv | SubjectLabSkin](subjectLab T) render.Renderer {
 	return &patchRenderer[T]{
 		HTTPStatusCode: 200,
 		Data:           subjectLab,

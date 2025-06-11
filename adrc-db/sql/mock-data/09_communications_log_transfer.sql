@@ -9,8 +9,7 @@ INSERT INTO adrc.tbl_communications_log (
     spoke_to,
     regarding,
     outcome,
-    comments,
-    protocol_status
+    comments
 )
 VALUES (
     1,
@@ -23,7 +22,6 @@ VALUES (
     'nothing',
     'nothing',
     'nothing',
-    'nothing',
     'nothing'
 ), (
     2,
@@ -31,7 +29,6 @@ VALUES (
     '2024-01-01',
     'Jeese',
     'G',
-    'something',
     'something',
     'something',
     'something',

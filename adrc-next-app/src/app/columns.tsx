@@ -108,6 +108,10 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
+      cell: (info) => {
+        const status = info.row.original.subject_referred_status_combo;
+        return <EntryHover fullText={status} truncatedText={status} id={String(info.row.original.id + "-status")} />;
+      },
     },
     {
       accessorKey: "subject_referred_status_date",
@@ -154,9 +158,9 @@ export function ProtocolAssignedColumns({
         return (
           <>
             <EntryHover
-              protocolTitle={protocolTitle}
-              truncatedTitle={truncatedTitle}
-              id={String(info.row.original.id)}
+              fullText={protocolTitle}
+              truncatedText={truncatedTitle}
+              id={String(info.row.original.id + "-protocol")}
             />
           </>
         );
@@ -189,20 +193,24 @@ export function ProtocolAssignedColumns({
         const status = info.row.original.subject_referred_status_combo;
         const valid = info.row.original.valid;
         return (
-          <div className="group relative inline-block">
-            <span className="cursor-pointer">{status}</span>
-            {!valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>}
-          </div>
+          <EntryHover
+            fullText={status}
+            truncatedText={status}
+            id={String(info.row.original.id + "-status")}
+            innerCode={
+              !valid && <div className="mt-1 w-full bg-red-200 text-sm text-red-500">{"PENDING over 6 months"}</div>
+            }
+          />
         );
       },
     },
     {
-      accessorKey: "subject_referred_status_reason",
-      header: "Status Reason",
-    },
-    {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
+      cell: InputCell,
+      meta: {
+        inputType: "textarea",
+      },
     },
     {
       accessorKey: "protocol_key",
@@ -1016,10 +1024,14 @@ export function CommunicationsLogColumns({
     {
       accessorKey: "protocol_status",
       header: "Protocol Status",
-      cell: InputCell,
+      cell: (info) => {
+        const status = info.row.original.protocol_status;
+        return <EntryHover fullText={status} truncatedText={status} id={String(info.row.original.id + "-status")} />;
+      },
       meta: {
         inputType: "text",
-        inputStyles: "w-28",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-16",
       },
     },
   ];
