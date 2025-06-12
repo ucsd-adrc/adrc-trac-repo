@@ -130,17 +130,16 @@ ALTER TABLE adrc.combo_referral_src
     OWNER TO "adrc-admin";
 
 INSERT INTO adrc.combo_referral_src (id, enum)
-VALUES  (3, 'ADRC Media (e.g. Website, Social Media, Newsletter, Ad)'),
-        (6, 'ADRC Paricipant'),
-        (5, 'Community Event (e.g., Memory Screening Day, Health Fair, Education Program)'),
-        (2, 'Health Association (e.g., Alzheimer''s Association, Alzheimer''s San Diego, Southern Caregiver Resource Center)'),
-        (1, 'Health Care Provider'),
-        (4, 'non-ADRC Media (e.g. TV, newspaper, radio)'),
-        (10, 'Other'),
-        (8, 'Other Research Study'),
-        (7, 'Promotores'),
-        (9, 'Refresh Outreach'),
-        (11, 'Resource Referral Request');
+VALUES  (3, 'ADRC Media (e.g. website, social media, newsletter, ad)'),
+        (6, 'Community Event (e.g., Memory Screening Day, Health Fair, Education Program)'),
+        (5, 'Friend or Family Member'),
+        (2, 'Alzheimer''s Organization (e.g., Alzheimer''s Association, Alzheimer''s San Diego, Southern Caregiver Resource Center)'),
+        (1, 'My healthcare provider'),
+        (4, 'Current or Previous ADRC Participant'),
+        (10, 'Other (specify)'),
+        (8, 'Promotores (community health worker)'),
+        (7, 'Media (e.g., TV, newspaper, radio)'),
+        (9, 'Non-ADRC Research Study');
 
 CREATE TABLE adrc.combo_referred_status
 (
