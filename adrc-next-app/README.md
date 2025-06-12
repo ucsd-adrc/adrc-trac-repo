@@ -119,6 +119,8 @@ lib:
 
 First, run the development server:
 
+DEPRECATED (use containers now `docker compose up -d --build dev`)
+
 ```bash
 npm run dev
 # or

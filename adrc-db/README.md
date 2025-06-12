@@ -178,10 +178,10 @@ docker compose run --rm sql-fix
 ```
 
 ### Run locally using Air (Deprecated, use containers)
-1. Install [Air](https://github.com/cosmtrek/air)
+1. Install [Air](https://github.com/cosmtrek/air) (don't use this anymore)
 2. Start Postgres using Docker, `docker compose up -d db`
     - Run reset script, to populate tables
 3. Set the env vars. In the `adrc-db` directory
     - Windows,   run `.\set-env.ps1`
     - MacOS/Linux, run `source set-env.sh`
-4. In `adrc-db`, run `air` (`docker compose up -d --build api` instead)
+4. In `adrc-db`, run `air` (use `docker compose up -d --build api` now instead)
