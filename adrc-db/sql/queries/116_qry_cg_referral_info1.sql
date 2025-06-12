@@ -25,8 +25,8 @@ LEFT JOIN adrc.tbl_recruitment AS c
 LEFT JOIN adrc.tbl_subject_referred AS d
     ON a.id = d.subject_id
 LEFT JOIN adrc.qry_protocol_long_status AS e
-    ON a.id = e.subject_id
+    ON a.id = e.id
 LEFT JOIN adrc.qry_protocol_reg_status AS f
-    ON a.id = f.subject_id
+    ON a.id = f.id
 WHERE c.facilitating_program_combo <> '' OR c.referral_source_combo <> ''
-ORDER BY tbl_subject.id;
+ORDER BY a.id;
