@@ -19359,6 +19359,7 @@ COPY adrc.tbl_subject_contacts (id, create_date, create_by, subject_id, contact_
 --
 -- Edit: Removed from dump because this is alr handled in another transfer file
 --
+SELECT SETVAL('adrc.tbl_subject_contacts_id_seq', (SELECT MAX(id) FROM adrc.tbl_subject_contacts));
 
 --
 -- PostgreSQL database dump complete
