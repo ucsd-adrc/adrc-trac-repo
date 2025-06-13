@@ -606,6 +606,7 @@ export function VisitsColumns({
     {
       accessorKey: "yr_in_study",
       header: "ADRC Year",
+      accessorFn: (row) => (row.yr_in_study === 0 ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "uds_yr",
