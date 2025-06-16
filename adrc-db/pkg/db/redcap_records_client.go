@@ -457,6 +457,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			PartnerEmailConsent: client.parseBool(record.PartnerEmailConsent),
 			PartnerNumber:       record.PartnerNumber,
 			PartnerPhoneMobile:  client.parseBool(record.PartnerPhoneMobile),
+			Pacemaker:           record.MetalPacemaker,
 		}
 
 		// Prepare Preferred person to contact
@@ -464,14 +465,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			informantInfoProcNotes.PrefPersContact = domain.NewNullString("Yes")
 		}
 
-		// Prepare procedure notes
-		if record.MetalPacemaker.String == "Yes" {
-			informantInfoProcNotes.ImagingCon = domain.NewNullString("Yes")
-			informantInfoProcNotes.ImagingNote = domain.NewNullString(fmt.Sprintf("pacemaker; %s", dbRecord.MetalPacemakerNote.String))
-		}
+		// Prepare blood_thinner field
 		if strings.Contains(record.BloodThinner.String, "Yes") {
-			informantInfoProcNotes.LPCon = domain.NewNullString("Yes")
-			informantInfoProcNotes.LPNote = domain.NewNullString(fmt.Sprintf("blood thinner; %s", dbRecord.BloodThinnerNote.String))
+			informantInfoProcNotes.BloodThinner = domain.NewNullString("Yes")
+		} else {
+			informantInfoProcNotes.BloodThinner = record.BloodThinner
 		}
 
 		// Prepare race field
