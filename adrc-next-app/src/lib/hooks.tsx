@@ -197,7 +197,7 @@ export function useChangeHandler<Data extends { id: number }>(
 
     // conditionally generate a POST/PATCH request
     const request = new Request(
-      `${endpoint}/${data.id !== 0 ? data.id : ""}${params && params.queryBy ? `/?queryBy=${params.queryBy}` : ""}`,
+      `${endpoint}/${data.id !== 0 ? data.id : ""}${params && params.queryBy ? `?queryBy=${params.queryBy}` : ""}`,
       {
         method: data.id ? "PATCH" : "POST",
         headers: {
