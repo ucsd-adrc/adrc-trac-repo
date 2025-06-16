@@ -611,6 +611,7 @@ export function VisitsColumns({
     {
       accessorKey: "uds_yr",
       header: "UDS Year",
+      accessorFn: (row) => (row.uds_yr === 0 ? "-" : row.uds_yr),
     },
     {
       accessorKey: "exam_date",
