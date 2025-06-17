@@ -59,9 +59,10 @@ export default function SubjectReports() {
       text: "Neuros not at SDSC",
     },
     "Referrals": {
-      endpoint: ENDPOINTS.qry_cg_referral_info1,
+      endpoint: ENDPOINTS.qry_cg_referral_info1_csv,
       defaultData: DefaultCgReferralInfo1,
       text: "Referrals",
+      csv: true,
     },
   };
 

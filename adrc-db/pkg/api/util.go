@@ -1059,10 +1059,16 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 	r.Route(QueryCgReferralInfo1, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryCgReferralInfo1]](msClient, db.NewQueryClient[domain.QryCgReferralInfo1]))
 
-		r.Get("/", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
+		r.With(setQueryType("referrals")).Get("/", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
 			validate,
 			NewQueryHandler[domain.QryCgReferralInfo1],
-			(*queryHandler[domain.QryCgReferralInfo1]).GetQuery,
+			(*queryHandler[domain.QryCgReferralInfo1]).GetCSV,
+		))
+
+		r.With(setQueryType("referrals")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
+			validate,
+			NewQueryHandler[domain.QryCgReferralInfo1],
+			(*queryHandler[domain.QryCgReferralInfo1]).GetCSV,
 		))
 	})
 

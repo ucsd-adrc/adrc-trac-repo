@@ -415,33 +415,26 @@ func TestQueryHandler_GetCSVQryMailingList(t *testing.T) {
 	})
 }
 
-func TestQueryHandler_QueryCgReferralInfo1(t *testing.T) {
+func TestQueryHandler_GetCSVQryCgReferralInfo1(t *testing.T) {
 	type T = domain.QryCgReferralInfo1
 	client := db.NewQueryClient[T](testMgr.dbClient)
 	handler := api.NewQueryHandler[T](client, testMgr.v)
 
-	tests := []struct {
-		name           string
-		expectedFields map[string]interface{}
-		wantErr        bool
-	}{
-		{
-			name:           "GET All",
-			expectedFields: map[string]interface{}{},
-			wantErr:        false,
-		},
-	}
+	t.Run("GET CSV", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		ctx := context.WithValue(context.Background(), "queryType", "referrals")
+		req := httptest.NewRequestWithContext(ctx, "GET", api.QueryCgReferralInfo1, nil)
+		handler.GetCSV(rec, req)
 
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			rec := httptest.NewRecorder()
-			req := GenerateGetRequest(0, 0, t)
-			handler.GetQuery(rec, req)
+		res := rec.Result()
+		defer res.Body.Close()
 
-			res := rec.Result()
-			defer res.Body.Close()
+		var data []byte
+		data, err := io.ReadAll(res.Body)
+		if err != nil {
+			t.Errorf("unexpected error while reading response body, got: %v", err)
+		}
 
-			ValidateHandlerResponseV3[T](res, tc.expectedFields, tc.wantErr, t)
-		})
-	}
+		fmt.Println(string(data))
+	})
 }
