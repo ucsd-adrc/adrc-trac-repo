@@ -120,6 +120,9 @@ export const COMBOS = {
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
   referred_reason: "combo_referred_reason",
+  referred_reason_pending: "combo_referred_reason_pending",
+  referred_reason_declined: "combo_referred_reason_declined",
+  referred_reason_excluded: "combo_referred_reason_excluded",
   uds_new_status: "combo_uds_new_status",
 } as const;
 
