@@ -1012,12 +1012,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			NewQueryHandler[domain.QryMailingList],
 			(*queryHandler[domain.QryMailingList]).GetQuery,
 		))
-
-		r.With(setQueryType("mailingList")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryMailingList]](
-			validate,
-			NewQueryHandler[domain.QryMailingList],
-			(*queryHandler[domain.QryMailingList]).GetCSV,
-		))
 	})
 
 	r.Route(QueryEmailingListActive, func(r chi.Router) {
@@ -1038,12 +1032,6 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			NewQueryHandler[domain.QryMailingList],
 			(*queryHandler[domain.QryMailingList]).GetQuery,
 		))
-
-		r.With(setQueryType("mailingListHispanic")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryMailingList]](
-			validate,
-			NewQueryHandler[domain.QryMailingList],
-			(*queryHandler[domain.QryMailingList]).GetCSV,
-		))
 	})
 
 	r.Route(QueryNeuroNotInSDSCRoute, func(r chi.Router) {
@@ -1062,13 +1050,7 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		r.With(setQueryType("referrals")).Get("/", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
 			validate,
 			NewQueryHandler[domain.QryCgReferralInfo1],
-			(*queryHandler[domain.QryCgReferralInfo1]).GetCSV,
-		))
-
-		r.With(setQueryType("referrals")).Get("/csv", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
-			validate,
-			NewQueryHandler[domain.QryCgReferralInfo1],
-			(*queryHandler[domain.QryCgReferralInfo1]).GetCSV,
+			(*queryHandler[domain.QryCgReferralInfo1]).GetQuery,
 		))
 	})
 
