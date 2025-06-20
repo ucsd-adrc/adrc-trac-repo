@@ -103,10 +103,8 @@ type InformantProcNotesStatus struct {
 	PartnerNumber       NullString    `tbl:"tbl_subject_contacts" json:"phone_primary" validate:"omitspace"`
 	PartnerPhoneMobile  NullBool      `tbl:"tbl_subject_contacts" json:"phone_primary_mobile" validate:"omitempty"`
 	PrefPersContact     NullString    `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo" validate:"omitspace"`
-	ImagingCon          NullString    `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con" validate:"omitspace"`
-	ImagingNote         NullString    `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_note" validate:"omitspace"`
-	LPCon               NullString    `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_con" validate:"omitspace"`
-	LPNote              NullString    `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_lumbar_puncture_note" validate:"omitspace"`
+	Pacemaker           NullString    `tbl:"tbl_subject" json:"mri_contraindicat_pacemaker" validate:"omitspace"`
+	BloodThinner        NullString    `tbl:"tbl_subject" json:"lp_med_conflcit_clot" validate:"omitspace"`
 	Race                NullStringArr `tbl:"tbl_subject" json:"demographic_race" validate:"omitspace"`
 	ProtocolID          NullInt64     `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status              NullString    `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitspace"`
