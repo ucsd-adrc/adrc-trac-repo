@@ -177,7 +177,29 @@ docker compose run --rm sql-fix
 
 ```
 
-### Run locally using Air (Deprecated, use containers)
+### Full-app development: Run using containers
+
+1. Start Postgres using Docker, `docker compose up -d db`
+    - Run reset script, to populate tables
+      - Windows, run `.\reset-sql-tables.ps1 --dump`
+      - MacOS/Linux, run `./reset-sql-tables.sh --dump`
+2. Set the env vars. In the `adrc-db` directory
+    - Windows,   run `.\set-env.ps1`
+    - MacOS/Linux, run `source set-env.sh`
+3. Run `docker compose up -d --build api`
+4. Run `docker compose up -d --build dev http dashboard`
+5. https://localhost to see website
+6. The tests in `qa_handler_test.go` can be run now through VS Code. (navigate to the testing (beaker) icon on the left sidebar of vscode and press play)
+
+### Troubleshooting with Full-app development
+
+1. You can check the logs for the containers to see if they have started correctly. For example, you can see the http container's log by running `docker compose logs http`
+2. If the http container has not come up correctly, `docker compose up -d --force-recreate http`
+
+### Backend-only development: Run locally using Air
+
+(This is only for backend-only development. Any full-app development will need to use containers because air/localhost cannot communicate with containers)
+
 1. Install [Air](https://github.com/cosmtrek/air) (don't use this anymore)
 2. Start Postgres using Docker, `docker compose up -d db`
     - Run reset script, to populate tables
