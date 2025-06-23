@@ -119,7 +119,14 @@ lib:
 
 First, run the development server:
 
-DEPRECATED (use containers now `docker compose up -d --build dev`)
+* If you want to interact with the backend, 
+  * Note: in `docker-compose.yml` change `NEXT_CONTAINER: adrc-web` and `NEXT_PORT: ${NEXT_PORT}` to `NEXT_CONTAINER: adrc-dev` and `NEXT_PORT: ${NEXT_DEV_PORT}` and you can run the dev service instead of the web service (i.e. `docker compose up -d --build dev http dashboard`) - make sure not to push these changes of `docker-compose.yml` to the repository.
+    * web runs a production build of the frontend which takes a few minutes
+    * dev is much faster and just runs a local dev server in a container. Has to be a container so that http service can communicate with it
+
+  * run: `docker compose up -d --build dev` (see the 'Full-app development' section in the README.md in adrc-db for more information on full-app development)
+
+* If you are only interested in seeing the front-end:
 
 ```bash
 npm run dev

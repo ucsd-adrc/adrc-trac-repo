@@ -188,6 +188,9 @@ docker compose run --rm sql-fix
     - MacOS/Linux, run `source set-env.sh`
 3. Run `docker compose up -d --build api`
 4. Run `docker compose up -d --build dev http dashboard`
+    - Note: Make these changes to the docker compose and you can run the dev service instead of the web service (i.e. docker compose up -d --build dev http dashboard)
+      - web runs a production build of the frontend which takes a few minutes
+      - dev is much faster and just runs a local dev server in a container. Has to be a container so that http service can communicate with it
 5. https://localhost to see website
 6. The tests in `qa_handler_test.go` can be run now through VS Code. (navigate to the testing (beaker) icon on the left sidebar of vscode and press play)
 
