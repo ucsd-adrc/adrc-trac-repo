@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/render"
@@ -100,45 +101,40 @@ func (handler *queryHandler[T]) GetQueryByIdAndYrInStudy(w http.ResponseWriter, 
 
 func (handler *queryHandler[T]) GetQuery(w http.ResponseWriter, r *http.Request) {
 	var results []T
+	contentType := r.Header.Get("Content-Type")
 	queryType, statusOk := r.Context().Value("queryType").(string)
 
 	if !statusOk || queryType == "" {
 		queryType = "any"
 	}
 
-	if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
-		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.GetQueryRenderer[T](results))
+	if strings.HasPrefix(contentType, "text/csv") {
+		if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.CSVRenderer[T](results))
+				return
+			}
+
+			render.Render(w, r, ErrServerError(err))
 			return
 		}
 
-		render.Render(w, r, ErrServerError(err))
-		return
-	}
-
-	render.Render(w, r, domain.GetQueryRenderer[T](results))
-}
-
-func (handler *queryHandler[T]) GetCSV(w http.ResponseWriter, r *http.Request) {
-	var results []T
-	queryType, statusOk := r.Context().Value("queryType").(string)
-
-	if !statusOk || queryType == "" {
-		queryType = "any"
-	}
-
-	if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
-		if err == sql.ErrNoRows {
-			render.Render(w, r, domain.CSVRenderer[T](results))
+		if err := domain.CSVRenderer[T](results).Render(w, r); err != nil {
+			render.Render(w, r, ErrServerError(err))
 			return
 		}
 
-		render.Render(w, r, ErrServerError(err))
-		return
-	}
+	} else {
+		if err := handler.queryClient.ReadAll(&results, queryType); err != nil {
+			if err == sql.ErrNoRows {
+				render.Render(w, r, domain.GetQueryRenderer[T](results))
+				return
+			}
 
-	if err := domain.CSVRenderer[T](results).Render(w, r); err != nil {
-		render.Render(w, r, ErrServerError(err))
-		return
+			render.Render(w, r, ErrServerError(err))
+			return
+		}
+
+		render.Render(w, r, domain.GetQueryRenderer[T](results))
 	}
 }

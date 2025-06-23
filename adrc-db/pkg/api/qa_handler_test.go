@@ -400,7 +400,8 @@ func TestQueryHandler_GetCSVQryMailingList(t *testing.T) {
 		rec := httptest.NewRecorder()
 		ctx := context.WithValue(context.Background(), "queryType", "mailingList")
 		req := httptest.NewRequestWithContext(ctx, "GET", api.QueryMailingList, nil)
-		handler.GetCSV(rec, req)
+		req.Header.Set("Content-Type", "text/csv")
+		handler.GetQuery(rec, req)
 
 		res := rec.Result()
 		defer res.Body.Close()
@@ -424,7 +425,8 @@ func TestQueryHandler_GetCSVQryCgReferralInfo1(t *testing.T) {
 		rec := httptest.NewRecorder()
 		ctx := context.WithValue(context.Background(), "queryType", "referrals")
 		req := httptest.NewRequestWithContext(ctx, "GET", api.QueryCgReferralInfo1, nil)
-		handler.GetCSV(rec, req)
+		req.Header.Set("Content-Type", "text/csv")
+		handler.GetQuery(rec, req)
 
 		res := rec.Result()
 		defer res.Body.Close()

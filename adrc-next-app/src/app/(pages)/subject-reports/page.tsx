@@ -58,8 +58,8 @@ export default function SubjectReports() {
       defaultData: DefaultNeuroNotEnteredAtSDSC,
       text: "Neuros not at SDSC",
     },
-    "Referrals": {
-      endpoint: ENDPOINTS.qry_cg_referral_info1_csv,
+    Referrals: {
+      endpoint: ENDPOINTS.qry_cg_referral_info1,
       defaultData: DefaultCgReferralInfo1,
       text: "Referrals",
       csv: true,
@@ -78,13 +78,13 @@ export default function SubjectReports() {
       text: "Mailing List Spanish Labels",
     },
     "Mailing List English": {
-      endpoint: ENDPOINTS.mailing_list_english_csv,
+      endpoint: ENDPOINTS.mailing_list_english,
       defaultData: DefaultMailingData,
       text: "Mailing List English",
       csv: true,
     },
     "Mailing List Spanish": {
-      endpoint: ENDPOINTS.mailing_list_hispanic_csv,
+      endpoint: ENDPOINTS.mailing_list_hispanic,
       defaultData: DefaultMailingData,
       text: "Mailing List Spanish",
       csv: true,
