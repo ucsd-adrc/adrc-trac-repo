@@ -606,10 +606,12 @@ export function VisitsColumns({
     {
       accessorKey: "yr_in_study",
       header: "ADRC Year",
+      accessorFn: (row) => (row.yr_in_study === 0 ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "uds_yr",
       header: "UDS Year",
+      accessorFn: (row) => (row.uds_yr === 0 ? "-" : row.uds_yr),
     },
     {
       accessorKey: "exam_date",
