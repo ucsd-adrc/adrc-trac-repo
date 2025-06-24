@@ -192,17 +192,14 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
 
   const { protocolList } = useData();
 
-  const protocolTitleSearchList = useMemo(
-    () =>
-      protocolList.reduce(
-        (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.title;
-          return acc;
-        },
-        { 0: "" },
-      ),
-    [protocolList],
-  );
+  const protocolTitleSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    for (const protocol of protocolList) {
+      map.set(protocol.id, protocol.title);
+    }
+    return map;
+  }, [protocolList]);
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
@@ -229,7 +226,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
   });
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    protocolDropdown: { [key: number]: string };
+    protocolDropdown: Map<number, string>;
     subjectID: number;
     params: { queryBy: string };
   } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
@@ -263,7 +260,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
                   protocols:
                   <ul className="list-disc pl-8">
                     {missingLabRecordsMap[labType].map((protocol_id) => (
-                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                      <li key={protocol_id}>{protocolTitleSearchList.get(protocol_id)}</li>
                     ))}
                   </ul>
                 </Tooltip>

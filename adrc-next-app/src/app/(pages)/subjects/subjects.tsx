@@ -70,7 +70,6 @@ function Header({
     ),
     [subjectList],
   );
-  //console.log(subjectList);
 
   // handle search for subject name
   const handleSearch = generateSearchHandler({
