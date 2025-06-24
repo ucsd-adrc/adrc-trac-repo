@@ -195,7 +195,7 @@ func TestQueryAllHandler_GetSubjectReferredLabCount(t *testing.T) {
 		emptyParams := map[string]string{}
 		rec := httptest.NewRecorder()
 		req := GenerateRequest(api.QuerySubjectReferredLabCountRoute, "GET", emptyPayload, emptyParams, t)
-		handler.GetQueryById(rec, req)
+		handler.GetQuery(rec, req)
 
 		res := rec.Result()
 		defer res.Body.Close()
