@@ -90,6 +90,11 @@ export const CommunicationsLogPopup: React.FC<{
   const handleMethodOfContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.value;
 
+    const spoke_to = selected.slice(selected.lastIndexOf(" ") + 1, -1);
+    if (COMBO_ENUM_MAP.combo_communications_log_spoke_to.includes(spoke_to)) {
+      rowData.spoke_to = spoke_to;
+    }
+
     if (contactsMethodDropdown[selected] === contactMethodType.email) {
       rowData.contact_type = COMBO_ENUM_MAP.combo_communications_log_type_of_contact_email[0];
     } else if (contactsMethodDropdown[selected] === contactMethodType.call) {
