@@ -27,7 +27,7 @@ export function DownloadButton<Data extends Object>({
   useEffect(() => {
     if (csv) {
       const setUrl = async () => {
-        const res = await fetch(endpoint, { cache: "no-cache" });
+        const res = await fetch(endpoint, { cache: "no-cache", headers: { "Content-Type": "text/csv" } });
         if (!res.ok) {
           console.error(`${res?.status ?? "NO STATUS"}`);
         }
