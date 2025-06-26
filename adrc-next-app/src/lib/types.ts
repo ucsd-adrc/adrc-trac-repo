@@ -624,7 +624,7 @@ export const DefaultAutopsyReportData = {
   where_died: "",
   death_autopsy_notes: "",
   patient_type: "",
-  patient_type_note: "",
+  patient_type_notes: "",
   mortuary_plans: "",
 };
 
