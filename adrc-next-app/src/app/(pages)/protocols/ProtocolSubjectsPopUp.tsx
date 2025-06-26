@@ -16,7 +16,8 @@ export const ProtocolSubjectsPopUp: React.FC<{
   subjectList: SubjectData[];
   protocolID: number;
   staffList: { [key: number]: string };
-}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList }) => {
+  promotorasStaffList: { [key: number]: string };
+}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList, promotorasStaffList }) => {
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
   const { protocolId } = useProtocolContext();
@@ -59,6 +60,14 @@ export const ProtocolSubjectsPopUp: React.FC<{
         return COMBO_ENUM_MAP[COMBOS.referred_reason_excluded];
       default:
         return [];
+    }
+  };
+
+  const clinician_combo = () => {
+    if (rowData.referral_source_combo.includes("Promotores")) {
+      return promotorasStaffList;
+    } else {
+      return staffList;
     }
   };
 
@@ -148,7 +157,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
             <Dropdown
               labelName="referring_clinician_name"
               labelPrompt="Referring Clinician"
-              datalist={staffList}
+              datalist={clinician_combo()}
               defaultValue={rowData.referring_clinician_name}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
