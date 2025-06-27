@@ -35,10 +35,6 @@ export default function Registry({ subjectID }: { subjectID: number }) {
 
   const { authLevel } = useAuthContext();
 
-  const [showMRIPopup, setShowMRIPopup] = useState(false);
-  const [showPETPopup, setShowPETPopup] = useState(false);
-  const [showLPPopup, setShowLPPopup] = useState(false);
-
   const [isEnrolled, setIsEnrolled] = useState(true);
   const [reloadTrigger, setReloadTrigger] = useState<number>(1);
 
@@ -62,7 +58,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
   }, [setRegistryData, subjectID, reloadTrigger]);
 
   const comboTableNames = useMemo(
-    () => [COMBOS.subject_referred_status, COMBOS.yes_no_unknown, COMBOS.agree_outside_contact],
+    () => [COMBOS.subject_referred_status, COMBOS.yes_no_unknown, COMBOS.agree_outside_contact, COMBOS.yes_no_maybe],
     [],
   );
 
@@ -389,7 +385,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_imaging_con"
             labelPrompt="MRI contraindication"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
@@ -433,7 +429,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_lumbar_puncture_con"
             labelPrompt="LP contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
@@ -477,7 +473,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_pet_imaging_con"
             labelPrompt="PET contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_consent_pet_imaging_con}
             inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
