@@ -32,7 +32,7 @@ SELECT
 	abbreviation
 `
 
-var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\n%s", protocolSelectClause, protocolTablename, orderClause)
+var protocolQueryAll = fmt.Sprintf("%s\nFROM %s\nORDER BY title", protocolSelectClause, protocolTablename)
 var protocolQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", protocolSelectClause, protocolTablename, orderClause)
 var protocolQueryLimit = fmt.Sprintf("%s\nFROM %s\nWHERE id > $1\n%s\nLIMIT $2", protocolSelectClause, protocolTablename, orderClause)
 var protocolQueryCount = fmt.Sprintf(`

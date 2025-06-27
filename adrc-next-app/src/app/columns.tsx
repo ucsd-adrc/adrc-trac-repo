@@ -142,18 +142,18 @@ export function ProtocolAssignedColumns({
   combo_referral_src,
   combo_referred_status,
 }: {
-  protocolTitleSearchList: { [key: number]: string };
+  protocolTitleSearchList: Map<number, string>;
 } & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
   return [
     {
       accessorKey: "protocol_id",
       header: "Protocol",
       accessorFn: (row) => {
-        const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
+        const protocolTitle = protocolTitleSearchList.get(row.protocol_id ?? 0) ?? "";
         return protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
-        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
+        const protocolTitle = protocolTitleSearchList.get(info.row.original.protocol_id ?? 0) ?? "";
         const truncatedTitle = protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
         return (
           <>
