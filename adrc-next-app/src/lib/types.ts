@@ -624,7 +624,7 @@ export const DefaultAutopsyReportData = {
   where_died: "",
   death_autopsy_notes: "",
   patient_type: "",
-  patient_type_note: "",
+  patient_type_notes: "",
   mortuary_plans: "",
 };
 
@@ -987,6 +987,26 @@ export const DefaultNeuroNotEnteredAtSDSC = {
   neuro_date: "",
   visit_md: null as NullInt,
   neuro_dx: "",
+};
+
+export const DefaultCgReferralInfo1 = {
+  id: 0,
+  adrc_long_id: null as NullInt,
+  dob: "",
+  demographic_sex_at_birth: "",
+  hispanic: "",
+  subject_status: "",
+  demographic_consent_caregiver: "",
+  initial_contact_date: "",
+  referral_source_combo: "",
+  facilitating_program_combo: "",
+  referring_clinician_name: "",
+  referral_comments: "",
+  protocol_id: null as NullInt,
+  subject_referred_status_combo: "",
+  subject_referred_status_reason: "",
+  subject_referred_status_comment: "",
+  subject_referred_status_date: "",
 };
 
 export const DefaultOldPendingProtocols = {

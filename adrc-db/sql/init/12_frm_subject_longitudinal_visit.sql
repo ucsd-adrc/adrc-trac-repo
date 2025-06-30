@@ -65,7 +65,7 @@ BEGIN
         NEW.contact_memory_prob IS NULL AND 
         NEW.contact_memory_prob_onset_yr IS NULL
     ) THEN 
-        NEW.yr_in_study = COALESCE((SELECT MAX(yr_in_study) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+        NEW.yr_in_study = COALESCE((SELECT MAX(yr_in_study) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 1);
     END IF;
     RETURN NEW;
 END;
@@ -109,7 +109,7 @@ BEGIN
         NEW.contact_memory_prob IS NULL AND 
         NEW.contact_memory_prob_onset_yr IS NULL
     ) THEN
-        NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+        NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 1);
     END IF;
     RETURN NEW;
 END;

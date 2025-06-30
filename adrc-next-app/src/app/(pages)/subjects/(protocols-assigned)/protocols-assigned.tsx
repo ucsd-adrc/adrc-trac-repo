@@ -57,10 +57,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
         ADRC #
       </button>
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80"
-          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
-        >
+        <div className="fixed inset-0 z-50 bg-black/80">
           <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-y-3">
               <div className="align-center relative flex flex-row justify-center">
@@ -192,17 +189,14 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
 
   const { protocolList } = useData();
 
-  const protocolTitleSearchList = useMemo(
-    () =>
-      protocolList.reduce(
-        (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.title;
-          return acc;
-        },
-        { 0: "" },
-      ),
-    [protocolList],
-  );
+  const protocolTitleSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    for (const protocol of protocolList) {
+      map.set(protocol.id, protocol.title);
+    }
+    return map;
+  }, [protocolList]);
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
@@ -229,7 +223,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
   });
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    protocolDropdown: { [key: number]: string };
+    protocolDropdown: Map<number, string>;
     subjectID: number;
     params: { queryBy: string };
   } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
@@ -263,7 +257,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
                   protocols:
                   <ul className="list-disc pl-8">
                     {missingLabRecordsMap[labType].map((protocol_id) => (
-                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                      <li key={protocol_id}>{protocolTitleSearchList.get(protocol_id)}</li>
                     ))}
                   </ul>
                 </Tooltip>
