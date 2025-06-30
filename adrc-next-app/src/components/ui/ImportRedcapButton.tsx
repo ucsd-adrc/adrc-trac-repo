@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 
 export function ImportRedcapButton({ className = "", btnStyle = "" }: { className?: string; btnStyle?: string }) {
-  const url = `${ENDPOINTS.redcap}/?queryBy=ingest`;
+  const url = `${ENDPOINTS.redcap}?queryBy=ingest`;
   const [isDisabled, setIsDisabled] = useState<boolean>(false);
 
   async function handleClick(e: React.MouseEvent<HTMLButtonElement>) {

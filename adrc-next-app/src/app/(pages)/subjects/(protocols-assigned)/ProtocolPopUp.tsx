@@ -9,7 +9,7 @@ import React from "react";
 export const ProtocolPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: ProtoAssignedData;
-  protocolDropdown: { [key: number]: string };
+  protocolDropdown: Map<number, string>;
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, rowID }) => {
   const comboTableNames = useMemo(
