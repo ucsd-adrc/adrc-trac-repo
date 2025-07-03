@@ -39,7 +39,7 @@ services:
 
   api:
     container_name: "adrc-api"
-    image: actri-adrc-api:0.49.0
+    image: actri-adrc-api:0.52.0
     ports:
       - "${APP_PORT}:${APP_PORT}"
     depends_on:
@@ -68,7 +68,7 @@ services:
 
   web:
     container_name: "adrc-web"
-    image: actri-adrc-web:0.49.0
+    image: actri-adrc-web:0.52.0
     environment:
       SERVER_SIDE_FETCH_URL: "http://api:8080"
     ports:
@@ -107,6 +107,9 @@ services:
     ports:
       - 443:443
       - 80:80
+    environment:
+      NEXT_CONTAINER: adrc-web
+      NEXT_PORT: ${NEXT_PORT}
     volumes:
       - ./shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
       - ./shib_config/security-policy.xml:/etc/shibboleth/security-policy.xml 
