@@ -39,6 +39,7 @@ BEGIN
     IF (NEW.live_with_subject IS DISTINCT FROM OLD.live_with_subject) THEN
         IF (NEW.live_with_subject = TRUE AND NEW.contact_type IN ('Informant', 'Next of Kin')) THEN
             SELECT
+                id,
                 address_street1,
                 address_street2,
                 address_city,
@@ -46,7 +47,9 @@ BEGIN
                 address_zip
             INTO subj_addr
             FROM adrc.tbl_subject_contacts
-            WHERE subject_id = NEW.subject_id AND contact_type = 'Subject';
+            WHERE subject_id = NEW.subject_id AND contact_type = 'Subject'
+            ORDER BY id DESC
+            LIMIT 1;
 
             NEW.address_street1 = subj_addr.address_street1;
             NEW.address_street2 = subj_addr.address_street2;
