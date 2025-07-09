@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"testing"
+	"time"
 
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/db"
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/domain"
@@ -195,7 +196,7 @@ func TestSubjectReferredClient_Update(t *testing.T) {
 			name:            "[4 consent_date persistence] id:565 (subject_referred_status_combo => 'NA')",
 			id:              565,
 			subjectReferred: domain.SubjectReferred{StatusCombo: domain.NewNullString("NA")},
-			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: currDate, Valid: true}}},
+			expectedFields:  map[string]interface{}{"subject_referred_status_combo": domain.NewNullString("NA"), "consent_date": domain.NullDate{NullTime: sql.NullTime{Time: time.Time{}, Valid: false}}},
 			wantErr:         false,
 		},
 		{
