@@ -74,6 +74,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
                 onBlur={changeHandler}
                 className="flex items-center"
                 defaultValue={rowData.protocol_key}
+                disabled={[346, 55].includes(protocolID)}
               />
             </div>
             <Dropdown

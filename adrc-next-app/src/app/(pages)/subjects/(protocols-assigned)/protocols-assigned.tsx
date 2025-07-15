@@ -26,18 +26,24 @@ import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadBut
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function ADRCButton({ subjectID }: { subjectID: number }) {
+export function ADRCButton({ subjectID, adrc_long_id }: { subjectID: number; adrc_long_id: number }) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
     DefaultSubjectIdentifierData,
     ENDPOINTS.subject_identifier,
   );
   let [isOpen, setIsOpen] = useState(false);
 
+  const closeAndReload = () => {
+    setIsOpen(false);
+    window.location.reload();
+  };
+
   const buttonChangeHandler = (event: React.MouseEvent) => {
     let params = {
       queryBy: (event.target as HTMLButtonElement).id,
     };
     changeHandler(event, params);
+    closeAndReload();
   };
 
   useEffect(() => {
@@ -53,7 +59,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
 
   return (
     <div key={subjectIdentifierData.adrc_long_id}>
-      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)}>
+      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)} disabled={Boolean(adrc_long_id)}>
         ADRC #
       </button>
       {isOpen && (
@@ -67,10 +73,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                 <button
                   title="close"
                   className="l-36 absolute right-0 self-start rounded-3xl text-black"
-                  onClick={() => {
-                    setIsOpen(false);
-                    window.location.reload();
-                  }}
+                  onClick={closeAndReload}
                 >
                   {" "}
                   <XMarkIcon className="h-8" />{" "}
@@ -280,7 +283,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
             })}
           </div>
           <CommunicationsLogButton subjectID={subject_id} />
-          <ADRCButton subjectID={subject_id} />
+          <ADRCButton subjectID={subject_id} adrc_long_id={currSubject.adrc_long_id} />
         </div>
       </div>
       <section id="protoAssignTable">
