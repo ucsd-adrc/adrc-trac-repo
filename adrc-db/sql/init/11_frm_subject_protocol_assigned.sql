@@ -83,7 +83,7 @@ END;
 $$;
 
 CREATE TRIGGER tgr_set_participant_id
-BEFORE INSERT ON adrc.tbl_subject_referred
+BEFORE INSERT OR UPDATE OF protocol_key ON adrc.tbl_subject_referred
 FOR EACH ROW
 WHEN (new.protocol_id IN (55, 346))
 EXECUTE FUNCTION adrc.fn_set_participant_id();
