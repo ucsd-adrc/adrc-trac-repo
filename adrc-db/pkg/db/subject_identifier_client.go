@@ -8,16 +8,18 @@ import (
 	"gitlab.com/sdsc-rds/client-repos/adrc/pkg/logger"
 )
 
-const subjectIdentifierCurrSelectClause = `
+var subjectIdentifierQueryCurrBySubjectID = fmt.Sprintf(`
 SELECT
 	id,
 	adrc_long_id,
 	(SELECT last_value FROM seq_non_hispanic_adrc_long_id) AS seq_non_hispanic_adrc_long_id,
 	(SELECT last_value FROM seq_hispanic_adrc_long_id) AS seq_hispanic_adrc_long_id,
-	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS seq_young_onset_adrc_long_id
-`
-
-var subjectIdentifierQueryCurrBySubjectID = fmt.Sprintf("%s\nFROM %s \nWHERE id = $1\n%s", subjectIdentifierCurrSelectClause, subjectTablename, orderClause)
+	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS seq_young_onset_adrc_long_id,
+	(SELECT EXISTS (SELECT 1 FROM tbl_subject_referred B WHERE B.subject_id = A.id AND B.protocol_id = 55)) AS is_enrolled
+FROM %s A
+WHERE id = $1
+%s
+`, subjectTablename, orderClause)
 
 type subjectIdentifierClient struct {
 	DBClient domain.DBAccessor
