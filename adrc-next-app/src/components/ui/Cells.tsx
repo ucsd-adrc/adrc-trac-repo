@@ -182,7 +182,6 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
     if (initialValue !== newVal) updateLocalData(rowIndex, labelName, newVal);
   }
 
-
   if (inputType === "select") {
     return (
       <select
@@ -218,9 +217,10 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
         disabled={disabled}
         title={labelName + rowIndex}
         name={labelName}
+        rows={1}
         className={
           inputStyles ??
-          "h-24 w-full resize-none overflow-hidden whitespace-pre-wrap break-words rounded-sm border border-gray-300 px-3 py-2 text-sm"
+          "w-full resize-none overflow-hidden whitespace-pre-wrap break-words rounded-sm border border-gray-300 px-4 py-1 text-sm"
         }
         value={value as string}
         onChange={localChangeHandler}
