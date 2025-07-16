@@ -27,7 +27,7 @@ BEGIN
                     LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
                     AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
                     AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
-                    AND t.dob = s.subject_demographic_dob
+                    AND DATE_TRUNC('month', t.dob) = DATE_TRUNC('month', s.subject_demographic_dob)
                 )
             )
         LOOP
