@@ -10,6 +10,7 @@ type SubjectIdentifier struct {
 	NonHispanicAdrc_long_id int64     `json:"seq_non_hispanic_adrc_long_id" validate:"isdefault"`
 	HispanicAdrc_long_id    int64     `json:"seq_hispanic_adrc_long_id" validate:"isdefault"`
 	YoungOnsetAdrc_long_id  int64     `json:"seq_young_onset_adrc_long_id" validate:"isdefault"`
+	IsEnrolled              Bool      `json:"is_enrolled" validate:"omitempty"`
 }
 
 type SubjectIdentifierAccessor interface {

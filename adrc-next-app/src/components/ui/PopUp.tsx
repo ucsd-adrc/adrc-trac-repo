@@ -147,6 +147,7 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
+        componentParams.onSubmitSuccess?.();
         return `Successful`;
       })
       .catch((err) => {

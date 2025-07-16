@@ -1,6 +1,6 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
-import { useMemo, useEffect, useState, ReactNode } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
@@ -26,12 +26,21 @@ import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadBut
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function ADRCButton({ subjectID, adrc_long_id }: { subjectID: number; adrc_long_id: number }) {
+export function ADRCButton({
+  subjectID,
+  adrc_long_id,
+  trigger,
+}: {
+  subjectID: number;
+  adrc_long_id: number;
+  trigger: boolean;
+}) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
     DefaultSubjectIdentifierData,
     ENDPOINTS.subject_identifier,
   );
-  let [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [disable, setDisable] = useState(true);
 
   const closeAndReload = () => {
     setIsOpen(false);
@@ -53,13 +62,14 @@ export function ADRCButton({ subjectID, adrc_long_id }: { subjectID: number; adr
         id: subjectID,
       });
 
+      setDisable(!subjectIdentifierInfo[0].is_enrolled || Boolean(adrc_long_id));
       setSubjectIdentifierData(subjectIdentifierInfo[0]);
     })();
-  }, [setSubjectIdentifierData, subjectID]);
+  }, [setDisable, setSubjectIdentifierData, subjectID, trigger]);
 
   return (
     <div key={subjectIdentifierData.adrc_long_id}>
-      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)} disabled={Boolean(adrc_long_id)}>
+      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)} disabled={disable}>
         ADRC #
       </button>
       {isOpen && (
@@ -181,6 +191,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
   const [isTableLoaded, setIsTableLoaded] = useState(false);
+  const [trigger, setTrigger] = useState(true);
 
   const tableData = useTableData<ProtoAssignedData>(
     subject_id,
@@ -229,7 +240,15 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
     protocolDropdown: Map<number, string>;
     subjectID: number;
     params: { queryBy: string };
-  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+    onSubmitSuccess: () => void;
+  } = {
+    protocolDropdown: protocolTitleSearchList,
+    subjectID: subject_id,
+    params: params,
+    onSubmitSuccess: () => {
+      setTrigger((prev) => !prev);
+    },
+  };
 
   const OLD_PENDING_PROTOCOLS: Partial<Record<"Old Pending Protocols Assigned", DownloadButtonProps<any>>> = {
     "Old Pending Protocols Assigned": {
@@ -283,7 +302,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
             })}
           </div>
           <CommunicationsLogButton subjectID={subject_id} />
-          <ADRCButton subjectID={subject_id} adrc_long_id={currSubject.adrc_long_id} />
+          <ADRCButton subjectID={subject_id} adrc_long_id={currSubject.adrc_long_id} trigger={trigger} />
         </div>
       </div>
       <section id="protoAssignTable">
