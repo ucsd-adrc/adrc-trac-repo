@@ -446,7 +446,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		}
 
 		// Prepare informant info
-		var informantInfoProcNotes = domain.InformantProcNotesStatus{
+		var informantInfoProcNotesStatus = domain.InformantProcNotesStatus{
 			SubjectID:           record.SubjectID,
 			ContactType:         "Informant",
 			PartnerFirstName:    record.PartnerFirstName,
@@ -462,33 +462,34 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare Preferred person to contact
 		if record.PrefPersContact2.String == "Checked" {
-			informantInfoProcNotes.PrefPersContact = domain.NewNullString("Yes")
+			informantInfoProcNotesStatus.PrefPersContact = domain.NewNullString("Yes")
 		}
 
 		// Prepare blood_thinner field
 		if strings.Contains(record.BloodThinner.String, "Yes") {
-			informantInfoProcNotes.BloodThinner = domain.NewNullString("Yes")
+			informantInfoProcNotesStatus.BloodThinner = domain.NewNullString("Yes")
 		} else {
-			informantInfoProcNotes.BloodThinner = record.BloodThinner
+			informantInfoProcNotesStatus.BloodThinner = record.BloodThinner
 		}
 
 		// Prepare race field
 		if record.Hispanic.String == "Yes" {
 			if !slices.Contains(dbRecord.Race.Arr, "Hispanic or Latino") {
-				informantInfoProcNotes.Race = domain.NewNullStringArr(append(dbRecord.Race.Arr, "Hispanic or Latino"))
+				informantInfoProcNotesStatus.Race = domain.NewNullStringArr(append(dbRecord.Race.Arr, "Hispanic or Latino"))
 			}
 		}
 
 		// Prepare ParticipateOos status
-		informantInfoProcNotes.ProtocolID = domain.NewNullInt64(55)
+		informantInfoProcNotesStatus.ProtocolID = domain.NewNullInt64(55)
 		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
-			informantInfoProcNotes.Status = domain.NewNullString("PENDING")
+			informantInfoProcNotesStatus.Status = domain.NewNullString("PENDING")
 		} else if record.ParticipateOos.String == "No" {
-			informantInfoProcNotes.Status = domain.NewNullString("Participant DECLINED")
+			informantInfoProcNotesStatus.Status = domain.NewNullString("Participant DECLINED")
 		}
+		informantInfoProcNotesStatus.ReferralSource = record.ReferralSource
 
 		// Insert Informant contacts info and procedure notes into db
-		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotes, map[string][][]string{
+		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotesStatus, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
 			subjectTablename:         {{"id", "subject_id"}},
 			subjectReferredTablename: {{"subject_id", "subject_id"}, {"protocol_id", "protocol_id"}},
@@ -526,6 +527,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		} else if record.Status.String == "No" {
 			SubjectInfoStatus.Status = domain.NewNullString("Participant DECLINED")
 		}
+		SubjectInfoStatus.ReferralSource = record.ReferralSource
 
 		// Insert Subject contacts info and status into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, SubjectInfoStatus, map[string][][]string{

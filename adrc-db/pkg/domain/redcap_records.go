@@ -108,6 +108,7 @@ type InformantProcNotesStatus struct {
 	Race                NullStringArr `tbl:"tbl_subject" json:"demographic_race" validate:"omitspace"`
 	ProtocolID          NullInt64     `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status              NullString    `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitspace"`
+	ReferralSource      NullString    `tbl:"tbl_subject_referred" json:"referral_source_combo"`
 }
 
 // struct for inserting subject contact data and status
@@ -125,6 +126,7 @@ type SubjectContactsStatus struct {
 	PrefPersContact NullString `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo" validate:"omitspace"`
 	ProtocolID      int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitspace"`
+	ReferralSource  NullString `tbl:"tbl_subject_referred" json:"referral_source_combo"`
 }
 
 // struct for retrieving registry records data in db
