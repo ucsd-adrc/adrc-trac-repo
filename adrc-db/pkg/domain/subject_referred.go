@@ -19,11 +19,11 @@ type SubjectReferred struct {
 	AdrcLongId             NullInt64  `tbl:"tbl_subject" json:"adrc_long_id" validate:"omitempty"`
 	InitialContactDate     NullDate   `tbl:"tbl_recruitment" json:"initial_contact_date" validate:"omitempty"`
 	ReferralSourceCombo    NullString `tbl:"tbl_subject_referred" json:"referral_source_combo" validate:"omitempty"`
-	ReferringClinicianName NullString `tbl:"tbl_recruitment" json:"referring_clinician_name"`
+	ReferringClinicianName NullString `tbl:"tbl_recruitment" json:"referring_clinician_name" validate:"omitempty"`
 	HispanicStatus         NullString `tbl:"tbl_subject" json:"hispanic"`
 	PrimaryLanguage        NullString `tbl:"tbl_subject" json:"demographic_language_1"`
 	LastDiagnosis          NullString `tbl:"tbl_subject" json:"last_dx"`
-	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx"`
+	ContactDiagnosis       NullString `tbl:"tbl_subject_screen" json:"contact_dx" validate:"omitempty"`
 	ConsentDate            NullDate   `tbl:"tbl_subject_referred" json:"consent_date"`
 	Valid                  Bool       `json:"valid" validate:"omitempty"`
 }

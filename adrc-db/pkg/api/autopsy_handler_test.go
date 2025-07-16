@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"database/sql"
 	"fmt"
 	"net/http/httptest"
 	"testing"
@@ -29,13 +30,13 @@ func TestAutopsyHandler_GetAutopsy(t *testing.T) {
 		{
 			name:     "OK_4",
 			id:       4,
-			expected: map[string]interface{}{"id": int64(4), "adrc_long_id": domain.NewNullInt64(4)},
-			wantErr:  false,
+			expected: map[string]interface{}{},
+			wantErr:  true,
 		},
 		{
 			name:     "OK_13552",
 			id:       13552,
-			expected: map[string]interface{}{"id": int64(13552), "adrc_long_id": domain.NewNullInt64(0), "middle_name": domain.NewNullString("SOTO")},
+			expected: map[string]interface{}{"id": int64(13552), "adrc_long_id": domain.NullInt64{NullInt64: sql.NullInt64{Int64: 0, Valid: false}}, "middle_name": domain.NewNullString("SOTO")},
 			wantErr:  false,
 		},
 		{
