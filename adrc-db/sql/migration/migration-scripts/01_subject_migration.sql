@@ -93,7 +93,7 @@ BEGIN
                 LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.first_name, '\s+', '', 'g'))
                 AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.last_name, '\s+', '', 'g'))
                 AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.middle_name, '\s+', '', 'g'))
-                AND t.dob = s.dob
+                AND DATE_TRUNC('month', t.dob) = DATE_TRUNC('month', s.dob)
             )
         WHEN MATCHED THEN
             UPDATE SET
