@@ -1088,6 +1088,7 @@ export const DefaultSubjectIdentifierData = {
   seq_non_hispanic_adrc_long_id: 0,
   seq_hispanic_adrc_long_id: 0,
   seq_young_onset_adrc_long_id: 0,
+  is_enrolled: true,
 };
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 
