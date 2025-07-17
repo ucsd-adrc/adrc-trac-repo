@@ -543,7 +543,6 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare referral_source_combo value
 		if record.ReferralSource.String == "Other (specify)" {
-			record.ReferralSource = domain.NewNullString("Other")
 			record.ReferralComment = domain.NewNullString(record.ReferralSourceOther.String + "; " + dbRecord.ReferralComment.String)
 		}
 
