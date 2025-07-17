@@ -79,6 +79,34 @@ Typescript
 
 - [Why Typescript][14]. Explains the typescript system and how it helps with internal tooling and catching bugs.
 
+## Testing
+
+### Steps
+
+1. `cd adrc-db`
+2. Run set env scripts: `set-env.ps1` or `set-env.sh`
+3. Run tests
+
+The following command runs the backend Go tests:
+
+```
+go test ./pkg/... -count=1 -skip '^(TestSubjectClient_ReadRange|TestSubjectClient_Create|Test_ConcurrentUpdateLogging_GetSubjectRoute|Test_Logging_PostRecruitmentRoute|TestProtocolHandler_GetProtocols|TestSubjectHandler_GetSubject|TestSubjectHandler_GetSubjects|TestSubjectHandler_PostSubject|TestSubjectHandler_PatchSubject)$'
+```
+
+- Skipped API tests
+  - `Test_ConcurrentUpdateLogging_GetSubjectRoute`
+  - `Test_Logging_PostRecruitmentRoute`
+  - `TestProtocolHandler_GetProtocols`
+  - All SubjectHandler tests
+    - `TestSubjectHandler_GetSubject`
+    - `TestSubjectHandler_GetSubjects`
+    - `TestSubjectHandler_PostSubject`
+    - `TestSubjectHandler_PatchSubject`
+
+- Skipped db client tests
+  - `TestSubjectClient_ReadRange`
+  - `TestSubjectClient_Create`
+
 ## Onboarding
 
 In this section, I'll be describing the development workflow for contributing

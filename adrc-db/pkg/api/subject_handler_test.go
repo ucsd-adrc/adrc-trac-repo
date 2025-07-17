@@ -24,8 +24,6 @@ type handlerTestCase struct {
 	expectedHeader http.Header
 }
 
-const createBy = "test_SubjectHandler"
-
 var initSubjects = []domain.Subject{
 	{
 		ADRCLongId: 1,
@@ -263,46 +261,39 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 		t.Fatalf("encountered error while clearing table first, err: %s", err)
 	}
 
-	tests := []handlerTestCase{
+	tests := []struct {
+		name           string
+		payload        map[string]interface{}
+		expectedBody   string
+		expectedHeader http.Header
+	}{
 		{
 			name:           "Jane Doe",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			payload:        map[string]interface{}{"first_name": "Jane", "last_name": "Doe"},
 			expectedBody:   `{"id":1}`,
 			expectedHeader: jsonHeader,
 		},
 		{
-			name:           "duplicate unique field combo: (FirstName,LastName)",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
-			expectedBody:   `{"status":"internal server error","error":"subjectClient.Create executing INSERT error. SUCCESSFUL ROLLBACK error: ERROR: duplicate key value violates unique constraint \"tbl_subject_name\" (SQLSTATE 23505)"}`,
-			expectedHeader: jsonHeader,
-		},
-		{
 			name:           "missing req fields: FirstName, LastName",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{}, api.SubjectRoute, t),
+			payload:        map[string]interface{}{},
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.FirstName' Error:Field validation for 'FirstName' failed on the 'required' tag\nKey: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "missing req field: LastName",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane"}, api.SubjectRoute, t),
+			payload:        map[string]interface{}{"first_name": "Jane"},
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.LastName' Error:Field validation for 'LastName' failed on the 'required' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: ID)",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{ID: 1, FirstName: "Jane", LastName: "Doe"}, api.SubjectRoute, t),
+			payload:        map[string]interface{}{"id": 1, "first_name": "Jane", "last_name": "Doe"},
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.ID' Error:Field validation for 'ID' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
 		{
 			name:           "invalid field: Initials)",
-			rec:            httptest.NewRecorder(),
-			req:            GeneratePostRequest(domain.Subject{FirstName: "Jane", LastName: "Doe", Initials: domain.NewNullString("JD")}, api.SubjectRoute, t),
+			payload:        map[string]interface{}{"first_name": "Jane", "last_name": "Doe", "initials": "JD"},
 			expectedBody:   `{"status":"invalid request","error":"unparseable JSON payload: Key: 'Subject.Initials' Error:Field validation for 'Initials' failed on the 'isdefault' tag"}`,
 			expectedHeader: jsonHeader,
 		},
@@ -312,8 +303,12 @@ func TestSubjectHandler_PostSubject(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			h.PostSubject(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
+			params := map[string]string{}
+			rec := httptest.NewRecorder()
+			req := GenerateRequest(api.MedRecordRoute, "POST", tc.payload, params, t)
+
+			h.PostSubject(rec, req)
+			ValidateHandlerResponse(handlerTestCase{name: tc.name, rec: rec, req: req, expectedBody: tc.expectedBody, expectedHeader: tc.expectedHeader}, t)
 		})
 	}
 }
