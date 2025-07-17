@@ -168,7 +168,8 @@ BEGIN
                 s.subject_fname AS incoming_first_name,
                 COALESCE(s.subject_mname, '') AS incoming_middle_name,
                 s.subject_lname AS incoming_last_name,
-                dob
+                dob,
+                subject_demographic_dob AS incoming_dob
             FROM adrc.tbl_subject t
             JOIN (
                 SELECT
@@ -192,10 +193,10 @@ BEGIN
                         r.last_name,
                         r.dob,
                         r.incoming_id,
-                        r.subject_fname,
-                        r.subject_mname,
-                        r.subject_lname,
-                        r.subject_demographic_dob;
+                        r.incoming_first_name,
+                        r.incoming_middle_name,
+                        r.incoming_last_name,
+                        r.incoming_dob;
         END LOOP;
 
         MERGE INTO adrc.tbl_subject t
