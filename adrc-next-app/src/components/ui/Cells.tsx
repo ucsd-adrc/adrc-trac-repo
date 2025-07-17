@@ -211,24 +211,6 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
     );
   }
 
-  if (inputType === "textarea") {
-    return (
-      <textarea
-        disabled={disabled}
-        title={labelName + rowIndex}
-        name={labelName}
-        rows={1}
-        className={
-          inputStyles ??
-          "w-full resize-none overflow-hidden whitespace-nowrap break-words rounded-sm border border-gray-300 px-1 text-sm"
-        }
-        value={value as string}
-        onChange={localChangeHandler}
-        onBlur={tableStateHandler}
-      />
-    );
-  }
-
   return (
     <input
       disabled={disabled}
