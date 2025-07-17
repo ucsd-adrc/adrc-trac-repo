@@ -45,9 +45,9 @@ BEGIN
                         r.middle_name,
                         r.last_name,
                         r.incoming_id,
-                        r.subject_fname,
-                        r.subject_mname,
-                        r.subject_lname;
+                        r.incoming_first_name,
+                        r.incoming_middle_name,
+                        r.incoming_last_name;
         END LOOP;
 
         -- Pre-check 2: Warn of possible duplicates slipping into the system because of mismatched middle names
@@ -86,9 +86,9 @@ BEGIN
                         r.middle_name,
                         r.last_name,
                         r.incoming_id,
-                        r.subject_fname,
-                        r.subject_mname,
-                        r.subject_lname;
+                        r.incoming_first_name,
+                        r.incoming_middle_name,
+                        r.incoming_last_name;
         END LOOP;
 
         -- Pre-check 3: Raise exception if predict inserts on any entries w/ adrc_long_id ("Regtryid") conflicting w/ id in TRAC
