@@ -9,7 +9,89 @@ BEGIN
     AND EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES
     WHERE TABLE_SCHEMA = 'adrc'
     AND TABLE_NAME = 'tbl_subject')) THEN
-        -- Pre-check 1: Raise exception if predict inserts on any entries w/ adrc_long_id ("Regtryid") conflicting w/ id in TRAC
+        -- Pre-check 1: Warn if false duplicate INSERT errors when middle name doesn't match but the rest of the fields do
+        -- middle names are a common mismatch and might cause unnecessary inserts
+        FOR r IN
+            SELECT
+                t.id AS existing_id,
+                t.first_name,
+                t.middle_name,
+                t.last_name,
+                s.subject_rec_id AS incoming_id,
+                s.subject_fname AS incoming_first_name,
+                COALESCE(s.subject_mname, '') AS incoming_middle_name,
+                s.subject_lname AS incoming_last_name
+            FROM adrc.tbl_subject t
+            JOIN (
+                SELECT
+                    subject_rec_id,
+                    subject_fname,
+                    COALESCE(subject_mname, '') AS subject_mname,
+                    subject_lname,
+                    subject_demographic_dob
+                FROM migration.tbl_subject
+            ) s
+            ON (
+                t.id = s.subject_rec_id
+                AND LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
+                AND DATE_TRUNC('month', t.dob) = DATE_TRUNC('month', s.subject_demographic_dob)
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) != LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+            )
+        LOOP
+            RAISE WARNING 'Potential false duplicate warning due to attempt to INSERT a duplicate due to mismatched middle names (explains any ID collision errors below): existing_id=%, existing_name=% % %, incoming_id=%, incoming name=% % %',
+                        r.existing_id,
+                        r.first_name,
+                        r.middle_name,
+                        r.last_name,
+                        r.incoming_id,
+                        r.subject_fname,
+                        r.subject_mname,
+                        r.subject_lname;
+        END LOOP;
+
+        -- Pre-check 2: Warn of possible duplicates slipping into the system because of mismatched middle names
+        -- middle names are a common mismatch and might cause unnecessary inserts
+        -- these are especially important to catch because they can cause undetected duplicates to be isnerted
+        FOR r IN
+            SELECT
+                t.id AS existing_id,
+                t.first_name,
+                t.middle_name,
+                t.last_name,
+                s.subject_rec_id AS incoming_id,
+                s.subject_fname AS incoming_first_name,
+                COALESCE(s.subject_mname, '') AS incoming_middle_name,
+                s.subject_lname AS incoming_last_name
+            FROM adrc.tbl_subject t
+            JOIN (
+                SELECT
+                    subject_rec_id,
+                    subject_fname,
+                    COALESCE(subject_mname, '') AS subject_mname,
+                    subject_lname,
+                    subject_demographic_dob
+                FROM migration.tbl_subject
+            ) s
+            ON (
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
+                AND DATE_TRUNC('month', t.dob) = DATE_TRUNC('month', s.subject_demographic_dob)
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) != LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+            )
+        LOOP
+            RAISE WARNING 'Potential undetected duplicate could get inserted INSERTed due to mismatched middle names: existing_id=%, existing_name=% % %, incoming_id=%, incoming name=% % %',
+                        r.existing_id,
+                        r.first_name,
+                        r.middle_name,
+                        r.last_name,
+                        r.incoming_id,
+                        r.subject_fname,
+                        r.subject_mname,
+                        r.subject_lname;
+        END LOOP;
+
+        -- Pre-check 3: Raise exception if predict inserts on any entries w/ adrc_long_id ("Regtryid") conflicting w/ id in TRAC
         -- requires user to fix the data in migration.tbl_subject before running this script
         FOR r IN
             SELECT
@@ -40,7 +122,7 @@ BEGIN
                         r.adrc_long_id;
         END LOOP;
 
-        -- Pre-check 2: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
+        -- Pre-check 4: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
         FOR r IN
             SELECT
                 t.id AS existing_id,
