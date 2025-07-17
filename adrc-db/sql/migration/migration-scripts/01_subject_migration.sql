@@ -169,14 +169,15 @@ BEGIN
                 COALESCE(s.subject_mname, '') AS incoming_middle_name,
                 s.subject_lname AS incoming_last_name,
                 dob,
-                subject_demographic_dob AS incoming_dob
+                s.subject_demographic_dob AS incoming_dob
             FROM adrc.tbl_subject t
             JOIN (
                 SELECT
                     subject_rec_id,
                     subject_fname,
                     COALESCE(subject_mname, '') AS subject_mname,
-                    subject_lname
+                    subject_lname,
+                    subject_demographic_dob 
                 FROM migration.tbl_subject
             ) s
             ON (
