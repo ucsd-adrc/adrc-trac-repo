@@ -34,6 +34,7 @@ export type ComboTableName = ValueOf<typeof COMBOS>;
 export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
+export type NullBool = boolean | null;
 export type NullInt = number | null;
 export type NullFloat = number | null;
 
@@ -328,15 +329,15 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
-  live_with_subject: false,
+  live_with_subject: null as NullBool,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
-  autopsy_contact: false,
+  autopsy_contact: null as NullBool,
   first_name: "",
   middle_name: "",
   last_name: "",
   salutation: "",
-  include_in_email_blasts: null,
+  include_in_email_blasts: null as NullBool,
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -351,9 +352,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: null,
+  phone_primary_mobile: null as NullBool,
   phone_alt: "",
-  phone_alt_mobile: null,
+  phone_alt_mobile: null as NullBool,
   comment: "",
   valid: true,
 };

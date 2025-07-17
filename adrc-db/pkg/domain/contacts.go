@@ -9,10 +9,10 @@ type Contacts struct {
 	SubjectID                      int64      `tbl:"tbl_subject_contacts" json:"subject_id" validate:"required"`
 	Contact_type                   NullString `tbl:"tbl_subject_contacts" json:"contact_type"`
 	Relationship_with_subject      NullString `tbl:"tbl_subject_contacts" json:"relationship_with_subject"`
-	Live_with_subject              Bool       `tbl:"tbl_subject_contacts" json:"live_with_subject"`
+	Live_with_subject              NullBool   `tbl:"tbl_subject_contacts" json:"live_with_subject"`
 	IsMailingAddressCombo          NullString `tbl:"tbl_subject_contacts" json:"is_mailing_address_combo"`
 	AgreeContactForSchedulingCombo NullString `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo"`
-	Autopsy_contact                Bool       `tbl:"tbl_subject_contacts" json:"autopsy_contact"`
+	Autopsy_contact                NullBool   `tbl:"tbl_subject_contacts" json:"autopsy_contact"`
 	First_name                     NullString `tbl:"tbl_subject_contacts" json:"first_name" validate:"required"`
 	Middle_name                    NullString `tbl:"tbl_subject_contacts" json:"middle_name"`
 	Last_name                      NullString `tbl:"tbl_subject_contacts" json:"last_name" validate:"required"`
