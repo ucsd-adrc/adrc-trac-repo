@@ -220,7 +220,7 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
         rows={1}
         className={
           inputStyles ??
-          "w-full resize-none overflow-hidden whitespace-pre-wrap break-words rounded-sm border border-gray-300 px-4 py-1 text-sm"
+          "w-full resize-none overflow-hidden whitespace-nowrap break-words rounded-sm border border-gray-300 px-1 text-sm"
         }
         value={value as string}
         onChange={localChangeHandler}

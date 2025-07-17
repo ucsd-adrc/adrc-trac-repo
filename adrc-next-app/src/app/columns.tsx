@@ -148,6 +148,7 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "protocol_id",
       header: "Protocol",
+      size: 300,
       accessorFn: (row) => {
         const protocolTitle = protocolTitleSearchList.get(row.protocol_id ?? 0) ?? "";
         return protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
@@ -159,7 +160,7 @@ export function ProtocolAssignedColumns({
           <>
             <EntryHover
               fullText={protocolTitle}
-              truncatedText={truncatedTitle}
+              truncatedText={protocolTitle}
               id={String(info.row.original.id + "-protocol")}
             />
           </>
@@ -168,9 +169,14 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "link",
+      size: 20,
       accessorFn: ({ protocol_id }) => `${MAIN_PAGES.Protocols}?id=${protocol_id}`,
       header: "Link to Protocol",
       cell: LinkCell,
+      meta: {
+        inputType: "link",
+        headerStyles: "py-1",
+      },
     },
     {
       accessorKey: "referral_source_combo",
@@ -189,6 +195,7 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
+      size: 300,
       cell: (info) => {
         const status = info.row.original.subject_referred_status_combo;
         const valid = info.row.original.valid;
@@ -207,6 +214,7 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
+      size: 300,
       cell: InputCell,
       meta: {
         inputType: "textarea",
@@ -215,6 +223,11 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "protocol_key",
       header: "Protocol Participant ID",
+      size: 50,
+      meta: {
+        inputType: "text",
+        headerStyles: "py-1",
+      },
     },
   ];
 }
