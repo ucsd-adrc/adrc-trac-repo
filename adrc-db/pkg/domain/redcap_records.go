@@ -147,7 +147,7 @@ type RedcapRecordsFromDb struct {
 	PhoneNumber            NullString    `json:"phone_primary"`
 	PhoneMobile            NullBool      `json:"phone_primary_mobile"`
 	PhoneConsent           NullString    `json:"consent_phone"`
-	PrefPersContact1       NullString    `json:"prefer_contact_participant"`
+	PrefContactParticipant NullString    `json:"prefer_contact_participant"`
 	Veteran                NullString    `json:"veteran"`
 	Hispanic               NullString    `json:"hispanic"`
 	Race                   NullStringArr `tbl:"tbl_subject" json:"demographic_race"`
@@ -164,7 +164,7 @@ type RedcapRecordsFromDb struct {
 	PartnerNumber          NullString    `json:"partner_number"`
 	PartnerPhoneMobile     NullBool      `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString    `json:"consent_phone_partner"`
-	PrefPersContact2       NullString    `json:"prefer_contact_partner"`
+	PrefContactPartner     NullString    `json:"prefer_contact_partner"`
 	AlzHistory             NullString    `json:"ms_famhxad"`
 	AlzDecline             NullString    `json:"ms_dementia_decline_dx"`
 	AlzDescription         NullString    `json:"adhx_comment"`
