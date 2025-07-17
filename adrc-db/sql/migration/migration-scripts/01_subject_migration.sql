@@ -167,7 +167,8 @@ BEGIN
                 s.subject_rec_id AS incoming_id,
                 s.subject_fname AS incoming_first_name,
                 COALESCE(s.subject_mname, '') AS incoming_middle_name,
-                s.subject_lname AS incoming_last_name
+                s.subject_lname AS incoming_last_name,
+                dob
             FROM adrc.tbl_subject t
             JOIN (
                 SELECT
