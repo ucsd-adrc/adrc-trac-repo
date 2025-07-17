@@ -149,7 +149,7 @@ BEGIN
                 AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
             )
         LOOP
-            RAISE WARNING 'Potential ovewrite on "false duplicate" (i.e. evil twin) subject found with NULL DOB: existing_id=%, incoming_id=%, name=% % %',
+            RAISE WARNING 'Potential overwrite on "false duplicate" (i.e. evil twin) subject found with NULL DOB: existing_id=%, incoming_id=%, name=% % %',
                         r.existing_id,
                         r.incoming_id,
                         r.first_name,
