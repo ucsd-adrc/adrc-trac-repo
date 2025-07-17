@@ -39,7 +39,7 @@ BEGIN
                 AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) != LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
             )
         LOOP
-            RAISE WARNING 'Potential false duplicate warning due to attempt to INSERT a duplicate due to mismatched middle names (explains any ID collision errors below): existing_id=%, existing_name=% % %, incoming_id=%, incoming name=% % %',
+            RAISE WARNING 'Potential false duplicate warning due to attempt to INSERT a duplicate due to mismatched middle names (might explain any ID collision errors below): existing_id=%, existing_name=% % %, incoming_id=%, incoming name=% % %',
                         r.existing_id,
                         r.first_name,
                         r.middle_name,
@@ -122,7 +122,7 @@ BEGIN
                         r.adrc_long_id;
         END LOOP;
 
-        -- Pre-check 4: Warn if matching name and NULL dob (potential overwrite of "false duplicates")
+        -- Pre-check 4: Warn if matching name and NULL incoming dob (potential overwrite of "false duplicates")
         FOR r IN
             SELECT
                 t.id AS existing_id,
@@ -155,6 +155,46 @@ BEGIN
                         r.first_name,
                         r.middle_name,
                         r.last_name;
+        END LOOP;
+
+        -- Pre-check 5: Warn about potential false duplicate INSERT errors due to NULL existing dob (rest of fields match)
+        FOR r IN
+            SELECT
+                t.id AS existing_id,
+                t.first_name,
+                t.middle_name,
+                t.last_name,
+                s.subject_rec_id AS incoming_id,
+                s.subject_fname AS incoming_first_name,
+                COALESCE(s.subject_mname, '') AS incoming_middle_name,
+                s.subject_lname AS incoming_last_name
+            FROM adrc.tbl_subject t
+            JOIN (
+                SELECT
+                    subject_rec_id,
+                    subject_fname,
+                    COALESCE(subject_mname, '') AS subject_mname,
+                    subject_lname
+                FROM migration.tbl_subject
+            ) s
+            ON (
+                LOWER(REGEXP_REPLACE(t.first_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_fname, '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.middle_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(COALESCE(s.subject_mname, ''), '\s+', '', 'g'))
+                AND LOWER(REGEXP_REPLACE(t.last_name, '\s+', '', 'g')) = LOWER(REGEXP_REPLACE(s.subject_lname, '\s+', '', 'g'))
+                AND dob IS NULL
+            )
+        LOOP
+            RAISE WARNING 'Potential false duplicate warning due to attempt to INSERT a duplicate due to NULL existing DOB (might explain any id conflict errors below): existing_id=%, existing_name=% % %, existing_dob = %, incoming_id=%, incoming name=% % %, incoming_dob = %',
+                        r.existing_id,
+                        r.first_name,
+                        r.middle_name,
+                        r.last_name,
+                        r.dob,
+                        r.incoming_id,
+                        r.subject_fname,
+                        r.subject_mname,
+                        r.subject_lname,
+                        r.subject_demographic_dob;
         END LOOP;
 
         MERGE INTO adrc.tbl_subject t
