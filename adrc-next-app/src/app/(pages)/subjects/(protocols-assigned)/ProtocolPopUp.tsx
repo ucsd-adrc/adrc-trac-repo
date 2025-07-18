@@ -101,7 +101,7 @@ export const ProtocolPopUp: React.FC<{
           </div>
           <div className="flex items-center">
             <FormField
-              inputType="text"
+              inputType="textarea"
               labelName="subject_referred_status_comment"
               labelPrompt="Status Comment"
               labelStyles="text-sm w-40 mr-2"
