@@ -67,22 +67,22 @@ func TestContactsClient_Update(t *testing.T) {
 		{
 			name:           "[1 bool update check] id:33 (live_with_subject => true): success",
 			id:             33,
-			contacts:       domain.Contacts{Live_with_subject: domain.NewBool(true)},
-			expectedFields: map[string]interface{}{"live_with_subject": domain.NewBool(true)},
+			contacts:       domain.Contacts{Live_with_subject: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"live_with_subject": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 idempotency check] id:33 (live_with_subject => true): success",
 			id:             33,
-			contacts:       domain.Contacts{Live_with_subject: domain.NewBool(true)},
-			expectedFields: map[string]interface{}{"live_with_subject": domain.NewBool(true)},
+			contacts:       domain.Contacts{Live_with_subject: domain.NewNullBool(true)},
+			expectedFields: map[string]interface{}{"live_with_subject": domain.NewNullBool(true)},
 			wantErr:        false,
 		},
 		{
 			name:           "[1 cleanup \\ reset] id:33 (live_with_subject => false): success",
 			id:             33,
-			contacts:       domain.Contacts{Live_with_subject: domain.NewBool(false)},
-			expectedFields: map[string]interface{}{"live_with_subject": domain.NewBool(false)},
+			contacts:       domain.Contacts{Live_with_subject: domain.NewNullBool(false)},
+			expectedFields: map[string]interface{}{"live_with_subject": domain.NewNullBool(false)},
 			wantErr:        false,
 		},
 		{
@@ -109,7 +109,7 @@ func TestContactsClient_Update(t *testing.T) {
 		{
 			name:           "[3 check invalid id] id:0 (live_with_subject => true): err no rows",
 			id:             0,
-			contacts:       domain.Contacts{Live_with_subject: domain.NewBool(true)},
+			contacts:       domain.Contacts{Live_with_subject: domain.NewNullBool(true)},
 			expectedFields: map[string]interface{}{"live_with_subject": nil},
 			wantErr:        true,
 		},
