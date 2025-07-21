@@ -1086,9 +1086,10 @@ export type ProtocolAssignedData = typeof DefaultDWSProtocolAssignedData;
 export const DefaultSubjectIdentifierData = {
   id: 0,
   adrc_long_id: 0,
-  seq_non_hispanic_adrc_long_id: 0,
-  seq_hispanic_adrc_long_id: 0,
-  seq_young_onset_adrc_long_id: 0,
+  non_hispanic_adrc_long_id: 0,
+  hispanic_adrc_long_id: 0,
+  young_onset_adrc_long_id: 0,
+  down_syndrome_adrc_long_id: 0,
   is_enrolled: true,
 };
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
