@@ -144,12 +144,12 @@ func TestCommunicationsLogClient_Create(t *testing.T) {
 	}{
 		{
 			name:              "Subject 1 - communicationsLog entry (valid - default\\blank)",
-			communicationsLog: domain.CommunicationsLog{SubjectID: 1},
+			communicationsLog: domain.CommunicationsLog{SubjectID: 1, ProtocolID: 1},
 			wantErr:           false,
 		},
 		{
 			name:              "New - Date -> testDate",
-			communicationsLog: domain.CommunicationsLog{SubjectID: 1, ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			communicationsLog: domain.CommunicationsLog{SubjectID: 1, ProtocolID: 2, ContactDateTime: domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			wantErr:           false,
 		},
 	}

@@ -319,7 +319,6 @@ export function PopupWindow({
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
-                      defaultValue={currContacts["address_street1"]}
                       value={addressFields.address_street1}
                       className="flex-1"
                     />
@@ -335,7 +334,6 @@ export function PopupWindow({
                       }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
-                      defaultValue={currContacts["address_street2"]}
                       value={addressFields.address_street2}
                       className="flex-1"
                     />
@@ -354,7 +352,6 @@ export function PopupWindow({
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
-                        defaultValue={currContacts["address_city"]}
                         value={addressFields.address_city}
                         className="flex-1"
                       />
@@ -385,7 +382,6 @@ export function PopupWindow({
                         }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
-                        defaultValue={currContacts["address_zip"]}
                         value={addressFields.address_zip}
                         className="flex-1"
                       />
@@ -421,7 +417,7 @@ export function PopupWindow({
                       labelPrompt="Living with participant"
                       labelStyles="w-[10rem] text-sm pr-3"
                       datalist={Object.values(ENUM_YES_NO)}
-                      defaultValue={Number(currContacts["live_with_subject"])}
+                      defaultValue={resolveBoolDropdown(currContacts["live_with_subject"])}
                       onChange={changeHandler}
                       inputStyles="w-32 text-sm border border-sm border-shadow"
                       className="flex-2 flex"
@@ -620,11 +616,11 @@ export function PopupWindow({
                     labelPrompt="Autopsy Contact"
                     labelStyles="text-sm w-[10rem] pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={Number(currContacts["autopsy_contact"])}
+                    defaultValue={resolveBoolDropdown(currContacts["autopsy_contact"])}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex"
-                    byID
+                    isBool
                   />
                 )}
               </div>

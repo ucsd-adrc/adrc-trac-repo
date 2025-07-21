@@ -108,6 +108,7 @@ type InformantProcNotesStatus struct {
 	Race                NullStringArr `tbl:"tbl_subject" json:"demographic_race" validate:"omitspace"`
 	ProtocolID          NullInt64     `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status              NullString    `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitspace"`
+	ReferralSource      NullString    `tbl:"tbl_subject_referred" json:"referral_source_combo"`
 }
 
 // struct for inserting subject contact data and status
@@ -125,6 +126,7 @@ type SubjectContactsStatus struct {
 	PrefPersContact NullString `tbl:"tbl_subject_contacts" json:"agree_contact_for_scheduling_combo" validate:"omitspace"`
 	ProtocolID      int64      `tbl:"tbl_subject_referred" json:"protocol_id"`
 	Status          NullString `tbl:"tbl_subject_referred" json:"subject_referred_status_combo" validate:"omitspace"`
+	ReferralSource  NullString `tbl:"tbl_subject_referred" json:"referral_source_combo"`
 }
 
 // struct for retrieving registry records data in db
@@ -145,7 +147,7 @@ type RedcapRecordsFromDb struct {
 	PhoneNumber            NullString    `json:"phone_primary"`
 	PhoneMobile            NullBool      `json:"phone_primary_mobile"`
 	PhoneConsent           NullString    `json:"consent_phone"`
-	PrefPersContact1       NullString    `json:"prefer_contact_participant"`
+	PrefContactParticipant NullString    `json:"prefer_contact_participant"`
 	Veteran                NullString    `json:"veteran"`
 	Hispanic               NullString    `json:"hispanic"`
 	Race                   NullStringArr `tbl:"tbl_subject" json:"demographic_race"`
@@ -162,7 +164,7 @@ type RedcapRecordsFromDb struct {
 	PartnerNumber          NullString    `json:"partner_number"`
 	PartnerPhoneMobile     NullBool      `json:"study_partner_phone_mobile"`
 	PartnerPhoneConsent    NullString    `json:"consent_phone_partner"`
-	PrefPersContact2       NullString    `json:"prefer_contact_partner"`
+	PrefContactPartner     NullString    `json:"prefer_contact_partner"`
 	AlzHistory             NullString    `json:"ms_famhxad"`
 	AlzDecline             NullString    `json:"ms_dementia_decline_dx"`
 	AlzDescription         NullString    `json:"adhx_comment"`

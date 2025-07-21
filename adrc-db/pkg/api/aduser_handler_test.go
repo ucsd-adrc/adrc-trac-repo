@@ -35,7 +35,7 @@ func TestAduserHandler_GetAduser(t *testing.T) {
 		{
 			name:     "OK_somemail",
 			username: "somemail",
-			expected: map[string]interface{}{"aduser": "somemail", "auth_level": domain.NewNullString("staff"), "authorized_protocol_ids": domain.NewNullIntArr(nil)},
+			expected: map[string]interface{}{"aduser": "somemail", "auth_level": domain.NewNullString("staff"), "authorized_protocol_ids": domain.NullIntArr{Arr: []int64{}, Valid: false}},
 			wantErr:  false,
 		},
 		{

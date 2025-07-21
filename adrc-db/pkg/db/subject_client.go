@@ -46,8 +46,8 @@ const subjectSelectClause = `
 const subjectOrderByClause = `order by id`
 
 var subjectQueryAll = fmt.Sprintf("%s\n%s", subjectSelectClause, subjectOrderByClause)
-var subjectQueryByID = fmt.Sprintf("%s\nWHERE id = $1\n%s", subjectSelectClause, subjectOrderByClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nWHERE A.id = $1\n%s", subjectSelectClause, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nWHERE A.id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s

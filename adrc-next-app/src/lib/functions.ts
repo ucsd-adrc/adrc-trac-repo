@@ -181,10 +181,16 @@ export function parseChange(
         if (/^\d+$/.test(value)) {
           return Number(value) > 0 ? Number(value) : null;
         }
-        if (["T", "F"].includes(value)) {
-          return value === "T" ? 1 : 0;
+        switch (value) {
+          case "T":
+            return 1;
+          case "F":
+            return 0;
+          case "N":
+            return null;
+          default:
+            return String(value);
         }
-        return String(value);
       case "number":
         return value === "" ? null : Number(value);
       case "radio":
