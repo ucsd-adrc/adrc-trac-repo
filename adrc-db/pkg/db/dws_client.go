@@ -21,7 +21,10 @@ SELECT
   A.initials,
   A.dob,
   A.dod,
-  (A.dod - A.dob) / 365 AS age,
+  CASE
+      WHEN dod IS NOT NULL THEN EXTRACT(YEAR FROM AGE(dod, dob))
+      ELSE EXTRACT(YEAR FROM AGE(dob))
+  END 			AS age,
   B.nurse AS coordinator, 
   B.exam_date AS exam_date, 
   B.psych_date AS last_psych_date, 

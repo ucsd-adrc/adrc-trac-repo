@@ -72,7 +72,17 @@ export default function Dropdown({
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
-        value={byID ? Number(defaultValue) : isBool ? (Number(defaultValue) === 1 ? "T" : "F") : defaultValue ?? ""}
+        value={
+          byID
+            ? Number(defaultValue)
+            : isBool
+              ? Number(defaultValue) === 2
+                ? "N"
+                : Number(defaultValue) === 1
+                  ? "T"
+                  : "F"
+              : defaultValue ?? ""
+        }
         onChange={onChange}
       >
         <option selected={!defaultValue} disabled>
@@ -80,12 +90,18 @@ export default function Dropdown({
         </option>
         {isMap
           ? Array.from(datalist.entries()).map(([id, val], _) => (
-              <option key={id} value={byID ? Number(id) : isBool ? (Number(id) === 1 ? "T" : "F") : val}>
+              <option
+                key={id}
+                value={byID ? Number(id) : isBool ? (Number(id) === 2 ? "N" : Number(id) === 1 ? "T" : "F") : val}
+              >
                 {val}
               </option>
             ))
           : Object.entries(datalist).map(([id, val], _) => (
-              <option key={id} value={byID ? Number(id) : isBool ? (Number(id) === 1 ? "T" : "F") : val}>
+              <option
+                key={id}
+                value={byID ? Number(id) : isBool ? (Number(id) === 2 ? "N" : Number(id) === 1 ? "T" : "F") : val}
+              >
                 {val}
               </option>
             ))}

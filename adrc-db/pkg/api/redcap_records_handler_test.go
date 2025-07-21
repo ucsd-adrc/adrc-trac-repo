@@ -35,22 +35,23 @@ func TestRedcapRecordsHandler_GetAllRedcapRecords(t *testing.T) {
 	client := db.NewRedcapRecordsClient(testMgr.dbClient, rs)
 	handler := api.NewRedcapRecordsHandler(client, testMgr.v)
 
-	tests := []handlerTestCase{
-		{
-			name:           "OK_1",
-			rec:            httptest.NewRecorder(),
-			req:            AddChiUrlParams(httptest.NewRequest("GET", "/redcap_records/?queryBy=ingest", nil), map[string]string{}),
-			expectedBody:   generateExpectedRedcapRecordsBody(client, t),
-			expectedHeader: jsonHeader,
-		},
+	rec := httptest.NewRecorder()
+	req := AddChiUrlParams(httptest.NewRequest("GET", "/redcap_records/?queryBy=ingest", nil), map[string]string{})
+
+	handler.GetAllRedcapRecords(rec, req)
+
+	test := handlerTestCase{
+		name:           "OK_1",
+		rec:            httptest.NewRecorder(),
+		req:            AddChiUrlParams(httptest.NewRequest("GET", "/redcap_records/?queryBy=ingest", nil), map[string]string{}),
+		expectedBody:   generateExpectedRedcapRecordsBody(client, t),
+		expectedHeader: jsonHeader,
 	}
 
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			handler.GetAllRedcapRecords(tc.rec, tc.req)
-			ValidateHandlerResponse(tc, t)
-		})
-	}
+	t.Run(test.name, func(t *testing.T) {
+		handler.GetAllRedcapRecords(test.rec, test.req)
+		ValidateHandlerResponse(test, t)
+	})
 }
 
 func TestRedcapRecordsHandler_ConcurrentRequests(t *testing.T) {

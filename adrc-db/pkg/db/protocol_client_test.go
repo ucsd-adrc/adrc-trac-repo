@@ -60,7 +60,12 @@ func TestProtocolClient_ReadRange(t *testing.T) {
 	}
 
 	finalKey := 0
-	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_protocol ORDER BY id DESC limit 1;"); err != nil {
+	if err := testMgr.dbClient.DB().Get(&finalKey, "SELECT id FROM tbl_protocol ORDER BY title DESC limit 1;"); err != nil {
+		t.Fatalf("encountered error while checking id for final entry")
+	}
+
+	finalKeyById := 0
+	if err := testMgr.dbClient.DB().Get(&finalKeyById, "SELECT id FROM tbl_protocol ORDER BY id DESC limit 1;"); err != nil {
 		t.Fatalf("encountered error while checking id for final entry")
 	}
 
@@ -103,7 +108,7 @@ func TestProtocolClient_ReadRange(t *testing.T) {
 			name:            "Limit > total (whole table)",
 			offset:          0,
 			limit:           wantTotal + 1,
-			wantLastEvalKey: int(finalKey),
+			wantLastEvalKey: int(finalKeyById),
 			wantErr:         false,
 		},
 		{
