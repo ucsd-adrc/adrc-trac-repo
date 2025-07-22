@@ -2,6 +2,7 @@ ALTER TABLE adrc.tbl_subject
 ADD COLUMN demographic_consent_version VARCHAR(255),
 ADD COLUMN demographic_consent_version_date DATE,
 ADD COLUMN demographic_procedure_agree_consent_autopsy_signed VARCHAR(255),
+ADD COLUMN demographic_procedure_agree_consent_autopsy_signed_date DATE,
 ADD COLUMN demographic_procedure_agree_consent_imaging_signed VARCHAR(255),
 ADD COLUMN demographic_procedure_agree_lumbar_puncture_signed VARCHAR(255),
 ADD COLUMN wants_diagnosis VARCHAR(255),
