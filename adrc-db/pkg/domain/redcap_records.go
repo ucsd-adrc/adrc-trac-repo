@@ -60,6 +60,7 @@ type RedcapRecords struct {
 	LumbarPuncture         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture" validate:"omitspace"`
 	PetScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging" validate:"omitspace"`
 	BrainAutopsy           NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy" validate:"omitspace"`
+	CompleteTime           NullDate   `json:"complete_time"`
 	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
 	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
 }
@@ -84,10 +85,13 @@ type RedcapIdentifier struct {
 
 // struct for inserting new visit entry
 type RedcapVisits struct {
-	SubjectID          int64      `tbl:"tbl_visits" json:"subject_id"`
-	Source             NullString `tbl:"tbl_visits" json:"source_protocol"`
-	AlzDecline         NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
-	ClinicalImpression NullString `tbl:"tbl_visits" json:"neuro_dx"`
+	SubjectID               int64      `tbl:"tbl_visits" json:"subject_id"`
+	Source                  NullString `tbl:"tbl_visits" json:"source_protocol"`
+	VisitDate               NullDate   `tbl:"tbl_visits" json:"visit_date"`
+	SubjectiveComplaint     NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
+	SubjectiveComplaintDate NullDate   `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr" validate:"omitspace"`
+	ClinicalImpression      NullString `tbl:"tbl_visits" json:"neuro_dx"`
+	ClinicalImpressionDate  NullDate   `tbl:"tbl_visits" json:"neuro_date" validate:"omitspace"`
 }
 
 // struct for inserting informant contact data, procedure data, and status
