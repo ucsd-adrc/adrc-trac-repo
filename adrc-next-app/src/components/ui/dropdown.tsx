@@ -37,7 +37,7 @@ export default function Dropdown({
   const updatedValues = byID
     ? isMap
       ? [...Array.from(datalist.keys()), 0]
-      : [...Object.keys(datalist), 0]
+      : [...Object.keys(datalist).map(Number), 0]
     : isMap
       ? [...Array.from(datalist.values()), 0]
       : [...Object.values(datalist), ""];
