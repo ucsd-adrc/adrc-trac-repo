@@ -23,7 +23,7 @@ SELECT
 	C.enrollment_date,
 	C.subject_referred_status_date,
 	A.demographic_study_partner,
-	A.demographic_study_partner_adrc_long_id,
+	A.informant,
 	A.demographic_consent_caregiver,
 	A.demographic_agree_consent_surrogate_signed,
 	A.surrogate_date,
