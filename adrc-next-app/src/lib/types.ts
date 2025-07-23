@@ -455,6 +455,7 @@ export const DefaultSubjectLongitudinal = {
   demographic_consent_version: "",
   demographic_consent_version_date: "",
   demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_autopsy_signed_date: "",
   demographic_procedure_agree_consent_imaging_signed: "",
   demographic_procedure_agree_lumbar_puncture_signed: "",
   wants_diagnosis: "",

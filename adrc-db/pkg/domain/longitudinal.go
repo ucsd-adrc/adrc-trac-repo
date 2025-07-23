@@ -5,36 +5,37 @@ import (
 )
 
 type Longitudinal struct {
-	ID                                                 int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
-	FirstName                                          string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
-	LastName                                           string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
-	Demographic_consent_version                        NullString `tbl:"tbl_subject" json:"demographic_consent_version"`
-	Demographic_consent_version_date                   NullDate   `tbl:"tbl_subject" json:"demographic_consent_version_date" validate:"omitempty"`
-	Demographic_procedure_agree_consent_autopsy_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed"`
-	Demographic_procedure_agree_consent_imaging_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_signed"`
-	Demographic_procedure_agree_lumbar_puncture_signed NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
-	Wants_diagnosis                                    NullString `tbl:"tbl_subject" json:"wants_diagnosis"`
-	Wants_neuropsych                                   NullString `tbl:"tbl_subject" json:"wants_neuropsych"`
-	Wants_biomarker                                    NullString `tbl:"tbl_subject" json:"wants_biomarker"`
-	Feedback_to                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
-	Feedback_by_email                                  NullString `tbl:"tbl_subject" json:"feedback_by_email"`
-	Release_records_signed                             NullString `tbl:"tbl_subject" json:"release_records_signed"`
-	Release_records_clinician                          NullString `tbl:"tbl_subject" json:"release_records_clinician"`
-	Uds_enrollment_date                                NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
-	Uds_last_visit_date                                NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
-	Uds_next_date                                      NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
-	Status_change_date                                 NullDate   `tbl:"tbl_subject" json:"status_change_date" validate:"omitempty"`
-	Changed_uds_status                                 NullString `tbl:"tbl_subject" json:"changed_uds_status"`
-	Subject_status_adrc_xfer                           NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
-	Subject_status_adrc_xfer_dir                       NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_direction"`
-	Subject_status_adrc_xfer_name                      NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
-	SchedulingNotes                                    NullString `tbl:"tbl_subject" json:"scheduling_notes"`
-	Visit_notes                                        NullString `tbl:"tbl_subject" json:"visit_notes"`
-	Informant                                          NullInt64  `tbl:"tbl_subject" json:"informant"`
-	Dual_language_testing_required                     NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
-	Ftd_forms                                          NullString `tbl:"tbl_subject" json:"ftd_forms"`
-	Dlb_forms                                          NullString `tbl:"tbl_subject" json:"dlb_forms"`
-	DownsModuleNeeded                                  NullString `tbl:"tbl_subject" json:"downs_module_needed"`
+	ID                                                int64      `tbl:"tbl_subject" json:"id" validate:"isdefault"`
+	FirstName                                         string     `tbl:"tbl_subject" json:"first_name" validate:"required"`
+	LastName                                          string     `tbl:"tbl_subject" json:"last_name" validate:"required"`
+	DemographicConsentVersion                         NullString `tbl:"tbl_subject" json:"demographic_consent_version"`
+	DemographicConsentVersionDate                     NullDate   `tbl:"tbl_subject" json:"demographic_consent_version_date" validate:"omitempty"`
+	DemographicProcedureAgreeConsentAutopsySigned     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed"`
+	DemographicProcedureAgreeConsentAutopsySignedDate NullDate   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_autopsy_signed_date"`
+	DemographicProcedureAgreeConsentImagingSigned     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_signed"`
+	DemographicProcedureAgreeLumbarPunctureSigned     NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture_signed"`
+	WantsDiagnosis                                    NullString `tbl:"tbl_subject" json:"wants_diagnosis"`
+	WantsNeuropsych                                   NullString `tbl:"tbl_subject" json:"wants_neuropsych"`
+	WantsBiomarker                                    NullString `tbl:"tbl_subject" json:"wants_biomarker"`
+	FeedbackTo                                        NullString `tbl:"tbl_subject" json:"feedback_to"`
+	FeedbackByEmail                                   NullString `tbl:"tbl_subject" json:"feedback_by_email"`
+	ReleaseRecordsSigned                              NullString `tbl:"tbl_subject" json:"release_records_signed"`
+	ReleaseRecordsClinician                           NullString `tbl:"tbl_subject" json:"release_records_clinician"`
+	UdsRnrollmentDate                                 NullDate   `tbl:"tbl_subject" json:"uds_enrollment_date" validate:"omitempty"`
+	UdsLastVisitDate                                  NullDate   `tbl:"tbl_subject" json:"uds_last_visit_date" validate:"omitempty"`
+	UdsNextDate                                       NullDate   `tbl:"tbl_subject" json:"uds_next_date" validate:"omitempty"`
+	StatusChangeDate                                  NullDate   `tbl:"tbl_subject" json:"status_change_date" validate:"omitempty"`
+	ChangedUdsStatus                                  NullString `tbl:"tbl_subject" json:"changed_uds_status"`
+	SubjectStatusAdrcXfer                             NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer"`
+	SubjectStatusAdrcXferDir                          NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_direction"`
+	SubjectStatusAdrcXferName                         NullString `tbl:"tbl_subject" json:"subject_status_adrc_xfer_name"`
+	SchedulingNotes                                   NullString `tbl:"tbl_subject" json:"scheduling_notes"`
+	VisitNotes                                        NullString `tbl:"tbl_subject" json:"visit_notes"`
+	Informant                                         NullInt64  `tbl:"tbl_subject" json:"informant"`
+	DualLanguageTestingRequired                       NullBool   `tbl:"tbl_subject" json:"dual_language_testing_required"`
+	FtdForms                                          NullString `tbl:"tbl_subject" json:"ftd_forms"`
+	DlbForms                                          NullString `tbl:"tbl_subject" json:"dlb_forms"`
+	DownsModuleNeeded                                 NullString `tbl:"tbl_subject" json:"downs_module_needed"`
 }
 
 type LongitudinalAccessor interface {
