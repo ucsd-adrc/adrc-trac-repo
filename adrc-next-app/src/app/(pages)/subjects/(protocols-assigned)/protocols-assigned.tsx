@@ -126,12 +126,12 @@ export function ADRCButton({
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="not_hispanic"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_non_hispanic_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.non_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -147,12 +147,12 @@ export function ADRCButton({
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="hispanic"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_hispanic_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -168,12 +168,33 @@ export function ADRCButton({
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="young_onset"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_young_onset_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.young_onset_adrc_long_id + 1}
+                      disabled={true}
+                    />
+                  </div>
+                  <div className="flex flex-col  items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[12rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="down_syndrome_adrc_long_id"
+                    >
+                      {" "}
+                      Down Syndrome (20000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName=""
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="w-[5rem] border shadow-sm"
+                      inputStyles="w-[4rem]"
+                      defaultValue={subjectIdentifierData.down_syndrome_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
