@@ -41,7 +41,7 @@ SELECT
     COALESCE(compensation_note, '')         AS compensation_note
 `
 
-var visitsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
+var visitsQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1 AND yr_in_study IS NOT NULL AND yr_in_study <> 0\n%s", visitsSelectClause, visitsTablename, orderClause)
 var visitsQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", visitsSelectClause, visitsTablename, orderClause)
 
 var visitsQueryCount = fmt.Sprintf(`
