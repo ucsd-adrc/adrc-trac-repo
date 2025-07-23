@@ -12,9 +12,10 @@ var subjectIdentifierQueryCurrBySubjectID = fmt.Sprintf(`
 SELECT
 	id,
 	adrc_long_id,
-	(SELECT last_value FROM seq_non_hispanic_adrc_long_id) AS seq_non_hispanic_adrc_long_id,
-	(SELECT last_value FROM seq_hispanic_adrc_long_id) AS seq_hispanic_adrc_long_id,
-	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS seq_young_onset_adrc_long_id,
+	(SELECT last_value FROM seq_non_hispanic_adrc_long_id) AS non_hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_hispanic_adrc_long_id) AS hispanic_adrc_long_id,
+	(SELECT last_value FROM seq_young_onset_adrc_long_id) AS young_onset_adrc_long_id,
+	(SELECT last_value FROM seq_down_syndrome_adrc_long_id) AS down_syndrome_adrc_long_id,
 	(SELECT EXISTS (SELECT 1 FROM tbl_subject_referred B WHERE B.subject_id = A.id AND B.protocol_id = 55)) AS is_enrolled
 FROM %s A
 WHERE id = $1
