@@ -113,7 +113,7 @@ export const ProtocolPopUp: React.FC<{
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
-              datalist={referred_reason_combo()} //COMBO_ENUM_MAP[COMBOS.referred_reason]}
+              datalist={referred_reason_combo()}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex items-center"
             />
