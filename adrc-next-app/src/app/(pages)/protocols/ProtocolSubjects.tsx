@@ -68,6 +68,21 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     [staffList],
   );
 
+  const promotorasStaffSearchList = useMemo(
+    () =>
+      staffList
+        .filter((staff) => staff.is_promatora)
+        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
+        .reduce(
+          (acc: { [key: number]: string }, staff) => {
+            acc[staff.id] = getClinicianName(staff);
+            return acc;
+          },
+          { 0: "" },
+        ),
+    [staffList],
+  );
+
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -96,8 +111,15 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     subjectDropdown: { [key: number]: string };
     protocolID: number;
     staffList: { [key: number]: string };
+    promotorasStaffList: { [Key: number]: string };
     params: { queryBy: string };
-  } = { subjectDropdown: subjectSearchList, protocolID: protocol_id, staffList: staffSearchList, params: params };
+  } = {
+    subjectDropdown: subjectSearchList,
+    protocolID: protocol_id,
+    staffList: staffSearchList,
+    promotorasStaffList: promotorasStaffSearchList,
+    params: params,
+  };
 
   const exportToCSV = () => {
     const csvData = tableData.map((row) =>

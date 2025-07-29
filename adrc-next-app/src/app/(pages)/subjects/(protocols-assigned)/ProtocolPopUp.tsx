@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 import FormField from "@/components/ui/formfield";
 import { ProtoAssignedData, ProtocolData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -13,13 +13,35 @@ export const ProtocolPopUp: React.FC<{
   rowID?: Number;
 }> = ({ changeHandler, rowData, protocolDropdown, rowID }) => {
   const comboTableNames = useMemo(
-    () => [COMBOS.referral_src, COMBOS.subject_referred_status, COMBOS.referred_reason],
+    () => [
+      COMBOS.referral_src,
+      COMBOS.subject_referred_status,
+      COMBOS.referred_reason_pending,
+      COMBOS.referred_reason_declined,
+      COMBOS.referred_reason_excluded,
+    ],
     [],
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
   if (rowData.subject_referred_status_combo === "") {
     rowData.subject_referred_status_combo = COMBO_ENUM_MAP[COMBOS.subject_referred_status][0];
   }
+
+  const referred_reason_combo = useCallback(
+    (referred_status: string) => {
+      switch (referred_status) {
+        case "PENDING":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_pending];
+        case "Participant DECLINED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_declined];
+        case "PI EXCLUDED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_excluded];
+        default:
+          return [];
+      }
+    },
+    [COMBO_ENUM_MAP],
+  );
 
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
@@ -94,7 +116,7 @@ export const ProtocolPopUp: React.FC<{
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
-              datalist={COMBO_ENUM_MAP[COMBOS.referred_reason]}
+              datalist={referred_reason_combo(rowData.subject_referred_status_combo)}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex items-center"
             />
