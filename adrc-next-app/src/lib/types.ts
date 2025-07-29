@@ -51,6 +51,7 @@ export const DefaultSubjectData = {
   registry_status: "",
   informant_name: "",
   dob: "",
+  email_primary: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
 

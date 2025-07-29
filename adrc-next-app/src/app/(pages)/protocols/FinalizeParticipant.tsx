@@ -11,6 +11,7 @@ import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
 import { getInitials } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
+import FormField from "@/components/ui/formfield";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
@@ -18,6 +19,8 @@ const FinalizeParticipant = () => {
   const [firstName, setFirstName] = useState("");
   const [middleName, setMiddleName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [dob, setDob] = useState("");
+  const [email, setEmail] = useState("");
 
   const { setSubjectList, subjectList } = useData();
   const { setParticipantData } = useParticipant();
@@ -71,6 +74,7 @@ const FinalizeParticipant = () => {
         middleName: subject.middle_name || "",
         lastName: subject.last_name || "",
         dob: subject.dob || "",
+        email: subject.email_primary || "",
       }));
 
       setDuplicates(formattedDuplicates);
@@ -89,6 +93,8 @@ const FinalizeParticipant = () => {
       first_name: firstName,
       middle_name: middleName,
       last_name: lastName,
+      dob: dob,
+      email_primary: email,
     };
     const newSubjectInsertData = {
       ...subjectData,
@@ -96,6 +102,8 @@ const FinalizeParticipant = () => {
       first_name: firstName,
       middle_name: middleName,
       last_name: lastName,
+      dob: dob,
+      email_primary: email,
     };
 
     const updatedSubjectList = [...subjectList, newSubjectData];
@@ -195,6 +203,39 @@ const FinalizeParticipant = () => {
             }}
             required
             className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          />
+        </div>
+        <div>
+          <label htmlFor="dob" className="block text-sm font-medium text-gray-700">
+            Date of Birth
+          </label>
+          <FormField
+            inputType="date"
+            labelName="dob"
+            labelPrompt=""
+            placeholder=""
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              const value = e.target.value;
+              setDob(value ? `${value}T00:00` : value);
+            }}
+            inputStyles={`mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+            className="flex flex-col"
+          />
+        </div>
+        <div>
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            Primary Email
+          </label>
+          <FormField
+            inputType="email"
+            labelName="email_primary"
+            labelPrompt=""
+            placeholder=""
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              setEmail(e.target.value);
+            }}
+            inputStyles={`text-sm mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+            className="flex flex-col"
           />
         </div>
         {error && (
