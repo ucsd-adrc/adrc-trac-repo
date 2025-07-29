@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 import FormField from "@/components/ui/formfield";
 import { ProtoAssignedData, ProtocolData } from "@/lib/types";
 import Dropdown from "@/components/ui/dropdown";
@@ -27,18 +27,21 @@ export const ProtocolPopUp: React.FC<{
     rowData.subject_referred_status_combo = COMBO_ENUM_MAP[COMBOS.subject_referred_status][0];
   }
 
-  const referred_reason_combo = () => {
-    switch (rowData.subject_referred_status_combo) {
-      case "PENDING":
-        return COMBO_ENUM_MAP[COMBOS.referred_reason_pending];
-      case "Participant DECLINED":
-        return COMBO_ENUM_MAP[COMBOS.referred_reason_declined];
-      case "PI EXCLUDED":
-        return COMBO_ENUM_MAP[COMBOS.referred_reason_excluded];
-      default:
-        return [];
-    }
-  };
+  const referred_reason_combo = useCallback(
+    (referred_status: string) => {
+      switch (referred_status) {
+        case "PENDING":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_pending];
+        case "Participant DECLINED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_declined];
+        case "PI EXCLUDED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_excluded];
+        default:
+          return [];
+      }
+    },
+    [COMBO_ENUM_MAP],
+  );
 
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">
@@ -113,7 +116,7 @@ export const ProtocolPopUp: React.FC<{
               labelStyles="text-sm w-40 mr-2"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
-              datalist={referred_reason_combo()}
+              datalist={referred_reason_combo(rowData.subject_referred_status_combo)}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex items-center"
             />
