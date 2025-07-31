@@ -98,7 +98,7 @@ export function ProtocolSubjectColumns({
       header: "Clinical Impression",
     },
     {
-      accessorKey: "dx",
+      accessorKey: "contact_dx",
       header: "ADRC Diagnosis",
       cell: InputCell,
       meta: {
