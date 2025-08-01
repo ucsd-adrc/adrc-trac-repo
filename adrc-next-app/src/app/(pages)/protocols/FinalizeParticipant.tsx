@@ -218,6 +218,7 @@ const FinalizeParticipant = () => {
               const value = e.target.value;
               setDob(value ? `${value}T00:00` : value);
             }}
+            required
             inputStyles={`mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
             className="flex flex-col"
           />
@@ -234,6 +235,7 @@ const FinalizeParticipant = () => {
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               setEmail(e.target.value);
             }}
+            required
             inputStyles={`text-sm mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
             className="flex flex-col"
           />
