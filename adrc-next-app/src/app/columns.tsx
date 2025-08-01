@@ -116,7 +116,10 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_reason",
@@ -185,12 +188,18 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "consent_date",
       header: "Consent Date",
-      accessorFn: (row) => formatDate(row.consent_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_combo",
@@ -625,7 +634,10 @@ export function VisitsColumns({
     {
       accessorKey: "exam_date",
       header: "Coordinator Exam Date",
-      accessorFn: (row) => formatDate(row.exam_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_coordinator",
@@ -641,7 +653,10 @@ export function VisitsColumns({
     {
       accessorKey: "neuro_date",
       header: "Neuro Date",
-      accessorFn: (row) => formatDate(row.neuro_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_md",
@@ -657,7 +672,10 @@ export function VisitsColumns({
     {
       accessorKey: "psych_date",
       header: "Psychometry Date",
-      accessorFn: (row) => formatDate(row.psych_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_psychometrist",
@@ -673,7 +691,10 @@ export function VisitsColumns({
     {
       accessorKey: "biometrics_date",
       header: "Biometrics Date",
-      accessorFn: (row) => formatDate(row.biometrics_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_biometrist",
@@ -685,17 +706,26 @@ export function VisitsColumns({
     {
       accessorKey: "ncrad_date_collected",
       header: "NCRAD Collected",
-      accessorFn: (row) => formatDate(row.ncrad_date_collected),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "ncrad_date_sent",
       header: "NCRAD Sent",
-      accessorFn: (row) => formatDate(row.ncrad_date_sent),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "local_lab_date_sent",
       header: "Local Lab Sent",
-      accessorFn: (row) => formatDate(row.local_lab_date_sent),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "notes",
@@ -704,7 +734,10 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_call_date",
       header: "Diagnosis Call Date",
-      accessorFn: (row) => formatDate(row.diagnosis_call_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "diagnosis_call_clinician",
@@ -717,17 +750,26 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_letter_send_date",
       header: "Diagnosis Letter Send Date",
-      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "feedback_letter_send_date",
       header: "Feedback Letter Send Date",
-      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "apt_letter_send_date",
       header: "Appointment Letter Send Date",
-      accessorFn: (row) => formatDate(row.apt_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "Label",
@@ -776,7 +818,10 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "visit_date",
       header: "Date",
-      accessorFn: (row) => formatDate(row.visit_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "contact_memory_prob",
