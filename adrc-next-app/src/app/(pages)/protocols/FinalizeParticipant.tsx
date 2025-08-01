@@ -286,8 +286,7 @@ const FinalizeParticipant = () => {
         )}
         {duplicates.length > 0 && (
           <button
-            type="button"
-            onClick={resetForm}
+            type="submit"
             className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             Create New Participant
