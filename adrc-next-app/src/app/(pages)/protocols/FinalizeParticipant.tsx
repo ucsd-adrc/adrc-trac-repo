@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
@@ -12,6 +12,7 @@ import { usePostHandler } from "@/lib/hooks";
 import { parseEvent } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
 import FormField from "@/components/ui/formfield";
+import { useAuthContext } from "@/app/contexts";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
@@ -25,8 +26,16 @@ const FinalizeParticipant = () => {
 
   const { setSubjectList, subjectList } = useData();
   const { setParticipantData } = useParticipant();
-  const { protocolId } = useProtocolContext();
+  const { protocolId, setProtocolId } = useProtocolContext();
   const { setOpenPopup, setSubjectSelected } = usePopupContext();
+
+  const searchParams = useSearchParams();
+  const { setIsReadonlyTab } = useAuthContext();
+  useEffect(() => {
+    const protocol_id = Number(searchParams.get("protocol_id")) ?? 0;
+    if (protocol_id) setProtocolId(protocol_id)
+    setIsReadonlyTab(false)
+  }, [searchParams, setProtocolId, setIsReadonlyTab])
 
   const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectInsertData>(
     DefaultSubjectInsertData,
