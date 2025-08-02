@@ -205,7 +205,7 @@ export function parseChange(
   return [name, newVal];
 }
 
-export function parseEvent<Data extends { id: number }>(
+export function parseEvent<Data>(
   currData: Data,
   event:
     | React.KeyboardEvent

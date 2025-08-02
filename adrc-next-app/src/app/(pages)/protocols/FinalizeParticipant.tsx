@@ -1,26 +1,27 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
-import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData } from "@/lib/types";
+import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData, SubjectData, SubjectUniqueIdentifierData, DefaultSubjectUniqueIdentifierData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
-import { getInitials } from "@/lib/functions";
+import { parseEvent } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
 import FormField from "@/components/ui/formfield";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
 
-  const [firstName, setFirstName] = useState("");
-  const [middleName, setMiddleName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [dob, setDob] = useState("");
-  const [email, setEmail] = useState("");
+  const [newSubject, setNewSubject] = useState<SubjectUniqueIdentifierData>(DefaultSubjectUniqueIdentifierData)
+  const localChangeHandler = useCallback((event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent) => {
+    const [fieldname, newVal] = parseEvent(newSubject, event) as [keyof SubjectUniqueIdentifierData, SubjectUniqueIdentifierData[keyof SubjectUniqueIdentifierData]]
+    if (!fieldname) return;
+    setNewSubject({ ...newSubject, [fieldname]: newVal })
+  }, [newSubject])
 
   const { setSubjectList, subjectList } = useData();
   const { setParticipantData } = useParticipant();
@@ -53,9 +54,9 @@ const FinalizeParticipant = () => {
     setError("");
     setDuplicates([]);
 
-    const lowerFirstName = firstName.toLowerCase();
-    const lowerMiddleName = middleName.toLowerCase();
-    const lowerLastName = lastName.toLowerCase();
+    const lowerFirstName = newSubject.first_name.toLowerCase();
+    const lowerMiddleName = newSubject.middle_name.toLowerCase();
+    const lowerLastName = newSubject.last_name.toLowerCase();
     const nameDuplicates = subjectList.filter((subject) => {
       const subjectFirstName = subject.first_name?.toLowerCase() || "";
       const subjectMiddleName = subject.middle_name?.toLowerCase() || "";
@@ -90,20 +91,20 @@ const FinalizeParticipant = () => {
     const newSubjectData = {
       ...DefaultSubjectData,
       id: defaultID,
-      first_name: firstName,
-      middle_name: middleName,
-      last_name: lastName,
-      dob: dob,
-      email_primary: email,
+      first_name: newSubject.first_name,
+      middle_name: newSubject.middle_name,
+      last_name: newSubject.last_name,
+      dob: newSubject.dob,
+      email_primary: newSubject.email_primary,
     };
     const newSubjectInsertData = {
       ...subjectData,
       id: defaultID,
-      first_name: firstName,
-      middle_name: middleName,
-      last_name: lastName,
-      dob: dob,
-      email_primary: email,
+      first_name: newSubject.first_name,
+      middle_name: newSubject.middle_name,
+      last_name: newSubject.last_name,
+      dob: newSubject.dob,
+      email_primary: newSubject.email_primary,
     };
 
     const updatedSubjectList = [...subjectList, newSubjectData];
@@ -144,9 +145,7 @@ const FinalizeParticipant = () => {
   };
 
   const resetForm = () => {
-    setFirstName("");
-    setMiddleName("");
-    setLastName("");
+    setNewSubject(DefaultSubjectUniqueIdentifierData)
     setSubmitted(false);
     setDuplicates([]);
     setError("");
@@ -161,85 +160,60 @@ const FinalizeParticipant = () => {
     <div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-200 bg-white p-4 shadow-md">
       <h2 className="mb-4 text-xl font-bold">Create New Participant</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
-            First Name
-          </label>
-          <input
-            id="firstName"
-            type="text"
-            value={firstName}
-            onChange={(e) => {
-              setFirstName(e.target.value);
-            }}
-            required
-            className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !firstName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
-          />
-        </div>
-        <div>
-          <label htmlFor="middleName" className="block text-sm font-medium text-gray-700">
-            Middle Name
-          </label>
-          <input
-            id="middleName"
-            type="text"
-            value={middleName}
-            onChange={(e) => {
-              setMiddleName(e.target.value);
-            }}
-            className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !firstName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
-          />
-        </div>
-        <div>
-          <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
-            Last Name
-          </label>
-          <input
-            id="lastName"
-            type="text"
-            value={lastName}
-            onChange={(e) => {
-              setLastName(e.target.value);
-            }}
-            required
-            className={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
-          />
-        </div>
-        <div>
-          <label htmlFor="dob" className="block text-sm font-medium text-gray-700">
-            Date of Birth
-          </label>
-          <FormField
-            inputType="date"
-            labelName="dob"
-            labelPrompt=""
-            placeholder=""
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              const value = e.target.value;
-              setDob(value ? `${value}T00:00` : value);
-            }}
-            required
-            inputStyles={`mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
-            className="flex flex-col"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-            Primary Email
-          </label>
-          <FormField
-            inputType="email"
-            labelName="email_primary"
-            labelPrompt=""
-            placeholder=""
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              setEmail(e.target.value);
-            }}
-            required
-            inputStyles={`text-sm mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !lastName ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
-            className="flex flex-col"
-          />
-        </div>
+        <FormField
+          inputType="text"
+          labelName="first_name"
+          labelPrompt="First Name"
+          value={newSubject.first_name}
+          onChange={localChangeHandler}
+          required
+          labelStyles="block text-sm font-medium text-gray-700"
+          inputStyles={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !newSubject.first_name ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          className="flex flex-col"
+        />
+        <FormField
+          inputType="text"
+          labelName="middle_name"
+          labelPrompt="Middle Name"
+          value={newSubject.middle_name}
+          onChange={localChangeHandler}
+          labelStyles="block text-sm font-medium text-gray-700"
+          inputStyles={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !newSubject.first_name ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          className="flex flex-col"
+        />
+        <FormField
+          inputType="text"
+          labelName="last_name"
+          labelPrompt="Last Name"
+          value={newSubject.last_name}
+          onChange={localChangeHandler}
+          required
+          labelStyles="block text-sm font-medium text-gray-700"
+          inputStyles={`mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !newSubject.last_name ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          className="flex flex-col"
+        />
+        <FormField
+          inputType="date"
+          labelName="dob"
+          labelPrompt="Date of Birth"
+          value={newSubject.dob.split('T')[0]}
+          onChange={localChangeHandler}
+          required
+          labelStyles="block text-sm font-medium text-gray-700"
+          inputStyles={`mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !newSubject.last_name ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          className="flex flex-col"
+        />
+        <FormField
+          inputType="email"
+          labelName="email_primary"
+          labelPrompt="Primary Email"
+          value={newSubject.email_primary}
+          onChange={localChangeHandler}
+          required
+          labelStyles="block text-sm font-medium text-gray-700"
+          inputStyles={`text-sm mt-1 w-full rounded-md border px-3 py-2 shadow-sm focus:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm ${submitted && !newSubject.last_name ? "border-red-500" : "border-gray-300"} focus:border-blue-200`}
+          className="flex flex-col"
+        />
         {error && (
           <div>
             <p className="text-sm text-red-500">{error}</p>
