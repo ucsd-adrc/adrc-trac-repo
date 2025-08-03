@@ -9,7 +9,7 @@ import { usePopupContext } from "@/contexts/PopupContext";
 import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData, SubjectData, SubjectUniqueIdentifierData, DefaultSubjectUniqueIdentifierData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler } from "@/lib/hooks";
-import { parseEvent } from "@/lib/functions";
+import { getNormalizedSubjectName, parseEvent } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
 import FormField from "@/components/ui/formfield";
 import { useAuthContext } from "@/app/contexts";
@@ -63,17 +63,15 @@ const FinalizeParticipant = () => {
     setError("");
     setDuplicates([]);
 
-    const lowerFirstName = subjectIdentifier.first_name.toLowerCase();
-    const lowerMiddleName = subjectIdentifier.middle_name.toLowerCase();
-    const lowerLastName = subjectIdentifier.last_name.toLowerCase();
+    const identifierName = getNormalizedSubjectName(subjectIdentifier)
+
     const nameDuplicates = subjectList.filter((subject) => {
-      const subjectFirstName = subject.first_name?.toLowerCase() || "";
-      const subjectMiddleName = subject.middle_name?.toLowerCase() || "";
-      const subjectLastName = subject.last_name?.toLowerCase() || "";
+      const subjectName = getNormalizedSubjectName(subject)
+
       return (
-        subjectFirstName === lowerFirstName &&
-        subjectMiddleName === lowerMiddleName &&
-        subjectLastName === lowerLastName
+        identifierName.first_name == subjectName.first_name &&
+        identifierName.middle_name == subjectName.middle_name &&
+        identifierName.last_name == subjectName.last_name
       );
     });
 
