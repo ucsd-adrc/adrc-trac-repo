@@ -13,6 +13,7 @@ import { getNormalizedSubjectName, parseEvent } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
 import FormField from "@/components/ui/formfield";
 import { useAuthContext } from "@/app/contexts";
+import { Tooltip } from "react-tooltip";
 
 const FinalizeParticipant = () => {
   const router = useRouter();
@@ -269,7 +270,7 @@ const FinalizeParticipant = () => {
                         className="mr-2"
                       />
                       <label htmlFor={`participant-${dup.id}`} className="cursor-pointer">
-                        {dup.firstName} {dup.lastName} {formatDate(dup.dob)}
+                        {dup.firstName} {dup.lastName} {formatDate(dup.dob)} ({dup.email_primary ? dup.email_primary : "no email"})
                       </label>
                     </li>
                   ))}
@@ -280,17 +281,22 @@ const FinalizeParticipant = () => {
         )}
         {potentialDuplicates.length > 0 && (
           <>
-          <button
-            type="button"
-            onClick={handleUseDuplicate}
-            className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
-            style={{
-              pointerEvents: isDisabled ? "none" : "auto",
-              backgroundColor: isDisabled ? "lightgray" : "#22c55e",
-            }}
-          >
-            Use Existing Subject
-          </button>
+            <button
+              type="button"
+              onClick={handleUseDuplicate}
+              className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+              style={{
+                backgroundColor: isDisabled ? "lightgray" : "#22c55e",
+              }}
+              disabled={isDisabled}
+              data-tooltip-id="use-participant-tooltip"
+            >
+              Use Existing Participant
+            </button>
+            <Tooltip id="use-participant-tooltip" place="bottom" className="z-10">
+              Select a participant from list above first!
+            </Tooltip>
+          </>
         )}
         {potentialDuplicates.length > 0 && (
           <button
@@ -332,6 +338,9 @@ const FinalizeParticipant = () => {
             <h3 className="mb-4 text-xl font-semibold text-gray-800">Confirm Addition</h3>
             <p className="mb-4 text-gray-700">
               There are duplicate participants. Are you sure you want to add this participant?
+              <br />
+              <br />
+              If you meant to use an existing participant, please close this popup and click &quot;Use Existing Participant&quot;
             </p>
             <div className="flex justify-end space-x-4">
               <button
