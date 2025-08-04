@@ -44,8 +44,8 @@ const FinalizeParticipant = () => {
 
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [duplicates, setDuplicates] = useState<
-    { id: number; firstName: string; middleName: string; lastName: string; dob: string }[]
+  const [potentialDuplicates, setPotentialDuplicates] = useState<
+    { id: number; firstName: string; middleName: string; lastName: string; dob: string; email_primary: string }[]
   >([]);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [isDisabled, setIsDisabled] = useState(true);
@@ -60,11 +60,16 @@ const FinalizeParticipant = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setError("");
-    setDuplicates([]);
+
+    // handle the case where user ignores duplicates and clicks submit ("add new participant") again
+    // -- NOTE: If you're trying to refactor this to clean up the logic, know that it's implemented this way
+    // -- (both "Add New Participant" buttons) to ensure that the HTML form element mandates the required field
+    if (potentialDuplicates.length) return handleIgnoreDuplicates();
+    setPotentialDuplicates([]);
 
     const identifierName = getNormalizedSubjectName(subjectIdentifier)
 
+    // loose duplicate identifier (fullname only in case they meant someone that alr exists)
     const nameDuplicates = subjectList.filter((subject) => {
       const subjectName = getNormalizedSubjectName(subject)
 
@@ -82,10 +87,10 @@ const FinalizeParticipant = () => {
         middleName: subject.middle_name || "",
         lastName: subject.last_name || "",
         dob: subject.dob || "",
-        email: subject.email_primary || "",
+        email_primary: subject.email_primary || "",
       }));
 
-      setDuplicates(formattedDuplicates);
+      setPotentialDuplicates(formattedDuplicates);
       setError("Potential duplicate participants found.");
       return;
     }
@@ -136,7 +141,7 @@ const FinalizeParticipant = () => {
 
   const handleUseDuplicate = () => {
     if (selectedParticipantId !== null) {
-      const duplicate = duplicates.find((dup) => dup.id === selectedParticipantId);
+      const duplicate = potentialDuplicates.find((dup) => dup.id === selectedParticipantId);
       if (duplicate) {
         setParticipantData({
           id: duplicate.id,
@@ -151,10 +156,30 @@ const FinalizeParticipant = () => {
     }
   };
 
+  const handleIgnoreDuplicates = () => {
+    // strict duplicate identifier to prevent user from creating new subject if unique identifiers match
+    // loose duplicates already match normalized names so, just compare the other 2 identifier fields now
+    const { dob, email_primary } = subjectIdentifier;
+    const exact_match = potentialDuplicates.find(({
+      dob: dup_dob,
+      email_primary: dup_email_primary
+    }) => (
+      dup_dob === dob &&
+      dup_email_primary === email_primary
+    ))
+
+    if (exact_match) {
+      setError(`Exact match already exists. Please select the matching participant from list below and "Use Existing Participant"`);
+      return;
+    }
+
+    setShowConfirmation(true)
+  }
+
   const resetForm = () => {
     setSubjectIdentifier(DefaultSubjectUniqueIdentifierData)
     setSubmitted(false);
-    setDuplicates([]);
+    setPotentialDuplicates([]);
     setError("");
   };
 
@@ -224,11 +249,11 @@ const FinalizeParticipant = () => {
         {error && (
           <div>
             <p className="text-sm text-red-500">{error}</p>
-            {duplicates.length > 0 && (
+            {potentialDuplicates.length > 0 && (
               <div className="mt-4">
                 <h3 className="text-lg font-semibold">Existing Participants:</h3>
                 <ul className="list-disc pl-5">
-                  {duplicates.map((dup) => (
+                  {potentialDuplicates.map((dup) => (
                     <li key={dup.id} className="flex items-center">
                       <input
                         type="radio"
@@ -252,7 +277,8 @@ const FinalizeParticipant = () => {
             )}
           </div>
         )}
-        {duplicates.length > 0 && (
+        {potentialDuplicates.length > 0 && (
+          <>
           <button
             type="button"
             onClick={handleUseDuplicate}
@@ -265,7 +291,7 @@ const FinalizeParticipant = () => {
             Use Existing Subject
           </button>
         )}
-        {duplicates.length > 0 && (
+        {potentialDuplicates.length > 0 && (
           <button
             type="submit"
             className="w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
@@ -274,7 +300,7 @@ const FinalizeParticipant = () => {
           </button>
         )}
 
-        {duplicates.length === 0 && (
+        {potentialDuplicates.length === 0 && (
           <button
             type="submit"
             className="w-full rounded-lg bg-charcoal px-4 py-2 font-semibold text-white shadow-md hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
