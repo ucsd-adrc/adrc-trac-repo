@@ -136,6 +136,7 @@ const FinalizeParticipant = () => {
 
   const handleConfirm = () => {
     setShowConfirmation(false);
+    setOpenPopup(true);
     createNewSubject();
   };
 
