@@ -187,7 +187,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
           component={ProtocolSubjectsPopUp}
           usePopup={true}
           customAddHoverText="add subject"
-          redirectTo={!subjectSelected ? `/protocols?page=finalize-participant` : undefined}
+          redirectTo={!subjectSelected ? `/protocols?page=finalize-participant&protocol_id=${protocolId}` : undefined}
           customTableHeaderStyle="py-1"
         />
       </div>
