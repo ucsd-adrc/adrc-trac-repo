@@ -6,7 +6,16 @@ import { useData } from "@/contexts/DataContext";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
-import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData, SubjectData, SubjectUniqueIdentifierData, DefaultSubjectUniqueIdentifierData, SubjReferredData, DefaultSubjReferredData } from "@/lib/types";
+import {
+  DefaultSubjectInsertData,
+  SubjectInsertData,
+  DefaultSubjectData,
+  SubjectData,
+  SubjectUniqueIdentifierData,
+  DefaultSubjectUniqueIdentifierData,
+  SubjReferredData,
+  DefaultSubjReferredData,
+} from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { usePostHandler, useTableData } from "@/lib/hooks";
 import { getData, getNormalizedSubjectName, parseEvent } from "@/lib/functions";
@@ -18,12 +27,20 @@ import { Tooltip } from "react-tooltip";
 const FinalizeParticipant = () => {
   const router = useRouter();
 
-  const [subjectIdentifier, setSubjectIdentifier] = useState<SubjectUniqueIdentifierData>(DefaultSubjectUniqueIdentifierData)
-  const localChangeHandler = useCallback((event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent) => {
-    const [fieldname, newVal] = parseEvent(subjectIdentifier, event) as [keyof SubjectUniqueIdentifierData, SubjectUniqueIdentifierData[keyof SubjectUniqueIdentifierData]]
-    if (!fieldname) return;
-    setSubjectIdentifier({ ...subjectIdentifier, [fieldname]: newVal })
-  }, [subjectIdentifier])
+  const [subjectIdentifier, setSubjectIdentifier] = useState<SubjectUniqueIdentifierData>(
+    DefaultSubjectUniqueIdentifierData,
+  );
+  const localChangeHandler = useCallback(
+    (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent | React.MouseEvent) => {
+      const [fieldname, newVal] = parseEvent(subjectIdentifier, event) as [
+        keyof SubjectUniqueIdentifierData,
+        SubjectUniqueIdentifierData[keyof SubjectUniqueIdentifierData],
+      ];
+      if (!fieldname) return;
+      setSubjectIdentifier({ ...subjectIdentifier, [fieldname]: newVal });
+    },
+    [subjectIdentifier],
+  );
 
   const { setSubjectList, subjectList } = useData();
   const { setParticipantData } = useParticipant();
@@ -34,22 +51,22 @@ const FinalizeParticipant = () => {
   const { setIsReadonlyTab } = useAuthContext();
   useEffect(() => {
     const protocol_id = Number(searchParams.get("protocol_id")) ?? 0;
-    if (protocol_id) setProtocolId(protocol_id)
-    setIsReadonlyTab(false)
-  }, [searchParams, setProtocolId, setIsReadonlyTab])
+    if (protocol_id) setProtocolId(protocol_id);
+    setIsReadonlyTab(false);
+  }, [searchParams, setProtocolId, setIsReadonlyTab]);
 
   const [subjectData, setSubjectData, postHandler] = usePostHandler<SubjectInsertData>(
     DefaultSubjectInsertData,
     ENDPOINTS.subjects,
   );
 
-  const params = useMemo(() => ({ queryBy: "protocol" }), [])
+  const params = useMemo(() => ({ queryBy: "protocol" }), []);
   const protocolSubjectsList = useTableData<SubjReferredData>(
     protocolId,
     ENDPOINTS.subject_referred,
     DefaultSubjReferredData,
     params,
-  )
+  );
 
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -76,11 +93,11 @@ const FinalizeParticipant = () => {
     if (potentialDuplicates.length) return handleIgnoreDuplicates();
     setPotentialDuplicates([]);
 
-    const identifierName = getNormalizedSubjectName(subjectIdentifier)
+    const identifierName = getNormalizedSubjectName(subjectIdentifier);
 
     // loose duplicate identifier (fullname only in case they meant someone that alr exists)
     const nameDuplicates = subjectList.filter((subject) => {
-      const subjectName = getNormalizedSubjectName(subject)
+      const subjectName = getNormalizedSubjectName(subject);
 
       return (
         identifierName.first_name == subjectName.first_name &&
@@ -151,10 +168,16 @@ const FinalizeParticipant = () => {
 
   const handleUseDuplicate = () => {
     if (selectedParticipantId !== null) {
-      // Prevent user from submitting if subject already assigned to protocol 
+      // Prevent user from submitting if subject already assigned to protocol
       // -- dup prevention constraint on table will cause POST to fail
-      if (protocolSubjectsList.find(({ subject_id, protocol_id }) => protocolId === protocol_id && subject_id === selectedParticipantId)) {
-        setError("Selected participant is already assigned to this protocol, please select another or create a new participant")
+      if (
+        protocolSubjectsList.find(
+          ({ subject_id, protocol_id }) => protocolId === protocol_id && subject_id === selectedParticipantId,
+        )
+      ) {
+        setError(
+          "Selected participant is already assigned to this protocol, please select another or create a new participant",
+        );
         return;
       }
 
@@ -177,24 +200,22 @@ const FinalizeParticipant = () => {
     // strict duplicate identifier to prevent user from creating new subject if unique identifiers match
     // loose duplicates already match normalized names so, just compare the other 2 identifier fields now
     const { dob, email_primary } = subjectIdentifier;
-    const exact_match = potentialDuplicates.find(({
-      dob: dup_dob,
-      email_primary: dup_email_primary
-    }) => (
-      dup_dob === dob &&
-      dup_email_primary === email_primary
-    ))
+    const exact_match = potentialDuplicates.find(
+      ({ dob: dup_dob, email_primary: dup_email_primary }) => dup_dob === dob && dup_email_primary === email_primary,
+    );
 
     if (exact_match) {
-      setError(`Exact match already exists. Please select the matching participant from list below and "Use Existing Participant"`);
+      setError(
+        `Exact match already exists. Please select the matching participant from list below and "Use Existing Participant"`,
+      );
       return;
     }
 
-    setShowConfirmation(true)
-  }
+    setShowConfirmation(true);
+  };
 
   const resetForm = () => {
-    setSubjectIdentifier(DefaultSubjectUniqueIdentifierData)
+    setSubjectIdentifier(DefaultSubjectUniqueIdentifierData);
     setSubmitted(false);
     setPotentialDuplicates([]);
     setError("");
@@ -245,7 +266,7 @@ const FinalizeParticipant = () => {
           inputType="date"
           labelName="dob"
           labelPrompt="Date of Birth"
-          value={subjectIdentifier.dob.split('T')[0]}
+          value={subjectIdentifier.dob.split("T")[0]}
           onChange={localChangeHandler}
           required
           labelStyles="block text-sm font-medium text-gray-700"
@@ -285,7 +306,8 @@ const FinalizeParticipant = () => {
                         className="mr-2"
                       />
                       <label htmlFor={`participant-${dup.id}`} className="cursor-pointer">
-                        {dup.firstName} {dup.lastName} {formatDate(dup.dob)} ({dup.email_primary ? dup.email_primary : "no email"})
+                        {dup.firstName} {dup.lastName} {formatDate(dup.dob)} (
+                        {dup.email_primary ? dup.email_primary : "no email"})
                       </label>
                     </li>
                   ))}
@@ -355,7 +377,8 @@ const FinalizeParticipant = () => {
               There are duplicate participants. Are you sure you want to add this participant?
               <br />
               <br />
-              If you meant to use an existing participant, please close this popup and click &quot;Use Existing Participant&quot;
+              If you meant to use an existing participant, please close this popup and click &quot;Use Existing
+              Participant&quot;
             </p>
             <div className="flex justify-end space-x-4">
               <button
