@@ -64,6 +64,14 @@ export function getStaffSearchName(data: StaffData) {
   return `${data.id}) ${data.last_name}, ${data.first_name} ${data.middle_name} ${data.credentials}`;
 }
 
+export function getNormalizedSubjectName({ first_name = "", middle_name = "", last_name = "" }) {
+  return {
+    first_name: first_name.trim().toLowerCase(),
+    middle_name: middle_name.trim().toLowerCase(),
+    last_name: last_name.trim().toLowerCase(),
+  };
+}
+
 /**
  * Used by special "bool dropdowns" (as opposed to "bool checkboxes")
  * ADRC requested that some Contacts checkboxes be transformed into dropdowns
@@ -205,7 +213,7 @@ export function parseChange(
   return [name, newVal];
 }
 
-export function parseEvent<Data extends { id: number }>(
+export function parseEvent<Data>(
   currData: Data,
   event:
     | React.KeyboardEvent

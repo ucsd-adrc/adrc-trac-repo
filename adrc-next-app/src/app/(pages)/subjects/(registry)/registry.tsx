@@ -223,10 +223,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <FormField
             inputType="number"
-            labelName="demographic_study_partner_adrc_long_id"
+            labelName="informant"
             labelPrompt="Study Partner ADRC LONG ID"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.demographic_study_partner_adrc_long_id}
+            defaultValue={registryData.informant}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
