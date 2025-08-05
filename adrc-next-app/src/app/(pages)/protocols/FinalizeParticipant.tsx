@@ -330,9 +330,11 @@ const FinalizeParticipant = () => {
             >
               Use Existing Participant
             </button>
+            {!selectedParticipantId && (
             <Tooltip id="use-participant-tooltip" place="bottom" className="z-10">
               Select a participant from list above first!
             </Tooltip>
+            )}
           </>
         )}
         {potentialDuplicates.length > 0 && (
@@ -349,7 +351,7 @@ const FinalizeParticipant = () => {
             type="submit"
             className="w-full rounded-lg bg-charcoal px-4 py-2 font-semibold text-white shadow-md hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
-            Create New Participant
+            Check for Existing Participants
           </button>
         )}
       </form>
