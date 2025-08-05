@@ -67,6 +67,7 @@ SELECT
 	first_name,
 	credentials,
 	is_active,
+	is_promatora,
 	email_primary
 `
 

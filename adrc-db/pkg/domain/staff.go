@@ -51,6 +51,7 @@ type StaffLookup struct {
 	FirstName    NullString `json:"first_name" validate:"required"`
 	Credentials  NullString `json:"credentials"`
 	IsActive     bool       `json:"is_active"`
+	IsPromotora  bool       `json:"is_promatora"`
 	EmailPrimary NullString `json:"email_primary"`
 }
 

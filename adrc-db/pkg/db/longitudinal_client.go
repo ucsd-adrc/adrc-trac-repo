@@ -60,6 +60,7 @@ SELECT
     A.demographic_consent_version,
     A.demographic_consent_version_date,
     A.demographic_procedure_agree_consent_autopsy_signed,
+	A.demographic_procedure_agree_consent_autopsy_signed_date,
     A.demographic_procedure_agree_consent_imaging_signed,
     A.demographic_procedure_agree_lumbar_puncture_signed,
     A.wants_diagnosis,

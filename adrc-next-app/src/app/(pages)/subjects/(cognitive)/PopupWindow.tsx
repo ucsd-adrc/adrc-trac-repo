@@ -163,29 +163,6 @@ export const PopupWindow: React.FC<{
             />
           )}
         </div>
-
-        <div className="flex flex-1 flex-row gap-5">
-          <FormField
-            inputType="date"
-            labelName="dx_date"
-            labelPrompt="ADRC Diagnosis"
-            labelStyles="w-[13rem] text-sm"
-            inputStyles="text-sm border shadow-sm"
-            onBlur={changeHandler}
-            className="flex flex-1 gap-0"
-            defaultValue={rowData.dx_date}
-          />
-          <FormField
-            inputType="text"
-            labelName="dx"
-            labelPrompt=""
-            inputStyles="text-sm border shadow-sm"
-            className="flex flex-1"
-            onBlur={changeHandler}
-            defaultValue={rowData.dx}
-          />
-        </div>
-
         <div className="flex flex-1 flex-row gap-5">
           <FormField
             inputType="date"

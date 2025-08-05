@@ -51,8 +51,19 @@ export const DefaultSubjectData = {
   registry_status: "",
   informant_name: "",
   dob: "",
+  email_primary: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
+
+export const DefaultSubjectUniqueIdentifierData = {
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  email_primary: "",
+};
+
+export type SubjectUniqueIdentifierData = typeof DefaultSubjectUniqueIdentifierData;
 
 export const DefaultSubjectInsertData = {
   id: 0,
@@ -404,7 +415,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_long_id: null as NullInt,
+  informant: null as NullInt,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -455,6 +466,7 @@ export const DefaultSubjectLongitudinal = {
   demographic_consent_version: "",
   demographic_consent_version_date: "",
   demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_autopsy_signed_date: "",
   demographic_procedure_agree_consent_imaging_signed: "",
   demographic_procedure_agree_lumbar_puncture_signed: "",
   wants_diagnosis: "",
@@ -1086,9 +1098,10 @@ export type ProtocolAssignedData = typeof DefaultDWSProtocolAssignedData;
 export const DefaultSubjectIdentifierData = {
   id: 0,
   adrc_long_id: 0,
-  seq_non_hispanic_adrc_long_id: 0,
-  seq_hispanic_adrc_long_id: 0,
-  seq_young_onset_adrc_long_id: 0,
+  non_hispanic_adrc_long_id: 0,
+  hispanic_adrc_long_id: 0,
+  young_onset_adrc_long_id: 0,
+  down_syndrome_adrc_long_id: 0,
   is_enrolled: true,
 };
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;

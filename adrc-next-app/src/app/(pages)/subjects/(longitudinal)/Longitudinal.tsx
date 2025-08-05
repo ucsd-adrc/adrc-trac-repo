@@ -137,7 +137,16 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex"
           />
-
+          <FormField
+            inputType="date"
+            labelName="demographic_procedure_agree_consent_autopsy_signed_date"
+            labelPrompt="Autopsy Signed Date:"
+            labelStyles="w-fit text-sm pr-2"
+            inputStyles="text-sm border shadow-sm"
+            defaultValue={subjectLongitudinal["demographic_procedure_agree_consent_autopsy_signed_date"]}
+            onChange={changeHandler}
+            className="flex"
+          />
           {/* MRI */}
           <Dropdown
             labelName="demographic_procedure_agree_consent_imaging_signed"
@@ -149,7 +158,6 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex"
           />
-
           {/* LP */}
           <Dropdown
             labelName="demographic_procedure_agree_lumbar_puncture_signed"

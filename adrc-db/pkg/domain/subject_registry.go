@@ -18,7 +18,7 @@ type SubjectRegistry struct {
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
 	StudyPartner                                NullString `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitempty"`
-	StudyPartnerADRCLONGID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrc_long_id"`
+	Informant                                   NullInt64  `tbl:"tbl_subject" json:"informant" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver" validate:"omitempty"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
 	SurrogateDate                               NullDate   `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
