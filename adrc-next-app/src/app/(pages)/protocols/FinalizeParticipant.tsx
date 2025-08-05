@@ -38,6 +38,8 @@ const FinalizeParticipant = () => {
       ];
       if (!fieldname) return;
       setSubjectIdentifier({ ...subjectIdentifier, [fieldname]: newVal });
+      setPotentialDuplicates([]);
+      setError("");
     },
     [subjectIdentifier],
   );
@@ -331,9 +333,9 @@ const FinalizeParticipant = () => {
               Use Existing Participant
             </button>
             {!selectedParticipantId && (
-            <Tooltip id="use-participant-tooltip" place="bottom" className="z-10">
-              Select a participant from list above first!
-            </Tooltip>
+              <Tooltip id="use-participant-tooltip" place="bottom" className="z-10">
+                Select a participant from list above first!
+              </Tooltip>
             )}
           </>
         )}
