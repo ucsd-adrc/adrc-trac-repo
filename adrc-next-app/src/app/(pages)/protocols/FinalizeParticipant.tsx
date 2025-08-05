@@ -6,10 +6,10 @@ import { useData } from "@/contexts/DataContext";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { usePopupContext } from "@/contexts/PopupContext";
-import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData, SubjectData, SubjectUniqueIdentifierData, DefaultSubjectUniqueIdentifierData } from "@/lib/types";
+import { DefaultSubjectInsertData, SubjectInsertData, DefaultSubjectData, SubjectData, SubjectUniqueIdentifierData, DefaultSubjectUniqueIdentifierData, SubjReferredData, DefaultSubjReferredData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
-import { usePostHandler } from "@/lib/hooks";
-import { getNormalizedSubjectName, parseEvent } from "@/lib/functions";
+import { usePostHandler, useTableData } from "@/lib/hooks";
+import { getData, getNormalizedSubjectName, parseEvent } from "@/lib/functions";
 import { formatDate } from "@/app/columns";
 import FormField from "@/components/ui/formfield";
 import { useAuthContext } from "@/app/contexts";
@@ -42,6 +42,14 @@ const FinalizeParticipant = () => {
     DefaultSubjectInsertData,
     ENDPOINTS.subjects,
   );
+
+  const params = useMemo(() => ({ queryBy: "protocol" }), [])
+  const protocolSubjectsList = useTableData<SubjReferredData>(
+    protocolId,
+    ENDPOINTS.subject_referred,
+    DefaultSubjReferredData,
+    params,
+  )
 
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -143,6 +151,13 @@ const FinalizeParticipant = () => {
 
   const handleUseDuplicate = () => {
     if (selectedParticipantId !== null) {
+      // Prevent user from submitting if subject already assigned to protocol 
+      // -- dup prevention constraint on table will cause POST to fail
+      if (protocolSubjectsList.find(({ subject_id, protocol_id }) => protocolId === protocol_id && subject_id === selectedParticipantId)) {
+        setError("Selected participant is already assigned to this protocol, please select another or create a new participant")
+        return;
+      }
+
       const duplicate = potentialDuplicates.find((dup) => dup.id === selectedParticipantId);
       if (duplicate) {
         setParticipantData({
