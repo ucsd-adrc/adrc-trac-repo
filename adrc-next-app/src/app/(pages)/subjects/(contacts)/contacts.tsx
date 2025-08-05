@@ -43,7 +43,10 @@ export function Contacts({ subjectID }: { subjectID: number }) {
   };
 
   const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
-    DefaultContactsData,
+    {
+      ...DefaultContactsData,
+      subject_id: subjectID,
+    },
     ENDPOINTS.contacts,
   );
 

@@ -36,7 +36,8 @@ const subjectSelectClause = `
 		COALESCE(A.adrc_long_id, 0) AS adrc_long_id,
 		A.initials,
 		D.informant_name,
-		A.dob
+		A.dob,
+		A.email_primary
 	FROM adrc.tbl_subject AS A
 	LEFT JOIN adrc.tbl_subject_referred AS B ON A.id = B.subject_id AND B.protocol_id = 346
 	LEFT JOIN adrc.tbl_subject_referred AS C ON A.id = C.subject_id AND C.protocol_id = 55
