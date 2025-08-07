@@ -496,7 +496,7 @@ export function LabPetColumns({
   combo_scanner_availability,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
   return [
     {
@@ -559,7 +559,7 @@ export function LabPetColumns({
 export function LabPulseColumns({
   protocol_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPwvData>[] {
   return [
     {
