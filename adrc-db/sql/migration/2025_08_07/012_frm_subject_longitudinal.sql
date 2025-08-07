@@ -1,0 +1,2 @@
+ALTER TABLE adrc.tbl_subject
+ADD COLUMN demographic_procedure_agree_consent_autopsy_signed_date DATE;
