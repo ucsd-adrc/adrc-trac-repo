@@ -12,7 +12,6 @@ BEGIN
             guid = src."GUID",
             ucsd_mrn = src."subject_demographic_UCSD_med_rec_number",
             demographic_study_partner = src.subject_demographic_study_partner,
-            demographic_study_partner_adrc_long_id = src."Informant",
             demographic_consent_caregiver = src.subject_demographic_consent_caregiver,
             demographic_agree_consent_surrogate_signed = src.subject_demographic_agree_consent_surrogate_signed,
             surrogate_date = DATE(src."Surrogate_Date"),
