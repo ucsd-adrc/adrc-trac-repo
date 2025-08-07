@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction } from "react";
+import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction, useMemo } from "react";
 import { getData } from "@/lib/functions"; // Adjust the import path as necessary
 import { ENDPOINTS } from "@/app/constants";
 import {
@@ -20,6 +20,7 @@ interface DataContextType {
   protocolList: ProtocolData[];
   setProtocolList: Dispatch<SetStateAction<ProtocolData[]>>;
   addProtocol: (protocol: ProtocolData) => void;
+  protocolSearchList: Map<number, string>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -28,6 +29,8 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [staffList, setStaffList] = useState<StaffData[]>([]);
   const [subjectList, setSubjectList] = useState<SubjectData[]>([]);
   const [protocolList, setProtocolList] = useState<ProtocolData[]>([]);
+
+  // const [protocolSearchList, setProtocolSearchList] = useState<Map<number, string>>();
 
   const { authLevel, authorized_protocol_ids } = useAuthContext();
 
@@ -59,9 +62,28 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setProtocolList((prevList) => [...prevList, protocol]);
   };
 
+  const protocolSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    for (const protocol of protocolList) {
+      map.set(protocol.id, protocol.title);
+    }
+    console.log(map);
+    return map;
+  }, [protocolList]);
+
   return (
     <DataContext.Provider
-      value={{ staffList, setStaffList, subjectList, setSubjectList, protocolList, setProtocolList, addProtocol }}
+      value={{
+        staffList,
+        setStaffList,
+        subjectList,
+        setSubjectList,
+        protocolList,
+        setProtocolList,
+        addProtocol,
+        protocolSearchList,
+      }}
     >
       {children}
     </DataContext.Provider>

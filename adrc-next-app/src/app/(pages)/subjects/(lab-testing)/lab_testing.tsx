@@ -76,7 +76,7 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
-  const { staffList, protocolList } = useData();
+  const { staffList, protocolSearchList } = useData();
 
   // get protocol list
   // const protocolSearchList = useMemo(
@@ -93,15 +93,6 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
   //       ),
   //   [protocolList],
   // );
-  const protocolSearchList = useMemo(() => {
-    const map = new Map<number, string>();
-    map.set(0, "");
-    for (const protocol of protocolList) {
-      map.set(protocol.id, protocol.title);
-    }
-    console.log(map);
-    return map;
-  }, [protocolList]);
 
   const clinicianSearchList = useMemo(
     () =>
