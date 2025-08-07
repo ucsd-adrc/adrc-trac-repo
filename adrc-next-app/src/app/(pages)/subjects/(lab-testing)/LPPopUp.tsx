@@ -10,7 +10,7 @@ import { LabLpData } from "@/lib/types";
 export const LPPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: LabLpData;
-  protocolList: { [key: number]: string };
+  protocolList: Map<number, string>;
   clinicianList: { [key: number]: string };
 }> = ({ changeHandler, rowData, protocolList, clinicianList }) => {
   const comboTableNames = useMemo(() => [COMBOS.yes_no], []);
