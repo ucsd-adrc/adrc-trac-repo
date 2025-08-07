@@ -30,8 +30,6 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [subjectList, setSubjectList] = useState<SubjectData[]>([]);
   const [protocolList, setProtocolList] = useState<ProtocolData[]>([]);
 
-  // const [protocolSearchList, setProtocolSearchList] = useState<Map<number, string>>();
-
   const { authLevel, authorized_protocol_ids } = useAuthContext();
 
   useEffect(() => {
