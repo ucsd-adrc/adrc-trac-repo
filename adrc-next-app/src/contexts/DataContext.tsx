@@ -20,7 +20,7 @@ interface DataContextType {
   protocolList: ProtocolData[];
   setProtocolList: Dispatch<SetStateAction<ProtocolData[]>>;
   addProtocol: (protocol: ProtocolData) => void;
-  protocolSearchList: Map<number, string>;
+  protocolTitleSearchList: Map<number, string>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -60,13 +60,12 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setProtocolList((prevList) => [...prevList, protocol]);
   };
 
-  const protocolSearchList = useMemo(() => {
+  const protocolTitleSearchList = useMemo(() => {
     const map = new Map<number, string>();
     map.set(0, "");
     for (const protocol of protocolList) {
       map.set(protocol.id, protocol.title);
     }
-    console.log(map);
     return map;
   }, [protocolList]);
 
@@ -80,7 +79,7 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
         protocolList,
         setProtocolList,
         addProtocol,
-        protocolSearchList,
+        protocolTitleSearchList,
       }}
     >
       {children}

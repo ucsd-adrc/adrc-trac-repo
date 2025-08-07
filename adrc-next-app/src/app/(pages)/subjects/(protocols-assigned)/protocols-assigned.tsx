@@ -222,16 +222,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
     setIsTableLoaded,
   );
 
-  const { protocolList } = useData();
-
-  const protocolTitleSearchList = useMemo(() => {
-    const map = new Map<number, string>();
-    map.set(0, "");
-    for (const protocol of protocolList) {
-      map.set(protocol.id, protocol.title);
-    }
-    return map;
-  }, [protocolList]);
+  const { protocolTitleSearchList } = useData();
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);

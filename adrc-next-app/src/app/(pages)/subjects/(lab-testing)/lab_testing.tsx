@@ -76,7 +76,7 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
-  const { staffList, protocolSearchList } = useData();
+  const { staffList, protocolTitleSearchList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>
@@ -105,7 +105,7 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
     protocolList: Map<number, string>;
     clinicianList: { [key: number]: string };
     subjectID: number;
-  } = { protocolList: protocolSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
+  } = { protocolList: protocolTitleSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -114,14 +114,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="MRI"
         missingLabRecordProtocolsList={missingLabRecordsMap.mri}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabMriData>
           initialData={mriTableData}
           endpoint={ENDPOINTS.subject_lab_mri}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabMriData}
@@ -135,14 +135,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="LP"
         missingLabRecordProtocolsList={missingLabRecordsMap.lumbar_puncture}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabLpData>
           initialData={lpTableData}
           endpoint={ENDPOINTS.subject_lab_lp}
           columns={LabLpColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
             clinician_list: clinicianSearchList,
           })}
           subjectID={subject_id}
@@ -158,14 +158,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
         procedureType="PET"
         missingLabRecordProtocolsList={missingLabRecordsMap.pet_amyloid}
         missingLabRecordProtocolsList2={missingLabRecordsMap.pet_tau}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPetData>
           initialData={petTableData}
           endpoint={ENDPOINTS.subject_lab_pet}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabPetData}
@@ -180,14 +180,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="PWV"
         missingLabRecordProtocolsList={missingLabRecordsMap.pwv}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPwvData>
           initialData={pwvTableData}
           endpoint={ENDPOINTS.subject_lab_pwv}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabPwvData}
@@ -200,14 +200,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="Skin Sample"
         missingLabRecordProtocolsList={missingLabRecordsMap.skin}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPwvData>
           initialData={skinTableData}
           endpoint={ENDPOINTS.subject_lab_skin}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabSkinData}
