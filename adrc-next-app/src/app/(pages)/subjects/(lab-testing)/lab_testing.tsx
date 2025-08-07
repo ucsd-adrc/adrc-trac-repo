@@ -78,22 +78,6 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
 
   const { staffList, protocolSearchList } = useData();
 
-  // get protocol list
-  // const protocolSearchList = useMemo(
-  //   () =>
-  //     protocolList
-  //       .filter((protocol) => protocol.title)
-  //       .sort((a, b) => (a.title < b.title ? -1 : 1))
-  //       .reduce(
-  //         (acc: { [key: number]: string }, protocol) => {
-  //           acc[protocol.id] = protocol.title;
-  //           return acc;
-  //         },
-  //         { 0: "" },
-  //       ),
-  //   [protocolList],
-  // );
-
   const clinicianSearchList = useMemo(
     () =>
       staffList
