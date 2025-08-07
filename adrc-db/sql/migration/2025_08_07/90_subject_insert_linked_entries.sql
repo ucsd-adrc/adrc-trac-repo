@@ -11,7 +11,7 @@ BEGIN
 END;
 $$;
 
-CREATE TRIGGER tgr_create_linked_entries_on_subject_insert
+CREATE OR REPLACE TRIGGER tgr_create_linked_entries_on_subject_insert
 AFTER INSERT ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_create_linked_entries_on_subject_insert();

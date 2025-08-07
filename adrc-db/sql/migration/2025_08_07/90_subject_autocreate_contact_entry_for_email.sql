@@ -1,4 +1,4 @@
-CREATE TRIGGER tgr_demographic_race_hispanic
+CREATE OR REPLACE TRIGGER tgr_demographic_race_hispanic
 BEFORE INSERT OR UPDATE OF demographic_race ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_demographic_race_hispanic();
@@ -15,7 +15,7 @@ BEGIN
 END;
 $$;
 
-CREATE TRIGGER tgr_insert_email_to_contact
+CREATE OR REPLACE TRIGGER tgr_insert_email_to_contact
 AFTER INSERT ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_insert_email_to_contact();
