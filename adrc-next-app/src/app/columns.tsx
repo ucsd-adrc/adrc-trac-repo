@@ -293,7 +293,7 @@ export function LabMriColumns({
   combo_scanner_location,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
   return [
     {
@@ -371,7 +371,7 @@ export function LabLpColumns({
   combo_yes_no,
   clinician_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
   clinician_list: { [key: number]: string };
 } & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [

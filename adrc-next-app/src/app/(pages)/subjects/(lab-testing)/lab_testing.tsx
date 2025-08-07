@@ -79,20 +79,29 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const { staffList, protocolList } = useData();
 
   // get protocol list
-  const protocolSearchList = useMemo(
-    () =>
-      protocolList
-        .filter((protocol) => protocol.title)
-        .sort((a, b) => (a.title < b.title ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, protocol) => {
-            acc[protocol.id] = protocol.title;
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [protocolList],
-  );
+  // const protocolSearchList = useMemo(
+  //   () =>
+  //     protocolList
+  //       .filter((protocol) => protocol.title)
+  //       .sort((a, b) => (a.title < b.title ? -1 : 1))
+  //       .reduce(
+  //         (acc: { [key: number]: string }, protocol) => {
+  //           acc[protocol.id] = protocol.title;
+  //           return acc;
+  //         },
+  //         { 0: "" },
+  //       ),
+  //   [protocolList],
+  // );
+  const protocolSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    for (const protocol of protocolList) {
+      map.set(protocol.id, protocol.title);
+    }
+    console.log(map);
+    return map;
+  }, [protocolList]);
 
   const clinicianSearchList = useMemo(
     () =>
@@ -118,7 +127,7 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     setLocalData?: (rowData: LabMriData) => void;
-    protocolList: { [key: number]: string };
+    protocolList: Map<number, string>;
     clinicianList: { [key: number]: string };
     subjectID: number;
   } = { protocolList: protocolSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
@@ -249,7 +258,7 @@ function TableWrapper({
   procedureType: "MRI" | "PWV" | "LP" | "PET" | "Skin Sample";
   missingLabRecordProtocolsList: number[];
   missingLabRecordProtocolsList2?: number[];
-  protocolSearchList: { [key: number]: string };
+  protocolSearchList: Map<number, string>;
   children: ReactNode;
 }) {
   const tooltipName = `${procedureType.toLowerCase()}-tooltip`;
@@ -271,13 +280,13 @@ function TableWrapper({
             Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList2?.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
           </>
@@ -286,7 +295,7 @@ function TableWrapper({
             Subject marked enrolled/completed in the following protocols that require {procedureType} records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
           </>
