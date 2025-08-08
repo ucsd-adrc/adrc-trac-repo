@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction } from "react";
+import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction, useMemo } from "react";
 import { getData } from "@/lib/functions"; // Adjust the import path as necessary
 import { ENDPOINTS } from "@/app/constants";
 import {
@@ -20,6 +20,7 @@ interface DataContextType {
   protocolList: ProtocolData[];
   setProtocolList: Dispatch<SetStateAction<ProtocolData[]>>;
   addProtocol: (protocol: ProtocolData) => void;
+  protocolTitleSearchList: Map<number, string>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -59,9 +60,27 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setProtocolList((prevList) => [...prevList, protocol]);
   };
 
+  const protocolTitleSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    for (const protocol of protocolList) {
+      map.set(protocol.id, protocol.title);
+    }
+    return map;
+  }, [protocolList]);
+
   return (
     <DataContext.Provider
-      value={{ staffList, setStaffList, subjectList, setSubjectList, protocolList, setProtocolList, addProtocol }}
+      value={{
+        staffList,
+        setStaffList,
+        subjectList,
+        setSubjectList,
+        protocolList,
+        setProtocolList,
+        addProtocol,
+        protocolTitleSearchList,
+      }}
     >
       {children}
     </DataContext.Provider>

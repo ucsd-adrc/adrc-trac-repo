@@ -7,7 +7,7 @@ import { LabPwvData } from "@/lib/types";
 export const PWVPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: LabPwvData;
-  protocolList: { [key: number]: string };
+  protocolList: Map<number, string>;
 }> = ({ changeHandler, rowData, protocolList }) => {
   return (
     <div className="flex w-fit flex-col items-center gap-3 rounded-md bg-[#DCD2B4]">

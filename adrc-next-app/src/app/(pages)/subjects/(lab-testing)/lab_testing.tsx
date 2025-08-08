@@ -76,23 +76,7 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
 
   const missingLabRecordsMap = useMissingLabRecordsMap(subject_id);
 
-  const { staffList, protocolList } = useData();
-
-  // get protocol list
-  const protocolSearchList = useMemo(
-    () =>
-      protocolList
-        .filter((protocol) => protocol.title)
-        .sort((a, b) => (a.title < b.title ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, protocol) => {
-            acc[protocol.id] = protocol.title;
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [protocolList],
-  );
+  const { staffList, protocolTitleSearchList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>
@@ -118,10 +102,10 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     setLocalData?: (rowData: LabMriData) => void;
-    protocolList: { [key: number]: string };
+    protocolList: Map<number, string>;
     clinicianList: { [key: number]: string };
     subjectID: number;
-  } = { protocolList: protocolSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
+  } = { protocolList: protocolTitleSearchList, clinicianList: clinicianSearchList, subjectID: subject_id };
 
   const ENUM_COMBOS = useComboData(comboTableNames);
 
@@ -130,14 +114,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="MRI"
         missingLabRecordProtocolsList={missingLabRecordsMap.mri}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabMriData>
           initialData={mriTableData}
           endpoint={ENDPOINTS.subject_lab_mri}
           columns={LabMriColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabMriData}
@@ -151,14 +135,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="LP"
         missingLabRecordProtocolsList={missingLabRecordsMap.lumbar_puncture}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabLpData>
           initialData={lpTableData}
           endpoint={ENDPOINTS.subject_lab_lp}
           columns={LabLpColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
             clinician_list: clinicianSearchList,
           })}
           subjectID={subject_id}
@@ -174,14 +158,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
         procedureType="PET"
         missingLabRecordProtocolsList={missingLabRecordsMap.pet_amyloid}
         missingLabRecordProtocolsList2={missingLabRecordsMap.pet_tau}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPetData>
           initialData={petTableData}
           endpoint={ENDPOINTS.subject_lab_pet}
           columns={LabPetColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabPetData}
@@ -196,14 +180,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="PWV"
         missingLabRecordProtocolsList={missingLabRecordsMap.pwv}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPwvData>
           initialData={pwvTableData}
           endpoint={ENDPOINTS.subject_lab_pwv}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabPwvData}
@@ -216,14 +200,14 @@ export function Lab_Testing({ subject_id }: { subject_id: number }) {
       <TableWrapper
         procedureType="Skin Sample"
         missingLabRecordProtocolsList={missingLabRecordsMap.skin}
-        protocolSearchList={protocolSearchList}
+        protocolSearchList={protocolTitleSearchList}
       >
         <DataTable<LabPwvData>
           initialData={skinTableData}
           endpoint={ENDPOINTS.subject_lab_skin}
           columns={LabPulseColumns({
             ...ENUM_COMBOS,
-            protocol_list: protocolSearchList,
+            protocol_list: protocolTitleSearchList,
           })}
           subjectID={subject_id}
           defaultData={DefaultLabSkinData}
@@ -249,7 +233,7 @@ function TableWrapper({
   procedureType: "MRI" | "PWV" | "LP" | "PET" | "Skin Sample";
   missingLabRecordProtocolsList: number[];
   missingLabRecordProtocolsList2?: number[];
-  protocolSearchList: { [key: number]: string };
+  protocolSearchList: Map<number, string>;
   children: ReactNode;
 }) {
   const tooltipName = `${procedureType.toLowerCase()}-tooltip`;
@@ -271,13 +255,13 @@ function TableWrapper({
             Subject marked enrolled/completed in the following protocols that require {procedureType} (tau) records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
             Subject marked enrolled/completed in the following protocols that require {procedureType} (amyloid) records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList2?.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
           </>
@@ -286,7 +270,7 @@ function TableWrapper({
             Subject marked enrolled/completed in the following protocols that require {procedureType} records:
             <ul className="list-disc pl-8">
               {missingLabRecordProtocolsList.map((protocol_id) => (
-                <li key={protocol_id}>{protocolSearchList[protocol_id]}</li>
+                <li key={protocol_id}>{protocolSearchList.get(protocol_id)}</li>
               ))}
             </ul>
           </>
