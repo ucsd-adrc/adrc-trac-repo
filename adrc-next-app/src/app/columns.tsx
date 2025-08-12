@@ -965,7 +965,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 export function CommunicationsLogColumns({
   protocolTitleSearchList,
 }: {
-  protocolTitleSearchList: { [key: number]: string };
+  protocolTitleSearchList: Map<number, string>;
 }): ColumnDef<CommunicationsLogData>[] {
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
@@ -973,7 +973,7 @@ export function CommunicationsLogColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
-      accessorFn: ({ protocol_id }) => protocolTitleSearchList[protocol_id],
+      accessorFn: ({ protocol_id }) => protocolTitleSearchList.get(protocol_id),
       meta: {
         inputType: "text",
         inputStyles: "w-28",
