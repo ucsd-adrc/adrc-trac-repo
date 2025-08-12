@@ -32,6 +32,7 @@ export default function SubjectReports() {
       endpoint: ENDPOINTS.beata_algorithm_qa,
       defaultData: DefaultBeataAlgorithm,
       text: "Longitudinal Visit Summary",
+      csv: true,
     },
     "Autopsy Consents": {
       endpoint: ENDPOINTS.consent_autopsy_qa,
