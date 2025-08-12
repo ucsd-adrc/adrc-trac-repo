@@ -26,9 +26,17 @@ func newDbConn(dsn string) (*sqlx.DB, error) {
 		return nil, err
 	}
 
-	conn.SetConnMaxLifetime(time.Minute * 5)
-	conn.SetMaxIdleConns(15)
-	conn.SetMaxOpenConns(15)
+	// to be grabbed from env later
+	maxidletime := time.Duration(20) * time.Second
+	maxlifetime := time.Duration(30) * time.Second
+	maxidleconn := 2
+	maxopenconn := 2
+
+	conn.SetConnMaxIdleTime(maxidletime)
+	conn.SetConnMaxLifetime(maxlifetime)
+	conn.SetMaxIdleConns(maxidleconn)
+	conn.SetMaxOpenConns(maxopenconn)
+
 	conn.Mapper = reflectx.NewMapper("json")
 
 	return conn, err
