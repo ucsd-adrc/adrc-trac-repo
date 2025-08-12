@@ -65,7 +65,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
       </div>
       <div className="flex flex-col md:flex-row">
         <DataTable<CognitiveData>
-          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != 0) : data}
+          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != null) : data}
           columns={CognitiveColumns({})}
           endpoint={ENDPOINTS.score_bbl}
           editable={true}
