@@ -7,62 +7,62 @@ import (
 // struct for unmarshaling registry records from Redcap (also used to insert some data into db)
 // "omitspace" is a new validation tag for ignoring valid NullString with "" as value (only works in redcap endpoint)
 type RedcapRecords struct {
-	ID                     int64      `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
-	RecordID               int64      `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
-	LastModified           NullString `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
-	ReferralSource         NullString `tbl:"tbl_recruitment" json:"referral_source_combo"`
-	ReferralSourceOther    NullString `json:"referral_source_combo_other"`
-	ReferralComment        NullString `tbl:"tbl_recruitment" json:"referral_comments"`
-	Status                 NullString `json:"status"`
-	NewsletterEmail        NullString `tbl:"tbl_redcap_registry_records" json:"newsletter_email" validate:"omitspace"`
-	Newsletter             NullString `tbl:"tbl_redcap_registry_records" json:"newsletter"`
-	EndSurvey              NullString `tbl:"tbl_redcap_registry_records" json:"end_survey"`
-	FirstName              NullString `json:"first_name"`
-	MiddleName             NullString `json:"middle_name"`
-	LastName               NullString `json:"last_name"`
-	Email                  NullString `json:"email_primary"`
-	EmailConsent           NullString `json:"consent_email"`
-	PhoneNumber            NullString `json:"phone_primary"`
-	PhoneMobile            NullString `json:"phone_primary_mobile"`
-	PhoneConsent           NullString `json:"consent_phone"`
-	Veteran                NullString `tbl:"tbl_subject" json:"veteran" validate:"omitspace"`
-	Hispanic               NullString `tbl:"tbl_subject" json:"hispanic" validate:"omitspace"`
-	Dob                    NullString `json:"dob"`
-	MailingAddress         NullString `json:"address_street1"`
-	Zip                    NullString `json:"address_zip"`
-	StudyPartner           NullString `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitspace"`
-	PartnerFirstName       NullString `json:"study_partner_fn"`
-	PartnerMiddleName      NullString `json:"study_partner_mn"`
-	PartnerLastName        NullString `json:"study_partner_ln"`
-	PartnerRelationship    NullString `json:"partner_relationship"`
-	PartnerEmail           NullString `json:"partner_email"`
-	PartnerEmailConsent    NullString `json:"consent_email_partner"`
-	PartnerNumber          NullString `json:"partner_number"`
-	PartnerPhoneMobile     NullString `json:"consent_phone_partner"`
-	PrefPersContact1       NullString `json:"pref_pers_contact___1"`
-	PrefPersContact2       NullString `json:"pref_pers_contact___2"`
-	AlzDecline             NullString `json:"ms_dementia_decline_dx"`
-	AlzHistory             NullString `tbl:"tbl_subject_screen" json:"ms_famhxad" validate:"omitspace"`
-	AlzDescription         NullString `tbl:"tbl_subject_screen" json:"adhx_comment" validate:"omitspace"`
-	MetalPacemaker         NullString `json:"metal_pacemaker"`
-	Stroke                 NullString `tbl:"tbl_subject_screen" json:"ms_stroke" validate:"omitspace"`
-	Cancer                 NullString `tbl:"tbl_subject_screen" json:"ms_cancer" validate:"omitspace"`
-	Insulin                NullString `tbl:"tbl_subject_screen" json:"ms_diabetes_insulindep" validate:"omitspace"`
-	HeadTraum              NullString `tbl:"tbl_subject_screen" json:"ms_headtraum_wloss" validate:"omitspace"`
-	PsychiatricDx          NullString `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx" validate:"omitspace"`
-	MCI                    NullString `tbl:"tbl_subject_screen" json:"ms_mci_dx" validate:"omitspace"`
-	Dementia               NullString `tbl:"tbl_subject_screen" json:"ms_dementia_dx" validate:"omitspace"`
-	ClinicalImpression     NullString `json:"neuro_dx"`
-	BloodThinner           NullString `json:"blood_thinner"`
-	ParticipateOos         NullString `json:"participate_oos"`
-	ClinicalTrials         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication" validate:"omitspace"`
-	MriScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging" validate:"omitspace"`
-	LumbarPuncture         NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture" validate:"omitspace"`
-	PetScan                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging" validate:"omitspace"`
-	BrainAutopsy           NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy" validate:"omitspace"`
-	CompleteTime           NullDate   `json:"complete_time"`
-	ShileyQuestionComplete NullString `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
-	SubjectID              int64      `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
+	ID                     int64        `tbl:"tbl_redcap_registry_records" json:"id" validate:"isdefault"`
+	RecordID               int64        `tbl:"tbl_redcap_registry_records" json:"record_id" validate:"required"`
+	LastModified           NullString   `tbl:"tbl_redcap_registry_records" json:"last_modified" validate:"isdefault"`
+	ReferralSource         NullString   `tbl:"tbl_recruitment" json:"referral_source_combo"`
+	ReferralSourceOther    NullString   `json:"referral_source_combo_other"`
+	ReferralComment        NullString   `tbl:"tbl_recruitment" json:"referral_comments"`
+	Status                 NullString   `json:"status"`
+	NewsletterEmail        NullString   `tbl:"tbl_redcap_registry_records" json:"newsletter_email" validate:"omitspace"`
+	Newsletter             NullString   `tbl:"tbl_redcap_registry_records" json:"newsletter"`
+	EndSurvey              NullString   `tbl:"tbl_redcap_registry_records" json:"end_survey"`
+	FirstName              NullString   `json:"first_name"`
+	MiddleName             NullString   `json:"middle_name"`
+	LastName               NullString   `json:"last_name"`
+	Email                  NullString   `json:"email_primary"`
+	EmailConsent           NullString   `json:"consent_email"`
+	PhoneNumber            NullString   `json:"phone_primary"`
+	PhoneMobile            NullString   `json:"phone_primary_mobile"`
+	PhoneConsent           NullString   `json:"consent_phone"`
+	Veteran                NullString   `tbl:"tbl_subject" json:"veteran" validate:"omitspace"`
+	Hispanic               NullString   `tbl:"tbl_subject" json:"hispanic" validate:"omitspace"`
+	Dob                    NullString   `json:"dob"`
+	MailingAddress         NullString   `json:"address_street1"`
+	Zip                    NullString   `json:"address_zip"`
+	StudyPartner           NullString   `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitspace"`
+	PartnerFirstName       NullString   `json:"study_partner_fn"`
+	PartnerMiddleName      NullString   `json:"study_partner_mn"`
+	PartnerLastName        NullString   `json:"study_partner_ln"`
+	PartnerRelationship    NullString   `json:"partner_relationship"`
+	PartnerEmail           NullString   `json:"partner_email"`
+	PartnerEmailConsent    NullString   `json:"consent_email_partner"`
+	PartnerNumber          NullString   `json:"partner_number"`
+	PartnerPhoneMobile     NullString   `json:"consent_phone_partner"`
+	PrefPersContact1       NullString   `json:"pref_pers_contact___1"`
+	PrefPersContact2       NullString   `json:"pref_pers_contact___2"`
+	AlzDecline             NullString   `json:"ms_dementia_decline_dx"`
+	AlzHistory             NullString   `tbl:"tbl_subject_screen" json:"ms_famhxad" validate:"omitspace"`
+	AlzDescription         NullString   `tbl:"tbl_subject_screen" json:"adhx_comment" validate:"omitspace"`
+	MetalPacemaker         NullString   `json:"metal_pacemaker"`
+	Stroke                 NullString   `tbl:"tbl_subject_screen" json:"ms_stroke" validate:"omitspace"`
+	Cancer                 NullString   `tbl:"tbl_subject_screen" json:"ms_cancer" validate:"omitspace"`
+	Insulin                NullString   `tbl:"tbl_subject_screen" json:"ms_diabetes_insulindep" validate:"omitspace"`
+	HeadTraum              NullString   `tbl:"tbl_subject_screen" json:"ms_headtraum_wloss" validate:"omitspace"`
+	PsychiatricDx          NullString   `tbl:"tbl_subject_screen" json:"ms_psychiatric_dx" validate:"omitspace"`
+	MCI                    NullString   `tbl:"tbl_subject_screen" json:"ms_mci_dx" validate:"omitspace"`
+	Dementia               NullString   `tbl:"tbl_subject_screen" json:"ms_dementia_dx" validate:"omitspace"`
+	ClinicalImpression     NullString   `json:"neuro_dx"`
+	BloodThinner           NullString   `json:"blood_thinner"`
+	ParticipateOos         NullString   `json:"participate_oos"`
+	ClinicalTrials         NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication" validate:"omitspace"`
+	MriScan                NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging" validate:"omitspace"`
+	LumbarPuncture         NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_lumbar_puncture" validate:"omitspace"`
+	PetScan                NullString   `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_pet_imaging" validate:"omitspace"`
+	BrainAutopsy           NullString   `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy" validate:"omitspace"`
+	CompleteTime           NullDateTime `json:"complete_time"`
+	ShileyQuestionComplete NullString   `tbl:"tbl_redcap_registry_records" json:"shileymarcos_adrc_registry_questionnaire_complete"`
+	SubjectID              int64        `tbl:"tbl_redcap_registry_records" json:"subject_id" validate:"required"`
 }
 
 type RedcapNewsletter struct {
@@ -85,13 +85,13 @@ type RedcapIdentifier struct {
 
 // struct for inserting new visit entry
 type RedcapVisits struct {
-	SubjectID               int64      `tbl:"tbl_visits" json:"subject_id"`
-	Source                  NullString `tbl:"tbl_visits" json:"source_protocol"`
-	VisitDate               NullDate   `tbl:"tbl_visits" json:"visit_date"`
-	SubjectiveComplaint     NullString `tbl:"tbl_visits" json:"contact_memory_prob"`
-	SubjectiveComplaintDate NullDate   `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr" validate:"omitspace"`
-	ClinicalImpression      NullString `tbl:"tbl_visits" json:"neuro_dx"`
-	ClinicalImpressionDate  NullDate   `tbl:"tbl_visits" json:"neuro_date" validate:"omitspace"`
+	SubjectID               int64        `tbl:"tbl_visits" json:"subject_id"`
+	Source                  NullString   `tbl:"tbl_visits" json:"source_protocol"`
+	VisitDate               NullDateTime `tbl:"tbl_visits" json:"visit_date"`
+	SubjectiveComplaint     NullString   `tbl:"tbl_visits" json:"contact_memory_prob"`
+	SubjectiveComplaintDate NullDateTime `tbl:"tbl_visits" json:"contact_memory_prob_onset_yr" validate:"omitspace"`
+	ClinicalImpression      NullString   `tbl:"tbl_visits" json:"neuro_dx"`
+	ClinicalImpressionDate  NullDateTime `tbl:"tbl_visits" json:"neuro_date" validate:"omitspace"`
 }
 
 // struct for inserting informant contact data, procedure data, and status

@@ -166,7 +166,6 @@ type NullDate struct {
 
 // Derived from RFC3339 - excluding timezone info
 const customTimeFormat = "2006-01-02T00:00"
-const redcapTimeFormat = "2006-01-02"
 
 func (nt NullDate) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
@@ -187,10 +186,7 @@ func (nt *NullDate) UnmarshalJSON(data []byte) error {
 	} else {
 		parsedTime, err := time.Parse(customTimeFormat, str)
 		if err != nil {
-			parsedTime, err = time.Parse(redcapTimeFormat, str)
-			if err != nil {
-				return err
-			}
+			return err
 		}
 
 		nt.Valid = true
@@ -207,6 +203,9 @@ type NullDateTime struct {
 
 // Derived from RFC3339 - excluding timezone info
 const customDateTimeFormat = "2006-01-02T15:04:05"
+
+// Ingested records from redcap need to be stored as datetime but do not have tz
+const redcapDateTimeFormat = "2006-01-02"
 
 func (nt NullDateTime) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
@@ -227,7 +226,14 @@ func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
 	} else {
 		parsedTime, err := time.Parse(customDateTimeFormat, str)
 		if err != nil {
-			return err
+			parsedTime, err = time.ParseInLocation(redcapDateTimeFormat, str, time.UTC)
+
+			// explicitly define TZ as UTC if not provided
+			parsedTime = parsedTime.In(time.UTC)
+
+			if err != nil {
+				return err
+			}
 		}
 
 		nt.Valid = true
