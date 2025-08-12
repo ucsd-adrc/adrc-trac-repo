@@ -83,7 +83,7 @@ export default function AddProtocol() {
 
       if (id) {
         addProtocol({ ...protocolDataWithId, id });
-        router.push(`/protocols?id=${id}`);
+        window.location.href = `/protocols?id=${id}`;
         toast.success(`New protocol added`, {
           id: toastId,
         });
