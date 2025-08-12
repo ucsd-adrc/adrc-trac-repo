@@ -416,10 +416,19 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		// Prepare visits table entry
 		if record.AlzDecline.String != "" || record.ClinicalImpression.String != "" {
 			var redcapVisits = domain.RedcapVisits{
-				SubjectID:          record.SubjectID,
-				Source:             domain.NewNullString("Self-report/interviewer impression"),
-				AlzDecline:         record.AlzDecline,
-				ClinicalImpression: record.ClinicalImpression,
+				SubjectID:           record.SubjectID,
+				Source:              domain.NewNullString("Self-report/interviewer impression"),
+				VisitDate:           record.CompleteTime,
+				SubjectiveComplaint: record.AlzDecline,
+				ClinicalImpression:  record.ClinicalImpression,
+			}
+
+			if record.AlzDecline.String != "" {
+				redcapVisits.SubjectiveComplaintDate = record.CompleteTime
+			}
+
+			if record.ClinicalImpression.String != "" {
+				redcapVisits.ClinicalImpressionDate = record.CompleteTime
 			}
 
 			query := CreateInsertQuery(visitsTablename, redcapVisits)
