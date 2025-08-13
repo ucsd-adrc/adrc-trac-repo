@@ -1226,5 +1226,10 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	r.Route(HealthRoute, func(r chi.Router) {
+		healthHandler := NewHealthHandler(msClient, validate)
+		r.Get("/", healthHandler.GetHealth)
+	})
+
 	return r
 }
