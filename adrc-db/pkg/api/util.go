@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"reflect"
 	"strconv"
@@ -150,7 +149,7 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 				return
 			}
 
-			log.Printf("InitialiazeRouteClient - Successfully refreshed connection as %s [test mode: %t]", X_aduser, is_test)
+			logger.APILogger.Info("InitializeRouteClient - Successfully refreshed connection", "user", X_aduser, "test mode", is_test)
 			dbContext := context.WithValue(r.Context(), domain.DBConnKey, newConn)
 
 			routeClient := clientConstructor(psqlClient.NewCopyWithContext(dbContext))
