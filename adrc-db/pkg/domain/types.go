@@ -205,7 +205,10 @@ type NullDateTime struct {
 const customDateTimeFormat = "2006-01-02T15:04:05"
 
 // Ingested records from redcap need to be stored as datetime but do not have tz
-const redcapDateTimeFormat = "2006-01-02"
+// there are entries with both the YYYY-MM-DD and YYYY-MM-DD HH:MM:SS formats
+// so we must attempt to parse it in all possible formats
+const redcapDateFormat = "2006-01-02"
+const redcapDateTimeFormat = "2006-01-02 15:04:05"
 
 func (nt NullDateTime) MarshalJSON() ([]byte, error) {
 	if nt.Valid {
@@ -226,13 +229,22 @@ func (nt *NullDateTime) UnmarshalJSON(data []byte) error {
 	} else {
 		parsedTime, err := time.Parse(customDateTimeFormat, str)
 		if err != nil {
-			parsedTime, err = time.ParseInLocation(redcapDateTimeFormat, str, time.UTC)
+			// Handle entries in the YY-MM-DD format
+			parsedTime, err = time.ParseInLocation(redcapDateFormat, str, time.UTC)
 
 			// explicitly define TZ as UTC if not provided
 			parsedTime = parsedTime.In(time.UTC)
 
 			if err != nil {
-				return err
+				// Handle entries in the YY-MM-DD HH:MM:SS format
+				parsedTime, err = time.ParseInLocation(redcapDateTimeFormat, str, time.UTC)
+
+				// explicitly define TZ as UTC if not provided
+				parsedTime = parsedTime.In(time.UTC)
+
+				if err != nil {
+					return err
+				}
 			}
 		}
 
