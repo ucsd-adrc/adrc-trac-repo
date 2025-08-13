@@ -814,6 +814,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "yr_in_study",
       header: "ADRC Visit #",
+      accessorFn: (row) => (!row.yr_in_study ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "visit_date",
