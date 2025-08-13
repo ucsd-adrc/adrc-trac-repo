@@ -4,6 +4,7 @@ package db
 import (
 	"fmt"
 	"log"
+	"log/slog"
 	"os"
 	"reflect"
 	"slices"
@@ -509,12 +510,24 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	pgClient, err := pgclient.NewPgDBClient(dsn, user)
 
 	if err != nil {
+		logger.DBLogger.Error("Error on psqlClient.InitializePGSqlClient()", slog.Group(
+			"params",
+			"dsn", dsn,
+			"user", user,
+			"isTests", isTest,
+		), "error", err.Error(), "service", "psqlClient", "function", "InitializePGSqlClient")
 		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
 	}
 
 	log.Println(dsn)
 	pingErr := pgClient.Ping()
 	if pingErr != nil {
+		logger.DBLogger.Error("Error on pgClient.Ping()", slog.Group(
+			"params",
+			"dsn", dsn,
+			"user", user,
+			"isTests", isTest,
+		), "error", pingErr.Error(), "service", "psqlClient", "function", "InitializePGSqlClient")
 		log.Fatal("InitializePGSqlClient - Failed to ping database with err:", pingErr)
 	}
 

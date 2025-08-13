@@ -10,7 +10,7 @@ import { LabMriData } from "@/lib/types";
 export const MRIPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: LabMriData;
-  protocolList: { [key: number]: string };
+  protocolList: Map<number, string>;
 }> = ({ changeHandler, rowData, protocolList }) => {
   const comboTableNames = useMemo(
     () => [COMBOS.scanner_availability, COMBOS.scanner_type, COMBOS.scanner_location, COMBOS.yes_no],

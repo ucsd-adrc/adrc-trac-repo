@@ -106,7 +106,7 @@ if [ "$skipTransfer" = false ] ; then
     done 
 fi 
 
-if [ "$prodRelease" = false ] ; then 
+if [ "$prodRelease" = false && "$skipTransfer" = false ] ; then 
     echo -e "\nRunning mock-data inserts..."
     for file in $script_dir/../mock-data/*.sql; do 
         echo -e "\n$(basename $file)"

@@ -55,7 +55,7 @@ if (-not $skipTransfer) {
     }
 }
 
-if (-not $prodRelease) {
+if (-not $prodRelease -and -not $skipTransfer) {
     Write-Output "`nRunning mock-data inserts..."
 
     Get-ChildItem "$PSScriptRoot\..\mock-data" -Filter *.sql | Sort-Object Name | ForEach-Object {

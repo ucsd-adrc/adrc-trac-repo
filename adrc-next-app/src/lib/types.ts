@@ -9,7 +9,7 @@ declare module "@tanstack/react-table" {
     inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
     headerStyles?: HTMLProps<HTMLElement>["className"];
-    options?: { [key: number]: string };
+    options?: { [key: number]: string } | Map<number, string>;
     byID?: boolean;
     disabled?: boolean;
   }

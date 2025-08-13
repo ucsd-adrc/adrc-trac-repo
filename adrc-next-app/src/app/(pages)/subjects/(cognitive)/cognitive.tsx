@@ -22,7 +22,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
     setIsTableLoaded,
     toggleAdrcFilter,
   );
-  const { staffList, protocolList } = useData();
+  const { staffList, protocolList, protocolTitleSearchList } = useData();
 
   const clinicianIdSearchList = useMemo(
     () =>
@@ -40,21 +40,9 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
     [staffList],
   );
 
-  const protocolTitleSearchList = useMemo(
-    () =>
-      protocolList.reduce(
-        (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.title;
-          return acc;
-        },
-        { 0: "" },
-      ),
-    [protocolList],
-  );
-
   const popupParams: {
     clinicianDropdown: { [key: number]: string };
-    protocolDropdown: { [key: number]: string };
+    protocolDropdown: Map<number, string>;
     subjectID: number;
   } = { clinicianDropdown: clinicianIdSearchList, protocolDropdown: protocolTitleSearchList, subjectID: subject_id };
 
@@ -65,7 +53,7 @@ export function Cognitive({ subject_id }: { subject_id: number }) {
       </div>
       <div className="flex flex-col md:flex-row">
         <DataTable<CognitiveData>
-          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != 0) : data}
+          initialData={toggleAdrcFilter ? data.filter(({ yr_in_study }) => yr_in_study != null) : data}
           columns={CognitiveColumns({})}
           endpoint={ENDPOINTS.score_bbl}
           editable={true}
