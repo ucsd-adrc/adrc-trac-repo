@@ -15,19 +15,7 @@ export function CommunicationsLogModal() {
   const { subjectList } = useData();
   const { adUserName } = useAuthContext();
 
-  const { protocolList, setProtocolList } = useData();
-
-  const protocolTitleSearchList = useMemo(
-    () =>
-      protocolList.reduce(
-        (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.title;
-          return acc;
-        },
-        { 0: "" },
-      ),
-    [protocolList],
-  );
+  const { protocolList, setProtocolList, protocolTitleSearchList } = useData();
 
   const subjectNameSearchList = useMemo(
     () =>
@@ -94,7 +82,7 @@ export function CommunicationsLogModal() {
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    protocolDropdown: { [key: number]: string };
+    protocolDropdown: Map<number, string>;
     protocolStatusList: { [key: number]: string };
     contactsMethodDropdown: { [key: string]: contactMethodType };
     subjectID: number;

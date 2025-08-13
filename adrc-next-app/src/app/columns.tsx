@@ -293,7 +293,7 @@ export function LabMriColumns({
   combo_scanner_location,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
   return [
     {
@@ -371,7 +371,7 @@ export function LabLpColumns({
   combo_yes_no,
   clinician_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
   clinician_list: { [key: number]: string };
 } & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [
@@ -496,7 +496,7 @@ export function LabPetColumns({
   combo_scanner_availability,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
   return [
     {
@@ -559,7 +559,7 @@ export function LabPetColumns({
 export function LabPulseColumns({
   protocol_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPwvData>[] {
   return [
     {
@@ -814,6 +814,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "yr_in_study",
       header: "ADRC Visit #",
+      accessorFn: (row) => (!row.yr_in_study ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "visit_date",
@@ -965,7 +966,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 export function CommunicationsLogColumns({
   protocolTitleSearchList,
 }: {
-  protocolTitleSearchList: { [key: number]: string };
+  protocolTitleSearchList: Map<number, string>;
 }): ColumnDef<CommunicationsLogData>[] {
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
@@ -973,7 +974,7 @@ export function CommunicationsLogColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
-      accessorFn: ({ protocol_id }) => protocolTitleSearchList[protocol_id],
+      accessorFn: ({ protocol_id }) => protocolTitleSearchList.get(protocol_id),
       meta: {
         inputType: "text",
         inputStyles: "w-28",

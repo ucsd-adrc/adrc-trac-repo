@@ -17,7 +17,7 @@ function getCurrentDateTime() {
 export const CommunicationsLogPopup: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CommunicationsLogData;
-  protocolDropdown: { [key: number]: string };
+  protocolDropdown: Map<number, string>;
   protocolStatusList: { [key: number]: string };
   contactsMethodDropdown: { [key: string]: contactMethodType };
   rowID?: Number;
