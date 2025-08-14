@@ -13,7 +13,7 @@ add column cdr_date date,
 add column cdr_glob double precision,
 -- add column neuro_date                           date,
 add column neuro_dx varchar(255),
-add column visit_date timestamp with time zone,
+add column visit_date date,
 add column lm_date date,
 add column lm_immediate_recall integer,
 add column lm_delayed_recall integer,
@@ -26,7 +26,7 @@ add column moca_mis integer,
 add column t_moca integer,
 add column neuro_dx_other varchar(255),
 add column contact_memory_prob varchar(255),
-add column contact_memory_prob_onset_yr timestamp with time zone;
+add column contact_memory_prob_onset_yr date;
 
 create or replace function adrc.fn_tgr_dx()
 returns trigger
