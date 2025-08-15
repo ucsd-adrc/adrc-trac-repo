@@ -490,7 +490,7 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare ParticipateOos status
 		informantInfoProcNotesStatus.ProtocolID = domain.NewNullInt64(55)
-		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
+		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.ParticipateOos.String == "" || dbRecord.ParticipateOos.String == "Participant DECLINED") {
 			informantInfoProcNotesStatus.Status = domain.NewNullString("PENDING")
 		} else if record.ParticipateOos.String == "No" {
 			informantInfoProcNotesStatus.Status = domain.NewNullString("Participant DECLINED")
