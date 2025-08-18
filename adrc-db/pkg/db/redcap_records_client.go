@@ -497,6 +497,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		}
 		informantInfoProcNotesStatus.ReferralSource = record.ReferralSource
 
+		// Prepare Informant's include_in_email_blasts (Blank unless study partner and partner_email provided)
+		if slices.Contains([]string{"", "No", "Unknown"}, record.StudyPartner.String) || record.PartnerEmail.String == "" {
+			informantInfoProcNotesStatus.PartnerEmailConsent = domain.NullBool{}
+		}
+
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotesStatus, map[string][][]string{
 			contactsTablename:        {{"subject_id", "subject_id"}, {"contact_type", "contact_type"}},
