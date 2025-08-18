@@ -555,6 +555,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 			record.ReferralComment = domain.NewNullString(record.ReferralSourceOther.String + "; " + dbRecord.ReferralComment.String)
 		}
 
+		// If referral_source_combo is NOT the family value, set referral_is_nonprof_combo to NO
+		if record.ReferralSource.String != "Friend or Family Member" {
+			record.ReferralSourceNonProf = domain.NewNullString("No")
+		}
+
 		// Insert record into redcap table
 		table, err := ProcessMultiTableInsertTxNoCommit(*tx, record, map[string][][]string{
 			redcapRecordsTablename:   {{"record_id", "record_id"}},
