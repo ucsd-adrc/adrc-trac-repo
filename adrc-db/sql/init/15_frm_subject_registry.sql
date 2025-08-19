@@ -4,7 +4,6 @@ ADD COLUMN guid VARCHAR(255),
 ADD COLUMN ucsd_mrn VARCHAR(255),
 ADD COLUMN uds_redcapid INTEGER,
 ADD COLUMN demographic_study_partner VARCHAR(255),
-ADD COLUMN demographic_study_partner_adrc_long_id INTEGER,
 ADD COLUMN demographic_consent_caregiver VARCHAR(255),
 ADD COLUMN demographic_agree_consent_surrogate_signed VARCHAR(255),
 ADD COLUMN surrogate_date DATE,
@@ -43,6 +42,7 @@ ADD COLUMN sympathy_letter_date_sent DATE,
 ADD COLUMN demographic_procedure_agree_body_donation VARCHAR(255),
 ADD COLUMN path_key VARCHAR(255),
 ADD COLUMN non_adc_autopsy BOOLEAN,
+ADD COLUMN sympathy_card_sent DATE,
 ADD COLUMN death_autopsy_notes TEXT,
 ADD COLUMN demographic_last_agreement_update_date DATE;
 
@@ -306,7 +306,7 @@ END;
 $$;
 
 CREATE TRIGGER tgr_set_imaging_con
-BEFORE INSERT OR UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_metalhead, mri_contraindicat_metaleyes,
+BEFORE UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_metalhead, mri_contraindicat_metaleyes,
 mri_contraindicat_metaldevice, mri_metal_dental, mri_bone_joint_surg, mri_weight_req,
 mri_claustrophobia, mri_med_prob_laying, mri_iud, mri_surgey_vessels, mri_metal_body,
 mri_unremove_pierce, mri_cerebrospinal_shunt, mri_tattoo_dyes, mri_prev_surgery, mri_medcon_mri,
@@ -315,13 +315,13 @@ FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_imaging_con();
 
 CREATE TRIGGER tgr_set_lp_con
-BEFORE INSERT OR UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
+BEFORE UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
 lp_neurological_problems, lp_allergy_lla ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_lp_con();
 
 CREATE TRIGGER tgr_set_pet_con
-BEFORE INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan ON adrc.tbl_subject
+BEFORE UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_set_pet_con();
 
@@ -391,7 +391,7 @@ END;
 $$;
 
 CREATE TRIGGER tgr_concat_mri_fields
-BEFORE INSERT OR UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_pacemaker_note, mri_contraindicat_metalhead,
+BEFORE UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_pacemaker_note, mri_contraindicat_metalhead,
 mri_contraindicat_metalhead_note, mri_contraindicat_metaleyes, mri_contraindicat_metaldevice, mri_contraindicat_metaldevice_note,
 mri_metal_dental, mri_bone_joint_surg, mri_weight_req, mri_pregnant, mri_claustrophobia, mri_med_prob_laying,
 mri_yes_laying_pain, mri_iud, mri_surgey_vessels, mri_yes_surgery_vessels, mri_metal_body, mri_yes_metal_body, mri_unremove_pierce,
@@ -402,13 +402,13 @@ FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_concat_mri_fields();
 
 CREATE TRIGGER tgr_concat_lp_fields
-BEFORE INSERT OR UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
+BEFORE UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
 lp_neurological_problems, lp_allergy_lla, lp_notes ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_concat_lp_fields();
 
 CREATE TRIGGER tgr_concat_pet_fields
-BEFORE INSERT OR UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan,
+BEFORE UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan,
 pet_date_last_pet, pet_notes ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.fn_concat_pet_fields();

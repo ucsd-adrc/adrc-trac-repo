@@ -9,7 +9,7 @@ declare module "@tanstack/react-table" {
     inputType: HTMLInputTypeAttribute | "textarea" | "select";
     inputStyles?: HTMLProps<HTMLElement>["className"];
     headerStyles?: HTMLProps<HTMLElement>["className"];
-    options?: { [key: number]: string };
+    options?: { [key: number]: string } | Map<number, string>;
     byID?: boolean;
     disabled?: boolean;
   }
@@ -34,6 +34,7 @@ export type ComboTableName = ValueOf<typeof COMBOS>;
 export type ComboDataMap = Record<ComboTableName, ComboData[]>;
 export type ComboEnumMap = Record<ComboTableName, string[]>;
 
+export type NullBool = boolean | null;
 export type NullInt = number | null;
 export type NullFloat = number | null;
 
@@ -49,8 +50,20 @@ export const DefaultSubjectData = {
   long_status: "",
   registry_status: "",
   informant_name: "",
+  dob: "",
+  email_primary: "",
 };
 export type SubjectData = typeof DefaultSubjectData;
+
+export const DefaultSubjectUniqueIdentifierData = {
+  first_name: "",
+  middle_name: "",
+  last_name: "",
+  dob: "",
+  email_primary: "",
+};
+
+export type SubjectUniqueIdentifierData = typeof DefaultSubjectUniqueIdentifierData;
 
 export const DefaultSubjectInsertData = {
   id: 0,
@@ -177,6 +190,17 @@ export const DefaultLabPwvData = {
   notes: "",
 };
 export type LabPwvData = typeof DefaultLabPwvData;
+
+export const DefaultLabSkinData = {
+  id: 0,
+  subject_id: 0,
+  protocol_id: null as NullInt,
+  test_date: "",
+  adrc_visit: null as NullInt,
+  notes: "",
+};
+
+export type LabSkinData = typeof DefaultLabSkinData;
 
 export const DefaultProtocolData = {
   id: 0,
@@ -316,15 +340,15 @@ export const DefaultContactsData = {
   subject_id: 0,
   contact_type: "",
   relationship_with_subject: "",
-  live_with_subject: false,
+  live_with_subject: null as NullBool,
   is_mailing_address_combo: "",
   agree_contact_for_scheduling_combo: "",
-  autopsy_contact: false,
+  autopsy_contact: null as NullBool,
   first_name: "",
   middle_name: "",
   last_name: "",
   salutation: "",
-  include_in_email_blasts: null,
+  include_in_email_blasts: null as NullBool,
   address_street1: "",
   address_street2: "",
   address_city: "",
@@ -339,9 +363,9 @@ export const DefaultContactsData = {
   email_primary: "",
   email_secondary: "",
   phone_primary: "",
-  phone_primary_mobile: null,
+  phone_primary_mobile: null as NullBool,
   phone_alt: "",
-  phone_alt_mobile: null,
+  phone_alt_mobile: null as NullBool,
   comment: "",
   valid: true,
 };
@@ -391,7 +415,7 @@ export const DefaultSubjectRegistry = {
   enrollment_date: "",
   subject_referred_status_date: "",
   demographic_study_partner: "",
-  demographic_study_partner_adrc_long_id: null as NullInt,
+  informant: null as NullInt,
   demographic_consent_caregiver: "",
   demographic_agree_consent_surrogate_signed: "",
   surrogate_date: "",
@@ -430,6 +454,7 @@ export const DefaultSubjectRegistry = {
   demographic_procedure_agree_body_donation: "",
   path_key: "",
   non_adc_autopsy: false,
+  sympathy_card_sent: "",
   death_autopsy_notes: "",
   demographic_last_agreement_update_date: "",
 };
@@ -441,6 +466,7 @@ export const DefaultSubjectLongitudinal = {
   demographic_consent_version: "",
   demographic_consent_version_date: "",
   demographic_procedure_agree_consent_autopsy_signed: "",
+  demographic_procedure_agree_consent_autopsy_signed_date: "",
   demographic_procedure_agree_consent_imaging_signed: "",
   demographic_procedure_agree_lumbar_puncture_signed: "",
   wants_diagnosis: "",
@@ -611,7 +637,7 @@ export const DefaultAutopsyReportData = {
   where_died: "",
   death_autopsy_notes: "",
   patient_type: "",
-  patient_type_note: "",
+  patient_type_notes: "",
   mortuary_plans: "",
 };
 
@@ -801,7 +827,7 @@ export const DefaultSubjectLabLP = {
   age: "",
   last_dx: "",
   subject_id: 0,
-  lp_date_extracted: 0,
+  lp_date_extracted: "",
   protocol_id: null as NullInt,
   lp_ccs_extracted: null as NullInt,
   notes: "",
@@ -814,7 +840,7 @@ export const DefaultSubjectLabLP = {
   lp_date_scheduled: "",
   protocol_title: "",
   subject_referred_status_combo: "",
-  subject_referred_status_date: 0,
+  subject_referred_status_date: "",
 };
 
 export const DefaultSubjectLabMri = {
@@ -976,6 +1002,26 @@ export const DefaultNeuroNotEnteredAtSDSC = {
   neuro_dx: "",
 };
 
+export const DefaultCgReferralInfo1 = {
+  id: 0,
+  adrc_long_id: null as NullInt,
+  dob: "",
+  demographic_sex_at_birth: "",
+  hispanic: "",
+  subject_status: "",
+  demographic_consent_caregiver: "",
+  initial_contact_date: "",
+  referral_source_combo: "",
+  facilitating_program_combo: "",
+  referring_clinician_name: "",
+  referral_comments: "",
+  protocol_id: null as NullInt,
+  subject_referred_status_combo: "",
+  subject_referred_status_reason: "",
+  subject_referred_status_comment: "",
+  subject_referred_status_date: "",
+};
+
 export const DefaultOldPendingProtocols = {
   protocol: "",
   tracid: 0,
@@ -1052,9 +1098,11 @@ export type ProtocolAssignedData = typeof DefaultDWSProtocolAssignedData;
 export const DefaultSubjectIdentifierData = {
   id: 0,
   adrc_long_id: 0,
-  seq_non_hispanic_adrc_long_id: 0,
-  seq_hispanic_adrc_long_id: 0,
-  seq_young_onset_adrc_long_id: 0,
+  non_hispanic_adrc_long_id: 0,
+  hispanic_adrc_long_id: 0,
+  young_onset_adrc_long_id: 0,
+  down_syndrome_adrc_long_id: 0,
+  is_enrolled: true,
 };
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
 

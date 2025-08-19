@@ -4,6 +4,7 @@ package db
 import (
 	"fmt"
 	"log"
+	"log/slog"
 	"os"
 	"reflect"
 	"slices"
@@ -284,7 +285,8 @@ func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[stri
 		tblTag := tags.Get("tbl")
 		valTag := tags.Get("validate")
 
-		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) {
+		if valTag == "isdefault" || (valTag == "omitempty" && structValues.Field(index).IsZero()) ||
+			(valTag == "omitspace" && CheckIsSpace(structTypes.Field(index), structValues.Field(index))) {
 			continue
 		}
 		if tblTag != "" {
@@ -358,6 +360,17 @@ func ProcessMultiTableInsertTxNoCommit(tx sqlx.Tx, data any, idBindings map[stri
 	}
 
 	return newIDMap, nil
+}
+
+func CheckIsSpace(field reflect.StructField, value reflect.Value) bool {
+	switch field.Type {
+	case reflect.TypeOf(domain.NullString{}):
+		return value.FieldByName("String").String() == ""
+	case reflect.TypeOf(domain.NullStringArr{}):
+		return value.FieldByName("Arr").Len() == 0
+	default:
+		return false
+	}
 }
 
 func ProcessMultiTableUpdate(tx sqlx.Tx, data any, idBindings map[string][][]string, fields []string, isPrimaryTable bool) (map[string]int64, error) {
@@ -497,12 +510,24 @@ func InitializePGSqlClient(isTest bool) domain.DBAccessor {
 	pgClient, err := pgclient.NewPgDBClient(dsn, user)
 
 	if err != nil {
+		logger.DBLogger.Error("Error on psqlClient.InitializePGSqlClient()", slog.Group(
+			"params",
+			"dsn", dsn,
+			"user", user,
+			"isTests", isTest,
+		), "error", err.Error(), "service", "psqlClient", "function", "InitializePGSqlClient")
 		log.Fatal("InitializePGSqlClient - Failed to connect to database with err:", err)
 	}
 
 	log.Println(dsn)
 	pingErr := pgClient.Ping()
 	if pingErr != nil {
+		logger.DBLogger.Error("Error on pgClient.Ping()", slog.Group(
+			"params",
+			"dsn", dsn,
+			"user", user,
+			"isTests", isTest,
+		), "error", pingErr.Error(), "service", "psqlClient", "function", "InitializePGSqlClient")
 		log.Fatal("InitializePGSqlClient - Failed to ping database with err:", pingErr)
 	}
 

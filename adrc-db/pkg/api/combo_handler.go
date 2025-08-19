@@ -77,6 +77,9 @@ var validComboTbl = []string{
 	"combo_communications_log_type_of_contact_phone",
 	"combo_communications_log_type_of_contact_other",
 	"combo_referred_reason",
+	"combo_referred_reason_pending",
+	"combo_referred_reason_declined",
+	"combo_referred_reason_excluded",
 	"combo_uds_new_status",
 }
 

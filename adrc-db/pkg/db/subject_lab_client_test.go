@@ -843,6 +843,57 @@ func TestSubjectLabPwvClient_Create(t *testing.T) {
 	}
 }
 
+func TestSubjectLabSkinClient_Create(t *testing.T) {
+	subjectLabClient := db.NewSubjectLabClient[domain.SubjectLabSkin](testMgr.dbClient)
+
+	tests := []struct {
+		name       string
+		subjectLab domain.SubjectLabSkin
+		wantErr    bool
+	}{
+		// nested struct doesn't check if SubjectID is passed in even though it has required tag, test commented out
+		/*{
+			name:       "Empty subjectLab entry (invalid - no subject_id)",
+			subjectLab: domain.SubjectLabMri{SubjectLab: domain.SubjectLab{}},
+			wantErr:    true,
+		},*/
+		{
+			name:       "Subject 1 - subjectLab entry (valid - default\\blank)",
+			subjectLab: domain.SubjectLabSkin{SubjectID: 1, Notes: domain.NewNullString("some notes")},
+			wantErr:    false,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			// get the expected id
+			var expectedId int64
+			if err := getNextID(&expectedId, "tbl_subject_lab_skin"); err != nil {
+				t.Fatalf("getNextID: %s", err)
+			}
+			got, err := subjectLabClient.Create(tc.subjectLab)
+
+			if (err != nil) != tc.wantErr {
+				t.Errorf("expected error: %t, got: %s", tc.wantErr, err)
+				return
+			}
+
+			if tc.wantErr {
+				return
+			}
+
+			if got.ID != expectedId {
+				t.Errorf("expected id: %v, got: %v", expectedId, got)
+			}
+
+			// cleanup afterwards
+			if err := subjectLabClient.DeleteByID(got.ID); err != nil {
+				t.Errorf("TestSubjectLabSkinClient_Create cleanup step error on DeleteByID: %s", err)
+			}
+
+		})
+	}
+}
+
 func TestSubjectLabPetClient_Create(t *testing.T) {
 	subjectLabClient := db.NewSubjectLabClient[domain.SubjectLabPet](testMgr.dbClient)
 

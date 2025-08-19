@@ -23,7 +23,7 @@ SELECT
 	C.enrollment_date,
 	C.subject_referred_status_date,
 	A.demographic_study_partner,
-	A.demographic_study_partner_adrc_long_id,
+	A.informant,
 	A.demographic_consent_caregiver,
 	A.demographic_agree_consent_surrogate_signed,
 	A.surrogate_date,
@@ -61,6 +61,7 @@ SELECT
 	A.demographic_procedure_agree_body_donation,
 	A.path_key,
 	A.non_adc_autopsy,
+	A.sympathy_card_sent,
 	A.death_autopsy_notes,
 	A.demographic_last_agreement_update_date
 FROM 

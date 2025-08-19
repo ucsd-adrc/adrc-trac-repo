@@ -18,7 +18,7 @@ type SubjectRegistry struct {
 	EnrollmentDate                              NullDate   `tbl:"tbl_subject_referred" json:"enrollment_date" validate:"isdefault"`
 	StatusDate                                  NullDate   `tbl:"tbl_subject_referred" json:"subject_referred_status_date" validate:"omitempty"`
 	StudyPartner                                NullString `tbl:"tbl_subject" json:"demographic_study_partner" validate:"omitempty"`
-	StudyPartnerADRCLONGID                      NullInt64  `tbl:"tbl_subject" json:"demographic_study_partner_adrc_long_id"`
+	Informant                                   NullInt64  `tbl:"tbl_subject" json:"informant" validate:"omitempty"`
 	ConsentCaregiver                            NullString `tbl:"tbl_subject" json:"demographic_consent_caregiver" validate:"omitempty"`
 	AgreeConsentSurrogateSigned                 NullString `tbl:"tbl_subject" json:"demographic_agree_consent_surrogate_signed" validate:"omitempty"`
 	SurrogateDate                               NullDate   `tbl:"tbl_subject" json:"surrogate_date" validate:"omitempty"`
@@ -57,6 +57,7 @@ type SubjectRegistry struct {
 	ProcedureAgreeBodyDonation                  NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_body_donation" validate:"omitempty"`
 	PathKey                                     NullString `tbl:"tbl_subject" json:"path_key" validate:"omitempty"`
 	NonADCAutopsy                               NullBool   `tbl:"tbl_subject" json:"non_adc_autopsy" validate:"omitempty"`
+	SympathyCardSent                            NullDate   `tbl:"tbl_subject" json:"sympathy_card_sent" validate:"omitempty"`
 	DeathAutopsyNotes                           NullString `tbl:"tbl_subject" json:"death_autopsy_notes" validate:"omitempty"`
 	DemographicLastAgreementUpdateDate          NullDate   `tbl:"tbl_subject" json:"demographic_last_agreement_update_date" validate:"omitempty"`
 	// ConsentRegistryOnFile NullString `json:"consent_registry_on_file"`

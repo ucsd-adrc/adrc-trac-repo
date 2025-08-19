@@ -10,7 +10,7 @@ import { LabPetData } from "@/lib/types";
 export const PETPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: LabPetData;
-  protocolList: { [key: number]: string };
+  protocolList: Map<number, string>;
   setIsValid: (valid: boolean) => void;
 }> = ({ changeHandler, rowData, protocolList, setIsValid }) => {
   const comboTableNames = useMemo(() => [COMBOS.pet_image_type, COMBOS.scanner_availability, COMBOS.yes_no], []);

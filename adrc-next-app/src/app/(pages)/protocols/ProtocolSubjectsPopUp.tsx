@@ -6,7 +6,7 @@ import { usePopupContext } from "@/contexts/PopupContext";
 import { useProtocolContext } from "@/contexts/ProtocolContext";
 import { useComboData } from "@/lib/hooks";
 import { SubjectData, SubjReferredData } from "@/lib/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 
 export const ProtocolSubjectsPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
@@ -16,7 +16,8 @@ export const ProtocolSubjectsPopUp: React.FC<{
   subjectList: SubjectData[];
   protocolID: number;
   staffList: { [key: number]: string };
-}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList }) => {
+  promotorasStaffList: { [key: number]: string };
+}> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList, promotorasStaffList }) => {
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
   const { protocolId } = useProtocolContext();
@@ -38,10 +39,44 @@ export const ProtocolSubjectsPopUp: React.FC<{
   }, [subjectSelected, participantData, protocolId, rowData]);
 
   const comboTableNames = useMemo(
-    () => [COMBOS.referral_src, COMBOS.subject_referred_status, COMBOS.referred_reason],
+    () => [
+      COMBOS.referral_src,
+      COMBOS.subject_referred_status,
+      COMBOS.referred_reason_pending,
+      COMBOS.referred_reason_declined,
+      COMBOS.referred_reason_excluded,
+    ],
     [],
   );
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
+
+  const referred_reason_combo = useCallback(
+    (referred_status: string) => {
+      switch (referred_status) {
+        case "PENDING":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_pending];
+        case "Participant DECLINED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_declined];
+        case "PI EXCLUDED":
+          return COMBO_ENUM_MAP[COMBOS.referred_reason_excluded];
+        default:
+          return [];
+      }
+    },
+    [COMBO_ENUM_MAP],
+  );
+
+  const clinician_combo = useCallback((referral_source: string) => {
+    if (referral_source.includes("Promotores")) {
+      return promotorasStaffList;
+    } else {
+      return staffList;
+    }
+  }, []);
+
+  if (rowData.subject_referred_status_combo === "") {
+    rowData.subject_referred_status_combo = COMBO_ENUM_MAP[COMBOS.subject_referred_status][0];
+  }
 
   return (
     <div className="flex w-fit flex-col items-start gap-3 rounded-md bg-[#DCD2B4]">
@@ -70,6 +105,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
                 onBlur={changeHandler}
                 className="flex items-center"
                 defaultValue={rowData.protocol_key}
+                disabled={[346, 55].includes(protocolID)}
               />
             </div>
             <Dropdown
@@ -98,7 +134,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"
               onChange={changeHandler}
-              datalist={COMBO_ENUM_MAP[COMBOS.referred_reason]}
+              datalist={referred_reason_combo(rowData.subject_referred_status_combo)}
               defaultValue={rowData.subject_referred_status_reason}
               className="flex w-fit items-center justify-between"
             />
@@ -125,7 +161,7 @@ export const ProtocolSubjectsPopUp: React.FC<{
             <Dropdown
               labelName="referring_clinician_name"
               labelPrompt="Referring Clinician"
-              datalist={staffList}
+              datalist={clinician_combo(rowData.referral_source_combo)}
               defaultValue={rowData.referring_clinician_name}
               labelStyles="text-sm w-40"
               inputStyles="text-sm border shadow-sm w-96"

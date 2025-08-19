@@ -1,5 +1,14 @@
 "use client";
-import { useEffect, useState, useRef, useMemo, useCallback, HTMLInputTypeAttribute } from "react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  useMemo,
+  useCallback,
+  HTMLInputTypeAttribute,
+  Dispatch,
+  SetStateAction,
+} from "react";
 import FormField from "@/components/ui/formfield";
 import Dropdown from "@/components/ui/dropdown";
 import Navigator from "@/components/ui/navigator";
@@ -29,14 +38,17 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     "Autopsy Contact": { ...DefaultContactsData, subject_id: subjectID, contact_type: "Next of Kin" },
   });
 
-  const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
-    DefaultContactsData,
-    ENDPOINTS.contacts,
-  );
-
   const updateContacts = (contact_type: string, contact_data: ContactsData) => {
     contacts.current[contact_type] = contact_data;
   };
+
+  const [contactsData, setContactsData, changeHandler] = useChangeHandler<ContactsData>(
+    {
+      ...DefaultContactsData,
+      subject_id: subjectID,
+    },
+    ENDPOINTS.contacts,
+  );
 
   useEffect(() => {
     (async () => {
@@ -156,6 +168,30 @@ export function PopupWindow({
     })();
   }, [subjectID, reload]);
 
+  const [addressFields, setAddressFields] = useState({
+    address_street1: "",
+    address_street2: "",
+    address_city: "",
+    address_zip: "",
+  });
+
+  useEffect(() => {
+    setAddressFields({
+      address_street1: currContacts.address_street1,
+      address_street2: currContacts.address_street2,
+      address_city: currContacts.address_city,
+      address_zip: currContacts.address_zip,
+    });
+  }, [
+    subjectID,
+    reload,
+    currContacts.live_with_subject,
+    currContacts.address_street1,
+    currContacts.address_street2,
+    currContacts.address_city,
+    currContacts.address_zip,
+  ]);
+
   const ComboTablenames = useMemo(
     () => [COMBOS.contact_relationship, COMBOS.yes_no, COMBOS.yes_no_unknown, COMBOS.salutation],
     [],
@@ -169,6 +205,11 @@ export function PopupWindow({
     defaultComboData: DefaultComboStateAbbrevData,
     comboMapperCallback: stateAbbrevEnumMapper,
   });
+
+  function addressOnChangeHandler(e: React.ChangeEvent<HTMLInputElement>, fieldName: string) {
+    changeHandler!(e);
+    setAddressFields((prev: any) => ({ ...prev, [fieldName]: e.target.value }));
+  }
 
   return (
     <div className="flex w-2/3 flex-col gap-5">
@@ -274,23 +315,14 @@ export function PopupWindow({
                       labelName="address_street1"
                       labelPrompt=""
                       placeholder="Street 1"
-                      onBlur={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street1" });
-                            }
-                          : changeHandler
-                      }
-                      onKeyDown={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street1" });
-                            }
-                          : changeHandler
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        addressOnChangeHandler(e, "address_street1");
+                      }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles=""
-                      defaultValue={currContacts["address_street1"]}
+                      value={addressFields.address_street1}
                       className="flex-1"
                     />
                     <FormField
@@ -298,23 +330,14 @@ export function PopupWindow({
                       labelName="address_street2"
                       labelPrompt=""
                       placeholder="Street 2"
-                      onBlur={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street2" });
-                            }
-                          : changeHandler
-                      }
-                      onKeyDown={
-                        !currContacts.has_different_mailing_address
-                          ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                              changeHandler!(event, { extraField: "mailing_address_street2" });
-                            }
-                          : changeHandler
-                      }
+                      onBlur={changeHandler}
+                      onKeyDown={changeHandler}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        addressOnChangeHandler(e, "address_street2");
+                      }}
                       inputStyles="w-full text-sm border shadow-sm"
                       labelStyles="w-fit text-sm"
-                      defaultValue={currContacts["address_street2"]}
+                      value={addressFields.address_street2}
                       className="flex-1"
                     />
                   </div>
@@ -325,23 +348,14 @@ export function PopupWindow({
                         labelName="address_city"
                         labelPrompt=""
                         placeholder="City"
-                        onBlur={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_city" });
-                              }
-                            : changeHandler
-                        }
-                        onKeyDown={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_city" });
-                              }
-                            : changeHandler
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          addressOnChangeHandler(e, "address_city");
+                        }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
-                        defaultValue={currContacts["address_city"]}
+                        value={addressFields.address_city}
                         className="flex-1"
                       />
                     </div>
@@ -351,13 +365,7 @@ export function PopupWindow({
                         labelPrompt={""}
                         defaultValue={currContacts["address_state"]}
                         datalist={COMBO_STATE_ABBREV_ENUM}
-                        onChange={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_state" });
-                              }
-                            : changeHandler
-                        }
+                        onChange={changeHandler}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
                         className="w-full"
@@ -370,23 +378,14 @@ export function PopupWindow({
                         labelName="address_zip"
                         labelPrompt=""
                         placeholder="Zip"
-                        onBlur={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_zip" });
-                              }
-                            : changeHandler
-                        }
-                        onKeyDown={
-                          !currContacts.has_different_mailing_address
-                            ? (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => {
-                                changeHandler!(event, { extraField: "mailing_address_zip" });
-                              }
-                            : changeHandler
-                        }
+                        onBlur={changeHandler}
+                        onKeyDown={changeHandler}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          addressOnChangeHandler(e, "address_zip");
+                        }}
                         inputStyles="w-full text-sm border shadow-sm"
                         labelStyles="text-sm"
-                        defaultValue={currContacts["address_zip"]}
+                        value={addressFields.address_zip}
                         className="flex-1"
                       />
                     </div>
@@ -421,7 +420,7 @@ export function PopupWindow({
                       labelPrompt="Living with participant"
                       labelStyles="w-[10rem] text-sm pr-3"
                       datalist={Object.values(ENUM_YES_NO)}
-                      defaultValue={Number(currContacts["live_with_subject"])}
+                      defaultValue={resolveBoolDropdown(currContacts["live_with_subject"])}
                       onChange={changeHandler}
                       inputStyles="w-32 text-sm border border-sm border-shadow"
                       className="flex-2 flex"
@@ -620,11 +619,11 @@ export function PopupWindow({
                     labelPrompt="Autopsy Contact"
                     labelStyles="text-sm w-[10rem] pr-3"
                     datalist={Object.values(ENUM_YES_NO)}
-                    defaultValue={Number(currContacts["autopsy_contact"])}
+                    defaultValue={resolveBoolDropdown(currContacts["autopsy_contact"])}
                     onChange={changeHandler}
                     inputStyles="w-32 text-sm border border-sm border-shadow"
                     className="flex"
-                    byID
+                    isBool
                   />
                 )}
               </div>

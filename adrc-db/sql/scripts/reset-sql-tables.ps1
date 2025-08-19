@@ -2,7 +2,8 @@ param(
     [switch]$dump,
     [switch]$skipADRC,
     [switch]$skipTransfer,
-    [switch]$skipTest
+    [switch]$skipTest,
+    [switch]$prodRelease
 )
 
 $exec = "$PSScriptRoot\run-query.ps1 -asAdmin"
@@ -52,6 +53,20 @@ if (-not $skipTransfer) {
             exit 1
         } 
     }
+}
+
+if (-not $prodRelease -and -not $skipTransfer) {
+    Write-Output "`nRunning mock-data inserts..."
+
+    Get-ChildItem "$PSScriptRoot\..\mock-data" -Filter *.sql | Sort-Object Name | ForEach-Object {
+        Write-Output "`n$($_.Name)"
+        Invoke-Expression "$exec -file $($_.FullName)"
+        if ($LASTEXITCODE -eq 1) {
+            exit 1
+        }
+    }
+} else {
+    Write-Output "`nSkipping mock-data inserts (--prodRelease is set)."
 }
 
 if (-not $skipTest) {

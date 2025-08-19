@@ -27,6 +27,7 @@ const emailingListEBlastsOKNoLongViewname = `qry_emailing_list_eblasts_ok_no_lon
 const emailingStaffViewname = `qry_emailing_staff`
 const subjectContactsListViewname = `qry_subjects_contacts_list`
 const nursingLabelViewname = `qry_nursing_label`
+const cgReferralInfo1Viewname = `qry_cg_referral_info1`
 
 var subjectRequiredLabCountQueryByID = fmt.Sprintf(`
 SELECT
@@ -161,10 +162,10 @@ SELECT
 	lp_ccs_extracted,
 	CONCAT('"', notes, '"') AS notes,
 	adrc_visit,
-	lp_CSFID,
+	lp_csfid,
 	lp_analyzed,
-	lp_date_NCRAD_collected,
-	lp_date_NCRAD_sent,
+	lp_date_ncrad_collected,
+	lp_date_ncrad_sent,
 	lp_date_local_lab_sent,
 	lp_date_scheduled,
 	CONCAT('"', protocol_title, '"') AS protocol_title,
@@ -257,6 +258,29 @@ SELECT
 FROM
 	%s
 `, neuroNotEnteredSDSCViewname)
+
+var cgReferralInfo1 = fmt.Sprintf(`
+SELECT 
+	id,
+    adrc_long_id,
+    dob,
+    demographic_sex_at_birth,
+    hispanic,
+    subject_status,
+    demographic_consent_caregiver,
+    initial_contact_date,
+    referral_source_combo,
+    facilitating_program_combo,
+    referring_clinician_name,
+    referral_comments,
+    protocol_id,
+    subject_referred_status_combo,
+    subject_referred_status_reason,
+    subject_referred_status_comment,
+    subject_referred_status_date
+FROM
+	%s
+`, cgReferralInfo1Viewname)
 
 var oldPendingProtocolsQueryByID = fmt.Sprintf(`
 SELECT
@@ -457,6 +481,8 @@ func (client queryClient[T]) ReadAll(dest *[]T, queryType string) error {
 		}
 	case reflect.TypeOf(domain.QryNeuroNotEnteredAtSDSC{}):
 		query = neuroNotEnteredSDSC
+	case reflect.TypeOf(domain.QryCgReferralInfo1{}):
+		query = cgReferralInfo1
 	case reflect.TypeOf(domain.QryOldPendingProtocols{}):
 		query = oldPendingProtocols
 	case reflect.TypeOf(domain.QryEmailingList{}):

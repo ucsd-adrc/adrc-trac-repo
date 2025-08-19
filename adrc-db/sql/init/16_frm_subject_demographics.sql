@@ -1,4 +1,5 @@
 ALTER TABLE adrc.tbl_subject
+ADD COLUMN email_primary VARCHAR(255),
 ADD COLUMN dob DATE,
 ADD COLUMN demographic_sex_at_birth VARCHAR(255),
 ADD COLUMN demographic_gender VARCHAR(255),
@@ -28,7 +29,7 @@ ADD COLUMN agreements_last_reviewed DATE,
 -- ADD COLUMN education_potential                                         VARCHAR(255);
 
 ADD CONSTRAINT tbl_subject_name
-UNIQUE (first_name, middle_name, last_name, dob);
+UNIQUE (first_name, middle_name, last_name, dob, email_primary);
 
 CREATE OR REPLACE FUNCTION adrc.fn_demographic_race_hispanic()
 RETURNS TRIGGER
@@ -43,8 +44,3 @@ BEGIN
     RETURN NEW;
 END;
 $$;
-
-CREATE TRIGGER tgr_demographic_race_hispanic
-BEFORE INSERT OR UPDATE OF demographic_race ON adrc.tbl_subject
-FOR EACH ROW
-EXECUTE FUNCTION adrc.fn_demographic_race_hispanic();

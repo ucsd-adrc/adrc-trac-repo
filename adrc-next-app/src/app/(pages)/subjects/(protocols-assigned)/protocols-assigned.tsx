@@ -1,6 +1,6 @@
 "use client";
 import DataTable from "@/components/ui/DataTable";
-import { useMemo, useEffect, useState, ReactNode } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { ProtocolAssignedColumns } from "@/app/columns";
 import { COMBOS, ENDPOINTS } from "@/app/constants";
 import {
@@ -26,18 +26,33 @@ import { DownloadButton, DownloadButtonProps } from "@/components/ui/DownloadBut
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-export function ADRCButton({ subjectID }: { subjectID: number }) {
+export function ADRCButton({
+  subjectID,
+  adrc_long_id,
+  trigger,
+}: {
+  subjectID: number;
+  adrc_long_id: number;
+  trigger: boolean;
+}) {
   const [subjectIdentifierData, setSubjectIdentifierData, changeHandler] = useChangeHandler<SubjectIdentifierData>(
     DefaultSubjectIdentifierData,
     ENDPOINTS.subject_identifier,
   );
-  let [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [disable, setDisable] = useState(true);
+
+  const closeAndReload = () => {
+    setIsOpen(false);
+    window.location.reload();
+  };
 
   const buttonChangeHandler = (event: React.MouseEvent) => {
     let params = {
       queryBy: (event.target as HTMLButtonElement).id,
     };
     changeHandler(event, params);
+    closeAndReload();
   };
 
   useEffect(() => {
@@ -47,20 +62,18 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
         id: subjectID,
       });
 
+      setDisable(!subjectIdentifierInfo[0].is_enrolled || Boolean(adrc_long_id));
       setSubjectIdentifierData(subjectIdentifierInfo[0]);
     })();
-  }, [setSubjectIdentifierData, subjectID]);
+  }, [setDisable, setSubjectIdentifierData, subjectID, trigger]);
 
   return (
     <div key={subjectIdentifierData.adrc_long_id}>
-      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)}>
+      <button className="btn btn-padding self-end" onClick={() => setIsOpen(true)} disabled={disable}>
         ADRC #
       </button>
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80"
-          onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
-        >
+        <div className="fixed inset-0 z-50 bg-black/80">
           <div className="fixed left-[50%] top-[50%] z-50 flex w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-y-3">
               <div className="align-center relative flex flex-row justify-center">
@@ -70,10 +83,7 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                 <button
                   title="close"
                   className="l-36 absolute right-0 self-start rounded-3xl text-black"
-                  onClick={() => {
-                    setIsOpen(false);
-                    window.location.reload();
-                  }}
+                  onClick={closeAndReload}
                 >
                   {" "}
                   <XMarkIcon className="h-8" />{" "}
@@ -116,12 +126,12 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="not_hispanic"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_non_hispanic_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.non_hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -137,12 +147,12 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="hispanic"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_hispanic_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.hispanic_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -158,12 +168,33 @@ export function ADRCButton({ subjectID }: { subjectID: number }) {
                     <FormField
                       readOnly
                       inputType="number"
-                      labelName="young_onset"
+                      labelName=""
                       labelPrompt=""
                       labelStyles="w-[5rem]"
                       className="w-[5rem] border shadow-sm"
                       inputStyles="w-[4rem]"
-                      defaultValue={subjectIdentifierData.seq_young_onset_adrc_long_id + 1}
+                      defaultValue={subjectIdentifierData.young_onset_adrc_long_id + 1}
+                      disabled={true}
+                    />
+                  </div>
+                  <div className="flex flex-col  items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[12rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="down_syndrome_adrc_long_id"
+                    >
+                      {" "}
+                      Down Syndrome (20000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName=""
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="w-[5rem] border shadow-sm"
+                      inputStyles="w-[4rem]"
+                      defaultValue={subjectIdentifierData.down_syndrome_adrc_long_id + 1}
                       disabled={true}
                     />
                   </div>
@@ -181,6 +212,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
   const params = useMemo(() => ({ queryBy: "subject" }), []);
 
   const [isTableLoaded, setIsTableLoaded] = useState(false);
+  const [trigger, setTrigger] = useState(true);
 
   const tableData = useTableData<ProtoAssignedData>(
     subject_id,
@@ -190,19 +222,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
     setIsTableLoaded,
   );
 
-  const { protocolList } = useData();
-
-  const protocolTitleSearchList = useMemo(
-    () =>
-      protocolList.reduce(
-        (acc: { [key: number]: string }, protocol) => {
-          acc[protocol.id] = protocol.title;
-          return acc;
-        },
-        { 0: "" },
-      ),
-    [protocolList],
-  );
+  const { protocolTitleSearchList } = useData();
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
@@ -229,10 +249,18 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
   });
   const popupParams: {
     togglePopup?: (show: boolean) => void;
-    protocolDropdown: { [key: number]: string };
+    protocolDropdown: Map<number, string>;
     subjectID: number;
     params: { queryBy: string };
-  } = { protocolDropdown: protocolTitleSearchList, subjectID: subject_id, params: params };
+    onSubmitSuccess: () => void;
+  } = {
+    protocolDropdown: protocolTitleSearchList,
+    subjectID: subject_id,
+    params: params,
+    onSubmitSuccess: () => {
+      setTrigger((prev) => !prev);
+    },
+  };
 
   const OLD_PENDING_PROTOCOLS: Partial<Record<"Old Pending Protocols Assigned", DownloadButtonProps<any>>> = {
     "Old Pending Protocols Assigned": {
@@ -263,7 +291,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
                   protocols:
                   <ul className="list-disc pl-8">
                     {missingLabRecordsMap[labType].map((protocol_id) => (
-                      <li key={protocol_id}>{protocolTitleSearchList[protocol_id]}</li>
+                      <li key={protocol_id}>{protocolTitleSearchList.get(protocol_id)}</li>
                     ))}
                   </ul>
                 </Tooltip>
@@ -286,7 +314,7 @@ export function ProtocolsAssigned({ subject_id, currSubject }: { subject_id: num
             })}
           </div>
           <CommunicationsLogButton subjectID={subject_id} />
-          <ADRCButton subjectID={subject_id} />
+          <ADRCButton subjectID={subject_id} adrc_long_id={currSubject.adrc_long_id} trigger={trigger} />
         </div>
       </div>
       <section id="protoAssignTable">

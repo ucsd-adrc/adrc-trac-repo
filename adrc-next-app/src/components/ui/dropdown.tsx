@@ -23,7 +23,7 @@ export default function Dropdown({
   className?: HTMLProps<HTMLElement>["className"];
   labelStyles?: HTMLProps<HTMLElement>["className"];
   inputStyles?: HTMLProps<HTMLElement>["className"];
-  datalist?: { [key: number]: string };
+  datalist?: { [key: number]: string } | Map<number, string>;
   placeholder?: string;
   defaultValue?: null | string | number | readonly string[];
   byID?: boolean;
@@ -33,8 +33,19 @@ export default function Dropdown({
   alertMessage?: string;
   disabled?: boolean;
 }): React.JSX.Element {
-  const updatedValues = byID ? [...Object.keys(datalist), 0] : [...Object.values(datalist), ""];
-  const isValid = isBool ? true : updatedValues.includes(String(defaultValue));
+  const isMap = datalist instanceof Map;
+  const updatedValues = byID
+    ? isMap
+      ? [...Array.from(datalist.keys()), 0]
+      : [...Object.keys(datalist).map(Number), 0]
+    : isMap
+      ? [...Array.from(datalist.values()), 0]
+      : [...Object.values(datalist), ""];
+  const isValid = isBool
+    ? true
+    : byID
+      ? updatedValues.includes(Number(defaultValue))
+      : updatedValues.includes(String(defaultValue));
   const { isReadonlyTab } = useAuthContext();
 
   return (
@@ -61,17 +72,39 @@ export default function Dropdown({
         }
         title={alertCheck ? undefined : alertMessage}
         placeholder={placeholder}
-        value={byID ? Number(defaultValue) : isBool ? (Number(defaultValue) === 1 ? "T" : "F") : defaultValue ?? ""}
+        value={
+          byID
+            ? Number(defaultValue)
+            : isBool
+              ? Number(defaultValue) === 2
+                ? "N"
+                : Number(defaultValue) === 1
+                  ? "T"
+                  : "F"
+              : defaultValue ?? ""
+        }
         onChange={onChange}
       >
         <option selected={!defaultValue} disabled>
           -- please select an option --
         </option>
-        {Object.entries(datalist).map(([id, val], _) => (
-          <option key={id} value={byID ? Number(id) : isBool ? (Number(id) === 1 ? "T" : "F") : val}>
-            {val}
-          </option>
-        ))}
+        {isMap
+          ? Array.from(datalist.entries()).map(([id, val], _) => (
+              <option
+                key={id}
+                value={byID ? Number(id) : isBool ? (Number(id) === 2 ? "N" : Number(id) === 1 ? "T" : "F") : val}
+              >
+                {val}
+              </option>
+            ))
+          : Object.entries(datalist).map(([id, val], _) => (
+              <option
+                key={id}
+                value={byID ? Number(id) : isBool ? (Number(id) === 2 ? "N" : Number(id) === 1 ? "T" : "F") : val}
+              >
+                {val}
+              </option>
+            ))}
         {!Object.values(datalist).includes(defaultValue as string) && (
           <option hidden value={byID ? 0 : defaultValue ?? ""}>
             {defaultValue}

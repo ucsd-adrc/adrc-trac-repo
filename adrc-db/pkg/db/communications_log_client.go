@@ -10,11 +10,11 @@ import (
 
 const communicationsLogTablename = `tbl_communications_log`
 
-const communicationsLogSelectClause = `
+var communicationsLogSelectClause = fmt.Sprintf(`
 SELECT
-	id,
-	protocol_id,
-	subject_id,
+	A.id,
+	A.protocol_id,
+	A.subject_id,
 	contact_date_and_time,
 	documented_by,
 	contacted_by,
@@ -24,11 +24,15 @@ SELECT
 	regarding,
 	outcome,
 	comments,
-	protocol_status
-`
+	B.subject_referred_status_combo AS protocol_status
+FROM %s A
+LEFT JOIN %s B 
+	ON A.protocol_id = B.protocol_id 
+	AND A.subject_id = B.subject_id
+`, communicationsLogTablename, subjectReferredTablename)
 
-var communicationsLogQueryByID = fmt.Sprintf("%s\nFROM %s\nWHERE id = $1\n%s", communicationsLogSelectClause, communicationsLogTablename, orderClause)
-var communicationsLogQueryBySubjectID = fmt.Sprintf("%s\nFROM %s\nWHERE subject_id = $1\n%s", communicationsLogSelectClause, communicationsLogTablename, orderClause)
+var communicationsLogQueryByID = fmt.Sprintf("%s\nWHERE A.id = $1\n%s", communicationsLogSelectClause, orderClause)
+var communicationsLogQueryBySubjectID = fmt.Sprintf("%s\nWHERE A.subject_id = $1\n%s", communicationsLogSelectClause, orderClause)
 
 type communicationsLogClient struct {
 	DBClient domain.DBAccessor

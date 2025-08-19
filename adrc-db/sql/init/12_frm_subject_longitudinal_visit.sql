@@ -4,7 +4,7 @@ ADD COLUMN uds_yr INTEGER,
 ADD COLUMN exam_date DATE,
 ADD COLUMN visit_coordinator INTEGER,
 ADD COLUMN coordinator_location VARCHAR(255),
-ADD COLUMN neuro_date DATE,
+ADD COLUMN neuro_date TIMESTAMP WITH TIME ZONE,
 ADD COLUMN visit_md INTEGER,
 ADD COLUMN md_location VARCHAR(255),
 ADD COLUMN psych_date DATE,
@@ -30,7 +30,7 @@ ADD COLUMN visit_transportation_provided BOOLEAN,
 ADD COLUMN compensation_made VARCHAR(255),
 ADD COLUMN compensation_note VARCHAR(255);
 
-CREATE OR REPLACE FUNCTION adrc.inc_yr_in_study_and_long_import_check()
+CREATE OR REPLACE FUNCTION adrc.fn_inc_yr_in_study_and_long_import_check()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
@@ -65,7 +65,7 @@ BEGIN
         NEW.contact_memory_prob IS NULL AND 
         NEW.contact_memory_prob_onset_yr IS NULL
     ) THEN 
-        NEW.yr_in_study = COALESCE((SELECT MAX(yr_in_study) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+        NEW.yr_in_study = COALESCE((SELECT MAX(yr_in_study) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 1);
     END IF;
     RETURN NEW;
 END;
@@ -74,9 +74,9 @@ $$;
 CREATE TRIGGER tgr_increment_yr_in_study
 BEFORE INSERT ON adrc.tbl_visits
 FOR EACH ROW
-EXECUTE FUNCTION adrc.inc_yr_in_study_and_long_import_check();
+EXECUTE FUNCTION adrc.fn_inc_yr_in_study_and_long_import_check();
 
-CREATE OR REPLACE FUNCTION adrc.increment_uds_yr()
+CREATE OR REPLACE FUNCTION adrc.fn_increment_uds_yr()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
@@ -109,7 +109,7 @@ BEGIN
         NEW.contact_memory_prob IS NULL AND 
         NEW.contact_memory_prob_onset_yr IS NULL
     ) THEN
-        NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 0);
+        NEW.uds_yr = COALESCE((SELECT MAX(uds_yr) + 1 FROM adrc.tbl_visits WHERE NEW.subject_id = subject_id), 1);
     END IF;
     RETURN NEW;
 END;
@@ -118,4 +118,4 @@ $$;
 CREATE TRIGGER tgr_increment_uds_yr
 BEFORE INSERT ON adrc.tbl_visits
 FOR EACH ROW
-EXECUTE FUNCTION adrc.increment_uds_yr();
+EXECUTE FUNCTION adrc.fn_increment_uds_yr();

@@ -74,6 +74,8 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         <View style={styles.row}>
           <Text style={[styles.label, { width: 60, fontStyle: "italic" }]}>ID:</Text>
           <Text style={styles.inputBox}>{data.id}</Text>
+          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>ADRC ID:</Text>
+          <Text style={styles.inputBox}>{data.adrc_long_id}</Text>
           <Text style={[styles.label, { paddingLeft: "10", width: 60 }]}>Initials:</Text>
           <Text style={styles.inputBox}>{data.initials}</Text>
           <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>Age:</Text>

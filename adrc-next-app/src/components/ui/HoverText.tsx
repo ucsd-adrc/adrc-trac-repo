@@ -16,9 +16,9 @@ export default function EntryHover({
   var rect = el.getBoundingClientRect();
   return (
     <>
-      <div className="group relative inline-block" id={id}>
+      <div className="group relative block w-full" id={id}>
         <span
-          className="cursor-pointer"
+          className="block w-full cursor-pointer truncate"
           onMouseMove={() => {
             setIsActive(true);
           }}

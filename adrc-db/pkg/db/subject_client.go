@@ -13,12 +13,16 @@ const recruitmentTableName = `tbl_recruitment`
 
 const subjectSelectClause = `
 	WITH informant_info AS (
-		SELECT
+		SELECT DISTINCT
 			subject_id,
-			CONCAT(first_name, ' ', middle_name, ' ', last_name) AS informant_name
+			FIRST_VALUE(
+				CONCAT(first_name, ' ', middle_name, ' ', last_name)
+			) OVER (
+			 	PARTITION BY subject_id
+				ORDER BY id
+			) AS informant_name
 		FROM adrc.tbl_subject_contacts
 		WHERE contact_type = 'Informant'
-		LIMIT 1
 	)
 	SELECT
 		A.id,
@@ -31,17 +35,20 @@ const subjectSelectClause = `
 		C.subject_referred_status_date AS long_date,
 		COALESCE(A.adrc_long_id, 0) AS adrc_long_id,
 		A.initials,
-		(SELECT informant_name FROM informant_info WHERE subject_id = A.id) AS informant_name
+		D.informant_name,
+		A.dob,
+		A.email_primary
 	FROM adrc.tbl_subject AS A
 	LEFT JOIN adrc.tbl_subject_referred AS B ON A.id = B.subject_id AND B.protocol_id = 346
 	LEFT JOIN adrc.tbl_subject_referred AS C ON A.id = C.subject_id AND C.protocol_id = 55
+	LEFT JOIN informant_info AS D ON A.id = D.subject_id
 `
 
 const subjectOrderByClause = `order by id`
 
 var subjectQueryAll = fmt.Sprintf("%s\n%s", subjectSelectClause, subjectOrderByClause)
-var subjectQueryByID = fmt.Sprintf("%s\nWHERE id = $1\n%s", subjectSelectClause, subjectOrderByClause)
-var subjectQueryLimit = fmt.Sprintf("%s\nWHERE id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectOrderByClause)
+var subjectQueryByID = fmt.Sprintf("%s\nWHERE A.id = $1\n%s", subjectSelectClause, subjectOrderByClause)
+var subjectQueryLimit = fmt.Sprintf("%s\nWHERE A.id > $1\n%s\nLIMIT $2", subjectSelectClause, subjectOrderByClause)
 var subjectQueryCount = fmt.Sprintf(`
 SELECT count(id)
   FROM %s

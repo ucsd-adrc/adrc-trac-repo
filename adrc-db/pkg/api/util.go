@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"reflect"
 	"strconv"
@@ -150,7 +149,7 @@ func InitializeRouteClient[clientAccessor any](psqlClient domain.DBAccessor, cli
 				return
 			}
 
-			log.Printf("InitialiazeRouteClient - Successfully refreshed connection as %s [test mode: %t]", X_aduser, is_test)
+			logger.APILogger.Info("InitializeRouteClient - Successfully refreshed connection", "user", X_aduser, "test mode", is_test)
 			dbContext := context.WithValue(r.Context(), domain.DBConnKey, newConn)
 
 			routeClient := clientConstructor(psqlClient.NewCopyWithContext(dbContext))
@@ -735,6 +734,39 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 		))
 	})
 
+	// Route for endpoint: /subject_lab_skin
+	r.Route(SubjectLabSkinRoute, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.SubjectLabAccessor[domain.SubjectLabSkin]](msClient, db.NewSubjectLabClient[domain.SubjectLabSkin]))
+
+		r.Options("/", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Options("/{id}", func(w http.ResponseWriter, r *http.Request) {})
+
+		r.Get("/", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).GetSubjectLabs,
+		))
+
+		r.Get("/{id}", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).GetSubjectLab,
+		))
+
+		r.Post("/", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).PostSubjectLab,
+		))
+
+		r.Patch("/{id}", withClientHandler[domain.SubjectLabAccessor[domain.SubjectLabSkin]](
+			validate,
+			NewSubjectLabHandler[domain.SubjectLabSkin],
+			(*SubjectLabHandler[domain.SubjectLabSkin]).PatchSubjectLab,
+		))
+	})
+
 	// Route for endpoint: /visits
 	r.Route(VisitsRoute, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.VisitsAccessor](msClient, db.NewVisitsClient))
@@ -1010,6 +1042,17 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			(*queryHandler[domain.QryNeuroNotEnteredAtSDSC]).GetQuery,
 		))
 	})
+
+	r.Route(QueryCgReferralInfo1, func(r chi.Router) {
+		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryCgReferralInfo1]](msClient, db.NewQueryClient[domain.QryCgReferralInfo1]))
+
+		r.With(setQueryType("referrals")).Get("/", withClientHandler[domain.QueryAccessor[domain.QryCgReferralInfo1]](
+			validate,
+			NewQueryHandler[domain.QryCgReferralInfo1],
+			(*queryHandler[domain.QryCgReferralInfo1]).GetQuery,
+		))
+	})
+
 	r.Route(QueryOldPendingProtocols, func(r chi.Router) {
 		r.Use(InitializeRouteClient[domain.QueryAccessor[domain.QryOldPendingProtocols]](msClient, db.NewQueryClient[domain.QryOldPendingProtocols]))
 
@@ -1181,6 +1224,11 @@ func InitializeRouter(msClient domain.DBAccessor, validate *validator.Validate) 
 			NewRedcapRecordsHandler,
 			(*RedcapRecordsHandler).GetAllRedcapRecords,
 		))
+	})
+
+	r.Route(HealthRoute, func(r chi.Router) {
+		healthHandler := NewHealthHandler(msClient, validate)
+		r.Get("/", healthHandler.GetHealth)
 	})
 
 	return r

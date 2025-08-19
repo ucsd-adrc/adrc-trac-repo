@@ -25,6 +25,7 @@ export const ENDPOINTS = {
   subject_lab_lp: `${API_BASE_URL}/subject_lab_lp`,
   subject_lab_pet: `${API_BASE_URL}/subject_lab_pet`,
   subject_lab_pwv: `${API_BASE_URL}/subject_lab_pwv`,
+  subject_lab_skin: `${API_BASE_URL}/subject_lab_skin`,
   contacts: `${API_BASE_URL}/contacts`,
   subject_demographics: `${API_BASE_URL}/subject_demographics`,
   subject_registry: `${API_BASE_URL}/subject_registry`,
@@ -48,6 +49,7 @@ export const ENDPOINTS = {
   Protocol_DWS: `${API_BASE_URL}/subject_referred/dws`,
   subject_identifier: `${API_BASE_URL}/subject_identifier`,
   aduser: `${API_BASE_URL}/aduser`,
+  qry_cg_referral_info1: `${API_BASE_URL}/qry_cg_referral_info1`,
   qry_subject_lab_pet: `${API_BASE_URL}/qry_subject_lab_pet`,
   qry_neuro_not_entered_at_sdsc: `${API_BASE_URL}/qry_neuro_not_entered_at_sdsc`,
   qry_old_pending_protocols: `${API_BASE_URL}/qry_old_pending_protocols`,
@@ -118,6 +120,9 @@ export const COMBOS = {
   outcome_phone: "combo_communications_log_outcome_phone",
   outcome_other: "combo_communications_log_outcome_other",
   referred_reason: "combo_referred_reason",
+  referred_reason_pending: "combo_referred_reason_pending",
+  referred_reason_declined: "combo_referred_reason_declined",
+  referred_reason_excluded: "combo_referred_reason_excluded",
   uds_new_status: "combo_uds_new_status",
 } as const;
 
@@ -432,6 +437,7 @@ export const REPORT_BUTTONS_SUBJECTS = {
   "MRI List": "",
   "PET List": "",
   "Neuros not at SDSC": "",
+  Referrals: "",
 } as const;
 
 export const REPORT_BUTTONS_MAILING = {
@@ -458,3 +464,9 @@ export const REG_CHECKS = {
   moca: "^([12]?\\d|30)$",
   education_level: "^(0|[1-9]\\d*)$",
 };
+
+export enum contactMethodType {
+  other = 0,
+  call = 1,
+  email = 2,
+}

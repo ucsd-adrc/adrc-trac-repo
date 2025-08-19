@@ -124,7 +124,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           <FormField
             inputType="text"
             labelName="naccid"
-            labelPrompt="NAACCR ID"
+            labelPrompt="NACCID ID"
             labelStyles="w-[fit] text-sm pr-3"
             defaultValue={registryData.naccid}
             inputStyles="w-[8rem] text-sm border shadow-sm"
@@ -223,10 +223,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <FormField
             inputType="number"
-            labelName="demographic_study_partner_adrc_long_id"
+            labelName="informant"
             labelPrompt="Study Partner ADRC LONG ID"
             labelStyles="w-fit text-sm pr-3"
-            defaultValue={registryData.demographic_study_partner_adrc_long_id}
+            defaultValue={registryData.informant}
             inputStyles="w-[9rem] text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
@@ -536,7 +536,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               defaultValue={registryData.dod}
               onChange={changeHandler}
               inputStyles="text-sm w-[8rem] border shadow-sm"
-              className="flex flex-1 grid-flow-row flex-row"
+              className="flex grid-flow-row flex-row"
             />
             <Dropdown
               labelName="autopsy"
@@ -546,7 +546,17 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               defaultValue={registryData.autopsy}
               inputStyles="w-[9.3rem] text-clip overflow-hidden border text-sm shadow-sm"
               onChange={changeHandler}
-              className="flex flex-1 grid-flow-row flex-row"
+              className="flex grid-flow-row flex-row"
+            />
+            <FormField
+              inputType="date"
+              labelName="sympathy_card_sent"
+              labelPrompt="Sympathy Card - Date Sent"
+              labelStyles="text-sm pr-3 w-[8rem]"
+              defaultValue={registryData.sympathy_card_sent}
+              onChange={changeHandler}
+              inputStyles="text-sm border shadow-sm"
+              className="flex grid-flow-row flex-row"
             />
           </div>
           <div className="flex flex-1 flex-col gap-3">
@@ -558,7 +568,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               inputStyles="text-sm w-[10rem] border shadow-sm"
               defaultValue={registryData.time_died}
               onChange={changeHandler}
-              className="flex flex-1 grid-flow-row flex-row"
+              className="flex grid-flow-row flex-row"
             />
             <FormField
               inputType="date"
@@ -568,7 +578,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               defaultValue={registryData.autopsy_letter_date_sent}
               inputStyles="text-sm border shadow-sm"
               onChange={changeHandler}
-              className="flex flex-1 grid-flow-row flex-row"
+              className="flex grid-flow-row flex-row"
             />
           </div>
           <div className="flex flex-1 flex-col gap-3">
@@ -581,7 +591,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
               defaultValue={registryData.cause_of_death}
               onBlur={changeHandler}
               onKeyDown={changeHandler}
-              className="flex flex-1 grid-flow-row flex-row"
+              className="flex grid-flow-row flex-row"
             />
             <Dropdown
               labelName="demographic_procedure_agree_body_donation"

@@ -13,7 +13,7 @@ const scoreBblSelectClause = `
 SELECT
 	id,
 	subject_id,
-	yr_in_study,
+	COALESCE(yr_in_study, 0) AS yr_in_study,
 	mmse_date,
 	mmse,
 	moca_date,

@@ -161,14 +161,14 @@ func TestCommunicationsLogHandler_PostCommunicationsLog(t *testing.T) {
 		{
 			name:     "[text upload check] id:3 (contacted_by => something): success",
 			id:       3,
-			payload:  map[string]interface{}{"subject_id": 3, "contacted_by": domain.NewNullString("something")},
+			payload:  map[string]interface{}{"subject_id": 3, "protocol_id": 1, "contacted_by": domain.NewNullString("something")},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},
 		{
 			name:     "[date upload check] id:4 (contact_date => testDate): success",
 			id:       4,
-			payload:  map[string]interface{}{"subject_id": 4, "contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
+			payload:  map[string]interface{}{"subject_id": 4, "protocol_id": 1, "contact_date_and_time": domain.NullDateTime{NullTime: sql.NullTime{Time: testDate, Valid: true}}},
 			expected: map[string]interface{}{},
 			wantErr:  false,
 		},

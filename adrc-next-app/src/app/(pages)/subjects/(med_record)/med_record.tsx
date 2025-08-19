@@ -64,7 +64,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
     // Add more dropdown fields here
   ];
 
-  const ComboTablenames = useMemo(() => [COMBOS.yes_no_med_hx, COMBOS.yes_no_unknown], []);
+  const ComboTablenames = useMemo(() => [COMBOS.yes_no_med_hx, COMBOS.yes_no_unknown, COMBOS.yes_no_maybe], []);
 
   const COMBO_ENUM_MAP = useComboData(ComboTablenames, true);
 
@@ -184,7 +184,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="demographic_procedure_agree_lumbar_puncture_con"
                   labelPrompt="LP Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
                   defaultValue={SubjectMedicalData["demographic_procedure_agree_lumbar_puncture_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
@@ -207,7 +207,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="demographic_procedure_agree_consent_imaging_con"
                   labelPrompt="MRI Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
                   defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"
@@ -230,7 +230,7 @@ export function Medical({ subject_id }: { subject_id: number }) {
                   labelName="demographic_procedure_agree_consent_pet_imaging_con"
                   labelPrompt="PET Contraindications"
                   labelStyles="w-[16rem] text-sm "
-                  datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                  datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
                   defaultValue={SubjectMedicalData["demographic_procedure_agree_consent_pet_imaging_con"]}
                   onChange={changeHandler}
                   inputStyles="w-24 text-clip overflow-hidden text-sm border shadow-sm"

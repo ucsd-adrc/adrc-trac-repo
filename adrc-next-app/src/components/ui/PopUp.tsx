@@ -113,7 +113,7 @@ export function PopUp({
       }
     }
 
-    const request = new Request(`${endpoint}/${rowID && rowID !== 0 ? rowID : ""}`, {
+    const request = new Request(`${endpoint}${rowID && rowID !== 0 ? `/${rowID}` : ""}`, {
       method: rowID ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
@@ -147,6 +147,7 @@ export function PopUp({
         } else {
           setLocalData(rowData);
         }
+        componentParams.onSubmitSuccess?.();
         return `Successful`;
       })
       .catch((err) => {

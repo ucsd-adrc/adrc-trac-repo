@@ -182,6 +182,7 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
     if (initialValue !== newVal) updateLocalData(rowIndex, labelName, newVal);
   }
 
+  const isMap = options instanceof Map;
 
   if (inputType === "select") {
     return (
@@ -198,34 +199,23 @@ export const InputCell = <TData extends RowData & { id: number }, TValue>({
         <option value="" disabled>
           -- please select an option --
         </option>
-        {Object.entries(options!).map(([id, val]) => (
-          <option key={id} value={byID ? Number(id) : val}>
-            {val}
-          </option>
-        ))}
+        {isMap
+          ? Array.from(options.entries()).map(([id, val]) => (
+              <option key={id} value={byID ? Number(id) : val}>
+                {val}
+              </option>
+            ))
+          : Object.entries(options!).map(([id, val]) => (
+              <option key={id} value={byID ? Number(id) : val}>
+                {val}
+              </option>
+            ))}
         {!Object.values(options!).includes(value as string) && (
           <option hidden value={byID ? 0 : (value as string)}>
             {value as string}
           </option>
         )}
       </select>
-    );
-  }
-
-  if (inputType === "textarea") {
-    return (
-      <textarea
-        disabled={disabled}
-        title={labelName + rowIndex}
-        name={labelName}
-        className={
-          inputStyles ??
-          "h-24 w-full resize-none overflow-hidden whitespace-pre-wrap break-words rounded-sm border border-gray-300 px-3 py-2 text-sm"
-        }
-        value={value as string}
-        onChange={localChangeHandler}
-        onBlur={tableStateHandler}
-      />
     );
   }
 

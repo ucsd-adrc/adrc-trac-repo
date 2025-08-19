@@ -103,10 +103,10 @@ type QrySubjectLabLP struct {
 	ADRCVis                  NullInt64  `json:"adrc_visit"`
 	CSFID                    NullString `json:"lp_csfid"`
 	Analyzed                 NullString `json:"lp_analyzed"`
-	DateBioStacCollected     NullString `json:"lp_date_ncrad_collected"`
-	DateBioStacSent          NullString `json:"lp_date_ncrad_sent"`
-	DateLocalLabSent         NullString `json:"lp_date_local_lab_sent"`
-	DateScheduled            NullString `json:"lp_date_scheduled"`
+	DateBioStacCollected     NullDate   `json:"lp_date_ncrad_collected"`
+	DateBioStacSent          NullDate   `json:"lp_date_ncrad_sent"`
+	DateLocalLabSent         NullDate   `json:"lp_date_local_lab_sent"`
+	DateScheduled            NullDate   `json:"lp_date_scheduled"`
 	ProtocolTitle            NullString `json:"protocol_title"`
 	StatusCombo              NullString `json:"subject_referred_status_combo"`
 	StatusDate               NullDate   `json:"subject_referred_status_date"`
@@ -241,6 +241,26 @@ type QryNursingLabel struct {
 	NurseId       NullString `json:"nurse_id"`
 }
 
+type QryCgReferralInfo1 struct {
+	SubjectID                   int64      `json:"id"`
+	AdrcID                      NullInt64  `json:"adrc_long_id"`
+	Dob                         NullString `json:"dob"`
+	DemographicSexAtBirth       NullString `json:"demographic_sex_at_birth"`
+	Hispanic                    NullString `json:"hispanic"`
+	SubjectStatus               NullString `json:"subject_status"`
+	DemographicConsentCareGiver NullString `json:"demographic_consent_caregiver"`
+	InitialContactDate          NullDate   `json:"initial_contact_date"`
+	ReferralSourceCombo         NullString `json:"referral_source_combo"`
+	FacilitatingProgramCombo    NullString `json:"facilitating_program_combo"`
+	ReferringClinicianName      NullString `json:"referring_clinician_name"`
+	ReferralComments            NullString `json:"referral_comments"`
+	ProtocolID                  NullInt64  `json:"protocol_id"`
+	StatusCombo                 NullString `json:"subject_referred_status_combo"`
+	StatusReason                NullString `json:"subject_referred_status_reason"`
+	StatusComment               NullString `json:"subject_referred_status_comment"`
+	StatusDate                  NullDate   `json:"subject_referred_status_date"`
+}
+
 type QueryAccessor[T any] interface {
 	ReadByID(*[]T, int64) error
 	ReadAll(*[]T, string) error
@@ -249,6 +269,13 @@ type QueryAccessor[T any] interface {
 
 func GetQueryRenderer[T any](data []T) render.Renderer {
 	return &getRangeRenderer[T]{
+		Data:           data,
+		HTTPStatusCode: 200,
+	}
+}
+
+func CSVRenderer[T any](data []T) render.Renderer {
+	return &csvRenderer[T]{
 		Data:           data,
 		HTTPStatusCode: 200,
 	}

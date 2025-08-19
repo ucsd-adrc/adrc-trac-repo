@@ -98,7 +98,7 @@ export function ProtocolSubjectColumns({
       header: "Clinical Impression",
     },
     {
-      accessorKey: "dx",
+      accessorKey: "contact_dx",
       header: "ADRC Diagnosis",
       cell: InputCell,
       meta: {
@@ -116,7 +116,10 @@ export function ProtocolSubjectColumns({
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_reason",
@@ -142,24 +145,25 @@ export function ProtocolAssignedColumns({
   combo_referral_src,
   combo_referred_status,
 }: {
-  protocolTitleSearchList: { [key: number]: string };
+  protocolTitleSearchList: Map<number, string>;
 } & ComboEnumMap): ColumnDef<ProtoAssignedData>[] {
   return [
     {
       accessorKey: "protocol_id",
       header: "Protocol",
+      size: 300,
       accessorFn: (row) => {
-        const protocolTitle = protocolTitleSearchList[row.protocol_id ?? 0];
+        const protocolTitle = protocolTitleSearchList.get(row.protocol_id ?? 0) ?? "";
         return protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
       },
       cell: (info) => {
-        const protocolTitle = protocolTitleSearchList[info.row.original.protocol_id ?? 0];
+        const protocolTitle = protocolTitleSearchList.get(info.row.original.protocol_id ?? 0) ?? "";
         const truncatedTitle = protocolTitle?.length > 20 ? `${protocolTitle?.slice(0, 20)}...` : protocolTitle;
         return (
           <>
             <EntryHover
               fullText={protocolTitle}
-              truncatedText={truncatedTitle}
+              truncatedText={protocolTitle}
               id={String(info.row.original.id + "-protocol")}
             />
           </>
@@ -168,9 +172,14 @@ export function ProtocolAssignedColumns({
     },
     {
       accessorKey: "link",
+      size: 20,
       accessorFn: ({ protocol_id }) => `${MAIN_PAGES.Protocols}?id=${protocol_id}`,
       header: "Link to Protocol",
       cell: LinkCell,
+      meta: {
+        inputType: "link",
+        headerStyles: "py-1",
+      },
     },
     {
       accessorKey: "referral_source_combo",
@@ -179,16 +188,23 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "consent_date",
       header: "Consent Date",
-      accessorFn: (row) => formatDate(row.consent_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_date",
       header: "Status Date",
-      accessorFn: (row) => formatDate(row.subject_referred_status_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "subject_referred_status_combo",
       header: "Status",
+      size: 300,
       cell: (info) => {
         const status = info.row.original.subject_referred_status_combo;
         const valid = info.row.original.valid;
@@ -207,14 +223,16 @@ export function ProtocolAssignedColumns({
     {
       accessorKey: "subject_referred_status_comment",
       header: "Status Comment",
-      cell: InputCell,
-      meta: {
-        inputType: "textarea",
-      },
+      size: 300,
     },
     {
       accessorKey: "protocol_key",
       header: "Protocol Participant ID",
+      size: 50,
+      meta: {
+        inputType: "text",
+        headerStyles: "py-1",
+      },
     },
   ];
 }
@@ -275,7 +293,7 @@ export function LabMriColumns({
   combo_scanner_location,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabMriData>[] {
   return [
     {
@@ -353,7 +371,7 @@ export function LabLpColumns({
   combo_yes_no,
   clinician_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
   clinician_list: { [key: number]: string };
 } & ComboEnumMap): ColumnDef<LabLpData>[] {
   return [
@@ -478,7 +496,7 @@ export function LabPetColumns({
   combo_scanner_availability,
   combo_yes_no,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPetData>[] {
   return [
     {
@@ -541,7 +559,7 @@ export function LabPetColumns({
 export function LabPulseColumns({
   protocol_list,
 }: {
-  protocol_list: { [key: number]: string };
+  protocol_list: Map<number, string>;
 } & ComboEnumMap): ColumnDef<LabPwvData>[] {
   return [
     {
@@ -606,15 +624,20 @@ export function VisitsColumns({
     {
       accessorKey: "yr_in_study",
       header: "ADRC Year",
+      accessorFn: (row) => (row.yr_in_study === 0 ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "uds_yr",
       header: "UDS Year",
+      accessorFn: (row) => (row.uds_yr === 0 ? "-" : row.uds_yr),
     },
     {
       accessorKey: "exam_date",
       header: "Coordinator Exam Date",
-      accessorFn: (row) => formatDate(row.exam_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_coordinator",
@@ -630,7 +653,10 @@ export function VisitsColumns({
     {
       accessorKey: "neuro_date",
       header: "Neuro Date",
-      accessorFn: (row) => formatDate(row.neuro_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_md",
@@ -646,7 +672,10 @@ export function VisitsColumns({
     {
       accessorKey: "psych_date",
       header: "Psychometry Date",
-      accessorFn: (row) => formatDate(row.psych_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_psychometrist",
@@ -662,7 +691,10 @@ export function VisitsColumns({
     {
       accessorKey: "biometrics_date",
       header: "Biometrics Date",
-      accessorFn: (row) => formatDate(row.biometrics_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "visit_biometrist",
@@ -674,17 +706,26 @@ export function VisitsColumns({
     {
       accessorKey: "ncrad_date_collected",
       header: "NCRAD Collected",
-      accessorFn: (row) => formatDate(row.ncrad_date_collected),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "ncrad_date_sent",
       header: "NCRAD Sent",
-      accessorFn: (row) => formatDate(row.ncrad_date_sent),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "local_lab_date_sent",
       header: "Local Lab Sent",
-      accessorFn: (row) => formatDate(row.local_lab_date_sent),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "notes",
@@ -693,7 +734,10 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_call_date",
       header: "Diagnosis Call Date",
-      accessorFn: (row) => formatDate(row.diagnosis_call_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "diagnosis_call_clinician",
@@ -706,17 +750,26 @@ export function VisitsColumns({
     {
       accessorKey: "diagnosis_letter_send_date",
       header: "Diagnosis Letter Send Date",
-      accessorFn: (row) => formatDate(row.diagnosis_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "feedback_letter_send_date",
       header: "Feedback Letter Send Date",
-      accessorFn: (row) => formatDate(row.feedback_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "apt_letter_send_date",
       header: "Appointment Letter Send Date",
-      accessorFn: (row) => formatDate(row.apt_letter_send_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "Label",
@@ -761,11 +814,15 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
     {
       accessorKey: "yr_in_study",
       header: "ADRC Visit #",
+      accessorFn: (row) => (!row.yr_in_study ? "-" : row.yr_in_study),
     },
     {
       accessorKey: "visit_date",
       header: "Date",
-      accessorFn: (row) => formatDate(row.visit_date),
+      cell: InputCell,
+      meta: {
+        inputType: "date",
+      },
     },
     {
       accessorKey: "contact_memory_prob",
@@ -909,7 +966,7 @@ export function CognitiveColumns({}: {}): ColumnDef<CognitiveData>[] {
 export function CommunicationsLogColumns({
   protocolTitleSearchList,
 }: {
-  protocolTitleSearchList: { [key: number]: string };
+  protocolTitleSearchList: Map<number, string>;
 }): ColumnDef<CommunicationsLogData>[] {
   return [
     /* The old Communications Log Columns were replaced with the below new fields */
@@ -917,7 +974,7 @@ export function CommunicationsLogColumns({
       accessorKey: "protocol_id",
       header: "Protocol",
       cell: InputCell,
-      accessorFn: ({ protocol_id }) => protocolTitleSearchList[protocol_id],
+      accessorFn: ({ protocol_id }) => protocolTitleSearchList.get(protocol_id),
       meta: {
         inputType: "text",
         inputStyles: "w-28",
@@ -1024,10 +1081,14 @@ export function CommunicationsLogColumns({
     {
       accessorKey: "protocol_status",
       header: "Protocol Status",
-      cell: InputCell,
+      cell: (info) => {
+        const status = info.row.original.protocol_status;
+        return <EntryHover fullText={status} truncatedText={status} id={String(info.row.original.id + "-status")} />;
+      },
       meta: {
         inputType: "text",
-        inputStyles: "w-28",
+        inputStyles: "w-60",
+        headerStyles: "whitespace-nowrap py-1 px-16",
       },
     },
   ];

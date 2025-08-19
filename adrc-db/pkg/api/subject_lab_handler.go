@@ -16,15 +16,16 @@ const SubjectLabMriRoute = "/subject_lab_mri"
 const SubjectLabLpRoute = "/subject_lab_lp"
 const SubjectLabPetRoute = "/subject_lab_pet"
 const SubjectLabPwvRoute = "/subject_lab_pwv"
+const SubjectLabSkinRoute = "/subject_lab_skin"
 const subjectLabIdUrlParam = "id"
 
-type SubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv] struct {
+type SubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv | domain.SubjectLabSkin] struct {
 	SubjectLabClient domain.SubjectLabAccessor[T]
 	validate         *validator.Validate
 }
 
 // Constructs SubjectCognitiveHandler, passing in client for db interaction.
-func NewSubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv](SubjectLabClient domain.SubjectLabAccessor[T], v *validator.Validate) *SubjectLabHandler[T] {
+func NewSubjectLabHandler[T domain.SubjectLabMri | domain.SubjectLabLp | domain.SubjectLabPet | domain.SubjectLabPwv | domain.SubjectLabSkin](SubjectLabClient domain.SubjectLabAccessor[T], v *validator.Validate) *SubjectLabHandler[T] {
 	return &SubjectLabHandler[T]{
 		SubjectLabClient: SubjectLabClient,
 		validate:         v,
