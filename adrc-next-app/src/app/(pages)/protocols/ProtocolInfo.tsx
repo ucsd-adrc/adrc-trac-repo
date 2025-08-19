@@ -14,7 +14,7 @@ import {
   CHECK_OPTIONS_PROCEDURES_MAP_MRI,
 } from "@/app/constants";
 import { useEffect, useMemo } from "react";
-import { getDataByID, getClinicianName } from "@/lib/functions";
+import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import { DefaultProtocolInfoData, ProtocolInfoData, StaffData } from "@/lib/types";
 import { useData } from "@/contexts/DataContext";
@@ -39,21 +39,7 @@ export function ProtocolInfo({ protocolId }: { protocolId: number }) {
     })();
   }, [protocolId, setProtocolInfoData]);
 
-  const { staffList } = useData();
-  const staffSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.last_name)
-        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, staff) => {
-            acc[staff.id] = getClinicianName(staff);
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [staffList],
-  );
+  const { staffSearchList } = useData();
 
   const ComboTablenames = useMemo(() => [COMBOS.funding_src, COMBOS.scanner_type, COMBOS.scanner_location], []);
 

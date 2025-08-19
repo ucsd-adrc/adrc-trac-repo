@@ -10,7 +10,7 @@ import { MedRecordData } from "@/lib/types";
 export const RecruitmentPopUp: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: MedRecordData;
-  clinicianDropdown: { [key: number]: string };
+  clinicianDropdown: Map<number, string>;
 }> = ({ changeHandler, rowData, clinicianDropdown }) => {
   const comboTableNames = useMemo(
     () => [COMBOS.scanner_availability, COMBOS.scanner_type, COMBOS.scanner_location, COMBOS.yes_no],

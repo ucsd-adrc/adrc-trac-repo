@@ -15,8 +15,8 @@ export const ProtocolSubjectsPopUp: React.FC<{
   rowID?: Number;
   subjectList: SubjectData[];
   protocolID: number;
-  staffList: { [key: number]: string };
-  promotorasStaffList: { [key: number]: string };
+  staffList: Map<number, string>;
+  promotorasStaffList: Map<number, string>;
 }> = ({ changeHandler, rowData, subjectDropdown, rowID, subjectList, protocolID, staffList, promotorasStaffList }) => {
   const { participantData } = useParticipant();
   const { subjectSelected } = usePopupContext();
