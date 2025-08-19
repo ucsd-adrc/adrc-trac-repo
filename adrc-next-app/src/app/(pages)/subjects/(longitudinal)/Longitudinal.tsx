@@ -44,33 +44,6 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
     [staffList],
   );
 
-  // const clinicianIdSearchList = useMemo(
-  //   () => {
-  //     const map = new Map<number, string>();
-  //     map.set(0, "");
-  //     const filteredList = staffList
-  //       .filter((staff) => staff.is_active)
-  //       .map(getRefClinicianIdName)
-  //       .sort((a, b) => (a.name >= b.name ? 1 : -1));
-  //     for (const clinician of filteredList) {
-  //       map.set(clinician.id, clinician.name);
-  //     }
-  //     return map;
-  //   },
-  //   // staffList
-  //   //   .filter((staff) => staff.is_active)
-  //   //   .map(getRefClinicianIdName)
-  //   //   .sort((a, b) => (a.name >= b.name ? 1 : -1))
-  //   //   .reduce(
-  //   //     (acc: { [key: number]: string }, clinician) => {
-  //   //       acc[clinician.id] = clinician.name;
-  //   //       return acc;
-  //   //     },
-  //   //     { 0: "" },
-  //   //   ),
-  //   [staffList],
-  // );
-
   const params = useMemo(() => ({ queryBy: "subject" }), []);
   const [isTableLoaded, setIsTableLoaded] = useState(false);
 
