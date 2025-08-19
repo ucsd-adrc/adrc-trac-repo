@@ -611,7 +611,7 @@ export function VisitsColumns({
   combo_md_location,
   combo_psych_location,
 }: {
-  clinicianSearchList: { [key: number]: string };
+  clinicianSearchList: Map<number, string>;
   combo_yes_no_na: string[];
   combo_yes_no_maybe: string[];
   combo_feedback_letter_sent: string[];
@@ -643,7 +643,7 @@ export function VisitsColumns({
       accessorKey: "visit_coordinator",
       header: "Coordinator",
       accessorFn: (row) => {
-        return clinicianSearchList[row.visit_coordinator];
+        return clinicianSearchList.get(row.visit_coordinator);
       },
     },
     {
@@ -662,7 +662,7 @@ export function VisitsColumns({
       accessorKey: "visit_md",
       header: "MD Name",
       accessorFn: (row) => {
-        return clinicianSearchList[row.visit_md];
+        return clinicianSearchList.get(row.visit_md);
       },
     },
     {
@@ -681,7 +681,7 @@ export function VisitsColumns({
       accessorKey: "visit_psychometrist",
       header: "Psychometrist",
       accessorFn: (row) => {
-        return clinicianSearchList[row.visit_psychometrist];
+        return clinicianSearchList.get(row.visit_psychometrist);
       },
     },
     {
@@ -700,7 +700,7 @@ export function VisitsColumns({
       accessorKey: "visit_biometrist",
       header: "Biometrist",
       accessorFn: (row) => {
-        return clinicianSearchList[row.visit_biometrist];
+        return clinicianSearchList.get(row.visit_biometrist);
       },
     },
     {
