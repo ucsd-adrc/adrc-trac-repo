@@ -53,20 +53,17 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
 
   const downloadName = `protocol_participants_${protocol_id}`;
 
-  const promotorasStaffSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.is_promatora)
-        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, staff) => {
-            acc[staff.id] = getClinicianName(staff);
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [staffList],
-  );
+  const promotorasStaffSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    const filteredList = staffList
+      .filter((staff) => staff.is_promatora)
+      .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1));
+    for (const clinician of filteredList) {
+      map.set(clinician.id, getClinicianName(clinician));
+    }
+    return map;
+  }, [staffList]);
 
   const comboTableNames = useMemo(() => [COMBOS.referral_src, COMBOS.subject_referred_status], []);
   const ENUM_COMBOS = useComboData(comboTableNames);
@@ -96,7 +93,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     subjectDropdown: { [key: number]: string };
     protocolID: number;
     staffList: Map<number, string>;
-    promotorasStaffList: { [Key: number]: string };
+    promotorasStaffList: Map<number, string>;
     params: { queryBy: string };
   } = {
     subjectDropdown: subjectSearchList,
