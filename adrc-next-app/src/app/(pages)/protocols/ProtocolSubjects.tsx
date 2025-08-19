@@ -28,7 +28,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
 
   const { protocolId, setProtocolId } = useProtocolContext();
   const { openPopup, subjectSelected } = usePopupContext();
-  const { setSubjectList, subjectList, staffList } = useData();
+  const { setSubjectList, subjectList, staffList, staffSearchList } = useData();
 
   useEffect(() => {
     setProtocolId(protocol_id);
@@ -52,21 +52,6 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
   );
 
   const downloadName = `protocol_participants_${protocol_id}`;
-
-  const staffSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.last_name)
-        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, staff) => {
-            acc[staff.id] = getClinicianName(staff);
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [staffList],
-  );
 
   const promotorasStaffSearchList = useMemo(
     () =>
@@ -110,7 +95,7 @@ export function ProtocolSubjects({ protocol_id, currProtocol }: { protocol_id: n
     togglePopup?: (show: boolean) => void;
     subjectDropdown: { [key: number]: string };
     protocolID: number;
-    staffList: { [key: number]: string };
+    staffList: Map<number, string>;
     promotorasStaffList: { [Key: number]: string };
     params: { queryBy: string };
   } = {

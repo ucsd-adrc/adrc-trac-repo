@@ -1,6 +1,6 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect, Dispatch, SetStateAction, useMemo } from "react";
-import { getData, getRefClinicianIdName } from "@/lib/functions"; // Adjust the import path as necessary
+import { getData, getRefClinicianIdName, getClinicianName } from "@/lib/functions"; // Adjust the import path as necessary
 import { ENDPOINTS } from "@/app/constants";
 import {
   StaffData,
@@ -22,6 +22,7 @@ interface DataContextType {
   addProtocol: (protocol: ProtocolData) => void;
   protocolTitleSearchList: Map<number, string>;
   clinicianIdSearchList: Map<number, string>;
+  staffSearchList: Map<number, string>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -83,6 +84,18 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return map;
   }, [staffList]);
 
+  const staffSearchList = useMemo(() => {
+    const map = new Map<number, string>();
+    map.set(0, "");
+    const filteredList = staffList
+      .filter((staff) => staff.last_name)
+      .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1));
+    for (const clinician of filteredList) {
+      map.set(clinician.id, getClinicianName(clinician));
+    }
+    return map;
+  }, [staffList]);
+
   return (
     <DataContext.Provider
       value={{
@@ -95,6 +108,7 @@ export const DataContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
         addProtocol,
         protocolTitleSearchList,
         clinicianIdSearchList,
+        staffSearchList,
       }}
     >
       {children}
