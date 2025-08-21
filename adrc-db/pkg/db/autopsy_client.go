@@ -31,11 +31,31 @@ SELECT
 	contact.last_name                    AS contact_last_name,
 	contact.contact_type,
 	contact.relationship_with_subject,
-	contact.mailing_address_street1,
-	contact.mailing_address_street2,
-	contact.mailing_address_city,
-	contact.mailing_address_state,
-	contact.mailing_address_zip
+	CASE 
+		WHEN contact.has_different_mailing_address 
+		THEN contact.mailing_address_street1
+		ELSE contact.address_street1
+	END AS mailing_address_street1,
+	CASE
+		WHEN contact.has_different_mailing_address
+		THEN contact.mailing_address_street2
+		ELSE contact.address_street2
+	END AS mailing_address_street2,
+	CASE
+		WHEN contact.has_different_mailing_address
+		THEN contact.mailing_address_city
+		ELSE contact.address_city
+	END AS mailing_address_city, 
+	CASE
+		WHEN contact.has_different_mailing_address
+		THEN contact.mailing_address_state
+		ELSE contact.address_state
+	END AS mailing_address_state, 
+	CASE
+		WHEN contact.has_different_mailing_address
+		THEN contact.mailing_address_zip
+		ELSE contact.address_zip
+	END AS mailing_address_zip
 FROM        %s AS subject
 LEFT JOIN   %s AS contact ON subject.id = contact.subject_id
 WHERE
