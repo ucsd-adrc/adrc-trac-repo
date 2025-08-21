@@ -52,7 +52,7 @@ export function Recruitments({ subjectID }: { subjectID: number }) {
     setIsTableLoaded,
   );
 
-  const { staffList } = useData();
+  const { staffList, clinicianIdSearchList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>
@@ -64,26 +64,11 @@ export function Recruitments({ subjectID }: { subjectID: number }) {
   );
 
   // for temp popup
-  const clinicianIdSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.is_active)
-        .map(getRefClinicianIdName)
-        .sort((a, b) => (a.name >= b.name ? 1 : -1))
-        .reduce(
-          (acc: { [key: number]: string }, clinician) => {
-            acc[clinician.id] = clinician.name;
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [staffList],
-  );
 
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     subjectID: number;
-    clinicianDropdown: { [key: number]: string };
+    clinicianDropdown: Map<number, string>;
     params: { queryBy: string };
   } = { subjectID: subjectID, clinicianDropdown: clinicianIdSearchList, params: params };
   const communicationsLogBtn = <CommunicationsLogButton subjectID={subjectID} />;

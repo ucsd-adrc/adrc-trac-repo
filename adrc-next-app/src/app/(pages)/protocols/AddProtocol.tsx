@@ -4,7 +4,6 @@ import { useRouter, usePathname } from "next/navigation";
 
 import { ENDPOINTS, COMBOS } from "@/app/constants";
 import { useData } from "@/contexts/DataContext";
-import { getClinicianName } from "@/lib/functions";
 import Dropdown from "@/components/ui/dropdown";
 import { DefaultProtocolData, ProtocolData } from "@/lib/types";
 import { useComboData } from "@/lib/hooks";
@@ -14,9 +13,7 @@ import { toast } from "sonner";
 
 export default function AddProtocol() {
   const router = useRouter();
-  const { staffList } = useData();
-  const { addProtocol } = useData();
-  const { setProtocolList } = useData();
+  const { addProtocol, setProtocolList, staffSearchList } = useData();
   const pathname = usePathname();
 
   const [protocolData, setProtocolData] = useState<ProtocolData>(DefaultProtocolData);
@@ -25,21 +22,6 @@ export default function AddProtocol() {
   useEffect(() => {
     setLoading(false);
   }, [pathname]);
-
-  const staffSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.last_name)
-        .sort((a, b) => (getClinicianName(a) < getClinicianName(b) ? -1 : 1))
-        .reduce(
-          (acc: { [key: number]: string }, staff) => {
-            acc[staff.id] = getClinicianName(staff);
-            return acc;
-          },
-          { 0: "" },
-        ),
-    [staffList],
-  );
 
   const comboTableNames = useMemo(() => [COMBOS.protocol_status], []);
   const COMBO_ENUM_MAP = useComboData(comboTableNames, true);
