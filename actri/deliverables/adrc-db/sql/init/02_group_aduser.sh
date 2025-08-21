@@ -34,7 +34,7 @@ GRANT group_aduser_postgres TO kportillo;
 GRANT group_aduser_postgres TO isduran;
 
 INSERT INTO adrc.tbl_aduser (aduser, auth_level, postgres_username)
-VALUES 
+VALUES
     ('l1ong', 'admin', 'l1ong'),
     ('sjhargrave', 'admin', 'sjhargrave'),
     ('cgigliotti', 'admin', 'cgigliotti'),
@@ -54,6 +54,22 @@ VALUES
     ('ttruscott', 'staff', 'ttruscott'),
     ('bsescobedo', 'staff', 'bsescobedo'),
     ('kportillo', 'staff', 'kportillo'),
-    ('isduran', 'staff', 'isduran');
-
+    ('isduran', 'staff', 'isduran'),
+    ('nferng','staff','nferng'),
+    ('anjali','staff','anjali'),
+    ('mim080','staff','mim080'),
+    ('sar028','staff','sar028'),
+    ('haiyer','staff','haiyer'),
+    ('jbrewer','staff','jbrewer'),
+    ('knissinen','staff','knissinen'),
+    ('dsalmon','staff','dsalmon'),
+    ('dgalasko','staff','dgalasko'),
+    ('eareed','staff','eareed'),
+    ('gleger','staff','gleger'),
+    ('gpeavy','staff','gpeavy'),
+    ('jschlachetzki','staff','jschlachetzki'),
+    ('amorlettparedes','staff','amorlettparedes'),
+    ('sjerkins','staff','sjerkins'),
+    ('nkemmotsu','staff','nkemmotsu'),
+    ('kchhugani','staff','kchhugani');
 EOSQL
