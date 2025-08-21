@@ -9,7 +9,7 @@ import React from "react";
 export const PopupWindow: React.FC<{
   changeHandler: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent) => void;
   rowData: CognitiveData;
-  clinicianDropdown: { [key: number]: string };
+  clinicianDropdown: Map<number, string>;
   protocolDropdown: Map<number, string>;
   rowID?: Number;
 }> = ({ changeHandler, rowData, clinicianDropdown, protocolDropdown }) => {

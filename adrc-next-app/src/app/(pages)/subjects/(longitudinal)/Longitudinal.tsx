@@ -33,7 +33,7 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
     })();
   }, [setSubjectLongitudinal, subjectID]);
 
-  const { staffList } = useData();
+  const { staffList, clinicianIdSearchList } = useData();
 
   const clinicianSearchList = useMemo(
     () =>
@@ -41,22 +41,6 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
         .filter((staff) => staff.is_active)
         .map(getRefClinicianName)
         .sort(),
-    [staffList],
-  );
-
-  const clinicianIdSearchList = useMemo(
-    () =>
-      staffList
-        .filter((staff) => staff.is_active)
-        .map(getRefClinicianIdName)
-        .sort((a, b) => (a.name >= b.name ? 1 : -1))
-        .reduce(
-          (acc: { [key: number]: string }, clinician) => {
-            acc[clinician.id] = clinician.name;
-            return acc;
-          },
-          { 0: "" },
-        ),
     [staffList],
   );
 
@@ -96,7 +80,7 @@ export function Longitudinal({ subjectID }: { subjectID: number }) {
   const popupParams: {
     togglePopup?: (show: boolean) => void;
     setLocalData?: (rowData: VisitsData) => void;
-    clinicianDropdown: { [key: number]: string };
+    clinicianDropdown: Map<number, string>;
     subjectID: number;
     params: { queryBy: string };
   } = { clinicianDropdown: clinicianIdSearchList, subjectID: subjectID, params: params };

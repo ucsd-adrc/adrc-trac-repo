@@ -490,12 +490,17 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 
 		// Prepare ParticipateOos status
 		informantInfoProcNotesStatus.ProtocolID = domain.NewNullInt64(55)
-		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.Status.String == "" || dbRecord.Status.String == "Participant DECLINED") {
+		if (slices.Contains([]string{"Yes", "Maybe", ""}, record.ParticipateOos.String)) && (dbRecord.ParticipateOos.String == "" || dbRecord.ParticipateOos.String == "Participant DECLINED") {
 			informantInfoProcNotesStatus.Status = domain.NewNullString("PENDING")
 		} else if record.ParticipateOos.String == "No" {
 			informantInfoProcNotesStatus.Status = domain.NewNullString("Participant DECLINED")
 		}
 		informantInfoProcNotesStatus.ReferralSource = record.ReferralSource
+
+		// Prepare Informant's include_in_email_blasts (Blank unless study partner and partner_email provided)
+		if slices.Contains([]string{"", "No", "Unknown"}, record.StudyPartner.String) || record.PartnerEmail.String == "" {
+			informantInfoProcNotesStatus.PartnerEmailConsent = domain.NullBool{}
+		}
 
 		// Insert Informant contacts info and procedure notes into db
 		_, err = ProcessMultiTableInsertTxNoCommit(*tx, informantInfoProcNotesStatus, map[string][][]string{
@@ -553,6 +558,11 @@ func (client redcapRecordsClient) InsertRegistryRecords(redcapRecords []domain.R
 		// Prepare referral_source_combo value
 		if record.ReferralSource.String == "Other (specify)" {
 			record.ReferralComment = domain.NewNullString(record.ReferralSourceOther.String + "; " + dbRecord.ReferralComment.String)
+		}
+
+		// If referral_source_combo is NOT the family value, set referral_is_nonprof_combo to NO
+		if record.ReferralSource.String != "Friend or Family Member" {
+			record.ReferralSourceNonProf = domain.NewNullString("No")
 		}
 
 		// Insert record into redcap table

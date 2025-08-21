@@ -98,7 +98,7 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
           </View>
 
           <View style={styles.row}>
-            <Text style={styles.firstLabel}>Registry ID:</Text>
+            <Text style={styles.firstLabel}>ADRC Long ID:</Text>
             <Text style={[styles.inputBox]}>{data.adrc_long_id}</Text>
           </View>
 
@@ -169,7 +169,7 @@ export default function AutopsyReport({ data }: { data: AutopsyReportData }) {
           <View style={styles.row}>
             <Text style={styles.firstLabel}>Notes:</Text>
             <Text style={styles.inputBox}>
-              {`${data.patient_type} ${data.patient_type_notes} ${data.mortuary_plans}`}
+              {data.death_autopsy_notes}
             </Text>
           </View>
         </View>
