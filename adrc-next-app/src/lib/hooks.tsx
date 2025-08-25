@@ -329,9 +329,15 @@ export function useIndexState<Data extends { id: number }>(
   const [index, setIndex] = useState(initIndex);
 
   const setIndexState: Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
+    const params = new URLSearchParams(window.location.search);
     const id = dataList[value.valueOf() as number].id;
-    searchParams.set("id", String(id));
-    router.push(`?${searchParams.toString()}`);
+    params.set("id", String(id));
+
+    const newUrl = `?${params.toString()}`;
+    window.history.pushState({}, "", newUrl);
+
+    router.replace(newUrl, { scroll: false });
+
     setIndex(value);
   };
 
