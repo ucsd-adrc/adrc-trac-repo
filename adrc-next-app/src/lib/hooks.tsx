@@ -358,6 +358,24 @@ export function useTabState(
   const initialTab = urlTab && allowedTabs.includes(urlTab) ? urlTab : defaultTab;
   const [tab, setTab] = useState(initialTab);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const newTab = params.get("tab");
+      if (!newTab) {
+        setTab(defaultTab);
+      } else if (allowedTabs.includes(newTab)) {
+        setTab(newTab);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [allowedTabs, defaultTab]);
+
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
     const params = new URLSearchParams(window.location.search);
     params.set("tab", reloadTab ? reloadTab : String(value));
