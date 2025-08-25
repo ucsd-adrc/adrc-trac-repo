@@ -359,11 +359,18 @@ export function useTabState(
   const [tab, setTab] = useState(initialTab);
 
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", reloadTab ? reloadTab : String(value));
-    router.push(`?${searchParams.toString()}`);
+    const params = new URLSearchParams(window.location.search);
+    params.set("tab", reloadTab ? reloadTab : String(value));
+
+    const newUrl = `?${params.toString()}`;
+    window.history.pushState({}, "", newUrl);
+
+    router.replace(newUrl, { scroll: false });
+
     setTab(value);
   };
 
+  // return [currTab, setCurrTab];
   return [tab, setTabState];
 }
 
