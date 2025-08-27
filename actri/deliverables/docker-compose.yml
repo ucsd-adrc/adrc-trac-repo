@@ -37,7 +37,7 @@ services:
 
   api:
     container_name: "adrc-api"
-    image: actri-adrc-api:0.55.0
+    image: actri-adrc-api:0.56.0
     ports:
       - "${APP_PORT}:${APP_PORT}"
     depends_on:
@@ -55,7 +55,7 @@ services:
       POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
       REDCAP_API_BASE_URL: ${REDCAP_API_BASE_URL}
       REDCAP_REGISTRY_API_TOKEN: ${REDCAP_REGISTRY_API_TOKEN}
-      REDCAP_SCREENING_API_TOKEN: ${REDCAP_SCREENING_API_TOKEN}
+      REDCAP_INGESTION_START_DATE: ${REDCAP_INGESTION_START_DATE}
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
       interval: 10s
@@ -64,7 +64,7 @@ services:
 
   web:
     container_name: "adrc-web"
-    image: actri-adrc-web:0.55.0
+    image: actri-adrc-web:0.56.0
     environment:
       SERVER_SIDE_FETCH_URL: "http://api:8080"
     ports:
