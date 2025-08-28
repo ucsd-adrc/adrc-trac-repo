@@ -198,6 +198,27 @@ export function ADRCButton({
                       disabled={true}
                     />
                   </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <button
+                      className="btn btn-padding max-w-[10rem] self-end"
+                      onClick={buttonChangeHandler}
+                      id="autopsy_only_adrc_long_id"
+                    >
+                      {" "}
+                      Autospy Only (9000&apos;s)
+                    </button>
+                    <FormField
+                      readOnly
+                      inputType="number"
+                      labelName=""
+                      labelPrompt=""
+                      labelStyles="w-[5rem]"
+                      className="w-[5rem] border shadow-sm"
+                      inputStyles="w-[4rem]"
+                      defaultValue={subjectIdentifierData.autopsy_only_adrc_long_id + 1}
+                      disabled={true}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

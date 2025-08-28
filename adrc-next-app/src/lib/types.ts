@@ -1102,6 +1102,7 @@ export const DefaultSubjectIdentifierData = {
   hispanic_adrc_long_id: 0,
   young_onset_adrc_long_id: 0,
   down_syndrome_adrc_long_id: 0,
+  autopsy_only_adrc_long_id: 0,
   is_enrolled: true,
 };
 export type SubjectIdentifierData = typeof DefaultSubjectIdentifierData;
