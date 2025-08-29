@@ -216,6 +216,12 @@ export function PopupWindow({
       <div className="flex w-full">
         {reload && (
           <div className="z-0 -mt-1 w-fit flex-1 flex-col flex-wrap space-y-6 rounded-md border border-black bg-white p-4 lg:flex">
+            {state === "Autopsy Contact" && (
+              <div className="flex flex-row rounded-md border border-2 border-blue-800 bg-blue-100 p-4 text-blue-800">
+                <span className="mr-1 font-bold">NOTE:</span> Informant is marked as Autopsy Contact and will be used in
+                the Autopsy Report, not this entry.
+              </div>
+            )}
             <div className="flex flex-row flex-wrap">
               <div className="w-[7rem] text-sm">Contact Type</div>
               <div className="flex flex-1 flex-row flex-wrap gap-5">
@@ -613,7 +619,7 @@ export function PopupWindow({
                   alertCheck={currContacts.valid}
                   alertMessage="Must have at least one 'Yes' among 'Participant' and 'Informant'"
                 />
-                {(state === "Informant" || state === "Autopsy Contact") && (
+                {state === "Informant" && (
                   <Dropdown
                     labelName="autopsy_contact"
                     labelPrompt="Autopsy Contact"
