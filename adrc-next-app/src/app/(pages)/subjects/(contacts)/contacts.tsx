@@ -26,12 +26,15 @@ import {
 import { getDataByID, resolveBoolDropdown } from "@/lib/functions";
 import { useChangeHandler, useComboData, useCustomComboData } from "@/lib/hooks";
 import { useModal } from "@/contexts/ModalContext";
+import { useAuthContext } from "@/app/contexts";
 
 export function Contacts({ subjectID }: { subjectID: number }) {
   const [contactType, setContactType] = useState("Participant");
   const prevContactType = useRef<string>("Participant");
   const firstUpdate = useRef<boolean>(true);
   const [reload, setReload] = useState(true);
+  const { setIsReadonlyTab } = useAuthContext();
+  const [notificationActive, setNotificationActive] = useState(false);
   const contacts = useRef<{ [key: string]: ContactsData }>({
     Participant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Subject" },
     Informant: { ...DefaultContactsData, subject_id: subjectID, contact_type: "Informant" },
@@ -94,6 +97,16 @@ export function Contacts({ subjectID }: { subjectID: number }) {
     firstUpdate.current = false;
   }, [contactType]);
 
+  useEffect(() => {
+    if (contactType === "Autopsy Contact" && contacts.current.Informant.autopsy_contact === true) {
+      setIsReadonlyTab(true);
+      setNotificationActive(true);
+    } else {
+      setIsReadonlyTab(false);
+      setNotificationActive(false);
+    }
+  }, [contactType, setIsReadonlyTab]);
+
   const CONTACT_TABS = {
     Participant: () => (
       <PopupWindow
@@ -123,6 +136,7 @@ export function Contacts({ subjectID }: { subjectID: number }) {
         state={"Autopsy Contact"}
         currContacts={contactsData}
         changeHandler={changeHandler}
+        notificationActive={notificationActive}
       />
     ),
   } as const;
@@ -152,6 +166,7 @@ export function PopupWindow({
   currContacts,
   state,
   changeHandler,
+  notificationActive = false,
 }: {
   SetReload: (rload: boolean) => void;
   subjectID: number;
@@ -159,6 +174,7 @@ export function PopupWindow({
   currContacts: ContactsData;
   state: string;
   changeHandler?: (event: React.KeyboardEvent | React.FocusEvent | React.ChangeEvent, params?: any) => void;
+  notificationActive?: boolean;
 }) {
   useEffect(() => {
     (async () => {
@@ -216,7 +232,7 @@ export function PopupWindow({
       <div className="flex w-full">
         {reload && (
           <div className="z-0 -mt-1 w-fit flex-1 flex-col flex-wrap space-y-6 rounded-md border border-black bg-white p-4 lg:flex">
-            {state === "Autopsy Contact" && (
+            {notificationActive && (
               <div className="flex flex-row rounded-md border border-2 border-blue-800 bg-blue-100 p-4 text-blue-800">
                 <span className="mr-1 font-bold">NOTE:</span> Informant is marked as Autopsy Contact and will be used in
                 the Autopsy Report, not this entry.
