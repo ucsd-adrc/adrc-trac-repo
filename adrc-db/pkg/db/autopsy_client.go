@@ -60,14 +60,17 @@ FROM        %s AS subject
 LEFT JOIN   %s AS contact ON subject.id = contact.subject_id
 WHERE
 	(
-		contact_type = 'Informant' OR
-		contact_type = 'Next of Kin'
-	) AND
-	autopsy_contact AND
-	subject_id = $1
+		(contact_type = 'Informant' AND autopsy_contact) 
+		OR contact_type = 'Next of Kin'
+	)
+	AND subject_id = $1
 ORDER BY
+	CASE
+		WHEN contact_type = 'Informant' THEN 0 
+		ELSE 1
+	END,
 	subject.id,
-	contact_type DESC;
+	contact_type;
 `, subjectTablename, contactsTablename)
 
 type autopsyClient struct {
