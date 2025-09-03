@@ -1,7 +1,7 @@
 import { ENDPOINTS } from "@/app/constants";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { redirect, useRouter, useSearchParams } from "next/navigation";
 import { getDataByID, parseEvent } from "./functions";
 import {
   ComboData,
@@ -325,13 +325,45 @@ export function useIndexState<Data extends { id: number }>(
   dataList: Data[],
 ): [number, Dispatch<SetStateAction<number>>] {
   const router = useRouter();
-  const searchParams = new URLSearchParams(useSearchParams().toString());
   const [index, setIndex] = useState(initIndex);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const newId = params.get("id");
+
+      // Avoid unnecessary expensive index lookups
+      if (dataList[index].id === Number(newId)) {
+        return;
+      }
+
+      const foundIndex = dataList.findIndex((item) => item.id === Number(newId));
+      if (foundIndex === -1) {
+        // If no matching ID is found, redirect to landing page
+        redirect("/");
+      } else if (foundIndex !== index) {
+        // Otherwise, jump to the selected id (by index)
+        setIndex(foundIndex);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [dataList, index]);
+
   const setIndexState: Dispatch<SetStateAction<number>> = (value: SetStateAction<number>) => {
+    const params = new URLSearchParams(window.location.search);
     const id = dataList[value.valueOf() as number].id;
-    searchParams.set("id", String(id));
-    router.push(`?${searchParams.toString()}`);
+    params.set("id", String(id));
+
+    const newUrl = `?${params.toString()}`;
+    window.history.pushState({}, "", newUrl);
+
+    router.replace(newUrl, { scroll: false });
+
     setIndex(value);
   };
 
@@ -358,9 +390,33 @@ export function useTabState(
   const initialTab = urlTab && allowedTabs.includes(urlTab) ? urlTab : defaultTab;
   const [tab, setTab] = useState(initialTab);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const newTab = params.get("tab");
+      if (!newTab) {
+        setTab(defaultTab);
+      } else if (allowedTabs.includes(newTab)) {
+        setTab(newTab);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [allowedTabs, defaultTab]);
+
   const setTabState: Dispatch<SetStateAction<string>> = (value: SetStateAction<string>) => {
-    searchParams.set("tab", reloadTab ? reloadTab : String(value));
-    router.push(`?${searchParams.toString()}`);
+    const params = new URLSearchParams(window.location.search);
+    params.set("tab", reloadTab ? reloadTab : String(value));
+
+    const newUrl = `?${params.toString()}`;
+    window.history.pushState({}, "", newUrl);
+
+    router.replace(newUrl, { scroll: false });
+
     setTab(value);
   };
 
