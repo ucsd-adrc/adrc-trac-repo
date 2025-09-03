@@ -420,7 +420,6 @@ export function useTabState(
     setTab(value);
   };
 
-  // return [currTab, setCurrTab];
   return [tab, setTabState];
 }
 
