@@ -220,7 +220,7 @@ function Header({
         <FormField
           readOnly
           inputType="number"
-          labelName="long_id"
+          labelName="adrc_long_id"
           labelPrompt="ADRC Long ID"
           labelStyles="text-sm whitespace-nowrap rtl:truncate"
           inputStyles={inputStyling}
