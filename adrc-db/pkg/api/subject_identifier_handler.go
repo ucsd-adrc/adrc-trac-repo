@@ -85,8 +85,10 @@ func (handler *SubjectIdentifierHandler) PatchSubjectIdentifier(w http.ResponseW
 		resSubjectIdentifier, err = handler.subjectIdentifierClient.Update(id, "seq_young_onset_adrc_long_id")
 	case "down_syndrome_adrc_long_id":
 		resSubjectIdentifier, err = handler.subjectIdentifierClient.Update(id, "seq_down_syndrome_adrc_long_id")
+	case "autopsy_only_adrc_long_id":
+		resSubjectIdentifier, err = handler.subjectIdentifierClient.Update(id, "seq_autopsy_only_adrc_long_id")
 	default:
-		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (queryBy). Expected: non_hispanic_adrc_long_id | hispanic_adrc_long_id | young_onset_adrc_long_id | down_syndrome_adrc_long_id, Got: %s", queryBy)))
+		render.Render(w, r, ErrInvalidRequest(fmt.Errorf("invalid query param value (queryBy). Expected: non_hispanic_adrc_long_id | hispanic_adrc_long_id | young_onset_adrc_long_id | down_syndrome_adrc_long_id | autopsy_only_adrc_long_id, Got: %s", queryBy)))
 		return
 	}
 
