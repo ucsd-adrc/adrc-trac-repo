@@ -8,7 +8,7 @@ import { COMBOS } from "@/app/constants";
 import { DefaultLPPopupData, LPPopupData } from "@/lib/types";
 import { ENDPOINTS } from "@/app/constants";
 import { getDataByID } from "@/lib/functions";
-import { XMarkIcon } from "@heroicons/react/24/solid";
+import { XMarkIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/solid";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { parseEvent } from "@/lib/functions";
 import { toast } from "sonner";
@@ -102,6 +102,11 @@ export const LPNotePopUp: React.FC<{
     setIsOpen(false);
   };
 
+  const labelStyle = "w-[40rem] text-sm mr-2";
+  const inputStyle = "w-50 overflow-ellipsis text-sm border shadow-sm";
+  const BMICalculatorLink =
+    "https://www.aarp.org/health/healthy-living/bmi-calculator/?cmp=4PQO4U31C8&gad_source=1&gad_campaignid=13127076374&gbraid=0AAAAAC1RsztqBzkeK0ENi5V9d4J-PF3EL&gclid=Cj0KCQjww-HABhCGARIsALLO6XzH0HhDq63NoLdB-jGXkuOl0tzyc76Iii70jC-2n5WS1vBX4RF1DRMaAmlGEALw_wcB&gclsrc=aw.ds";
+
   return (
     <div>
       <button className="btn btn-padding text-sm" onClick={() => setIsOpen(true)}>
@@ -109,7 +114,7 @@ export const LPNotePopUp: React.FC<{
       </button>
       {isOpen && (
         <div className="fixed inset-0 z-50 bg-black/80">
-          <div className="fixed left-[50%] top-[50%] z-50 flex h-fit w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
+          <div className="fixed left-[50%] top-[50%] z-50 flex h-4/5 w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-y-3">
               <div className="align-center relative flex flex-row justify-center">
                 <div>
@@ -129,10 +134,10 @@ export const LPNotePopUp: React.FC<{
                   <Dropdown
                     labelName="lp_head_injuries"
                     labelPrompt="Have you experienced any recent head injuries (in the past few weeks), such as a fall or car accident?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_head_injuries}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -141,10 +146,10 @@ export const LPNotePopUp: React.FC<{
                   <Dropdown
                     labelName="lp_med_conflcit_clot"
                     labelPrompt={`Do you take any medications that interfere with blood clotting, \"blood thinners\" such as Coumadin (warfarin), Pradaxa (dabigatran) or a high dose of aspirin every day?`}
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_med_conflcit_clot}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -153,10 +158,10 @@ export const LPNotePopUp: React.FC<{
                   <Dropdown
                     labelName="lp_disease_conflcit_clot"
                     labelPrompt="Do you have a history of any diseases that interferes with blood clotting, such as hemophilia or thrombocytopenia (low platelets)?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_disease_conflcit_clot}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -165,10 +170,10 @@ export const LPNotePopUp: React.FC<{
                   <Dropdown
                     labelName="lp_neurological_problems"
                     labelPrompt="Any new, serious neurological problems such as double vision, new headaches you've never had before or weakness, numbness, or tingling down one side of your body?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_neurological_problems}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -177,22 +182,122 @@ export const LPNotePopUp: React.FC<{
                   <Dropdown
                     labelName="lp_allergy_lla"
                     labelPrompt="Any known allergy to lidocaine, latex or adhesives?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_allergy_lla}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
+                </div>
+                <div className="flex flex-row gap-5">
+                  <Dropdown
+                    labelName=""
+                    labelPrompt="Have you ever had spinal surgery?"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={""}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                    className="flex flex-1"
+                    onChange={changeHandler}
+                  />
+                </div>
+                {rowData == "Yes" && (
+                  <div className="flex flex-1 flex-row gap-5">
+                    <FormField
+                      inputType="textarea"
+                      labelName="e"
+                      labelPrompt="If you answered Yes to having a spinal surgery, please provide details."
+                      defaultValue={""}
+                      labelStyles={labelStyle}
+                      inputStyles={inputStyle}
+                      className="flex flex-1"
+                      onChange={changeHandler}
+                    />
+                  </div>
+                )}
+                <div className="flex flex-row gap-5">
+                  <Dropdown
+                    labelName=""
+                    labelPrompt="Have you had a spinal fusion?"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={""}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                    className="flex flex-1"
+                    onChange={changeHandler}
+                  />
+                </div>
+                {rowData == "Yes" && (
+                  <div className="flex flex-1 flex-row gap-5">
+                    <FormField
+                      inputType="textarea"
+                      labelName="e"
+                      labelPrompt="If you answered Yes to having a spinal fusion, please elaborate."
+                      defaultValue={""}
+                      labelStyles={labelStyle}
+                      inputStyles={inputStyle}
+                      className="flex flex-1"
+                      onChange={changeHandler}
+                    />
+                  </div>
+                )}
+                <div className="flex flex-row gap-5">
+                  <Dropdown
+                    labelName=""
+                    labelPrompt="Do you have a history of spinal stenosis?"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={""}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                    className="flex flex-1"
+                    onChange={changeHandler}
+                  />
+                </div>
+                <div className="flex flex-row gap-5">
+                  <Dropdown
+                    labelName=""
+                    labelPrompt="Do you have a history of scoliosis?"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={""}
+                    datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                    className="flex flex-1"
+                    onChange={changeHandler}
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <div className="flex flex-row gap-5">
+                    <Dropdown
+                      labelName=""
+                      labelPrompt="Is your BMI greater than 35?"
+                      labelStyles={labelStyle}
+                      inputStyles={inputStyle}
+                      defaultValue={""}
+                      datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+                      className="flex flex-1"
+                      onChange={changeHandler}
+                    />
+                  </div>
+                  <a
+                    href={BMICalculatorLink}
+                    className="inline-block flex flex-row items-center pl-4 text-gray-400 transition hover:text-gray-800 hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ArrowTopRightOnSquareIcon className="h-4 pr-1" />
+                    BMI Calculator
+                  </a>
+                  {/*"btn w-48 bg-gray-100 p-3 disabled:text-gray-400"*/}
                 </div>
                 <div className="flex flex-row gap-5">
                   <FormField
                     inputType="textarea"
                     labelName="lp_notes"
                     labelPrompt="Notes"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
                     defaultValue={rowData.lp_notes}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
