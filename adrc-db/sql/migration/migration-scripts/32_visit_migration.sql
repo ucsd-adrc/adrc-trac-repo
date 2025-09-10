@@ -23,6 +23,7 @@ BEGIN
             uds_yr,
             exam_date,
             visit_coordinator,
+            neuro_date,
             visit_md,
             psych_date,
             visit_psychometrist,
@@ -61,6 +62,7 @@ BEGIN
             COALESCE(src."UDSyr", 0) AS uds_yr,
             src."Exam" AS exam_date,
             src.visit_nurse AS visit_coordinator,
+            COALESCE(src."NEUROdate", src."Neuro") as neuro_date,
             src."visit_MD" AS visit_md,
             src."PsychDate" AS psych_date,
             src.visit_psychometrist AS visit_psychometrist,
@@ -92,19 +94,6 @@ BEGIN
             src."CDRGLOB" AS cdr_glob,
             src."NEURODX" AS neuro_dx
         FROM migration.tbl_visits as src
-        WHERE src.subject_rec_id IN (
-            SELECT id
-            FROM adrc.tbl_subject
-        );
-
-        UPDATE adrc.tbl_visits AS dest
-        SET
-            neuro_date = 
-            CASE
-                WHEN (src."NEUROdate" IS NOT NULL AND src."NEUROdate" != neuro_date) THEN src."NEUROdate"
-                ELSE neuro_date
-            END
-        FROM migration.tbl_visits AS src
         WHERE src.subject_rec_id IN (
             SELECT id
             FROM adrc.tbl_subject
