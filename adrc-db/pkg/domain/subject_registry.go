@@ -106,15 +106,22 @@ type MriScreeningForm struct {
 }
 
 type LpScreeningForm struct {
-	SubjectID     int64      `json:"id" validate:"required"`
-	HeadInjuries  NullString `json:"lp_head_injuries"`
-	MedInfrClot   NullString `json:"lp_med_conflcit_clot"`
-	DisInfrClot   NullString `json:"lp_disease_conflcit_clot"`
-	NeuroProblems NullString `json:"lp_neurological_problems"`
-	AllergyLla    NullString `json:"lp_allergy_lla"`
-	LpNotes       NullString `json:"lp_notes"`
-	LpCon         NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
-	LpConsentNote NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
+	SubjectID       int64      `json:"id" validate:"required"`
+	HeadInjuries    NullString `json:"lp_head_injuries"`
+	MedInfrClot     NullString `json:"lp_med_conflcit_clot"`
+	DisInfrClot     NullString `json:"lp_disease_conflcit_clot"`
+	NeuroProblems   NullString `json:"lp_neurological_problems"`
+	AllergyLla      NullString `json:"lp_allergy_lla"`
+	LpNotes         NullString `json:"lp_notes"`
+	SpinalInjury    NullString `json:"lp_spinal_injury"`
+	SpinalInjuryYes NullString `json:"lp_yes_spinal_injury"`
+	SpinalFusion    NullString `json:"lp_spinal_fusion"`
+	SpinalFusionYes NullString `json:"lp_yes_spinal_fusion"`
+	SpinalStenosis  NullString `json:"lp_spinal_stenosis"`
+	Scoliosis       NullString `json:"lp_scoliosis"`
+	BMI             NullString `json:"lp_bmi"`
+	LpCon           NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
+	LpConsentNote   NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
 }
 
 type PetScreeningForm struct {

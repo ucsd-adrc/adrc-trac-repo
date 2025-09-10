@@ -127,6 +127,13 @@ SELECT
 	lp_neurological_problems,
 	lp_allergy_lla,
 	lp_notes,
+	lp_spinal_injury,
+  	lp_yes_spinal_injury,
+  	lp_spinal_fusion,
+  	lp_yes_spinal_fusion,
+  	lp_spinal_stenosis,
+  	lp_scoliosis,
+  	lp_bmi
 	demographic_procedure_agree_lumbar_puncture_con,
 	demographic_procedure_agree_consent_lumbar_puncture_note
 FROM %s
