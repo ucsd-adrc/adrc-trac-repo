@@ -192,23 +192,23 @@ export const LPNotePopUp: React.FC<{
                 </div>
                 <div className="flex flex-row gap-5">
                   <Dropdown
-                    labelName=""
+                    labelName="lp_spinal_injury"
                     labelPrompt="Have you ever had spinal surgery?"
                     labelStyles={labelStyle}
                     inputStyles={inputStyle}
-                    defaultValue={""}
+                    defaultValue={rowData.lp_spinal_injury}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
                 </div>
-                {rowData == "Yes" && (
+                {rowData.lp_spinal_injury == "Yes" && (
                   <div className="flex flex-1 flex-row gap-5">
                     <FormField
                       inputType="textarea"
-                      labelName="e"
+                      labelName="lp_yes_spinal_injury"
                       labelPrompt="If you answered Yes to having a spinal surgery, please provide details."
-                      defaultValue={""}
+                      defaultValue={rowData.lp_yes_spinal_injury}
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
                       className="flex flex-1"
@@ -218,23 +218,23 @@ export const LPNotePopUp: React.FC<{
                 )}
                 <div className="flex flex-row gap-5">
                   <Dropdown
-                    labelName=""
+                    labelName="lp_spinal_fusion"
                     labelPrompt="Have you had a spinal fusion?"
                     labelStyles={labelStyle}
                     inputStyles={inputStyle}
-                    defaultValue={""}
+                    defaultValue={rowData.lp_spinal_fusion}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
                 </div>
-                {rowData == "Yes" && (
+                {rowData.lp_spinal_fusion == "Yes" && (
                   <div className="flex flex-1 flex-row gap-5">
                     <FormField
                       inputType="textarea"
-                      labelName="e"
+                      labelName="lp_yes_spinal_fusion"
                       labelPrompt="If you answered Yes to having a spinal fusion, please elaborate."
-                      defaultValue={""}
+                      defaultValue={rowData.lp_yes_spinal_fusion}
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
                       className="flex flex-1"
@@ -244,11 +244,11 @@ export const LPNotePopUp: React.FC<{
                 )}
                 <div className="flex flex-row gap-5">
                   <Dropdown
-                    labelName=""
+                    labelName="lp_spinal_stenosis"
                     labelPrompt="Do you have a history of spinal stenosis?"
                     labelStyles={labelStyle}
                     inputStyles={inputStyle}
-                    defaultValue={""}
+                    defaultValue={rowData.lp_spinal_stenosis}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     className="flex flex-1"
                     onChange={changeHandler}
@@ -256,11 +256,11 @@ export const LPNotePopUp: React.FC<{
                 </div>
                 <div className="flex flex-row gap-5">
                   <Dropdown
-                    labelName=""
+                    labelName="lp_scoliosis"
                     labelPrompt="Do you have a history of scoliosis?"
                     labelStyles={labelStyle}
                     inputStyles={inputStyle}
-                    defaultValue={""}
+                    defaultValue={rowData.lp_scoliosis}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     className="flex flex-1"
                     onChange={changeHandler}
@@ -269,11 +269,11 @@ export const LPNotePopUp: React.FC<{
                 <div className="flex flex-col">
                   <div className="flex flex-row gap-5">
                     <Dropdown
-                      labelName=""
+                      labelName="lp_bmi"
                       labelPrompt="Is your BMI greater than 35?"
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
-                      defaultValue={""}
+                      defaultValue={rowData.lp_bmi}
                       datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                       className="flex flex-1"
                       onChange={changeHandler}

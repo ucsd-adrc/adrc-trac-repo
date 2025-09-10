@@ -811,6 +811,13 @@ export const DefaultLPPopupData = {
   lp_neurological_problems: "",
   lp_allergy_lla: "",
   lp_notes: "",
+  lp_spinal_injury: "",
+  lp_yes_spinal_injury: "",
+  lp_spinal_fusion: "",
+  lp_yes_spinal_fusion: "",
+  lp_spinal_stenosis: "",
+  lp_scoliosis: "",
+  lp_bmi: "",
 };
 
 export type LPPopupData = typeof DefaultLPPopupData;
