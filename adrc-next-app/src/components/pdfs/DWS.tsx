@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: "bold",
     fontSize: 11,
-    marginBottom: 5,
     color: "darkblue",
     width: 120,
     fontStyle: "italic",
@@ -22,11 +21,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     alignItems: "center",
   },
+  rowFormField: {
+    flexDirection: "row",
+    marginBottom: 5,
+  },
+  col: {
+    flexDirection: "column",
+  },
   inputBox: {
     marginLeft: 10,
-    borderWidth: 1,
-    borderColor: "black",
-    borderStyle: "solid",
     padding: 5,
     fontSize: 9,
     width: 60,
@@ -62,6 +65,18 @@ const styles = StyleSheet.create({
   },
 });
 
+export function FormField({ label, input = "" }: { label: string; input?: string }) {
+  return (
+    <View style={styles.rowFormField}>
+      <Text style={[styles.label, { paddingLeft: "5" }]}>{label}</Text>
+      <Text style={styles.inputBox}>{input}</Text>
+    </View>
+  );
+}
+export function SubHeading({ title }: { title: string }) {
+  return <Text style={{ textAlign: "center", fontSize: 14, marginBottom: 20, color: "darkblue" }}>{title}</Text>;
+}
+
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
   const currentDate = new Date().toLocaleDateString();
   return (
@@ -69,22 +84,39 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <Text style={{ textAlign: "center", fontSize: 18, marginBottom: 20, color: "darkblue" }}>DWS Cover Page</Text>
-
-        {/* Section 1: Demographics */}
-        <View style={styles.row}>
-          <Text style={[styles.label, { width: 60, fontStyle: "italic" }]}>ID:</Text>
-          <Text style={styles.inputBox}>{data.id}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>ADRC ID:</Text>
-          <Text style={styles.inputBox}>{data.adrc_long_id}</Text>
-          <Text style={[styles.label, { paddingLeft: "10", width: 60 }]}>Initials:</Text>
-          <Text style={styles.inputBox}>{data.initials}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>Age:</Text>
-          <Text style={styles.inputBox}>{data.age}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR:</Text>
-          <Text style={styles.inputBox}>{data.yr_in_study}</Text>
+        {/* Section 1: Header Information */}
+        <View style={styles.col}>
+          <FormField label="ADRC ID:" input={String(data.adrc_long_id)} />
+          <FormField label="Visit Date:" input={""} />
+          <FormField label="ADRC Visit #:" input={""} />
+          <FormField label="Participant Initials:" input={""} />
+          <FormField label="Coordinator/EXMRID:" input={""} />
+          {/*<Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR:</Text>
+          <Text style={styles.inputBox}>{data.yr_in_study}</Text> */}
         </View>
 
-        {/* Section 2: Exam Dates and Diagnosis */}
+        {/* Section 2: Demographics */}
+        <View style={styles.col}>
+          <View style={styles.row}>
+            <FormField label="Age:" input={String(data.age)} />
+            <FormField label="Education Years:" input={""} />
+            <FormField label="Gender:" input={""} />
+          </View>
+          <View style={styles.row}>
+            <FormField label="Language of Testing:" input={""} />
+            <FormField label="Veteran:" input={""} />
+            <FormField label="Occupation:" input={""} />
+          </View>
+          <View style={styles.row}>
+            <FormField label="Informant Relationship:" input={""} />
+            <FormField label="Agree to Surrogate:" input={""} />
+            <FormField label="Referral Source:" input={""} />
+          </View>
+        </View>
+        {/*Section 3: Concominant Issues/Significant Medical History*/}
+        <SubHeading title={"Concominant Issues/Significant Medical History"} />
+
+        {/* Section 3: Exam Dates and Diagnosis */}
         <View style={styles.row}>
           <Text style={[styles.label, { paddingRight: "0" }]}>Exam Date:</Text>
           <Text style={[styles.inputBox, { width: 70 }]}>{data.exam_date}</Text>
