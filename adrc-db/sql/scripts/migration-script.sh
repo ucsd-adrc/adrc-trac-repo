@@ -47,6 +47,23 @@ while (( "$#" )); do
   esac
 done
 
+# Script setup
+OS=$(uname)
+case "$OS" in
+    "Linux")
+        echo "Detected Linux OS"
+        path_cmd="realpath"
+    ;;
+    "Darwin")
+        echo "Detected macOS"
+        path_cmd="grealpath"
+    ;;
+    *)
+        echo "Error: Unsupported OS - $OS"
+        exit 1
+    ;;
+esac
+
 script_dir=$(dirname "$0")
 exec="$script_dir/run-query.sh -asAdmin"
 sql_cmd="psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc"
@@ -81,7 +98,7 @@ if [ "$structAndData" = true ] ; then
             fi
             for file in $dir/*.sql; do
                 [ -f "$file" ] || continue
-                RELPATHNAME=$(realpath --relative-to="$migration_dir" "$file")
+                RELPATHNAME=$("$path_cmd" --relative-to="$migration_dir" "$file")
                 if echo "$APPLIED_MIGRATIONS" | grep -q "$RELPATHNAME"; then
                     echo "Skipping already applied migration: $RELPATHNAME"
                 else
