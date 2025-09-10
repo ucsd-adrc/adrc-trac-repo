@@ -113,7 +113,7 @@ export const MRINotePopUp: React.FC<{
       </button>
       {isOpen && (
         <div className="fixed inset-0 z-50 bg-black/80">
-          <div className="fixed left-[50%] top-[50%] z-50 flex h-4/5 w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
+          <div className="fixed left-[50%] top-[50%] z-50 flex h-auto max-h-[80vh] w-fit translate-x-[-50%] translate-y-[-50%] gap-4 bg-[#DCD2B4] p-4 shadow-lg duration-200 dark:border-slate-800 dark:bg-slate-950 sm:rounded-lg">
             <div className="flex flex-col space-y-3">
               <div className="align-center relative flex flex-row justify-center">
                 <div>
