@@ -1,3 +1,51 @@
+CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_1
+BEFORE INSERT ON adrc.tbl_subject
+FOR EACH ROW
+WHEN
+(
+    new.demographic_agree_outside_contact IS NOT NULL OR
+    new.demographic_procedure_agree_experimental_medication IS NOT NULL OR
+    new.demographic_procedure_consent_autopsy IS NOT NULL OR
+    new.demographic_procedure_consent_autopsy_eyes IS NOT NULL OR
+    new.demographic_procedure_consent_autopsy_chord IS NOT NULL OR
+    new.demographic_procedure_agree_consent_imaging IS NOT NULL OR
+    new.demographic_procedure_agree_lumbar_puncture IS NOT NULL OR
+    new.demographic_procedure_agree_consent_pet_imaging IS NOT NULL OR
+    new.demographic_procedure_agree_consent_saliva IS NOT NULL OR
+    new.demographic_procedure_agree_consent_stool IS NOT NULL OR
+    new.demographic_procedure_agree_consent_tcd_pwv IS NOT NULL
+)
+EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
+
+CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_2
+BEFORE UPDATE OF demographic_agree_outside_contact,
+demographic_procedure_agree_experimental_medication,
+demographic_procedure_consent_autopsy,
+demographic_procedure_consent_autopsy_eyes,
+demographic_procedure_consent_autopsy_chord,
+demographic_procedure_agree_consent_imaging,
+demographic_procedure_agree_lumbar_puncture,
+demographic_procedure_agree_consent_pet_imaging,
+demographic_procedure_agree_consent_saliva,
+demographic_procedure_agree_consent_stool,
+demographic_procedure_agree_consent_tcd_pwv ON adrc.tbl_subject
+FOR EACH ROW
+WHEN
+(
+    old.demographic_agree_outside_contact IS DISTINCT FROM new.demographic_agree_outside_contact OR
+    old.demographic_procedure_agree_experimental_medication IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
+    old.demographic_procedure_consent_autopsy IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
+    old.demographic_procedure_consent_autopsy_eyes IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
+    old.demographic_procedure_consent_autopsy_chord IS DISTINCT FROM new.demographic_procedure_consent_autopsy_chord OR
+    old.demographic_procedure_agree_consent_imaging IS DISTINCT FROM new.demographic_procedure_agree_consent_imaging OR
+    old.demographic_procedure_agree_lumbar_puncture IS DISTINCT FROM new.demographic_procedure_agree_lumbar_puncture OR
+    old.demographic_procedure_agree_consent_pet_imaging IS DISTINCT FROM new.demographic_procedure_agree_consent_pet_imaging OR
+    old.demographic_procedure_agree_consent_saliva IS DISTINCT FROM new.demographic_procedure_agree_consent_saliva OR
+    old.demographic_procedure_agree_consent_stool IS DISTINCT FROM new.demographic_procedure_agree_consent_stool OR
+    old.demographic_procedure_agree_consent_tcd_pwv IS DISTINCT FROM new.demographic_procedure_agree_consent_tcd_pwv
+)
+EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
+
 ALTER TABLE adrc.tbl_subject
 ADD COLUMN lp_spinal_injury VARCHAR(255),
 ADD COLUMN lp_yes_spinal_injury VARCHAR(255),
@@ -6,6 +54,37 @@ ADD COLUMN lp_yes_spinal_fusion VARCHAR(255),
 ADD COLUMN lp_spinal_stenosis VARCHAR(255),
 ADD COLUMN lp_scoliosis VARCHAR(255),
 ADD COLUMN lp_bmi VARCHAR(255);
+
+CREATE OR REPLACE FUNCTION adrc.fn_set_lp_con()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.demographic_procedure_agree_lumbar_puncture_con :=
+    CASE
+        WHEN (
+            NEW.lp_head_injuries = 'No' AND
+            NEW.lp_med_conflcit_clot = 'No' AND
+            NEW.lp_disease_conflcit_clot = 'No' AND
+            NEW.lp_neurological_problems = 'No' AND
+            NEW.lp_allergy_lla = 'No' AND
+            NEW.lp_spinal_injury = 'No' AND
+            NEW.lp_spinal_fusion = 'No' AND
+            NEW.lp_spinal_stenosis = 'No' AND
+            NEW.lp_scoliosis = 'No' AND
+            NEW.lp_bmi = 'NO') THEN 'No'
+        WHEN (NEW.lp_med_conflcit_clot = 'Yes') THEN 'Yes'
+        ELSE 'Maybe'
+    END;
+    RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER tgr_set_lp_con
+BEFORE UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
+lp_neurological_problems, lp_allergy_lla, lp_spinal_injury, lp_spinal_fusion, lp_spinal_stenosis, lp_scoliosis, lp_bmi ON adrc.tbl_subject
+FOR EACH ROW
+EXECUTE FUNCTION adrc.fn_set_lp_con();
 
 CREATE OR REPLACE FUNCTION adrc.fn_concat_mri_fields()
 RETURNS TRIGGER
@@ -76,9 +155,7 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS tgr_concat_lp_fields ON adrc.tbl_subject;
-
-CREATE TRIGGER tgr_concat_lp_fields
+CREATE OR REPLACE TRIGGER tgr_concat_lp_fields
 BEFORE UPDATE OF lp_head_injuries, lp_med_conflcit_clot, lp_disease_conflcit_clot,
 lp_neurological_problems, lp_allergy_lla, lp_spinal_injury, lp_yes_spinal_injury, lp_spinal_fusion, lp_yes_spinal_fusion, lp_spinal_stenosis, lp_scoliosis, lp_bmi, lp_notes ON adrc.tbl_subject
 FOR EACH ROW

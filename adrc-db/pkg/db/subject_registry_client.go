@@ -133,7 +133,7 @@ SELECT
   	lp_yes_spinal_fusion,
   	lp_spinal_stenosis,
   	lp_scoliosis,
-  	lp_bmi
+  	lp_bmi,
 	demographic_procedure_agree_lumbar_puncture_con,
 	demographic_procedure_agree_consent_lumbar_puncture_note
 FROM %s
