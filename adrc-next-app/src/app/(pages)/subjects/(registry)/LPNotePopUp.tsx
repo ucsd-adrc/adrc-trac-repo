@@ -207,7 +207,7 @@ export const LPNotePopUp: React.FC<{
                     <FormField
                       inputType="textarea"
                       labelName="lp_yes_spinal_injury"
-                      labelPrompt="If you answered Yes to having a spinal surgery, please provide details."
+                      labelPrompt="If you answered Yes to having spinal surgery, please provide details."
                       defaultValue={rowData.lp_yes_spinal_injury}
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
