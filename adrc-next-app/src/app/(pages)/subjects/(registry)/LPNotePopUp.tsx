@@ -39,8 +39,6 @@ export const LPNotePopUp: React.FC<{
   };
 
   const handleSave = () => {
-    //const today = new Date().toISOString().split("T")[0] + "T00:00";
-    //let rData = { ...rowData, lp_last_updated: today };
     let rData = { ...rowData };
 
     const request = new Request(`${endpoint}/${subjectID}?queryBy=lp`, {

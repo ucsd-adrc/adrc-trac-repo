@@ -85,7 +85,7 @@ BEGIN
             NEW.lp_spinal_fusion = 'No' AND
             NEW.lp_spinal_stenosis = 'No' AND
             NEW.lp_scoliosis = 'No' AND
-            NEW.lp_bmi = 'NO') THEN 'No'
+            NEW.lp_bmi = 'No') THEN 'No'
         WHEN (NEW.lp_med_conflcit_clot = 'Yes') THEN 'Yes'
         ELSE 'Maybe'
     END;
@@ -171,54 +171,6 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE TRIGGER tgr_concat_mri_fields
-BEFORE UPDATE OF mri_contraindicat_pacemaker, mri_contraindicat_pacemaker_note, mri_contraindicat_metalhead,
-mri_contraindicat_metalhead_note, mri_contraindicat_metaleyes, mri_contraindicat_metaldevice, mri_contraindicat_metaldevice_note,
-mri_metal_dental, mri_bone_joint_surg, mri_weight_req, mri_pregnant, mri_claustrophobia, mri_med_prob_laying,
-mri_yes_laying_pain, mri_iud, mri_surgey_vessels, mri_yes_surgery_vessels, mri_metal_body, mri_yes_metal_body, mri_unremove_pierce,
-mri_yes_unremove_pierce, mri_cerebrospinal_shunt, mri_tattoo_dyes, mri_yes_tats_dyes, mri_prev_surgery, mri_surgery_date,
-mri_surgery_details, mri_medcon_mri, mri_yes_medcon_mri, mri_asthma_allergies, mri_yes_asthma_allergies,
-mri_transdermal_patch, mri_yes_trans_patch, mri_hear_aids_dentures, mri_notes ON adrc.tbl_subject
-FOR EACH ROW
-WHEN
-(
-    old.mri_contraindicat_pacemaker IS DISTINCT FROM new.mri_contraindicat_pacemaker OR
-    old.mri_contraindicat_pacemaker_note IS DISTINCT FROM new.mri_contraindicat_metalhead OR
-    old.mri_contraindicat_metalhead_note IS DISTINCT FROM new.mri_contraindicat_metalhead_note OR
-    old.mri_contraindicat_metaleyes IS DISTINCT FROM new.mri_contraindicat_metaleyes OR
-    old.mri_contraindicat_metaldevice IS DISTINCT FROM new.mri_contraindicat_metaldevice OR
-    old.mri_contraindicat_metaldevice_note IS DISTINCT FROM new.mri_contraindicat_metaldevice_note OR
-    old.mri_metal_dental IS DISTINCT FROM new.mri_metal_dental OR
-    old.mri_bone_joint_surg IS DISTINCT FROM new.mri_bone_joint_surg OR
-    old.mri_weight_req IS DISTINCT FROM new.mri_weight_req OR
-    old.mri_pregnant IS DISTINCT FROM new.mri_pregnant OR
-    old.mri_claustrophobia IS DISTINCT FROM new.mri_claustrophobia OR
-    old.mri_med_prob_laying IS DISTINCT FROM new.mri_med_prob_laying OR
-    old.mri_yes_laying_pain IS DISTINCT FROM new.mri_yes_laying_pain OR
-    old.mri_iud IS DISTINCT FROM new.mri_iud OR
-    old.mri_surgey_vessels IS DISTINCT FROM new.mri_surgey_vessels OR
-    old.mri_yes_surgery_vessels IS DISTINCT FROM new.mri_yes_surgery_vessels OR
-    old.mri_metal_body IS DISTINCT FROM new.mri_metal_body OR
-    old.mri_yes_metal_body IS DISTINCT FROM new.mri_yes_metal_body OR
-    old.mri_unremove_pierce IS DISTINCT FROM new.mri_unremove_pierce OR
-    old.mri_yes_unremove_pierce IS DISTINCT FROM new.mri_yes_unremove_pierce OR
-    old.mri_cerebrospinal_shunt IS DISTINCT FROM new.mri_cerebrospinal_shunt OR
-    old.mri_tattoo_dyes IS DISTINCT FROM new.mri_tattoo_dyes OR
-    old.mri_yes_tats_dyes IS DISTINCT FROM new.mri_yes_tats_dyes OR
-    old.mri_prev_surgery IS DISTINCT FROM new.mri_prev_surgery OR
-    old.mri_surgery_date IS DISTINCT FROM new.mri_surgery_date OR
-    old.mri_surgery_details IS DISTINCT FROM new.mri_surgery_details OR
-    old.mri_medcon_mri IS DISTINCT FROM new.mri_medcon_mri OR
-    old.mri_yes_medcon_mri IS DISTINCT FROM new.mri_yes_medcon_mri OR
-    old.mri_asthma_allergies IS DISTINCT FROM new.mri_asthma_allergies OR
-    old.mri_yes_asthma_allergies IS DISTINCT FROM new.mri_yes_asthma_allergies OR
-    old.mri_transdermal_patch IS DISTINCT FROM new.mri_transdermal_patch OR
-    old.mri_yes_trans_patch IS DISTINCT FROM new.mri_yes_trans_patch OR
-    old.mri_hear_aids_dentures IS DISTINCT FROM new.mri_hear_aids_dentures OR
-    old.mri_notes IS DISTINCT FROM new.mri_notes
-)
-EXECUTE FUNCTION adrc.fn_concat_mri_fields();
-
 CREATE OR REPLACE TRIGGER tgr_concat_lp_fields
 BEFORE UPDATE OF lp_head_injuries,
 lp_med_conflcit_clot,
@@ -234,33 +186,4 @@ lp_spinal_stenosis,
 lp_scoliosis,
 lp_bmi ON adrc.tbl_subject
 FOR EACH ROW
-WHEN
-(
-    old.lp_head_injuries IS DISTINCT FROM new.lp_head_injuries OR
-    old.lp_med_conflcit_clot IS DISTINCT FROM new.lp_med_conflcit_clot OR
-    old.lp_disease_conflcit_clot IS DISTINCT FROM new.lp_disease_conflcit_clot OR
-    old.lp_neurological_problems IS DISTINCT FROM new.lp_neurological_problems OR
-    old.lp_allergy_lla IS DISTINCT FROM new.lp_allergy_lla OR
-    old.lp_notes IS DISTINCT FROM new.lp_notes OR
-    old.lp_spinal_injury IS DISTINCT FROM new.lp_spinal_injury OR
-    old.lp_yes_spinal_injury IS DISTINCT FROM new.lp_yes_spinal_injury OR
-    old.lp_spinal_fusion IS DISTINCT FROM new.lp_spinal_fusion OR
-    old.lp_yes_spinal_fusion IS DISTINCT FROM new.lp_yes_spinal_fusion OR
-    old.lp_spinal_stenosis IS DISTINCT FROM new.lp_spinal_stenosis OR
-    old.lp_scoliosis IS DISTINCT FROM new.lp_scoliosis OR
-    old.lp_bmi IS DISTINCT FROM new.lp_bmi
-)
 EXECUTE FUNCTION adrc.fn_concat_lp_fields();
-
-CREATE OR REPLACE TRIGGER tgr_concat_pet_fields
-BEFORE UPDATE OF pet_hist_rad_therapy, pet_recent_pet_scan,
-pet_date_last_pet, pet_notes ON adrc.tbl_subject
-FOR EACH ROW
-WHEN
-(
-    old.pet_hist_rad_therapy IS DISTINCT FROM new.pet_hist_rad_therapy OR
-    old.pet_recent_pet_scan IS DISTINCT FROM new.pet_recent_pet_scan OR
-    old.pet_date_last_pet IS DISTINCT FROM new.pet_date_last_pet OR
-    old.pet_notes IS DISTINCT FROM new.pet_notes
-)
-EXECUTE FUNCTION adrc.fn_concat_pet_fields();
