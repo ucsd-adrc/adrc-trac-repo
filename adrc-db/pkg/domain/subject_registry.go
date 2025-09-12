@@ -101,6 +101,7 @@ type MriScreeningForm struct {
 	TransdermalPatchYes NullString `json:"mri_yes_trans_patch"`
 	HearAidsDentures    NullString `json:"mri_hear_aids_dentures"`
 	MriNotes            NullString `json:"mri_notes"`
+	MriLastUpdated      NullDate   `json:"mri_last_updated" validate:"omitempty"`
 	MriCon              NullString `json:"demographic_procedure_agree_consent_imaging_con"`
 	MriConsentNote      NullString `json:"demographic_procedure_agree_consent_imaging_note"`
 }
@@ -119,6 +120,7 @@ type LpScreeningForm struct {
 	SpinalFusionYes NullString `json:"lp_yes_spinal_fusion"`
 	SpinalStenosis  NullString `json:"lp_spinal_stenosis"`
 	Scoliosis       NullString `json:"lp_scoliosis"`
+	LpLastUpdated   NullDate   `json:"lp_last_updated" validate:"omitempty"`
 	BMI             NullString `json:"lp_bmi"`
 	LpCon           NullString `json:"demographic_procedure_agree_lumbar_puncture_con"`
 	LpConsentNote   NullString `json:"demographic_procedure_agree_consent_lumbar_puncture_note"`
@@ -130,6 +132,7 @@ type PetScreeningForm struct {
 	RecentPetScan  NullString `json:"pet_recent_pet_scan"`
 	LastPet        NullString `json:"pet_date_last_pet"`
 	PetNotes       NullString `json:"pet_notes"`
+	PetLastUpdated NullDate   `json:"pet_last_updated" validate:"omitempty"`
 	PetCon         NullString `json:"demographic_procedure_agree_consent_pet_imaging_con"`
 	PetConsentNote NullString `json:"demographic_procedure_agree_consent_pet_note"`
 }

@@ -128,7 +128,20 @@ export const MRINotePopUp: React.FC<{
                   <XMarkIcon className="h-8" />{" "}
                 </button>
               </div>
-              <div className="flex w-fit flex-col items-center space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+              <div className="flex w-fit flex-col space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+                <div className="flex flex-row gap-5">
+                  <FormField
+                    inputType="date"
+                    labelName="mri_last_updated"
+                    labelPrompt="Last Updated"
+                    disabled
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={rowData.mri_last_updated}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
                 <div className="flex flex-row gap-5">
                   <Dropdown
                     labelName="mri_contraindicat_pacemaker"

@@ -39,6 +39,8 @@ export const LPNotePopUp: React.FC<{
   };
 
   const handleSave = () => {
+    //const today = new Date().toISOString().split("T")[0] + "T00:00";
+    //let rData = { ...rowData, lp_last_updated: today };
     let rData = { ...rowData };
 
     const request = new Request(`${endpoint}/${subjectID}?queryBy=lp`, {
@@ -129,7 +131,20 @@ export const LPNotePopUp: React.FC<{
                   <XMarkIcon className="h-8" />{" "}
                 </button>
               </div>
-              <div className="flex w-fit flex-col items-center space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+              <div className="flex w-fit flex-col space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+                <div className="flex flex-row gap-5">
+                  <FormField
+                    inputType="date"
+                    labelName="lp_last_updated"
+                    labelPrompt="Last Updated"
+                    disabled
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={rowData.lp_last_updated}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
                 <div className="flex flex-row gap-5">
                   <Dropdown
                     labelName="lp_head_injuries"
@@ -281,14 +296,13 @@ export const LPNotePopUp: React.FC<{
                   </div>
                   <a
                     href={BMICalculatorLink}
-                    className="inline-block flex flex-row items-center pl-4 text-gray-400 transition hover:text-gray-800 hover:underline"
+                    className="inline-block flex flex-row items-center text-gray-400 transition hover:text-gray-800 hover:underline"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <ArrowTopRightOnSquareIcon className="h-4 pr-1" />
                     BMI Calculator
                   </a>
-                  {/*"btn w-48 bg-gray-100 p-3 disabled:text-gray-400"*/}
                 </div>
                 <div className="flex flex-row gap-5">
                   <FormField

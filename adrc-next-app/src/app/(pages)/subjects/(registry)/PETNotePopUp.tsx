@@ -104,6 +104,9 @@ export const PETNotePopUp: React.FC<{
     })();
     setIsOpen(false);
   };
+  const labelStyle = "w-[20rem] text-sm mr-2";
+  const inputStyle = "w-40 overflow-ellipsis text-sm border shadow-sm";
+
   return (
     <div>
       <button className="btn btn-padding text-sm" onClick={() => setIsOpen(true)}>
@@ -126,14 +129,27 @@ export const PETNotePopUp: React.FC<{
                   <XMarkIcon className="h-8" />{" "}
                 </button>
               </div>
-              <div className="flex w-fit flex-col items-center space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+              <div className="flex w-fit flex-col space-y-5 overflow-y-auto rounded-md border border-black bg-[#FFF] p-4 text-sm">
+                <div className="flex flex-row gap-5">
+                  <FormField
+                    inputType="date"
+                    labelName="pet_last_updated"
+                    labelPrompt="Last Updated"
+                    disabled
+                    labelStyles={labelStyle}
+                    inputStyles={inputStyle}
+                    defaultValue={rowData.pet_last_updated}
+                    onChange={changeHandler}
+                    className="flex flex-1"
+                  />
+                </div>
                 <div className="flex flex-row gap-5">
                   <Dropdown
                     labelName="pet_hist_rad_therapy"
                     labelPrompt="Do you have a history of radiation therapy?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
                     defaultValue={rowData.pet_hist_rad_therapy}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
+                    inputStyles={inputStyle}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
                     className="flex flex-1"
                     onChange={changeHandler}
@@ -143,10 +159,10 @@ export const PETNotePopUp: React.FC<{
                   <Dropdown
                     labelName="pet_recent_pet_scan"
                     labelPrompt="Have you had any recent PET scans? Or are you participating in other studies involving PET?"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
                     defaultValue={rowData.pet_recent_pet_scan}
                     datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
+                    inputStyles={inputStyle}
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -156,9 +172,9 @@ export const PETNotePopUp: React.FC<{
                     inputType="text"
                     labelName="pet_date_last_pet"
                     labelPrompt="Date of Last PET Scan (mm/dd/yyyy) ex: (09/15/2020)"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
                     defaultValue={rowData.pet_date_last_pet}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
+                    inputStyles={inputStyle}
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
@@ -168,9 +184,9 @@ export const PETNotePopUp: React.FC<{
                     inputType="textarea"
                     labelName="pet_notes"
                     labelPrompt="Notes"
-                    labelStyles="w-[20rem] text-sm mr-2"
+                    labelStyles={labelStyle}
                     defaultValue={rowData.pet_notes}
-                    inputStyles="w-40 overflow-ellipsis text-sm border shadow-sm"
+                    inputStyles={inputStyle}
                     className="flex flex-1"
                     onChange={changeHandler}
                   />
