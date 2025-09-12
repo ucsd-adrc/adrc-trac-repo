@@ -36,8 +36,17 @@ END;
 $$;
 
 CREATE OR REPLACE TRIGGER migtest_tgr_set_lp_con
-BEFORE INSERT OR UPDATE OF migtest_lp_head_injuries, migtest_lp_med_conflcit_clot, migtest_lp_disease_conflcit_clot,
-migtest_lp_neurological_problems, migtest_lp_allergy_lla, migtest_lp_spinal_injury, migtest_lp_spinal_fusion, migtest_lp_spinal_stenosis, migtest_lp_scoliosis, migtest_lp_bmi ON adrc.tbl_subject
+BEFORE INSERT OR UPDATE OF 
+migtest_lp_head_injuries,
+migtest_lp_med_conflcit_clot,
+migtest_lp_disease_conflcit_clot,
+migtest_lp_neurological_problems,
+migtest_lp_allergy_lla,
+migtest_lp_spinal_injury,
+migtest_lp_spinal_fusion,
+migtest_lp_spinal_stenosis,
+migtest_lp_scoliosis,
+migtest_lp_bmi ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.migtest_fn_set_lp_con();
 
@@ -105,16 +114,17 @@ AS $$
 BEGIN
     NEW.migtest_pet_last_updated = CURRENT_DATE;
     NEW.demographic_procedure_agree_consent_pet_note =
-    'LAST_UPDATED: ' || NEW.migtest_pet_last_updated || ', RADIATION_THERAPY: ' || COALESCE(NEW.migtest_pet_hist_rad_therapy, 'NULL') ||
-			', RECENT_PET: ' || COALESCE(NEW.migtest_pet_recent_pet_scan, 'NULL') ||
-            ', LAST_PET: ' || COALESCE(NEW.migtest_pet_date_last_pet, 'NULL') ||
-            ', migtest_PET_NOTES: ' || COALESCE(NEW.migtest_pet_notes, 'NULL');
+    'LAST_UPDATED: ' || NEW.migtest_pet_last_updated ||
+    ', RADIATION_THERAPY: ' || COALESCE(NEW.migtest_pet_hist_rad_therapy, 'NULL') ||
+    ', RECENT_PET: ' || COALESCE(NEW.migtest_pet_recent_pet_scan, 'NULL') ||
+    ', LAST_PET: ' || COALESCE(NEW.migtest_pet_date_last_pet, 'NULL') ||
+    ', migtest_PET_NOTES: ' || COALESCE(NEW.migtest_pet_notes, 'NULL');
     RETURN NEW;
 END;
 $$;
 
 CREATE OR REPLACE TRIGGER migtest_tgr_concat_lp_fields
 BEFORE INSERT OR UPDATE OF migtest_lp_head_injuries, migtest_lp_med_conflcit_clot, migtest_lp_disease_conflcit_clot,
-migtest_lp_neurological_problems, migtest_lp_allergy_lla, lp_spinal_injury, migtest_lp_spinal_injury_note, migtest_lp_spinal_fusion, migtest_lp_spinal_fusion_note,migtest_lp_spinal_stenosis, migtest_lp_scoliosis, migtest_lp_bmi, migtest_lp_notes ON adrc.tbl_subject
+migtest_lp_neurological_problems, migtest_lp_allergy_lla, migtest_lp_spinal_injury, migtest_lp_spinal_injury_note, migtest_lp_spinal_fusion, migtest_lp_spinal_fusion_note,migtest_lp_spinal_stenosis, migtest_lp_scoliosis, migtest_lp_bmi, migtest_lp_notes ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.migtest_fn_concat_lp_fields();

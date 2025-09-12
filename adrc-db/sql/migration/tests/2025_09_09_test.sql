@@ -9,7 +9,7 @@ BEGIN
     -- ID 22: Expect 'No'
     SELECT demographic_procedure_agree_lumbar_puncture_con INTO got_value FROM adrc.tbl_subject WHERE id = 22;
     IF got_value IS DISTINCT FROM 'No' THEN
-        RAISE EXCEPTION 'Test failed for id 1: got %, expected No', got_value;
+        RAISE EXCEPTION 'Test failed for id 22: got %, expected No', got_value;
     END IF;
 
     -- ID 23: Expect 'Yes'

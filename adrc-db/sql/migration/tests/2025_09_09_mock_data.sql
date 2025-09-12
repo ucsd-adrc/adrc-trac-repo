@@ -173,3 +173,4 @@ SET
     migtest_lp_scoliosis = 'No'
 WHERE
     id = 33;
+    
