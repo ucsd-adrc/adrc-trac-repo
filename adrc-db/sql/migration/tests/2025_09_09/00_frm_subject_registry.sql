@@ -36,7 +36,7 @@ END;
 $$;
 
 CREATE OR REPLACE TRIGGER migtest_tgr_set_lp_con
-BEFORE INSERT OR UPDATE OF 
+BEFORE INSERT OR UPDATE OF
 migtest_lp_head_injuries,
 migtest_lp_med_conflcit_clot,
 migtest_lp_disease_conflcit_clot,
@@ -125,6 +125,15 @@ $$;
 
 CREATE OR REPLACE TRIGGER migtest_tgr_concat_lp_fields
 BEFORE INSERT OR UPDATE OF migtest_lp_head_injuries, migtest_lp_med_conflcit_clot, migtest_lp_disease_conflcit_clot,
-migtest_lp_neurological_problems, migtest_lp_allergy_lla, migtest_lp_spinal_injury, migtest_lp_spinal_injury_note, migtest_lp_spinal_fusion, migtest_lp_spinal_fusion_note,migtest_lp_spinal_stenosis, migtest_lp_scoliosis, migtest_lp_bmi, migtest_lp_notes ON adrc.tbl_subject
+migtest_lp_neurological_problems,
+migtest_lp_allergy_lla,
+migtest_lp_spinal_injury,
+migtest_lp_spinal_injury_note,
+migtest_lp_spinal_fusion,
+migtest_lp_spinal_fusion_note,
+migtest_lp_spinal_stenosis,
+migtest_lp_scoliosis,
+migtest_lp_bmi,
+migtest_lp_notes ON adrc.tbl_subject
 FOR EACH ROW
 EXECUTE FUNCTION adrc.migtest_fn_concat_lp_fields();
