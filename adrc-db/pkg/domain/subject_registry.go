@@ -115,9 +115,9 @@ type LpScreeningForm struct {
 	AllergyLla      NullString `json:"lp_allergy_lla"`
 	LpNotes         NullString `json:"lp_notes"`
 	SpinalInjury    NullString `json:"lp_spinal_injury"`
-	SpinalInjuryYes NullString `json:"lp_yes_spinal_injury"`
+	SpinalInjuryYes NullString `json:"lp_spinal_injury_note"`
 	SpinalFusion    NullString `json:"lp_spinal_fusion"`
-	SpinalFusionYes NullString `json:"lp_yes_spinal_fusion"`
+	SpinalFusionYes NullString `json:"lp_spinal_fusion_note"`
 	SpinalStenosis  NullString `json:"lp_spinal_stenosis"`
 	Scoliosis       NullString `json:"lp_scoliosis"`
 	LpLastUpdated   NullDate   `json:"lp_last_updated" validate:"omitempty"`

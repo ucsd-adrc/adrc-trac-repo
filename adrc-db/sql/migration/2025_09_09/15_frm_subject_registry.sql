@@ -49,9 +49,9 @@ EXECUTE FUNCTION adrc.fn_set_agreements_last_updated_date();
 ALTER TABLE adrc.tbl_subject
 ADD COLUMN mri_last_updated DATE,
 ADD COLUMN lp_spinal_injury VARCHAR(255),
-ADD COLUMN lp_yes_spinal_injury VARCHAR(255),
+ADD COLUMN lp_spinal_injury_note VARCHAR(255),
 ADD COLUMN lp_spinal_fusion VARCHAR(255),
-ADD COLUMN lp_yes_spinal_fusion VARCHAR(255),
+ADD COLUMN lp_spinal_fusion_note VARCHAR(255),
 ADD COLUMN lp_spinal_stenosis VARCHAR(255),
 ADD COLUMN lp_scoliosis VARCHAR(255),
 ADD COLUMN lp_bmi VARCHAR(255),
@@ -145,9 +145,9 @@ BEGIN
 			', NEURO_PROBLEMS: ' || COALESCE(NEW.lp_neurological_problems, 'NULL') ||
 			', RALLERGY_LATEX: ' || COALESCE(NEW.lp_allergy_lla, 'NULL') ||
             ', SPINAL_INJURY: ' || COALESCE(NEW.lp_spinal_injury, 'NULL') ||
-            ', SPINAL_INJURY_NOTE: ' || COALESCE(NEW.lp_yes_spinal_injury, 'NULL') ||
+            ', SPINAL_INJURY_NOTE: ' || COALESCE(NEW.lp_spinal_injury_note, 'NULL') ||
             ', SPINAL_FUSION: ' || COALESCE(NEW.lp_spinal_fusion, 'NULL') ||
-            ', SPINAL_FUSION_NOTE: ' || COALESCE(NEW.lp_yes_spinal_fusion, 'NULL') ||
+            ', SPINAL_FUSION_NOTE: ' || COALESCE(NEW.lp_spinal_fusion_note, 'NULL') ||
             ', SPINAL_STENOSIS: ' || COALESCE(NEW.lp_spinal_stenosis, 'NULL') ||
             ', SCOLIOSIS: ' || COALESCE(NEW.lp_scoliosis, 'NULL') ||
             ', BMI: ' || COALESCE(NEW.lp_bmi, 'NULL') ||
@@ -179,9 +179,9 @@ lp_neurological_problems,
 lp_allergy_lla,
 lp_notes,
 lp_spinal_injury,
-lp_yes_spinal_injury,
+lp_spinal_injury_note,
 lp_spinal_fusion,
-lp_yes_spinal_fusion,
+lp_spinal_fusion_note,
 lp_spinal_stenosis,
 lp_scoliosis,
 lp_bmi ON adrc.tbl_subject

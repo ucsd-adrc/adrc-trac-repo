@@ -219,9 +219,9 @@ export const LPNotePopUp: React.FC<{
                   <div className="flex flex-1 flex-row gap-5">
                     <FormField
                       inputType="textarea"
-                      labelName="lp_yes_spinal_injury"
+                      labelName="lp_spinal_injury_note"
                       labelPrompt="If you answered Yes to having spinal surgery, please provide details."
-                      defaultValue={rowData.lp_yes_spinal_injury}
+                      defaultValue={rowData.lp_spinal_injury_note}
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
                       className="flex flex-1"
@@ -245,9 +245,9 @@ export const LPNotePopUp: React.FC<{
                   <div className="flex flex-1 flex-row gap-5">
                     <FormField
                       inputType="textarea"
-                      labelName="lp_yes_spinal_fusion"
+                      labelName="lp_spinal_fusion_note"
                       labelPrompt="If you answered Yes to having a spinal fusion, please elaborate."
-                      defaultValue={rowData.lp_yes_spinal_fusion}
+                      defaultValue={rowData.lp_spinal_fusion_note}
                       labelStyles={labelStyle}
                       inputStyles={inputStyle}
                       className="flex flex-1"
