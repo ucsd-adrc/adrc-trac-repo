@@ -317,7 +317,7 @@ export function LabMriColumns({
     },
     {
       accessorKey: "scanned_date",
-      header: "Scan Date",
+      header: "Date Scanned",
       cell: InputCell,
       meta: {
         inputType: "date",
@@ -528,7 +528,7 @@ export function LabPetColumns({
     },
     {
       accessorKey: "scanned_date",
-      header: "Scan Date",
+      header: "Date Scanned",
       cell: InputCell,
       meta: {
         inputType: "date",
