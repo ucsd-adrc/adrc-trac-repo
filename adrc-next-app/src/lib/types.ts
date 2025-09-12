@@ -427,6 +427,7 @@ export const DefaultSubjectRegistry = {
   demographic_procedure_agree_experimental_medication: "",
   demographic_procedure_consent_autopsy: "",
   demographic_procedure_consent_autopsy_eyes: "",
+  demographic_procedure_consent_autopsy_skin: "",
   demographic_procedure_consent_autopsy_chord: "",
   demographic_procedure_agree_consent_imaging: "",
   demographic_procedure_agree_consent_imaging_con: "",
@@ -1225,11 +1226,11 @@ export const DefaultAuthContext: AuthContext = {
   authLevel: "affiliate",
   authorized_protocol_ids: [],
   isReadonlyTab: true,
-  setIsReadonlyTab: () => {},
+  setIsReadonlyTab: () => { },
   authPages: {},
   shibData: {},
   adUserName: "",
-  setAdUserData: () => {},
+  setAdUserData: () => { },
 };
 
 export type AdUserData = {

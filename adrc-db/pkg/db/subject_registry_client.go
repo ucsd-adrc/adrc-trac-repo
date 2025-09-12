@@ -35,6 +35,7 @@ SELECT
 	A.demographic_procedure_agree_experimental_medication,
 	A.demographic_procedure_consent_autopsy,
 	A.demographic_procedure_consent_autopsy_eyes,
+	A.demographic_procedure_consent_autopsy_skin,
 	A.demographic_procedure_consent_autopsy_chord,
 	A.demographic_procedure_agree_consent_imaging,
 	A.demographic_procedure_agree_consent_imaging_con,
