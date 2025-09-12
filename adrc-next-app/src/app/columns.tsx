@@ -308,12 +308,11 @@ export function LabMriColumns({
       },
     },
     {
-      accessorKey: "scan_available",
-      header: "Scan Available",
+      accessorKey: "scheduled_date",
+      header: "Date Scheduled",
       cell: InputCell,
       meta: {
-        inputType: "select",
-        options: combo_scanner_availability,
+        inputType: "date",
       },
     },
     {
@@ -340,6 +339,15 @@ export function LabMriColumns({
       meta: {
         inputType: "select",
         options: combo_scanner_location,
+      },
+    },
+    {
+      accessorKey: "scan_available",
+      header: "Scan Available",
+      cell: InputCell,
+      meta: {
+        inputType: "select",
+        options: combo_scanner_availability,
       },
     },
     {
@@ -508,6 +516,14 @@ export function LabPetColumns({
         inputStyles: dropdownStyle,
         options: protocol_list,
         byID: true,
+      },
+    },
+    {
+      accessorKey: "scheduled_date",
+      header: "Date Scheduled",
+      cell: InputCell,
+      meta: {
+        inputType: "date",
       },
     },
     {
