@@ -14,6 +14,7 @@ type SubjectLabMri struct {
 	SubjectLab
 	SubjectID            int64      `tbl:"tbl_subject_lab_mri" json:"subject_id" validate:"omitempty"`
 	ProtocolID           NullInt64  `tbl:"tbl_subject_lab_mri" json:"protocol_id" validate:"omitempty"`
+	ScheduledDate        NullDate   `tbl:"tbl_subject_lab_mri" json:"scheduled_date" validate:"omitempty"`
 	ScanAvailable        NullString `tbl:"tbl_subject_lab_mri" json:"scan_available"`
 	ScannedDate          NullDate   `tbl:"tbl_subject_lab_mri" json:"scanned_date"  validate:"omitempty"`
 	ComboScannnerType    NullString `tbl:"tbl_subject_lab_mri" json:"combo_scanner_type"`
@@ -41,6 +42,7 @@ type SubjectLabPet struct {
 	SubjectLab
 	SubjectID          int64      `tbl:"tbl_subject_lab_amyloid" json:"subject_id" validate:"omitempty"`
 	ProtocolID         NullInt64  `tbl:"tbl_subject_lab_amyloid" json:"protocol_id" validate:"omitempty"`
+	ScheduledDate      NullDate   `tbl:"tbl_subject_lab_amyloid" json:"scheduled_date" validate:"omitempty"`
 	ScannedDate        NullDate   `tbl:"tbl_subject_lab_amyloid" json:"scanned_date"  validate:"omitempty"`
 	ComboPetImageType  NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_pet_image_type"`
 	ComboScanAvailable NullString `tbl:"tbl_subject_lab_amyloid" json:"combo_scan_available"`

@@ -24,6 +24,7 @@ SELECT
 `
 
 var labMriSelectClause = fmt.Sprintf(`%s
+	scheduled_date,
 	scan_available 			AS	scan_available,
 	scanned_date,
 	combo_scanner_type      AS combo_scanner_type,
@@ -59,6 +60,7 @@ var labSkinSelectClause = fmt.Sprintf(`%s
 `, subjectLabSelectClause)
 
 var labPetSelectClause = fmt.Sprintf(`%s
+	scheduled_date,
 	scanned_date,
 	combo_pet_image_type    AS combo_pet_image_type,
 	combo_scan_available    AS combo_scan_available,
