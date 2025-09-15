@@ -30,6 +30,7 @@ type SubjectRegistry struct {
 	ProcedureAgreeConsentExperimentalMedication NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_experimental_medication" validate:"omitempty"`
 	ProcedureConsentAutopsy                     NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy" validate:"omitempty"`
 	ProcedureConsentAutopsyEyes                 NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy_eyes" validate:"omitempty"`
+	ProcedureConsentAutopsySkin                 NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy_skin" validate:"omitempty"`
 	ProcedureConsentAutopsyChord                NullString `tbl:"tbl_subject" json:"demographic_procedure_consent_autopsy_chord" validate:"omitempty"`
 	ProcedureAgreeConsentImaging                NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging" validate:"omitempty"`
 	ProcedureAgreeConsentImagingCon             NullString `tbl:"tbl_subject" json:"demographic_procedure_agree_consent_imaging_con" validate:"omitempty"`

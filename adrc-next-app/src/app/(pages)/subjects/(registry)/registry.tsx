@@ -334,11 +334,11 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             className="flex w-[17rem] grid-flow-row flex-row"
           />
           <Dropdown
-            labelName="demographic_procedure_consent_autopsy_eyes"
-            labelPrompt="Agree to Eye Donation"
-            labelStyles="w-fit] text-sm pr-3"
+            labelName="demographic_procedure_consent_autopsy_skin"
+            labelPrompt="Agree to Skin Donation"
+            labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
-            defaultValue={registryData.demographic_procedure_consent_autopsy_eyes}
+            defaultValue={registryData.demographic_procedure_consent_autopsy_skin}
             inputStyles="w-[10rem] text-sm text-clip overflow-hidden border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
