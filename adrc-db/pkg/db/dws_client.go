@@ -25,6 +25,18 @@ SELECT
       WHEN dod IS NOT NULL THEN EXTRACT(YEAR FROM AGE(dod, dob))
       ELSE EXTRACT(YEAR FROM AGE(dob))
   END 			AS age,
+  A.demographic_gender,
+  A.education_level,
+  A.demographic_language_testing,
+  A.veteran,
+  A.subject_occupation,
+  A.demographic_agree_consent_surrogate_signed,
+  COALESCE ((
+    SELECT j.relationship_with_subject
+    FROM %s as j
+    WHERE a.id = j.subject_id
+    AND j.contact_type = 'Informant'
+  ), '') AS relationship_with_subject,
   B.nurse AS coordinator, 
   B.exam_date AS exam_date, 
   B.psych_date AS last_psych_date, 
@@ -68,7 +80,7 @@ WHERE
   A.id = $1
 ORDER BY 
   A.id;
-`, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+`, contactsTablename, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
 
 type dwsClient struct {
 	DBClient domain.DBAccessor

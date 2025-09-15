@@ -87,10 +87,10 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         {/* Section 1: Header Information */}
         <View style={styles.col}>
           <FormField label="ADRC ID:" input={String(data.adrc_long_id)} />
-          <FormField label="Visit Date:" input={""} />
-          <FormField label="ADRC Visit #:" input={""} />
-          <FormField label="Participant Initials:" input={""} />
-          <FormField label="Coordinator/EXMRID:" input={""} />
+          <FormField label="Visit Date:" input={data.exam_date} />
+          <FormField label="ADRC Visit #:" input={String(data.yr_in_study)} />
+          <FormField label="Participant Initials:" input={data.initials} />
+          <FormField label="Coordinator/EXMRID:" input={data.coordinator} />
           {/*<Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR:</Text>
           <Text style={styles.inputBox}>{data.yr_in_study}</Text> */}
         </View>
@@ -99,18 +99,18 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         <View style={styles.col}>
           <View style={styles.row}>
             <FormField label="Age:" input={String(data.age)} />
-            <FormField label="Education Years:" input={""} />
-            <FormField label="Gender:" input={""} />
+            <FormField label="Education Years:" input={String(data.education_level)} />
+            <FormField label="Gender:" input={data.demographic_gender} />
           </View>
           <View style={styles.row}>
-            <FormField label="Language of Testing:" input={""} />
-            <FormField label="Veteran:" input={""} />
-            <FormField label="Occupation:" input={""} />
+            <FormField label="Language of Testing:" input={data.demographic_language_testing} />
+            <FormField label="Veteran:" input={data.veteran} />
+            <FormField label="Occupation:" input={data.subject_occupation} />
           </View>
           <View style={styles.row}>
-            <FormField label="Informant Relationship:" input={""} />
-            <FormField label="Agree to Surrogate:" input={""} />
-            <FormField label="Referral Source:" input={""} />
+            <FormField label="Informant Relationship:" input={data.relationship_with_subject} />
+            <FormField label="Agree to Surrogate:" input={data.demographic_agree_consent_surrogate_signed} />
+            <FormField label="Referral Source:" input={data.recruitment_referral} />
           </View>
         </View>
         {/*Section 3: Concominant Issues/Significant Medical History*/}
