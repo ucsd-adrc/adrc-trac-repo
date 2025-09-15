@@ -1,4 +1,31 @@
 -- ===========================================================================
+-- Test MRI consent trigger and consent notes
+-- Additional test for when mri_contraindicat_metalhead == 'Yes'
+-- Expect: demographic_procedure_agree_consent_imaging_con: 'Yes'
+UPDATE adrc.tbl_subject
+SET
+    migtest_mri_contraindicat_pacemaker = 'No',
+    migtest_mri_contraindicat_metalhead = 'Yes',
+    migtest_mri_contraindicat_metaleyes = 'No',
+    migtest_mri_contraindicat_metaldevice = 'No',
+    migtest_mri_metal_dental = 'No',
+    migtest_mri_bone_joint_surg = 'No',
+    migtest_mri_weight_req = 'No',
+    migtest_mri_claustrophobia = 'No',
+    migtest_mri_med_prob_laying = 'No',
+    migtest_mri_iud = 'No',
+    migtest_mri_surgey_vessels = 'No',
+    migtest_mri_metal_body = 'No',
+    migtest_mri_unremove_pierce = 'No',
+    migtest_mri_cerebrospinal_shunt = 'No',
+    migtest_mri_tattoo_dyes = 'No',
+    migtest_mri_prev_surgery = 'No',
+    migtest_mri_medcon_mri = 'No',
+    migtest_mri_transdermal_patch = 'No',
+    migtest_mri_hear_aids_dentures = 'No'
+WHERE
+    id = 34;
+-- ===========================================================================
 -- Test LP consent trigger and consent notes
 
 -- Expect: demographic_procedure_agree_lumbar_puncture_con: 'No'

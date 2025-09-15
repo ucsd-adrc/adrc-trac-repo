@@ -1,4 +1,21 @@
 -- ===========================================================================
+-- Test suite for MRI consent trigger when mri_contraindicat_metalhead == 'Yes'
+-- ===========================================================================
+
+DO $$
+DECLARE
+    got_value text;
+BEGIN
+    -- ID 34: Expect 'Yes'
+    SELECT demographic_procedure_agree_consent_imaging_con INTO got_value FROM adrc.tbl_subject WHERE id = 34;
+    IF got_value IS DISTINCT FROM 'Yes' THEN
+        RAISE EXCEPTION 'Test failed for id %: got %, expected Yes', i, got_value;
+    END IF;
+    
+    RAISE NOTICE 'MRI consent trigger - metalhead field - test passed.';
+END $$;
+
+-- ===========================================================================
 -- Test suite for LP consent trigger
 -- ===========================================================================
 

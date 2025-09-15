@@ -10,6 +10,42 @@ ADD COLUMN migtest_mri_last_updated DATE,
 ADD COLUMN migtest_lp_last_updated DATE,
 ADD COLUMN migtest_pet_last_updated DATE;
 
+CREATE OR REPLACE FUNCTION adrc.migtest_fn_set_imaging_con()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.demographic_procedure_agree_consent_imaging_con =
+    CASE
+        WHEN (
+            NEW.migtest_mri_contraindicat_pacemaker = 'No' AND
+            NEW.migtest_mri_contraindicat_metalhead = 'No' AND
+            NEW.migtest_mri_contraindicat_metaleyes = 'No' AND
+            NEW.migtest_mri_contraindicat_metaldevice = 'No' AND
+            NEW.migtest_mri_metal_dental = 'No' AND
+            NEW.migtest_mri_bone_joint_surg = 'No' AND
+            NEW.migtest_mri_weight_req = 'No' AND
+            NEW.migtest_mri_claustrophobia = 'No' AND
+            NEW.migtest_mri_med_prob_laying = 'No' AND
+            NEW.migtest_mri_iud = 'No' AND
+            NEW.migtest_mri_surgey_vessels = 'No' AND
+            NEW.migtest_mri_metal_body = 'No' AND
+            NEW.migtest_mri_unremove_pierce = 'No' AND
+            NEW.migtest_mri_cerebrospinal_shunt = 'No' AND
+            NEW.migtest_mri_tattoo_dyes = 'No' AND
+            NEW.migtest_mri_prev_surgery = 'No' AND
+            NEW.migtest_mri_medcon_mri = 'No' AND
+            NEW.migtest_mri_transdermal_patch = 'No' AND
+            NEW.migtest_mri_hear_aids_dentures = 'No') THEN 'No'
+        WHEN (NEW.migtest_mri_contraindicat_pacemaker = 'Yes'
+        OR NEW.migtest_mri_contraindicat_metalhead = 'Yes'
+        OR NEW.migtest_mri_contraindicat_metaleyes = 'Yes') THEN 'Yes'
+        ELSE 'Maybe'
+    END;
+    RETURN NEW;
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION adrc.migtest_fn_set_lp_con()
 RETURNS TRIGGER
 LANGUAGE plpgsql

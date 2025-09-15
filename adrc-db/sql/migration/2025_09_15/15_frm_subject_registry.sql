@@ -68,6 +68,42 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION adrc.fn_set_imaging_con()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.demographic_procedure_agree_consent_imaging_con =
+    CASE
+        WHEN (
+            NEW.mri_contraindicat_pacemaker = 'No' AND
+            NEW.mri_contraindicat_metalhead = 'No' AND
+            NEW.mri_contraindicat_metaleyes = 'No' AND
+            NEW.mri_contraindicat_metaldevice = 'No' AND
+            NEW.mri_metal_dental = 'No' AND
+            NEW.mri_bone_joint_surg = 'No' AND
+            NEW.mri_weight_req = 'No' AND
+            NEW.mri_claustrophobia = 'No' AND
+            NEW.mri_med_prob_laying = 'No' AND
+            NEW.mri_iud = 'No' AND
+            NEW.mri_surgey_vessels = 'No' AND
+            NEW.mri_metal_body = 'No' AND
+            NEW.mri_unremove_pierce = 'No' AND
+            NEW.mri_cerebrospinal_shunt = 'No' AND
+            NEW.mri_tattoo_dyes = 'No' AND
+            NEW.mri_prev_surgery = 'No' AND
+            NEW.mri_medcon_mri = 'No' AND
+            NEW.mri_transdermal_patch = 'No' AND
+            NEW.mri_hear_aids_dentures = 'No') THEN 'No'
+        WHEN (NEW.mri_contraindicat_pacemaker = 'Yes'
+        OR NEW.mri_contraindicat_metalhead = 'Yes'
+        OR NEW.mri_contraindicat_metaleyes = 'Yes') THEN 'Yes'
+        ELSE 'Maybe'
+    END;
+    RETURN NEW;
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION adrc.fn_set_lp_con()
 RETURNS TRIGGER
 LANGUAGE plpgsql
