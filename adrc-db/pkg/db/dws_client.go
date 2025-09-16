@@ -51,6 +51,7 @@ SELECT
   A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
   A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
   A.demographic_procedure_consent_autopsy AS consent_autopsy,
+  A.demographic_procedure_agree_consent_autopsy_signed_date AS consent_autopsy_date,
   (
     SELECT i.subject_referred_status_combo
     FROM %s AS i
@@ -67,7 +68,30 @@ SELECT
   F.tau_scanned_date AS last_pet_tau,
   F.tau_protocol_title AS pet_tau_protocol_title,
   G.referral_source_combo AS recruitment_referral, 
-  COALESCE(A.last_dx, H.contact_dx) AS last_diagnosis 
+  COALESCE(A.last_dx, H.contact_dx) AS last_diagnosis,
+  H.ms_stroke,
+  H.ms_stroke_memo,
+  H.ms_cancer,
+  H.ms_cancer_memo,
+  H.ms_diabetes_insulindep,
+  H.ms_headtraum_wloss,
+  H.ms_trauma_comment,
+  H.ms_psychiatric_dx,
+  H.ms_psychiatric_dx_memo,
+  H.ms_dementia_dx,
+  H.ms_dementia_dx_memo,
+  H.ms_mci_dx,
+  H.ms_mci_dx_memo,
+  H.ad_disease_modifying,
+  H.ad_disease_modifying_memo,
+  H.ad_symptomatic,
+  H.ad_symptomatic_memo,
+  H.ms_famhxad,
+  H.adhx_comment,
+  A.wants_diagnosis,
+  A.wants_neuropsych,
+  A.wants_biomarker,
+  A.feedback_to
 FROM %s AS A
 LEFT JOIN %s AS B ON A.id = B.subject_id
 LEFT JOIN %s AS C ON A.id = C.subject_id
@@ -81,6 +105,25 @@ WHERE
 ORDER BY 
   A.id;
 `, contactsTablename, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+
+var dwsVisitsQueryByID = fmt.Sprintf(`
+SELECT
+  yr_in_study,
+  visit_date,
+  contact_memory_prob,
+  neuro_dx,
+  dx,
+  mmse,
+  moca,
+  moca_mis,
+  t_moca,
+  drs,
+  cdr_glob,
+  source_protocol,
+  cog_comment
+FROM %s
+WHERE subject_id = $1
+`, visitsTablename)
 
 type dwsClient struct {
 	DBClient domain.DBAccessor
@@ -96,9 +139,9 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	logger.DBLogger.Info("Start", "service", "dwsClient", "function", "dwsClient.ReadByID")
 
 	dws := domain.DWS{}
+	dwsVisits := []domain.DWSVisits{}
 
 	err := a.DBClient.DB().Get(&dws, dwsQueryByID, id)
-
 	if err != nil {
 		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Get()", slog.Group(
 			"params",
@@ -106,6 +149,17 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 			"dwsQueryByID", dwsQueryByID,
 			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
 	}
+
+	err = a.DBClient.DB().Select(&dwsVisits, dwsVisitsQueryByID, id)
+	if err != nil {
+		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Get()", slog.Group(
+			"params",
+			"dwsVisits", &dwsVisits,
+			"dwsVisitsQueryByID", dwsVisitsQueryByID,
+			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.ReadByID")
+	}
+
+	dws.Visits = dwsVisits
 
 	logger.DBLogger.Info("Done", "service", "dwsClient", "function", "dwsClient.ReadByID")
 
