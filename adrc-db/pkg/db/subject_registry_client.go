@@ -111,6 +111,8 @@ SELECT
 	mri_transdermal_patch,
 	mri_yes_trans_patch,
 	mri_hear_aids_dentures,
+	mri_notes,
+	mri_last_updated,
 	demographic_procedure_agree_consent_imaging_con,
 	demographic_procedure_agree_consent_imaging_note
 FROM %s
@@ -119,11 +121,21 @@ WHERE id = $1
 
 var lpFormQueryBySubjectID = fmt.Sprintf(`
 SELECT
+	id,
 	lp_head_injuries,
 	lp_med_conflcit_clot,
 	lp_disease_conflcit_clot,
 	lp_neurological_problems,
 	lp_allergy_lla,
+	lp_notes,
+	lp_spinal_injury,
+  	lp_spinal_injury_note,
+  	lp_spinal_fusion,
+  	lp_spinal_fusion_note,
+  	lp_spinal_stenosis,
+  	lp_scoliosis,
+  	lp_bmi,
+	lp_last_updated,
 	demographic_procedure_agree_lumbar_puncture_con,
 	demographic_procedure_agree_consent_lumbar_puncture_note
 FROM %s
@@ -132,9 +144,12 @@ WHERE id = $1
 
 var petFormQueryBySubjectID = fmt.Sprintf(`
 SELECT
+	id,
 	pet_hist_rad_therapy,
 	pet_recent_pet_scan,
 	pet_date_last_pet,
+	pet_notes,
+	pet_last_updated,
 	demographic_procedure_agree_consent_pet_imaging_con,
 	demographic_procedure_agree_consent_pet_note
 FROM %s
