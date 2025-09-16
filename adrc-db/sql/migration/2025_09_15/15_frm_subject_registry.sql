@@ -6,6 +6,7 @@ WHEN
     new.demographic_agree_outside_contact IS NOT NULL OR
     new.demographic_procedure_agree_experimental_medication IS NOT NULL OR
     new.demographic_procedure_consent_autopsy IS NOT NULL OR
+    new.demographic_procedure_consent_autopsy_skin IS NOT NULL OR
     new.demographic_procedure_consent_autopsy_eyes IS NOT NULL OR
     new.demographic_procedure_consent_autopsy_chord IS NOT NULL OR
     new.demographic_procedure_agree_consent_imaging IS NOT NULL OR
@@ -21,6 +22,7 @@ CREATE OR REPLACE TRIGGER tgr_agreements_last_updated_date_2
 BEFORE UPDATE OF demographic_agree_outside_contact,
 demographic_procedure_agree_experimental_medication,
 demographic_procedure_consent_autopsy,
+demographic_procedure_consent_autopsy_skin,
 demographic_procedure_consent_autopsy_eyes,
 demographic_procedure_consent_autopsy_chord,
 demographic_procedure_agree_consent_imaging,
@@ -35,6 +37,7 @@ WHEN
     old.demographic_agree_outside_contact IS DISTINCT FROM new.demographic_agree_outside_contact OR
     old.demographic_procedure_agree_experimental_medication IS DISTINCT FROM new.demographic_procedure_agree_experimental_medication OR
     old.demographic_procedure_consent_autopsy IS DISTINCT FROM new.demographic_procedure_consent_autopsy OR
+    old.demographic_procedure_consent_autopsy_skin IS DISTINCT FROM new.demographic_procedure_consent_autopsy_skin OR
     old.demographic_procedure_consent_autopsy_eyes IS DISTINCT FROM new.demographic_procedure_consent_autopsy_eyes OR
     old.demographic_procedure_consent_autopsy_chord IS DISTINCT FROM new.demographic_procedure_consent_autopsy_chord OR
     old.demographic_procedure_agree_consent_imaging IS DISTINCT FROM new.demographic_procedure_agree_consent_imaging OR
