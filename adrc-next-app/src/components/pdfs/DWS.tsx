@@ -96,7 +96,7 @@ export function TableCell({ text }: { text: string }) {
         display: "flex",
         flexDirection: "row",
         flexGrow: 1,
-        width: "33.33%",
+        width: "100%",
       }}
     >
       {text}
@@ -118,7 +118,7 @@ export function TableHeaderCell({ text }: { text: string }) {
         display: "flex",
         flexDirection: "row",
         flexGrow: 1,
-        width: "33.33%",
+        width: "100%",
       }}
     >
       {text}
@@ -235,6 +235,31 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         <Table header={CognitiveTableHeader} data={[Array(13).fill("")]} />
         {/*Section 6: Biomarker Participation Summary*/}
         <SubTitle title={"Biomarker Participation Summary"} />
+        <View style={{ display: "flex", flexDirection: "column", borderLeftWidth: 1, borderTopWidth: 1 }}>
+          <TableHeaderRow cells={["Agree to LP:", "Date of Last LP:", "Protocol:", "LP Contraindiction:"]} />
+          <TableRow cells={Array(4).fill("")} />
+          <TableHeaderRow cells={["Agree to MRI:", "Date of Last MRI:", "Protocol:", "MRI Contraindiction:"]} />
+          <TableRow cells={Array(4).fill("")} />
+          <View style={{ display: "flex", flexDirection: "row" }}>
+            <TableHeaderCell text="Agree to Pet:" />
+            <View style={{ display: "flex", flexDirection: "column" }}>
+              <TableHeaderRow cells={["Date of Last Amy:", "Protocol:"]} />
+              <TableRow cells={Array(2).fill("")} />
+              <TableHeaderRow cells={["Date of Last Tau:", "Protocol:"]} />
+              <TableRow cells={Array(2).fill("")} />
+            </View>
+            <View style={{ display: "flex", flexDirection: "column", width: "100%" }}>
+              <TableHeaderCell text={"Pet Contraindication:"} />
+              <TableCell text={""} />
+            </View>
+          </View>
+          <TableHeaderRow cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:"]} />
+          <TableRow cells={Array(2).fill("")} />
+          <TableHeaderRow cells={["Agree to Skin Biopsy:", "Date of Last Skin Biopsy:", "Protocol:"]} />
+          <TableRow cells={Array(3).fill("")} />
+          <TableHeaderRow cells={["Agree to Intervention Trials:", "Date of Enrollment in Last Trial", "Protocol"]} />
+          <TableRow cells={Array(3).fill("")} />
+        </View>
       </Page>
       <Page size="A4" style={styles.page}>
         <Text style={{ textAlign: "center", fontSize: 18, marginBottom: 20, color: "darkblue" }}>
