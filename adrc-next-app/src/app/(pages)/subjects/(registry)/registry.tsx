@@ -7,23 +7,36 @@ import {
   CHECK_OPTIONS_EXCLUDE_MAP,
 } from "@/app/constants";
 import FormField from "@/components/ui/formfield";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getDataByID } from "@/lib/functions";
 import { useChangeHandler, useComboData } from "@/lib/hooks";
 import React from "react";
-import { DefaultSubjectRegistry, SubjectRegistryData } from "@/lib/types";
+import {
+  DefaultLPPopupData,
+  DefaultMRIPopupData,
+  DefaultSubjectRegistry,
+  LPPopupData,
+  SubjectRegistryData,
+  MRIPopupData,
+  DefaultPETPopupData,
+} from "@/lib/types";
 import { AutopsyReportButton } from "./AutopsyReportButton";
 import { useAuthContext } from "@/app/contexts";
-import { useState } from "react";
+import { PopUp } from "@/components/ui/PopUp";
+import { MRINotePopUp } from "./MRINotePopUp";
+import { LPNotePopUp } from "./LPNotePopUp";
+import { PETNotePopUp } from "./PETNotePopUp";
 
 export default function Registry({ subjectID }: { subjectID: number }) {
   const [registryData, setRegistryData, changeHandler] = useChangeHandler<SubjectRegistryData>(
     DefaultSubjectRegistry,
     ENDPOINTS.subject_registry,
   );
+
   const { authLevel } = useAuthContext();
 
   const [isEnrolled, setIsEnrolled] = useState(true);
+  const [reloadTrigger, setReloadTrigger] = useState<number>(1);
 
   useEffect(() => {
     (async () => {
@@ -42,10 +55,10 @@ export default function Registry({ subjectID }: { subjectID: number }) {
         id: (regInfo[0] as unknown as { subject_id: number }).subject_id,
       });
     })();
-  }, [setRegistryData, subjectID]);
+  }, [setRegistryData, subjectID, reloadTrigger]);
 
   const comboTableNames = useMemo(
-    () => [COMBOS.subject_referred_status, COMBOS.yes_no_unknown, COMBOS.agree_outside_contact],
+    () => [COMBOS.subject_referred_status, COMBOS.yes_no_unknown, COMBOS.agree_outside_contact, COMBOS.yes_no_maybe],
     [],
   );
 
@@ -368,27 +381,34 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
-
           <Dropdown
             labelName="demographic_procedure_agree_consent_imaging_con"
             labelPrompt="MRI contraindication"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <MRINotePopUp
+            defaultData={DefaultMRIPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_imaging_note"
-            labelPrompt="MRI NOTE:"
+            labelPrompt=""
             defaultValue={registryData.demographic_procedure_agree_consent_imaging_note}
-            labelStyles="w-[6rem] text-sm pr-3"
+            value={registryData.demographic_procedure_agree_consent_imaging_note}
+            labelStyles=""
             inputStyles="text-sm border shadow-sm"
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
         <hr />
@@ -409,22 +429,30 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_lumbar_puncture_con"
             labelPrompt="LP contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_lumbar_puncture_con}
             inputStyles="w-[10rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <LPNotePopUp
+            defaultData={DefaultLPPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_lumbar_puncture_note"
-            labelPrompt="LP NOTE:"
-            labelStyles="w-[6rem] text-sm pr-3"
+            labelPrompt=""
+            labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
+            value={registryData.demographic_procedure_agree_consent_lumbar_puncture_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
 
@@ -445,22 +473,30 @@ export default function Registry({ subjectID }: { subjectID: number }) {
             labelName="demographic_procedure_agree_consent_pet_imaging_con"
             labelPrompt="PET contraindiction"
             labelStyles="w-[10rem] text-sm pr-3"
-            datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
+            datalist={COMBO_ENUM_MAP.combo_yes_no_maybe}
             defaultValue={registryData.demographic_procedure_agree_consent_pet_imaging_con}
             inputStyles="w-[9rem] text-clip overflow-hidden text-sm border shadow-sm"
             onChange={changeHandler}
             className="flex w-[17rem] grid-flow-row flex-row"
           />
+          <PETNotePopUp
+            defaultData={DefaultPETPopupData}
+            subjectID={subjectID}
+            endpoint={ENDPOINTS.subject_registry}
+            setReloadTrigger={setReloadTrigger}
+          />
           <FormField
             inputType="textarea"
             labelName="demographic_procedure_agree_consent_pet_note"
-            labelPrompt="PET NOTE:"
-            labelStyles="w-[6rem] text-sm pr-3"
+            labelPrompt=""
+            labelStyles=""
             defaultValue={registryData.demographic_procedure_agree_consent_pet_note}
+            value={registryData.demographic_procedure_agree_consent_pet_note}
             onBlur={changeHandler}
             onKeyDown={changeHandler}
             inputStyles="text-sm border shadow-sm"
             className="flex flex-1 grid-flow-row flex-row"
+            readOnly
           />
         </div>
 

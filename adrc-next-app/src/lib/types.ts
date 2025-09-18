@@ -764,6 +764,79 @@ export const DefaultSubjectDemographic = {
 
 export type SubjectDemographic = typeof DefaultSubjectDemographic;
 
+export const DefaultMRIPopupData = {
+  id: 0,
+  mri_contraindicat_pacemaker: "",
+  mri_contraindicat_pacemaker_note: "",
+  mri_contraindicat_metalhead: "",
+  mri_contraindicat_metalhead_note: "",
+  mri_contraindicat_metaleyes: "",
+  mri_contraindicat_metaldevice: "",
+  mri_contraindicat_metaldevice_note: "",
+  mri_metal_dental: "",
+  mri_bone_joint_surg: "",
+  mri_weight_req: "",
+  mri_pregnant: "",
+  mri_claustrophobia: "",
+  mri_med_prob_laying: "",
+  mri_yes_laying_pain: "",
+  mri_iud: "",
+  mri_surgey_vessels: "",
+  mri_yes_surgery_vessels: "",
+  mri_metal_body: "",
+  mri_yes_metal_body: "",
+  mri_unremove_pierce: "",
+  mri_yes_unremove_pierce: "",
+  mri_cerebrospinal_shunt: "",
+  mri_tattoo_dyes: "",
+  mri_yes_tats_dyes: "",
+  mri_prev_surgery: "",
+  mri_surgery_date: "",
+  mri_surgery_details: "",
+  mri_medcon_mri: "",
+  mri_yes_medcon_mri: "",
+  mri_asthma_allergies: "",
+  mri_yes_asthma_allergies: "",
+  mri_transdermal_patch: "",
+  mri_yes_trans_patch: "",
+  mri_hear_aids_dentures: "",
+  mri_notes: "",
+  mri_last_updated: "",
+};
+
+export type MRIPopupData = typeof DefaultMRIPopupData;
+
+export const DefaultLPPopupData = {
+  id: 0,
+  lp_head_injuries: "",
+  lp_med_conflcit_clot: "",
+  lp_disease_conflcit_clot: "",
+  lp_neurological_problems: "",
+  lp_allergy_lla: "",
+  lp_notes: "",
+  lp_spinal_injury: "",
+  lp_spinal_injury_note: "",
+  lp_spinal_fusion: "",
+  lp_spinal_fusion_note: "",
+  lp_spinal_stenosis: "",
+  lp_scoliosis: "",
+  lp_bmi: "",
+  lp_last_updated: "",
+};
+
+export type LPPopupData = typeof DefaultLPPopupData;
+
+export const DefaultPETPopupData = {
+  id: 0,
+  pet_hist_rad_therapy: "",
+  pet_recent_pet_scan: "",
+  pet_date_last_pet: "",
+  pet_notes: "",
+  pet_last_updated: "",
+};
+
+export type PETPopupData = typeof DefaultPETPopupData;
+
 export const DefaultReferredLabCountData = {
   subject_id: NaN,
   protocol_id: NaN,

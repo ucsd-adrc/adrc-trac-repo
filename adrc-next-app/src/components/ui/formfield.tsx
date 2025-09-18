@@ -192,6 +192,7 @@ export default function FormField({
           rows={rows}
           className={"flex-1 text-black " + (inputStyles ? inputStyles : "")}
           defaultValue={defaultValue ?? ""}
+          value={value}
           placeholder={placeholder}
           onBlur={onBlur}
           onChange={onChange}
