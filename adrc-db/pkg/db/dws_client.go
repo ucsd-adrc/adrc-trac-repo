@@ -47,9 +47,16 @@ SELECT
   A.demographic_procedure_agree_consent_lumbar_puncture_note, 
   A.demographic_procedure_agree_consent_imaging_note, 
   A.demographic_procedure_agree_consent_pet_note,
-  A.demographic_procedure_agree_lumbar_puncture_con AS contra_lp,  
-  A.demographic_procedure_agree_consent_imaging_con AS contra_mri,
-  A.demographic_procedure_agree_consent_pet_imaging_con AS contra_pet,
+  CASE
+    WHEN A.demographic_procedure_agree_lumbar_puncture_con = 'Yes'
+    THEN 'MEDS_INFR_BLOOD_CLOT: ' || COALESCE(A.lp_med_conflcit_clot, 'NULL')
+  END AS contra_lp,
+  CASE
+    WHEN A.demographic_procedure_agree_consent_imaging_con = 'Yes'
+    THEN 'PACEMAKER: ' || COALESCE(A.mri_contraindicat_pacemaker,'NULL') || ', PACEMAKER_NOTE: ' || COALESCE(A.mri_contraindicat_pacemaker_note, 'NULL') ||
+			', METAL_HEAD: ' || COALESCE(A.mri_contraindicat_metalhead, 'NULL') || ', METAL_HEAD_NOTE: ' || COALESCE(A.mri_contraindicat_metalhead_note, 'NULL') ||
+			', METAL_EYES: ' || COALESCE(A.mri_contraindicat_metaleyes, 'NULL')
+  END AS contra_mri,
   A.demographic_procedure_consent_autopsy AS consent_autopsy,
   A.demographic_procedure_agree_consent_autopsy_signed_date AS consent_autopsy_date,
   (
