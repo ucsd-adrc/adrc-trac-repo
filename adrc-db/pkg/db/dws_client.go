@@ -47,16 +47,38 @@ SELECT
   A.demographic_procedure_agree_consent_lumbar_puncture_note, 
   A.demographic_procedure_agree_consent_imaging_note, 
   A.demographic_procedure_agree_consent_pet_note,
-  CASE
-    WHEN A.demographic_procedure_agree_lumbar_puncture_con = 'Yes'
-    THEN 'MEDS_INFR_BLOOD_CLOT: ' || COALESCE(A.lp_med_conflcit_clot, 'NULL')
-  END AS contra_lp,
-  CASE
-    WHEN A.demographic_procedure_agree_consent_imaging_con = 'Yes'
-    THEN 'PACEMAKER: ' || COALESCE(A.mri_contraindicat_pacemaker,'NULL') || ', PACEMAKER_NOTE: ' || COALESCE(A.mri_contraindicat_pacemaker_note, 'NULL') ||
-			', METAL_HEAD: ' || COALESCE(A.mri_contraindicat_metalhead, 'NULL') || ', METAL_HEAD_NOTE: ' || COALESCE(A.mri_contraindicat_metalhead_note, 'NULL') ||
-			', METAL_EYES: ' || COALESCE(A.mri_contraindicat_metaleyes, 'NULL')
-  END AS contra_mri,
+  TRIM (BOTH ', ' FROM
+    CASE WHEN A.lp_head_injuries = 'Yes' THEN 'RCNT_HEAD_INJURY, ' ELSE '' END ||
+    CASE WHEN A.lp_med_conflcit_clot = 'Yes' THEN 'MEDS_INFR_BLOOD_CLOT, ' ELSE '' END ||
+    CASE WHEN A.lp_disease_conflcit_clot = 'Yes' THEN 'RHIST_DIS_INFR_CLOT, ' ELSE '' END ||
+    CASE WHEN A.lp_neurological_problems = 'Yes' THEN 'NEURO_PROBLEMS, ' ELSE '' END ||
+    CASE WHEN A.lp_allergy_lla = 'Yes' THEN 'RALLERGY_LATEX, ' ELSE '' END
+  ) AS contra_lp,
+  TRIM (BOTH ', ' FROM
+    CASE WHEN A.mri_contraindicat_pacemaker = 'Yes' THEN 'PACEMAKER, ' ELSE '' END ||
+    CASE WHEN A.mri_contraindicat_metalhead = 'Yes' THEN 'METAL_HEAD, ' ELSE '' END ||
+    CASE WHEN A.mri_contraindicat_metaleyes = 'Yes' THEN 'METAL_EYES, ' ELSE '' END ||
+    CASE WHEN A.mri_contraindicat_metaldevice = 'Yes' THEN 'IMPED_METAL_DEV, ' ELSE '' END ||
+    CASE WHEN A.mri_metal_dental = 'Yes' THEN 'DENTAL_IMPL_METAL, ' ELSE '' END ||
+    CASE WHEN A.mri_bone_joint_surg = 'Yes' THEN 'SURGY_BONE, ' ELSE '' END ||
+    CASE WHEN A.mri_weight_req = 'Yes' THEN 'WEIGH_GT_300, ' ELSE '' END ||
+    CASE WHEN A.mri_claustrophobia = 'Yes' THEN 'PCLAUSTROPHOBIA, ' ELSE '' END ||
+    CASE WHEN A.mri_med_prob_laying = 'Yes' THEN 'MED_PROB_FLAT_ON_BCK, ' ELSE '' END ||
+    CASE WHEN A.mri_iud = 'Yes' THEN 'IUD, ' ELSE '' END ||
+    CASE WHEN A.mri_surgey_vessels = 'Yes' THEN 'VESSELS_DEVICES, ' ELSE '' END ||
+    CASE WHEN A.mri_metal_body = 'Yes' THEN 'METAL_ON_BODY, ' ELSE '' END ||
+    CASE WHEN A.mri_unremove_pierce = 'Yes' THEN 'PIERCING, ' ELSE '' END ||
+    CASE WHEN A.mri_cerebrospinal_shunt = 'Yes' THEN 'CSF_SHUNT, ' ELSE '' END ||
+    CASE WHEN A.mri_tattoo_dyes = 'Yes' THEN 'TATTOO, ' ELSE '' END ||
+    CASE WHEN A.mri_prev_surgery = 'Yes' THEN 'PREV_SURGERY, ' ELSE '' END ||
+    CASE WHEN A.mri_medcon_mri = 'Yes' THEN 'COND_PREV_MRI, ' ELSE '' END ||
+    CASE WHEN A.mri_transdermal_patch = 'Yes' THEN 'TRANS_MED_PATCH, ' ELSE '' END ||
+    CASE WHEN A.mri_hear_aids_dentures = 'Yes' THEN 'HEARING_AID_OR_DENT, ' ELSE '' END
+  ) AS contra_mri,
+  TRIM (BOTH ', ' FROM
+    CASE WHEN A.pet_hist_rad_therapy = 'Yes' THEN 'RADIATION_THERAPY, ' ELSE '' END ||
+    CASE WHEN A.pet_recent_pet_scan = 'Yes' THEN 'RECENT_PET, ' ELSE '' END
+  ) AS contra_pet,
   A.demographic_procedure_consent_autopsy AS consent_autopsy,
   A.demographic_procedure_agree_consent_autopsy_signed_date AS consent_autopsy_date,
   (
