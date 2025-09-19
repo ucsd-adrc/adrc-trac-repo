@@ -11,6 +11,7 @@ type SubjectIdentifier struct {
 	HispanicAdrcLongId    int64     `json:"hispanic_adrc_long_id" validate:"isdefault"`
 	YoungOnsetAdrcLongId  int64     `json:"young_onset_adrc_long_id" validate:"isdefault"`
 	DownSyndomeAdrcLongId int64     `json:"down_syndrome_adrc_long_id" validate:"isdefault"`
+	AutopsyOnlyAdrcLongId int64     `json:"autopsy_only_adrc_long_id" validate:"isdefault"`
 	IsEnrolled            Bool      `json:"is_enrolled" validate:"omitempty"`
 }
 

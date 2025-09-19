@@ -126,7 +126,7 @@ export function Demographics({ subjectID }: { subjectID: number }) {
                 labelName="demographic_gender_other"
                 labelPrompt="Other:"
                 labelStyles="w-fit text-sm pr-3"
-                inputStyles="w-[6.5rem] text-sm border shaow-sm"
+                inputStyles="w-[6.5rem] text-sm border shadow-sm"
                 defaultValue={subjectDemographicData.demographic_gender_other}
                 onBlur={changeHandler}
                 onKeyDown={changeHandler}

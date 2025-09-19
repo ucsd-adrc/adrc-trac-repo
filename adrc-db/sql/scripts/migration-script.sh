@@ -47,6 +47,23 @@ while (( "$#" )); do
   esac
 done
 
+# Script setup
+OS=$(uname)
+case "$OS" in
+    "Linux")
+        echo "Detected Linux OS"
+        path_cmd="realpath"
+    ;;
+    "Darwin")
+        echo "Detected macOS"
+        path_cmd="grealpath"
+    ;;
+    *)
+        echo "Error: Unsupported OS - $OS"
+        exit 1
+    ;;
+esac
+
 script_dir=$(dirname "$0")
 exec="$script_dir/run-query.sh -asAdmin"
 sql_cmd="psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc"
@@ -81,25 +98,25 @@ if [ "$structAndData" = true ] ; then
             fi
             for file in $dir/*.sql; do
                 [ -f "$file" ] || continue
-                BASENAME=$(basename "$file")
-                if echo "$APPLIED_MIGRATIONS" | grep -q "$BASENAME"; then
-                    echo "Skipping already applied migration: $BASENAME"
+                RELPATHNAME=$("$path_cmd" --relative-to="$migration_dir" "$file")
+                if echo "$APPLIED_MIGRATIONS" | grep -q "$RELPATHNAME"; then
+                    echo "Skipping already applied migration: $RELPATHNAME"
                 else
-                    if [[ "$BASENAME" == *"_db_migration_pg.sql" ]]; then
-                        echo "Applying data migration: $BASENAME"
+                    if [[ "$RELPATHNAME" == *"_db_migration_pg.sql" ]]; then
+                        echo "Applying data migration: $RELPATHNAME"
                         docker compose exec db psql -c "DROP SCHEMA IF EXISTS migration CASCADE;"
                     else
-                        echo "Applying structure migration: $BASENAME"
+                        echo "Applying structure migration: $RELPATHNAME"
                     fi
                     
                     # Execute the migration file with error handling
                     output=$(cat $file | docker compose exec -i db /bin/bash -c "$sql_cmd" 2>&1)
                     if [[ "$output" == *"ERROR"* ]]; then
                         echo "$output"
-                        echo "Failed to apply migration: $BASENAME"
+                        echo "Failed to apply migration: $RELPATHNAME"
                         MIGRATION_FAILED=1
                         if [ "$continueOnFail" = true ]; then
-                            echo -e "\n$BASENAME failed, skipped"
+                            echo -e "\n$RELPATHNAME failed, skipped"
                         else
                             exit 1
                         fi
@@ -107,8 +124,8 @@ if [ "$structAndData" = true ] ; then
                         echo "$output"
 
                         # Insert migration record
-                        docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$BASENAME');"
-                        echo "Successfully applied migration: $BASENAME"
+                        docker compose exec -i db psql -U adrc-admin -d adrc -c "INSERT INTO adrc.tbl_migrations_log (filename) VALUES ('$RELPATHNAME');"
+                        echo "Successfully applied migration: $RELPATHNAME"
                     fi
                 fi
 
