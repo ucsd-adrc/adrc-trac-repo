@@ -12,6 +12,7 @@ const subjectLabLPLastViewname = `qry_subject_lab_lp_last`
 const subjectLabMriLastViewname = `qry_subject_lab_mri_last`
 const subjectLabPetAmyLastViewname = `qry_subject_lab_pet_amy_last`
 const subjectLabPetTauLastViewname = `qry_subject_lab_pet_tau_last`
+const subjectLabSkinLastViewname = `qry_subject_lab_skin_last`
 const subjectLastVisitViewname = `qry_last_visit`
 
 var dwsQueryByID = fmt.Sprintf(`
@@ -44,6 +45,7 @@ SELECT
   A.demographic_procedure_agree_lumbar_puncture AS agree_to_lp, 
   A.demographic_procedure_agree_consent_imaging AS agree_to_mri, 
   A.demographic_procedure_agree_consent_pet_imaging AS agree_to_pet,
+  A.demographic_procedure_consent_autopsy_skin AS agree_to_skin,
   A.demographic_procedure_agree_consent_lumbar_puncture_note, 
   A.demographic_procedure_agree_consent_imaging_note, 
   A.demographic_procedure_agree_consent_pet_note,
@@ -96,6 +98,8 @@ SELECT
   E.amy_protocol_title AS pet_amy_protocol_title,
   F.tau_scanned_date AS last_pet_tau,
   F.tau_protocol_title AS pet_tau_protocol_title,
+  I.skin_test_date AS last_skin,
+  I.skin_protocol_title AS skin_protocol_title,
   G.referral_source_combo AS recruitment_referral, 
   COALESCE(A.last_dx, H.contact_dx) AS last_diagnosis,
   H.ms_stroke,
@@ -129,11 +133,12 @@ LEFT JOIN %s AS E ON A.id = E.subject_id
 LEFT JOIN %s AS F ON A.id = F.subject_id
 LEFT JOIN %s AS G ON A.id = G.subject_id
 LEFT JOIN %s AS H ON A.id = H.subject_id
+LEFT JOIN %s AS I ON A.id = I.subject_id
 WHERE 
   A.id = $1
 ORDER BY 
   A.id;
-`, contactsTablename, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName)
+`, contactsTablename, subjectReferredTablename, subjectTablename, subjectLastVisitViewname, subjectLabLPLastViewname, subjectLabMriLastViewname, subjectLabPetAmyLastViewname, subjectLabPetTauLastViewname, recruitmentInfoTablename, subjectScreenTableName, subjectLabSkinLastViewname)
 
 var dwsVisitsQueryByID = fmt.Sprintf(`
 SELECT

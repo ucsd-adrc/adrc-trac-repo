@@ -54,6 +54,8 @@ type DWS struct {
 	AgreeToPET            NullString  `json:"agree_to_pet"`
 	LastPETAmy            NullDate    `json:"last_pet_amy"`
 	LastPETTau            NullDate    `json:"last_pet_tau"`
+	AgreeToSkin           NullString  `json:"agree_to_skin"`
+	LastSkin              NullDate    `json:"last_skin"`
 	ContraPET             NullString  `json:"contra_pet"`
 	AgreeAutopsy          NullString  `json:"consent_autopsy"`
 	AgreeAutopsyDate      NullDate    `json:"consent_autopsy_date"`
@@ -64,6 +66,7 @@ type DWS struct {
 	MRIProtoTitle         NullString  `json:"mri_protocol_title"`
 	AmyProtoTitle         NullString  `json:"pet_amy_protocol_title"`
 	TauProtoTitle         NullString  `json:"pet_tau_protocol_title"`
+	SkinProtoTitle        NullString  `json:"skin_protocol_title"`
 	WantsDiagnosis        NullString  `json:"wants_diagnosis"`
 	WantsNeuropsych       NullString  `json:"wants_neuropsych"`
 	WantsBiomarker        NullString  `json:"wants_biomarker"`
