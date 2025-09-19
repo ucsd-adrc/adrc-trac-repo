@@ -157,6 +157,7 @@ SELECT
   cog_comment
 FROM %s
 WHERE subject_id = $1
+ORDER BY yr_in_study NULLS LAST
 `, visitsTablename)
 
 type dwsClient struct {
