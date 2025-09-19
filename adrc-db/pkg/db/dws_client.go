@@ -54,7 +54,12 @@ SELECT
     CASE WHEN A.lp_med_conflcit_clot = 'Yes' THEN 'MEDS_INFR_BLOOD_CLOT, ' ELSE '' END ||
     CASE WHEN A.lp_disease_conflcit_clot = 'Yes' THEN 'RHIST_DIS_INFR_CLOT, ' ELSE '' END ||
     CASE WHEN A.lp_neurological_problems = 'Yes' THEN 'NEURO_PROBLEMS, ' ELSE '' END ||
-    CASE WHEN A.lp_allergy_lla = 'Yes' THEN 'RALLERGY_LATEX, ' ELSE '' END
+    CASE WHEN A.lp_allergy_lla = 'Yes' THEN 'RALLERGY_LATEX, ' ELSE '' END ||
+    CASE WHEN A.lp_spinal_injury = 'Yes' THEN 'SPINAL_INJURY, ' ELSE '' END ||
+    CASE WHEN A.lp_spinal_fusion = 'Yes' THEN 'SPINAL_FUSION, ' ELSE '' END ||
+    CASE WHEN A.lp_spinal_stenosis = 'Yes' THEN 'SPINAL_STENOSIS, ' ELSE '' END ||
+    CASE WHEN A.lp_scoliosis = 'Yes' THEN 'SCOLIOSIS, ' ELSE '' END ||
+    CASE WHEN A.lp_bmi = 'Yes' THEN 'BMI, ' ELSE '' END
   ) AS contra_lp,
   TRIM (BOTH ', ' FROM
     CASE WHEN A.mri_contraindicat_pacemaker = 'Yes' THEN 'PACEMAKER, ' ELSE '' END ||
