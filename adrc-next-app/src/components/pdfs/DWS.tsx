@@ -26,29 +26,35 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: "black",
   },
+  bold: {
+    fontFamily: "Helvetica-Bold",
+    fontWeight: "bold",
+  },
 });
 
 export function FormField({
   label,
   input = "",
   isFirstInRow = false,
+  customWidth,
 }: {
   label: string;
   input?: string;
   isFirstInRow?: boolean;
+  customWidth?: string;
 }) {
   return (
-    <View style={{ display: "flex", flexDirection: "row", flexGrow: 1 }}>
+    <View style={[{ display: "flex", flexDirection: "row" }, customWidth ? { width: customWidth } : { flexGrow: 1 }]}>
       <Text style={[styles.label, !isFirstInRow ? { paddingLeft: 10 } : {}]}>{label}</Text>
       <View
         style={{
           display: "flex",
           flexDirection: "row",
-          flexGrow: 1,
           marginLeft: 2,
           fontSize: 12,
           borderBottom: 1,
           borderBottomColor: "black",
+          flexGrow: 1,
         }}
       >
         <Text style={{ marginLeft: 10 }}>{input}</Text>
@@ -101,64 +107,65 @@ export function HeaderSection({ data }: { data: DWSData }) {
         <FormField label="ADRC Visit #:" input={String(data.yr_in_study)} />
       </View>
       <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: 10 }}>
-        <FormField label="Participant Initials:" input={data.initials} isFirstInRow={true} />
+        <FormField label="Participant Initials:" input={data.initials} isFirstInRow={true} customWidth="150px" />
         <FormField label="Coordinator/EXMRID:" input={data.coordinator} />
       </View>
     </View>
   );
 }
-export function TableCell({ text, customStyle = {} }: { text: string; customStyle?: {} }) {
+export function TableCell({ text, customWidth }: { text: string; customWidth?: string }) {
   return (
     <Text
-      style={{
-        fontSize: 12,
-        borderRightWidth: 1,
-        borderBottomWidth: 1,
-        borderColor: "black",
-        paddingHorizontal: 8,
-        paddingVertical: 6,
-        display: "flex",
-        flexDirection: "row",
-        flexGrow: 1,
-        width: "100%",
-      }}
+      style={[
+        {
+          borderRightWidth: 1,
+          borderBottomWidth: 1,
+          borderColor: "black",
+          paddingHorizontal: 6,
+          paddingVertical: 4,
+          display: "flex",
+          flexDirection: "row",
+          flexGrow: 1,
+          width: customWidth || "100%",
+          overflow: "hidden",
+        },
+      ]}
     >
-      {text}
+      {text ? text : " "}
     </Text>
   );
 }
-export function TableHeaderCell({ text }: { text: string }) {
+export function TableHeaderCell({ text, customWidth }: { text: string; customWidth?: string }) {
   return (
     <Text
       style={{
-        fontSize: 12,
         borderRightWidth: 1,
         borderBottomWidth: 1,
         borderColor: "black",
         backgroundColor: "#3B5FBF",
         color: "white",
-        paddingHorizontal: 8,
-        paddingVertical: 6,
+        paddingHorizontal: 6,
+        paddingVertical: 4,
         display: "flex",
         flexDirection: "row",
         flexGrow: 1,
-        width: "100%",
+        width: customWidth || "100%",
       }}
     >
       {text}
     </Text>
   );
 }
-export function TableHeaderRow({ cells }: { cells: string[] }) {
+export function TableHeaderRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
   return (
     <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
       {cells.map((text, index) => {
-        return <TableHeaderCell key={index} text={text} />;
+        return <TableHeaderCell key={index} text={text} customWidth={customWidths && customWidths[index]} />;
       })}
     </View>
   );
 }
-export function TableRow({ cells }: { cells: string[] }) {
+export function TableRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
   return (
     <View
       style={{
@@ -169,34 +176,54 @@ export function TableRow({ cells }: { cells: string[] }) {
       }}
     >
       {cells.map((text, index) => {
-        return <TableCell key={index} text={text} />;
+        return <TableCell key={index} text={text} customWidth={customWidths && customWidths[index]} />;
       })}
     </View>
   );
 }
-export function Table({ header, data }: { header?: string[]; data: string[][] }) {
+export function Table({
+  header,
+  data,
+  customStyle = {},
+  customWidths,
+}: {
+  header?: string[];
+  data: string[][];
+  customStyle?: {};
+  customWidths?: string[];
+}) {
   return (
-    <View style={{ display: "flex", flexDirection: "column", borderLeftWidth: 1, borderTopWidth: 1, marginBottom: 20 }}>
-      {header && <TableHeaderRow cells={header} />}
+    <View
+      style={[
+        customStyle,
+        { display: "flex", flexDirection: "column", borderLeftWidth: 1, borderTopWidth: 1, marginBottom: 20 },
+      ]}
+    >
+      {header && <TableHeaderRow cells={header} customWidths={customWidths} />}
       {data.map((rowdata, index) => (
-        <TableRow key={index} cells={rowdata} />
+        <TableRow key={index} cells={rowdata} customWidths={customWidths} />
       ))}
     </View>
   );
 }
 
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
+  console.log(data);
   const DemographicsTableData = [
-    ["Age: " + data.age, "Education Years: " + data.education_level, "Gender: " + data.demographic_gender],
     [
-      "Language of Testing: " + data.demographic_language_testing,
-      "Veteran: " + data.veteran,
-      "Occupation: " + data.subject_occupation,
+      `Age:\n${data.age || " "}`,
+      `Education Years:\n${data.education_level || " "}`,
+      `Gender:\n${data.demographic_gender || " "}`,
     ],
     [
-      "Informant Relationship: " + data.relationship_with_subject,
-      "Agree to Surrogate: " + data.demographic_agree_consent_surrogate_signed,
-      "Referral Source: " + data.recruitment_referral,
+      `Language of Testing:\n${data.demographic_language_testing || " "}`,
+      `Veteran:\n${data.veteran || " "}`,
+      `Occupation:\n${data.subject_occupation || " "}`,
+    ],
+    [
+      `Informant Relationship:\n${data.relationship_with_subject || " "}`,
+      `Agree to Surrogate:\n${data.demographic_agree_consent_surrogate_signed || " "}`,
+      `Referral Source:\n${data.recruitment_referral}`,
     ],
   ];
   const ConditionTableHeader = ["Condition", "Yes/No", "Details"];
@@ -237,76 +264,92 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         {/* Section 1: Header Information */}
         <HeaderSection data={data} />
         {/* Section 2: Demographics */}
-        <Table data={DemographicsTableData} />
+        <Table data={DemographicsTableData} customStyle={{ fontSize: 12 }} />
         {/*Section 3: Concominant Issues/Significant Medical History*/}
         <SubTitle title={"Concominant Issues/Significant Medical History"} />
-        <Table header={ConditionTableHeader} data={ConditionTableData} />
-        <Table header={TreatmentTableHeader} data={TreatmentTableData} />
+        <Table
+          header={ConditionTableHeader}
+          data={ConditionTableData}
+          customWidths={["300px", "120px", "100%"]}
+          customStyle={{ fontSize: 12 }}
+        />
+        <Table
+          header={TreatmentTableHeader}
+          data={TreatmentTableData}
+          customWidths={["300px", "120px", "100%"]}
+          customStyle={{ fontSize: 12 }}
+        />
         <SubTitle title={"Family History"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <FormField label={"Family Hx of AD or Dementia?"} input={data.ms_famhxad} isFirstInRow={true} />
           <TextArea label={"Family Hx Details:"} input={data.adhx_comment} />
         </View>
       </Page>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" orientation="landscape" style={styles.page}>
         <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
-        {/* Section 1: Header Information */}
-        <HeaderSection data={data} />
         {/*Section 5: Cognitive Scores Summary*/}
         <SubTitle title={"Cognitive Scores Summary"} />
-        <Table header={CognitiveTableHeader} data={[Array(13).fill(" ")]} />
-        {/*Section 6: Biomarker Participation Summary*/}
-        <SubTitle title={"Biomarker Participation Summary"} />
-        <View style={{ display: "flex", flexDirection: "column", borderLeftWidth: 1, borderTopWidth: 1 }}>
-          <TableHeaderRow cells={["Agree to LP:", "Date of Last LP:", "Protocol:", "LP Contraindiction:"]} />
-          <TableRow
-            cells={[
-              data.demographic_procedure_agree_lumbar_puncture,
-              data.lp_date_extracted,
-              data.lp_protocol_title,
-              data.demographic_procedure_agree_lumbar_puncture_con,
-            ]}
-          />
-          <TableHeaderRow cells={["Agree to MRI:", "Date of Last MRI:", "Protocol:", "MRI Contraindiction:"]} />
-          <TableRow
-            cells={[
-              data.demographic_procedure_agree_consent_imaging,
-              data.scanned_date,
-              data.mri_protocol_title,
-              data.demographic_procedure_agree_consent_imaging_con,
-            ]}
-          />
-          <View style={{ display: "flex", flexDirection: "row" }}>
-            <TableHeaderCell text="Agree to Pet:" />
-            <View style={{ display: "flex", flexDirection: "column" }}>
-              <TableHeaderRow cells={["Date of Last Amy:", "Protocol:"]} />
-              <TableRow cells={[data.amy_scanned_date, data.amy_protocol_title]} />
-              <TableHeaderRow cells={["Date of Last Tau:", "Protocol:"]} />
-              <TableRow cells={[data.tau_scanned_date, data.tau_protocol_title]} />
-            </View>
-            <View style={{ display: "flex", flexDirection: "column", width: "100%" }}>
-              <TableHeaderCell text={"Pet Contraindication:"} />
-              <TableCell text={data.demographic_procedure_agree_consent_pet_imaging_con} />
-            </View>
-          </View>
-          <TableHeaderRow cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:"]} />
-          <TableRow
-            cells={[
-              data.demographic_procedure_consent_autopsy,
-              data.demographic_procedure_agree_consent_autopsy_signed_date,
-            ]}
-          />
-          <TableHeaderRow cells={["Agree to Skin Biopsy:", "Date of Last Skin Biopsy:", "Protocol:"]} />
-          <TableRow cells={Array(3).fill(" ")} />
-          <TableHeaderRow cells={["Agree to Intervention Trials:", "Date of Enrollment in Last Trial", "Protocol"]} />
-          <TableRow cells={Array(3).fill(" ")} />
-        </View>
+        <Table
+          header={CognitiveTableHeader}
+          data={data.visits.map((obj) => Object.values(obj).map((val) => String(val)))}
+          customStyle={{ fontSize: 8 }}
+          customWidths={[
+            "200px",
+            "200px",
+            "400px",
+            "400px",
+            "400px",
+            "160px",
+            "160px",
+            "160px",
+            "180px",
+            "160px",
+            "160px",
+            "450px",
+            "450px",
+          ]}
+        />
       </Page>
       <Page size="A4" style={styles.page}>
         <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
         {/* Section 1: Header Information */}
         <HeaderSection data={data} />
-        {/*Section 7: Feedback Preferences*/}
+        {/*Section 6: Biomarker Participation Summary*/}
+        <SubTitle title={"Biomarker Participation Summary"} />
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            borderLeftWidth: 1,
+            borderTopWidth: 1,
+            marginBottom: 20,
+            fontSize: 12,
+          }}
+        >
+          <TableHeaderRow cells={["Agree to LP:", "Date of Last LP:", "Protocol:", "LP Contraindiction:"]} />
+          <TableRow cells={[data.agree_to_lp, "data.lp_date_extracted", data.lp_protocol_title, data.contra_lp]} />
+          <TableHeaderRow cells={["Agree to MRI:", "Date of Last MRI:", "Protocol:", "MRI Contraindiction:"]} />
+          <TableRow cells={[data.agree_to_mri, "data.scanned_date", data.mri_protocol_title, data.contra_mri]} />
+          <View style={{ display: "flex", flexDirection: "row" }}>
+            <TableHeaderCell text="Agree to Pet:" />
+            <View style={{ display: "flex", flexDirection: "column" }}>
+              <TableHeaderRow cells={["Date of Last Amy:", "Protocol:"]} />
+              <TableRow cells={["data.amy_scanned_date", data.pet_amy_protocol_title]} />
+              <TableHeaderRow cells={["Date of Last Tau:", "Protocol:"]} />
+              <TableRow cells={[data.last_pet_tau, data.pet_tau_protocol_title]} />
+            </View>
+            <View style={{ display: "flex", flexDirection: "column", width: "100%" }}>
+              <TableHeaderCell text={"Pet Contraindication:"} />
+              <TableCell text={data.contra_pet} />
+            </View>
+          </View>
+          <TableHeaderRow cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:"]} />
+          <TableRow cells={[data.consent_autopsy, data.consent_autopsy_date]} />
+          <TableHeaderRow cells={["Agree to Skin Biopsy:", "Date of Last Skin Biopsy:", "Protocol:"]} />
+          <TableRow cells={Array(3).fill("missing field name")} />
+          <TableHeaderRow cells={["Agree to Intervention Trials:", "Date of Enrollment in Last Trial", "Protocol"]} />
+          <TableRow cells={Array(3).fill("missing field name")} />
+        </View>
         <SubTitle title={"Feedback Preferences"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <FormField label={"Participant wants to know Dx:"} input={data.wants_diagnosis} isFirstInRow={true} />
