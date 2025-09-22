@@ -84,7 +84,7 @@ qry_subject_skin AS (
     FROM qry_subject_lab_skin_left
     UNION
     SELECT * FROM qry_subject_lab_skin_right
-    ORDER BY subject_id, test_date
+    ORDER BY subject_id, test_date NULLS FIRST
 )
 
 SELECT
