@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   title: {
     textAlign: "center",
     fontSize: 18,
-    marginBottom: 20,
+    marginBottom: 10,
     color: "black",
     fontFamily: "Helvetica-Bold",
     fontWeight: "bold",
@@ -74,7 +74,7 @@ export function TextArea({ label, input, customHeight }: { label: string; input:
           flexDirection: "row",
           flexGrow: 1,
           fontSize: 12,
-          height: customHeight || 100,
+          minHeight: customHeight || 100,
           border: 1,
           borderColor: "black",
           padding: 4,
@@ -92,8 +92,9 @@ export function SubTitle({ title }: { title: string }) {
         styles.bold,
         {
           fontSize: 14,
-          marginBottom: 20,
-          backgroundColor: "#3254A4",
+          marginBottom: 10,
+          backgroundColor: "#4C4C4B",
+          // backgroundColor: "#535353ff",
           color: "white",
           padding: 6,
         },
@@ -111,7 +112,7 @@ export function HeaderSection({ data }: { data: DWSData }) {
         <FormField label="Visit Date:" input={data.exam_date ? new Date(data.exam_date).toLocaleDateString() : ""} />
         <FormField label="ADRC Visit #:" input={String(data.yr_in_study)} />
       </View>
-      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: 10 }}>
+      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1 }}>
         <FormField label="Participant Initials:" input={data.initials} isFirstInRow={true} customWidth="150px" />
         <FormField label="Coordinator/EXMRID:" input={data.coordinator} />
       </View>
@@ -235,23 +236,6 @@ export function Table({
 }
 
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
-  const DemographicsTableData = [
-    [
-      `Age:\n${data.age || " "}`,
-      `Education Years:\n${data.education_level || " "}`,
-      `Gender:\n${data.demographic_gender || " "}`,
-    ],
-    [
-      `Language of Testing:\n${data.demographic_language_testing || " "}`,
-      `Veteran:\n${data.veteran || " "}`,
-      `Occupation:\n${data.subject_occupation || " "}`,
-    ],
-    [
-      `Informant Relationship:\n${data.relationship_with_subject || " "}`,
-      `Agree to Surrogate:\n${data.demographic_agree_consent_surrogate_signed || " "}`,
-      `Referral Source:\n${data.recruitment_referral}`,
-    ],
-  ];
   const ConditionTableHeader = ["Condition", "Yes/No", "Details"];
   const ConditionTableData = [
     ["Stroke", data.ms_stroke, data.ms_stroke_memo],
@@ -276,13 +260,44 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
     "ADRC Diagnosis",
     "MMSE",
     "MoCA",
-    "MoCA MIS",
-    "T-MoCA",
     "DRS",
     "CDR",
-    "Source Protocol",
-    "Comment",
   ];
+  type CognitiveTableType = {
+    yr_in_study: number;
+    visit_date: Date;
+    contact_memory_prob: string;
+    neuro_dx: string;
+    dx: string;
+    mmse: string;
+    moca: string;
+    drs: string;
+    cdr_glob: string;
+  };
+  const CognitiveTableKeys: (keyof CognitiveTableType)[] = [
+    "yr_in_study",
+    "visit_date",
+    "contact_memory_prob",
+    "neuro_dx",
+    "dx",
+    "mmse",
+    "moca",
+    "drs",
+    "cdr_glob",
+  ];
+  const CognitiveTableData = data.visits.map((row) =>
+    CognitiveTableKeys.map((key) => {
+      if (key == "visit_date") {
+        if (row[key]) {
+          return new Date(row[key]).toLocaleDateString();
+        } else {
+          return "";
+        }
+      } else {
+        return String(row[key]);
+      }
+    }),
+  );
   return (
     <Document>
       <Page size="A4" style={styles.page}>
@@ -290,7 +305,6 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         {/* Section 1: Header Information */}
         <HeaderSection data={data} />
         {/* Section 2: Demographics */}
-        {/* <Table data={DemographicsTableData} customStyle={{ fontSize: 12, marginBottom: 20 }} /> */}
         <View
           style={{
             display: "flex",
@@ -298,7 +312,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             borderLeftWidth: 1,
             borderTopWidth: 1,
             fontSize: 12,
-            marginBottom: 20,
+            marginBottom: 10,
           }}
         >
           <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
@@ -325,13 +339,13 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           header={ConditionTableHeader}
           data={ConditionTableData}
           customWidths={["300px", "200px", "100%"]}
-          customStyle={{ fontSize: 12, marginBottom: 20 }}
+          customStyle={{ fontSize: 12, marginBottom: 10 }}
         />
         <Table
           header={TreatmentTableHeader}
           data={TreatmentTableData}
           customWidths={["300px", "200px", "100%"]}
-          customStyle={{ fontSize: 12, marginBottom: 20 }}
+          customStyle={{ fontSize: 12, marginBottom: 10 }}
         />
         <SubTitle title={"Family History"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -339,29 +353,15 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <TextArea label={"Family Hx Details:"} input={data.adhx_comment} />
         </View>
       </Page>
-      <Page size="A4" orientation="landscape" style={styles.page}>
+      <Page size="A4" style={styles.page}>
         <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
         {/*Section 5: Cognitive Scores Summary*/}
         <SubTitle title={"Cognitive Scores Summary"} />
         <Table
           header={CognitiveTableHeader}
-          data={data.visits.map((obj) => Object.values(obj).map((val) => String(val)))}
-          customStyle={{ fontSize: 8 }}
-          customWidths={[
-            "200px",
-            "200px",
-            "400px",
-            "400px",
-            "400px",
-            "160px",
-            "160px",
-            "160px",
-            "180px",
-            "160px",
-            "160px",
-            "450px",
-            "450px",
-          ]}
+          data={CognitiveTableData}
+          customStyle={{ fontSize: 12 }}
+          customWidths={["200px", "250px", "350px", "350px", "350px", "160px", "160px", "140px", "140px"]}
         />
       </Page>
       <Page size="A4" style={styles.page}>
@@ -378,7 +378,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             borderLeft: 1,
             borderColor: "black",
             borderTop: 1,
-            marginBottom: 20,
+            marginBottom: 10,
           }}
         >
           <TableHeaderRow
@@ -427,11 +427,14 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             ]}
             customWidths={["25%", "75%"]}
           />
-          <TableHeaderRow cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:"]} />
+          <TableHeaderRow
+            cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:", "Agree to Intervention Trials:"]}
+          />
           <TableRow
             cells={[
               data.consent_autopsy,
               data.consent_autopsy_date ? new Date(data.consent_autopsy_date).toLocaleDateString() : "",
+              "missing field name",
             ]}
           />
           <TableHeaderRow cells={["Agree to Skin Biopsy:", "Date of Last Skin Biopsy:", "Protocol:"]} />
@@ -442,8 +445,6 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
               data.skin_protocol_title,
             ]}
           />
-          <TableHeaderRow cells={["Agree to Intervention Trials:", "Date of Enrollment in Last Trial:", "Protocol:"]} />
-          <TableRow cells={Array(3).fill("missing field name")} />
         </View>
         <SubTitle title={"Feedback Preferences"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
