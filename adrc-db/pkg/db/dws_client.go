@@ -46,6 +46,7 @@ SELECT
   A.demographic_procedure_agree_consent_imaging AS agree_to_mri, 
   A.demographic_procedure_agree_consent_pet_imaging AS agree_to_pet,
   A.demographic_procedure_consent_autopsy_skin AS agree_to_skin,
+  A.demographic_procedure_agree_experimental_medication AS agree_to_intervention_trial,
   A.demographic_procedure_agree_consent_lumbar_puncture_note, 
   A.demographic_procedure_agree_consent_imaging_note, 
   A.demographic_procedure_agree_consent_pet_note,

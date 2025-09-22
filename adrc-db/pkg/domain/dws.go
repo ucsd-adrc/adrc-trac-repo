@@ -71,6 +71,7 @@ type DWS struct {
 	WantsNeuropsych       NullString  `json:"wants_neuropsych"`
 	WantsBiomarker        NullString  `json:"wants_biomarker"`
 	FeedbackTo            NullString  `json:"feedback_to"`
+	InterventionTrial     NullString  `json:"agree_to_intervention_trial"`
 	Visits                []DWSVisits `json:"visits"`
 }
 
