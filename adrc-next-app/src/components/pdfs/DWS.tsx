@@ -341,6 +341,8 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <View style={styles.tableRow}>
             <TableCellDemographics rows={["Informant Relationship:", data.relationship_with_subject]} />
             <TableCellDemographics rows={["Agree to Surrogate:", data.demographic_agree_consent_surrogate_signed]} />
+          </View>
+          <View style={styles.tableRow}>
             <TableCellDemographics rows={["Referral Source:", data.recruitment_referral]} />
           </View>
         </View>
@@ -372,7 +374,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           header={CognitiveTableHeader}
           data={CognitiveTableData}
           customStyle={{ fontSize: 12 }}
-          customWidths={["200px", "250px", "340px", "340px", "340px", "170px", "170px", "140px", "140px"]}
+          customWidths={["200px", "250px", "140px", "380px", "300px", "170px", "170px", "140px", "140px"]}
         />
       </Page>
       <Page size="A4" style={styles.page}>
