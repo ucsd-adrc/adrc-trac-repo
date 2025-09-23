@@ -51,6 +51,7 @@ SELECT
   A.demographic_procedure_agree_consent_imaging_note, 
   A.demographic_procedure_agree_consent_pet_note,
   TRIM (BOTH ', ' FROM
+    'LAST_UPDATED: ' || COALESCE(CAST(A.lp_last_updated AS TEXT), 'NEVER') || ', ' ||
     CASE WHEN A.lp_head_injuries = 'Yes' THEN 'RCNT_HEAD_INJURY, ' ELSE '' END ||
     CASE WHEN A.lp_med_conflcit_clot = 'Yes' THEN 'MEDS_INFR_BLOOD_CLOT, ' ELSE '' END ||
     CASE WHEN A.lp_disease_conflcit_clot = 'Yes' THEN 'RHIST_DIS_INFR_CLOT, ' ELSE '' END ||
@@ -63,6 +64,7 @@ SELECT
     CASE WHEN A.lp_bmi = 'Yes' THEN 'BMI, ' ELSE '' END
   ) AS contra_lp,
   TRIM (BOTH ', ' FROM
+    'LAST_UPDATED: ' || COALESCE(CAST(A.mri_last_updated AS TEXT), 'NEVER') || ', ' ||
     CASE WHEN A.mri_contraindicat_pacemaker = 'Yes' THEN 'PACEMAKER, ' ELSE '' END ||
     CASE WHEN A.mri_contraindicat_metalhead = 'Yes' THEN 'METAL_HEAD, ' ELSE '' END ||
     CASE WHEN A.mri_contraindicat_metaleyes = 'Yes' THEN 'METAL_EYES, ' ELSE '' END ||
@@ -84,6 +86,7 @@ SELECT
     CASE WHEN A.mri_hear_aids_dentures = 'Yes' THEN 'HEARING_AID_OR_DENT, ' ELSE '' END
   ) AS contra_mri,
   TRIM (BOTH ', ' FROM
+    'LAST_UPDATED: ' || COALESCE(CAST(A.pet_last_updated AS TEXT), 'NEVER') || ', ' ||
     CASE WHEN A.pet_hist_rad_therapy = 'Yes' THEN 'RADIATION_THERAPY, ' ELSE '' END ||
     CASE WHEN A.pet_recent_pet_scan = 'Yes' THEN 'RECENT_PET, ' ELSE '' END
   ) AS contra_pet,
