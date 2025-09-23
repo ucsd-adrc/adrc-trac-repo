@@ -1,6 +1,6 @@
 // MyPdfReport.tsx
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { DWSData, ProtocolAssignedData } from "@/lib/types";
+import { DWSData, NullInt, ProtocolAssignedData } from "@/lib/types";
 import React from "react";
 
 const styles = StyleSheet.create({
@@ -32,9 +32,22 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     fontWeight: "bold",
   },
+  tableRow: {
+    display: "flex",
+    flexDirection: "row",
+    width: "100%",
+  },
 });
 
-export function FormField({
+function formatDate(date: string) {
+  return date ? new Date(date).toLocaleDateString() : "";
+}
+
+function formatInt(val: NullInt) {
+  return val ? String(val) : "";
+}
+
+function FormField({
   label,
   input = "",
   isFirstInRow = false,
@@ -64,7 +77,7 @@ export function FormField({
     </View>
   );
 }
-export function TextArea({ label, input, customHeight }: { label: string; input: string; customHeight?: number }) {
+function TextArea({ label, input, customHeight }: { label: string; input: string; customHeight?: number }) {
   return (
     <View style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 10 }}>
       <Text style={[styles.label]}>{label}</Text>
@@ -85,7 +98,7 @@ export function TextArea({ label, input, customHeight }: { label: string; input:
     </View>
   );
 }
-export function SubTitle({ title }: { title: string }) {
+function SubTitle({ title }: { title: string }) {
   return (
     <Text
       style={[
@@ -94,7 +107,6 @@ export function SubTitle({ title }: { title: string }) {
           fontSize: 14,
           marginBottom: 10,
           backgroundColor: "#4C4C4B",
-          // backgroundColor: "#535353ff",
           color: "white",
           padding: 6,
         },
@@ -104,13 +116,13 @@ export function SubTitle({ title }: { title: string }) {
     </Text>
   );
 }
-export function HeaderSection({ data }: { data: DWSData }) {
+function HeaderSection({ data }: { data: DWSData }) {
   return (
     <View style={{ marginBottom: 10 }}>
       <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: 10 }}>
-        <FormField label="ADRC ID:" input={data.adrc_long_id ? String(data.adrc_long_id) : ""} isFirstInRow={true} />
-        <FormField label="Visit Date:" input={data.exam_date ? new Date(data.exam_date).toLocaleDateString() : ""} />
-        <FormField label="ADRC Visit #:" input={String(data.yr_in_study)} />
+        <FormField label="ADRC ID:" input={formatInt(data.adrc_long_id)} isFirstInRow={true} />
+        <FormField label="Visit Date:" input={formatDate(data.exam_date)} />
+        <FormField label="ADRC Visit #:" input={formatInt(data.yr_in_study)} />
       </View>
       <View style={{ display: "flex", flexDirection: "row", flexGrow: 1 }}>
         <FormField label="Participant Initials:" input={data.initials} isFirstInRow={true} customWidth="150px" />
@@ -119,7 +131,9 @@ export function HeaderSection({ data }: { data: DWSData }) {
     </View>
   );
 }
-export function TableCell({ text, customWidth }: { text: string; customWidth?: string }) {
+
+// Table Components
+function TableCell({ text, customWidth }: { text: string; customWidth?: string }) {
   return (
     <Text
       style={[
@@ -141,7 +155,7 @@ export function TableCell({ text, customWidth }: { text: string; customWidth?: s
     </Text>
   );
 }
-export function TableHeaderCell({ text, customWidth }: { text: string; customWidth?: string }) {
+function TableHeaderCell({ text, customWidth }: { text: string; customWidth?: string }) {
   return (
     <Text
       style={[
@@ -164,7 +178,7 @@ export function TableHeaderCell({ text, customWidth }: { text: string; customWid
     </Text>
   );
 }
-export function TableCellDemographics({ rows }: { rows: string[] }) {
+function TableCellDemographics({ rows }: { rows: string[] }) {
   return (
     <View
       style={[
@@ -189,16 +203,16 @@ export function TableCellDemographics({ rows }: { rows: string[] }) {
     </View>
   );
 }
-export function TableHeaderRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
+function TableHeaderRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
   return (
-    <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
+    <View style={styles.tableRow}>
       {cells.map((text, index) => {
         return <TableHeaderCell key={index} text={text} customWidth={customWidths && customWidths[index]} />;
       })}
     </View>
   );
 }
-export function TableRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
+function TableRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
   return (
     <View
       style={{
@@ -214,7 +228,7 @@ export function TableRow({ cells, customWidths }: { cells: string[]; customWidth
     </View>
   );
 }
-export function Table({
+function Table({
   header,
   data,
   customStyle = {},
@@ -236,6 +250,7 @@ export function Table({
 }
 
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
+  // Concominant Issues/Significant Medical History Section Data
   const ConditionTableHeader = ["Condition", "Yes/No", "Details"];
   const ConditionTableData = [
     ["Stroke", data.ms_stroke, data.ms_stroke_memo],
@@ -251,13 +266,13 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
     ["Disease Modifying", data.ad_disease_modifying, data.ad_disease_modifying_memo],
     ["Symptomatic", data.ad_symptomatic, data.ad_symptomatic_memo],
   ];
-
+  // Cognitive Table Section Data
   const CognitiveTableHeader = [
     "ADRC Visit /#",
     "Date",
-    "Subjective Complaint",
-    "Clinical Impression",
-    "ADRC Diagnosis",
+    "SDC",
+    "Clin\nImpression",
+    "ADRC\nDiagnosis",
     "MMSE",
     "MoCA",
     "DRS",
@@ -285,14 +300,12 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
     "drs",
     "cdr_glob",
   ];
+
+  // Processing Cognitive(visit) Data, so only the needed columns are used in the pdf
   const CognitiveTableData = data.visits.map((row) =>
     CognitiveTableKeys.map((key) => {
       if (key == "visit_date") {
-        if (row[key]) {
-          return new Date(row[key]).toLocaleDateString();
-        } else {
-          return "";
-        }
+        return formatDate(row[key]);
       } else {
         return String(row[key]);
       }
@@ -315,19 +328,17 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             marginBottom: 10,
           }}
         >
-          <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
-            <TableCellDemographics rows={["Age:", data.age ? String(data.age) : " "]} />
-            <TableCellDemographics
-              rows={["Education Years:", data.education_level ? String(data.education_level) : " "]}
-            />
+          <View style={styles.tableRow}>
+            <TableCellDemographics rows={["Age:", formatInt(data.age)]} />
+            <TableCellDemographics rows={["Education Years:", formatInt(data.education_level)]} />
             <TableCellDemographics rows={["Gender:", data.demographic_gender]} />
           </View>
-          <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
+          <View style={styles.tableRow}>
             <TableCellDemographics rows={["Language of Testing:", data.demographic_language_testing]} />
             <TableCellDemographics rows={["Veteran:", data.veteran]} />
             <TableCellDemographics rows={["Occupation:", data.subject_occupation]} />
           </View>
-          <View style={{ display: "flex", flexDirection: "row", width: "100%" }}>
+          <View style={styles.tableRow}>
             <TableCellDemographics rows={["Informant Relationship:", data.relationship_with_subject]} />
             <TableCellDemographics rows={["Agree to Surrogate:", data.demographic_agree_consent_surrogate_signed]} />
             <TableCellDemographics rows={["Referral Source:", data.recruitment_referral]} />
@@ -361,7 +372,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           header={CognitiveTableHeader}
           data={CognitiveTableData}
           customStyle={{ fontSize: 12 }}
-          customWidths={["200px", "250px", "350px", "350px", "350px", "160px", "160px", "140px", "140px"]}
+          customWidths={["200px", "250px", "340px", "340px", "340px", "170px", "170px", "140px", "140px"]}
         />
       </Page>
       <Page size="A4" style={styles.page}>
@@ -386,11 +397,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             customWidths={["25%", "25%", "50%"]}
           />
           <TableRow
-            cells={[
-              data.agree_to_lp,
-              data.last_lp ? new Date(data.last_lp).toLocaleDateString() : "",
-              data.lp_protocol_title,
-            ]}
+            cells={[data.agree_to_lp, formatDate(data.last_lp), data.lp_protocol_title]}
             customWidths={["25%", "25%", "50%"]}
           />
           <TableHeaderRow cells={["LP Contraindiction:"]} />
@@ -400,11 +407,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             customWidths={["25%", "25%", "50%"]}
           />
           <TableRow
-            cells={[
-              data.agree_to_mri,
-              data.last_mri ? new Date(data.last_mri).toLocaleDateString() : "",
-              data.mri_protocol_title,
-            ]}
+            cells={[data.agree_to_mri, formatDate(data.last_mri), data.mri_protocol_title]}
             customWidths={["25%", "25%", "50%"]}
           />
           <TableHeaderRow cells={["MRI Contraindiction:"]} />
@@ -413,39 +416,24 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           <TableRow cells={[data.agree_to_pet, data.contra_pet]} customWidths={["25%", "75%"]} />
           <TableHeaderRow cells={["Date of Last Amy:", "Protocol:"]} customWidths={["25%", "75%"]} />
           <TableRow
-            cells={[
-              data.last_pet_amy ? new Date(data.last_pet_amy).toLocaleDateString() : "",
-              data.pet_amy_protocol_title,
-            ]}
+            cells={[formatDate(data.last_pet_amy), data.pet_amy_protocol_title]}
             customWidths={["25%", "75%"]}
           />
           <TableHeaderRow cells={["Date of Last Tau:", "Protocol:"]} customWidths={["25%", "75%"]} />
           <TableRow
-            cells={[
-              data.last_pet_tau ? new Date(data.last_pet_tau).toLocaleDateString() : "",
-              data.pet_tau_protocol_title,
-            ]}
+            cells={[formatDate(data.last_pet_tau), data.pet_tau_protocol_title]}
             customWidths={["25%", "75%"]}
           />
           <TableHeaderRow
             cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:", "Agree to Intervention Trials:"]}
           />
           <TableRow
-            cells={[
-              data.consent_autopsy,
-              data.consent_autopsy_date ? new Date(data.consent_autopsy_date).toLocaleDateString() : "",
-              "missing field name",
-            ]}
+            cells={[data.consent_autopsy, formatDate(data.consent_autopsy_date), data.agree_to_intervention_trial]}
           />
-          <TableHeaderRow cells={["Agree to Skin Biopsy:", "Date of Last Skin Biopsy:", "Protocol:"]} />
-          <TableRow
-            cells={[
-              data.agree_to_skin,
-              data.last_skin ? new Date(data.last_skin).toLocaleDateString() : "",
-              data.skin_protocol_title,
-            ]}
-          />
+          <TableHeaderRow cells={["Agree to Skin Donation:", "Date of Last Skin Donation:", "Protocol:"]} />
+          <TableRow cells={[data.agree_to_skin, formatDate(data.last_skin), data.skin_protocol_title]} />
         </View>
+        {/*Section 7: Feedback Preferences*/}
         <SubTitle title={"Feedback Preferences"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <FormField label={"Participant wants to know Dx:"} input={data.wants_diagnosis} isFirstInRow={true} />
