@@ -18,7 +18,7 @@ WITH qry_subject_referred AS (
         c.demographic_language_2,
         c.demographic_language_2_degree,
         c.demographic_language_3,
-        e.title,
+        COALESCE(e.abbreviation, e.title) AS title,
         e.require_lumbar_puncture,
         e.require_mri,
         e.require_pet_tau
@@ -42,7 +42,7 @@ qry_subject_lab_mri_left AS (
         a.*,
         ref.subject_id AS ref_subject_id,
         ref.protocol_id AS ref_protocol_id,
-        c.title,
+        COALESCE(c.abbreviation, c.title) AS title,
         ref.subject_referred_status_combo,
         ref.subject_referred_status_date
     FROM adrc.tbl_subject_lab_mri AS a
