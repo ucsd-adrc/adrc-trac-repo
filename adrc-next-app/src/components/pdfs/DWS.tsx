@@ -374,7 +374,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           header={CognitiveTableHeader}
           data={CognitiveTableData}
           customStyle={{ fontSize: 12 }}
-          customWidths={["200px", "250px", "140px", "380px", "300px", "170px", "170px", "140px", "140px"]}
+          customWidths={["200px", "250px", "140px", "350px", "330px", "170px", "170px", "140px", "140px"]}
         />
       </Page>
       <Page size="A4" style={styles.page}>
