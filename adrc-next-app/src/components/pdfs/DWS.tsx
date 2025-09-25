@@ -3,6 +3,8 @@ import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { DWSData, NullInt, ProtocolAssignedData } from "@/lib/types";
 import React from "react";
 
+const FONT_SIZE = 10;
+const BOTTOM_MARGIN = 8;
 const styles = StyleSheet.create({
   page: {
     flexDirection: "column",
@@ -11,19 +13,19 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: "bold",
-    fontSize: 12,
+    fontSize: FONT_SIZE,
     color: "black",
   },
   inputBox: {
     marginLeft: 10,
-    fontSize: 12,
+    fontSize: FONT_SIZE,
     borderBottom: 1,
     borderBottomColor: "black",
   },
   title: {
     textAlign: "center",
-    fontSize: 18,
-    marginBottom: 10,
+    fontSize: 16,
+    marginBottom: BOTTOM_MARGIN,
     color: "black",
     fontFamily: "Helvetica-Bold",
     fontWeight: "bold",
@@ -66,7 +68,7 @@ function FormField({
           display: "flex",
           flexDirection: "row",
           marginLeft: 2,
-          fontSize: 12,
+          fontSize: FONT_SIZE,
           borderBottom: 1,
           borderBottomColor: "black",
           flexGrow: 1,
@@ -79,14 +81,14 @@ function FormField({
 }
 function TextArea({ label, input, customHeight }: { label: string; input: string; customHeight?: number }) {
   return (
-    <View style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 10 }}>
+    <View style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: BOTTOM_MARGIN }}>
       <Text style={[styles.label]}>{label}</Text>
       <View
         style={{
           display: "flex",
           flexDirection: "row",
           flexGrow: 1,
-          fontSize: 12,
+          fontSize: FONT_SIZE,
           minHeight: customHeight || 100,
           border: 1,
           borderColor: "black",
@@ -104,8 +106,8 @@ function SubTitle({ title }: { title: string }) {
       style={[
         styles.bold,
         {
-          fontSize: 14,
-          marginBottom: 10,
+          fontSize: 12,
+          marginBottom: BOTTOM_MARGIN,
           backgroundColor: "#4C4C4B",
           color: "white",
           padding: 6,
@@ -118,8 +120,8 @@ function SubTitle({ title }: { title: string }) {
 }
 function HeaderSection({ data }: { data: DWSData }) {
   return (
-    <View style={{ marginBottom: 10 }}>
-      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: 10 }}>
+    <View style={{ marginBottom: BOTTOM_MARGIN }}>
+      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: BOTTOM_MARGIN }}>
         <FormField label="ADRC ID:" input={formatInt(data.adrc_long_id)} isFirstInRow={true} />
         <FormField label="Visit Date:" input={formatDate(data.exam_date)} />
         <FormField label="ADRC Visit #:" input={formatInt(data.yr_in_study)} />
@@ -324,8 +326,8 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
             flexDirection: "column",
             borderLeftWidth: 1,
             borderTopWidth: 1,
-            fontSize: 12,
-            marginBottom: 10,
+            fontSize: FONT_SIZE,
+            marginBottom: BOTTOM_MARGIN,
           }}
         >
           <View style={styles.tableRow}>
@@ -352,13 +354,13 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           header={ConditionTableHeader}
           data={ConditionTableData}
           customWidths={["300px", "200px", "100%"]}
-          customStyle={{ fontSize: 12, marginBottom: 10 }}
+          customStyle={{ fontSize: FONT_SIZE, marginBottom: BOTTOM_MARGIN }}
         />
         <Table
           header={TreatmentTableHeader}
           data={TreatmentTableData}
           customWidths={["300px", "200px", "100%"]}
-          customStyle={{ fontSize: 12, marginBottom: 10 }}
+          customStyle={{ fontSize: FONT_SIZE, marginBottom: BOTTOM_MARGIN }}
         />
         <SubTitle title={"Family History"} />
         <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -373,7 +375,7 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
         <Table
           header={CognitiveTableHeader}
           data={CognitiveTableData}
-          customStyle={{ fontSize: 12 }}
+          customStyle={{ fontSize: FONT_SIZE }}
           customWidths={["200px", "250px", "140px", "350px", "330px", "170px", "170px", "140px", "140px"]}
         />
       </Page>
@@ -387,11 +389,11 @@ export default function DWS({ data, protocol_data }: { data: DWSData; protocol_d
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 12,
+            fontSize: FONT_SIZE,
             borderLeft: 1,
             borderColor: "black",
             borderTop: 1,
-            marginBottom: 10,
+            marginBottom: BOTTOM_MARGIN,
           }}
         >
           <TableHeaderRow
