@@ -133,6 +133,11 @@ if [ "$structAndData" = true ] ; then
             done
         done
         echo -e "\nData/Structure sql queries ended"
+
+        file=$sript_dir/../init/90_user_perms.sh
+        exec_cmd="podman exec -i adrc-sql /bin/bash /docker-entrypoint-initdb.d/$(basename $file)"
+        echo -e "\n$exec_cmd"
+        eval $exec_cmd
     fi
 fi
 
