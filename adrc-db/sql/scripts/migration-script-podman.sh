@@ -65,7 +65,7 @@ case "$OS" in
 esac
 
 script_dir=$(dirname "$0")
-exec="$script_dir/run-query.sh -asAdmin"
+exec="$script_dir/run-query-podman.sh -asAdmin"
 sql_cmd="psql -1 -v ON_ERROR_STOP=1 -U adrc-admin -d adrc"
 # container_id="podman ps | grep "adrc-db" | awk '{print $1}'"
 

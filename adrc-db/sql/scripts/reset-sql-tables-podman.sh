@@ -63,7 +63,7 @@ while (( "$#" )); do
 done
 
 script_dir=$(dirname "$0")
-exec="$script_dir/run-query.sh -asAdmin"
+exec="$script_dir/run-query-podman.sh -asAdmin"
 
 if [ "$skipADRC" = false ] ; then
     echo "DROP SCHEMA adrc CASCADE;" | $exec
