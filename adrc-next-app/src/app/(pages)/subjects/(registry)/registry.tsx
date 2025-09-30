@@ -323,7 +323,7 @@ export default function Registry({ subjectID }: { subjectID: number }) {
           />
           <Dropdown
             labelName="demographic_procedure_agree_experimental_medication"
-            labelPrompt="Agree to Experimental Meds"
+            labelPrompt="Agree to Intervention Trials"
             labelStyles="w-fit text-sm pr-3"
             datalist={COMBO_ENUM_MAP.combo_yes_no_unknown}
             defaultValue={registryData.demographic_procedure_agree_experimental_medication}

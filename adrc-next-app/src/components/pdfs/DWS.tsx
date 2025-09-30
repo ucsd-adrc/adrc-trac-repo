@@ -1,8 +1,10 @@
 // MyPdfReport.tsx
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { DWSData, ProtocolAssignedData } from "@/lib/types";
+import { DWSData, NullInt, ProtocolAssignedData } from "@/lib/types";
 import React from "react";
 
+const FONT_SIZE = 10;
+const BOTTOM_MARGIN = 8;
 const styles = StyleSheet.create({
   page: {
     flexDirection: "column",
@@ -11,204 +13,446 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: "bold",
-    fontSize: 11,
-    marginBottom: 5,
-    color: "darkblue",
-    width: 120,
-    fontStyle: "italic",
-  },
-  row: {
-    flexDirection: "row",
-    marginBottom: 10,
-    alignItems: "center",
+    fontSize: FONT_SIZE,
+    color: "black",
   },
   inputBox: {
     marginLeft: 10,
-    borderWidth: 1,
-    borderColor: "black",
-    borderStyle: "solid",
-    padding: 5,
-    fontSize: 9,
-    width: 60,
+    fontSize: FONT_SIZE,
+    borderBottom: 1,
+    borderBottomColor: "black",
   },
-  date: {
-    position: "absolute",
-    top: 20,
-    right: 20,
-    fontSize: 10,
+  title: {
+    textAlign: "center",
+    fontSize: 16,
+    marginBottom: BOTTOM_MARGIN,
+    color: "black",
+    fontFamily: "Helvetica-Bold",
+    fontWeight: "bold",
   },
-  table: {
-    flexDirection: "column",
-    color: "darkblue",
-    marginTop: 20,
+  bold: {
+    fontFamily: "Helvetica-Bold",
+    fontWeight: "bold",
   },
   tableRow: {
+    display: "flex",
     flexDirection: "row",
-    color: "darkblue",
-  },
-  tableCol: {
-    flex: 1,
-    borderWidth: 1,
-    color: "darkblue",
-    borderColor: "#bfbfbf",
-    padding: 5,
-    fontSize: 8,
-  },
-  tableHeader: {
-    backgroundColor: "#f0f0f0",
-    color: "darkblue",
-    fontWeight: "bold",
-    fontSize: 8,
+    width: "100%",
   },
 });
 
+function formatDate(date: string) {
+  return date ? new Date(date).toLocaleDateString() : "";
+}
+
+function formatInt(val: NullInt) {
+  return val ? String(val) : "";
+}
+
+function FormField({
+  label,
+  input = "",
+  isFirstInRow = false,
+  customWidth,
+}: {
+  label: string;
+  input?: string;
+  isFirstInRow?: boolean;
+  customWidth?: string;
+}) {
+  return (
+    <View style={[{ display: "flex", flexDirection: "row" }, customWidth ? { width: customWidth } : { flexGrow: 1 }]}>
+      <Text style={[styles.label, !isFirstInRow ? { paddingLeft: 10 } : {}]}>{label}</Text>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          marginLeft: 2,
+          fontSize: FONT_SIZE,
+          borderBottom: 1,
+          borderBottomColor: "black",
+          flexGrow: 1,
+        }}
+      >
+        <Text style={{ marginLeft: 10 }}>{input}</Text>
+      </View>
+    </View>
+  );
+}
+function TextArea({ label, input, customHeight }: { label: string; input: string; customHeight?: number }) {
+  return (
+    <View style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: BOTTOM_MARGIN }}>
+      <Text style={[styles.label]}>{label}</Text>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          flexGrow: 1,
+          fontSize: FONT_SIZE,
+          minHeight: customHeight || 100,
+          border: 1,
+          borderColor: "black",
+          padding: 4,
+        }}
+      >
+        <Text>{input}</Text>
+      </View>
+    </View>
+  );
+}
+function SubTitle({ title }: { title: string }) {
+  return (
+    <Text
+      style={[
+        styles.bold,
+        {
+          fontSize: 12,
+          marginBottom: BOTTOM_MARGIN,
+          backgroundColor: "#4C4C4B",
+          color: "white",
+          padding: 6,
+        },
+      ]}
+    >
+      {title.toUpperCase()}
+    </Text>
+  );
+}
+function HeaderSection({ data }: { data: DWSData }) {
+  return (
+    <View style={{ marginBottom: BOTTOM_MARGIN }}>
+      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1, marginBottom: BOTTOM_MARGIN }}>
+        <FormField label="ADRC ID:" input={formatInt(data.adrc_long_id)} isFirstInRow={true} />
+        <FormField label="Visit Date:" input={formatDate(data.exam_date)} />
+        <FormField label="ADRC Visit #:" input={formatInt(data.yr_in_study)} />
+      </View>
+      <View style={{ display: "flex", flexDirection: "row", flexGrow: 1 }}>
+        <FormField label="Participant Initials:" input={data.initials} isFirstInRow={true} customWidth="150px" />
+        <FormField label="Coordinator/EXMRID:" input={data.coordinator} />
+      </View>
+    </View>
+  );
+}
+
+// Table Components
+function TableCell({ text, customWidth }: { text: string; customWidth?: string }) {
+  return (
+    <Text
+      style={[
+        {
+          borderRightWidth: 1,
+          borderBottomWidth: 1,
+          borderColor: "black",
+          paddingHorizontal: 6,
+          paddingVertical: 4,
+          display: "flex",
+          flexDirection: "row",
+          flexGrow: 1,
+          width: customWidth || "100%",
+          overflow: "hidden",
+        },
+      ]}
+    >
+      {text ? text : " "}
+    </Text>
+  );
+}
+function TableHeaderCell({ text, customWidth }: { text: string; customWidth?: string }) {
+  return (
+    <Text
+      style={[
+        styles.bold,
+        {
+          borderRightWidth: 1,
+          borderBottomWidth: 1,
+          borderColor: "black",
+          color: "black",
+          paddingHorizontal: 6,
+          paddingVertical: 4,
+          display: "flex",
+          flexDirection: "row",
+          flexGrow: 1,
+          width: customWidth || "100%",
+        },
+      ]}
+    >
+      {text}
+    </Text>
+  );
+}
+function TableCellDemographics({ rows }: { rows: string[] }) {
+  return (
+    <View
+      style={[
+        {
+          borderRightWidth: 1,
+          borderBottomWidth: 1,
+          borderColor: "black",
+          paddingHorizontal: 6,
+          paddingVertical: 4,
+          display: "flex",
+          flexDirection: "column",
+          width: "100%",
+          overflow: "hidden",
+        },
+      ]}
+    >
+      {rows.map((text, index) => (
+        <Text key={index} style={index != rows.length - 1 ? { marginBottom: 4 } : {}}>
+          {text ? text : " "}
+        </Text>
+      ))}
+    </View>
+  );
+}
+function TableHeaderRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
+  return (
+    <View style={styles.tableRow}>
+      {cells.map((text, index) => {
+        return <TableHeaderCell key={index} text={text} customWidth={customWidths && customWidths[index]} />;
+      })}
+    </View>
+  );
+}
+function TableRow({ cells, customWidths }: { cells: string[]; customWidths?: string[] }) {
+  return (
+    <View
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        width: "100%",
+        borderColor: "black",
+      }}
+    >
+      {cells.map((text, index) => {
+        return <TableCell key={index} text={text} customWidth={customWidths && customWidths[index]} />;
+      })}
+    </View>
+  );
+}
+function Table({
+  header,
+  data,
+  customStyle = {},
+  customWidths,
+}: {
+  header?: string[];
+  data: string[][];
+  customStyle?: {};
+  customWidths?: string[];
+}) {
+  return (
+    <View style={[customStyle, { display: "flex", flexDirection: "column", borderLeftWidth: 1, borderTopWidth: 1 }]}>
+      {header && <TableHeaderRow cells={header} customWidths={customWidths} />}
+      {data.map((rowdata, index) => (
+        <TableRow key={index} cells={rowdata} customWidths={customWidths} />
+      ))}
+    </View>
+  );
+}
+
 export default function DWS({ data, protocol_data }: { data: DWSData; protocol_data: ProtocolAssignedData[] }) {
-  const currentDate = new Date().toLocaleDateString();
+  // Concominant Issues/Significant Medical History Section Data
+  const ConditionTableHeader = ["Condition", "Yes/No", "Details"];
+  const ConditionTableData = [
+    ["Stroke", data.ms_stroke, data.ms_stroke_memo],
+    ["Cancer", data.ms_cancer, data.ms_cancer_memo],
+    ["Diabetes Insulin Dep", data.ms_diabetes_insulindep, "N/A"],
+    ["Head Injury", data.ms_headtraum_wloss, data.ms_trauma_comment],
+    ["Psychiatric Diagnosis", data.ms_psychiatric_dx, data.ms_psychiatric_dx_memo],
+    ["Dementia Diagnosis", data.ms_dementia_dx, data.ms_dementia_dx_memo],
+    ["MCI Diagnosis", data.ms_mci_dx, data.ms_mci_dx_memo],
+  ];
+  const TreatmentTableHeader = ["Treatment", "Yes/No", "Details"];
+  const TreatmentTableData = [
+    ["Disease Modifying", data.ad_disease_modifying, data.ad_disease_modifying_memo],
+    ["Symptomatic", data.ad_symptomatic, data.ad_symptomatic_memo],
+  ];
+  // Cognitive Table Section Data
+  const CognitiveTableHeader = [
+    "ADRC Visit /#",
+    "Date",
+    "SDC",
+    "Clin\nImpression",
+    "ADRC\nDiagnosis",
+    "MMSE",
+    "MoCA",
+    "DRS",
+    "CDR",
+  ];
+  type CognitiveTableType = {
+    yr_in_study: number;
+    visit_date: Date;
+    contact_memory_prob: string;
+    neuro_dx: string;
+    dx: string;
+    mmse: string;
+    moca: string;
+    drs: string;
+    cdr_glob: string;
+  };
+  const CognitiveTableKeys: (keyof CognitiveTableType)[] = [
+    "yr_in_study",
+    "visit_date",
+    "contact_memory_prob",
+    "neuro_dx",
+    "dx",
+    "mmse",
+    "moca",
+    "drs",
+    "cdr_glob",
+  ];
+
+  // Processing Cognitive(visit) Data, so only the needed columns are used in the pdf
+  const CognitiveTableData = data.visits.map((row) =>
+    CognitiveTableKeys.map((key) => {
+      if (key == "visit_date") {
+        return formatDate(row[key]);
+      } else {
+        return String(row[key]);
+      }
+    }),
+  );
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        {/* Header */}
-        <Text style={{ textAlign: "center", fontSize: 18, marginBottom: 20, color: "darkblue" }}>DWS Cover Page</Text>
-
-        {/* Section 1: Demographics */}
-        <View style={styles.row}>
-          <Text style={[styles.label, { width: 60, fontStyle: "italic" }]}>ID:</Text>
-          <Text style={styles.inputBox}>{data.id}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>ADRC ID:</Text>
-          <Text style={styles.inputBox}>{data.adrc_long_id}</Text>
-          <Text style={[styles.label, { paddingLeft: "10", width: 60 }]}>Initials:</Text>
-          <Text style={styles.inputBox}>{data.initials}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>Age:</Text>
-          <Text style={styles.inputBox}>{data.age}</Text>
-          <Text style={[styles.label, { paddingLeft: "5", width: 60 }]}>YR:</Text>
-          <Text style={styles.inputBox}>{data.yr_in_study}</Text>
+        <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
+        {/* Section 1: Header Information */}
+        <HeaderSection data={data} />
+        {/* Section 2: Demographics */}
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            borderLeftWidth: 1,
+            borderTopWidth: 1,
+            fontSize: FONT_SIZE,
+            marginBottom: BOTTOM_MARGIN,
+          }}
+        >
+          <View style={styles.tableRow}>
+            <TableCellDemographics rows={["Age:", formatInt(data.age)]} />
+            <TableCellDemographics rows={["Education Years:", formatInt(data.education_level)]} />
+            <TableCellDemographics rows={["Gender:", data.demographic_gender]} />
+          </View>
+          <View style={styles.tableRow}>
+            <TableCellDemographics rows={["Language of Testing:", data.demographic_language_testing]} />
+            <TableCellDemographics rows={["Veteran:", data.veteran]} />
+            <TableCellDemographics rows={["Occupation:", data.subject_occupation]} />
+          </View>
+          <View style={styles.tableRow}>
+            <TableCellDemographics rows={["Informant Relationship:", data.relationship_with_subject]} />
+            <TableCellDemographics rows={["Agree to Surrogate:", data.demographic_agree_consent_surrogate_signed]} />
+          </View>
+          <View style={styles.tableRow}>
+            <TableCellDemographics rows={["Referral Source:", data.recruitment_referral]} />
+          </View>
         </View>
-
-        {/* Section 2: Exam Dates and Diagnosis */}
-        <View style={styles.row}>
-          <Text style={[styles.label, { paddingRight: "0" }]}>Exam Date:</Text>
-          <Text style={[styles.inputBox, { width: 70 }]}>{data.exam_date}</Text>
-          <Text style={[styles.label, { paddingLeft: "10" }]}>Last Psych Date:</Text>
-          <Text style={[styles.inputBox, { width: 70 }]}>{data.last_psych_date}</Text>
-          <Text style={[styles.label, { paddingLeft: "10" }]}>Last Diagnosis:</Text>
-          <Text style={[styles.inputBox, { width: 70 }]}>{data.last_diagnosis}</Text>
-        </View>
-
-        {/* Section 3: Status */}
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Status:</Text>
-          <Text style={[styles.inputBox, { width: "auto" }]}>{data.status}</Text>
-        </View>
-
-        {/* Section 4: Status Description and Coordinator */}
-        <View style={[styles.row, { marginBottom: "50" }]}>
-          <Text style={styles.label}>Status Description:</Text>
-          <Text style={[styles.inputBox, { paddingRight: "200", marginLeft: "10" }]}>{data.status_description}</Text>
-          <Text style={[styles.label, { paddingLeft: "50" }]}>Coordinator:</Text>
-          <Text style={[styles.inputBox, { paddingRight: "0", marginLeft: "10" }]}>{data.coordinator}</Text>
-        </View>
-
-        {/* Section 5: Recruitment and Referral */}
-        <View style={styles.row}>
-          <Text style={styles.label}>Recruitment Referral:</Text>
-          <Text style={[styles.inputBox, { width: 80 }]}>{data.recruitment_referral}</Text>
-        </View>
-
-        {/* Section 6: MRI */}
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to MRI:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_mri}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Last MRI:</Text>
-          <Text style={styles.inputBox}>{data.last_mri}</Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>MRI Protocol:</Text>
-          <Text style={styles.inputBox}>{data.mri_protocol_title}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra MRI:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_mri}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>
-            {data.demographic_procedure_agree_consent_imaging_note}
-          </Text>
-        </View>
-
-        {/* Section 7: Lumbar Puncture (LP) */}
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to LP:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_lp}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Last LP:</Text>
-          <Text style={styles.inputBox}>{data.last_lp}</Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>LP Protocol:</Text>
-          <Text style={styles.inputBox}>{data.lp_protocol_title}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra LP:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_lp}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>
-            {data.demographic_procedure_agree_consent_lumbar_puncture_note}
-          </Text>
-        </View>
-
-        {/* Section 8: PET*/}
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Agree to PET:</Text>
-          <Text style={styles.inputBox}>{data.agree_to_pet}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Last PET Amyloid:</Text>
-          <Text style={styles.inputBox}>{data.last_pet_amy}</Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Amyloid Protocol:</Text>
-          <Text style={styles.inputBox}>{data.pet_amy_protocol_title}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "0" }]}>
-          <Text style={styles.label}>Last PET Tau:</Text>
-          <Text style={styles.inputBox}>{data.last_pet_tau}</Text>
-          <Text style={[styles.label, { paddingLeft: "5" }]}>Pet Tau Protocol:</Text>
-          <Text style={styles.inputBox}>{data.pet_tau_protocol_title}</Text>
-        </View>
-
-        <View style={[styles.row, { marginBottom: "25" }]}>
-          <Text style={[styles.label]}>Contra PET:</Text>
-          <Text style={[styles.inputBox, { width: "200" }]}>{data.contra_pet}</Text>
-          <Text style={[styles.inputBox, { width: "250" }]}>{data.demographic_procedure_agree_consent_pet_note}</Text>
-        </View>
-
-        {/* Section 9: Autopsy */}
-        <View style={styles.row}>
-          <Text style={styles.label}>Agree Autopsy:</Text>
-          <Text style={styles.inputBox}>{data.consent_autopsy}</Text>
+        {/*Section 3: Concominant Issues/Significant Medical History*/}
+        <SubTitle title={"Concominant Issues/Significant Medical History"} />
+        <Table
+          header={ConditionTableHeader}
+          data={ConditionTableData}
+          customWidths={["300px", "200px", "100%"]}
+          customStyle={{ fontSize: FONT_SIZE, marginBottom: BOTTOM_MARGIN }}
+        />
+        <Table
+          header={TreatmentTableHeader}
+          data={TreatmentTableData}
+          customWidths={["300px", "200px", "100%"]}
+          customStyle={{ fontSize: FONT_SIZE, marginBottom: BOTTOM_MARGIN }}
+        />
+        <SubTitle title={"Family History"} />
+        <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <FormField label={"Family Hx of AD or Dementia?"} input={data.ms_famhxad} isFirstInRow={true} />
+          <TextArea label={"Family Hx Details:"} input={data.adhx_comment} />
         </View>
       </Page>
-
       <Page size="A4" style={styles.page}>
-        {/* Protocols Assigned */}
-        <Text style={{ fontSize: 9, fontWeight: "bold", marginTop: 20, color: "darkblue" }}>Protocols Assigned</Text>
-        <View style={styles.table}>
-          <View style={[styles.tableRow, styles.tableHeader]}>
-            <Text style={styles.tableCol}>Protocol ID</Text>
-            <Text style={styles.tableCol}>Status Date</Text>
-            <Text style={styles.tableCol}>Status</Text>
-          </View>
-          {protocol_data.map((protocol, index) => (
-            <View style={styles.tableRow} key={index}>
-              <Text style={styles.tableCol}>{protocol.protocol_id}</Text>
-              <Text style={styles.tableCol}>{protocol.subject_referred_status_date}</Text>
-              <Text style={styles.tableCol}>{protocol.subject_referred_status_combo}</Text>
-            </View>
-          ))}
+        <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
+        {/*Section 5: Cognitive Scores Summary*/}
+        <SubTitle title={"Cognitive Scores Summary"} />
+        <Table
+          header={CognitiveTableHeader}
+          data={CognitiveTableData}
+          customStyle={{ fontSize: FONT_SIZE }}
+          customWidths={["200px", "250px", "140px", "350px", "330px", "170px", "170px", "140px", "140px"]}
+        />
+      </Page>
+      <Page size="A4" style={styles.page}>
+        <Text style={styles.title}>ADRC Longitudinal Study Annual Summary</Text>
+        {/* Section 1: Header Information */}
+        <HeaderSection data={data} />
+        {/*Section 6: Biomarker Participation Summary*/}
+        <SubTitle title={"Biomarker Participation Summary"} />
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: FONT_SIZE,
+            borderLeft: 1,
+            borderColor: "black",
+            borderTop: 1,
+            marginBottom: BOTTOM_MARGIN,
+          }}
+        >
+          <TableHeaderRow
+            cells={["Agree to LP:", "Date of Last LP:", "Protocol:"]}
+            customWidths={["25%", "25%", "50%"]}
+          />
+          <TableRow
+            cells={[data.agree_to_lp, formatDate(data.last_lp), data.lp_protocol_title]}
+            customWidths={["25%", "25%", "50%"]}
+          />
+          <TableHeaderRow cells={["LP Contraindiction:"]} />
+          <TableRow cells={[data.contra_lp]} />
+          <TableHeaderRow
+            cells={["Agree to MRI:", "Date of Last MRI:", "Protocol:"]}
+            customWidths={["25%", "25%", "50%"]}
+          />
+          <TableRow
+            cells={[data.agree_to_mri, formatDate(data.last_mri), data.mri_protocol_title]}
+            customWidths={["25%", "25%", "50%"]}
+          />
+          <TableHeaderRow cells={["MRI Contraindiction:"]} />
+          <TableRow cells={[data.contra_mri]} />
+          <TableHeaderRow cells={["Agree to Pet:", "Pet Contraindiction:"]} customWidths={["25%", "75%"]} />
+          <TableRow cells={[data.agree_to_pet, data.contra_pet]} customWidths={["25%", "75%"]} />
+          <TableHeaderRow cells={["Date of Last Amy:", "Protocol:"]} customWidths={["25%", "75%"]} />
+          <TableRow
+            cells={[formatDate(data.last_pet_amy), data.pet_amy_protocol_title]}
+            customWidths={["25%", "75%"]}
+          />
+          <TableHeaderRow cells={["Date of Last Tau:", "Protocol:"]} customWidths={["25%", "75%"]} />
+          <TableRow
+            cells={[formatDate(data.last_pet_tau), data.pet_tau_protocol_title]}
+            customWidths={["25%", "75%"]}
+          />
+          <TableHeaderRow
+            cells={["Agree to Autopsy:", "Autopsy Consent Signed Date:", "Agree to Intervention Trials:"]}
+          />
+          <TableRow
+            cells={[data.consent_autopsy, formatDate(data.consent_autopsy_date), data.agree_to_intervention_trial]}
+          />
+          <TableHeaderRow cells={["Agree to Skin Donation:", "Date of Last Skin Donation:", "Protocol:"]} />
+          <TableRow cells={[data.agree_to_skin, formatDate(data.last_skin), data.skin_protocol_title]} />
         </View>
-
-        {/* Date */}
-        <Text style={[styles.date, { color: "darkblue" }]}>{currentDate}</Text>
+        {/*Section 7: Feedback Preferences*/}
+        <SubTitle title={"Feedback Preferences"} />
+        <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <FormField label={"Participant wants to know Dx:"} input={data.wants_diagnosis} isFirstInRow={true} />
+          <FormField
+            label={"Participant wants to know Neuropsych:"}
+            input={data.wants_neuropsych}
+            isFirstInRow={true}
+          />
+          <FormField
+            label={"Participant wants to know biomarker results:"}
+            input={data.wants_biomarker}
+            isFirstInRow={true}
+          />
+          <FormField label={"Participant feedback to:"} input={data.feedback_to} isFirstInRow={true} />
+        </View>
       </Page>
     </Document>
   );
