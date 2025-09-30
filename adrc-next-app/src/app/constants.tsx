@@ -294,7 +294,7 @@ export const CHECK_OPTIONS_PROCEDURES_MAP = ({
     label: "Lumbar Puncture",
     checked: require_lumbar_puncture,
   },
-  require_skin_biopsy: { label: "Skin Biopsy", checked: require_skin_biopsy },
+  require_skin_biopsy: { label: "Skin Donation", checked: require_skin_biopsy },
 });
 
 export const CHECK_OPTIONS_PROCEDURES_MAP_MRI = ({ require_mri }: { require_mri: boolean }) => ({
