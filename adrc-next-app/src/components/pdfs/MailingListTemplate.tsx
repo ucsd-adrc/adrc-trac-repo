@@ -77,8 +77,8 @@ export function MailingListTemplate({ entries }: { entries: MailingData[] }) {
 
   return (
     <Document>
-      {pageChunks.map((pageChunk, _) => (
-        <Page style={styles.page}>
+      {pageChunks.map((pageChunk, pageIndex) => (
+        <Page key={pageIndex} style={styles.page}>
           {pageChunk.map((row, rowIndex) => (
             <View key={rowIndex} style={styles.row}>
               {row.map((entry, _) => (
