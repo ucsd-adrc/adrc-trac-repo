@@ -74,7 +74,6 @@ export function MailingListTemplate({ entries }: { entries: MailingData[] }) {
   if (chunks.length > 0) {
     pageChunks.push(chunks);
   }
-  console.log(pageChunks);
 
   return (
     <Document>
