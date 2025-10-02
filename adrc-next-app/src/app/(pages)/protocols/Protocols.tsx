@@ -25,6 +25,7 @@ import { useAuthContext } from "@/app/contexts";
 import { useRouter } from "next/navigation";
 import { useData } from "@/contexts/DataContext";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { ImportRedcapButton } from "@/components/ui/ImportRedcapButton";
 
 function Header({
   currProtocol,
@@ -131,6 +132,8 @@ function Header({
             </div>
           )}
         </div>
+
+        <ImportRedcapButton btnStyle="btn btn-padding w-fit text-sm" />
       </div>
     </div>
   );
