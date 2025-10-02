@@ -51,48 +51,61 @@ Entry.defaultProps = {
 
 // Final Rendered PDF
 export function MailingListTemplate({ entries }: { entries: MailingData[] }) {
+  const pageChunks = [];
   const chunks = [];
   const paddedEntries = [...entries];
-  const NUM_LABELS = 30;
+  const NUM_LABELS_PER_PAGE = 30;
+  const NUM_LABELS = entries.length;
+  const NUM_LABELS_PADDED = Math.ceil(NUM_LABELS / NUM_LABELS_PER_PAGE) * NUM_LABELS_PER_PAGE;
   paddedEntries.shift();
 
-  for (let i = paddedEntries.length; i < NUM_LABELS; i++) {
+  for (let i = paddedEntries.length; i < NUM_LABELS_PADDED; i++) {
     paddedEntries.push(DefaultMailingData);
   }
 
-  for (let i = 0; i < NUM_LABELS; i += 3) {
+  for (let i = 0; i < NUM_LABELS_PADDED; i += 3) {
+    if (i % NUM_LABELS_PER_PAGE === 0 && i !== 0) {
+      pageChunks.push(Array.from(chunks));
+      chunks.splice(0, chunks.length);
+    }
     chunks.push(paddedEntries.slice(i, i + 3));
+  }
+
+  if (chunks.length > 0) {
+    pageChunks.push(chunks);
   }
 
   return (
     <Document>
-      <Page style={styles.page}>
-        {chunks.map((row, rowIndex) => (
-          <View key={rowIndex} style={styles.row}>
-            {row.map((entry, _) => (
-              <Entry
-                key={entry.adrc_long_id}
-                stringData={
-                  entry &&
-                  entry.contact_first_name !== "" &&
-                  entry.contact_last_name !== "" &&
-                  entry.mailing_address_street1 !== "" &&
-                  entry.mailing_address_city !== "" &&
-                  entry.mailing_address_state !== ""
-                    ? [
-                        `${entry.contact_first_name} ${entry.contact_last_name}`,
-                        entry.mailing_address_street1,
-                        entry.mailing_address_city,
-                        entry.mailing_address_state,
-                        entry.mailing_address_zip,
-                      ].filter((value) => value !== "")
-                    : []
-                }
-              />
-            ))}
-          </View>
-        ))}
-      </Page>
+      {pageChunks.map((pageChunk, pageIndex) => (
+        <Page key={pageIndex} style={styles.page}>
+          {pageChunk.map((row, rowIndex) => (
+            <View key={rowIndex} style={styles.row}>
+              {row.map((entry, _) => (
+                <Entry
+                  key={entry.adrc_long_id}
+                  stringData={
+                    entry &&
+                    entry.contact_first_name !== "" &&
+                    entry.contact_last_name !== "" &&
+                    entry.mailing_address_street1 !== "" &&
+                    entry.mailing_address_city !== "" &&
+                    entry.mailing_address_state !== ""
+                      ? [
+                          `${entry.contact_first_name} ${entry.contact_last_name}`,
+                          entry.mailing_address_street1,
+                          entry.mailing_address_city,
+                          entry.mailing_address_state,
+                          entry.mailing_address_zip,
+                        ].filter((value) => value !== "")
+                      : []
+                  }
+                />
+              ))}
+            </View>
+          ))}
+        </Page>
+      ))}
     </Document>
   );
 }
