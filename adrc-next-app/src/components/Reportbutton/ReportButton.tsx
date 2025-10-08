@@ -20,7 +20,7 @@ type ReportButtonProps<TData> = {
   documentComponent: (data: Record<string, any>) => JSX.Element;
 };
 
-async function getDataByIDNoDefault<Data>(id: number | string, endpoint: ValueOf<typeof ENDPOINTS>, defaultData: Data) {
+async function getDataByID<Data>(id: number | string, endpoint: ValueOf<typeof ENDPOINTS>, defaultData: Data) {
   const url = `${endpoint}/${id}`;
   const response = await fetch(url, { cache: "no-cache" }).catch((err) => {
     console.error(err);
@@ -65,7 +65,7 @@ export function ReportButton<TData>({
     try {
       const results = await Promise.all(
         endpoints.map(async (endpoint) => {
-          const responseData = await getDataByIDNoDefault(subject_id, endpoint.url, endpoint.defaultData);
+          const responseData = await getDataByID(subject_id, endpoint.url, endpoint.defaultData);
           return {
             key: endpoint.key,
             data: endpoint.processResponse ? endpoint.processResponse(responseData) : responseData[0],
