@@ -1,0 +1,50 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "ADRC",
+            "Group": "Servers",
+            "Host": "adrc-sql",
+            "Port": 5432,
+            "Username": "adrc_user",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "adrc"
+        },
+        "2": {
+            "Name": "adrc-lawrence",
+            "Group": "Servers",
+            "Host": "adrc-sql",
+            "Port": 5432,
+            "MaintenanceDB": "adrc",
+            "Username": "user_lawrence",
+            "UseSSHTunnel": 0,
+            "TunnelPort": "22",
+            "TunnelAuthentication": 0,
+            "KerberosAuthentication": false,
+            "ConnectionParameters": {
+                "sslmode": "prefer",
+                "connect_timeout": 10,
+                "sslcert": "<STORAGE_DIR>/.postgresql/postgresql.crt",
+                "sslkey": "<STORAGE_DIR>/.postgresql/postgresql.key"
+            }
+        },
+        "3": {
+            "Name": "adrc-savannah",
+            "Group": "Servers",
+            "Host": "adrc-sql",
+            "Port": 5432,
+            "MaintenanceDB": "adrc",
+            "Username": "user_savannah",
+            "UseSSHTunnel": 0,
+            "TunnelPort": "22",
+            "TunnelAuthentication": 0,
+            "KerberosAuthentication": false,
+            "ConnectionParameters": {
+                "sslmode": "prefer",
+                "connect_timeout": 10,
+                "sslcert": "<STORAGE_DIR>/.postgresql/postgresql.crt",
+                "sslkey": "<STORAGE_DIR>/.postgresql/postgresql.key"
+            }
+        }
+    }
+}
+

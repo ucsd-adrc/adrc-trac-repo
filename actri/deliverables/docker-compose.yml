@@ -1,0 +1,124 @@
+version: '3.8'
+
+services:
+  db:
+    container_name: "adrc-sql"
+    ports:
+      - "5432:${POSTGRES_PORT}"
+    image: postgres:16.0
+    # Removed the custom command since the configuration file does not exist.
+    # If you wish to use a custom configuration, create the file on your host and mount it here.
+    command: ["postgres", "-c", "config_file=/etc/var/postgresql/postgresql.conf"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_SUPER_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_ADD_USER: ${POSTGRES_ADD_USER}
+      POSTGRES_ADD_PASSWORD: ${POSTGRES_ADD_PASSWORD}
+      PGUSER: ${POSTGRES_SUPER_USER}
+      PGDATABASE: ${POSTGRES_DB}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
+      POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+      POSTGRES_SUPER_USER: ${POSTGRES_SUPER_USER}
+      REDCAP_API_BASE_URL: ${REDCAP_API_BASE_URL}
+      REDCAP_REGISTRY_API_TOKEN: ${REDCAP_REGISTRY_API_TOKEN}
+      REDCAP_SCREENING_API_TOKEN: ${REDCAP_SCREENING_API_TOKEN}
+      TZ: ${POSTGRES_TZ}
+    volumes:
+      - ./adrc-db/sql/init:/docker-entrypoint-initdb.d
+      - ./adrc-db/sql/data:/var/lib/postgresql/data
+      - ./adrc-db/sql/config:/etc/var/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPER_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    container_name: "adrc-api"
+    image: actri-adrc-api:0.56.0
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+    environment:
+      POSTGRES_HOST: "adrc-sql"
+      POSTGRES_ADD_USER: ${POSTGRES_ADD_USER}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      APP_PORT: ${APP_PORT}
+      POSTGRES_ADD_PASSWORD: ${POSTGRES_ADD_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA}
+      POSTGRES_TEST_SCHEMA: ${POSTGRES_TEST_SCHEMA}
+      REDCAP_API_BASE_URL: ${REDCAP_API_BASE_URL}
+      REDCAP_REGISTRY_API_TOKEN: ${REDCAP_REGISTRY_API_TOKEN}
+      REDCAP_INGESTION_START_DATE: ${REDCAP_INGESTION_START_DATE}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  web:
+    container_name: "adrc-web"
+    image: actri-adrc-web:0.56.0
+    environment:
+      SERVER_SIDE_FETCH_URL: "http://api:8080"
+    ports:
+      - "${NEXT_PORT}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboard:
+    container_name: "adrc-pgadmin"
+    image: dpage/pgadmin4:7.8
+    ports:
+      - "${PGADMIN_PORT}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      - ./adrc-db/pgadmin4/servers.json:/pgadmin4/servers.json
+      - ./adrc-db/pgadmin4/pgpassfile:/pgadmin4/pgpassfile
+    healthcheck:
+      test: ["CMD", "wget", "-O", "-", "http://localhost:80/misc/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  http:
+    container_name: "adrc-http"
+    image: actri-adrc-server:0.48.0
+    ports:
+      - 443:443
+      - 80:80
+    environment:
+      NEXT_CONTAINER: adrc-web
+      NEXT_PORT: ${NEXT_PORT}
+    volumes:
+      - ./shib_config/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
+      - ./shib_config/security-policy.xml:/etc/shibboleth/security-policy.xml 
+      - ../shib_keys/sp-encrypt-cert.pem:/etc/shibboleth/sp-encrypt-cert.pem
+      - ../shib_keys/sp-encrypt-key.pem:/etc/shibboleth/sp-encrypt-key.pem      
+      - ../shib_keys/sp-signing-cert.pem:/etc/shibboleth/sp-signing-cert.pem
+      - ../shib_keys/sp-signing-key.pem:/etc/shibboleth/sp-signing-key.pem  
+      - ./apache_config/adrc:/etc/httpd/adrc
+      - ./certs:/adrc/tls
+      - ./apache_config/httpd.conf:/etc/httpd/conf/httpd.conf
+      - ./apache_config/shib.conf:/etc/httpd/conf.d/shib.conf
+    depends_on:
+      - web
+      - api
+      - dashboard
+
+volumes:
+  shib_data:
+    driver: local
+
