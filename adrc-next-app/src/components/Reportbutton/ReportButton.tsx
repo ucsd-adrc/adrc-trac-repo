@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { PDFDownloadLink } from "@react-pdf/renderer";
-import { getDataByID } from "@/lib/functions";
 import { ENDPOINTS } from "@/app/constants";
+import { toast } from "sonner";
 
 type ValueOf<T> = T[keyof T];
 
@@ -20,6 +20,35 @@ type ReportButtonProps<TData> = {
   documentComponent: (data: Record<string, any>) => JSX.Element;
 };
 
+async function getDataByID<Data>(id: number | string, endpoint: ValueOf<typeof ENDPOINTS>, defaultData: Data) {
+  const url = `${endpoint}/${id}`;
+  const response = await fetch(url, { cache: "no-cache" }).catch((err) => {
+    console.error(err);
+    throw new Error(err);
+  });
+
+  // throw error on failure
+  if (!response?.ok) {
+    let err = `Failed to fetch ${url}: ${response?.status}`;
+    console.error(err);
+    throw new Error(err);
+  }
+
+  // retrieve entire JSON resonse
+  const json: Promise<{ data: Data[] }> = await response?.json();
+
+  // retrieve data from response
+  const data = (await json)?.data;
+
+  // check for empty list (return default otherwise)
+  if (!data.length) {
+    return [defaultData];
+  }
+
+  // return serversideprop (data)
+  return data;
+}
+
 export function ReportButton<TData>({
   subject_id,
   endpoints,
@@ -28,66 +57,67 @@ export function ReportButton<TData>({
   documentComponent,
 }: ReportButtonProps<TData>) {
   const [data, setData] = useState<Record<string, any>>({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [fileName, setFileName] = useState<string>("");
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const results = await Promise.all(
-          endpoints.map(async (endpoint) => {
-            const responseData = await getDataByID(subject_id, endpoint.url, endpoint.defaultData);
-            return {
-              key: endpoint.key,
-              data: endpoint.processResponse ? endpoint.processResponse(responseData) : responseData[0],
-            };
-          }),
-        );
+  const handleClick = async () => {
+    const toastId = toast.loading("Fetching report...");
+    try {
+      const results = await Promise.all(
+        endpoints.map(async (endpoint) => {
+          const responseData = await getDataByID(subject_id, endpoint.url, endpoint.defaultData);
+          return {
+            key: endpoint.key,
+            data: endpoint.processResponse ? endpoint.processResponse(responseData) : responseData[0],
+          };
+        }),
+      );
 
-        // Consolidate results into a single `data` object
-        const newData = results.reduce(
-          (acc, { key, data }) => {
-            acc[key] = data;
-            return acc;
-          },
-          {} as Record<string, any>,
-        );
+      // Consolidate results into a single `data` object
+      const newData = results.reduce(
+        (acc, { key, data }) => {
+          acc[key] = data;
+          return acc;
+        },
+        {} as Record<string, any>,
+      );
 
-        setData(newData);
-      } catch (err) {
-        console.error("Failed to fetch data for ReportButton:", err);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [subject_id, endpoints]);
+      setData(newData);
+      setFileName(fileNameTemplate(newData));
+      setReady(true);
 
-  if (loading) {
-    return (
-      <div className="btn btn-padding self-end">
-        <p>Loading report data...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex h-12 items-center justify-center text-red-500">
-        <p>Failed to load report data. Please try again.</p>
-      </div>
-    );
-  }
-
-  const fileName = fileNameTemplate(data);
+      toast.success(`Fetched report`, {
+        id: toastId,
+      });
+    } catch (error) {
+      toast.error("Failed to fetch report. Please try again.", {
+        id: toastId,
+      });
+      console.error("Error fetching report", error);
+    }
+  };
 
   return (
-    <PDFDownloadLink document={documentComponent(data)} fileName={fileName}>
-      {({ blob, url, loading: pdfLoading, error }) => (
-        <section id="PrintButtons" className="flex justify-start">
-          <button className="btn btn-padding self-end">{pdfLoading ? "Preparing document..." : label}</button>
-        </section>
+    <>
+      <section id="PrintButtons" className="flex justify-start">
+        <button className="btn btn-padding self-end" onClick={handleClick}>
+          {label}
+        </button>
+      </section>
+      {ready && (
+        <PDFDownloadLink document={documentComponent(data)} fileName={fileName}>
+          {({ url, loading }) => {
+            if (ready && !loading && url) {
+              setReady(false);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = fileName;
+              a.click();
+            }
+            return null;
+          }}
+        </PDFDownloadLink>
       )}
-    </PDFDownloadLink>
+    </>
   );
 }

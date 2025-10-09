@@ -210,7 +210,7 @@ func (a dwsClient) ReadByID(id int64) (domain.DWS, error) {
 	return dws, err
 }
 
-var query = `
+const dwsSubjectReferredQueryBySubjectId = `
 SELECT protocol_id, subject_referred_status_date, subject_referred_status_combo
 FROM tbl_subject_referred
 WHERE (subject_referred_status_combo = 'ENROLLED/CONSENTED' OR subject_referred_status_combo = 'POST-CONSENT-COMPLETED') AND subject_id = $1
@@ -221,13 +221,13 @@ func (c dwsClient) FetchDWSSubjectReferred(id int64) ([]domain.DWSSubjectReferre
 
 	sub_dws := []domain.DWSSubjectReferred{}
 
-	err := c.DBClient.DB().Select(&sub_dws, query, id)
+	err := c.DBClient.DB().Select(&sub_dws, dwsSubjectReferredQueryBySubjectId, id)
 
 	if err != nil {
 		logger.DBLogger.Error("Error on dwsClient.DBClient.DB().Select()", slog.Group(
 			"params",
 			"sub_dws", &sub_dws,
-			"query", query,
+			"query", dwsSubjectReferredQueryBySubjectId,
 			"id", id), "error", err.Error(), "service", "dwsClient", "function", "dwsClient.FetchDWSSubjectReferred")
 	}
 
